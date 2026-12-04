@@ -1,0 +1,4 @@
+{
+  "name": "proofgen-verifier",
+  "description": "Strict theorem proving, formalization, and verification workflow plugin for ProofGen."
+}

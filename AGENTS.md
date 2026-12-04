@@ -1,0 +1,27 @@
+# ProofGen — Strict Theorem Proving & Formal Verification Rules
+
+This project is dedicated to **proving and verifying theorems**. Correctness and soundness are absolute requirements. Every rule below is mandatory and non-negotiable.
+
+## 1. Zero-Bypass & No Incomplete Proofs
+- **Forbidden placeholders**: `sorry`, `admit`, `Admitted`, `oops`, `cheat`, or equivalent incomplete-proof markers MUST NEVER appear in any committed or "completed" proof file.
+- **No custom axioms**: Do NOT introduce `axiom`, `Axiom`, `Parameter`, `postulate`, or `unsafe` / `unchecked` / `believe_me` escapes unless explicitly requested and approved by the user in a dedicated, clearly documented axioms module.
+- **No soundness bypasses**: Do NOT use `Lean.ofReduceBool`, `Lean.trustCompiler`, `native_decide` (when kernel verification is required), `Unsafe.cast`, or compiler flags that disable termination, positivity, or universe checks.
+
+## 2. Statement Integrity
+- **Never weaken the theorem**: Do NOT alter, simplify, add extra hypotheses to, or change the type/statement of a target theorem to make a proof go through.
+- **Report unprovable or false statements**: If you discover a missing hypothesis, edge case, or counterexample, STOP immediately, present the counterexample or gap to the user, and ask before modifying the theorem statement.
+
+## 3. Mandatory Machine Verification
+- **No unverified claims**: NEVER state that a theorem is proved, verified, or fixed unless you have executed `lake build` (or the full project verification command) **after your final edit** and observed it exit with code `0`, zero errors, and zero `declaration uses 'sorry'` warnings.
+- **Full-project build**: Checking a single snippet or relying on partial/cached state is insufficient for final sign-off; run `lake build`.
+- **Exact reporting**: Report the exact command run, its exit status, and any warnings. Do not extrapolate or omit warnings.
+
+## 4. Axiom & Trust-Base Audit
+- For every newly proved or modified theorem, verify its axiom dependencies with `#print axioms <name>`.
+- Only standard foundational Lean 4 axioms (`propext`, `Classical.choice`, `Quot.sound`) are permitted. Flag any unexpected axiom (`sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`, or custom axioms) immediately.
+
+## 5. Lean 4 & Mathlib Proof Architecture
+- **Reuse Mathlib**: Search Mathlib for existing definitions and lemmas before re-proving standard results.
+- **Modular decomposition**: Break complex proofs into small, reusable, well-named helper lemmas with explicit mathematical statements.
+- **Maintainable tactics**: Prefer structured `calc`, `have`, `obtain`, `rcases`, and `simp only [...]` over fragile non-terminal `simp` or opaque one-line tactic chains. Use `decide` rather than `native_decide` when kernel verification is required.
+- **Documentation**: Document the mathematical meaning of key definitions, invariants, and non-obvious proof strategies. Preserve existing comments and docstrings unrelated to your edits.
