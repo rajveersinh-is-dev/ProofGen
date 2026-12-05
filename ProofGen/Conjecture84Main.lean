@@ -7,6 +7,7 @@ public import ProofGen.Conjecture84Rad2
 public import ProofGen.Conjecture84Rad3
 public import ProofGen.Conjecture84Rad4
 public import ProofGen.Conjecture84Rad4Ecc5
+public import ProofGen.Conjecture84Rad4Ecc4
 public import ProofGen.Conjecture84CoreHelpers
 public import ProofGen.Conjecture84Trees
 public import ProofGen.Conjecture84DiamBound
@@ -20,7 +21,7 @@ Combines all machine-verified proofs for WOWII Conjecture 84:
 2. `conjecture84_case_radius_le_one` (`(radius G).toNat ≤ 1`)
 3. `conjecture84_rad2_minDeg1` (`G.minDegree = 1` and `(radius G).toNat = 2`)
 4. `conjecture84_rad3_minDeg1` (`G.minDegree = 1` and `(radius G).toNat = 3`)
-5. `conjecture84_rad4_minDeg1_of_ecc_eq_five` (`G.minDegree = 1`, `rad = 4`, leaf neighbor `ecc(v) = 5`)
+5. `conjecture84_rad4_minDeg1` (`G.minDegree = 1` and `(radius G).toNat = 4`, full `ecc(v) ≥ 6`, `= 5`, `= 4` proof)
 6. `conjecture84_of_two_rad_sub_one_le_diam` (`2 * (radius G).toNat - 1 ≤ G.diam`)
 7. `conjecture84_isTree` (`G.IsTree`)
 8. `two_mul_rad_le_tree_of_leaf_ecc` (leaf `u` with neighbor `v` and `2 * rad - 2 ≤ ecc(v)`)
@@ -34,15 +35,15 @@ namespace ProofGen.Conjecture84
 open SimpleGraph
 
 /-- Unified machine-verified theorem for WOWII Conjecture 84 across all
-verified regimes (`δ(G) ≥ 2`, `rad(G) ≤ 3`, `rad = 4` with leaf neighbor `ecc(v) = 5`,
-`2 * rad(G) - 1 ≤ diam(G)`, `G.IsTree`, and `2 * rad(G) - 2 ≤ ecc(v)`). -/
+verified regimes (`δ(G) ≥ 2`, `rad(G) ≤ 4`, `2 * rad(G) - 1 ≤ diam(G)`, `G.IsTree`,
+and `2 * rad(G) - 2 ≤ ecc(v)`). -/
 theorem conjecture84_verified_regimes
     {α : Type} [Fintype α] [DecidableEq α] [Nontrivial α]
     (G : SimpleGraph α) [DecidableRel G.Adj]
     (hconn : G.Connected) (hδ : 0 < G.minDegree)
     (hregime :
       2 ≤ G.minDegree ∨
-      (radius G).toNat ≤ 3 ∨
+      (radius G).toNat ≤ 4 ∨
       2 * (radius G).toNat - 1 ≤ G.diam ∨
       G.IsTree ∨
       (∃ u v : α, G.Adj u v ∧ (∀ w, G.Adj u w → w = v) ∧
@@ -54,11 +55,13 @@ theorem conjecture84_verified_regimes
   · by_cases hmin2 : 2 ≤ G.minDegree
     · exact conjecture84_minDegree_two G hconn hmin2
     · have hmin1 : G.minDegree = 1 := by omega
-      rcases Nat.lt_or_eq_of_le hrad with hlt3 | heq3
-      · rcases Nat.lt_or_eq_of_le (by omega : (radius G).toNat ≤ 2) with hlt2 | heq2
-        · exact conjecture84_case_radius_le_one G hconn hδ (by omega)
-        · exact conjecture84_rad2_minDeg1 G hconn hmin1 heq2
-      · exact conjecture84_rad3_minDeg1 G hconn hmin1 heq3
+      rcases Nat.lt_or_eq_of_le hrad with hlt4 | heq4
+      · rcases Nat.lt_or_eq_of_le (by omega : (radius G).toNat ≤ 3) with hlt3 | heq3
+        · rcases Nat.lt_or_eq_of_le (by omega : (radius G).toNat ≤ 2) with hlt2 | heq2
+          · exact conjecture84_case_radius_le_one G hconn hδ (by omega)
+          · exact conjecture84_rad2_minDeg1 G hconn hmin1 heq2
+        · exact conjecture84_rad3_minDeg1 G hconn hmin1 heq3
+      · exact conjecture84_rad4_minDeg1 G hconn hmin1 heq4
   · exact conjecture84_of_two_rad_sub_one_le_diam G hconn hδ hdiam
   · exact conjecture84_isTree G htree hδ
   · have h2rad : 2 * (radius G).toNat ≤ largestInducedTreeSize G :=

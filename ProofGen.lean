@@ -6,6 +6,13 @@ import ProofGen.Conjecture84Rad2
 import ProofGen.Conjecture84Rad3
 import ProofGen.Conjecture84Rad4
 import ProofGen.Conjecture84Rad4Ecc5
+import ProofGen.Conjecture84Rad4Ecc4Core
+import ProofGen.Conjecture84Rad4Ecc4LemmaM
+import ProofGen.Conjecture84Rad4Ecc4CaseA3
+import ProofGen.Conjecture84Rad4Ecc4CaseA1
+import ProofGen.Conjecture84Rad4Ecc4CaseBranchBad
+import ProofGen.Conjecture84Rad4Ecc4CaseBranch
+import ProofGen.Conjecture84Rad4Ecc4
 import ProofGen.Conjecture84CoreHelpers
 import ProofGen.Conjecture84Trees
 import ProofGen.Conjecture84DiamBound
