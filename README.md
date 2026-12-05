@@ -21,6 +21,8 @@
    - [ProofGen/Conjecture84DiamBound.lean](./ProofGen/Conjecture84DiamBound.lean): **`rad_le_diam_sub_one_of_minDegree_one`** & **`rad_le_diam_sub_one_of_rad_ge_two`** (when $\delta(G) = 1$ and $\mathrm{rad}(G) \ge 2$, $\mathrm{rad}(G) + 1 \le \mathrm{diam}(G)$, eliminating $\mathrm{diam}(G) = \mathrm{rad}(G)$).
    - [ProofGen/Conjecture84General.lean](./ProofGen/Conjecture84General.lean): **`conjecture84_isTree`** (all trees `G.IsTree`) and **`two_mul_rad_le_tree_of_leaf_ecc`** (all $\delta(G) = 1$ graphs where a leaf's neighbor $v$ satisfies $2 \cdot \mathrm{rad}(G) - 2 \le \mathrm{ecc}(v)$).
    - [ProofGen/Conjecture84Rad4.lean](./ProofGen/Conjecture84Rad4.lean): **`five_le_diam`**, **`conjecture84_rad4_minDeg1_of_ecc_ge_six`**, and **`conjecture84_rad4_minDeg1_of_diam_ge_seven`** for $\mathrm{rad}(G) = 4, \delta(G) = 1$.
+   - [ProofGen/Conjecture84Rad4Ecc5.lean](./ProofGen/Conjecture84Rad4Ecc5.lean): **`conjecture84_rad4_minDeg1_of_ecc_eq_five`** (complete proof for $\mathrm{rad}(G) = 4, \delta(G) = 1$ with a leaf neighbor of eccentricity $5$).
+   - [ProofGen/Conjecture84CoreHelpers.lean](./ProofGen/Conjecture84CoreHelpers.lean): **`isTree_insert_of_unique_adj`**, **`no_one_neighbor_of_lt`**, and **`two_add_dist_le_tree_of_leaf`** (generalized core helpers).
    - [ProofGen/Conjecture84Main.lean](./ProofGen/Conjecture84Main.lean): **`conjecture84_verified_regimes`** unifying all verified regimes.
 
 3. **Computational Verification & Remaining Open Core** ([findings/](./findings/)):
