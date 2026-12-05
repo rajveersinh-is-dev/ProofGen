@@ -1,0 +1,9 @@
+import Mathlib
+#check Finset.le_sup_iff
+#check Finset.le_sup
+#check SimpleGraph.dist
+#check SimpleGraph.dist_le
+#check SimpleGraph.edist
+#check SimpleGraph.Reachable.coe_dist_eq_edist
+#check SimpleGraph.dist_self
+#check Finset.exists_mem_eq_sup

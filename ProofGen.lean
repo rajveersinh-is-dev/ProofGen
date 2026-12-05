@@ -3,4 +3,6 @@ import ProofGen.Conjecture84
 import ProofGen.Conjecture84Lemmas
 import ProofGen.Conjecture84Cases
 import ProofGen.Conjecture84Rad2
+import ProofGen.Conjecture84Rad3
+import ProofGen.Conjecture84Trees
 import ProofGen.Conjecture84Main
