@@ -28,6 +28,15 @@ import ProofGen.Conjecture84Main
 -- ## WOWII Conjecture 199 (tree(G) - 2 <= kappa(G) -> Hamiltonian path)
 import ProofGen.Conjecture199
 
+-- ## Erdős Problem 479 (infinitude of {n >= 1 : 2^n == k (mod n)})
+import ProofGen.Erdos479.Statement
+import ProofGen.Erdos479.PrimeAdjoining
+import ProofGen.Erdos479.LocalObstructions
+import ProofGen.Erdos479.SpecialCases
+import ProofGen.Erdos479.NegTwoPow
+import ProofGen.Erdos479.StructuralTheorems
+import ProofGen.Erdos479.Main
+
 /-!
 # ProofGen — Multi-Problem Formal Verification Root
 

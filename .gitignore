@@ -4,3 +4,4 @@
 findings/_*.out
 findings/_*.txt
 __pycache__/
+erdos-479-research/formal-conjectures-ref/

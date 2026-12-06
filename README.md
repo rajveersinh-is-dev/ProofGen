@@ -14,6 +14,7 @@ Every theorem in `ProofGen` is required to:
 |---|---|---|---|
 | **WOWII Conjecture 84** | `ProofGen.Conjecture84` ([Conjecture84Main.lean](./ProofGen/Conjecture84Main.lean)) | All $\delta(G) \ge 2$, $\mathrm{rad}(G) \le 4$, $2\cdot\mathrm{rad}(G)-1 \le \mathrm{diam}(G)$, trees `G.IsTree`, leaf-neighbor $\mathrm{ecc}(v) \ge 2\cdot\mathrm{rad}(G) - 3$, and general $\mathrm{ecc}(v) = 2r - 4$ reduction to `S1Config` | Non-tree $\delta(G) = 1$, $\mathrm{rad}(G) \ge 5$, $\mathrm{rad}(G)+1 \le \mathrm{diam}(G) \le 2\cdot\mathrm{rad}(G)-2$, all leaf neighbors $\mathrm{ecc}(v) \le 2\cdot\mathrm{rad}(G)-4$ |
 | **WOWII Conjecture 199** | `ProofGen.Conjecture199` ([Conjecture199.lean](./ProofGen/Conjecture199.lean)) | $\mathrm{tree}(G) \le 3$ (`conjecture199_of_tree_le_three`), $\kappa(G) \le 1$ (`conjecture199_of_kappa_le_one`), $\alpha(G) \le 2$ (`hamPath_of_alpha_le_two`) | $\kappa(G) \ge 2$ and $\mathrm{tree}(G) \ge 4$ |
+| **Erdős Problem 479** | `ProofGen.Erdos479` ([Main.lean](./ProofGen/Erdos479/Main.lean)) | Infinitude for $k \in \{0, -1, 2^i, -2^i : i \ge 1\}$ (`erdos_479_known_infinite`), universal non-triviality $\forall k \neq 1, \exists n > 1 \in A(k)$ (`erdos_479_non_trivial`), prime-adjoining (`adjoin_prime_of_dvd`), global valuation & finite-prime-support barrier (`erdos_479_finite_support_barrier`), fixed-cofactor barrier (`erdos_479_fixed_cofactor_barrier`) | Infinitude for fixed $k \notin \{0, -1, 2^i, -2^i : i \ge 1\}$ (e.g. $k = 3, -3, 5, 6$) |
 
 Problem discovery and scoring notes are tracked in [PROBLEM_SCORING.md](./PROBLEM_SCORING.md).
 
