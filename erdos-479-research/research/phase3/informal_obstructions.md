@@ -1,5 +1,7 @@
 # Phase 3 Informal Structural Obstructions (`C-034`)
 
+> **Phase 4 Errata & Formalization Notice:** Phase 4 adversarial review identified proof gaps in Proposition 1.1 (Capelli prime-power/ramification constant and $u=0$ edge case), an off-by-one statement bound (`2^u > |k| + 2` instead of `2^{u-1} > |k| + 1`) in Proposition 2.1, a negative-exponent sign bug in Proposition 3.1, and an unused $n \in A(k)$ assumption in Proposition 4.1. All four have been repaired with complete proofs in [../phase4/repaired_obstructions.md](../phase4/repaired_obstructions.md), and Propositions 2.1, 3.1, and 4.1 are now **formally proved in Lean 4** in `ProofGen/Erdos479/CyclotomicObstructions.lean`. The original Phase 3 text below is preserved verbatim for historical auditability.
+
 This document records the complete, self-contained mathematical proofs of the three Phase 3 Cycle 3 informal obstructions (`C-034`), preserving full auditability in the repository.
 
 Let $k \in K_{\mathrm{remaining}} = \mathbb{Z} \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$, and write $|k| = 2^{v_2(k)} k_{\mathrm{odd}}$ with $k_{\mathrm{odd}} \ge 3$ odd, so $k$ has at least one odd prime divisor $p_0 \mid k_{\mathrm{odd}}$.

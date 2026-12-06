@@ -42,6 +42,9 @@ import ProofGen.Erdos479.TwoPrimeStructure
 import ProofGen.Erdos479.MultiPrimeExtensions
 import ProofGen.Erdos479.StructuralBarriers
 import ProofGen.Erdos479.ClosingReductions
+import ProofGen.Erdos479.WeakenedReductions
+import ProofGen.Erdos479.CyclotomicObstructions
+import ProofGen.Erdos479.SubclassClassification
 import ProofGen.Erdos479.Main
 
 /-!

@@ -13,6 +13,9 @@ public import ProofGen.Erdos479.TwoPrimeStructure
 public import ProofGen.Erdos479.MultiPrimeExtensions
 public import ProofGen.Erdos479.StructuralBarriers
 public import ProofGen.Erdos479.ClosingReductions
+public import ProofGen.Erdos479.WeakenedReductions
+public import ProofGen.Erdos479.CyclotomicObstructions
+public import ProofGen.Erdos479.SubclassClassification
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -45,6 +48,30 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `gcd_orderOf_dvd_of_mem_A_neg_two_pow`, `finite_mem_A_of_linear_order_dvd`,
     `finite_mem_A_of_bounded_order_exponent`, `adjoin_two_primes_iff`,
     `H_pair_implies_infinite`, and `erdos_479_reduced_to_remaining`.
+11. Phase 4 Weakened Reductions (`WeakenedReductions.lean`):
+    `two_pow_mul_odd_gt_one_not_mem_neg_two_pow`, `not_H_adjoin_neg_two_pow_pow`,
+    `not_H_adjoin_zero`, `not_H_pair_zero`, `A_infinite_iff_exists_two_pow_oddPart_infinite`,
+    `odd_k_solutionSet_infinite_iff`, `H_seeded_coprime_adjoin_implies_infinite`,
+    `H_seeded_noncoprime_adjoin_implies_infinite`, `adjoin_odd_prime_pow_boost_iff`,
+    `adjoin_two_pow_boost_iff`, `H_multi_pair_iff_solutionSet_infinite`,
+    `H_anchor_pair_implies_infinite`, `not_T3_of_two_pow_gt_natAbs`, `H_analytic_iff_H_pair`,
+    `H_analytic_anchored_implies_solutionSet_infinite`, and `erdos_479_reduced_to_weakened`.
+12. Phase 4 Cyclotomic & Order Obstructions (`CyclotomicObstructions.lean`):
+    `finite_mem_A_of_bounded_index_outside_support`, `exponential_factor_small_remainder_obstruction`,
+    `mersenne_fermat_multiple_not_mem_A`, `finite_odd_of_bounded_fraction_order`,
+    `orderOf_two_pow_sub_lower_bound`, `finite_mem_A_of_linear_order_dvd_iff`,
+    `orderOf_two_dvd_oddPart_pow_imp_eq_one`, `oddPart_minFac_dvd_of_orderOf_two_dvd_mul_pow`,
+    and `finite_mem_A_of_orderOf_two_dvd_mul_oddPart`.
+13. Phase 4 Subclass Classification & Transfers (`SubclassClassification.lean`):
+    `orderOf_k_eq_orderOf_two_div_gcd_of_mem_A`, `finite_mem_A_of_orderOf_k_le`,
+    `finite_mem_A_of_orderOf_two_le`, `finite_mem_A_lt_two_large_order_primes`,
+    `finite_mem_A_lt_two_large_order_two_primes`, `non_coprime_two_pow_mul_mem_A_iff`,
+    `non_coprime_odd_prime_pow_mul_mem_A_iff`, `two_stage_crt_repair_compat_iff`,
+    `mem_A_omegaO_eq_zero_iff`, `three_not_dvd_mem_A_of_mod_six_eq_one`,
+    `six_not_dvd_mem_A_of_mod_six_eq_two`, `A_inter_omegaO_eq_one_empty_iff`,
+    `A_inter_omegaO_eq_one_empty_remaining_iff`, `even_base_unified_power_transfer_mem_A`,
+    `even_base_unified_power_transfer_infinite`, `even_base_two_pow_transfer_mem_A`,
+    and `even_base_two_pow_transfer_infinite`.
 -/
 
 @[expose] public section

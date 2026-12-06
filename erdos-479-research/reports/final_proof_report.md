@@ -1,41 +1,39 @@
-# Final Research Report — Erdős Problem 479 (Phases 1, 2 & 3)
+# Final Research Report — Erdős Problem 479 (Phases 1–4)
 
-**Overall Status:** `PARTIAL RESULTS` (The full conjecture remains **`OPEN`** for $k \in K_{\mathrm{remaining}} = \mathbb{Z} \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$).
+**Overall Status:** `PARTIAL RESULTS — OPEN`  
+*(Target `Erdos479Statement` remains **`OPEN`** for $k \in K_{\mathrm{remaining}} = \mathbb{Z} \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$.)*
 
 ---
 
 ## 1. Executive Summary
 
-We executed **Phase 3 — Operation Erdős Closure** across three recursive discovery cycles on isolated branch `erdos-479-phase3` (extending the verified Phase 1 & Phase 2 baseline on `erdos-479-phase2`).
+We executed **Phase 4 — Operation Universal Construction** on isolated branch `erdos-479-phase4` (extending the verified Phase 3 checkpoint `erdos-479-phase3` commit `573e2f6`).
 
-In strict adherence to the Anti-Cheating Protocol and formal verification rules:
-- We **do not** claim closure of Erdős Problem 479. Every constructive, algebraic, cyclotomic, Carmichael, and recurrence avenue investigated for generic $k \in K_{\mathrm{remaining}}$ hits genuine obstructions—which we isolated (and formalized in Lean 4 for all finite-support, order-aligned, linear-bridge, fixed-exponent-pool, and 2-adic/gcd-order barriers, alongside committed informal proofs in `research/phase3/informal_obstructions.md`)—leaving the coupled multi-prime / two-prime discrete-log existence problem ($\mathcal{H}_{\mathrm{adjoin}}(k) \vee \mathcal{H}_{\mathrm{pair}}(k)$) genuinely open.
-- We **did** expand the Lean 4 + Mathlib (`v4.36.0`) formalization from **40** to **59 audited declarations** across **14 modules** in `ProofGen.Erdos479` (with `lake build` completing **6534 jobs** at exit `0`, zero `sorry`, and standard foundational axioms only).
+Adhering strictly to the Anti-Cheating Protocol and formal verification rules (`AGENTS.md`, `proofgen-verifier`):
+- We **do not** claim closure of Erdős Problem 479 (`SOLVED`). Despite establishing a strictly weaker conditional reduction (`erdos_479_reduced_to_weakened`), refuting Phase 3's $\mathcal{H}_{\mathrm{adjoin}}$ on solved cases and $T_3$ everywhere on $K_{\mathrm{remaining}}$, repairing and formalizing all polynomial/cyclotomic/exponential-factor obstructions, and proving sharp subclass/transfer theorems (including the `{3, 6}` theorem and unified even-base power transfers), **no unconditional mechanism currently exists** to force simultaneous discrete-log compatibility across unbounded prime factors of $2^n - k$ for any fixed $k \in K_{\mathrm{remaining}}$.
+- We **did** expand the machine-verified Lean 4 + Mathlib (`v4.36.0`) development from **59** to **111 audited declarations** across **17 modules** (`ProofGen/Erdos479/*.lean`), with `lake build` completing **6540 jobs** at exit `0`, zero errors, zero `sorry`, and purely foundational axioms (`[propext]`, `[propext, Quot.sound]`, `[propext, Classical.choice, Quot.sound]`).
 
 ---
 
-## 2. Phase 3 Formalized Theorems (`ProofGen.Erdos479`)
+## 2. Phase 4 Formalized Theorems (`ProofGen.Erdos479`)
 
-| Module | New Phase 3 Declarations | Mathematical Content | Axioms |
+| Module | Selected New Phase 4 Declarations | Mathematical Content | Axioms |
 |---|---|---|---|
-| `BoundedSupport.lean` *(refactored)* | `exists_aurifeuillean_primes_gt` | Shared Aurifeuillean prime-pair generator ($\operatorname{ord}_p(2)=\operatorname{ord}_q(2)=4\ell$) | Standard |
-| `TwoPrimeStructure.lean` *(Phase 3)* | `A_two_pow_two_pow_omegaO_eq_two`, `finite_fixed_cofactor_prime_ne_two_pow_exp`, `peel_aligned_prime_dvd_two_pow_sub`, `finite_mem_A_of_order_aligned_outside_support`, `finite_mem_A_of_equal_order_outside_support`, `finite_two_pow_equal_order_odd_primes` | $A_{=2}(2^{2^s})$ infinite for all $s \ge 0$; generalized $2^M \neq k$ fixed-cofactor finiteness; Carmichael/order-aligned & equal-order outside-support finiteness barriers; contrast with $k = 2^i$ ($i \neq 2^s$) | Standard |
-| `MultiPrimeExtensions.lean` *(Phase 3)* | `odd_prime_pow_dvd_two_pow_mul_sub_iff`, `adjoin_composite_odd_iff`, `pow_modEq_self_mem_A_iff_orderOf`, `unbounded_orderOf_k_mod_oddPart_of_infinite`, `H_adjoin_implies_infinite` | Exact prime-power & composite odd adjoining iff; $k^Q \equiv k \pmod n \iff \operatorname{ord}_{\operatorname{oddPart}(n)}(k) \mid Q - 1$; unboundedness of $\operatorname{ord}_{\operatorname{oddPart}(n)}(k)$ on infinite subsets; $\mathcal{H}_{\mathrm{adjoin}}(k) \implies$ infinitude | Standard |
-| `StructuralBarriers.lean` *(Phase 3)* | `two_adic_descent_neg_two_pow_empty`, `gcd_orderOf_dvd_of_mem_A_two_pow`, `gcd_orderOf_dvd_of_mem_A_neg_two_pow`, `finite_mem_A_of_linear_order_dvd`, `finite_mem_A_of_bounded_order_exponent` | No $2^a p^b q^c \in A(-2^{2^a})$; $\gcd(\operatorname{ord}_p(2), \operatorname{ord}_q(2))$ bounds for $A_{=2}(\pm 2^i)$; no linear bridge $\operatorname{ord}_{\operatorname{oddPart}(n)}(2) \mid A n + B$ on $K_{\mathrm{remaining}}$; fixed-$L$ prime-pool collapse | Standard |
-| `ClosingReductions.lean` *(Phase 3)* | `adjoin_two_primes_iff`, `H_pair_implies_infinite`, `erdos_479_reduced_to_remaining` | Exact two-prime adjoining iff; $\mathcal{H}_{\mathrm{pair}}(k) \implies$ infinitude; full reduction of `Erdos479Statement` to $\mathcal{H}_{\mathrm{adjoin}}(k) \vee \mathcal{H}_{\mathrm{pair}}(k)$ on $K_{\mathrm{remaining}}$ | Standard |
+| `TwoPrimeStructure.lean` & `StructuralBarriers.lean` | `insideCofactor_le_max`, `orderOf_two_dvd_pred_and_pow_sub_one` | Exposed existing helper lemmas for cross-module obstruction proofs | Standard |
+| `WeakenedReductions.lean` *(Phase 4)* | `two_pow_mul_odd_gt_one_not_mem_neg_two_pow`, `not_H_adjoin_neg_two_pow_pow`, `not_H_adjoin_zero`, `not_H_pair_zero`, `A_infinite_iff_exists_two_pow_oddPart_infinite`, `odd_k_solutionSet_infinite_iff`, `H_seeded_coprime_adjoin_implies_infinite`, `H_seeded_noncoprime_adjoin_implies_infinite`, `adjoin_odd_prime_pow_boost_iff`, `adjoin_two_pow_boost_iff`, `H_multi_pair_iff_solutionSet_infinite`, `H_anchor_pair_implies_infinite`, `not_T3_of_two_pow_gt_natAbs`, `H_analytic_iff_H_pair`, `H_analytic_anchored_implies_solutionSet_infinite`, `erdos_479_reduced_to_weakened` | General 2-adic descent; formal refutation of $\mathcal{H}_{\mathrm{adjoin}}(0)$, $\mathcal{H}_{\mathrm{pair}}(0)$, $\mathcal{H}_{\mathrm{adjoin}}(-2^{2^a})$ ($a \ge 1$), and $T_3$ on $K_{\mathrm{remaining}}$; non-coprime boosting; weakened reduction to `H_seeded_noncoprime_adjoin ∨ H_multi_pair ∨ H_analytic_anchored` | Standard |
+| `CyclotomicObstructions.lean` *(Phase 4)* | `finite_mem_A_of_bounded_index_outside_support`, `exponential_factor_small_remainder_obstruction`, `mersenne_fermat_multiple_not_mem_A`, `finite_odd_of_bounded_fraction_order`, `orderOf_two_pow_sub_lower_bound`, `finite_mem_A_of_linear_order_dvd_iff`, `orderOf_two_dvd_oddPart_pow_imp_eq_one`, `oddPart_minFac_dvd_of_orderOf_two_dvd_mul_pow`, `finite_mem_A_of_orderOf_two_dvd_mul_oddPart` | Bounded-index outside-support finiteness; formalized Props 2.1 ($2^{u-1} > \|k\| + 1$), 3.1 (composite odd $M$), and 4.1 ($2^{n-a-1} < \|u\|^{2q+1}$); sharp linear order-bridge iff; unconditional odd-modulus collapse $\operatorname{ord}_m(2) \mid m^d \implies m = 1$ and $d = 1$ monomial finiteness | Standard |
+| `SubclassClassification.lean` *(Phase 4)* | `orderOf_k_eq_orderOf_two_div_gcd_of_mem_A`, `finite_mem_A_of_orderOf_k_le`, `finite_mem_A_of_orderOf_two_le`, `finite_mem_A_lt_two_large_order_primes`, `finite_mem_A_lt_two_large_order_two_primes`, `non_coprime_two_pow_mul_mem_A_iff`, `non_coprime_odd_prime_pow_mul_mem_A_iff`, `two_stage_crt_repair_compat_iff`, `mem_A_omegaO_eq_zero_iff`, `three_not_dvd_mem_A_of_mod_six_eq_one`, `six_not_dvd_mem_A_of_mod_six_eq_two`, `A_inter_omegaO_eq_one_empty_iff`, `A_inter_omegaO_eq_one_empty_remaining_iff`, `even_base_unified_power_transfer_mem_A`, `even_base_unified_power_transfer_infinite`, `even_base_two_pow_transfer_mem_A`, `even_base_two_pow_transfer_infinite` | Exact order-divisibility laws; two-large-order-primes law; non-coprime boosting iff; two-stage CRT repair criterion `Q_1 ≡ 1 [MOD gcd d_0 D_1]`; complete `{3, 6}` theorem ($A(k) \cap \{\omega_o = 1\} = \emptyset \iff k \in \{0, 1, 3, 6\}$); unified even-base power transfer $A(c).\mathrm{Infinite} \implies A(c^m).\mathrm{Infinite}$ (and $c^{2^r}$) | Standard |
 
 ---
 
-## 3. Exact Mathematical Conclusions (Exhausted Avenues vs. Remaining Gap)
+## 3. Direct Answers to Phase 4 Research Priorities (§§3–8)
 
-1. **Exhausted / Obstructed Routes on $K_{\mathrm{remaining}}$:**
-   - **Fixed-support & single-outside-prime:** Proved finite (`StructuralTheorems.lean`, `BoundedSupport.lean`).
-   - **Carmichael / AGP order-aligned constructions & equal-order tuples:** Proved finite (`finite_mem_A_of_order_aligned_outside_support`, `finite_mem_A_of_equal_order_outside_support`).
-   - **Fixed-exponent prime pools (any residue $R \bmod L$):** Proved finite (`finite_mem_A_of_bounded_order_exponent`).
-   - **Linear cyclotomic period bridges & NLW-style shifts:** Proved finite (`finite_mem_A_of_linear_order_dvd`) and obstructed by $\operatorname{ord}_{2^{n-a}-u}(2) = \Omega(n^2/\log|u|)$.
-   - **Capelli polynomial factors & exponential-factor shifts $M(2^u - \varepsilon)$:** Formalized in [informal_obstructions.md](../research/phase3/informal_obstructions.md) and verified not to produce infinite families in $A(k)$ for $k \in K_{\mathrm{remaining}}$.
-   - **GRH + Artin's conjecture (methodological gap):** Individual prime order density provides no known mechanism for simultaneous discrete-log compatibility across prime factors of $2^n - k$ without shifted-exponential equidistribution.
-2. **Sharp Open Bottleneck:** Unconditionally producing either infinitely many coprime multi-prime adjoining jumps ($\mathcal{H}_{\mathrm{adjoin}}(k)$) or unbounded non-aligned coupled prime pairs ($\mathcal{H}_{\mathrm{pair}}(k)$) for $k \in K_{\mathrm{remaining}}$.
+1. **§3 ($\mathcal{H}_{\mathrm{adjoin}}$ Critique & Weakened Criteria):** `H_adjoin` is **not** necessary for infinitude (`not_H_adjoin_zero`, `not_H_adjoin_neg_two_pow_pow`), because $k = -2^{2^a}$ forces all multi-odd-prime solutions to have $2$-part strictly below $2^a$, blocking arbitrary coprime extensions from anchored solutions at $2^a$. Replaced by `erdos_479_reduced_to_weakened` (`H_seeded_noncoprime_adjoin ∨ H_multi_pair ∨ H_analytic_anchored`).
+2. **§4 (Universal Multi-Prime Construction):** Proved exact two-stage CRT compatibility `Q_1 ≡ 1 (mod gcd d_0 D_1)`, non-coprime boosting iff laws, exact order laws `ord_m(k) = ord_m(2) / gcd(ord_m(2), n)`, and the requirement of $\ge 2$ primes of unbounded multiplicative order mod $k$ (`finite_mem_A_lt_two_large_order_primes`). No repeatable unbounded generation rule is known unconditionally on $K_{\mathrm{remaining}}$.
+3. **§5 (Aurifeuillean Generalization):** Isolated why `exists_aurifeuillean_primes_gt` works solely for $k = 2^{2^s}$ (pure $2$-power $\implies$ zero shift defect at $a = s$; equal-order pairs cancel shift defect; positive sign avoids 2-adic descent). Proved any bounded-index relaxation `ord_p(2) / gcd(ord_p(2), Q - 1) ≤ C` on $K_{\mathrm{remaining}}$ is finite (`finite_mem_A_of_bounded_index_outside_support`).
+4. **§6 (Obstruction Audit & Repairs):** Repaired Prop 1.1 (`B'(k) = 4(p_0 - 1) v_{p_0}(k)`, 3-case Vahlen–Capelli + $u=0$), found counterexample `k = -3, u = 3, n = 5` to Phase 3's Prop 2.1 bound (`2^u > |k| + 2 → 2^{u-1} > |k| + 1`), disproved Phase 3 candidate `T_3` everywhere on $K_{\mathrm{remaining}}$ once `2^n > |k|`, and formalized Props 2.1, 3.1, 4.1 plus sharp linear & $d = 1$ monomial bridges in `CyclotomicObstructions.lean`.
+5. **§7 (Global Parameterization Search):** Proved nonconstant polynomials (all $k$), geometric progressions ($k \notin \{-1, 0, 1\}$), monic cyclotomic quotients $g(2^n)/m$ ($g \mid Y^D - 1$, $k \notin \{0\} \cup \{\pm 2^r\}$), and affine-exponential recurrences $T(n) = \alpha 2^{\beta n} + \gamma$ fail to generate infinite families on $K_{\mathrm{remaining}}$.
+6. **§8 (Domain Classification & Transfers):** Proved the `{3, 6}` theorem (for every $k \in K_{\mathrm{remaining}} \setminus \{3, 6\}$, $A(k)$ contains at least one single-odd-prime element $2^b p^e$!) and proved the unified even-base power transfer `A(c).Infinite → A(c^m).Infinite` (including $c^{2^r}$). No individual $k \in K_{\mathrm{remaining}}$ is unconditionally known to have $A(k).\mathrm{Infinite}$, so no transfer has an infinite $K_{\mathrm{remaining}}$ seed yet.
 
 ---
 
@@ -44,6 +42,6 @@ In strict adherence to the Anti-Cheating Protocol and formal verification rules:
 ```powershell
 lake build
 lake env lean erdos-479-research/formal/AxiomAudit.lean
-python erdos-479-research/research/computations/phase3_scripts/phase3_cycle1_probes.py
-python erdos-479-research/research/computations/phase3_scripts/phase3_cycle2_probes.py
+python erdos-479-research/research/computations/phase4_scripts/phase4_cycle1_probes.py
+python erdos-479-research/research/computations/phase4_scripts/phase4_cycle2_probes.py
 ```

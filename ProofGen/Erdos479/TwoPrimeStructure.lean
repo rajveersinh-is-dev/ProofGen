@@ -180,7 +180,7 @@ theorem finite_fixed_cofactor_prime_ne_two_pow_exp {k : ℤ} {M : ℕ}
     Int.natCast_dvd.mp (by simpa using hp_dvd_diff)
   exact Nat.le_of_dvd (Nat.pos_of_ne_zero (Int.natAbs_ne_zero.mpr hne)) hnat
 
-private lemma insideCofactor_le_max {k : ℤ} (hk0 : k ≠ 0) (hk1 : k ≠ 1) (hkm1 : k ≠ -1)
+lemma insideCofactor_le_max {k : ℤ} (hk0 : k ≠ 0) (hk1 : k ≠ 1) (hkm1 : k ≠ -1)
     (S : Finset ℕ) :
     ∃ Mmax : ℕ, 0 < Mmax ∧ ∀ n ∈ A k, insideCofactor S n ≤ Mmax := by
   let B : ℕ → ℕ := fun p =>

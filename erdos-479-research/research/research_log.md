@@ -82,3 +82,30 @@
   - `052b1ac2` proved `oddPart` order unboundedness ($d(n) \to \infty$), non-existence of linear cyclotomic bridges ($\operatorname{ord}_{\operatorname{oddPart}(n)}(2) \mid A n + B$), $\Omega(n^2/\log|u|)$ order growth for $2^{n-a} - u$, and fixed-$L$ prime-pool collapse, plus discovered verified multi-prime chains for $k = -5$ ($1 \to 7 \to 133 \to 1484413$, and $7 \to 7\cdot 53\cdot 1823$) and $k = 12$ ($5 \to 5\cdot 23\cdot 35059$).
 - Formalized 4 new Lean 4 modules (`TwoPrimeStructure.lean`, `MultiPrimeExtensions.lean`, `StructuralBarriers.lean`, `ClosingReductions.lean`), extracted shared `exists_aurifeuillean_primes_gt` in `BoundedSupport.lean`, wired into `Main.lean`, `ProofGen.lean`, and `AxiomAudit.lean`.
 - Verified full `lake build` (`6534 jobs`, exit `0`) and `AxiomAudit.lean` (`59` audited theorems, exit `0`, standard Lean 4 axioms only, zero forbidden markers).
+
+---
+
+## Phase 4 — Operation Universal Construction (2026-12-06)
+
+### Cycle 1 (Phase 4) — Baseline, OpenCode Probe, Exact Probes & 5-Group Investigation
+- Created isolated branch `erdos-479-phase4` from verified Phase 3 checkpoint (`573e2f6`).
+- Reproduced Phase 3 baseline: `lake build` (`6534 jobs`, exit `0`), `AxiomAudit.lean` (`59` declarations, standard axioms only), and zero forbidden markers.
+- Probed all 12 `opencode` models (`probe_opencode.py`): 11 returned `Free usage limit reached`, 1 (`tidepool-alpha-free`) returned `Model is unavailable`. Executed parallel Phase 4 investigation via Antigravity subagents (`self`, `research`).
+- Ran `phase4_cycle1_probes.py` (fixed `mult_order` bug caught by Groups C/F so Euler totient factors `phi(m)` rather than `m`), verifying `cycle1_probes.json`.
+- Completed 5 independent Cycle 1 group reports (`erdos-479-research/agent_outputs/phase4/cycle1_group*.md`):
+  - **Group A (`H_adjoin`):** Refuted `H_adjoin(0)`, `H_pair(0)`, and `H_adjoin(-2^(2^a))` ($a \ge 1$) via General 2-Adic Descent (`2^a m ∉ A(-2^{2^a})` for odd `m > 1`); formulated weakened criteria C1–C4 (`H_seeded_*`, `H_multi_pair`, `H_anchor_pair`).
+  - **Groups B & E (Aurifeuillean & Obstructions):** Proved Bounded-Index Outside-Support Obstruction (`ord_p(2)/gcd(ord_p(2), Q-1) ≤ C`), exposed 3 Capelli gaps in `phase3/informal_obstructions.md` Prop 1.1, found concrete counterexample (`k = -3, u = 3, ε = 1, n = 5`) to Prop 2.1's `2^u > |k| + 2` bound, strengthened Prop 3.1 to odd composite `M`, and tightened Prop 4.1 to `2^{n-a-1} < |u|^{2q+1}`.
+  - **Groups C & F (Multi-Prime & Orders):** Proved `ord_{oddPart n}(k) = ord_{oddPart n}(2) / gcd(ord_{oddPart n}(2), n)`, two-large-order-primes requirement (`finite_mem_A_lt_two_large_order_primes`), non-coprime boosting laws & valuation ceiling, and exact two-stage CRT repair compatibility `Q_1 ≡ 1 [MOD gcd d_0 D_1]`.
+  - **Groups D & G (Parameterizations & Recurrences):** Proved polynomial, geometric, generalized Alekseyev (`g(2^n)/m`, `g ∣ Y^D - 1`), and affine-exponential recurrence impossibilities, sharp linear-order bridge iff, and monomial collapse `ord_m(2) ∣ m^d → m = 1`.
+  - **Group H (Classification):** Proved the `{3, 6}` single-odd-prime theorem (`A(k) ∩ {ω_o = 1} = ∅ ↔ k ∈ {0, 1, 3, 6}`), mod-6 exclusions, and even-base `2^r`-power transfer.
+
+### Cycle 2 (Phase 4) — Deep Synthesis, Capelli Sub-Gap Closure, $T_3$ Refutation & Probes
+- Ran `phase4_cycle2_probes.py` (`cycle2_probes.json`, exit `0`): verified 10 multi-prime witnesses (including `567442642711 = 7 * 17 * 4768425569 ∈ A(9)` and `61610, 469730 ∈ A(14)`) and 27 even-base transfer pairs.
+- **Track 1 (`cycle2_track1_breakthrough_analytic.md`):** Disproved Phase 3 candidate `T_3` for every `k ∈ K_remaining` once `2^n > |k|`; formulated non-circular `H_analytic` (`↔ H_pair`) and `H_analytic_anchored`.
+- **Track 2 (`cycle2_track2_obstruction_audit.md`):** Closed the remaining norm-descent/Kummer sub-gap in repaired Capelli Prop 1.1 (`B'(k) = 4(p_0 - 1) v_{p_0}(k)` across Cases A, B, C); separated monomial order bounds ($d=0, 1$ proved finite vs. $d \ge 2$ without `n ∈ A(k)` refuted by Zsigmondy).
+- **Track 3 (`cycle2_track3_transfers_audit.md`):** Verified `{3, 6}` theorem, unified even-base power transfer to all even `m` with `∀ odd p ∣ m, p - 1 ∣ m` and `gcd(c, oddPart m) = 1`, and audited the `A_{=2}(±2^i)` open boundary.
+
+### Cycle 3 (Phase 4) — Lean 4 Formalization, Verification & Independent Reviews
+- Exposed `insideCofactor_le_max` (`TwoPrimeStructure.lean`) and `orderOf_two_dvd_pred_and_pow_sub_one` (`StructuralBarriers.lean`), and formalized 3 new Lean 4 modules (`WeakenedReductions.lean`, `CyclotomicObstructions.lean`, `SubclassClassification.lean`) wired into `Main.lean` and `ProofGen.lean`.
+- Verified `lake build` (**6540 jobs**, exit `0`), `AxiomAudit.lean` (**111 audited declarations**, standard axioms only), and zero forbidden markers.
+- Documented repaired obstructions (`repaired_obstructions.md`), updated status/ledger/open-questions/dependency-graph/reports, and prepared three independent Phase 4 reviews.

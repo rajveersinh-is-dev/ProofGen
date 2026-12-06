@@ -54,7 +54,7 @@ private lemma factorization_two_eq_succ_of_dvd_two_mul_not_dvd {d x : ℕ}
       Nat.Prime.factorization Nat.prime_two, Finsupp.single_eq_of_ne hr2, zero_add] at hle_r
     exact hle_r
 
-private lemma orderOf_two_dvd_pred_and_pow_sub_one {p c : ℕ} (hp : p.Prime) (hp2 : p ≠ 2)
+lemma orderOf_two_dvd_pred_and_pow_sub_one {p c : ℕ} (hp : p.Prime) (hp2 : p ≠ 2)
     (_hc : 1 ≤ c) :
     orderOf (2 : ZMod p) ∣ p - 1 ∧ orderOf (2 : ZMod p) ∣ p ^ c - 1 := by
   have : Fact p.Prime := ⟨hp⟩
