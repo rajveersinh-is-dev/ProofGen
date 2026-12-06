@@ -1,4 +1,7 @@
+-- ## Shared Utilities
 import ProofGen.Basic
+
+-- ## WOWII Conjecture 84 (tree(G) >= 2 * rad(G) / delta(G))
 import ProofGen.Conjecture84
 import ProofGen.Conjecture84Lemmas
 import ProofGen.Conjecture84Cases
@@ -21,4 +24,15 @@ import ProofGen.Conjecture84Trees
 import ProofGen.Conjecture84DiamBound
 import ProofGen.Conjecture84General
 import ProofGen.Conjecture84Main
+
+-- ## WOWII Conjecture 199 (tree(G) - 2 <= kappa(G) -> Hamiltonian path)
 import ProofGen.Conjecture199
+
+/-!
+# ProofGen — Multi-Problem Formal Verification Root
+
+Root import barrel for all machine-verified theorems in `ProofGen`.
+Each problem lives under its own namespace/module group (e.g., `ProofGen/Conjecture84*`
+or `ProofGen/<Problem>/...`) and is imported here so `lake build` verifies the
+entire repository with zero `sorry`s and standard axioms only.
+-/
