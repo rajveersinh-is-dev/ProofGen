@@ -1,0 +1,266 @@
+[
+  {
+    "r": 4,
+    "n": 7,
+    "mid": 3,
+    "levels": [
+      {
+        "L": 1,
+        "mValidCount": 9,
+        "mValidWithTree": 8,
+        "rawSurvivorCount": 69,
+        "survivors": [
+          {
+            "N": [
+              0,
+              1,
+              5,
+              6
+            ],
+            "mu": 2,
+            "size": 4
+          }
+        ]
+      },
+      {
+        "L": 2,
+        "mValidCount": 49,
+        "mValidWithTree": 47,
+        "rawSurvivorCount": 12,
+        "survivors": [
+          {
+            "N": [
+              1,
+              2,
+              4,
+              5
+            ],
+            "mu": 3,
+            "size": 4
+          },
+          {
+            "N": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "mu": 3,
+            "size": 6
+          }
+        ]
+      },
+      {
+        "L": 3,
+        "mValidCount": 98,
+        "mValidWithTree": 98,
+        "rawSurvivorCount": 1,
+        "survivors": []
+      }
+    ]
+  },
+  {
+    "r": 5,
+    "n": 9,
+    "mid": 4,
+    "levels": [
+      {
+        "L": 1,
+        "mValidCount": 9,
+        "mValidWithTree": 8,
+        "rawSurvivorCount": 389,
+        "survivors": [
+          {
+            "N": [
+              0,
+              1,
+              7,
+              8
+            ],
+            "mu": 2,
+            "size": 4
+          }
+        ]
+      },
+      {
+        "L": 2,
+        "mValidCount": 49,
+        "mValidWithTree": 47,
+        "rawSurvivorCount": 141,
+        "survivors": [
+          {
+            "N": [
+              1,
+              2,
+              6,
+              7
+            ],
+            "mu": 3,
+            "size": 4
+          },
+          {
+            "N": [
+              0,
+              1,
+              2,
+              6,
+              7,
+              8
+            ],
+            "mu": 3,
+            "size": 6
+          }
+        ]
+      },
+      {
+        "L": 3,
+        "mValidCount": 225,
+        "mValidWithTree": 224,
+        "rawSurvivorCount": 13,
+        "survivors": [
+          {
+            "N": [
+              0,
+              1,
+              2,
+              3,
+              5,
+              6,
+              7,
+              8
+            ],
+            "mu": 4,
+            "size": 8
+          }
+        ]
+      },
+      {
+        "L": 4,
+        "mValidCount": 450,
+        "mValidWithTree": 450,
+        "rawSurvivorCount": 1,
+        "survivors": []
+      }
+    ]
+  },
+  {
+    "r": 6,
+    "n": 11,
+    "mid": 5,
+    "levels": [
+      {
+        "L": 1,
+        "mValidCount": 9,
+        "mValidWithTree": 8,
+        "rawSurvivorCount": 1825,
+        "survivors": [
+          {
+            "N": [
+              0,
+              1,
+              9,
+              10
+            ],
+            "mu": 2,
+            "size": 4
+          }
+        ]
+      },
+      {
+        "L": 2,
+        "mValidCount": 49,
+        "mValidWithTree": 47,
+        "rawSurvivorCount": 1046,
+        "survivors": [
+          {
+            "N": [
+              1,
+              2,
+              8,
+              9
+            ],
+            "mu": 3,
+            "size": 4
+          },
+          {
+            "N": [
+              0,
+              1,
+              2,
+              8,
+              9,
+              10
+            ],
+            "mu": 3,
+            "size": 6
+          }
+        ]
+      },
+      {
+        "L": 3,
+        "mValidCount": 225,
+        "mValidWithTree": 223,
+        "rawSurvivorCount": 244,
+        "survivors": [
+          {
+            "N": [
+              2,
+              3,
+              7,
+              8
+            ],
+            "mu": 4,
+            "size": 4
+          },
+          {
+            "N": [
+              0,
+              1,
+              2,
+              3,
+              7,
+              8,
+              9,
+              10
+            ],
+            "mu": 4,
+            "size": 8
+          }
+        ]
+      },
+      {
+        "L": 4,
+        "mValidCount": 961,
+        "mValidWithTree": 960,
+        "rawSurvivorCount": 15,
+        "survivors": [
+          {
+            "N": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "mu": 5,
+            "size": 10
+          }
+        ]
+      },
+      {
+        "L": 5,
+        "mValidCount": 1922,
+        "mValidWithTree": 1922,
+        "rawSurvivorCount": 1,
+        "survivors": []
+      }
+    ]
+  }
+]

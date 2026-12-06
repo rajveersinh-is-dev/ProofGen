@@ -8,6 +8,7 @@ import ProofGen.Conjecture84Rad4
 import ProofGen.Conjecture84Rad4Ecc5
 import ProofGen.Conjecture84Ecc2rMinus3
 import ProofGen.Conjecture84Ecc2rMinus4Core
+import ProofGen.Conjecture84Rad5Ecc6LemmaM
 import ProofGen.Conjecture84Rad4Ecc4Core
 import ProofGen.Conjecture84Rad4Ecc4LemmaM
 import ProofGen.Conjecture84Rad4Ecc4CaseA3

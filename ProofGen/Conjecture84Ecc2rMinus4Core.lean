@@ -50,10 +50,14 @@ structure S1Config {α : Type} [Fintype α] [DecidableEq α]
   z : α
   tstar : α
   q : G.Walk z tstar
+  hq_path : q.IsPath
+  hq_len_dist : q.length = G.dist z tstar
   hq_len : q.length = k + 2
   hq_dist : ∀ i, i ≤ q.length → G.dist z (q.getVert i) = i
   x : α
   hx_eq : x = q.getVert (k + 1)
+  hx_adj_succ : G.Adj x (t (k + 1))
+  hx_R_nbrs : ∀ j, k + 1 ≤ j → j ≤ 2 * r - 3 → G.Adj x (t j) → j = k + 1
   P : Finset α
   hP_def : P = (Finset.Icc (k + 1) (2 * r - 3)).image t ∪
     insert x ((Finset.range (k + 1)).image q.getVert)
@@ -976,8 +980,16 @@ theorem ecc_two_mul_rad_sub_four_reduces_to_S1
       · obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp hQ
         rw [Finset.mem_range] at ha
         exact hk_no a (by omega) (t j) ((ht_mem_iff (t j)).mpr ⟨j, by omega, rfl⟩) hadj.symm
-    exact ⟨⟨t, t_zero, t_one, ht_dist, k, hk1, hkr, z, tstar, q, hq_len_k, hq_dist,
-      x, hx_eq_k, P, hP_def, hP_tree, hP_card, htk_not_P, htk_adj_x, htk_adj_succ,
+    have hx_R_nbrs : ∀ j, k + 1 ≤ j → j ≤ 2 * r - 3 → G.Adj x (t j) → j = k + 1 := by
+      intro j hj1 hj2 hadj
+      have htj : t j ∈ (Finset.Icc (k + 1) (2 * r - 3)).image t :=
+        Finset.mem_image.mpr ⟨j, Finset.mem_Icc.mpr ⟨hj1, hj2⟩, rfl⟩
+      have heq := huniq_R (t j) htj hadj
+      have hd2 := ht_dist j (k + 1) hj2 (by omega)
+      rw [heq, SimpleGraph.dist_self] at hd2
+      exact Nat.eq_of_dist_eq_zero hd2.symm
+    exact ⟨⟨t, t_zero, t_one, ht_dist, k, hk1, hkr, z, tstar, q, hq_path, hq_len, hq_len_k, hq_dist,
+      x, hx_eq_k, hx_R, hx_R_nbrs, P, hP_def, hP_tree, hP_card, htk_not_P, htk_adj_x, htk_adj_succ,
       htk_nbrs, hk_no_T0, hQ_no_P⟩⟩
   -- Dispatch on `m`
   have hx_at : ∀ s ∈ I, G.Adj x (t s) := fun s hs => ((hI_mem s).mp hs).2
