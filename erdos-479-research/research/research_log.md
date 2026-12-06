@@ -30,5 +30,29 @@
 - Formalized and compiled `PrimeAdjoining.lean`, `LocalObstructions.lean`, `SpecialCases.lean` (using Mathlib's `Nat.exists_prime_gt_modEq_one`), `StructuralTheorems.lean`, `NegTwoPow.lean`, and `Main.lean`.
 
 ## Cycle 3 — Adversarial Audit, Referee Review & Full Build Verification
-- Launched independent adversarial audit (`tinsel-alpha-free`) and independent referee review (`iceman-free`) on all Lean modules and informal proofs.
-- Pending final axiom audit (`#print axioms`) and full `lake build`.
+- Completed independent adversarial audit (`research` subagent -> **PASS**) and independent referee review (`iceman-free` -> **APPROVED**).
+- Full `lake build` (6516 jobs) and `AxiomAudit.lean` (24 declarations) exited `0` with standard Lean 4 axioms only.
+
+---
+
+## Phase 2 — Structural Breakthrough & Bounded-Support Initiative (2026-12-06)
+
+### Cycle 1 (Phase 2) — Baseline Checkpoint, 2M/10M Scans & OpenCode Discovery
+- Checked out branch `erdos-479-phase2` and created Phase 1 baseline checkpoint commit `310530776baccc7b0ea1cdea7a70c9c8aec53aa1`.
+- Probed all 12 OpenCode models with `stdin=DEVNULL`: confirmed 6 working distinct models (`subq-savant-1.4-free`, `flint-40b-free`, `iceman-free`, `nemotron-3.5-lightning-free`, `seaglass-alpha-free`, `tinsel-alpha-free`) and diagnosed shell-loop/server-contention causes of earlier timeouts.
+- Executed `phase2_bounded_support_and_families.py` ($N \le 10^6$), `phase2_w1_w2_scan.py` ($N \le 2 \times 10^6$), `phase2_deep_scan.py` ($N \le 10^7$, 13.11s), `phase2_experiments.py`, and `phase2_verify_aurifeuillean_and_a3.py` ($k \in [-50, 50] \setminus \{1\}$):
+  - Observed exact Track A1 separation (`k = 2, 4, 16, 256` huge $\omega_o \le 1$ counts vs `k = 8, 32, 64` tiny finite counts; zero violations).
+  - Reached $10^7$-range solutions matching OEIS records (`6611474 = 2 * 211 * 15667 ∈ A(6)` in `A128122`, and `2228071 = 17 * 131063 ∈ A(9)` in `A051447`).
+  - Verified multi-prime strict bypasses (`4 * 23 * 1823 ∈ A(12)` while `2^4 - 12 = 4` admits zero single-prime odd extensions; `2 * 13 * 641 ∈ A(10)`).
+  - Verified `3^m * 19 ∈ A(-1)` ($m \ge 2$), `3^m * 87211 ∈ A(-1)` ($m \ge 3$), and Aurifeuillean `L_l * R_l = 2^(2l) + 1` ($l \ge 7$ prime).
+
+### Cycle 2 (Phase 2) — New Phase 2 Theorems & Lean 4 Formalization
+- Formalized and compiled three new Lean 4 modules in `ProofGen/Erdos479/`:
+  - `BoundedSupport.lean`: `A_le_one_infinite_iff` (complete $\omega_o(n) \le 1$ iff across all `k : ℤ`), `mem_A_neg_one_omegaO_le_one_iff`, `two_pow_two_pow_mul_prime_mem_A`, `A_neg_one_omegaO_eq_infinite` ($\forall r \ge 1$), `A_two_omegaO_eq_two_infinite` (elementary Aurifeuillean), `A_two_pow_mul_odd_prime_pow_omegaO_eq_two`, `finite_mem_A_of_primeFactors_sdiff_card_le_one`, and `two_primes_gt_of_infinite_subset_A`.
+  - `MultiPrime.lean`: `adjoin_coprime_iff`, `adjoin_squarefree_finset_iff`, `bypass_ten_witness`, and `bypass_twelve_witness`.
+  - `Recurrences.lean`: `ngai_lam_wong_step` and boundary-corrected `alekseyev_map_mem_A` (fixing the `c = 1, r ≥ 1` gap).
+- Expanded `Main.lean`, `ProofGen.lean`, and `AxiomAudit.lean` to 40 audited theorems (`lake build` 6522 jobs, exit `0`, `[propext, Classical.choice, Quot.sound]` only).
+- Audited OpenCode `nemotron-3.5-lightning-free` outputs (`wave1b_agent5`, `wave2_literature_novelty`): caught and corrected the CRT extra-prime leakage in naive $H_{479}$ §3.2, and verified `oeis_2n_mod_n.txt` confirms OEIS already recorded `167716 ∈ A(12)`, `6611474 ∈ A(6)`, `16666 ∈ A(10)`, and `2228071 ∈ A(9)` (while Phase 2 contributes the formal Lean proofs of the strict single-prime bypass property).
+
+### Cycle 3 (Phase 2) — Independent Adversarial & Referee Reviews
+- Dispatched independent Phase 2 Adversarial Auditor and Phase 2 Independent Mathematical Referee subagents (`research`). Pending final report integration and post-final-edit verification.

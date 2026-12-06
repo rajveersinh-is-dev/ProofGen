@@ -1,4 +1,4 @@
-# ProofGen — Formal Verification Mega-Repository
+# ProofGen — Multi-Problem Formal Verification Mega-Repository
 
 **ProofGen** is a multi-problem Lean 4 + Mathlib4 formal verification repository configured with strict zero-`sorry`, zero-custom-axiom verification rules ([AGENTS.md](./AGENTS.md)) and the `proofgen-verifier` workspace plugin ([.agents/plugins/proofgen-verifier](./.agents/plugins/proofgen-verifier)).
 
@@ -14,7 +14,7 @@ Every theorem in `ProofGen` is required to:
 |---|---|---|---|
 | **WOWII Conjecture 84** | `ProofGen.Conjecture84` ([Conjecture84Main.lean](./ProofGen/Conjecture84Main.lean)) | All $\delta(G) \ge 2$, $\mathrm{rad}(G) \le 4$, $2\cdot\mathrm{rad}(G)-1 \le \mathrm{diam}(G)$, trees `G.IsTree`, leaf-neighbor $\mathrm{ecc}(v) \ge 2\cdot\mathrm{rad}(G) - 3$, and general $\mathrm{ecc}(v) = 2r - 4$ reduction to `S1Config` | Non-tree $\delta(G) = 1$, $\mathrm{rad}(G) \ge 5$, $\mathrm{rad}(G)+1 \le \mathrm{diam}(G) \le 2\cdot\mathrm{rad}(G)-2$, all leaf neighbors $\mathrm{ecc}(v) \le 2\cdot\mathrm{rad}(G)-4$ |
 | **WOWII Conjecture 199** | `ProofGen.Conjecture199` ([Conjecture199.lean](./ProofGen/Conjecture199.lean)) | $\mathrm{tree}(G) \le 3$ (`conjecture199_of_tree_le_three`), $\kappa(G) \le 1$ (`conjecture199_of_kappa_le_one`), $\alpha(G) \le 2$ (`hamPath_of_alpha_le_two`) | $\kappa(G) \ge 2$ and $\mathrm{tree}(G) \ge 4$ |
-| **Erdős Problem 479** | `ProofGen.Erdos479` ([Main.lean](./ProofGen/Erdos479/Main.lean)) | Infinitude for $k \in \{0, -1, 2^i, -2^i : i \ge 1\}$ (`erdos_479_known_infinite`), universal non-triviality $\forall k \neq 1, \exists n > 1 \in A(k)$ (`erdos_479_non_trivial`), prime-adjoining (`adjoin_prime_of_dvd`), global valuation & finite-prime-support barrier (`erdos_479_finite_support_barrier`), fixed-cofactor barrier (`erdos_479_fixed_cofactor_barrier`) | Infinitude for fixed $k \notin \{0, -1, 2^i, -2^i : i \ge 1\}$ (e.g. $k = 3, -3, 5, 6$) |
+| **Erdős Problem 479** | `ProofGen.Erdos479` ([Main.lean](./ProofGen/Erdos479/Main.lean)) | Exact `479.lean` binder equivalence, infinitude for $k \in \{0, -1, 2^i, -2^i : i \ge 1\}$ (`erdos_479_known_infinite`), universal non-triviality (`erdos_479_non_trivial`), complete $\omega_o(n) \le 1$ classification (`erdos_479_bounded_one_odd_prime_iff`), arbitrary-$r$ $\omega_o(n) = r$ for $k=-1$, elementary Aurifeuillean $\omega_o(n) = 2$ for $k=2$, two-prime growth barrier (`erdos_479_two_prime_growth_barrier`), multi-prime adjoining (`MultiPrime.lean`), and recurrences (`Recurrences.lean`) | Infinitude for fixed $k \notin \{0, -1, 2^i, -2^i : i \ge 1\}$ (e.g. $k = 3, -3, 5, 6$) |
 
 Problem discovery and scoring notes are tracked in [PROBLEM_SCORING.md](./PROBLEM_SCORING.md).
 
@@ -67,3 +67,14 @@ ProofGen/
 
 ### WOWII Conjecture 199 (`ProofGen.Conjecture199`)
 - [Conjecture199.lean](./ProofGen/Conjecture199.lean): `alpha_le_two_of_tree_le_three`, `hamPath_of_alpha_le_two`, `conjecture199_of_tree_le_three`, and `conjecture199_of_kappa_le_one`.
+
+### Erdős Problem 479 (`ProofGen.Erdos479`)
+- [Statement.lean](./ProofGen/Erdos479/Statement.lean): Exact `479.lean` binder equivalence (`erdos479Statement_iff`), `zero_not_mem_solutionSet`, `solutionSet_eq_A`, and `mem_A_one_iff`.
+- [PrimeAdjoining.lean](./ProofGen/Erdos479/PrimeAdjoining.lean): `adjoin_coprime_of_dvd`, `adjoin_prime_of_dvd`, and `pow_modEq_self_of_orderOf_dvd`.
+- [LocalObstructions.lean](./ProofGen/Erdos479/LocalObstructions.lean): Parity/valuation obstructions, `witness_4700063497_mem_A_three`, and `exists_gt_one_mem_A`.
+- [SpecialCases.lean](./ProofGen/Erdos479/SpecialCases.lean) & [NegTwoPow.lean](./ProofGen/Erdos479/NegTwoPow.lean): Complete proofs for $k = 0, -1, 2^i, -2^i$ ($i \ge 1$).
+- [StructuralTheorems.lean](./ProofGen/Erdos479/StructuralTheorems.lean): `odd_prime_pow_dvd_k_pow_pred_sub_one`, `finite_mem_A_of_primeFactors_subset`, and `finite_fixed_cofactor_prime_of_not_two_pow`.
+- [BoundedSupport.lean](./ProofGen/Erdos479/BoundedSupport.lean): `A_le_one_infinite_iff`, `mem_A_neg_one_omegaO_le_one_iff`, `A_neg_one_omegaO_eq_infinite`, elementary Aurifeuillean `A_two_omegaO_eq_two_infinite`, `A_two_pow_mul_odd_prime_pow_omegaO_eq_two`, `finite_mem_A_of_primeFactors_sdiff_card_le_one`, and `two_primes_gt_of_infinite_subset_A`.
+- [MultiPrime.lean](./ProofGen/Erdos479/MultiPrime.lean): `adjoin_coprime_iff`, `adjoin_squarefree_finset_iff`, `bypass_ten_witness`, and `bypass_twelve_witness`.
+- [Recurrences.lean](./ProofGen/Erdos479/Recurrences.lean): `ngai_lam_wong_step` ($k = -2$ coupled step) and boundary-exact `alekseyev_map_mem_A`.
+- [Main.lean](./ProofGen/Erdos479/Main.lean): Top-level unified entrypoints.

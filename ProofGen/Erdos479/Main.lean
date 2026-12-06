@@ -6,6 +6,9 @@ public import ProofGen.Erdos479.LocalObstructions
 public import ProofGen.Erdos479.SpecialCases
 public import ProofGen.Erdos479.NegTwoPow
 public import ProofGen.Erdos479.StructuralTheorems
+public import ProofGen.Erdos479.BoundedSupport
+public import ProofGen.Erdos479.MultiPrime
+public import ProofGen.Erdos479.Recurrences
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -19,8 +22,13 @@ This module collects all machine-verified theorems for Erdős Problem 479:
    have all prime factors in any fixed finite set `S`.
 4. `erdos_479_fixed_cofactor_barrier`: For `k` not a power of `2`, any fixed cofactor `M`
    yields only finitely many primes `p ∤ M` with `M * p ∈ A k`.
-5. `adjoin_prime_of_dvd` (in `PrimeAdjoining.lean`): General prime-adjoining theorem
-   without assuming `gcd(k, n) = 1`.
+5. `adjoin_prime_of_dvd` (`PrimeAdjoining.lean`) & `adjoin_squarefree_finset_iff`
+   (`MultiPrime.lean`): General single-prime and multi-prime adjoining theorems.
+6. `A_le_one_infinite_iff`, `two_primes_gt_of_infinite_subset_A` (`BoundedSupport.lean`):
+   Complete one-odd-prime classification (`k ∈ {0, -1} ∪ {2^(2^a)}`) and two-prime growth
+   barrier for `k ∉ {0, -1} ∪ {2^i : i ≥ 1}`.
+7. `ngai_lam_wong_step`, `alekseyev_map_mem_A` (`Recurrences.lean`):
+   Coupled invariant step for `k = -2` and boundary-exact Alekseyev shift identity.
 -/
 
 @[expose] public section
@@ -57,5 +65,20 @@ theorem erdos_479_fixed_cofactor_barrier {k : ℤ}
     (hk : ∀ i : ℕ, k ≠ (2 : ℤ) ^ i) {M : ℕ} (hM : 0 < M) :
     { p : ℕ | p.Prime ∧ ¬ p ∣ M ∧ M * p ∈ A k }.Finite :=
   finite_fixed_cofactor_prime_of_not_two_pow hk hM
+
+/-- Complete Phase 2 Track A1 classification: `A(k)` contains infinitely many elements
+with at most one odd prime factor iff `k ∈ {0, -1} ∪ {2^(2^a) : a ≥ 0}`. -/
+theorem erdos_479_bounded_one_odd_prime_iff (k : ℤ) :
+    (A k ∩ { n : ℕ | omegaO n ≤ 1 }).Infinite ↔
+      k = 0 ∨ k = -1 ∨ ∃ a : ℕ, k = (2 : ℤ) ^ (2 ^ a) :=
+  A_le_one_infinite_iff k
+
+/-- Every `k ∉ {0, -1} ∪ {2^i : i ≥ 1}` has unbounded second-largest prime factor on every
+infinite subset of `A k`. -/
+theorem erdos_479_two_prime_growth_barrier {k : ℤ}
+    (hk0 : k ≠ 0) (hkm1 : k ≠ -1) (hk2pow : ∀ i : ℕ, 1 ≤ i → k ≠ (2 : ℤ) ^ i)
+    {T : Set ℕ} (hTA : T ⊆ A k) (hTinf : T.Infinite) (B : ℕ) :
+    ∃ n ∈ T, ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p ≠ q ∧ B < p ∧ B < q ∧ p ∣ n ∧ q ∣ n :=
+  two_primes_gt_of_infinite_subset_A hk0 hkm1 hk2pow hTA hTinf B
 
 end ProofGen.Erdos479

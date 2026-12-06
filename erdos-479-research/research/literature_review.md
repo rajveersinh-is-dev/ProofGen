@@ -70,16 +70,29 @@
 
 ### 2.7 Other Related Identities
 - **Max Alekseyev (OEIS Wiki `2^n mod n`, 2016–2017):**
-  If $n \in A(c)$, then $m = 2^r(2^n - 1)$ satisfies $2^m \equiv 2^{2^r(c-1)} \pmod m$ for any $r \ge 0$.
+  If $n \in A(c)$, then $m = 2^r(2^n - 1)$ satisfies $2^m \equiv 2^{2^r(c-1)} \pmod m$ for $c \ge 2$ (or $c = 1, r = 0$).
   - **Relevance:** Maps $A(c)$ into $A(2^{2^r(c-1)})$ — shifts the target residue $c$ exponentially rather than keeping $k$ fixed (except $c = 2, r = 0$, which fixes $2$).
+  - **Phase 2 Boundary Audit:** For $c = 1, r \ge 1$, the map fails because $n = 1 \in A(1)$ yields $m = 2^r$, yet $2^r \nmid 2^{2^r} - 1$. Formalized with the exact guard $2 \le c \vee r = 0$ in `alekseyev_map_mem_A` (`Recurrences.lean`).
+
+### 2.8 Two-Prime Base-2 Pseudoprimes ($k = 2$, $\omega_o(n) = 2$)
+- **Classical Results (N. G. W. H. Beeger, *Amer. Math. Monthly*, 1951; A. Schinzel, *Bull. Acad. Polon. Sci.*, 1962; A. Rotkiewicz):**
+  It is a classical result that there are infinitely many base-2 Fermat pseudoprimes $n = pq$ with two distinct odd prime factors (including via Aurifeuillean factorizations of $2^{4m+2} + 1$).
+- **Phase 2 Lean 4 Realization (`A_two_omegaO_eq_two_infinite`):** Gives a completely self-contained elementary proof via $2^{2\ell} + 1 = L_\ell R_\ell$ for primes $\ell \ge 7$, avoiding Bang/Zsigmondy or Dirichlet by proving $25 \nmid 2^{2\ell} + 1$ directly via $4^{10} \equiv 1 \pmod{25}$.
 
 ---
 
-## 3. Summary of Open State Before Our Research
+## 3. Summary of Open State & Phase 2 Attribution Separation
 
 As of December 2025 (Quanyu Tang's survey and `erdosproblems.com/479`):
 - **Known infinite $A(k)$:** $k \in \{0, -1, 2^i, -2^i : i \ge 1\}$ (note $-2$ is $i = 1$ in $-2^i$).
-- **Open for ALL other fixed $k \in \mathbb{Z} \setminus \{1\}$**, including:
-  - $k = 3$ (smallest known element: $4700063497$), $k = 5, 6, 7, 9, 10, 11, 12, \dots$
-  - $k = -3, -4, -5, -6, -7, -9, \dots$
-- Even non-emptiness ($A(k) \neq \{1\}$) is unknown in general for arbitrary $k$ (for instance, it is unknown if $A(k) \supsetneq \{1\}$ for every $k \neq 1$, though small values have computed elements).
+- **Open for ALL other fixed $k \in \mathbb{Z} \setminus \{1\}$**, including $k = 3, -3, 5, 6, -6, 7, 9, 10, 12, \dots$.
+
+### Phase 2 Attribution Audit
+- **Prior Literature (Explicitly Credited):**
+  - Erdős–Graham (1980), Novák numbers & Kalmynin (2018), *Math. Excalibur* Vol. 14 No. 2 Problem 323 ($k = -2$), Quanyu Tang (Dec 2025, $k = 2^i$), `mnn31/erdos-lean` ($k = -2^i$), Beeger–Schinzel–Rotkiewicz (infinitely many 2-prime base-2 pseudoprimes), and Max Alekseyev / OEIS Wiki (`oeis_2n_mod_n.txt`, recording `A(1) = {1}`, `4700063497 ∈ A(3)`, the shift identity, and sequences `A128122` (`6611474 ∈ A(6)`), `A051447` (`2228071 ∈ A(9)`), `A128123` (`16666 ∈ A(10)`), `A128124` (`167716 ∈ A(12)`)).
+- **Established / Unified / Formalized in This Project:**
+  - Universal non-triviality ($\forall k \neq 1, \exists n > 1 \in A(k)$) formalized in `LocalObstructions.lean`.
+  - Complete one-odd-prime iff classification (`A_le_one_infinite_iff`) and `A_{\le 1}(-1) = \{3^m\}` (`mem_A_neg_one_omegaO_le_one_iff`).
+  - Parameterized arbitrary-$\omega_o$ infinitude (`A_neg_one_omegaO_eq_infinite` for all $r \ge 1$) and `A_{=2}(2^{2^s p^e})` (`A_two_pow_mul_odd_prime_pow_omegaO_eq_two`).
+  - Finite-support-plus-one-prime-power & two-prime-growth barriers (`finite_mem_A_of_primeFactors_sdiff_card_le_one`, `two_primes_gt_of_infinite_subset_A`).
+  - Exact multi-prime adjoining iff (`adjoin_squarefree_finset_iff`) & formal Lean proofs that the OEIS witnesses `16666 ∈ A(10)` and `167716 ∈ A(12)` strictly bypass single-prime dead ends (`bypass_ten_witness`, `bypass_twelve_witness`).

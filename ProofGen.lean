@@ -35,6 +35,9 @@ import ProofGen.Erdos479.LocalObstructions
 import ProofGen.Erdos479.SpecialCases
 import ProofGen.Erdos479.NegTwoPow
 import ProofGen.Erdos479.StructuralTheorems
+import ProofGen.Erdos479.BoundedSupport
+import ProofGen.Erdos479.MultiPrime
+import ProofGen.Erdos479.Recurrences
 import ProofGen.Erdos479.Main
 
 /-!
