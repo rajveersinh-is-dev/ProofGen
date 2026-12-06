@@ -532,11 +532,14 @@ private lemma not_dvd_25_two_pow_two_mul_add_one {l : ℕ} (hl : l.Prime) (hl7 :
   have hl5 : l = 5 := (Nat.prime_dvd_prime_iff_eq Nat.prime_five hl).mp h5dvd |>.symm
   omega
 
-/-- Track A2 (`k = 2`): Infinitely many 2-odd-prime pseudoprimes `{n ∈ A 2 | omegaO n = 2}`,
-proved elementarily via Aurifeuillean factorization `2^(2l) + 1 = L * R` for primes `l ≥ 7`. -/
-theorem A_two_omegaO_eq_two_infinite :
-    (A 2 ∩ { n : ℕ | omegaO n = 2 }).Infinite := by
-  refine Set.infinite_of_forall_exists_gt fun M => ?_
+/-- Reusable Aurifeuillean prime-pair generator from `2^(2l) + 1 = L * R`:
+for every `M : ℕ`, there exist a prime `l ≥ 7` and distinct odd primes `p, q > M`
+with `orderOf (2 : ZMod p) = 4 * l`, `orderOf (2 : ZMod q) = 4 * l`,
+`4 * l ∣ p - 1`, and `4 * l ∣ q - 1`. -/
+lemma exists_aurifeuillean_primes_gt (M : ℕ) :
+    ∃ l p q : ℕ, l.Prime ∧ 7 ≤ l ∧ p.Prime ∧ q.Prime ∧ p ≠ q ∧ p ≠ 2 ∧ q ≠ 2 ∧
+      orderOf (2 : ZMod p) = 4 * l ∧ orderOf (2 : ZMod q) = 4 * l ∧
+      4 * l ∣ p - 1 ∧ 4 * l ∣ q - 1 ∧ M < p ∧ M < q := by
   obtain ⟨l, hlM, hl⟩ := Nat.exists_infinite_primes (max M 7)
   have hl7 : 7 ≤ l := (le_max_right M 7).trans hlM
   have hl_odd : l % 2 = 1 := by
@@ -724,6 +727,15 @@ theorem A_two_omegaO_eq_two_infinite :
   have hq_dvd_pow : q ∣ 2 ^ (2 * l) + 1 := hLR ▸ hqR.trans (dvd_mul_left R L)
   obtain ⟨hp2, hp_ord, hp_p1, hMp⟩ := ord_eq_4l p hp hp5 hp_dvd_pow
   obtain ⟨hq2, hq_ord, hq_p1, hMq⟩ := ord_eq_4l q hq hq5 hq_dvd_pow
+  exact ⟨l, p, q, hl, hl7, hp, hq, hpq, hp2, hq2, hp_ord, hq_ord, hp_p1, hq_p1, hMp, hMq⟩
+
+/-- Track A2 (`k = 2`): Infinitely many 2-odd-prime pseudoprimes `{n ∈ A 2 | omegaO n = 2}`,
+proved elementarily via Aurifeuillean factorization `2^(2l) + 1 = L * R` for primes `l ≥ 7`. -/
+theorem A_two_omegaO_eq_two_infinite :
+    (A 2 ∩ { n : ℕ | omegaO n = 2 }).Infinite := by
+  refine Set.infinite_of_forall_exists_gt fun M => ?_
+  obtain ⟨l, p, q, _, _, hp, hq, hpq, hp2, hq2, hp_ord, hq_ord, hp_p1, hq_p1, hMp, _⟩ :=
+    exists_aurifeuillean_primes_gt M
   have hmod_step : ∀ u v : ℕ, u.Prime → v.Prime → orderOf (2 : ZMod u) = 4 * l →
       4 * l ∣ v - 1 → (u : ℤ) ∣ (2 : ℤ) ^ (u * v) - 2 := by
     intro u v hu hv hu_ord hv_p1

@@ -38,6 +38,10 @@ import ProofGen.Erdos479.StructuralTheorems
 import ProofGen.Erdos479.BoundedSupport
 import ProofGen.Erdos479.MultiPrime
 import ProofGen.Erdos479.Recurrences
+import ProofGen.Erdos479.TwoPrimeStructure
+import ProofGen.Erdos479.MultiPrimeExtensions
+import ProofGen.Erdos479.StructuralBarriers
+import ProofGen.Erdos479.ClosingReductions
 import ProofGen.Erdos479.Main
 
 /-!

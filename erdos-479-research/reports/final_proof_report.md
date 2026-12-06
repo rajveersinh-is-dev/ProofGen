@@ -1,62 +1,49 @@
-# Final Research Report — Erdős Problem 479 (Phase 1 & Phase 2)
+# Final Research Report — Erdős Problem 479 (Phases 1, 2 & 3)
 
-**Overall Status:** `PARTIAL RESULTS` (The full conjecture remains **OPEN** for $k \notin \{0, -1, 2^i, -2^i : i \ge 1\}$).
+**Overall Status:** `PARTIAL RESULTS` (The full conjecture remains **`OPEN`** for $k \in K_{\mathrm{remaining}} = \mathbb{Z} \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$).
 
 ---
 
 ## 1. Executive Summary
 
-We executed a two-phase autonomous mathematical research, computational, and Lean 4 formal verification program on **Erdős Problem 479** ($\forall k \in \mathbb{Z},\ k \neq 1 \implies A(k) = \{n \ge 1 : n \mid 2^n - k\}$ is infinite).
+We executed **Phase 3 — Operation Erdős Closure** across three recursive discovery cycles on isolated branch `erdos-479-phase3` (extending the verified Phase 1 & Phase 2 baseline on `erdos-479-phase2`).
 
-In accordance with strict mathematical integrity:
-- We **do not** claim a proof of the full conjecture. Every constructive avenue tested for generic $k \notin \{0, -1, 2^i, -2^i : i \ge 1\}$ encounters genuine unproved obstructions (single-prime dead ends like $n = 4 \in A(12)$, the two-prime-growth barrier $P_2^+(n) \to \infty$, non-binomial prime-divisor distribution in $2^n - k$, and discrete-log compatibility across multiplicative orders).
-- We **did** establish, independently verify, and machine-verify in Lean 4 + Mathlib (`v4.36.0`) **40 audited declarations** across **10 modules** in `ProofGen.Erdos479`, expanding Phase 1's known families, non-triviality, and finite-support/fixed-cofactor barriers with complete Phase 2 classifications for bounded odd-prime support ($\omega_o(n) \le 1$), arbitrary-$r$ ($\omega_o(n) = r$ for $k=-1$), elementary Aurifeuillean 2-prime base-2 pseudoprimes ($k = 2$), two-prime growth ($P_2^+(n) \to \infty$), multi-prime bypass equivalences, and coupled recurrence formalizations.
+In strict adherence to the Anti-Cheating Protocol and formal verification rules:
+- We **do not** claim closure of Erdős Problem 479. Every constructive, algebraic, cyclotomic, Carmichael, and recurrence avenue investigated for generic $k \in K_{\mathrm{remaining}}$ hits genuine obstructions—which we isolated (and formalized in Lean 4 for all finite-support, order-aligned, linear-bridge, fixed-exponent-pool, and 2-adic/gcd-order barriers, alongside committed informal proofs in `research/phase3/informal_obstructions.md`)—leaving the coupled multi-prime / two-prime discrete-log existence problem ($\mathcal{H}_{\mathrm{adjoin}}(k) \vee \mathcal{H}_{\mathrm{pair}}(k)$) genuinely open.
+- We **did** expand the Lean 4 + Mathlib (`v4.36.0`) formalization from **40** to **59 audited declarations** across **14 modules** in `ProofGen.Erdos479` (with `lake build` completing **6534 jobs** at exit `0`, zero `sorry`, and standard foundational axioms only).
 
 ---
 
-## 2. Formalized & Verified Theorems (`ProofGen.Erdos479`)
+## 2. Phase 3 Formalized Theorems (`ProofGen.Erdos479`)
 
-| Module | Key Verified Declarations | Mathematical Content | Axioms |
+| Module | New Phase 3 Declarations | Mathematical Content | Axioms |
 |---|---|---|---|
-| `Statement.lean` | `erdos479Statement_iff`, `zero_not_mem_solutionSet`, `solutionSet_eq_A`, `mem_A_one_iff` | Exact `479.lean` binder syntax $\iff \forall k \neq 1, (\text{solutionSet } k).\text{Infinite}$; $0 \notin A(k)$; $A(1) = \{1\}$ | `propext` / `Quot.sound` / `Classical.choice` |
-| `PrimeAdjoining.lean` | `adjoin_coprime_of_dvd`, `adjoin_prime_of_dvd`, `pow_modEq_self_of_orderOf_dvd` | Coprime/prime-adjoining without $\gcd(k, n) = 1$ | Standard |
-| `LocalObstructions.lean` | `exists_gt_one_mem_A`, `witness_4700063497_mem_A_three`, `odd_of_mem_A_of_odd`, `two_pow_dvd_k_of_mem_A`, `not_dvd_of_mem_A_of_odd_prime_dvd_k` | $\forall k \neq 1, \exists n > 1 \in A(k)$ ($4700063497 = 19 \cdot 47 \cdot 5263229$); parity & $p$-adic obstructions | Standard |
-| `SpecialCases.lean` & `NegTwoPow.lean` | `erdos_479_zero`, `erdos_479_two`, `erdos_479_neg_one`, `erdos_479_two_pow`, `erdos_479_neg_two_pow` | Complete infinitude for $k = 0, -1, 2^i, -2^i$ ($i \ge 1$) via `Nat.exists_prime_gt_modEq_one` and base-2 Bang's theorem | Standard |
-| `StructuralTheorems.lean` | `odd_prime_pow_dvd_k_pow_pred_sub_one`, `finite_mem_A_of_primeFactors_subset`, `finite_fixed_cofactor_prime_of_not_two_pow` | Odd $p^a \mid n \implies p^a \mid k^{p-1}-1$; finite-prime-set barrier; fixed-cofactor $Mp$ barrier ($k \neq 2^i$) | Standard |
-| `BoundedSupport.lean` *(Phase 2)* | `A_le_one_infinite_iff`, `mem_A_neg_one_omegaO_le_one_iff`, `A_neg_one_omegaO_eq_infinite`, `A_two_omegaO_eq_two_infinite`, `A_two_pow_mul_odd_prime_pow_omegaO_eq_two`, `finite_mem_A_of_primeFactors_sdiff_card_le_one`, `two_primes_gt_of_infinite_subset_A` | Complete $\omega_o(n) \le 1$ iff ($k \in \{0, -1\} \cup \{2^{2^a}\}$); $A_{\le 1}(-1) = \{3^m\}$; arbitrary-$r$ for $k=-1$; elementary Aurifeuillean $\omega_o=2$ for $k=2$; $\omega_o=2$ for $k = 2^{2^s p^e}$; one-prime-outside-$S$ finiteness & $P_2^+(n) \to \infty$ | Standard |
-| `MultiPrime.lean` *(Phase 2)* | `adjoin_coprime_iff`, `adjoin_squarefree_finset_iff`, `bypass_ten_witness`, `bypass_twelve_witness` | Exact multi-prime adjoining equivalences & strict bypass of single-prime dead ends (`4 * 23 * 1823 ∈ A 12`) | Standard |
-| `Recurrences.lean` *(Phase 2)* | `ngai_lam_wong_step`, `alekseyev_map_mem_A` | Ngai–Lam–Wong coupled invariant step ($k=-2$) & boundary-corrected Alekseyev shift ($2 \le c \vee r = 0$) | Standard |
-| `Main.lean` | `erdos_479_known_infinite`, `erdos_479_non_trivial`, `erdos_479_finite_support_barrier`, `erdos_479_fixed_cofactor_barrier`, `erdos_479_bounded_one_odd_prime_iff`, `erdos_479_two_prime_growth_barrier` | Unified top-level entrypoints | Standard |
+| `BoundedSupport.lean` *(refactored)* | `exists_aurifeuillean_primes_gt` | Shared Aurifeuillean prime-pair generator ($\operatorname{ord}_p(2)=\operatorname{ord}_q(2)=4\ell$) | Standard |
+| `TwoPrimeStructure.lean` *(Phase 3)* | `A_two_pow_two_pow_omegaO_eq_two`, `finite_fixed_cofactor_prime_ne_two_pow_exp`, `peel_aligned_prime_dvd_two_pow_sub`, `finite_mem_A_of_order_aligned_outside_support`, `finite_mem_A_of_equal_order_outside_support`, `finite_two_pow_equal_order_odd_primes` | $A_{=2}(2^{2^s})$ infinite for all $s \ge 0$; generalized $2^M \neq k$ fixed-cofactor finiteness; Carmichael/order-aligned & equal-order outside-support finiteness barriers; contrast with $k = 2^i$ ($i \neq 2^s$) | Standard |
+| `MultiPrimeExtensions.lean` *(Phase 3)* | `odd_prime_pow_dvd_two_pow_mul_sub_iff`, `adjoin_composite_odd_iff`, `pow_modEq_self_mem_A_iff_orderOf`, `unbounded_orderOf_k_mod_oddPart_of_infinite`, `H_adjoin_implies_infinite` | Exact prime-power & composite odd adjoining iff; $k^Q \equiv k \pmod n \iff \operatorname{ord}_{\operatorname{oddPart}(n)}(k) \mid Q - 1$; unboundedness of $\operatorname{ord}_{\operatorname{oddPart}(n)}(k)$ on infinite subsets; $\mathcal{H}_{\mathrm{adjoin}}(k) \implies$ infinitude | Standard |
+| `StructuralBarriers.lean` *(Phase 3)* | `two_adic_descent_neg_two_pow_empty`, `gcd_orderOf_dvd_of_mem_A_two_pow`, `gcd_orderOf_dvd_of_mem_A_neg_two_pow`, `finite_mem_A_of_linear_order_dvd`, `finite_mem_A_of_bounded_order_exponent` | No $2^a p^b q^c \in A(-2^{2^a})$; $\gcd(\operatorname{ord}_p(2), \operatorname{ord}_q(2))$ bounds for $A_{=2}(\pm 2^i)$; no linear bridge $\operatorname{ord}_{\operatorname{oddPart}(n)}(2) \mid A n + B$ on $K_{\mathrm{remaining}}$; fixed-$L$ prime-pool collapse | Standard |
+| `ClosingReductions.lean` *(Phase 3)* | `adjoin_two_primes_iff`, `H_pair_implies_infinite`, `erdos_479_reduced_to_remaining` | Exact two-prime adjoining iff; $\mathcal{H}_{\mathrm{pair}}(k) \implies$ infinitude; full reduction of `Erdos479Statement` to $\mathcal{H}_{\mathrm{adjoin}}(k) \vee \mathcal{H}_{\mathrm{pair}}(k)$ on $K_{\mathrm{remaining}}$ | Standard |
 
 ---
 
-## 3. Literature & Attribution Audit
+## 3. Exact Mathematical Conclusions (Exhausted Avenues vs. Remaining Gap)
 
-- **Erdős & Graham (1980):** Problem posed by Graham (*Old and New Problems and Results in Combinatorial Number Theory*, p. 96).
-- **Novák numbers ($k = -1$):** $n = 3^m$ elementary LTE/induction; quantitative bounds in Kalmynin (*Sb. Math.* 2018, arXiv:1611.00417).
-- **$k = -2$:** Chung Ping Ngai, Lam Cho Ho, Wong Ka Fai (*Math. Excalibur* 14(2), 2009, Problem 323) via coupled invariant (`ngai_lam_wong_step`).
-- **$k = 2^i$ ($i \ge 1$):** Quanyu Tang (Dec 2025 note) via $n = ip$ and Dirichlet's theorem; `SpecialCases.lean` simplifies this via `Nat.exists_prime_gt_modEq_one`.
-- **$k = -2^i$ ($i \ge 1$):** Formalized by `mnn31/erdos-lean` via base-2 Bang's theorem; adapted to `ProofGen` (`v4.36.0`) in `NegTwoPow.lean`.
-- **$k = 2$, 2-prime base-2 pseudoprimes:** Beeger (1951), Schinzel (1962), Rotkiewicz; realized elementarily in `A_two_omegaO_eq_two_infinite`.
-- **OEIS Wiki (`oeis_2n_mod_n.txt`, Max Alekseyev):** Supplies `A(1) = {1}`, `4700063497 ∈ A(3)`, the shift identity, and sequences containing `6611474 ∈ A(6)` (`A128122`), `2228071 ∈ A(9)` (`A051447`), `16666 ∈ A(10)` (`A128123`), and `167716 ∈ A(12)` (`A128124`). Phase 2 adds the complete structural formalizations and strict bypass proofs.
+1. **Exhausted / Obstructed Routes on $K_{\mathrm{remaining}}$:**
+   - **Fixed-support & single-outside-prime:** Proved finite (`StructuralTheorems.lean`, `BoundedSupport.lean`).
+   - **Carmichael / AGP order-aligned constructions & equal-order tuples:** Proved finite (`finite_mem_A_of_order_aligned_outside_support`, `finite_mem_A_of_equal_order_outside_support`).
+   - **Fixed-exponent prime pools (any residue $R \bmod L$):** Proved finite (`finite_mem_A_of_bounded_order_exponent`).
+   - **Linear cyclotomic period bridges & NLW-style shifts:** Proved finite (`finite_mem_A_of_linear_order_dvd`) and obstructed by $\operatorname{ord}_{2^{n-a}-u}(2) = \Omega(n^2/\log|u|)$.
+   - **Capelli polynomial factors & exponential-factor shifts $M(2^u - \varepsilon)$:** Formalized in [informal_obstructions.md](../research/phase3/informal_obstructions.md) and verified not to produce infinite families in $A(k)$ for $k \in K_{\mathrm{remaining}}$.
+   - **GRH + Artin's conjecture (methodological gap):** Individual prime order density provides no known mechanism for simultaneous discrete-log compatibility across prime factors of $2^n - k$ without shifted-exponential equidistribution.
+2. **Sharp Open Bottleneck:** Unconditionally producing either infinitely many coprime multi-prime adjoining jumps ($\mathcal{H}_{\mathrm{adjoin}}(k)$) or unbounded non-aligned coupled prime pairs ($\mathcal{H}_{\mathrm{pair}}(k)$) for $k \in K_{\mathrm{remaining}}$.
 
 ---
 
-## 4. Reproducibility Guide
+## 4. Reproducibility
 
-1. **Lean 4 Verification** (from repo root `ProofGen`):
-   ```powershell
-   $env:PATH = "$env:USERPROFILE\.elan\bin;$env:PATH"
-   lake build
-   lake env lean erdos-479-research/formal/AxiomAudit.lean
-   ```
-2. **Phase 1 & Phase 2 Computational Scripts**:
-   ```powershell
-   python erdos-479-research/research/computations/scripts/baseline_scan.py
-   python erdos-479-research/research/computations/scripts/explore_patterns.py
-   python erdos-479-research/research/computations/phase2_scripts/phase2_bounded_support_and_families.py
-   python erdos-479-research/research/computations/phase2_scripts/phase2_w1_w2_scan.py
-   python erdos-479-research/research/computations/phase2_scripts/phase2_deep_scan.py
-   python erdos-479-research/research/computations/phase2_scripts/phase2_experiments.py
-   python erdos-479-research/research/computations/phase2_scripts/phase2_verify_aurifeuillean_and_a3.py
-   ```
+```powershell
+lake build
+lake env lean erdos-479-research/formal/AxiomAudit.lean
+python erdos-479-research/research/computations/phase3_scripts/phase3_cycle1_probes.py
+python erdos-479-research/research/computations/phase3_scripts/phase3_cycle2_probes.py
+```

@@ -1,21 +1,20 @@
-# Open Questions and Exact Mathematical Bottlenecks — Erdős Problem 479
+# Open Questions and Exact Mathematical Bottlenecks — Erdős Problem 479 (Phase 3)
 
 ## 1. Primary Open Problem
-- **Erdős Problem 479 (`C-001`):** Prove or disprove that $A(k) = \{n \ge 1 : n \mid 2^n - k\}$ is infinite for every fixed integer $k \notin \{0, -1, 2^i, -2^i : i \ge 1\} \cup \{1\}$.
-- Representative open cases in $[1, 10^7]$ (`phase2_results/deep_scan_10m.json`):
-  - $k = 3$: only $\{1\}$ below $10^7$ (smallest known $n > 1$ is $4700063497 = 19 \cdot 47 \cdot 5263229$ with $\omega_o = 3$).
-  - $k = 5$: $\{1, 3, 19147\}$ ($19147 = 41 \cdot 467$).
-  - $k = 6$: $\{1, 2, 10669, 6611474\}$ ($6611474 = 2 \cdot 211 \cdot 15667$, reached in the $10^7$ scan; recorded in OEIS `A128122`).
-  - $k = 9$: $\{1, 7, 2228071\}$ ($2228071 = 17 \cdot 131063$, reached in the $10^7$ scan; recorded in OEIS `A051447`).
-  - $k = -3$: $\{1, 5, 917, 3223, 62911, 326329, 395819\}$ (all 5 composites have $\omega_o = 2$).
+- **Erdős Problem 479 (`C-001`):** Prove or disprove that $A(k) = \{n \ge 1 : n \mid 2^n - k\}$ is infinite for every fixed integer $k \in K_{\mathrm{remaining}} = \mathbb{Z} \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$.
+- By `erdos_479_reduced_to_remaining` (`ClosingReductions.lean`), proving `Erdos479Statement` reduces strictly to establishing, for every $k \in K_{\mathrm{remaining}}$, either:
+  1. **$\mathcal{H}_{\mathrm{adjoin}}(k)$:** For every $n \in A(k)$, $\exists Q > 1$ coprime to $n$ with $\operatorname{ord}_{\operatorname{oddPart}(n)}(k) \mid Q - 1$ and $Q \mid 2^{nQ} - k$; or
+  2. **$\mathcal{H}_{\mathrm{pair}}(k)$:** For every bound $B$, $\exists a, p, q$ ($p, q > B$ distinct odd primes) with $2^a \mid k$, $p \mid 2^{2^a q} - k$, and $q \mid 2^{2^a p} - k$.
 
-## 2. Structural Landscape Established in Phase 2
-1. **Complete $\omega_o(n) \le 1$ boundary (`A_le_one_infinite_iff`):** Infinitude holds *if and only if* $k \in \{0, -1\} \cup \{2^{2^a} : a \ge 0\}$.
-2. **Exact Two-Prime-Growth threshold (`two_primes_gt_of_infinite_subset_A`):** For **every** $k \notin \{0, -1\} \cup \{2^i : i \ge 1\}$, any infinite subset $T \subseteq A(k)$ must have unbounded second-largest prime factor $P_2^+(n) \to \infty$ (ruling out any bounded cofactor + prime-power family $M q^c$ with $\operatorname{primeFactors}(M) \subseteq S$).
+## 2. Exact Barriers Established in Phases 2 & 3 (What CANNOT Work)
+1. **Bounded-Support & Single-Prime Outside-Support:** `A_le_one_infinite_iff`, `finite_mem_A_of_primeFactors_sdiff_card_le_one` ($r=1$ outside $S \implies$ finite; $P_2^+(n) \to \infty$).
+2. **Carmichael / Order-Aligned Outside-Support & Equal-Order:** `finite_mem_A_of_order_aligned_outside_support` proves finiteness whenever all odd primes $p \notin S$ satisfy $\operatorname{ord}_p(2) \mid Q_S(n) - 1$ (killing equal-order tuples and AGP-style $Q \equiv 1 \pmod{\operatorname{lcm}\operatorname{ord}_p(2)}$).
+3. **Fixed-$L$ Prime Pools (Any Residue):** `finite_mem_A_of_bounded_order_exponent` proves finiteness whenever $\forall p \mid n$ odd, $\operatorname{ord}_p(2) \mid L$ (killing AGP subset-product constructions even at arbitrary residue $R \bmod L$).
+4. **Linear Cyclotomic Period Bridges & NLW Linearity:** `finite_mem_A_of_linear_order_dvd` kills $\operatorname{ord}_{\operatorname{oddPart}(n)}(2) \mid A n + B$ on $K_{\mathrm{remaining}}$, and $\operatorname{ord}_{2^{n-a}-u}(2) = \Omega(n^2/\log|u|)$ breaks Ngai–Lam–Wong linearity.
+5. **Prime-Power Lifting Without Wieferich:** `odd_prime_pow_dvd_two_pow_mul_sub_iff` proves $p^e \mid 2^{M p^e} - k \iff p \mid 2^M - k \wedge p^e \mid k^{p-1} - 1$.
+6. **Capelli & Exponential-Factor Algebraic Identities:** Proved incapable of forcing $n \mid 2^n - k$ for any $k \in K_{\mathrm{remaining}}$.
 
-## 3. Active Phase 2 Open Questions
-1. **Two-Odd-Prime Infinitude/Finiteness for Open $k$ (`H-P2-8`):** Determine whether $A_{=2}(k) = \{2^a p^b q^c \in A(k) : p < q \text{ odd}\}$ is infinite or finite for generic $k \notin \{0, -1\} \cup \{2^i : i \ge 1\}$ (specifically for $k = -3, 5, 6, 12$, or even $k = -2^i$). Bounding $\min(p, q)$ gives finiteness (`C-022`), leaving the regime $p, q \to \infty$ coupled through $p \mid 2^{2^a q^c} - k$ and $q \mid 2^{2^a p^b} - k$.
-2. **Multi-Prime Adjoining Existence Bottleneck ($\mathcal{H}_{\text{adjoin}}(k)$):** Given any $n \in A(k)$ ($k \notin \{0, -1, \pm 2^i\}$), prove unconditionally that there exists a nontrivial coprime multiplier $Q > 1$ ($\gcd(n, Q) = 1$) such that $n Q \in A(k)$ (i.e., satisfying `adjoin_coprime_iff` or `adjoin_squarefree_finset_iff` — note single primes $p$ fail at $n = 4 \in A(12)$ and $n = 2 \in A(6)$, so composite $Q$ must be allowed!).
-3. **Stronger Non-Triviality ($|A(k)| \ge 3$):** Prove unconditionally that every $k \neq 1$ admits at least two solutions $n > 1$ in $A(k)$ (avoiding brute-force witnesses at $k = 3$ or $k = 2^a + 2$).
-4. **Infinite Families at $\omega_o(n) = 2$ for $k = 2^i$ with $\omega_o(i) \ge 2$:** Resolved when $\omega_o(i) = 0$ (for $k = 2$ via Aurifeuillean factorization) and $\omega_o(i) = 1$ (via $n = i q$); open for general $i = 4 = 2^2$ (`A_{=2}(4)`) or $\omega_o(i) \ge 2$.
-5. **Quantitative Counting Lower Bounds:** Obtain Kalmynin-style lower bounds for $A(-2^i)$ ($i \ge 1$) and $A(2^i)$ ($i \ge 2$).
+## 3. Residual Open Questions
+1. **Unconditional Non-Aligned Two-Prime Infinitude ($A_{=2}(k)$):** Still open for generic $k \in K_{\mathrm{remaining}}$, for $k = 2^i$ with $\omega_o(i) \ge 2$ (e.g. $i = 15$), and for $k = -2^i$ ($i \ge 1$). Note Phase 3 resolved $A_{=2}(2^{2^s})$ for **all** $s \ge 0$ (`A_two_pow_two_pow_omegaO_eq_two`) and proved $\gcd(\operatorname{ord}_p(2), \operatorname{ord}_q(2)) \le 2^{i+1}$ and 2-adic descent emptiness (`two_adic_descent_neg_two_pow_empty`) for the remaining $\pm 2^i$ cases.
+2. **Higher-Support Finiteness (`A3` for $r = 2$ outside $S$):** When $\operatorname{ord}_p(2) \nmid q^c - 1$ and $\operatorname{ord}_q(2) \nmid p^b - 1$, whether $\{n \in A(k) : \#(\operatorname{primeFactors}(n) \setminus S) \le 2\}$ is finite or infinite remains open (equivalent in difficulty to $A_{=2}(M\text{-shifted } k)$).
+3. **Shifted-Exponential Bombieri–Vinogradov / Equidistribution:** Even GRH + Artin's conjecture does not imply simultaneous compatibility across all prime factors of $n \mid 2^n - k$; bridging this requires prime-factor equidistribution of $2^n - k$ across multiplicative-order residue classes.

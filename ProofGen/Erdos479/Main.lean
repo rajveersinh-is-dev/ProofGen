@@ -9,6 +9,10 @@ public import ProofGen.Erdos479.StructuralTheorems
 public import ProofGen.Erdos479.BoundedSupport
 public import ProofGen.Erdos479.MultiPrime
 public import ProofGen.Erdos479.Recurrences
+public import ProofGen.Erdos479.TwoPrimeStructure
+public import ProofGen.Erdos479.MultiPrimeExtensions
+public import ProofGen.Erdos479.StructuralBarriers
+public import ProofGen.Erdos479.ClosingReductions
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -29,6 +33,18 @@ This module collects all machine-verified theorems for Erdős Problem 479:
    barrier for `k ∉ {0, -1} ∪ {2^i : i ≥ 1}`.
 7. `ngai_lam_wong_step`, `alekseyev_map_mem_A` (`Recurrences.lean`):
    Coupled invariant step for `k = -2` and boundary-exact Alekseyev shift identity.
+8. Phase 3 Track A (`TwoPrimeStructure.lean`): `A_two_pow_two_pow_omegaO_eq_two`
+   (`A_{=2}(2^(2^s))` infinite for all `s`), `finite_fixed_cofactor_prime_ne_two_pow_exp`,
+   `finite_mem_A_of_order_aligned_outside_support`, `finite_mem_A_of_equal_order_outside_support`,
+   and `finite_two_pow_equal_order_odd_primes`.
+9. Phase 3 Track B (`MultiPrimeExtensions.lean`): `odd_prime_pow_dvd_two_pow_mul_sub_iff`,
+   `adjoin_composite_odd_iff`, `pow_modEq_self_mem_A_iff_orderOf`,
+   `unbounded_orderOf_k_mod_oddPart_of_infinite`, and `H_adjoin_implies_infinite`.
+10. Phase 3 Obstructions & Reductions (`StructuralBarriers.lean`, `ClosingReductions.lean`):
+    `two_adic_descent_neg_two_pow_empty`, `gcd_orderOf_dvd_of_mem_A_two_pow`,
+    `gcd_orderOf_dvd_of_mem_A_neg_two_pow`, `finite_mem_A_of_linear_order_dvd`,
+    `finite_mem_A_of_bounded_order_exponent`, `adjoin_two_primes_iff`,
+    `H_pair_implies_infinite`, and `erdos_479_reduced_to_remaining`.
 -/
 
 @[expose] public section

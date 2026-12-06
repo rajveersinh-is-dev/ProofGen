@@ -56,3 +56,29 @@
 
 ### Cycle 3 (Phase 2) — Independent Adversarial & Referee Reviews
 - Dispatched independent Phase 2 Adversarial Auditor and Phase 2 Independent Mathematical Referee subagents (`research`). Pending final report integration and post-final-edit verification.
+
+## Phase 3 — Operation Erdős Closure (2026-12-06)
+
+### Cycle 1 — Baseline Reproduction, Probes & 5-Track OpenCode Attack
+- Created Phase 3 branch `erdos-479-phase3` from `erdos-479-phase2` (`f729dad`).
+- Reproduced Phase 2 baseline: `lake build ProofGen.Erdos479.Main` (`5879 jobs`, exit `0`), full `lake build` (`6522 jobs`, exit `0`), and `AxiomAudit.lean` (`40` audited theorems, standard axioms only, exit `0`).
+- Probed all 12 OpenCode models: 6 responsive free models (`subq-savant-1.4-free`, `nemotron-3.5-lightning-free`, `seaglass-alpha-free`, `tinsel-alpha-free`, `flint-40b-free`, `iceman-free`).
+- Ran `phase3_cycle1_probes.py`: confirmed $2^s p q \in A_{=2}(2^{2^s})$ across $s \in \{0,1,2,3\}$, $\ell \in \{7,11,13\}$, and cataloged 2-prime bypasses ($k = -4, -6, 10, 12$) and order distributions up to $300{,}000$.
+- Executed Cycle 1 OpenCode specialists (`iceman-free`, `flint-40b-free`, `nemotron-3.5-lightning-free`):
+  - Track A (`iceman-free`): verified $A_{=2}(2^{2^s})$ infinite for all $s \ge 1$ and identified the equal-order subcase in Track A3 ($r = 2$).
+  - Track B (`nemotron`): analyzed `k^Q ≡ k (mod n)` via `gcd(k, n)`; caught `nemotron` LTE error ($v_p(2^{nQ}-k) \neq v_p(2^{nQ_j}-k) + e_j$) and proved exact prime-power equivalence $p^e \mid 2^{M p^e} - k \iff p \mid 2^M - k \wedge p^e \mid k^{p-1} - 1$.
+  - Track B4 (`iceman-free`): confirmed Carmichael/order-aligned outside-support finiteness barrier (`∀ p | Q, ord_p(2) | Q - 1`).
+  - Track C (`flint-40b-free`): confirmed structural collapse of coupled linear-exponential invariants and Alekseyev-type shifts.
+  - Track D/E (`nemotron`): analyzed GRH + Artin gap; caught two errors in `nemotron`'s draft ($P_2^+ \to \infty$ falsely claimed to refute $A_{=2}(k)$, and $T_3$ falsely constrained $\operatorname{ord}_p(2) = 2^n$).
+
+### Cycle 2 — Exact Equivalence Probes & Adversarial Check
+- Ran `phase3_cycle2_probes.py`: `0` mismatches across $(p, e, M, k)$ for exact prime-power equivalence; analyzed $k = -2$ and $k = 2^{15}$ (`8188 = 4 * 23 * 89`) order structures; scanned 2-prime bypasses up to $4000$.
+- Track A2/A3 (`iceman-free`): confirmed aligned peel-off lemma and non-aligned $r = 2$ barrier.
+- OpenCode free tier reached usage quota (`Free usage limit reached`) after Cycle 2; continued seamlessly via Antigravity subagents (`self` and `research`).
+
+### Cycle 3 — Recursive Escalation & Lean 4 Formalization
+- Dispatched 3 parallel Antigravity subagents (`8090063d`, `052b1ac2`, `0458ceb1`) + direct source/Python verification:
+  - `8090063d` proved Capelli polynomial-factor obstruction, exponential-factor obstruction, bounded-fraction cyclotomic obstruction, 2-adic descent emptiness at $2^a = i$ for $A_{=2}(-2^i)$, and $\gcd(\operatorname{ord}_p(2), \operatorname{ord}_q(2))$ bounds for $A_{=2}(\pm 2^i)$.
+  - `052b1ac2` proved `oddPart` order unboundedness ($d(n) \to \infty$), non-existence of linear cyclotomic bridges ($\operatorname{ord}_{\operatorname{oddPart}(n)}(2) \mid A n + B$), $\Omega(n^2/\log|u|)$ order growth for $2^{n-a} - u$, and fixed-$L$ prime-pool collapse, plus discovered verified multi-prime chains for $k = -5$ ($1 \to 7 \to 133 \to 1484413$, and $7 \to 7\cdot 53\cdot 1823$) and $k = 12$ ($5 \to 5\cdot 23\cdot 35059$).
+- Formalized 4 new Lean 4 modules (`TwoPrimeStructure.lean`, `MultiPrimeExtensions.lean`, `StructuralBarriers.lean`, `ClosingReductions.lean`), extracted shared `exists_aurifeuillean_primes_gt` in `BoundedSupport.lean`, wired into `Main.lean`, `ProofGen.lean`, and `AxiomAudit.lean`.
+- Verified full `lake build` (`6534 jobs`, exit `0`) and `AxiomAudit.lean` (`59` audited theorems, exit `0`, standard Lean 4 axioms only, zero forbidden markers).
