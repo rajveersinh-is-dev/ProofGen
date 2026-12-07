@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "checks": {
+    "discrete_log_iff_checks": 129556,
+    "reciprocal_pair_theorem_checks": 72,
+    "admissible_four_primes_checks": 375,
+    "neg_two_pow_pair_impossibility_checks": 23112,
+    "odd_two_pow_odd_order_checks": 2,
+    "witness_verifications": 11,
+    "k_neg_six_refutation": 1,
+    "cofactor_order_pinning_checks": 1989,
+    "alekseyev_and_quartic_checks": 4
+  }
+}

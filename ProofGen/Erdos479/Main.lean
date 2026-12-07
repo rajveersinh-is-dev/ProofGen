@@ -30,6 +30,11 @@ public import ProofGen.Erdos479.Phase7PrimePowerGap
 public import ProofGen.Erdos479.Phase7MonomialAndAlignment
 public import ProofGen.Erdos479.Phase8TransferGraph
 public import ProofGen.Erdos479.Phase8SeedAndObstructions
+public import ProofGen.Erdos479.Phase9ReciprocalOrders
+public import ProofGen.Erdos479.Phase9PrimePairConstruction
+public import ProofGen.Erdos479.Phase9DirectSeed
+public import ProofGen.Erdos479.Phase9TransferExtensions
+public import ProofGen.Erdos479.Phase9Obstructions
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -152,6 +157,18 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `mul_prime_pow_not_mem_A_of_gt_bound`, `not_pure_prime_pow_chain`,
     `exists_chain_not_pure_prime_pow_of_H_seeded`,
     `orderOf_prime_dvd_of_prime_pow_boost`).
+18. Phase 9 Operation Reciprocal Prime Construction (`Phase9ReciprocalOrders.lean`,
+    `Phase9PrimePairConstruction.lean`, `Phase9DirectSeed.lean`,
+    `Phase9TransferExtensions.lean`, `Phase9Obstructions.lean`):
+    exact discrete-logarithm/subgroup `iff` (`four_pow_sub_dvd_iff_discreteLog`),
+    symmetrical order/Legendre identities, unconditional Dirichlet infinitude
+    of admissible primes `P_k` (`admissibleFourPrimes_infinite_iff`), four-prime
+    reciprocal supply equivalence, gap/even witnesses (`k=9, 27, -29, 6, 10, 12`),
+    `k = -6` `T_k`-orbit refutation (`k_neg_six_tk_1030_not_mem`), pre-seed
+    cofactor pinning (`preseed_cofactor_residue_pinning`), transfer-graph
+    rigidity/closure (`alekseyev_add_sign_flip_mem_A`, `odd_order_power_transfer_mul_closed`,
+    `twenty_one_no_nontrivial_universal_transfer`), `k = -(2^(2^a))` impossibility,
+    pure-congruence obstruction, and Mersenne/Fermat map finiteness.
 -/
 
 @[expose] public section

@@ -1,0 +1,24 @@
+{
+  "probe_timestamp_utc": "2026-12-07T15:31:40Z",
+  "opencode_version": "opencode v2.4.3",
+  "command_template": "opencode run --standalone --auto -m <model> \"Reply with OK and nothing else.\"",
+  "probes": [
+    {
+      "model": "opencode/subq-savant-1.4-free",
+      "returncode": 1,
+      "duration_s": 3.36,
+      "stdout": "",
+      "stderr": "Error: Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.",
+      "status": "USAGE_LIMIT_REACHED"
+    },
+    {
+      "model": "opencode/tinsel-alpha-free",
+      "returncode": 1,
+      "duration_s": 2.91,
+      "stdout": "",
+      "stderr": "Error: Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.",
+      "status": "USAGE_LIMIT_REACHED"
+    }
+  ],
+  "policy": "Per Phase 9 Section 9.2, stopped retrying quota-exhausted OpenCode models and did not substitute other OpenCode models. Parallel research delegated to Antigravity subagents."
+}

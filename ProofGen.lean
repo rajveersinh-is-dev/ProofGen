@@ -58,6 +58,11 @@ import ProofGen.Erdos479.Phase7PrimePowerGap
 import ProofGen.Erdos479.Phase7MonomialAndAlignment
 import ProofGen.Erdos479.Phase8TransferGraph
 import ProofGen.Erdos479.Phase8SeedAndObstructions
+import ProofGen.Erdos479.Phase9ReciprocalOrders
+import ProofGen.Erdos479.Phase9PrimePairConstruction
+import ProofGen.Erdos479.Phase9DirectSeed
+import ProofGen.Erdos479.Phase9TransferExtensions
+import ProofGen.Erdos479.Phase9Obstructions
 import ProofGen.Erdos479.Main
 
 /-!

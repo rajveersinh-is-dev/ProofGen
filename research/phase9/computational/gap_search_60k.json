@@ -1,0 +1,77 @@
+{
+  "p_max": 60000,
+  "elapsed_s": 6.42,
+  "A27_le_500k": [
+    5
+  ],
+  "gap_results": [
+    {
+      "k": 3,
+      "odd_reciprocal_pair_count": 0,
+      "max_prime_in_pairs": 0,
+      "pairs": []
+    },
+    {
+      "k": 9,
+      "odd_reciprocal_pair_count": 0,
+      "max_prime_in_pairs": 0,
+      "pairs": []
+    },
+    {
+      "k": -11,
+      "odd_reciprocal_pair_count": 0,
+      "max_prime_in_pairs": 0,
+      "pairs": []
+    },
+    {
+      "k": 27,
+      "odd_reciprocal_pair_count": 1,
+      "max_prime_in_pairs": 15601,
+      "pairs": [
+        {
+          "p": 11213,
+          "q": 15601,
+          "n_pq": 174934013,
+          "ord2_p": 11212,
+          "e_p": 4389,
+          "ord2_q": 2600,
+          "e_q": 813
+        }
+      ]
+    },
+    {
+      "k": -29,
+      "odd_reciprocal_pair_count": 1,
+      "max_prime_in_pairs": 31963,
+      "pairs": [
+        {
+          "p": 47,
+          "q": 31963,
+          "n_pq": 1502261,
+          "ord2_p": 23,
+          "e_p": 16,
+          "ord2_q": 31962,
+          "e_q": 47
+        }
+      ]
+    },
+    {
+      "k": 33,
+      "odd_reciprocal_pair_count": 0,
+      "max_prime_in_pairs": 0,
+      "pairs": []
+    },
+    {
+      "k": -39,
+      "odd_reciprocal_pair_count": 0,
+      "max_prime_in_pairs": 0,
+      "pairs": []
+    },
+    {
+      "k": 73,
+      "odd_reciprocal_pair_count": 0,
+      "max_prime_in_pairs": 0,
+      "pairs": []
+    }
+  ]
+}
