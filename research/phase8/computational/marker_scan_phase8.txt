@@ -1,0 +1,5 @@
+﻿
+ProofGen\Erdos479\SpecialCases.lean:9:We formalize complete, axiom-clean Lean 4 proofs of infinitude of `solutionSet k`
+ProofGen.lean:69:entire repository with zero `sorry`s and standard axioms only.
+
+

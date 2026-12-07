@@ -755,4 +755,230 @@ theorem prime_pow_gap_iff {k : ℤ} :
     refine ⟨?_, hpp⟩
     rcases hk_eq with hk | hk <;> rcases hpowmod with h | h <;> omega
 
+/-- **Exact odd prime-power transfer specialization:** for `c ≠ 0`, `t ∈ A c`, an odd
+prime `p`, and `r ≥ 1`, `p ^ r * t ∈ A (c ^ (p ^ r))` iff `(p : ℤ) ∣ 2 ^ t - c`.
+This sharpens `odd_prime_pow_transfer_mem_A` (whose hypothesis `p ∣ t` is sufficient but
+not necessary: e.g. `t = 1`, `c = 7`, `p = 5` transfers although `5 ∤ 1`): in
+`exact_power_transfer_mem_A_iff` the order of `2 ^ t * c ⁻¹` in `ZMod p` divides both
+`p ^ r` and `p - 1`, hence is `1`. -/
+theorem prime_pow_mul_mem_A_iff_dvd_sub {c : ℤ} (hc0 : c ≠ 0) {t p r : ℕ}
+    (hp : p.Prime) (hp2 : p ≠ 2) (hr : 1 ≤ r) (ht : t ∈ A c) :
+    p ^ r * t ∈ A (c ^ (p ^ r)) ↔ (p : ℤ) ∣ (2 : ℤ) ^ t - c := by
+  have hexact := exact_power_transfer_mem_A_iff hc0 ht (pow_pos hp.pos r)
+  have : Fact p.Prime := ⟨hp⟩
+  have h2ne : (2 : ZMod p) ≠ 0 := fun h0 => hp2 (by
+    have := (ZMod.natCast_eq_zero_iff 2 p).1 (by simpa using h0)
+    exact (Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp this)
+  constructor
+  · intro hmt
+    obtain ⟨-, hodd⟩ := hexact.mp hmt
+    obtain ⟨hpc_not, hord⟩ := hodd p hp hp2 (dvd_pow_self p (by omega : r ≠ 0))
+    have hcne : (c : ZMod p) ≠ 0 := fun h0 =>
+      hpc_not ((ZMod.intCast_zmod_eq_zero_iff_dvd c p).1 h0)
+    have hune : (2 : ZMod p) ^ t * (c : ZMod p)⁻¹ ≠ 0 :=
+      mul_ne_zero (pow_ne_zero _ h2ne) (inv_ne_zero hcne)
+    have hord_dvd_pm1 : orderOf ((2 : ZMod p) ^ t * (c : ZMod p)⁻¹) ∣ p - 1 :=
+      ZMod.orderOf_dvd_card_sub_one hune
+    have hcop_p : Nat.Coprime p (p - 1) := by
+      have hp2le := hp.two_le
+      rw [hp.coprime_iff_not_dvd]
+      intro h
+      have := Nat.le_of_dvd (by omega) h
+      omega
+    have hcop : Nat.Coprime (p ^ r) (p - 1) := hcop_p.pow_left r
+    have hord1 : orderOf ((2 : ZMod p) ^ t * (c : ZMod p)⁻¹) = 1 := by
+      have hdvd : orderOf ((2 : ZMod p) ^ t * (c : ZMod p)⁻¹) ∣ Nat.gcd (p ^ r) (p - 1) :=
+        Nat.dvd_gcd hord hord_dvd_pm1
+      rw [hcop] at hdvd
+      exact Nat.dvd_one.mp hdvd
+    have hu1 : (2 : ZMod p) ^ t * (c : ZMod p)⁻¹ = 1 := by
+      have h := pow_orderOf_eq_one ((2 : ZMod p) ^ t * (c : ZMod p)⁻¹)
+      rwa [hord1, pow_one] at h
+    have h2t_eq : (2 : ZMod p) ^ t = (c : ZMod p) := by
+      calc (2 : ZMod p) ^ t = ((2 : ZMod p) ^ t * (c : ZMod p)⁻¹) * (c : ZMod p) := by
+            rw [mul_assoc, inv_mul_cancel₀ hcne, mul_one]
+        _ = 1 * (c : ZMod p) := by rw [hu1]
+        _ = (c : ZMod p) := one_mul _
+    rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
+    push_cast
+    rw [h2t_eq, sub_self]
+  · intro hdvd
+    have hpc_not : ¬ (p : ℤ) ∣ c := by
+      intro hpc
+      have hp2t : (p : ℤ) ∣ (2 : ℤ) ^ t := by
+        have := dvd_add hdvd hpc
+        simpa using this
+      have hp2nat : p ∣ 2 ^ t := Int.natCast_dvd_natCast.mp (by simpa using hp2t)
+      have hp2dvd : p ∣ 2 := hp.dvd_of_dvd_pow hp2nat
+      exact hp2 ((Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp hp2dvd)
+    have hcne : (c : ZMod p) ≠ 0 := fun h0 =>
+      hpc_not ((ZMod.intCast_zmod_eq_zero_iff_dvd c p).1 h0)
+    have h2t_eq : (2 : ZMod p) ^ t = (c : ZMod p) := by
+      have hz := (ZMod.intCast_zmod_eq_zero_iff_dvd ((2 : ℤ) ^ t - c) p).2 hdvd
+      push_cast at hz
+      exact sub_eq_zero.mp hz
+    refine hexact.mpr ⟨?_, ?_⟩
+    · intro h2m
+      exfalso
+      have h2p : 2 ∣ p := Nat.prime_two.dvd_of_dvd_pow h2m
+      exact hp2 ((Nat.prime_dvd_prime_iff_eq Nat.prime_two hp).mp h2p).symm
+    · intro q hq _hq2 hqm
+      have hqp : q = p := (Nat.prime_dvd_prime_iff_eq hq hp).mp (hq.dvd_of_dvd_pow hqm)
+      subst hqp
+      refine ⟨hpc_not, ?_⟩
+      have hu1 : (2 : ZMod q) ^ t * (c : ZMod q)⁻¹ = 1 := by
+        rw [h2t_eq]
+        exact mul_inv_cancel₀ hcne
+      rw [hu1]
+      simp
+
+/-- **Exact `2`-power transfer specialization:** for `c ≠ 0`, `t ∈ A c`, and `r ≥ 1`,
+`2 ^ r * t ∈ A (c ^ (2 ^ r))` iff `c` is even.  Thus for odd `c` no `2`-power transfer
+`A c → A (c ^ (2 ^ r))` via multiplication by `2 ^ r` exists at all, while for even `c`
+it is unconditional (`even_base_two_pow_transfer_mem_A`). -/
+theorem two_pow_mul_mem_A_pow_iff_even {c : ℤ} (hc0 : c ≠ 0) {t r : ℕ}
+    (hr : 1 ≤ r) (ht : t ∈ A c) :
+    2 ^ r * t ∈ A (c ^ (2 ^ r)) ↔ Even c := by
+  have hexact := exact_power_transfer_mem_A_iff hc0 ht (pow_pos Nat.prime_two.pos r)
+  constructor
+  · intro hmt
+    exact (hexact.mp hmt).1 (dvd_pow_self 2 (by omega : r ≠ 0))
+  · intro hc_even
+    refine hexact.mpr ⟨fun _ => hc_even, ?_⟩
+    intro q hq hq2 hqm
+    exfalso
+    exact hq2 ((Nat.prime_dvd_prime_iff_eq hq Nat.prime_two).mp (hq.dvd_of_dvd_pow hqm))
+
+/-- **Obstruction to negative-target transfer:** if an odd prime `q` divides `t ∈ A c`,
+then `m * t ∉ A (-(c ^ m))` for every `m`.  Indeed modulo `q` the two memberships give
+`2 ^ (m * t) ≡ c ^ m` and `2 ^ (m * t) ≡ -(c ^ m)`, forcing `q ∣ 2 * c ^ m`, impossible
+for odd `q ∤ c`.  Hence, unlike the positive target `A (c ^ m)`, transfer to
+`A (-(c ^ m))` via multiplication by `m` is possible only from `2`-power anchors. -/
+theorem false_of_odd_prime_dvd_of_mem_neg_pow {c : ℤ} {t m q : ℕ}
+    (ht : t ∈ A c) (hmt : m * t ∈ A (-(c ^ m)))
+    (hq : q.Prime) (hq2 : q ≠ 2) (hqt : q ∣ t) : False := by
+  have hq_dvd_sum : (q : ℤ) ∣ (2 : ℤ) ^ (m * t) + c ^ m := by
+    have h := (Int.natCast_dvd_natCast.mpr (hqt.trans (dvd_mul_left t m))).trans hmt.2
+    simpa using h
+  have hq_dvd_t : (q : ℤ) ∣ (2 : ℤ) ^ t - c :=
+    (Int.natCast_dvd_natCast.mpr hqt).trans ht.2
+  have hq_dvd_pow : (q : ℤ) ∣ (2 : ℤ) ^ (m * t) - c ^ m := by
+    have hmod : (2 : ℤ) ^ t ≡ c [ZMOD (q : ℤ)] :=
+      Int.ModEq.symm (Int.modEq_iff_dvd.mpr hq_dvd_t)
+    have hpow := hmod.pow m
+    rw [← pow_mul, mul_comm t m] at hpow
+    exact hpow.symm.dvd
+  have hq_two : (q : ℤ) ∣ 2 * c ^ m := by
+    have h := dvd_sub hq_dvd_sum hq_dvd_pow
+    have heq : ((2 : ℤ) ^ (m * t) + c ^ m) - ((2 : ℤ) ^ (m * t) - c ^ m) = 2 * c ^ m := by ring
+    rwa [heq] at h
+  have hq_nat : q ∣ 2 * c.natAbs ^ m := by
+    have h := Int.natCast_dvd.mp (by simpa using hq_two)
+    simpa [Int.natAbs_mul, Int.natAbs_pow] using h
+  rcases (hq.dvd_mul.mp hq_nat) with h | h
+  · exact hq2 ((Nat.prime_dvd_prime_iff_eq hq Nat.prime_two).mp h)
+  · have hqc_nat : q ∣ c.natAbs := hq.dvd_of_dvd_pow h
+    have hqc : (q : ℤ) ∣ c := Int.natCast_dvd.mpr hqc_nat
+    exact not_dvd_of_mem_A_of_odd_prime_dvd_k hq hq2 hqc ht hqt
+
+/-- Corollary of the negative-target obstruction: if `t ∈ A c` and `m * t ∈ A (-(c ^ m))`
+for some `m`, then `t` is a power of two. -/
+theorem eq_two_pow_of_mul_mem_A_neg_pow {c : ℤ} {t m : ℕ}
+    (ht : t ∈ A c) (hmt : m * t ∈ A (-(c ^ m))) : ∃ a : ℕ, t = 2 ^ a := by
+  have hodd1 : oddPart t = 1 := by
+    by_contra hne
+    have hpos : 0 < oddPart t := oddPart_pos ht.1
+    have hgt : 1 < oddPart t := by omega
+    set q := (oddPart t).minFac with hqdef
+    have hq : q.Prime := Nat.minFac_prime hne
+    have hqdvd_odd : q ∣ oddPart t := Nat.minFac_dvd _
+    have hqt : q ∣ t :=
+      hqdvd_odd.trans (Nat.div_dvd_of_dvd (Nat.ordProj_dvd t 2))
+    have hq2 : q ≠ 2 := fun h => not_two_dvd_oddPart ht.1.ne' (h ▸ hqdvd_odd)
+    exact false_of_odd_prime_dvd_of_mem_neg_pow ht hmt hq hq2 hqt
+  have h := two_pow_mul_oddPart (n := t)
+  rw [hodd1, mul_one] at h
+  exact ⟨t.factorization 2, h.symm⟩
+
+/-- **Unconditional `2`-power transfer to the negative target:** if `c ≠ 0` is even and
+`2 ^ a ∣ c` in `ℤ`, then `2 ^ r * 2 ^ a ∈ A (-(c ^ (2 ^ r)))` for every `r`.  Both terms
+`2 ^ (2 ^ r * 2 ^ a)` and `c ^ (2 ^ r)` are divisible by `2 ^ (r + a)`. -/
+theorem two_pow_mul_two_pow_mem_A_neg_pow {c : ℤ} (hc0 : c ≠ 0) (hc_even : Even c)
+    {r a : ℕ} (h2a : ((2 ^ a : ℕ) : ℤ) ∣ c) :
+    2 ^ r * 2 ^ a ∈ A (-(c ^ (2 ^ r))) := by
+  refine ⟨by positivity, ?_⟩
+  have hcast : ((2 ^ r * 2 ^ a : ℕ) : ℤ) = ((2 ^ (r + a) : ℕ) : ℤ) := by
+    rw [← pow_add]
+  rw [hcast]
+  have hsum_eq : (2 : ℤ) ^ (2 ^ r * 2 ^ a) - (-(c ^ (2 ^ r))) =
+      (2 : ℤ) ^ (2 ^ r * 2 ^ a) + c ^ (2 ^ r) := by ring
+  rw [hsum_eq]
+  refine dvd_add ?_ ?_
+  · have hN : 2 ^ r * 2 ^ a = 2 ^ (r + a) := (pow_add 2 r a).symm
+    have hle : r + a ≤ 2 ^ r * 2 ^ a := by
+      rw [hN]
+      exact Nat.lt_two_pow_self.le
+    push_cast
+    exact pow_dvd_pow (2 : ℤ) hle
+  · rcases Nat.eq_zero_or_pos r with hr0 | hrpos
+    · subst hr0
+      simpa using h2a
+    · have hc_abs_pos : 0 < c.natAbs := Int.natAbs_pos.mpr hc0
+      have h2cabs : 2 ∣ c.natAbs := by
+        obtain ⟨s, hs⟩ := hc_even
+        have h2c : (2 : ℤ) ∣ c := ⟨s, by omega⟩
+        exact Int.natCast_dvd.mp (by simpa using h2c)
+      set vc := c.natAbs.factorization 2 with hvcdef
+      have hvc1 : 1 ≤ vc :=
+        Nat.Prime.factorization_pos_of_dvd Nat.prime_two hc_abs_pos.ne' h2cabs
+      have hvca : a ≤ vc := by
+        by_cases ha0 : a = 0
+        · subst ha0
+          exact Nat.zero_le vc
+        · have h2a_nat : 2 ^ a ∣ c.natAbs := Int.natCast_dvd.mp (by simpa using h2a)
+          exact (Nat.Prime.pow_dvd_iff_le_factorization Nat.prime_two
+            hc_abs_pos.ne').mp h2a_nat
+      have hle : a + r ≤ 2 ^ r * vc :=
+        add_exp_le_mul_vc (pow_pos Nat.prime_two.pos r) hrpos (dvd_refl _) hvc1 hvca
+      have hvc_dvd_c : ((2 ^ vc : ℕ) : ℤ) ∣ c :=
+        Int.natCast_dvd.mpr (Nat.ordProj_dvd c.natAbs 2)
+      have h1 : ((2 ^ (r + a) : ℕ) : ℤ) ∣ ((2 ^ (2 ^ r * vc) : ℕ) : ℤ) :=
+        Int.natCast_dvd_natCast.mpr (Nat.pow_dvd_pow 2 (by omega))
+      have h2 : ((2 ^ (2 ^ r * vc) : ℕ) : ℤ) ∣ c ^ (2 ^ r) := by
+        rw [mul_comm (2 ^ r) vc, pow_mul, Nat.cast_pow]
+        exact pow_dvd_pow_of_dvd hvc_dvd_c _
+      exact h1.trans h2
+
+/-- **Exact `2`-power transfer to the negative target:** for `c ≠ 0`, `t ∈ A c`, `r ≥ 1`,
+`2 ^ r * t ∈ A (-(c ^ (2 ^ r)))` iff `c` is even and `t` is a power of two.  This is the
+negative-target analogue of `two_pow_mul_mem_A_pow_iff_even`, with the extra necessary
+`2`-power-anchor condition forced by `false_of_odd_prime_dvd_of_mem_neg_pow`. -/
+theorem two_pow_mul_mem_A_neg_pow_iff {c : ℤ} (hc0 : c ≠ 0) {t r : ℕ}
+    (hr : 1 ≤ r) (ht : t ∈ A c) :
+    2 ^ r * t ∈ A (-(c ^ (2 ^ r))) ↔ Even c ∧ ∃ a : ℕ, t = 2 ^ a := by
+  constructor
+  · intro hmt
+    refine ⟨?_, eq_two_pow_of_mul_mem_A_neg_pow ht hmt⟩
+    have h2dvd : (2 : ℤ) ∣ (2 : ℤ) ^ (2 ^ r * t) + c ^ (2 ^ r) := by
+      have h2mt : (2 : ℤ) ∣ ((2 ^ r * t : ℕ) : ℤ) :=
+        Int.natCast_dvd_natCast.mpr ((dvd_pow_self 2 (by omega : r ≠ 0)).trans (dvd_mul_right (2 ^ r) t))
+      have h := h2mt.trans hmt.2
+      simpa using h
+    have h2pow : (2 : ℤ) ∣ (2 : ℤ) ^ (2 ^ r * t) :=
+      dvd_pow_self 2 (Nat.mul_ne_zero (pow_pos Nat.prime_two.pos r).ne' ht.1.ne')
+    have h2cm : (2 : ℤ) ∣ c ^ (2 ^ r) := by
+      have h := dvd_sub h2dvd h2pow
+      simpa using h
+    have h2c : (2 : ℤ) ∣ c := by
+      have hnat : 2 ∣ c.natAbs ^ (2 ^ r) := by
+        have h := Int.natCast_dvd.mp (by exact_mod_cast h2cm)
+        simpa [Int.natAbs_pow] using h
+      have h2abs : 2 ∣ c.natAbs := Nat.prime_two.dvd_of_dvd_pow hnat
+      exact Int.natCast_dvd.mpr h2abs
+    obtain ⟨s, hs⟩ := h2c
+    exact ⟨s, by omega⟩
+  · rintro ⟨hc_even, a, rfl⟩
+    have h2a : ((2 ^ a : ℕ) : ℤ) ∣ c := two_pow_dvd_k_of_mem_A ht dvd_rfl
+    exact two_pow_mul_two_pow_mem_A_neg_pow hc0 hc_even h2a
+
 end ProofGen.Erdos479

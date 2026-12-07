@@ -1,0 +1,677 @@
+{
+  "p_max": 3000,
+  "num_primes": 429,
+  "num_k_tested": 55,
+  "k_with_reciprocal_pairs": [
+    {
+      "k": -3,
+      "primes_with_leg_eq_1": 211,
+      "reciprocal_pairs_count": 3,
+      "reciprocal_pairs": [
+        [
+          7,
+          131,
+          917
+        ],
+        [
+          11,
+          293,
+          3223
+        ],
+        [
+          53,
+          1187,
+          62911
+        ]
+      ]
+    },
+    {
+      "k": 5,
+      "primes_with_leg_eq_1": 203,
+      "reciprocal_pairs_count": 1,
+      "reciprocal_pairs": [
+        [
+          41,
+          467,
+          19147
+        ]
+      ]
+    },
+    {
+      "k": -5,
+      "primes_with_leg_eq_1": 213,
+      "reciprocal_pairs_count": 3,
+      "reciprocal_pairs": [
+        [
+          7,
+          19,
+          133
+        ],
+        [
+          19,
+          619,
+          11761
+        ],
+        [
+          37,
+          41,
+          1517
+        ]
+      ]
+    },
+    {
+      "k": 6,
+      "primes_with_leg_eq_1": 208,
+      "reciprocal_pairs_count": 1,
+      "reciprocal_pairs": [
+        [
+          47,
+          227,
+          10669
+        ]
+      ]
+    },
+    {
+      "k": 7,
+      "primes_with_leg_eq_1": 204,
+      "reciprocal_pairs_count": 1,
+      "reciprocal_pairs": [
+        [
+          11,
+          157,
+          1727
+        ]
+      ]
+    },
+    {
+      "k": -7,
+      "primes_with_leg_eq_1": 209,
+      "reciprocal_pairs_count": 1,
+      "reciprocal_pairs": [
+        [
+          3,
+          5,
+          15
+        ]
+      ]
+    },
+    {
+      "k": -9,
+      "primes_with_leg_eq_1": 209,
+      "reciprocal_pairs_count": 1,
+      "reciprocal_pairs": [
+        [
+          17,
+          19,
+          323
+        ]
+      ]
+    },
+    {
+      "k": -10,
+      "primes_with_leg_eq_1": 207,
+      "reciprocal_pairs_count": 2,
+      "reciprocal_pairs": [
+        [
+          7,
+          23,
+          161
+        ],
+        [
+          67,
+          181,
+          12127
+        ]
+      ]
+    },
+    {
+      "k": 11,
+      "primes_with_leg_eq_1": 210,
+      "reciprocal_pairs_count": 1,
+      "reciprocal_pairs": [
+        [
+          353,
+          743,
+          262279
+        ]
+      ]
+    },
+    {
+      "k": 12,
+      "primes_with_leg_eq_1": 212,
+      "reciprocal_pairs_count": 1,
+      "reciprocal_pairs": [
+        [
+          53,
+          71,
+          3763
+        ]
+      ]
+    },
+    {
+      "k": -12,
+      "primes_with_leg_eq_1": 211,
+      "reciprocal_pairs_count": 1,
+      "reciprocal_pairs": [
+        [
+          5,
+          11,
+          55
+        ]
+      ]
+    },
+    {
+      "k": 13,
+      "primes_with_leg_eq_1": 215,
+      "reciprocal_pairs_count": 1,
+      "reciprocal_pairs": [
+        [
+          5,
+          19,
+          95
+        ]
+      ]
+    },
+    {
+      "k": -13,
+      "primes_with_leg_eq_1": 209,
+      "reciprocal_pairs_count": 1,
+      "reciprocal_pairs": [
+        [
+          3,
+          7,
+          21
+        ]
+      ]
+    },
+    {
+      "k": 15,
+      "primes_with_leg_eq_1": 209,
+      "reciprocal_pairs_count": 2,
+      "reciprocal_pairs": [
+        [
+          13,
+          37,
+          481
+        ],
+        [
+          19,
+          2351,
+          44669
+        ]
+      ]
+    },
+    {
+      "k": -15,
+      "primes_with_leg_eq_1": 208,
+      "reciprocal_pairs_count": 1,
+      "reciprocal_pairs": [
+        [
+          13,
+          283,
+          3679
+        ]
+      ]
+    },
+    {
+      "k": -17,
+      "primes_with_leg_eq_1": 203,
+      "reciprocal_pairs_count": 3,
+      "reciprocal_pairs": [
+        [
+          5,
+          7,
+          35
+        ],
+        [
+          7,
+          29,
+          203
+        ],
+        [
+          61,
+          197,
+          12017
+        ]
+      ]
+    },
+    {
+      "k": 18,
+      "primes_with_leg_eq_1": 428,
+      "reciprocal_pairs_count": 4,
+      "reciprocal_pairs": [
+        [
+          5,
+          7,
+          35
+        ],
+        [
+          7,
+          11,
+          77
+        ],
+        [
+          139,
+          359,
+          49901
+        ],
+        [
+          167,
+          263,
+          43921
+        ]
+      ]
+    },
+    {
+      "k": 19,
+      "primes_with_leg_eq_1": 202,
+      "reciprocal_pairs_count": 1,
+      "reciprocal_pairs": [
+        [
+          17,
+          593,
+          10081
+        ]
+      ]
+    },
+    {
+      "k": -19,
+      "primes_with_leg_eq_1": 213,
+      "reciprocal_pairs_count": 3,
+      "reciprocal_pairs": [
+        [
+          13,
+          23,
+          299
+        ],
+        [
+          17,
+          37,
+          629
+        ],
+        [
+          17,
+          1181,
+          20077
+        ]
+      ]
+    },
+    {
+      "k": 20,
+      "primes_with_leg_eq_1": 203,
+      "reciprocal_pairs_count": 1,
+      "reciprocal_pairs": [
+        [
+          13,
+          227,
+          2951
+        ]
+      ]
+    },
+    {
+      "k": 21,
+      "primes_with_leg_eq_1": 209,
+      "reciprocal_pairs_count": 1,
+      "reciprocal_pairs": [
+        [
+          1069,
+          2971,
+          3175999
+        ]
+      ]
+    },
+    {
+      "k": -22,
+      "primes_with_leg_eq_1": 209,
+      "reciprocal_pairs_count": 1,
+      "reciprocal_pairs": [
+        [
+          3,
+          5,
+          15
+        ]
+      ]
+    },
+    {
+      "k": 23,
+      "primes_with_leg_eq_1": 205,
+      "reciprocal_pairs_count": 1,
+      "reciprocal_pairs": [
+        [
+          3,
+          5,
+          15
+        ]
+      ]
+    },
+    {
+      "k": -23,
+      "primes_with_leg_eq_1": 204,
+      "reciprocal_pairs_count": 1,
+      "reciprocal_pairs": [
+        [
+          19,
+          83,
+          1577
+        ]
+      ]
+    },
+    {
+      "k": -25,
+      "primes_with_leg_eq_1": 210,
+      "reciprocal_pairs_count": 1,
+      "reciprocal_pairs": [
+        [
+          3,
+          11,
+          33
+        ]
+      ]
+    },
+    {
+      "k": 26,
+      "primes_with_leg_eq_1": 209,
+      "reciprocal_pairs_count": 1,
+      "reciprocal_pairs": [
+        [
+          53,
+          337,
+          17861
+        ]
+      ]
+    },
+    {
+      "k": -26,
+      "primes_with_leg_eq_1": 209,
+      "reciprocal_pairs_count": 2,
+      "reciprocal_pairs": [
+        [
+          11,
+          17,
+          187
+        ],
+        [
+          17,
+          59,
+          1003
+        ]
+      ]
+    },
+    {
+      "k": -27,
+      "primes_with_leg_eq_1": 211,
+      "reciprocal_pairs_count": 1,
+      "reciprocal_pairs": [
+        [
+          5,
+          59,
+          295
+        ]
+      ]
+    },
+    {
+      "k": 28,
+      "primes_with_leg_eq_1": 204,
+      "reciprocal_pairs_count": 1,
+      "reciprocal_pairs": [
+        [
+          13,
+          157,
+          2041
+        ]
+      ]
+    },
+    {
+      "k": 29,
+      "primes_with_leg_eq_1": 210,
+      "reciprocal_pairs_count": 1,
+      "reciprocal_pairs": [
+        [
+          3,
+          7,
+          21
+        ]
+      ]
+    },
+    {
+      "k": 34,
+      "primes_with_leg_eq_1": 208,
+      "reciprocal_pairs_count": 1,
+      "reciprocal_pairs": [
+        [
+          67,
+          2243,
+          150281
+        ]
+      ]
+    },
+    {
+      "k": 53,
+      "primes_with_leg_eq_1": 203,
+      "reciprocal_pairs_count": 3,
+      "reciprocal_pairs": [
+        [
+          3,
+          5,
+          15
+        ],
+        [
+          5,
+          7,
+          35
+        ],
+        [
+          97,
+          181,
+          17557
+        ]
+      ]
+    },
+    {
+      "k": -54,
+      "primes_with_leg_eq_1": 207,
+      "reciprocal_pairs_count": 7,
+      "reciprocal_pairs": [
+        [
+          7,
+          13,
+          91
+        ],
+        [
+          13,
+          19,
+          247
+        ],
+        [
+          13,
+          31,
+          403
+        ],
+        [
+          19,
+          67,
+          1273
+        ],
+        [
+          31,
+          1123,
+          34813
+        ],
+        [
+          103,
+          283,
+          29149
+        ],
+        [
+          163,
+          709,
+          115567
+        ]
+      ]
+    },
+    {
+      "k": 123,
+      "primes_with_leg_eq_1": 214,
+      "reciprocal_pairs_count": 1,
+      "reciprocal_pairs": [
+        [
+          5,
+          7,
+          35
+        ]
+      ]
+    }
+  ],
+  "legendre_sufficiency_counterexamples": [
+    {
+      "k": 3,
+      "p": 5,
+      "q": 29,
+      "q_dvd_2p_sub_k": true,
+      "p_dvd_2q_sub_k": false,
+      "leg_2k_p": 1,
+      "leg_2k_q": 1,
+      "pq_in_Ak": false
+    },
+    {
+      "k": 3,
+      "p": 19,
+      "q": 5,
+      "q_dvd_2p_sub_k": true,
+      "p_dvd_2q_sub_k": false,
+      "leg_2k_p": 1,
+      "leg_2k_q": 1,
+      "pq_in_Ak": false
+    },
+    {
+      "k": 3,
+      "p": 19,
+      "q": 23,
+      "q_dvd_2p_sub_k": true,
+      "p_dvd_2q_sub_k": false,
+      "leg_2k_p": 1,
+      "leg_2k_q": 1,
+      "pq_in_Ak": false
+    },
+    {
+      "k": 3,
+      "p": 19,
+      "q": 47,
+      "q_dvd_2p_sub_k": true,
+      "p_dvd_2q_sub_k": false,
+      "leg_2k_p": 1,
+      "leg_2k_q": 1,
+      "pq_in_Ak": false
+    },
+    {
+      "k": 3,
+      "p": 19,
+      "q": 97,
+      "q_dvd_2p_sub_k": true,
+      "p_dvd_2q_sub_k": false,
+      "leg_2k_p": 1,
+      "leg_2k_q": 1,
+      "pq_in_Ak": false
+    },
+    {
+      "k": 3,
+      "p": 23,
+      "q": 5,
+      "q_dvd_2p_sub_k": true,
+      "p_dvd_2q_sub_k": false,
+      "leg_2k_p": 1,
+      "leg_2k_q": 1,
+      "pq_in_Ak": false
+    },
+    {
+      "k": 3,
+      "p": 43,
+      "q": 5,
+      "q_dvd_2p_sub_k": true,
+      "p_dvd_2q_sub_k": false,
+      "leg_2k_p": 1,
+      "leg_2k_q": 1,
+      "pq_in_Ak": false
+    },
+    {
+      "k": 3,
+      "p": 43,
+      "q": 211,
+      "q_dvd_2p_sub_k": true,
+      "p_dvd_2q_sub_k": false,
+      "leg_2k_p": 1,
+      "leg_2k_q": 1,
+      "pq_in_Ak": false
+    },
+    {
+      "k": 3,
+      "p": 47,
+      "q": 5,
+      "q_dvd_2p_sub_k": true,
+      "p_dvd_2q_sub_k": false,
+      "leg_2k_p": 1,
+      "leg_2k_q": 1,
+      "pq_in_Ak": false
+    },
+    {
+      "k": 3,
+      "p": 53,
+      "q": 2203,
+      "q_dvd_2p_sub_k": true,
+      "p_dvd_2q_sub_k": false,
+      "leg_2k_p": 1,
+      "leg_2k_q": 1,
+      "pq_in_Ak": false
+    },
+    {
+      "k": 3,
+      "p": 67,
+      "q": 5,
+      "q_dvd_2p_sub_k": true,
+      "p_dvd_2q_sub_k": false,
+      "leg_2k_p": 1,
+      "leg_2k_q": 1,
+      "pq_in_Ak": false
+    },
+    {
+      "k": 3,
+      "p": 67,
+      "q": 19,
+      "q_dvd_2p_sub_k": true,
+      "p_dvd_2q_sub_k": false,
+      "leg_2k_p": 1,
+      "leg_2k_q": 1,
+      "pq_in_Ak": false
+    },
+    {
+      "k": 3,
+      "p": 67,
+      "q": 97,
+      "q_dvd_2p_sub_k": true,
+      "p_dvd_2q_sub_k": false,
+      "leg_2k_p": 1,
+      "leg_2k_q": 1,
+      "pq_in_Ak": false
+    },
+    {
+      "k": 3,
+      "p": 71,
+      "q": 5,
+      "q_dvd_2p_sub_k": true,
+      "p_dvd_2q_sub_k": false,
+      "leg_2k_p": 1,
+      "leg_2k_q": 1,
+      "pq_in_Ak": false
+    },
+    {
+      "k": 3,
+      "p": 101,
+      "q": 163,
+      "q_dvd_2p_sub_k": true,
+      "p_dvd_2q_sub_k": false,
+      "leg_2k_p": 1,
+      "leg_2k_q": 1,
+      "pq_in_Ak": false
+    }
+  ]
+}

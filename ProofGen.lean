@@ -56,6 +56,8 @@ import ProofGen.Erdos479.TrackFAnalyticDynamics
 import ProofGen.Erdos479.Phase7UnboundedLiftAndTrackE
 import ProofGen.Erdos479.Phase7PrimePowerGap
 import ProofGen.Erdos479.Phase7MonomialAndAlignment
+import ProofGen.Erdos479.Phase8TransferGraph
+import ProofGen.Erdos479.Phase8SeedAndObstructions
 import ProofGen.Erdos479.Main
 
 /-!

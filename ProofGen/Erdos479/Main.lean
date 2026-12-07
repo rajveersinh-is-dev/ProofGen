@@ -19,6 +19,7 @@ public import ProofGen.Erdos479.SubclassClassification
 public import ProofGen.Erdos479.ReductionAudit
 public import ProofGen.Erdos479.OrderLiftingAndShift
 public import ProofGen.Erdos479.TransferAndMultiplicity
+public import ProofGen.Erdos479.HigherOrderMonomialChains
 public import ProofGen.Erdos479.Phase6LiftingDichotomy
 public import ProofGen.Erdos479.Phase6PrimePowerGap
 public import ProofGen.Erdos479.Phase6MonomialAndAlignment
@@ -27,6 +28,8 @@ public import ProofGen.Erdos479.TrackFAnalyticDynamics
 public import ProofGen.Erdos479.Phase7UnboundedLiftAndTrackE
 public import ProofGen.Erdos479.Phase7PrimePowerGap
 public import ProofGen.Erdos479.Phase7MonomialAndAlignment
+public import ProofGen.Erdos479.Phase8TransferGraph
+public import ProofGen.Erdos479.Phase8SeedAndObstructions
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -116,6 +119,39 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `mem_A_mul_prime_iff`, `infinite_of_goodBlockStep`, `bare_NAP_of_odd_mem_A`,
     `ExpFamAP_implies_NAPUnbounded`, `NAPUnbounded_implies_infinite`, and
     `RecurrenceAlign_implies_infinite`.
+16. Research Track C Higher-Order Monomial Chains (`HigherOrderMonomialChains.lean`):
+    `factorization_orderOf_two_prime_le_of_dvd_mul_pow`,
+    `div_gcd_dvd_of_dvd_mul_pow`, `index_dvd_mul_n_of_dvd_mul_pow_two`,
+    `orderOf_k_prime_eq_index`, `prime_dvd_k_pow_sub_one_of_index_dvd`,
+    `prime_dvd_div_gcd_of_pow_two_dvd`,
+    `prime_dvd_orderOf_k_prime_of_sq_dvd`,
+    `finite_mem_A_of_forall_prime_index_dvd`,
+    `finite_mem_A_of_sq_mul_pow_two_and_bounded_index`,
+    `finite_mem_A_of_sq_mul_pow_two_of_bounded_excess`, and the concrete
+    square chain `fifty_seven_mem_A_sixty_five` (`57 ∈ A 65`,
+    `3 ∣ ord_19(65)`).
+17. Bridge Theorems: Lifting Dichotomy × Power Transfer
+    (`BridgeLiftingTransfer.lean`):
+    `factorization_le_of_pow_dvd_mem_A` (exponent cap
+    `e ≤ v_q(k^{ord_q(k)} - 1)`), `mem_wieferichOrderPrimes_of_pow_two_dvd_of_mem_A`,
+    distinguished-prime exclusions for `k = ±ℓ^a`
+    (`not_prime_dvd_mem_A_of_prime_pow_abs`,
+    `prime_pow_abs_not_mem_oddPrimeSupport`,
+    `prime_pow_abs_not_mem_wieferichOrderPrimes`,
+    `mul_prime_pow_abs_not_mem_A`), gap-prime criteria for `k = 2 ± ℓ^a`
+    (`prime_sq_mem_A_iff_wieferich_two_add_prime_pow`,
+    `prime_sq_mem_A_iff_wieferich_two_sub_prime_pow`), power-transfer
+    monotonicity of `W^*` (`wieferichOrderPrimes_subset_pow`,
+    `mem_wieferichOrderPrimes_pow_iff_of_not_dvd`,
+    `wieferichOrderPrimes_pow_infinite_iff`,
+    `unbounded_outsideOrderIndex_pow_of_finite_wieferich`,
+    `unbounded_outsideOrderIndex_pow_of_aligned_infinite`,
+    `not_mul_mem_pow_of_odd_of_two_dvd`), the gap-prime transfer iff
+    `mem_A_pow_prime_iff_orderOf_two_dvd`, and boost finiteness
+    (`mul_prime_pow_mul_prime_pow_mem_A_iff`,
+    `mul_prime_pow_not_mem_A_of_gt_bound`, `not_pure_prime_pow_chain`,
+    `exists_chain_not_pure_prime_pow_of_H_seeded`,
+    `orderOf_prime_dvd_of_prime_pow_boost`).
 -/
 
 @[expose] public section

@@ -1,0 +1,30 @@
+[
+  {
+    "task_id": "W2_SubQ_QuotaRetry_SeedProof",
+    "track": "Quota Retry (SubQ)",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T13:13:59Z",
+    "duration_s": 3.63,
+    "returncode": 1,
+    "out_path": "research\\phase8\\agent_outputs\\wave2\\W2_SubQ_QuotaRetry_SeedProof.md",
+    "stdout_chars": 0,
+    "stderr_snippet": "\u001b[0m\n> build \u00b7 subq-savant-1.4-free\n\u001b[91m\u001b[1mError: \u001b[0mFree usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.",
+    "stdout_snippet": "",
+    "usage_limit_hit": true,
+    "status": "ERROR"
+  },
+  {
+    "task_id": "W2_Tinsel_QuotaRetry_Adversarial",
+    "track": "Quota Retry (Tinsel)",
+    "model": "opencode/tinsel-alpha-free",
+    "started_utc": "2026-12-07T13:13:59Z",
+    "duration_s": 3.83,
+    "returncode": 1,
+    "out_path": "research\\phase8\\agent_outputs\\wave2\\W2_Tinsel_QuotaRetry_Adversarial.md",
+    "stdout_chars": 0,
+    "stderr_snippet": "\u001b[0m\n> build \u00b7 tinsel-alpha-free\n\u001b[91m\u001b[1mError: \u001b[0mFree usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.",
+    "stdout_snippet": "",
+    "usage_limit_hit": true,
+    "status": "ERROR"
+  }
+]
