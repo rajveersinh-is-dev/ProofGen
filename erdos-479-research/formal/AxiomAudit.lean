@@ -111,3 +111,11 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.even_base_unified_power_transfer_infinite
 #print axioms ProofGen.Erdos479.even_base_two_pow_transfer_mem_A
 #print axioms ProofGen.Erdos479.even_base_two_pow_transfer_infinite
+#print axioms ProofGen.Erdos479.finite_mem_A_of_linear_order_dvd_v2_gcd
+#print axioms ProofGen.Erdos479.finite_mem_A_of_geometric_progression
+#print axioms ProofGen.Erdos479.finite_mem_A_of_orderOf_two_dvd_mul_pow_of_omegaO_le
+#print axioms ProofGen.Erdos479.even_or_odd_power_transfer_mem_A
+#print axioms ProofGen.Erdos479.odd_prime_pow_transfer_mem_A
+#print axioms ProofGen.Erdos479.even_or_odd_power_transfer_infinite
+#print axioms ProofGen.Erdos479.even_ne_zero_exists_two_gt_one_mem_A
+#print axioms ProofGen.Erdos479.mod_six_eq_five_exists_two_gt_one_mem_A

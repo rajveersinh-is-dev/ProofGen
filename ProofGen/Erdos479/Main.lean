@@ -61,7 +61,9 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `mersenne_fermat_multiple_not_mem_A`, `finite_odd_of_bounded_fraction_order`,
     `orderOf_two_pow_sub_lower_bound`, `finite_mem_A_of_linear_order_dvd_iff`,
     `orderOf_two_dvd_oddPart_pow_imp_eq_one`, `oddPart_minFac_dvd_of_orderOf_two_dvd_mul_pow`,
-    and `finite_mem_A_of_orderOf_two_dvd_mul_oddPart`.
+    `finite_mem_A_of_orderOf_two_dvd_mul_oddPart`, `finite_mem_A_of_linear_order_dvd_v2_gcd`,
+    `finite_mem_A_of_geometric_progression`, and
+    `finite_mem_A_of_orderOf_two_dvd_mul_pow_of_omegaO_le`.
 13. Phase 4 Subclass Classification & Transfers (`SubclassClassification.lean`):
     `orderOf_k_eq_orderOf_two_div_gcd_of_mem_A`, `finite_mem_A_of_orderOf_k_le`,
     `finite_mem_A_of_orderOf_two_le`, `finite_mem_A_lt_two_large_order_primes`,
@@ -71,7 +73,9 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `six_not_dvd_mem_A_of_mod_six_eq_two`, `A_inter_omegaO_eq_one_empty_iff`,
     `A_inter_omegaO_eq_one_empty_remaining_iff`, `even_base_unified_power_transfer_mem_A`,
     `even_base_unified_power_transfer_infinite`, `even_base_two_pow_transfer_mem_A`,
-    and `even_base_two_pow_transfer_infinite`.
+    `even_base_two_pow_transfer_infinite`, `even_or_odd_power_transfer_mem_A`,
+    `odd_prime_pow_transfer_mem_A`, `even_or_odd_power_transfer_infinite`,
+    `even_ne_zero_exists_two_gt_one_mem_A`, and `mod_six_eq_five_exists_two_gt_one_mem_A`.
 -/
 
 @[expose] public section

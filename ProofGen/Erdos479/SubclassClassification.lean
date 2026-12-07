@@ -22,6 +22,9 @@ This module formalizes the Phase 4 Groups C/F, H, and Track 3 theorems:
    - `A_inter_omegaO_eq_one_empty_iff` & `A_inter_omegaO_eq_one_empty_remaining_iff`
    - `even_base_two_pow_transfer_mem_A` & `even_base_two_pow_transfer_infinite`
    - `even_base_unified_power_transfer_mem_A` & `even_base_unified_power_transfer_infinite`
+4. **Cycle 4 Mixed LTE Power Transfers & Unconditional Multiplicity Bounds:**
+   - `even_or_odd_power_transfer_mem_A`, `odd_prime_pow_transfer_mem_A`, and `even_or_odd_power_transfer_infinite`
+   - `even_ne_zero_exists_two_gt_one_mem_A` & `mod_six_eq_five_exists_two_gt_one_mem_A`
 -/
 
 @[expose] public section
@@ -858,16 +861,66 @@ theorem A_inter_omegaO_eq_one_empty_remaining_iff {k : ℤ} (hk0 : k ≠ 0) (hk1
 /-- **Unified Even-Base Power Transfer:**
 If `m` is even, `(p - 1) ∣ m` for every odd prime `p ∣ m`, `c` is even, and `Nat.Coprime c.natAbs (oddPart m)`,
 then `t ∈ A c → m * t ∈ A (c ^ m)` (and in particular `m = 2^r` works for ALL even `c`). -/
-theorem even_base_unified_power_transfer_mem_A {c : ℤ} {m t : ℕ}
-    (hm_even : Even m) (hm_pos : 0 < m)
-    (hm_euler : ∀ p : ℕ, p.Prime → p ≠ 2 → p ∣ m → p - 1 ∣ m)
-    (hc_even : Even c) (hcop_cm : Nat.Coprime c.natAbs (oddPart m))
+private lemma int_modEq_one_pow_prime_pow {x : ℤ} {p a₀ s : ℕ}
+    (hp : p.Prime) (hp2 : p ≠ 2) (ha₀ : 1 ≤ a₀)
+    (hx : x ≡ 1 [ZMOD ((p ^ a₀ : ℕ) : ℤ)]) :
+    x ^ (p ^ s) ≡ 1 [ZMOD ((p ^ (a₀ + s) : ℕ) : ℤ)] := by
+  induction s with
+  | zero => simpa using hx
+  | succ s ih =>
+    have hdvd : ((p ^ (a₀ + s) : ℕ) : ℤ) ∣ x ^ (p ^ s) - 1 := ih.symm.dvd
+    obtain ⟨z, hz⟩ := hdvd
+    have hval : x ^ (p ^ s) = 1 + z * ((p ^ (a₀ + s) : ℕ) : ℤ) := by linarith
+    rw [pow_succ, pow_mul, hval]
+    refine Int.ModEq.symm (Int.modEq_iff_dvd.mpr ?_)
+    have hsplit : ∑ i ∈ Finset.range (p + 1),
+        (1 : ℤ) ^ i * (z * ((p ^ (a₀ + s) : ℕ) : ℤ)) ^ (p - i) * (p.choose i : ℤ) =
+        (∑ i ∈ Finset.range p,
+          (1 : ℤ) ^ i * (z * ((p ^ (a₀ + s) : ℕ) : ℤ)) ^ (p - i) * (p.choose i : ℤ)) + 1 := by
+      rw [Finset.sum_range_succ]; simp
+    have hdiff : (1 + z * ((p ^ (a₀ + s) : ℕ) : ℤ)) ^ p - 1 =
+        ∑ i ∈ Finset.range p,
+          (1 : ℤ) ^ i * (z * ((p ^ (a₀ + s) : ℕ) : ℤ)) ^ (p - i) * (p.choose i : ℤ) := by
+      rw [add_pow, hsplit]; ring
+    rw [hdiff]
+    refine Finset.dvd_sum fun i hi => ?_
+    have hi_lt : i < p := Finset.mem_range.mp hi
+    by_cases hi0 : i = 0
+    · subst hi0
+      simp only [pow_zero, one_mul, Nat.sub_zero, Nat.choose_zero_right, Nat.cast_one, mul_one]
+      have hpow_dvd : ((p ^ (a₀ + (s + 1)) : ℕ) : ℤ) ∣ ((p ^ (a₀ + s) : ℕ) : ℤ) ^ p := by
+        have hnat : p ^ (a₀ + (s + 1)) ∣ (p ^ (a₀ + s)) ^ p := by
+          rw [← pow_mul]; refine pow_dvd_pow p ?_
+          have hp3 : 3 ≤ p := by have := hp.two_le; omega
+          nlinarith
+        exact_mod_cast hnat
+      exact hpow_dvd.trans (by rw [mul_pow]; exact dvd_mul_left _ _)
+    · have hp_choose : (p : ℤ) ∣ (p.choose i : ℤ) :=
+        Int.natCast_dvd_natCast.mpr (Nat.Prime.dvd_choose_self hp hi0 hi_lt)
+      have hm_dvd : ((p ^ (a₀ + s) : ℕ) : ℤ) ∣ (z * ((p ^ (a₀ + s) : ℕ) : ℤ)) ^ (p - i) :=
+        (dvd_mul_left _ z).trans (dvd_pow_self _ (by omega))
+      have hmul : ((p ^ (a₀ + (s + 1)) : ℕ) : ℤ) ∣
+          (z * ((p ^ (a₀ + s) : ℕ) : ℤ)) ^ (p - i) * (p.choose i : ℤ) := by
+        have hcast : ((p ^ (a₀ + (s + 1)) : ℕ) : ℤ) =
+            ((p ^ (a₀ + s) : ℕ) : ℤ) * (p : ℤ) := by
+          push_cast; rw [show a₀ + (s + 1) = (a₀ + s) + 1 by omega, pow_succ]
+        rw [hcast]
+        exact mul_dvd_mul hm_dvd hp_choose
+      simpa [one_pow, one_mul] using hmul
+
+/-- **General Mixed Even/Odd LTE Power Transfer:**
+For `m > 0`, if `2 ∣ m → Even c` and every odd prime `p ∣ m` satisfies either `p ∣ t` (LTE route,
+requiring neither `Even m` nor `p - 1 ∣ m`) or `(p - 1 ∣ m ∧ ¬ (p : ℤ) ∣ c)` (Euler route),
+then `t ∈ A c → m * t ∈ A (c ^ m)`. -/
+theorem even_or_odd_power_transfer_mem_A {c : ℤ} {m t : ℕ}
+    (hm_pos : 0 < m)
+    (h2 : 2 ∣ m → Even c)
+    (hodd : ∀ p : ℕ, p.Prime → p ≠ 2 → p ∣ m →
+      p ∣ t ∨ (p - 1 ∣ m ∧ ¬ (p : ℤ) ∣ c))
     (ht : t ∈ A c) :
     m * t ∈ A (c ^ m) := by
   have ht_pos : 0 < t := ht.1
   refine ⟨Nat.mul_pos hm_pos ht_pos, ?_⟩
-  have hc_2dvd : (2 : ℤ) ∣ c := by obtain ⟨s, hs⟩ := hc_even; exact ⟨s, by omega⟩
-  -- Factor `t` into prime-power parts dividing `m` and coprime part `u`
   let S_m := (m * t).primeFactors.filter (fun p => p ∣ m)
   let S_u := (m * t).primeFactors.filter (fun p => ¬ p ∣ m)
   have hdisj : Disjoint S_m S_u := Finset.disjoint_filter.mpr fun _ _ h1 h2 => h2 h1
@@ -894,12 +947,12 @@ theorem even_base_unified_power_transfer_mem_A {c : ℤ} {m t : ℕ}
   suffices hboth : (N_m : ℤ) ∣ (2 : ℤ) ^ (m * t) - c ^ m ∧
       (N_u : ℤ) ∣ (2 : ℤ) ^ (m * t) - c ^ m by
     have h1 := hboth.1
-    have h2 := hboth.2
-    rw [← hmt_eq] at h1 h2
-    rw [← hmt_eq]; push_cast; exact hcopZ.mul_dvd h1 h2
+    have h2' := hboth.2
+    rw [← hmt_eq] at h1 h2'
+    rw [← hmt_eq]; push_cast; exact hcopZ.mul_dvd h1 h2'
   constructor
-  · -- Divisibility by `N_m`: every `p ∈ S_m` has `p ∣ m`
-    have hprod_dvd : ∀ z : ℤ, (N_m : ℤ) ∣ z ↔ ∀ p ∈ S_m, ((p ^ (m * t).factorization p : ℕ) : ℤ) ∣ z := by
+  · have hprod_dvd : ∀ z : ℤ, (N_m : ℤ) ∣ z ↔
+        ∀ p ∈ S_m, ((p ^ (m * t).factorization p : ℕ) : ℤ) ∣ z := by
       intro z
       rw [Int.natCast_dvd]
       have prod_aux : ∀ T : Finset ℕ, (∀ p ∈ T, p.Prime) →
@@ -938,6 +991,8 @@ theorem even_base_unified_power_transfer_mem_A {c : ℤ} {m t : ℕ}
       rw [Nat.factorization_mul hm_pos.ne' ht_pos.ne', Finsupp.add_apply]
     by_cases hp2 : p = 2
     · subst hp2
+      have hc_even : Even c := h2 hp_m
+      have hc_2dvd : (2 : ℤ) ∣ c := by obtain ⟨s, hs⟩ := hc_even; exact ⟨s, by omega⟩
       let a := t.factorization 2
       let e := m.factorization 2
       have h2a_t : 2 ^ a ∣ t := Nat.ordProj_dvd t 2
@@ -945,8 +1000,7 @@ theorem even_base_unified_power_transfer_mem_A {c : ℤ} {m t : ℕ}
       have h2e_m : 2 ^ e ∣ m := Nat.ordProj_dvd m 2
       have he_le_m : 2 ^ e ≤ m := Nat.le_of_dvd hm_pos h2e_m
       have he_pos : 1 ≤ e :=
-        Nat.Prime.factorization_pos_of_dvd Nat.prime_two hm_pos.ne'
-          (by obtain ⟨u, hu⟩ := hm_even; exact ⟨u, by omega⟩)
+        Nat.Prime.factorization_pos_of_dvd Nat.prime_two hm_pos.ne' hp_m
       have ha_le_va : a ≤ c.natAbs.factorization 2 ∨ c = 0 := by
         by_cases hc0 : c = 0
         · exact Or.inr hc0
@@ -989,149 +1043,140 @@ theorem even_base_unified_power_transfer_mem_A {c : ℤ} {m t : ℕ}
           exact dvd_zero _
       rw [hfac_eq]
       exact dvd_sub hpow2 hcm_dvd
-    · -- Odd prime `p ∣ m`
-      have hp_oddPart : p ∣ oddPart m := by
-        have hcop2p : Nat.Coprime (2 ^ m.factorization 2) p :=
-          (Nat.prime_two.coprime_iff_not_dvd.mpr fun h =>
-            hp2 ((Nat.prime_dvd_prime_iff_eq Nat.prime_two hp).mp h).symm).pow_left _
-        have hmul : p ∣ 2 ^ m.factorization 2 * oddPart m := by rw [two_pow_mul_oddPart]; exact hp_m
-        exact hcop2p.symm.dvd_of_dvd_mul_left hmul
-      have hpc_ndvd : ¬ (p : ℤ) ∣ c := by
-        intro hpc
-        have hpc_nat : p ∣ c.natAbs := Int.natCast_dvd.mp (by simpa using hpc)
-        have hdvd_gcd : p ∣ Nat.gcd c.natAbs (oddPart m) := Nat.dvd_gcd hpc_nat hp_oddPart
-        rw [hcop_cm] at hdvd_gcd
-        exact hp.not_dvd_one hdvd_gcd
-      have hp1_m : p - 1 ∣ m := hm_euler p hp hp2 hp_m
+    · -- Odd prime `p ∣ m`: split between LTE (`p ∣ t`) and Euler (`p - 1 ∣ m ∧ p ∤ c`)
       let e := m.factorization p
       let b := t.factorization p
       have he_pos : 1 ≤ e := Nat.Prime.factorization_pos_of_dvd hp hm_pos.ne' hp_m
       have hpe_m : p ^ e ∣ m := Nat.ordProj_dvd m p
       have hpb_t : p ^ b ∣ t := Nat.ordProj_dvd t p
-      have hp_two_le := hp.two_le
-      have h_phi_dvd_mt : (p - 1) * p ^ (e + b - 1) ∣ m * t := by
-        have hcop_p1_p : Nat.Coprime (p - 1) (p ^ e) :=
-          (Nat.Coprime.symm (hp.coprime_iff_not_dvd.mpr (by
-            intro hdiv
-            have := Nat.le_of_dvd (by omega) hdiv
-            omega))).pow_right e
-        have h1 : (p - 1) * p ^ e ∣ m := hcop_p1_p.mul_dvd_of_dvd_of_dvd hp1_m hpe_m
-        have h2 : (p - 1) * p ^ (e + b) ∣ m * t := by
-          rw [pow_add, ← mul_assoc]
-          exact mul_dvd_mul h1 hpb_t
-        have hpow_dvd : p ^ (e + b - 1) ∣ p ^ (e + b) := pow_dvd_pow p (Nat.sub_le _ 1)
-        exact (mul_dvd_mul_left (p - 1) hpow_dvd).trans h2
-      have h_tot_dvd : (p ^ (e + b)).totient ∣ m * t := by
-        rw [Nat.totient_prime_pow hp (by omega)]
-        simpa [mul_comm] using h_phi_dvd_mt
-      have hcop2p : Nat.Coprime 2 (p ^ (e + b)) :=
-        (Nat.prime_two.coprime_iff_not_dvd.mpr fun h =>
-          hp2 ((Nat.prime_dvd_prime_iff_eq Nat.prime_two hp).mp h).symm).pow_right _
-      have h2mt_1 : (2 : ℤ) ^ (m * t) ≡ 1 [ZMOD ((p ^ (e + b) : ℕ) : ℤ)] := by
-        obtain ⟨u, hu⟩ := h_tot_dvd
-        have heul : (2 : ℕ) ^ (p ^ (e + b)).totient ≡ 1 [MOD p ^ (e + b)] :=
-          Nat.ModEq.pow_totient hcop2p
-        have hnat : (2 : ℕ) ^ (m * t) ≡ 1 [MOD p ^ (e + b)] := by
-          rw [hu, pow_mul]
-          simpa [one_pow] using heul.pow u
-        exact_mod_cast hnat
-      -- Now prove `c ^ m ≡ 1 [ZMOD p ^ (e + b)]` using `modEq_pow_prime_pow`!
-      have hcp_1 : (p : ℤ) ∣ c ^ (p - 1) - 1 := by
+      rcases hodd p hp hp2 hp_m with hpt | ⟨hp1_m, hpc_ndvd⟩
+      · -- Branch 1 (LTE): `p ∣ t`
+        have hb_pos : 1 ≤ b := Nat.Prime.factorization_pos_of_dvd hp ht_pos.ne' hpt
+        let um := m / p ^ e
+        let ut := t / p ^ b
+        have hum_not_p : ¬ p ∣ um := Nat.not_dvd_ordCompl hp hm_pos.ne'
+        have hut_not_p : ¬ p ∣ ut := Nat.not_dvd_ordCompl hp ht_pos.ne'
+        have hum_eq : um * p ^ e = m := Nat.div_mul_cancel hpe_m
+        have hut_eq : ut * p ^ b = t := Nat.div_mul_cancel hpb_t
+        have hnot_um_ut : ¬ p ∣ um * ut := fun h => by
+          rcases hp.dvd_mul.mp h with h1 | h2
+          · exact hum_not_p h1
+          · exact hut_not_p h2
+        have hmt_split : um * ut * p ^ (e + b) = m * t := by
+          rw [pow_add]
+          calc um * ut * (p ^ e * p ^ b) = (um * p ^ e) * (ut * p ^ b) := by ring
+            _ = m * t := by rw [hum_eq, hut_eq]
+        have ht_split : ut * p ^ b ∈ A c := by rwa [hut_eq]
+        have hpb_split : p ^ b ∣ ut * p ^ b := dvd_mul_left (p ^ b) ut
+        obtain ⟨hp_ut, hpb_c⟩ :=
+          (odd_prime_pow_dvd_two_pow_mul_sub_iff hp hp2 hb_pos).mp
+            ((Int.natCast_dvd_natCast.mpr hpb_split).trans ht_split.2)
         have : Fact p.Prime := ⟨hp⟩
-        rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
-        push_cast
-        have hcne0 : (c : ZMod p) ≠ 0 := fun h0 =>
-          hpc_ndvd ((ZMod.intCast_zmod_eq_zero_iff_dvd c p).1 h0)
-        rw [ZMod.pow_card_sub_one_eq_one hcne0, sub_self]
-      have hpb_c : ((p ^ b : ℕ) : ℤ) ∣ c ^ (p - 1) - 1 :=
-        odd_prime_pow_dvd_k_pow_pred_sub_one ht hp hp2 hpb_t
-      have hcp_b : c ^ (p - 1) ≡ 1 [ZMOD ((p ^ (max 1 b) : ℕ) : ℤ)] := by
-        rcases Nat.eq_zero_or_pos b with hb0 | hb_pos
-        · rw [hb0, max_eq_left (by omega), pow_one]
-          exact Int.ModEq.symm (Int.modEq_iff_dvd.mpr hcp_1)
-        · rw [max_eq_right hb_pos]
-          exact Int.ModEq.symm (Int.modEq_iff_dvd.mpr hpb_c)
-      have hpe_m_dvd : p ^ e ∣ m / (p - 1) := by
-        have hcop_p1_pe : Nat.Coprime (p - 1) (p ^ e) :=
-          (Nat.Coprime.symm (hp.coprime_iff_not_dvd.mpr (by
-            intro hdiv
-            have := Nat.le_of_dvd (by omega) hdiv
-            omega))).pow_right e
-        have h1 : (p - 1) * p ^ e ∣ m := hcop_p1_pe.mul_dvd_of_dvd_of_dvd hp1_m hpe_m
-        obtain ⟨u, hu⟩ := h1
-        have hp1_pos : 0 < p - 1 := by have := hp.two_le; omega
-        refine ⟨u, ?_⟩
-        calc m / (p - 1) = ((p - 1) * (p ^ e * u)) / (p - 1) := by rw [hu, mul_assoc]
-          _ = p ^ e * u := Nat.mul_div_right _ hp1_pos
-      obtain ⟨w, hw⟩ := hpe_m_dvd
-      have hm_eq_prod : m = (p - 1) * p ^ e * w := by
-        have h := Nat.mul_div_cancel' hp1_m
-        rw [hw] at h
-        calc m = (p - 1) * (p ^ e * w) := h.symm
-          _ = (p - 1) * p ^ e * w := by ring
-      -- Lift `c^(p-1) ≡ 1 [ZMOD p^(max 1 b)]` by `p^e` to get `ZMOD p^(max 1 b + e)`
-      have hlift : (c ^ (p - 1)) ^ (p ^ e) ≡ 1 [ZMOD ((p ^ (max 1 b + e) : ℕ) : ℤ)] := by
-        have step : ∀ s : ℕ, (c ^ (p - 1)) ^ (p ^ s) ≡ 1 [ZMOD ((p ^ (max 1 b + s) : ℕ) : ℤ)] := by
-          intro s
-          induction s with
-          | zero => simpa using hcp_b
-          | succ s ih =>
-            have hdvd : ((p ^ (max 1 b + s) : ℕ) : ℤ) ∣ (c ^ (p - 1)) ^ (p ^ s) - 1 := ih.symm.dvd
-            obtain ⟨z, hz⟩ := hdvd
-            have hval : (c ^ (p - 1)) ^ (p ^ s) = 1 + z * ((p ^ (max 1 b + s) : ℕ) : ℤ) := by
-              linarith
-            rw [pow_succ, pow_mul, hval]
-            refine Int.ModEq.symm (Int.modEq_iff_dvd.mpr ?_)
-            have hsplit : ∑ i ∈ Finset.range (p + 1),
-                (1 : ℤ) ^ i * (z * ((p ^ (max 1 b + s) : ℕ) : ℤ)) ^ (p - i) * (p.choose i : ℤ) =
-                (∑ i ∈ Finset.range p,
-                  (1 : ℤ) ^ i * (z * ((p ^ (max 1 b + s) : ℕ) : ℤ)) ^ (p - i) * (p.choose i : ℤ)) + 1 := by
-              rw [Finset.sum_range_succ]; simp
-            have hdiff : (1 + z * ((p ^ (max 1 b + s) : ℕ) : ℤ)) ^ p - 1 =
-                ∑ i ∈ Finset.range p,
-                  (1 : ℤ) ^ i * (z * ((p ^ (max 1 b + s) : ℕ) : ℤ)) ^ (p - i) * (p.choose i : ℤ) := by
-              rw [add_pow, hsplit]; ring
-            rw [hdiff]
-            refine Finset.dvd_sum fun i hi => ?_
-            have hi_lt : i < p := Finset.mem_range.mp hi
-            by_cases hi0 : i = 0
-            · subst hi0
-              simp only [pow_zero, one_mul, Nat.sub_zero, Nat.choose_zero_right, Nat.cast_one, mul_one]
-              have hpow_dvd : ((p ^ (max 1 b + (s + 1)) : ℕ) : ℤ) ∣
-                  ((p ^ (max 1 b + s) : ℕ) : ℤ) ^ p := by
-                have hnat : p ^ (max 1 b + (s + 1)) ∣ (p ^ (max 1 b + s)) ^ p := by
-                  rw [← pow_mul]; refine pow_dvd_pow p ?_
-                  have hmax1 : 1 ≤ max 1 b := le_max_left 1 b
-                  have hp3 : 3 ≤ p := by have := hp.two_le; omega
-                  nlinarith
-                exact_mod_cast hnat
-              exact hpow_dvd.trans (by rw [mul_pow]; exact dvd_mul_left _ _)
-            · have hp_choose : (p : ℤ) ∣ (p.choose i : ℤ) :=
-                Int.natCast_dvd_natCast.mpr (Nat.Prime.dvd_choose_self hp hi0 hi_lt)
-              have hm_dvd : ((p ^ (max 1 b + s) : ℕ) : ℤ) ∣
-                  (z * ((p ^ (max 1 b + s) : ℕ) : ℤ)) ^ (p - i) :=
-                (dvd_mul_left _ z).trans (dvd_pow_self _ (by omega))
-              have hmul : ((p ^ (max 1 b + (s + 1)) : ℕ) : ℤ) ∣
-                  (z * ((p ^ (max 1 b + s) : ℕ) : ℤ)) ^ (p - i) * (p.choose i : ℤ) := by
-                have hcast : ((p ^ (max 1 b + (s + 1)) : ℕ) : ℤ) =
-                    ((p ^ (max 1 b + s) : ℕ) : ℤ) * (p : ℤ) := by
-                  push_cast; rw [show max 1 b + (s + 1) = (max 1 b + s) + 1 by omega, pow_succ]
-                rw [hcast]
-                exact mul_dvd_mul hm_dvd hp_choose
-              simpa [one_pow, one_mul] using hmul
-        exact step e
-      have hcm_1 : c ^ m ≡ 1 [ZMOD ((p ^ (e + b) : ℕ) : ℤ)] := by
-        have hdvd_pow : ((p ^ (e + b) : ℕ) : ℤ) ∣ ((p ^ (max 1 b + e) : ℕ) : ℤ) := by
-          exact_mod_cast pow_dvd_pow p (by omega)
-        have h1 : (c ^ (p - 1)) ^ (p ^ e) ≡ 1 [ZMOD ((p ^ (e + b) : ℕ) : ℤ)] :=
-          hlift.of_dvd hdvd_pow
-        have h2 := h1.pow w
-        rw [← pow_mul, ← pow_mul, ← mul_assoc, ← hm_eq_prod, one_pow] at h2
-        exact h2
-      rw [hfac_eq]
-      exact (h2mt_1.trans hcm_1.symm).symm.dvd
-  · -- Divisibility by `N_u`: `N_u ∣ t` since no prime in `S_u` divides `m`!
-    have hNu_dvd_t : N_u ∣ t := by
+        have h2ut_c : (2 : ZMod p) ^ ut = (c : ZMod p) := by
+          have hz := (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).2 hp_ut
+          push_cast at hz
+          exact sub_eq_zero.mp hz
+        have hcpe_c : (c : ZMod p) ^ (p ^ e) = (c : ZMod p) := by
+          have step : ∀ s : ℕ, (c : ZMod p) ^ (p ^ s) = (c : ZMod p) := by
+            intro s
+            induction s with
+            | zero => simp
+            | succ s ih => rw [pow_succ, pow_mul, ih, ZMod.pow_card]
+          exact step e
+        have hp_umut : (p : ℤ) ∣ (2 : ℤ) ^ (um * ut) - c ^ m := by
+          rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
+          push_cast
+          rw [mul_comm um ut, pow_mul, h2ut_c, ← hum_eq, mul_comm um (p ^ e), pow_mul, hcpe_c,
+            sub_self]
+        have hcp_b : c ^ (p - 1) ≡ 1 [ZMOD ((p ^ b : ℕ) : ℤ)] :=
+          Int.ModEq.symm (Int.modEq_iff_dvd.mpr hpb_c)
+        have hlift := int_modEq_one_pow_prime_pow hp hp2 hb_pos hcp_b (s := e)
+        have hcm_eb : ((p ^ (e + b) : ℕ) : ℤ) ∣ (c ^ m) ^ (p - 1) - 1 := by
+          have hpow_um := hlift.pow um
+          rw [← pow_mul, ← pow_mul, one_pow] at hpow_um
+          have hexp : (p - 1) * (p ^ e * um) = m * (p - 1) := by
+            rw [mul_comm (p ^ e) um, hum_eq]; ring
+          rw [hexp, pow_mul] at hpow_um
+          have heq_eb : b + e = e + b := add_comm b e
+          rw [heq_eb] at hpow_um
+          exact hpow_um.symm.dvd
+        rw [hfac_eq, ← hmt_split]
+        exact (odd_prime_pow_dvd_two_pow_mul_sub_iff hp hp2 (by omega)).mpr
+          ⟨hp_umut, hcm_eb⟩
+      · -- Branch 2 (Euler): `p - 1 ∣ m ∧ ¬ (p : ℤ) ∣ c`
+        have hp_two_le := hp.two_le
+        have h_phi_dvd_mt : (p - 1) * p ^ (e + b - 1) ∣ m * t := by
+          have hcop_p1_p : Nat.Coprime (p - 1) (p ^ e) :=
+            (Nat.Coprime.symm (hp.coprime_iff_not_dvd.mpr (by
+              intro hdiv
+              have := Nat.le_of_dvd (by omega) hdiv
+              omega))).pow_right e
+          have h1 : (p - 1) * p ^ e ∣ m := hcop_p1_p.mul_dvd_of_dvd_of_dvd hp1_m hpe_m
+          have h2 : (p - 1) * p ^ (e + b) ∣ m * t := by
+            rw [pow_add, ← mul_assoc]
+            exact mul_dvd_mul h1 hpb_t
+          have hpow_dvd : p ^ (e + b - 1) ∣ p ^ (e + b) := pow_dvd_pow p (Nat.sub_le _ 1)
+          exact (mul_dvd_mul_left (p - 1) hpow_dvd).trans h2
+        have h_tot_dvd : (p ^ (e + b)).totient ∣ m * t := by
+          rw [Nat.totient_prime_pow hp (by omega)]
+          simpa [mul_comm] using h_phi_dvd_mt
+        have hcop2p : Nat.Coprime 2 (p ^ (e + b)) :=
+          (Nat.prime_two.coprime_iff_not_dvd.mpr fun h =>
+            hp2 ((Nat.prime_dvd_prime_iff_eq Nat.prime_two hp).mp h).symm).pow_right _
+        have h2mt_1 : (2 : ℤ) ^ (m * t) ≡ 1 [ZMOD ((p ^ (e + b) : ℕ) : ℤ)] := by
+          obtain ⟨u, hu⟩ := h_tot_dvd
+          have heul : (2 : ℕ) ^ (p ^ (e + b)).totient ≡ 1 [MOD p ^ (e + b)] :=
+            Nat.ModEq.pow_totient hcop2p
+          have hnat : (2 : ℕ) ^ (m * t) ≡ 1 [MOD p ^ (e + b)] := by
+            rw [hu, pow_mul]
+            simpa [one_pow] using heul.pow u
+          exact_mod_cast hnat
+        have hcp_1 : (p : ℤ) ∣ c ^ (p - 1) - 1 := by
+          have : Fact p.Prime := ⟨hp⟩
+          rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
+          push_cast
+          have hcne0 : (c : ZMod p) ≠ 0 := fun h0 =>
+            hpc_ndvd ((ZMod.intCast_zmod_eq_zero_iff_dvd c p).1 h0)
+          rw [ZMod.pow_card_sub_one_eq_one hcne0, sub_self]
+        have hpb_c : ((p ^ b : ℕ) : ℤ) ∣ c ^ (p - 1) - 1 :=
+          odd_prime_pow_dvd_k_pow_pred_sub_one ht hp hp2 hpb_t
+        have hcp_b : c ^ (p - 1) ≡ 1 [ZMOD ((p ^ (max 1 b) : ℕ) : ℤ)] := by
+          rcases Nat.eq_zero_or_pos b with hb0 | hb_pos
+          · rw [hb0, max_eq_left (by omega), pow_one]
+            exact Int.ModEq.symm (Int.modEq_iff_dvd.mpr hcp_1)
+          · rw [max_eq_right hb_pos]
+            exact Int.ModEq.symm (Int.modEq_iff_dvd.mpr hpb_c)
+        have hpe_m_dvd : p ^ e ∣ m / (p - 1) := by
+          have hcop_p1_pe : Nat.Coprime (p - 1) (p ^ e) :=
+            (Nat.Coprime.symm (hp.coprime_iff_not_dvd.mpr (by
+              intro hdiv
+              have := Nat.le_of_dvd (by omega) hdiv
+              omega))).pow_right e
+          have h1 : (p - 1) * p ^ e ∣ m := hcop_p1_pe.mul_dvd_of_dvd_of_dvd hp1_m hpe_m
+          obtain ⟨u, hu⟩ := h1
+          have hp1_pos : 0 < p - 1 := by omega
+          refine ⟨u, ?_⟩
+          calc m / (p - 1) = ((p - 1) * (p ^ e * u)) / (p - 1) := by rw [hu, mul_assoc]
+            _ = p ^ e * u := Nat.mul_div_right _ hp1_pos
+        obtain ⟨w, hw⟩ := hpe_m_dvd
+        have hm_eq_prod : m = (p - 1) * p ^ e * w := by
+          have h := Nat.mul_div_cancel' hp1_m
+          rw [hw] at h
+          calc m = (p - 1) * (p ^ e * w) := h.symm
+            _ = (p - 1) * p ^ e * w := by ring
+        have hlift : (c ^ (p - 1)) ^ (p ^ e) ≡ 1 [ZMOD ((p ^ (max 1 b + e) : ℕ) : ℤ)] :=
+          int_modEq_one_pow_prime_pow hp hp2 (le_max_left 1 b) hcp_b
+        have hcm_1 : c ^ m ≡ 1 [ZMOD ((p ^ (e + b) : ℕ) : ℤ)] := by
+          have hdvd_pow : ((p ^ (e + b) : ℕ) : ℤ) ∣ ((p ^ (max 1 b + e) : ℕ) : ℤ) := by
+            exact_mod_cast pow_dvd_pow p (by omega)
+          have h1 : (c ^ (p - 1)) ^ (p ^ e) ≡ 1 [ZMOD ((p ^ (e + b) : ℕ) : ℤ)] :=
+            hlift.of_dvd hdvd_pow
+          have h2 := h1.pow w
+          rw [← pow_mul, ← pow_mul, ← mul_assoc, ← hm_eq_prod, one_pow] at h2
+          exact h2
+        rw [hfac_eq]
+        exact (h2mt_1.trans hcm_1.symm).symm.dvd
+  · have hNu_dvd_t : N_u ∣ t := by
       have hNu_dvd_mt : N_u ∣ m * t := ⟨N_m, by rw [← hmt_eq, mul_comm]⟩
       have hcop_Nu_m : Nat.Coprime N_u m := by
         refine Nat.Coprime.prod_left fun p hp => ?_
@@ -1145,6 +1190,55 @@ theorem even_base_unified_power_transfer_mem_A {c : ℤ} {m t : ℕ}
     have hmt_mod := ht_mod.pow m
     rw [← pow_mul, mul_comm t m] at hmt_mod
     exact hmt_mod.symm.dvd
+
+/-- Unconditional odd-prime LTE power transfer for EVERY `c : ℤ` and odd prime `p`:
+`p ∣ t → t ∈ A c → p ^ r * t ∈ A (c ^ (p ^ r))`. -/
+theorem odd_prime_pow_transfer_mem_A {c : ℤ} {p r t : ℕ}
+    (hp : p.Prime) (hp2 : p ≠ 2) (hpt : p ∣ t) (ht : t ∈ A c) :
+    p ^ r * t ∈ A (c ^ (p ^ r)) := by
+  refine even_or_odd_power_transfer_mem_A (pow_pos hp.pos r) (fun h => absurd h ?_) ?_ ht
+  · intro h2pr
+    have h2p : 2 ∣ p := Nat.prime_two.dvd_of_dvd_pow h2pr
+    exact hp2 ((Nat.prime_dvd_prime_iff_eq Nat.prime_two hp).mp h2p).symm
+  · intro q hq _hq2 hq_dvd
+    left
+    have hqp : q = p := (Nat.prime_dvd_prime_iff_eq hq hp).mp (hq.dvd_of_dvd_pow hq_dvd)
+    exact hqp ▸ hpt
+
+theorem even_or_odd_power_transfer_infinite {c : ℤ} {m : ℕ}
+    (hm_pos : 0 < m)
+    (h2 : 2 ∣ m → Even c)
+    (hodd : ∀ p : ℕ, p.Prime → p ≠ 2 → p ∣ m → p - 1 ∣ m ∧ ¬ (p : ℤ) ∣ c)
+    (hc1 : c ≠ 1) (hcm1 : c ^ m ≠ 1) (hinf : (solutionSet c).Infinite) :
+    (solutionSet (c ^ m)).Infinite := by
+  rw [solutionSet_eq_A hc1] at hinf
+  rw [solutionSet_eq_A hcm1]
+  have hf_inj : Set.InjOn (fun t => m * t) (A c) :=
+    fun _ _ _ _ hxy => Nat.mul_left_cancel hm_pos hxy
+  refine (hinf.image hf_inj).mono ?_
+  rintro _ ⟨t, ht, rfl⟩
+  exact even_or_odd_power_transfer_mem_A hm_pos h2 (fun p hp hp2 hpm => Or.inr (hodd p hp hp2 hpm)) ht
+
+/-- **Unified Even-Base Power Transfer:**
+If `m` is even, `(p - 1) ∣ m` for every odd prime `p ∣ m`, `c` is even, and `Nat.Coprime c.natAbs (oddPart m)`,
+then `t ∈ A c → m * t ∈ A (c ^ m)` (and in particular `m = 2^r` works for ALL even `c`). -/
+theorem even_base_unified_power_transfer_mem_A {c : ℤ} {m t : ℕ}
+    (_hm_even : Even m) (hm_pos : 0 < m)
+    (hm_euler : ∀ p : ℕ, p.Prime → p ≠ 2 → p ∣ m → p - 1 ∣ m)
+    (hc_even : Even c) (hcop_cm : Nat.Coprime c.natAbs (oddPart m))
+    (ht : t ∈ A c) :
+    m * t ∈ A (c ^ m) := by
+  refine even_or_odd_power_transfer_mem_A hm_pos (fun _ => hc_even) (fun p hp hp2 hp_m => Or.inr ⟨hm_euler p hp hp2 hp_m, ?_⟩) ht
+  have hp_oddPart : p ∣ oddPart m := by
+    have hcop2p : Nat.Coprime (2 ^ m.factorization 2) p :=
+      (Nat.prime_two.coprime_iff_not_dvd.mpr fun h =>
+        hp2 ((Nat.prime_dvd_prime_iff_eq Nat.prime_two hp).mp h).symm).pow_left _
+    exact hcop2p.symm.dvd_of_dvd_mul_left (by rw [two_pow_mul_oddPart]; exact hp_m)
+  intro hpc
+  have hpc_nat : p ∣ c.natAbs := Int.natCast_dvd.mp (by simpa using hpc)
+  have hdvd_gcd : p ∣ Nat.gcd c.natAbs (oddPart m) := Nat.dvd_gcd hpc_nat hp_oddPart
+  rw [hcop_cm] at hdvd_gcd
+  exact hp.not_dvd_one hdvd_gcd
 
 theorem even_base_unified_power_transfer_infinite {c : ℤ} {m : ℕ}
     (hm_even : Even m) (hm_pos : 0 < m)
@@ -1213,5 +1307,158 @@ theorem even_base_two_pow_transfer_infinite {c : ℤ} (r : ℕ)
     refine (hinf.image hf_inj).mono ?_
     rintro _ ⟨t, ht, rfl⟩
     exact even_base_two_pow_transfer_mem_A hc_even ht
+
+/-! ## 4. Cycle 4 Unconditional Multiplicity Bounds (`2/3` of `ℤ`) -/
+
+/-- Every even nonzero integer `k` has at least two distinct solutions `n > 1` in `A k`. -/
+theorem even_ne_zero_exists_two_gt_one_mem_A {k : ℤ} (hk_even : Even k) (hk0 : k ≠ 0) :
+    ∃ n₁ n₂ : ℕ, 1 < n₁ ∧ 1 < n₂ ∧ n₁ ≠ n₂ ∧ n₁ ∈ A k ∧ n₂ ∈ A k := by
+  have h2_mem : 2 ∈ A k := two_mem_A_of_even (by obtain ⟨s, hs⟩ := hk_even; omega)
+  have hk1 : k ≠ 1 := by obtain ⟨s, hs⟩ := hk_even; omega
+  have hk3 : k ≠ 3 := by obtain ⟨s, hs⟩ := hk_even; omega
+  by_cases hk6 : k = 6
+  · subst hk6
+    have h10669 : 10669 ∈ A 6 := by
+      refine ⟨by decide, ?_⟩
+      have hmod : (2 : ZMod 10669) ^ 10669 = 6 := by
+        rw [show (10669 : ℕ) = 100 * 106 + 69 by decide, pow_add, pow_mul]
+        decide
+      rw [← ZMod.intCast_zmod_eq_zero_iff_dvd, Int.cast_sub, Int.cast_pow]
+      change (2 : ZMod 10669) ^ 10669 - 6 = 0
+      rw [hmod, sub_self]
+    exact ⟨2, 10669, by decide, by decide, by decide, h2_mem, h10669⟩
+  · have hne : A k ∩ { n : ℕ | omegaO n = 1 } ≠ ∅ := by
+      intro hempty
+      rcases (A_inter_omegaO_eq_one_empty_remaining_iff hk0 hk1).mp hempty with rfl | rfl
+      · exact hk3 rfl
+      · exact hk6 rfl
+    obtain ⟨n₂, hn₂, hw1⟩ := Set.nonempty_iff_ne_empty.mpr hne
+    have hn₂_ne2 : n₂ ≠ 2 := by
+      rintro rfl
+      change omegaO 2 = 1 at hw1
+      rw [show (2 : ℕ) = 2 ^ 1 by decide, omegaO_two_pow] at hw1
+      omega
+    have hn₂_gt1 : 1 < n₂ := by
+      by_contra hle
+      have hn₂_eq1 : n₂ = 1 := by have := hn₂.1; omega
+      change omegaO n₂ = 1 at hw1
+      rw [hn₂_eq1] at hw1
+      simp [omegaO, oddPrimeSupport] at hw1
+    exact ⟨2, n₂, by decide, hn₂_gt1, hn₂_ne2.symm, h2_mem, hn₂⟩
+
+/-- Every integer `k ≡ 5 [ZMOD 6]` (i.e. `k % 6 = 5`) has at least two distinct solutions `n > 1`
+in `A k`. Together with `even_ne_zero_exists_two_gt_one_mem_A`, this covers `2/3` of all integers. -/
+theorem mod_six_eq_five_exists_two_gt_one_mem_A {k : ℤ} (hk6 : k % 6 = 5) :
+    ∃ n₁ n₂ : ℕ, 1 < n₁ ∧ 1 < n₂ ∧ n₁ ≠ n₂ ∧ n₁ ∈ A k ∧ n₂ ∈ A k := by
+  have h3_dvd : (3 : ℤ) ∣ 2 - k := by omega
+  have h3_mem : 3 ∈ A k := (prime_mem_A_iff Nat.prime_three).mpr h3_dvd
+  by_cases hk5 : k = 5
+  · subst hk5
+    have h19147 : 19147 ∈ A 5 := by
+      refine ⟨by decide, ?_⟩
+      have hmod : (2 : ZMod 19147) ^ 19147 = 5 := by
+        rw [show (19147 : ℕ) = 200 * 95 + 147 by decide, pow_add, pow_mul]
+        decide
+      rw [← ZMod.intCast_zmod_eq_zero_iff_dvd, Int.cast_sub, Int.cast_pow]
+      change (2 : ZMod 19147) ^ 19147 - 5 = 0
+      rw [hmod, sub_self]
+    exact ⟨3, 19147, by decide, by decide, by decide, h3_mem, h19147⟩
+  by_cases hk11 : k = 11
+  · subst hk11
+    have h262279 : 262279 ∈ A 11 := by
+      refine ⟨by decide, ?_⟩
+      have hmod : (2 : ZMod 262279) ^ 262279 = 11 := by
+        rw [show (262279 : ℕ) = 200 * (200 * 6 + 111) + 79 by decide,
+          pow_add, pow_mul, pow_add, pow_mul]
+        decide
+      rw [← ZMod.intCast_zmod_eq_zero_iff_dvd, Int.cast_sub, Int.cast_pow]
+      change (2 : ZMod 262279) ^ 262279 - 11 = 0
+      rw [hmod, sub_self]
+    exact ⟨3, 262279, by decide, by decide, by decide, h3_mem, h262279⟩
+  have hne0 : (8 : ℤ) - k ≠ 0 := by omega
+  -- Since `8 - k ≡ 3 (mod 6)`, `8 - k` is odd and divisible by 3.
+  -- Check whether `(8 - k).natAbs` has an odd prime factor `q ≠ 3`:
+  by_cases hex_q : ∃ q : ℕ, q.Prime ∧ q ≠ 3 ∧ q ∣ ((8 : ℤ) - k).natAbs
+  · obtain ⟨q, hq, hq3, hqdvd⟩ := hex_q
+    have hq2 : q ≠ 2 := by
+      rintro rfl
+      have h2z : (2 : ℤ) ∣ 8 - k := Int.dvd_natAbs.mp (Int.natCast_dvd_natCast.mpr hqdvd)
+      omega
+    have hq_2_3 : (q : ℤ) ∣ (2 : ℤ) ^ 3 - k :=
+      Int.dvd_natAbs.mp (Int.natCast_dvd_natCast.mpr hqdvd)
+    have hq_3q : (q : ℤ) ∣ (2 : ℤ) ^ (3 * q) - k := by
+      have : Fact q.Prime := ⟨hq⟩
+      rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
+      push_cast
+      have h23 : (2 : ZMod q) ^ 3 = (k : ZMod q) := by
+        have hz := (ZMod.intCast_zmod_eq_zero_iff_dvd ((2 : ℤ) ^ 3 - k) q).2 hq_2_3
+        rw [Int.cast_sub, Int.cast_pow, Int.cast_ofNat] at hz
+        exact sub_eq_zero.mp hz
+      rw [mul_comm 3 q, pow_mul, ZMod.pow_card, h23, sub_self]
+    have hq_odd : Odd q := hq.odd_of_ne_two hq2
+    have h3_kq : (3 : ℤ) ∣ k ^ q - k := (ZMod.intCast_zmod_eq_zero_iff_dvd (k ^ q - k) 3).1 (by
+      have hq1 : q - 1 + 1 = q := Nat.sub_add_cancel hq.one_le
+      have hq_even : Even (q - 1) := by obtain ⟨t, ht⟩ := hq_odd; exact ⟨t, by omega⟩
+      obtain ⟨s, hs⟩ := hq_even
+      have h2k_3 : (k : ZMod 3) = (2 : ZMod 3) := by
+        have hz := (ZMod.intCast_zmod_eq_zero_iff_dvd _ 3).2 h3_dvd
+        push_cast at hz; exact (sub_eq_zero.mp hz).symm
+      push_cast
+      conv_lhs => lhs; rw [← hq1, pow_succ, hs, ← two_mul, pow_mul]
+      rw [h2k_3]
+      have h22 : (2 : ZMod 3) ^ 2 = 1 := by decide
+      rw [h22, one_pow, one_mul]
+      decide)
+    have h3q_mem : 3 * q ∈ A k := by
+      have hcop : Nat.Coprime 3 q := (Nat.coprime_primes Nat.prime_three hq).mpr hq3.symm
+      refine (adjoin_coprime_iff h3_mem hq.pos hcop).mpr ⟨?_, hq_3q⟩
+      exact Int.ModEq.symm (Int.modEq_iff_dvd.mpr h3_kq)
+    have h3q_gt3 : 3 < 3 * q := by
+      have := hq.two_le
+      omega
+    exact ⟨3, 3 * q, by decide, by omega, by omega, h3_mem, h3q_mem⟩
+  · -- Only prime factor of `|8 - k|` is `3`: since `k ≠ 5, 11`, `9 ∣ 8 - k`, giving `9 ∈ A k`.
+    push Not at hex_q
+    have h9_dvd : (9 : ℤ) ∣ 8 - k := by
+      have hpf_sub : ((8 : ℤ) - k).natAbs.primeFactors ⊆ {3} := by
+        intro q hq
+        have hpr := Nat.prime_of_mem_primeFactors hq
+        have hqd := Nat.dvd_of_mem_primeFactors hq
+        by_contra hne3
+        rw [Finset.mem_singleton] at hne3
+        exact hex_q q hpr hne3 hqd
+      have h3_dvd_abs : 3 ∣ ((8 : ℤ) - k).natAbs := by
+        have : (3 : ℤ) ∣ 8 - k := by omega
+        exact Int.natCast_dvd.mp (by simpa using this)
+      have h3_mem_pf : 3 ∈ ((8 : ℤ) - k).natAbs.primeFactors :=
+        Nat.mem_primeFactors.mpr ⟨Nat.prime_three, h3_dvd_abs, Int.natAbs_ne_zero.mpr hne0⟩
+      have hpf_eq : ((8 : ℤ) - k).natAbs.primeFactors = {3} :=
+        Finset.Subset.antisymm hpf_sub (Finset.singleton_subset_iff.mpr h3_mem_pf)
+      have hprod := Nat.prod_primeFactors_pow_factorization (Int.natAbs_ne_zero.mpr hne0)
+      rw [hpf_eq, Finset.prod_singleton] at hprod
+      have he_ge2 : 2 ≤ ((8 : ℤ) - k).natAbs.factorization 3 := by
+        by_contra hlt
+        have he1 : 1 ≤ ((8 : ℤ) - k).natAbs.factorization 3 :=
+          Nat.Prime.factorization_pos_of_dvd Nat.prime_three
+            (Int.natAbs_ne_zero.mpr hne0) h3_dvd_abs
+        have he_eq1 : ((8 : ℤ) - k).natAbs.factorization 3 = 1 := by omega
+        rw [he_eq1, pow_one] at hprod
+        rcases Int.natAbs_eq (8 - k) with h | h <;> omega
+      have h9_nat : 9 ∣ ((8 : ℤ) - k).natAbs := by
+        rw [hprod]
+        exact (show 3 ^ 2 ∣ 3 ^ ((8 : ℤ) - k).natAbs.factorization 3 from
+          Nat.pow_dvd_pow 3 he_ge2)
+      exact Int.dvd_natAbs.mp (Int.natCast_dvd_natCast.mpr h9_nat)
+    have h9_mem : 9 ∈ A k := by
+      have hk_sq : (9 : ℤ) ∣ k ^ 2 - 1 := by
+        obtain ⟨t, ht⟩ := h9_dvd
+        have hk_eq : k = 8 - 9 * t := by omega
+        rw [hk_eq]
+        refine ⟨9 * t ^ 2 - 16 * t + 7, by ring⟩
+      have h1_9 : ((3 ^ 2 : ℕ) : ℤ) ∣ (2 : ℤ) ^ (1 * 3 ^ 2) - k :=
+        (odd_prime_pow_dvd_two_pow_mul_sub_iff Nat.prime_three (by decide) (by decide : 1 ≤ 2)).mpr
+          ⟨by simpa using h3_dvd, by simpa using hk_sq⟩
+      exact ⟨by decide, by simpa using h1_9⟩
+    exact ⟨3, 9, by decide, by decide, by decide, h3_mem, h9_mem⟩
 
 end ProofGen.Erdos479

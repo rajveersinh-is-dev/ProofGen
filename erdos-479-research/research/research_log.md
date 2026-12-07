@@ -109,3 +109,11 @@
 - Exposed `insideCofactor_le_max` (`TwoPrimeStructure.lean`) and `orderOf_two_dvd_pred_and_pow_sub_one` (`StructuralBarriers.lean`), and formalized 3 new Lean 4 modules (`WeakenedReductions.lean`, `CyclotomicObstructions.lean`, `SubclassClassification.lean`) wired into `Main.lean` and `ProofGen.lean`.
 - Verified `lake build` (**6540 jobs**, exit `0`), `AxiomAudit.lean` (**111 audited declarations**, standard axioms only), and zero forbidden markers.
 - Documented repaired obstructions (`repaired_obstructions.md`), updated status/ledger/open-questions/dependency-graph/reports, and prepared three independent Phase 4 reviews.
+
+### Cycle 4 (Phase 4) — Conditional Conjectures, Multiplicity Bounds, Mixed LTE Transfers & Lean Formalization (2026-12-07)
+- Investigated conditional implications from GRH + Artin, Schinzel H / Bateman–Horn, ABC, Mersenne/Wieferich primes, and finite covering systems (`cycle4_conditional_covering_transfers.md`): proved polynomial-exponential non-coincidence (`ℓ ∣ f_1(x)` with `2^{Q_1(x)} ≢ k (mod ℓ)`) and why shifted-exponential couplings escape all standard polynomial/Frobenius/covering hypotheses.
+- Ran `phase4_cycle4_probes.py` (`cycle4_probes.json`, exit `0`): confirmed `k = 3` has zero solutions in `[2, 10^6]` (and `k = -21` has only `23` in `[2, 200000]`), tabulated `K_remaining ∩ [-25, 25]`, and verified 25 exact odd-prime LTE power transfers.
+- Formalized 8 additional Cycle 4 theorems in Lean 4:
+  - `CyclotomicObstructions.lean`: `finite_mem_A_of_linear_order_dvd_v2_gcd`, `finite_mem_A_of_geometric_progression`, and `finite_mem_A_of_orderOf_two_dvd_mul_pow_of_omegaO_le` (general `d ≥ 0` under `omegaO n ≤ R`).
+  - `SubclassClassification.lean`: `even_or_odd_power_transfer_mem_A`, `odd_prime_pow_transfer_mem_A`, `even_or_odd_power_transfer_infinite`, `even_ne_zero_exists_two_gt_one_mem_A` (all even `k ≠ 0`), and `mod_six_eq_five_exists_two_gt_one_mem_A` (`k % 6 = 5`, including verified witnesses `10669 ∈ A(6)`, `19147 ∈ A(5)`, `262279 ∈ A(11)`).
+- Expanded `Main.lean` and `AxiomAudit.lean` from **111** to **119** audited declarations.

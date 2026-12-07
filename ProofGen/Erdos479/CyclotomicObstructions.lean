@@ -21,11 +21,14 @@ This module formalizes the Phase 4 Priority 3, 4, and 5 obstruction theorems:
      `(2 : ZMod M) ^ (c * (orderOf (2 : ZMod M) / m) + a⁺) = k * 2 ^ a⁻`.
    - `orderOf_two_pow_sub_lower_bound`: tightened `Ω(n^2 / log |u|)` bound
      `1 ≤ q ∧ 2^(n - a - 1) < u.natAbs^(2*q + 1) ∧ q * (n - a) ≤ orderOf (2 : ZMod |(2^(n-a) - u)|)`.
-3. **Strengthened Linear & Monomial Order Bridges:**
+3. **Strengthened Linear, Geometric & Monomial Order Bridges:**
    - `finite_mem_A_of_linear_order_dvd_iff`: exact sharp iff for `orderOf (2 : ZMod (oddPart n)) ∣ A * n + B`.
+   - `finite_mem_A_of_linear_order_dvd_v2_gcd`: `(n.factorization 2, Nat.gcd n M)`-dependent linear bridge.
+   - `finite_mem_A_of_geometric_progression`: impossibility of geometric progressions `M * b ^ t ∈ A k`.
    - `orderOf_two_dvd_oddPart_pow_imp_eq_one`: unconditional `orderOf (2 : ZMod (oddPart n)) ∣ (oddPart n)^d → oddPart n = 1`.
    - `oddPart_minFac_dvd_of_orderOf_two_dvd_mul_pow`: `1 < oddPart n → orderOf (2 : ZMod (oddPart n)) ∣ A * (oddPart n)^d → (oddPart n).minFac ∣ 2^A - 1`.
    - `finite_mem_A_of_orderOf_two_dvd_mul_oddPart`: `d = 1` finiteness (`orderOf (2 : ZMod (oddPart n)) ∣ A * n`) for `k ∉ {-1, 0, 1}`.
+   - `finite_mem_A_of_orderOf_two_dvd_mul_pow_of_omegaO_le`: general `d ≥ 1` finiteness under `omegaO n ≤ R`.
 -/
 
 @[expose] public section
@@ -973,5 +976,270 @@ theorem finite_mem_A_of_orderOf_two_dvd_mul_oddPart {k : ℤ}
   have ho_le_M : oddPart n ≤ Mbound := ho_le.trans (Nat.le_of_dvd hM_pos hdvd_M)
   rw [← two_pow_mul_oddPart (n := n)]
   exact Nat.mul_le_mul h2_le ho_le_M
+
+/-! ## 4. Cycle 4 Extensions: Generalized `(v₂, gcd)` Bridge, Geometric Progressions & Bounded-`ω_o` Monomial Bounds -/
+
+/-- `(n.factorization 2, Nat.gcd n M)`-dependent linear order-bridge finiteness on `K_remaining`. -/
+theorem finite_mem_A_of_linear_order_dvd_v2_gcd {k : ℤ}
+    (hk0 : k ≠ 0) (hk_pos : ∀ i : ℕ, k ≠ (2 : ℤ) ^ i) (hk_neg : ∀ i : ℕ, k ≠ -((2 : ℤ) ^ i))
+    {M : ℕ} (hM : 1 ≤ M) (A_fn B_fn : ℕ → ℕ → ℤ) (hA : ∀ a g, A_fn a g ≠ 0) :
+    { n : ℕ | n ∈ A k ∧
+      ((orderOf (2 : ZMod (oddPart n)) : ℕ) : ℤ) ∣
+        A_fn (n.factorization 2) (Nat.gcd n M) * (n : ℤ) +
+          B_fn (n.factorization 2) (Nat.gcd n M) }.Finite := by
+  have hk1 : k ≠ 1 := by simpa using hk_pos 0
+  let S_ag : ℕ → ℕ → Set ℕ := fun a g =>
+    { n : ℕ | n ∈ A k ∧ ((orderOf (2 : ZMod (oddPart n)) : ℕ) : ℤ) ∣
+      A_fn a g * (n : ℤ) + B_fn a g }
+  have hT : (Set.Iic k.natAbs).Finite := Set.finite_Iic _
+  have hU : (Set.Iic M).Finite := Set.finite_Iic _
+  have hfin_uni : (⋃ a ∈ Set.Iic k.natAbs, ⋃ g ∈ Set.Iic M, S_ag a g).Finite :=
+    hT.biUnion fun a _ => hU.biUnion fun g _ =>
+      (finite_mem_A_of_linear_order_dvd_iff hk0 hk1 (hA a g) (B_fn a g)).mpr
+        ⟨fun i hi => absurd hi (hk_pos i), fun i hi _ => absurd hi (hk_neg i)⟩
+  refine hfin_uni.subset ?_
+  intro n ⟨hn, hord⟩
+  have hk_abs_pos : 0 < k.natAbs := Nat.pos_of_ne_zero (Int.natAbs_ne_zero.mpr hk0)
+  have h2_dvd_k : ((2 ^ n.factorization 2 : ℕ) : ℤ) ∣ k :=
+    two_pow_dvd_k_of_mem_A hn (Nat.ordProj_dvd n 2)
+  have h2_le : 2 ^ n.factorization 2 ≤ k.natAbs :=
+    Nat.le_of_dvd hk_abs_pos (Int.natCast_dvd.mp (by simpa using h2_dvd_k))
+  have ha_le : n.factorization 2 ≤ k.natAbs := Nat.lt_two_pow_self.le.trans h2_le
+  have hg_le : Nat.gcd n M ≤ M := Nat.gcd_le_right n (by omega)
+  exact Set.mem_iUnion₂.mpr ⟨n.factorization 2, ha_le,
+    Set.mem_iUnion₂.mpr ⟨Nat.gcd n M, hg_le, hn, hord⟩⟩
+
+/-- Geometric-progression impossibility: for `k ∉ {-1, 0, 1}`, `M ≥ 1`, and `b ≥ 2`,
+`M * b ^ t ∈ A k` holds for only finitely many `t : ℕ`. -/
+theorem finite_mem_A_of_geometric_progression {k : ℤ}
+    (hk0 : k ≠ 0) (hk1 : k ≠ 1) (hkm1 : k ≠ -1) {M b : ℕ} (hM : 1 ≤ M) (hb : 2 ≤ b) :
+    { t : ℕ | M * b ^ t ∈ A k }.Finite := by
+  have hfin := finite_mem_A_of_primeFactors_subset hk0 hk1 hkm1 (M * b).primeFactors
+  have hinj : Function.Injective (fun t : ℕ => M * b ^ t) := fun t₁ t₂ h =>
+    Nat.pow_right_injective hb (Nat.mul_left_cancel hM h)
+  refine (hfin.preimage hinj.injOn).subset ?_
+  intro t ht
+  refine ⟨ht, fun p hp => ?_⟩
+  have hpr := Nat.prime_of_mem_primeFactors hp
+  have hpdvd := Nat.dvd_of_mem_primeFactors hp
+  have hm_ne0 : M ≠ 0 := by omega
+  have hb_ne0 : b ≠ 0 := by omega
+  rw [Nat.mem_primeFactors]
+  refine ⟨hpr, ?_, Nat.mul_ne_zero hm_ne0 hb_ne0⟩
+  rcases hpr.dvd_mul.mp hpdvd with hM_dvd | hbt_dvd
+  · exact hM_dvd.trans (dvd_mul_right M b)
+  · exact (hpr.dvd_of_dvd_pow hbt_dvd).trans (dvd_mul_left b M)
+
+private noncomputable def monomialOrderStepBound (k : ℤ) (A d : ℕ) : ℕ → ℕ
+  | 0 => 1
+  | j + 1 =>
+    let M := monomialOrderStepBound k A d j
+    M * (∏ q ∈ Finset.Icc 3 (2 ^ (A * M ^ d)), (k ^ (q - 1) - 1).natAbs)
+
+private lemma pow_sub_one_natAbs_pos {k : ℤ} (_hk0 : k ≠ 0) (hk1 : k ≠ 1) (hkm1 : k ≠ -1)
+    {e : ℕ} (he : 1 ≤ e) : 0 < (k ^ e - 1).natAbs := by
+  rw [Int.natAbs_pos]
+  intro h0
+  have heq : k ^ e = 1 := sub_eq_zero.mp h0
+  have habs : k.natAbs ^ e = 1 := by rw [← Int.natAbs_pow, heq]; rfl
+  have habs1 : k.natAbs = 1 := (Nat.pow_eq_one.mp habs).resolve_right (by omega)
+  rcases Int.natAbs_eq k with hpos | hneg
+  · exact hk1 (by omega)
+  · exact hkm1 (by omega)
+
+private lemma monomialOrderStepBound_pos {k : ℤ} (hk0 : k ≠ 0) (hk1 : k ≠ 1) (hkm1 : k ≠ -1)
+    (A d j : ℕ) : 0 < monomialOrderStepBound k A d j := by
+  induction j with
+  | zero => norm_num [monomialOrderStepBound]
+  | succ j ih =>
+    dsimp [monomialOrderStepBound]
+    refine Nat.mul_pos ih (Finset.prod_pos fun q hq => ?_)
+    have hq3 : 3 ≤ q := (Finset.mem_Icc.mp hq).1
+    exact pow_sub_one_natAbs_pos hk0 hk1 hkm1 (by omega)
+
+private lemma monomialOrderStepBound_mono {k : ℤ} (hk0 : k ≠ 0) (hk1 : k ≠ 1) (hkm1 : k ≠ -1)
+    (A d : ℕ) {i j : ℕ} (hij : i ≤ j) :
+    monomialOrderStepBound k A d i ≤ monomialOrderStepBound k A d j := by
+  refine monotone_nat_of_le_succ (fun s => ?_) hij
+  dsimp [monomialOrderStepBound]
+  refine Nat.le_mul_of_pos_right _ (Finset.prod_pos fun q hq => ?_)
+  have hq3 : 3 ≤ q := (Finset.mem_Icc.mp hq).1
+  exact pow_sub_one_natAbs_pos hk0 hk1 hkm1 (by omega)
+
+/-- General `d ≥ 0` monomial order-bridge finiteness under bounded odd support `omegaO n ≤ R`:
+`{ n ∈ A k | omegaO n ≤ R ∧ orderOf (2 : ZMod (oddPart n)) ∣ A_coeff * n ^ d }.Finite`
+for every `k ∉ {-1, 0, 1}` and `A_coeff ≥ 1`. -/
+theorem finite_mem_A_of_orderOf_two_dvd_mul_pow_of_omegaO_le {k : ℤ}
+    (hk0 : k ≠ 0) (hk1 : k ≠ 1) (hkm1 : k ≠ -1) {A_coeff : ℕ} (hA : 1 ≤ A_coeff)
+    (d R : ℕ) :
+    { n : ℕ | n ∈ A k ∧ omegaO n ≤ R ∧
+      orderOf (2 : ZMod (oddPart n)) ∣ A_coeff * n ^ d }.Finite := by
+  let A' := A_coeff * k.natAbs ^ d
+  let Mbound := monomialOrderStepBound k A' d R
+  refine (Set.finite_Iic (k.natAbs * Mbound)).subset ?_
+  intro n ⟨hn, hω, hord_n⟩
+  change n ≤ k.natAbs * Mbound
+  have hk_abs_pos : 0 < k.natAbs := Nat.pos_of_ne_zero (Int.natAbs_ne_zero.mpr hk0)
+  have h2_dvd_k : ((2 ^ n.factorization 2 : ℕ) : ℤ) ∣ k :=
+    two_pow_dvd_k_of_mem_A hn (Nat.ordProj_dvd n 2)
+  have h2_le : 2 ^ n.factorization 2 ≤ k.natAbs :=
+    Nat.le_of_dvd hk_abs_pos (Int.natCast_dvd.mp (by simpa using h2_dvd_k))
+  have hA'_pos : 1 ≤ A' := Nat.mul_pos hA (pow_pos hk_abs_pos d)
+  have hord_odd : orderOf (2 : ZMod (oddPart n)) ∣ A' * (oddPart n) ^ d := by
+    have hn_eq : n = 2 ^ n.factorization 2 * oddPart n := (two_pow_mul_oddPart).symm
+    have hmul : A_coeff * n ^ d ∣ A' * (oddPart n) ^ d := by
+      conv_lhs => rw [hn_eq, mul_pow]
+      have hpow_le : (2 ^ n.factorization 2) ^ d ∣ (k.natAbs) ^ d := by
+        exact pow_dvd_pow_of_dvd (Int.natCast_dvd.mp (by simpa using h2_dvd_k)) d
+      calc A_coeff * ((2 ^ n.factorization 2) ^ d * (oddPart n) ^ d)
+          = (A_coeff * (2 ^ n.factorization 2) ^ d) * (oddPart n) ^ d := by ring
+        _ ∣ (A_coeff * k.natAbs ^ d) * (oddPart n) ^ d :=
+            mul_dvd_mul_right (mul_dvd_mul_left A_coeff hpow_le) _
+    exact hord_n.trans hmul
+  have ho_pos : 0 < oddPart n := oddPart_pos hn.1
+  have hodd_step : ∀ r j C m : ℕ,
+      C * m = oddPart n → m.primeFactors.card ≤ r →
+      C ≤ monomialOrderStepBound k A' d j →
+      oddPart n ≤ monomialOrderStepBound k A' d (j + r) := by
+    intro r
+    induction r with
+    | zero =>
+      intro j C m hCm hcard hC
+      have hm_dvd_o : m ∣ oddPart n := ⟨C, by rw [← hCm, mul_comm]⟩
+      have hm_pos : 0 < m := Nat.pos_of_dvd_of_pos hm_dvd_o ho_pos
+      have hcard0 : m.primeFactors = ∅ := Finset.card_eq_zero.mp (Nat.eq_zero_of_le_zero hcard)
+      have hm1 : m = 1 := by
+        by_contra hne
+        have hgt1 : 1 < m := by omega
+        have hp := Nat.minFac_prime hne
+        have hmem : m.minFac ∈ m.primeFactors :=
+          Nat.mem_primeFactors.mpr ⟨hp, Nat.minFac_dvd m, hm_pos.ne'⟩
+        rw [hcard0] at hmem
+        exact (Finset.notMem_empty _) hmem
+      rw [hm1, mul_one] at hCm
+      rw [← hCm, add_zero]
+      exact hC
+    | succ r ih =>
+      intro j C m hCm hcard hC
+      by_cases hm1 : m = 1
+      · rw [hm1, mul_one] at hCm
+        rw [← hCm]
+        exact hC.trans (monomialOrderStepBound_mono hk0 hk1 hkm1 A' d (Nat.le_add_right j (r + 1)))
+      · have hm_dvd_o : m ∣ oddPart n := ⟨C, by rw [← hCm, mul_comm]⟩
+        have hm_pos : 0 < m := Nat.pos_of_dvd_of_pos hm_dvd_o ho_pos
+        have hm_gt1 : 1 < m := by omega
+        have hm_not2 : ¬ 2 ∣ m := fun h2m =>
+          not_two_dvd_oddPart hn.1.ne' (h2m.trans hm_dvd_o)
+        have hm_oddPart : oddPart m = m := by
+          have hf : m.factorization 2 = 0 := Nat.factorization_eq_zero_of_not_dvd hm_not2
+          unfold oddPart
+          rw [hf, pow_zero, Nat.div_one]
+        have hord_m_dvd_o : orderOf (2 : ZMod m) ∣ orderOf (2 : ZMod (oddPart n)) := by
+          have : NeZero m := ⟨hm_pos.ne'⟩
+          have : NeZero (oddPart n) := ⟨ho_pos.ne'⟩
+          let φ := ZMod.castHom hm_dvd_o (ZMod m)
+          have h1 : (2 : ZMod (oddPart n)) ^ orderOf (2 : ZMod (oddPart n)) = 1 :=
+            pow_orderOf_eq_one _
+          have h2 : φ ((2 : ZMod (oddPart n)) ^ orderOf (2 : ZMod (oddPart n))) = φ 1 := by
+            rw [h1]
+          rw [map_pow, map_one, show φ 2 = (2 : ZMod m) from map_ofNat φ 2] at h2
+          exact orderOf_dvd_iff_pow_eq_one.mpr h2
+        have hord_m : orderOf (2 : ZMod (oddPart m)) ∣ (A' * C ^ d) * (oddPart m) ^ d := by
+          rw [hm_oddPart]
+          calc orderOf (2 : ZMod m)
+              ∣ orderOf (2 : ZMod (oddPart n)) := hord_m_dvd_o
+            _ ∣ A' * (oddPart n) ^ d := hord_odd
+            _ = (A' * C ^ d) * m ^ d := by rw [← hCm, mul_pow]; ring
+        have hAC_pos : 1 ≤ A' * C ^ d := by
+          have hC_pos : 0 < C := by
+            by_contra h0
+            have hC0 : C = 0 := by omega
+            rw [hC0, zero_mul] at hCm
+            exact ho_pos.ne' hCm.symm
+          exact Nat.mul_pos hA'_pos (pow_pos hC_pos d)
+        have hp_dvd_pow := oddPart_minFac_dvd_of_orderOf_two_dvd_mul_pow hm_pos
+          (by rwa [hm_oddPart]) hAC_pos hord_m
+        rw [hm_oddPart] at hp_dvd_pow
+        let p := m.minFac
+        let e := m.factorization p
+        have hp : p.Prime := Nat.minFac_prime hm1
+        have hpm : p ∣ m := Nat.minFac_dvd m
+        have hp2 : p ≠ 2 := fun h => hm_not2 (h ▸ hpm)
+        have he_pos : 1 ≤ e := Nat.Prime.factorization_pos_of_dvd hp hm_pos.ne' hpm
+        have hpe_m : p ^ e ∣ m := Nat.ordProj_dvd m p
+        have hpe_n : p ^ e ∣ n :=
+          hpe_m.trans (hm_dvd_o.trans (Nat.div_dvd_of_dvd (Nat.ordProj_dvd n 2)))
+        have hpe_k : ((p ^ e : ℕ) : ℤ) ∣ k ^ (p - 1) - 1 :=
+          odd_prime_pow_dvd_k_pow_pred_sub_one hn hp hp2 hpe_n
+        have hpe_le_k : p ^ e ≤ (k ^ (p - 1) - 1).natAbs :=
+          Nat.le_of_dvd (pow_sub_one_natAbs_pos hk0 hk1 hkm1 (by have := hp.two_le; omega))
+            (Int.natCast_dvd.mp (by simpa using hpe_k))
+        let Mj := monomialOrderStepBound k A' d j
+        let P := 2 ^ (A' * Mj ^ d)
+        have hp_le_P : p ≤ P := by
+          have h2AC_pos : 0 < 2 ^ (A' * C ^ d) - 1 := by
+            have : 2 ≤ 2 ^ (A' * C ^ d) := Nat.le_self_pow (Nat.ne_of_gt hAC_pos) 2
+            omega
+          have hp_le1 : p ≤ 2 ^ (A' * C ^ d) - 1 := Nat.le_of_dvd h2AC_pos hp_dvd_pow
+          have hAC_le : A' * C ^ d ≤ A' * Mj ^ d :=
+            Nat.mul_le_mul_left A' (Nat.pow_le_pow_left hC d)
+          have hpow_le : 2 ^ (A' * C ^ d) ≤ P := Nat.pow_le_pow_right (by decide) hAC_le
+          omega
+        have hp3 : 3 ≤ p := by
+          have := hp.two_le
+          omega
+        have hp_mem_Icc : p ∈ Finset.Icc 3 P := Finset.mem_Icc.mpr ⟨hp3, hp_le_P⟩
+        have hprod_pos : 0 < ∏ q ∈ Finset.Icc 3 P, (k ^ (q - 1) - 1).natAbs :=
+          Finset.prod_pos fun q hq =>
+            pow_sub_one_natAbs_pos hk0 hk1 hkm1 (by have := (Finset.mem_Icc.mp hq).1; omega)
+        have hpe_le_prod : p ^ e ≤ ∏ q ∈ Finset.Icc 3 P, (k ^ (q - 1) - 1).natAbs :=
+          hpe_le_k.trans (Nat.le_of_dvd hprod_pos (Finset.dvd_prod_of_mem _ hp_mem_Icc))
+        let C' := C * p ^ e
+        let m' := m / p ^ e
+        have hC'm' : C' * m' = oddPart n := by
+          calc C' * m' = C * (p ^ e * (m / p ^ e)) := by ring
+            _ = C * m := by rw [Nat.mul_div_cancel' hpe_m]
+            _ = oddPart n := hCm
+        have hm'_pos : 0 < m' := Nat.div_pos (Nat.le_of_dvd hm_pos hpe_m) (pow_pos hp.pos e)
+        have hm'_not_p : ¬ p ∣ m' := Nat.not_dvd_ordCompl hp hm_pos.ne'
+        have hm'_sub : m'.primeFactors ⊆ m.primeFactors.erase p := by
+          intro q hq
+          have hq_pr := Nat.prime_of_mem_primeFactors hq
+          have hqm' := Nat.dvd_of_mem_primeFactors hq
+          have hqm : q ∣ m := hqm'.trans (Nat.div_dvd_of_dvd hpe_m)
+          refine Finset.mem_erase.mpr ⟨?_, Nat.mem_primeFactors.mpr ⟨hq_pr, hqm, hm_pos.ne'⟩⟩
+          rintro rfl
+          exact hm'_not_p hqm'
+        have hm'_card : m'.primeFactors.card ≤ r := by
+          have hp_mem_pf : p ∈ m.primeFactors := Nat.mem_primeFactors.mpr ⟨hp, hpm, hm_pos.ne'⟩
+          have h1 : m'.primeFactors.card ≤ (m.primeFactors.erase p).card := Finset.card_le_card hm'_sub
+          rw [Finset.card_erase_of_mem hp_mem_pf] at h1
+          omega
+        have hC'_le : C' ≤ monomialOrderStepBound k A' d (j + 1) := by
+          dsimp [monomialOrderStepBound, C', Mj, P]
+          exact Nat.mul_le_mul hC hpe_le_prod
+        have hrec := ih (j + 1) C' m' hC'm' hm'_card hC'_le
+        simpa [Nat.add_assoc, Nat.add_comm 1 r] using hrec
+  have hodd_card : (oddPart n).primeFactors.card ≤ R := by
+    have hpf_eq : (oddPart n).primeFactors = oddPrimeSupport n := by
+      ext p
+      rw [mem_oddPrimeSupport, Nat.mem_primeFactors, Nat.mem_primeFactors]
+      constructor
+      · rintro ⟨hp, hpo, _⟩
+        exact ⟨⟨hp, hpo.trans (Nat.div_dvd_of_dvd (Nat.ordProj_dvd n 2)), hn.1.ne'⟩,
+          fun h => not_two_dvd_oddPart hn.1.ne' (h ▸ hpo)⟩
+      · rintro ⟨⟨hp, hpn, _⟩, hp2⟩
+        have hcop2p : Nat.Coprime (2 ^ n.factorization 2) p :=
+          (Nat.prime_two.coprime_iff_not_dvd.mpr fun h =>
+            hp2 ((Nat.prime_dvd_prime_iff_eq Nat.prime_two hp).mp h).symm).pow_left _
+        have hpo : p ∣ oddPart n :=
+          hcop2p.symm.dvd_of_dvd_mul_left (by rw [two_pow_mul_oddPart]; exact hpn)
+        exact ⟨hp, hpo, ho_pos.ne'⟩
+    rw [hpf_eq]
+    exact hω
+  have ho_le : oddPart n ≤ Mbound := by
+    simpa [Mbound] using hodd_step R 0 1 (oddPart n) (one_mul _) hodd_card (le_refl 1)
+  rw [← two_pow_mul_oddPart (n := n)]
+  exact Nat.mul_le_mul h2_le ho_le
 
 end ProofGen.Erdos479
