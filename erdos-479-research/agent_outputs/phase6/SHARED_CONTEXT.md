@@ -1,0 +1,25 @@
+# Phase 6 Shared Verified Mathematical Context (Phases 1–5)
+
+- **Target Conjecture (`ProofGen.Erdos479.Erdos479Statement`)**: `∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `A(k) = { n > 0 : (n : ℤ) ∣ 2^n - k }` and `solutionSet k = A k` for `k ≠ 1`.
+- **Unresolved Domain**: `K_remaining = ℤ \ ({0, -1, 1} ∪ {±2^i : i ≥ 1})`.
+- **Key Phase 1–4 Verified Theorems**:
+  - `two_pow_dvd_k_of_mem_A`: `2^a ∣ n ∈ A k → 2^a ∣ k`.
+  - `odd_prime_pow_dvd_k_pow_pred_sub_one`: `p` odd prime, `p^e ∣ n ∈ A k → p^e ∣ k^(p-1) - 1` (hence `p ∤ k`).
+  - `finite_mem_A_of_primeFactors_subset`: for `k ∉ {-1,0,1}`, `{n ∈ A k | n.primeFactors ⊆ S}.Finite`.
+  - `unbounded_orderOf_k_mod_oddPart_of_infinite`: for `k ∉ {-1,0,1}`, along any infinite `T ⊆ A k`, `orderOf (k : ZMod (oddPart n))` is unbounded.
+  - `orderOf_k_eq_orderOf_two_div_gcd_of_mem_A`: for `n ∈ A k`, `orderOf (k : ZMod (oddPart n)) = orderOf (2 : ZMod (oddPart n)) / gcd (orderOf (2 : ZMod (oddPart n))) n`.
+  - `finite_mem_A_of_orderOf_two_dvd_mul_pow_of_omegaO_le`: for `k ∉ {-1,0,1}`, `C ≥ 1`, `d, R ≥ 0`, `{n ∈ A k | omegaO n ≤ R ∧ orderOf (2 : ZMod (oddPart n)) ∣ C * n^d}.Finite`.
+  - `adjoin_odd_prime_pow_boost_iff`: `(M*p^a)*p^e ∈ A k ↔ k^(p^e) ≡ k [ZMOD M] ∧ p^(a+e) ∣ k^(p-1)-1`.
+- **Key Phase 5 Verified Theorems**:
+  - `erdos_479_reduced_to_H_alt_or_ExpFamAP`: on `K_remaining`, `(H_alt k ∨ H_analytic_anchored k ∨ ExpFamAP k) → (solutionSet k).Infinite`, where `H_alt k := H_seeded_noncoprime_adjoin k ∨ H_fs2 k` and `ExpFamAP k := ∃ D > 0, s₀, ∀ t, ∃ odd Q > 2^t, Q ∣ 2^(s₀+D*t) - k ∧ ∀ odd p^e ∣ Q, Q ≡ s₀+D*t [MOD orderOf (2 : ZMod (p^e))]`.
+  - `orderOf_k_prime_pow_eq_of_mem_A`: for odd `p`, `e ≥ 1`, `p^e ∣ n ∈ A k`, `orderOf (k : ZMod (p^e)) = orderOf (k : ZMod p)`.
+  - `odd_prime_pow_dvd_k_pow_orderOf_sub_one`: `p^e ∣ k^(orderOf (k : ZMod p)) - 1`.
+  - `infinite_imp_unbounded_outsideOrderIndex_or_infinite_wieferichOrderPrimes`: with `Λ(n) = lcm_{p | oddPart n} ord_p(2)`, `U(n) = ord_{oddPart n}(2) / Λ(n)`, `X(n) = Λ(n) / gcd(Λ(n), n)`, `W_k^* = {p odd prime : p ∤ k ∧ p^2 ∣ k^(ord_p(k)) - 1}`, `(A k).Infinite → (X unbounded) ∨ ({p ∈ W_k^* | ∃ n ∈ A k, p^2 ∣ n}.Infinite)`.
+  - `finite_mem_A_of_forall_prime_orderOf_two_dvd_mul_n`: removes `omegaO ≤ R` for `d = 1` per-prime `ord_p(2) ∣ C * n`.
+  - `exact_power_transfer_mem_A_iff`: `c ≠ 0, t ∈ A c, m ≥ 1 → (m*t ∈ A(c^m) ↔ (2∣m → Even c) ∧ ∀ odd prime p∣m, p∤c ∧ ord_p(2^t * c⁻¹) ∣ m)`.
+  - `density_one_exists_two_gt_one_mem_A`: outside `k ∈ {1, 3}` and `(k % 6 ∈ {1, 3} ∧ IsPrimePow |2 - k|)`, `∃ n₁ ≠ n₂ > 1 ∈ A k`.
+  - `crt_prime_pair_gap_family_mem_A`: `{p, p*q} ⊆ A(2 + p^(e₀ + (q-1)t))` when `2^q ≡ 2 (mod p)` and `p^{e₀} ≡ 2^p - 2 (mod q)`.
+- **Phase 6 Cycle 1 Antigravity Discovery (to verify/extend)**:
+  - For ALL `n ∈ A k`: `orderOf (k : ZMod (oddPart n)) = outsideOrderIndex n` EXACTLY (because `ord_{p^e}(k) = ord_p(k)` and `lcm_p (d_p / gcd(d_p, n)) = (lcm_p d_p) / gcd(lcm_p d_p, n)`), AND `(oddPart n : ℤ) ∣ k ^ (outsideOrderIndex n) - 1`, eliminating `W_k^*` from the dichotomy (`{n ∈ A k | X(n) ≤ B}.Finite` unconditionally!).
+  - For odd prime `p`, `p^e ∣ 2^(p^(e-1)) - k → p^e ∈ A k`.
+  - `85 ∈ A(2 - 5^m)` for all `m ≡ 12 (mod 16)` (inside `k ≡ 1 (mod 6)` gap!).

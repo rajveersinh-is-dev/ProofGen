@@ -19,6 +19,9 @@ public import ProofGen.Erdos479.SubclassClassification
 public import ProofGen.Erdos479.ReductionAudit
 public import ProofGen.Erdos479.OrderLiftingAndShift
 public import ProofGen.Erdos479.TransferAndMultiplicity
+public import ProofGen.Erdos479.Phase6LiftingDichotomy
+public import ProofGen.Erdos479.Phase6PrimePowerGap
+public import ProofGen.Erdos479.Phase6MonomialAndAlignment
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -93,6 +96,21 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `exact_power_transfer_mem_A_iff`, `density_one_exists_two_gt_one_mem_A`,
     `crt_prime_pair_gap_family_mem_A`, `eighty_five_mem_A_two_add_five_pow`, and
     `two_hundred_seventeen_mem_A_two_add_seven_pow`.
+15. Phase 6 Lifting Dichotomy Collapse, Prime-Power Gap & Alignment
+    (`Phase6LiftingDichotomy.lean`, `Phase6PrimePowerGap.lean`,
+     `Phase6MonomialAndAlignment.lean`):
+    `orderOf_k_mod_oddPart_eq_outsideOrderIndex`, `finite_mem_A_of_outsideOrderIndex_le`,
+    `infinite_A_iff_unbounded_outsideOrderIndex`, `orderOf_two_mod_prime_pow`,
+    `wieferichOrderPrimes_487_mem_and_not_dvd_mem_A_ten`,
+    `gap_iff_abs_two_sub_eq_prime_pow_ge_five`, `exists_three_gt_one_mem_A_of_omega_ge_three`,
+    `exists_three_gt_one_mem_A_of_even_or_mod_six_five_omega_ge_two`,
+    `odd_prime_pow_mem_A_iff`, `crt_prime_pair_gap_family_signed_mem_A`,
+    `exact_neg_power_transfer_mem_A_iff`, `mod_six_eq_five_pow_three_pow_infinite`,
+    `padicVal_two_pow_sub_k_dvd_of_mem_A`,
+    `finite_mem_A_of_orderOf_two_dvd_mul_pow_of_excessChainBound_le`,
+    `mem_A_mul_prime_iff`, `infinite_of_goodBlockStep`, `bare_NAP_of_odd_mem_A`,
+    `ExpFamAP_implies_NAPUnbounded`, `NAPUnbounded_implies_infinite`, and
+    `RecurrenceAlign_implies_infinite`.
 -/
 
 @[expose] public section

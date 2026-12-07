@@ -1,0 +1,66 @@
+{
+  "phase": "Phase 6 - Operation Lifting Dichotomy",
+  "branch": "erdos-479-phase6",
+  "base_commit": "7f5b711",
+  "models_required": [
+    "opencode/subq-savant-1.4-free",
+    "opencode/tinsel-alpha-free"
+  ],
+  "waves": {
+    "wave1": {
+      "log_file": "erdos-479-research/research/computations/phase6_results/wave1_exec_log.json",
+      "total": 12,
+      "completed": 9,
+      "subq_ok": 4,
+      "subq_total": 6,
+      "tinsel_ok": 5,
+      "tinsel_total": 6,
+      "tasks": [
+        {"task_id": "W1_SubQ_TrackA_Anatomy", "model": "opencode/subq-savant-1.4-free", "status": "TIMEOUT", "duration_s": 320.05},
+        {"task_id": "W1_Tinsel_TrackA_Dichotomy", "model": "opencode/tinsel-alpha-free", "status": "OK", "duration_s": 217.17, "stdout_chars": 14694},
+        {"task_id": "W1_SubQ_TrackB_PrimePowerGap", "model": "opencode/subq-savant-1.4-free", "status": "TIMEOUT", "duration_s": 320.08},
+        {"task_id": "W1_Tinsel_TrackB_DensityAndTransfer", "model": "opencode/tinsel-alpha-free", "status": "OK", "duration_s": 236.57, "stdout_chars": 12982},
+        {"task_id": "W1_SubQ_TrackC_MonomialD2", "model": "opencode/subq-savant-1.4-free", "status": "OK", "duration_s": 178.62, "stdout_chars": 2337},
+        {"task_id": "W1_Tinsel_TrackC_MonomialD2", "model": "opencode/tinsel-alpha-free", "status": "OK", "duration_s": 181.1, "stdout_chars": 13077},
+        {"task_id": "W1_SubQ_TrackD_Alignment", "model": "opencode/subq-savant-1.4-free", "status": "OK", "duration_s": 249.94, "stdout_chars": 2815},
+        {"task_id": "W1_Tinsel_TrackD_Alignment", "model": "opencode/tinsel-alpha-free", "status": "TIMEOUT", "duration_s": 240.03},
+        {"task_id": "W1_SubQ_TrackE_Synthesis", "model": "opencode/subq-savant-1.4-free", "status": "OK", "duration_s": 75.34, "stdout_chars": 2319},
+        {"task_id": "W1_Tinsel_TrackE_Synthesis", "model": "opencode/tinsel-alpha-free", "status": "OK", "duration_s": 159.53, "stdout_chars": 15350},
+        {"task_id": "W1_SubQ_TrackF_LTE_pAdic", "model": "opencode/subq-savant-1.4-free", "status": "OK", "duration_s": 184.75, "stdout_chars": 2329},
+        {"task_id": "W1_Tinsel_TrackF_Dynamics_Analytic", "model": "opencode/tinsel-alpha-free", "status": "OK", "duration_s": 180.83, "stdout_chars": 8133}
+      ]
+    },
+    "wave2": {
+      "log_file": "erdos-479-research/research/computations/phase6_results/wave2_exec_log.json",
+      "total": 12,
+      "completed": 0,
+      "subq_ok": 0,
+      "subq_total": 6,
+      "tinsel_ok": 0,
+      "tinsel_total": 6,
+      "failure_reason": "Free usage limit reached (rc=1 on all 12 runs, 10.67s-11.93s)"
+    },
+    "wave3_referee": {
+      "log_file": "erdos-479-research/research/computations/phase6_results/wave3_referee_exec_log.json",
+      "total": 2,
+      "completed": 0,
+      "subq_ok": 0,
+      "subq_total": 1,
+      "tinsel_ok": 0,
+      "tinsel_total": 1,
+      "failure_reason": "Free usage limit reached (rc=1 on both runs, 5.73s-5.74s)"
+    }
+  },
+  "formalization": {
+    "modules_added": [
+      "ProofGen/Erdos479/Phase6LiftingDichotomy.lean",
+      "ProofGen/Erdos479/Phase6PrimePowerGap.lean",
+      "ProofGen/Erdos479/Phase6MonomialAndAlignment.lean"
+    ],
+    "audited_theorems_added": 34,
+    "definitions_and_inductives_added": 5,
+    "audited_theorems_total": 193,
+    "lake_build_jobs": 6552,
+    "target_status": "OPEN on K_remaining"
+  }
+}

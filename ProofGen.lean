@@ -48,6 +48,9 @@ import ProofGen.Erdos479.SubclassClassification
 import ProofGen.Erdos479.ReductionAudit
 import ProofGen.Erdos479.OrderLiftingAndShift
 import ProofGen.Erdos479.TransferAndMultiplicity
+import ProofGen.Erdos479.Phase6LiftingDichotomy
+import ProofGen.Erdos479.Phase6PrimePowerGap
+import ProofGen.Erdos479.Phase6MonomialAndAlignment
 import ProofGen.Erdos479.Main
 
 /-!

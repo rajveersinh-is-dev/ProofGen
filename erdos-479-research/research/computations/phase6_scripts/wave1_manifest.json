@@ -1,0 +1,116 @@
+[
+  {
+    "task_id": "W1_SubQ_TrackA_Anatomy",
+    "track": "Track A (A1-A4)",
+    "model": "opencode/subq-savant-1.4-free",
+    "timeout": 320,
+    "cwd": ".",
+    "out_path": "erdos-479-research/agent_outputs/phase6/wave1/W1_SubQ_TrackA_Anatomy.md",
+    "prompt": "Do NOT call tools. Keep output <=30 lines, dense and rigorous, tagging claims [PROVED]/[REFUTED]/[OPEN].\nErdos 479: A(k) = {n > 0 : n | 2^n - k}, k not in {-1,0,1}. For n in A(k), M = oddPart(n), Lambda(n) = lcm_{p|M} ord_p(2), U(n) = ord_M(2)/Lambda(n), X(n) = Lambda(n)/gcd(Lambda(n),n), W_k^* = {p odd prime : p !| k, p^2 | k^{ord_p(k)}-1}.\nPhase 5 proved: (1) ord_{p^e}(k) = ord_p(k) for odd p^e | n in A(k); (2) A(k).Infinite -> (X unbounded) OR (infinitely many p in W_k^* with p^2 | n in A(k)).\nProve rigorously:\n1. Does ord_M(k) = X(n) hold EXACTLY for ALL n in A(k)? And does M | k^{X(n)} - 1 follow, making {n in A(k) : X(n) <= B} unconditionally FINITE and eliminating W_k^* from the dichotomy?\n2. If X(n) is unbounded among primes dividing {2^m - k} (or W_k^* is infinite), can EITHER alone imply A(k).Infinite, or is there an obstruction / counterexample (e.g. W_{10}^* prime 487)?\n3. Can any sharper lifting theorem be extracted from v_p(2^{ord_p(2)}-1) vs v_p(k^{ord_p(k)}-1)?"
+  },
+  {
+    "task_id": "W1_Tinsel_TrackA_Dichotomy",
+    "track": "Track A (A1-A4)",
+    "model": "opencode/tinsel-alpha-free",
+    "timeout": 240,
+    "cwd": ".",
+    "files": ["erdos-479-research/agent_outputs/phase6/SHARED_CONTEXT.md"],
+    "out_path": "erdos-479-research/agent_outputs/phase6/wave1/W1_Tinsel_TrackA_Dichotomy.md",
+    "prompt": "IMPORTANT: Do NOT call any tools. All verified definitions are in SHARED_CONTEXT.md. Output pure mathematical analysis, tagging every claim [PROVED]/[CONJECTURED]/[REFUTED]/[OPEN].\nTrack A (Resolve the Lifting Dichotomy):\n1. Verify whether ord_{oddPart n}(k) = X(n) holds EXACTLY for all n in A(k) and whether (oddPart n) | k^{X(n)} - 1 unconditionally eliminates the W_k^* branch from Phase 5's `infinite_imp_unbounded_outsideOrderIndex_or_infinite_wieferichOrderPrimes` (giving {n in A(k) : X(n) <= B}.Finite).\n2. Analyze whether U(n) = ord_M(2)/Lambda(n) carries any independent lifting obstruction or constructive mechanism: compare v_p(2^{ord_p(2)} - 1) vs v_p(k^{ord_p(k)} - 1) and test W_k^* primes like 487 in W_{10}^*.\n3. Attack Branch Elimination (A4): Can unboundedness of X(n) over divisors of {2^m - k}, OR infinitude of W_k^*, force A(k).Infinite? Prove what holds or construct sharp counterexamples to candidate converses.\n4. Propose exact Lean 4 theorem statements."
+  },
+  {
+    "task_id": "W1_SubQ_TrackB_PrimePowerGap",
+    "track": "Track B (B1-B4)",
+    "model": "opencode/subq-savant-1.4-free",
+    "timeout": 320,
+    "cwd": ".",
+    "out_path": "erdos-479-research/agent_outputs/phase6/wave1/W1_SubQ_TrackB_PrimePowerGap.md",
+    "prompt": "Do NOT call tools. Keep output <=30 lines, dense and rigorous, tagging claims [PROVED]/[REFUTED]/[OPEN].\nErdos 479: A(k) = {n > 0 : n | 2^n - k}. Phase 5 proved `density_one_exists_two_gt_one_mem_A` outside k in {1,3} and gap (k % 6 in {1,3} and |2-k|=p^e), and proved {5,85} in A(2+5^m) (m%16=4) and {7,217} in A(2+7^m) (m%15=3).\nProve rigorously:\n1. Notice 2 ± 3^e ≡ 5 (mod 6) ALWAYS, so gap parameters have p >= 5 prime! Generalize `crt_prime_pair_gap_family_mem_A` to k = 2 - p^e (e.g. k ≡ 1 mod 6: show 85 in A(2 - 5^m) for m % 16 = 12) and find a p*q family for odd exponents e in k = 2 + 5^e or 2 - 5^e (k ≡ 1 mod 6).\n2. Prove: for odd prime p, e >= 1, if p^e | 2^{p^{e-1}} - k then p^e in A(k). Does this give a second solution > 1 inside the gap for any infinite residue class mod p^2?\n3. For k = ±p^a (p odd prime), characterize when exact power transfer from A(±p) or composite seeds p_1*p_2 in A(±p^a) yields >= 2 solutions > 1 or infinite families."
+  },
+  {
+    "task_id": "W1_Tinsel_TrackB_DensityAndTransfer",
+    "track": "Track B (B1-B4)",
+    "model": "opencode/tinsel-alpha-free",
+    "timeout": 240,
+    "cwd": ".",
+    "files": ["erdos-479-research/agent_outputs/phase6/SHARED_CONTEXT.md"],
+    "out_path": "erdos-479-research/agent_outputs/phase6/wave1/W1_Tinsel_TrackB_DensityAndTransfer.md",
+    "prompt": "IMPORTANT: Do NOT call any tools. All verified definitions are in SHARED_CONTEXT.md. Output pure mathematical analysis, tagging every claim [PROVED]/[CONJECTURED]/[REFUTED]/[OPEN].\nTrack B (The Prime-Power Gap & Multiplicity):\n1. Build an exact partition of Z \\ {1} separating k = ±p^a, k = 2 ± p^a, even k, k ≡ 5 (mod 6), and composite k, specifying which cases lie in the Phase 5 gap ((k % 6 in {1,3}) and |2-k|=p^e) and why 2 ± 3^e never lies in the gap.\n2. Can `density_one_exists_two_gt_one_mem_A` be strengthened unconditionally to >= 3 distinct solutions > 1 in A(k) for a natural-density-1 set of k (e.g. omega(|2-k|) >= 3, or composite constructions when omega(|2-k|) = 2)? Give exact proofs and edge cases.\n3. Inside the gap (k = 2 ± p^e, p >= 5), prove new infinite composite families covering k ≡ 1 (mod 6) (both even and odd e) and prime-power criteria p^e | 2^{p^{e-1}} - k -> p^e in A(k).\n4. Prove the strongest unconditional transfer theorems between A(k) and A(±k^m), identifying exact sign obstructions (like m even -> c^m > 0 vs negative targets)."
+  },
+  {
+    "task_id": "W1_SubQ_TrackC_MonomialD2",
+    "track": "Track C (d>=2)",
+    "model": "opencode/subq-savant-1.4-free",
+    "timeout": 320,
+    "cwd": ".",
+    "out_path": "erdos-479-research/agent_outputs/phase6/wave1/W1_SubQ_TrackC_MonomialD2.md",
+    "prompt": "Do NOT call tools. Keep output <=30 lines, dense and rigorous, tagging claims [PROVED]/[REFUTED]/[OPEN].\nErdos 479: k not in {-1,0,1}. Phase 5 proved `{n in A(k) : forall p | oddPart(n), ord_p(2) | C*n}.Finite` (d=1 without omega_o <= R). Phase 4 proved `{n in A(k) : omega_o(n) <= R and ord_{oddPart n}(2) | C*n^d}.Finite`.\nTarget (d = 2 without omega_o <= R): Suppose n in A(k) satisfies ord_{oddPart n}(2) | C * n^2 (or forall p | oddPart(n), ord_p(2) | C * n^2).\n1. Pinpoint why d=1 collapses to p | k^C - 1 whereas d=2 only gives ord_p(k) | C*n (allowing chains p_1 < p_2 < ... < p_r with v_{p_i}(n)=1 and p_i^2 | ord_{p_{i+1}}(2)).\n2. Can we prove finiteness for d=2 under a strictly weaker hypothesis than omega_o(n) <= R (e.g., bounding v_q(ord_p(2)) <= v_q(n) or bounding X(n), or replacing n^2 by n * B)?\n3. Give either a sharper finiteness theorem for d >= 2 or an explicit algebraic obstruction showing why elementary order bounds alone cannot eliminate arbitrary-length chains p_i^2 | ord_{p_{i+1}}(2)."
+  },
+  {
+    "task_id": "W1_Tinsel_TrackC_MonomialD2",
+    "track": "Track C (d>=2)",
+    "model": "opencode/tinsel-alpha-free",
+    "timeout": 240,
+    "cwd": ".",
+    "files": ["erdos-479-research/agent_outputs/phase6/SHARED_CONTEXT.md"],
+    "out_path": "erdos-479-research/agent_outputs/phase6/wave1/W1_Tinsel_TrackC_MonomialD2.md",
+    "prompt": "IMPORTANT: Do NOT call any tools. All verified definitions are in SHARED_CONTEXT.md. Output pure mathematical analysis, tagging every claim [PROVED]/[CONJECTURED]/[REFUTED]/[OPEN].\nTrack C (Higher-Order Monomial Chains d >= 2):\n1. Analyze `{n in A(k) : ord_{oddPart n}(2) | C * n^2}` without assuming omega_o(n) <= R.\n2. Explain the exact mechanism of a chain p_1 < p_2 < ... < p_r with v_{p_i}(n) = 1 and p_i^2 | ord_{p_{i+1}}(2): compute ord_{p_i}(k) = ord_{p_i}(2) / gcd(ord_{p_i}(2), n), check whether p_i | k^{ord_{p_i}(k)} - 1 yields a contradiction or permits an infinite tower.\n3. Attempt: (a) a weaker theorem removing omega_o <= R under a minimal structural condition on ord_p(2) or v_p(n), (b) a precise impossibility/obstruction showing why d >= 2 cannot be closed by elementary order-divisibility alone without bounding omega_o(n) or chain depth.\n4. Propose Lean 4 statements."
+  },
+  {
+    "task_id": "W1_SubQ_TrackD_Alignment",
+    "track": "Track D (Alignment)",
+    "model": "opencode/subq-savant-1.4-free",
+    "timeout": 320,
+    "cwd": ".",
+    "out_path": "erdos-479-research/agent_outputs/phase6/wave1/W1_SubQ_TrackD_Alignment.md",
+    "prompt": "Do NOT call tools. Keep output <=30 lines, dense and rigorous, tagging claims [PROVED]/[REFUTED]/[OPEN].\nErdos 479: k in K_remaining. Phase 5 defined ExpFamAP(k): exists D>0, s_0, forall t, exists odd Q > 2^t, Q | 2^{s_0+Dt}-k and forall odd p^e | Q, Q ≡ s_0+Dt (mod ord_{p^e}(2)).\nProve rigorously:\n1. Formulate a strictly weaker non-AP sufficient criterion (e.g., arbitrary growing exponent sequence s_t with odd cofactor Q_t | 2^{s_t}-k satisfying Q_t ≡ s_t (mod ord_{Q_t}(2)), or tree/recurrence alignment s_{t+1} = s_t + ...) that STILL implies (solutionSet k).Infinite without needing fixed step D.\n2. Analyze the obstruction to unconditional instantiation: given s_t, what is the minimal CRT/discrete-log condition on primitive prime factors of 2^{s_t} - k (or composite divisors Q_t) for Q_t ∈ A(k)?\n3. Can any generalized AP or recurrence alignment hold unconditionally for a new infinite subclass of K_remaining?"
+  },
+  {
+    "task_id": "W1_Tinsel_TrackD_Alignment",
+    "track": "Track D (Alignment)",
+    "model": "opencode/tinsel-alpha-free",
+    "timeout": 240,
+    "cwd": ".",
+    "files": ["erdos-479-research/agent_outputs/phase6/SHARED_CONTEXT.md"],
+    "out_path": "erdos-479-research/agent_outputs/phase6/wave1/W1_Tinsel_TrackD_Alignment.md",
+    "prompt": "IMPORTANT: Do NOT call any tools. All verified definitions are in SHARED_CONTEXT.md. Output pure mathematical analysis, tagging every claim [PROVED]/[CONJECTURED]/[REFUTED]/[OPEN].\nTrack D (Unconditional Exponent Alignment, `ExpFamAP` and `H_alt`):\n1. Compare `ExpFamAP(k)` against weaker non-AP exponent-first criteria (e.g., adaptive sequence `ExpFamSeq(k)`, bounded-branching `H_fs2(k)`, or finite-state CRT trees). Prove exact implications and strictness/obstructions.\n2. Explain precisely why unconditional construction of aligned exponents for fixed k in K_remaining hits the simultaneous discrete-log / Artin-like barrier (even when Zsigmondy gives primitive divisors of 2^{s_t} - k).\n3. Check whether `ExpFamAP(k)` or a weaker alignment criterion holds on solved cases (e.g. k = -1, 2, -2^i, 2^{2^s}) or any new subclass of K_remaining."
+  },
+  {
+    "task_id": "W1_SubQ_TrackE_Synthesis",
+    "track": "Track E (Synthesis)",
+    "model": "opencode/subq-savant-1.4-free",
+    "timeout": 320,
+    "cwd": ".",
+    "out_path": "erdos-479-research/agent_outputs/phase6/wave1/W1_SubQ_TrackE_Synthesis.md",
+    "prompt": "Do NOT call tools. Keep output <=30 lines, dense and rigorous, tagging claims [PROVED]/[REFUTED]/[OPEN].\nErdos 479: Connect Track A (ord_{oddPart n}(k) = X(n), (oddPart n) | k^{X(n)}-1, W_k^*) and Track B (prime-power parameters k = ±p^a, gap k = 2 ± p^a, exact power transfer t in A(c) -> m*t in A(c^m)).\nProve rigorously:\n1. For k = ±p^a (p odd prime), compute W_k^* vs W_p^*, and show how exact power transfer + non-coprime boosting (`adjoin_odd_prime_pow_boost_iff`: (M*q^b)*q^e in A(k) <-> k^{q^e} ≡ k (mod M) and q^{b+e} | k^{q-1}-1) constrains prime-power divisors of n in A(±p^a).\n2. When a prime q in W_k^* satisfies q^2 | n in A(k), give the EXACT necessary and sufficient condition for boosting n -> q^e * n -> ... infinitely vs stopping at q^{v_q(k^{ord_q(k)}-1)} (since q^{b+e} | k^{q-1}-1 bounds b+e!). Prove that pure single-prime boosting ALWAYS terminates!\n3. Formulate the strongest bridge theorem linking X(n) growth, prime-power structure, and H_alt / ExpFamAP."
+  },
+  {
+    "task_id": "W1_Tinsel_TrackE_Synthesis",
+    "track": "Track E (Synthesis)",
+    "model": "opencode/tinsel-alpha-free",
+    "timeout": 240,
+    "cwd": ".",
+    "files": ["erdos-479-research/agent_outputs/phase6/SHARED_CONTEXT.md"],
+    "out_path": "erdos-479-research/agent_outputs/phase6/wave1/W1_Tinsel_TrackE_Synthesis.md",
+    "prompt": "IMPORTANT: Do NOT call any tools. All verified definitions are in SHARED_CONTEXT.md. Output pure mathematical analysis, tagging every claim [PROVED]/[CONJECTURED]/[REFUTED]/[OPEN].\nTrack E (Synthesize Lifting Dichotomy & Prime-Power Structure):\n1. Investigate whether prime-power parameters k = ±p^a or gap parameters k = 2 ± p^a force extra constraints on X(n) or W_k^* (e.g. via ord_q(p^a) = ord_q(p)/gcd(ord_q(p), a)).\n2. Prove that for ANY fixed k ∉ {-1,0,1} and fixed prime q, single-prime boosting n -> q^e * n inside A(k) MUST terminate at v_q(k^{ord_q(k)}-1) (no infinite single-prime-power chain exists in A(k)), so infinite chains in H_seeded_noncoprime_adjoin must acquire infinitely many distinct prime factors.\n3. Combine X(n) = ord_{oddPart n}(k) -> ∞, `orderOf_k_prime_pow_eq_of_mem_A`, and `exact_power_transfer_mem_A_iff` into candidate bridge theorems, and identify the exact missing hypothesis needed to deduce A(k).Infinite."
+  },
+  {
+    "task_id": "W1_SubQ_TrackF_LTE_pAdic",
+    "track": "Track F (p-adic / LTE)",
+    "model": "opencode/subq-savant-1.4-free",
+    "timeout": 320,
+    "cwd": ".",
+    "out_path": "erdos-479-research/agent_outputs/phase6/wave1/W1_SubQ_TrackF_LTE_pAdic.md",
+    "prompt": "Do NOT call tools. Keep output <=30 lines, dense and rigorous, tagging claims [PROVED]/[REFUTED]/[OPEN].\nIndependent Approach (Track F — p-adic valuations & LTE, bypassing Phase 5 reductions) for A(k) = {n > 0 : n | 2^n - k}, k in Z \\ {-1,0,1}.\nProve rigorously:\n1. Exact p-adic valuation law for any odd prime p | n in A(k): express v_p(2^n - k) in terms of v_p(n), v_p(k^{ord_p(k)} - 1), and v_p(2^{ord_p(2)} - 1) using LTE. Deduce sharp bounds on v_p(n) (including when v_p(k^{ord_p(k)} - 1) > v_p(2^{ord_p(2)} - 1) vs <=).\n2. Can LTE construct an infinite family n_t in A(k) for a new subclass (e.g. k = 1 - 2^a * p^b or similar)? Test carefully and check counterexamples.\n3. State the exact theorem target, assumptions, obstruction if infinitude fails, and Lean 4 signature."
+  },
+  {
+    "task_id": "W1_Tinsel_TrackF_Dynamics_Analytic",
+    "track": "Track F (Dynamics & Analytic)",
+    "model": "opencode/tinsel-alpha-free",
+    "timeout": 240,
+    "cwd": ".",
+    "files": ["erdos-479-research/agent_outputs/phase6/SHARED_CONTEXT.md"],
+    "out_path": "erdos-479-research/agent_outputs/phase6/wave1/W1_Tinsel_TrackF_Dynamics_Analytic.md",
+    "prompt": "IMPORTANT: Do NOT call any tools. All verified definitions are in SHARED_CONTEXT.md. Output pure mathematical analysis, tagging every claim [PROVED]/[CONJECTURED]/[REFUTED]/[OPEN].\nIndependent Approach (Track F — Analytic NT & Dynamical Systems mod M, bypassing Phase 5 reductions) for A(k) = {n > 0 : n | 2^n - k}, k in K_remaining.\n1. Analyze the dynamical system T_k(n) = 2^n - k (mod M) and fixed-point / CRT coupling conditions for M | 2^M - k (comparing with Erdős-Kiss / Pomerance / Alekseyev).\n2. Identify the exact analytic hypothesis (e.g. GRH / Artin-type equidistribution or Bombieri-Vinogradov-style prime distribution in APs with modulus ~ log X or power-smoothness) that would suffice for A(k).Infinite, vs what is provable unconditionally.\n3. Check for counterexamples to naive dynamical orbit claims, state the exact obstruction, and propose a Lean 4 formalization target."
+  }
+]
