@@ -544,4 +544,215 @@ theorem two_hundred_seventeen_mem_A_two_add_seven_pow {m : ℕ} (hm : m % 15 = 3
       simpa using h2
   exact ⟨h7, h217⟩
 
+/-! ## 4. Phase 5 Analysis Additions: Density-1 `≥ 3`, Gap Criteria, and Transfers to `A (-c^m)` -/
+
+/-- **Density-1 `≥ 3` via three prime factors of `|2 - k|` (unconditional pointwise form):**
+if `(2 - k).natAbs` has at least three distinct prime factors, then `A k` contains at least
+three pairwise distinct integers `> 1` (namely three prime factors of `|2 - k|`).
+
+The complementary hypothesis class `(2 - k).natAbs.primeFactors.card ≤ 2` (i.e.
+`|2 - k| = 1`, a prime power, or `p^a * q^b` with distinct primes `p ≠ q`) has natural
+density `0` in `k` by the standard counting bound for integers with at most two distinct
+prime factors; as in `density_one_exists_two_gt_one_mem_A`, the density assertion is the
+informal gloss on the explicit exceptional class, not a formalized density measure.  The
+hypothesis `3 ≤ card` is sufficient but not necessary for three solutions (e.g. `k = 12`
+has `2, 4, 5 ∈ A 12` although `|(2 - 12)| = 10` has only two prime factors). -/
+theorem exists_three_gt_one_mem_A_of_three_le_primeFactors_card {k : ℤ}
+    (hcard : 3 ≤ (2 - k).natAbs.primeFactors.card) :
+    ∃ n₁ n₂ n₃ : ℕ, 1 < n₁ ∧ 1 < n₂ ∧ 1 < n₃ ∧ n₁ ≠ n₂ ∧ n₁ ≠ n₃ ∧ n₂ ≠ n₃ ∧
+      n₁ ∈ A k ∧ n₂ ∈ A k ∧ n₃ ∈ A k := by
+  obtain ⟨S, hS_sub, hS_card⟩ := Finset.exists_subset_card_eq hcard
+  obtain ⟨x, y, z, hxy, hxz, hyz, hS_eq⟩ := Finset.card_eq_three.mp hS_card
+  have hxS : x ∈ S := by rw [hS_eq]; simp
+  have hyS : y ∈ S := by rw [hS_eq]; simp
+  have hzS : z ∈ S := by rw [hS_eq]; simp
+  obtain ⟨hx1, hxA⟩ := primeFactors_two_sub_subset_A_gt_one k x (hS_sub hxS)
+  obtain ⟨hy1, hyA⟩ := primeFactors_two_sub_subset_A_gt_one k y (hS_sub hyS)
+  obtain ⟨hz1, hzA⟩ := primeFactors_two_sub_subset_A_gt_one k z (hS_sub hzS)
+  exact ⟨x, y, z, hx1, hy1, hz1, hxy, hxz, hyz, hxA, hyA, hzA⟩
+
+/-- **Exact criterion for a prime square:** for an odd prime `ℓ` and ANY `k : ℤ`,
+`ℓ ^ 2 ∈ A k` iff `2 ^ ℓ ≡ k [ZMOD ℓ ^ 2]`, because `2 ^ (ℓ ^ 2) ≡ 2 ^ ℓ [ZMOD ℓ ^ 2]`
+by Euler (`ℓ ^ 2 - ℓ = φ (ℓ ^ 2)`).
+
+In the prime-power gap `k = 2 ± ℓ ^ e` this becomes: if `e ≥ 2`, `ℓ ^ 2 ∈ A k` iff
+`2 ^ ℓ ≡ 2 [ZMOD ℓ ^ 2]` iff `ℓ` is a Wieferich prime base `2`
+(`ℓ ^ 2 ∣ 2 ^ (ℓ - 1) - 1`); if `e = 1`, iff `2 ^ ℓ ≡ 2 ± ℓ [ZMOD ℓ ^ 2]`, i.e. the
+Wieferich quotient condition `(2 ^ (ℓ - 1) - 1) / ℓ ≡ ± 2 ^ (ℓ - 2) [MOD ℓ]`. -/
+theorem prime_sq_mem_A_iff {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓ2 : ℓ ≠ 2) {k : ℤ} :
+    ℓ ^ 2 ∈ A k ↔ (2 : ℤ) ^ ℓ ≡ k [ZMOD ((ℓ ^ 2 : ℕ) : ℤ)] := by
+  have hcop : Nat.Coprime 2 (ℓ ^ 2) := by
+    refine Nat.Coprime.pow_right 2 ?_
+    rw [Nat.Prime.coprime_iff_not_dvd Nat.prime_two]
+    intro h2ℓ
+    exact hℓ2 ((Nat.prime_dvd_prime_iff_eq Nat.prime_two hℓ).mp h2ℓ).symm
+  have heul_nat : 2 ^ (ℓ * (ℓ - 1)) ≡ 1 [MOD ℓ ^ 2] := by
+    have h := Nat.ModEq.pow_totient hcop
+    rw [Nat.totient_prime_pow hℓ (by norm_num : 1 ≤ 2)] at h
+    simpa using h
+  have hkey_nat : 2 ^ (ℓ ^ 2) ≡ 2 ^ ℓ [MOD ℓ ^ 2] := by
+    have hexp : ℓ ^ 2 = ℓ + ℓ * (ℓ - 1) := by
+      cases ℓ with
+      | zero => simp
+      | succ n => simp [pow_two]; ring
+    nth_rewrite 2 [hexp]
+    rw [pow_add]
+    simpa using heul_nat.mul_left (2 ^ ℓ)
+  have hkey : (2 : ℤ) ^ (ℓ ^ 2) ≡ (2 : ℤ) ^ ℓ [ZMOD ((ℓ ^ 2 : ℕ) : ℤ)] := by
+    exact_mod_cast hkey_nat
+  have hpos : 0 < ℓ ^ 2 := pow_pos hℓ.pos 2
+  constructor
+  · intro h
+    have hmod : (2 : ℤ) ^ (ℓ ^ 2) ≡ k [ZMOD ((ℓ ^ 2 : ℕ) : ℤ)] :=
+      Int.ModEq.symm (Int.modEq_iff_dvd.mpr h.2)
+    exact hkey.symm.trans hmod
+  · intro hmod
+    refine ⟨hpos, ?_⟩
+    have hmod2 : (2 : ℤ) ^ (ℓ ^ 2) ≡ k [ZMOD ((ℓ ^ 2 : ℕ) : ℤ)] := hkey.trans hmod
+    exact (Int.modEq_iff_dvd.mp hmod2.symm)
+
+/-- **Exact criterion for adjoining one new prime to a prime anchor (both signs):**
+for distinct odd primes `ℓ ≠ q`, `(ℓ : ℤ) ∣ 2 - k` (so `ℓ ∈ A k`) and `(q : ℤ) ∣ 2 ^ ℓ - k`,
+`ℓ * q ∈ A k` iff `orderOf (2 : ZMod ℓ) ∣ q - 1`.
+
+In the gap `k = 2 ± ℓ ^ e`, the second hypothesis is `2 ^ ℓ ≡ 2 ± ℓ ^ e [ZMOD q]`, i.e.
+`q ∣ 2 ^ ℓ - 2 ∓ ℓ ^ e`; so `ℓ * q` is a second solution iff `2 ^ ℓ - k` has a prime
+divisor `q ≠ ℓ` with `orderOf (2 : ZMod ℓ) ∣ q - 1`.  (For the `+` sign this is the
+criterion in `two_prime_add_prime_pow_mem_A`, with `(2 : ZMod ℓ) ^ q = 2` rewritten as
+the order condition.) -/
+theorem prime_mul_mem_A_iff_of_dvd {k : ℤ} {ℓ q : ℕ}
+    (hℓ : ℓ.Prime) (hq : q.Prime) (hℓ2 : ℓ ≠ 2) (hℓq : ℓ ≠ q)
+    (hℓdvd : (ℓ : ℤ) ∣ 2 - k) (hqdvd : (q : ℤ) ∣ (2 : ℤ) ^ ℓ - k) :
+    ℓ * q ∈ A k ↔ orderOf (2 : ZMod ℓ) ∣ q - 1 := by
+  have hℓmem : ℓ ∈ A k := (prime_mem_A_iff hℓ).mpr hℓdvd
+  have hℓq_ndvd : ¬ q ∣ ℓ := fun h =>
+    hℓq ((Nat.prime_dvd_prime_iff_eq hq hℓ).mp h).symm
+  have hkℓ : (k : ZMod ℓ) = 2 := by
+    have hz := (ZMod.intCast_zmod_eq_zero_iff_dvd (2 - k) ℓ).2 hℓdvd
+    push_cast at hz
+    exact (sub_eq_zero.mp hz).symm
+  constructor
+  · intro h
+    have hℓ_dvd : (ℓ : ℤ) ∣ (2 : ℤ) ^ (ℓ * q) - k :=
+      (Int.natCast_dvd_natCast.mpr (dvd_mul_right ℓ q)).trans h.2
+    have hz : (2 : ZMod ℓ) ^ (ℓ * q) = (k : ZMod ℓ) := by
+      have h0 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ ℓ).2 hℓ_dvd
+      push_cast at h0
+      exact sub_eq_zero.mp h0
+    have : Fact ℓ.Prime := ⟨hℓ⟩
+    rw [mul_comm ℓ q, pow_mul, ZMod.pow_card, hkℓ] at hz
+    have h2ne0 : (2 : ZMod ℓ) ≠ 0 := fun h0 => hℓ2 (by
+      have := (ZMod.natCast_eq_zero_iff 2 ℓ).1 (by simpa using h0)
+      exact (Nat.prime_dvd_prime_iff_eq hℓ Nat.prime_two).mp this)
+    have hpow1 : (2 : ZMod ℓ) ^ (q - 1) = 1 := by
+      have heq : (2 : ZMod ℓ) ^ (q - 1) * 2 = 1 * 2 := by
+        calc (2 : ZMod ℓ) ^ (q - 1) * 2 = (2 : ZMod ℓ) ^ q := by
+              rw [← pow_succ, Nat.sub_add_cancel hq.one_le]
+          _ = 2 := hz
+          _ = 1 * 2 := by rw [one_mul]
+      exact mul_right_cancel₀ h2ne0 heq
+    exact orderOf_dvd_iff_pow_eq_one.mpr hpow1
+  · intro hord
+    have hk_pow : k ^ q ≡ k [ZMOD (ℓ : ℤ)] := by
+      refine pow_modEq_self_of_orderOf_dvd hq.one_le ?_
+      rw [hkℓ]
+      exact hord
+    exact adjoin_prime_of_dvd hℓmem hq hℓq_ndvd hqdvd hk_pow
+
+/-- **Exact characterization of the Phase 5 prime-power gap:** the gap
+`(k % 6 = 1 ∨ k % 6 = 3) ∧ IsPrimePow (2 - k).natAbs` holds iff
+`k = 2 + ℓ ^ e` or `k = 2 - ℓ ^ e` for a prime `ℓ ∉ {2, 3}` (equivalently `ℓ ≥ 5`) and
+`1 ≤ e`.  In particular every even `k` and every `k ≡ 5 [MOD 6]` lies outside the gap,
+and inside the `2 ± ℓ ^ e` family exactly the cases `ℓ = 2` (even, outside, covered by
+`even_ne_zero_exists_two_gt_one_mem_A`) and `ℓ = 3` (`k ≡ 5 [MOD 6]`, outside, covered by
+`mod_six_eq_five_exists_two_gt_one_mem_A`) are outside; all `ℓ ≥ 5` are inside. -/
+theorem prime_pow_gap_iff {k : ℤ} :
+    ((k % 6 = 1 ∨ k % 6 = 3) ∧ IsPrimePow (2 - k).natAbs) ↔
+      ∃ ℓ e : ℕ, ℓ.Prime ∧ ℓ ≠ 2 ∧ ℓ ≠ 3 ∧ 1 ≤ e ∧
+        (k = 2 + (ℓ : ℤ) ^ e ∨ k = 2 - (ℓ : ℤ) ^ e) := by
+  constructor
+  · rintro ⟨hkmod, hpp⟩
+    obtain ⟨ℓ, e, hℓp, hepos, heeq⟩ := hpp
+    have hℓ : ℓ.Prime := Nat.prime_iff.mpr hℓp
+    have hcast : (((ℓ ^ e : ℕ)) : ℤ) = (ℓ : ℤ) ^ e := by push_cast; ring
+    have hk_eq : k = 2 + (ℓ : ℤ) ^ e ∨ k = 2 - (ℓ : ℤ) ^ e := by
+      rcases Int.natAbs_eq (2 - k) with h | h
+      · right
+        have h1 : ((ℓ ^ e : ℕ) : ℤ) = 2 - k := by rw [heeq]; omega
+        rw [hcast] at h1
+        omega
+      · left
+        have h1 : ((ℓ ^ e : ℕ) : ℤ) = -(2 - k) := by rw [heeq]; omega
+        rw [hcast] at h1
+        omega
+    have hℓ2 : ℓ ≠ 2 := by
+      intro hℓeq
+      subst hℓeq
+      have hdvd : (2 : ℤ) ∣ 2 - k := by
+        have h2nat : 2 ∣ 2 ^ e := dvd_pow_self 2 hepos.ne'
+        have : (2 : ℤ) ∣ ((2 ^ e : ℕ) : ℤ) := Int.natCast_dvd_natCast.mpr h2nat
+        rw [heeq] at this
+        exact Int.dvd_natAbs.mp this
+      have heven : Even k := by
+        have h2k : (2 : ℤ) ∣ k := by
+          have := dvd_sub (dvd_refl (2 : ℤ)) hdvd
+          simpa using this
+        obtain ⟨t, ht⟩ := h2k
+        exact ⟨t, by omega⟩
+      obtain ⟨t, ht⟩ := heven
+      rcases hkmod with h | h <;> omega
+    have hℓ3 : ℓ ≠ 3 := by
+      intro hℓeq
+      subst hℓeq
+      have hdvd : (3 : ℤ) ∣ 2 - k := by
+        have h3nat : 3 ∣ 3 ^ e := dvd_pow_self 3 hepos.ne'
+        have : (3 : ℤ) ∣ ((3 ^ e : ℕ) : ℤ) := Int.natCast_dvd_natCast.mpr h3nat
+        rw [heeq] at this
+        exact Int.dvd_natAbs.mp this
+      obtain ⟨t, ht⟩ := hdvd
+      rcases hkmod with h | h <;> omega
+    exact ⟨ℓ, e, hℓ, hℓ2, hℓ3, hepos, hk_eq⟩
+  · rintro ⟨ℓ, e, hℓ, hℓ2, hℓ3, he1, hk_eq⟩
+    have hℓodd : ℓ % 2 = 1 := Nat.odd_iff.mp (hℓ.odd_of_ne_two hℓ2)
+    have hℓnot3 : ¬ 3 ∣ ℓ := fun h =>
+      hℓ3 ((Nat.prime_dvd_prime_iff_eq Nat.prime_three hℓ).mp h).symm
+    have hℓmod6 : ℓ % 6 = 1 ∨ ℓ % 6 = 5 := by
+      have h3 : ℓ % 3 ≠ 0 := fun h => hℓnot3 (Nat.dvd_of_mod_eq_zero h)
+      omega
+    have hpowmod : ((ℓ : ℤ) ^ e) % 6 = 1 ∨ ((ℓ : ℤ) ^ e) % 6 = 5 := by
+      have hℓint : (ℓ : ℤ) ≡ 1 [ZMOD (6 : ℤ)] ∨ (ℓ : ℤ) ≡ -1 [ZMOD (6 : ℤ)] := by
+        rcases hℓmod6 with h | h
+        · left
+          show (ℓ : ℤ) % 6 = 1
+          exact_mod_cast h
+        · right
+          show (ℓ : ℤ) % 6 = 5
+          exact_mod_cast h
+      rcases hℓint with h | h
+      · have hpow : (ℓ : ℤ) ^ e ≡ 1 [ZMOD (6 : ℤ)] := by
+          simpa using h.pow e
+        left
+        exact hpow
+      · have hpow : (ℓ : ℤ) ^ e ≡ (-1 : ℤ) ^ e [ZMOD (6 : ℤ)] := h.pow e
+        rcases neg_one_pow_eq_or ℤ e with he | he
+        · left
+          rw [he] at hpow
+          exact hpow
+        · right
+          rw [he] at hpow
+          exact hpow
+    have hnat : (2 - k).natAbs = ℓ ^ e := by
+      rcases hk_eq with hk | hk
+      · have h1 : (2 : ℤ) - k = -((ℓ ^ e : ℕ) : ℤ) := by rw [hk]; push_cast; ring
+        rw [h1]
+        simp
+      · have h1 : (2 : ℤ) - k = ((ℓ ^ e : ℕ) : ℤ) := by rw [hk]; push_cast; ring
+        rw [h1]
+        simp
+    have hpp : IsPrimePow (2 - k).natAbs := by
+      rw [hnat]
+      exact ⟨ℓ, e, Nat.prime_iff.mp hℓ, he1, rfl⟩
+    refine ⟨?_, hpp⟩
+    rcases hk_eq with hk | hk <;> rcases hpowmod with h | h <;> omega
+
 end ProofGen.Erdos479

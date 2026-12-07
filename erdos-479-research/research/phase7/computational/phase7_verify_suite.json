@@ -1,0 +1,12 @@
+{
+  "legendre_odd_k_checks": 206,
+  "gap_coprime_six_checks": 202,
+  "three_sols_mod_144_checked": 10,
+  "three_sols_mod_592_checked": 8,
+  "quad_chain_transfer_checks": 226,
+  "even_order_transfer_checks": 4318,
+  "neg_transfer_bounded_checks": 232,
+  "odd_gt_one_lt_aligned_checks": 2499,
+  "odd_mem_A_neg_two_le_50k": 1,
+  "excess_edge_checks": 22
+}

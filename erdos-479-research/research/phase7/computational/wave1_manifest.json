@@ -1,0 +1,82 @@
+[
+  {
+    "task_id": "W1_SubQ_TrackA_UnboundedLift",
+    "track": "Track A",
+    "model": "opencode/subq-savant-1.4-free",
+    "timeout": 420,
+    "out_path": "erdos-479-research/agent_outputs/phase7/wave1/W1_SubQ_TrackA_UnboundedLift.md",
+    "prompt": "Do NOT call any tools or edit any files. Reply in plain markdown text only.\n\nYou are SubQ Savant researching Erdős Problem 479: for k in K_remaining = Z \\ ({0,-1,1} union {±2^i : i >= 1}), prove A(k) = {n >= 1 : n | 2^n - k} is infinite.\n\nVerified Phase 6 baseline facts:\n- X(n) = Lambda(n)/gcd(Lambda(n), n), where Lambda(n) = lcm_{p | n_odd} ord_p(2).\n- For EVERY n in A(k), ord_{n_odd}(k) = X(n) and n_odd | k^{X(n)} - 1.\n- For k not in {-1,0,1}, A(k) is infinite iff for all B, exists n in A(k) with X(n) > B.\n\nTRACK A ASSIGNMENT (Constructive Unbounded Outside-Order-Index):\nFor a FIXED arbitrary k in K_remaining, investigate mechanisms that actually construct n in A(k) with arbitrarily large X(n), or isolate the exact algebraic obstruction:\n1. Can we construct n = 2^a * prod p_i^{e_i} via local order prescription BEFORE choosing primes, single auxiliary parameter synchronization, non-coprime seed lifting, or non-AP exponent sequences?\n2. Check carefully: for every proposed construction, derive exact divisibility n | 2^n - k, prove distinctness, and prove X(n_t) -> infinity.\n3. Explicitly separate: (a) necessary congruences, (b) sufficient congruences, (c) prime existence lemmas, (d) unproved obligations. Never smuggle an assumption equivalent to A(k) infinite."
+  },
+  {
+    "task_id": "W1_Tinsel_TrackA_UnboundedLift",
+    "track": "Track A",
+    "model": "opencode/tinsel-alpha-free",
+    "timeout": 420,
+    "out_path": "erdos-479-research/agent_outputs/phase7/wave1/W1_Tinsel_TrackA_UnboundedLift.md",
+    "prompt": "Do NOT call any tools or edit any files. Reply in plain markdown text only.\n\nYou are Tinsel Alpha researching Erdős Problem 479: for fixed k in K_remaining = Z \\ ({0,-1,1} union {±2^i : i >= 1}), prove A(k) = {n >= 1 : n | 2^n - k} is infinite.\n\nVerified Phase 6 baseline:\n- For k not in {-1,0,1}, A(k) is infinite iff for all B, exists n in A(k) with X(n) = ord_{n_odd}(k) > B.\n- Single-prime boosting caps at e <= v_q(k^{ord_q(k)} - 1).\n- Odd-k 2-adic parity sieve: if k is odd and v_2(ord_p(k)) != v_2(ord_p(2)), then p divides NO element of A(k).\n\nTRACK A INDEPENDENT ATTACK:\n1. Attempt to construct an unbounded-X(n) family for fixed k (or for a broad new subclass of K_remaining) using prime-adjoining, composite-adjoining, Zsigmondy primitive divisors, or CRT exponent synchronization.\n2. Critically test whether ANY fixed-AP or recursive prime-adjoining construction can bypass Artin-type / discrete-log compatibility obstructions, or prove a sharp no-go theorem showing why bounded-step / bounded-support variants fail.\n3. Classify every claim rigorously (Proved, Conditional, Conjectural, Refuted, Unresolved Obligation)."
+  },
+  {
+    "task_id": "W1_SubQ_TrackB_PrimePowerGap",
+    "track": "Track B",
+    "model": "opencode/subq-savant-1.4-free",
+    "timeout": 420,
+    "out_path": "erdos-479-research/agent_outputs/phase7/wave1/W1_SubQ_TrackB_PrimePowerGap.md",
+    "prompt": "Do NOT call any tools or edit any files. Reply in plain markdown text only.\n\nYou are SubQ Savant attacking TRACK B (Eliminating the Prime-Power Gap) for Erdős Problem 479.\n\nVerified Phase 6 baseline:\n- (k mod 6 in {1,3}) and IsPrimePow(|2 - k|) iff |2 - k| = p^e for prime p >= 5, e >= 1.\n- Known finite witnesses: 85 in A(2 - 5^m) for m == 12 (mod 16); 365 in A(2 + 5^m) for m == 15 (mod 72); 133 in A(2 - 7^m) for m == 1 (mod 3).\n- Unconditional 3^r transfer proved ONLY for c == 5 (mod 6): A(c) infinite -> A(c^{3^r}) infinite.\n\nASSIGNMENT:\n1. Give a COMPLETE case classification of the prime-power gap k = 2 ± p^e (p >= 5, e >= 1): positive vs negative k, e = 1 vs e >= 2, k mod 6 = 1 vs k mod 6 = 3, and 2-adic / 3-adic constraints on A(k).\n2. Attack FIXED-k multiplicity inside the gap (especially k = 3, 11, 21, 73, 123 and general k = 2 ± p^e): can we prove >= 2 or >= 3 solutions > 1 for broad subclasses of k = 2 ± p^e, or generalize CRT families to produce arbitrarily many distinct witnesses for a FIXED k?\n3. Investigate generalizing power transfer (A(c) infinite -> A(±c^m) infinite) to new residue classes of c mod 6 or new exponents m beyond 3^r (using exact_power_transfer_mem_A_iff and exact_neg_power_transfer_mem_A_iff). Clearly separate finite-witness families from fixed-k infinitude!"
+  },
+  {
+    "task_id": "W1_Tinsel_TrackB_GapClassification",
+    "track": "Track B",
+    "model": "opencode/tinsel-alpha-free",
+    "timeout": 420,
+    "out_path": "erdos-479-research/agent_outputs/phase7/wave1/W1_Tinsel_TrackB_GapClassification.md",
+    "prompt": "Do NOT call any tools or edit any files. Reply in plain markdown text only.\n\nYou are Tinsel Alpha attacking TRACK B (Prime-Power Gap & Power Transfers) for Erdős Problem 479.\n\nVerified Phase 6 baseline:\n- Gap iff |2 - k| = p^e (p >= 5 prime, e >= 1).\n- For odd prime p, p^2 in A(k) iff 2^p == k (mod p^2). If e >= 2 and |2 - k| = p^e, then p^2 in A(k) iff p is a base-2 Wieferich prime! If e = 1, p^2 in A(2 ± p) iff (2^{p-1}-1)/p == ± 2^{p-2} (mod p).\n- For c != 0, t in A(c), m >= 1: m*t in A(-c^m) iff t = 2^s, (2|m -> 2|c), and for odd prime q|m, q nmid c and ord_q(2^t c^{-1}) / gcd(..., m) = 2.\n\nASSIGNMENT:\n1. Classify all subcases of |2 - k| = p^e (p >= 5, e >= 1) and test whether new congruence families (beyond 85, 365, 133) eliminate whole residue classes of (p, e) for >= 2 or >= 3 solutions > 1 (or identify where k = 3, 11, 21, ... obstruct all small-prime CRT families).\n2. Analyze positive and negative power transfers A(c) -> A(±c^m): find ALL new (c, m) classes where transfer holds unconditionally (e.g., primes q | m with ord_q(2^t c^{-1}) | m for all odd t in A(c) or all t in A(c)), AND find explicit counterexamples showing where negative transfer A(c) -> A(-c^m) fails (because t = 2^s is rare).\n3. Identify the weakest missing lemma to push fixed-k solutions in the prime-power gap toward unbounded X(n)."
+  },
+  {
+    "task_id": "W1_SubQ_TrackC_MonomialChains",
+    "track": "Track C",
+    "model": "opencode/subq-savant-1.4-free",
+    "timeout": 420,
+    "out_path": "erdos-479-research/agent_outputs/phase7/wave1/W1_SubQ_TrackC_MonomialChains.md",
+    "prompt": "Do NOT call any tools or edit any files. Reply in plain markdown text only.\n\nYou are SubQ Savant attacking TRACK C (Higher-Order Monomial Chains, d >= 2) for Erdős Problem 479.\n\nExact Lean definitions from Phase 6 (Phase6MonomialAndAlignment.lean):\n- ExcessEdge C n q p := q, p in (oddPart n).primeFactors and v_q(C) + v_q(n) < v_q(ord_p(2)).\n- ExcessChainBound C n H := every list l forming an ExcessChain C n has l.length <= H.\n- Theorem: for k not in {-1,0,1}, C >= 1, any d, H: {n in A(k) | ord_{n_odd}(2) | C * n^d and ExcessChainBound C n H} is FINITE.\n- Also verified: for odd p | n in A(k), h = ord_p(2), e = ord_p(k): e | h, h/e = gcd(h,n), v_p(n) <= v_p(k^e - 1), and p^{min(v_p(2^h-1)+v_p(n), v_p(k^e-1))} | 2^n - k.\n\nASSIGNMENT:\n1. Analyze what happens when ExcessChain height is unbounded inside A(k) for d >= 2. Suppose q_1 -> q_2 -> ... -> q_H is an excess chain inside n in A(k). What constraints do n in A(k) and X(n) = ord_{n_odd}(k) impose on q_1, ..., q_H?\n2. Test if an unbounded excess chain inside A(k) AUTOMATICALLY forces X(n) -> infinity, OR if it can be ruled out for specific classes of k (e.g., via 2-adic parity, bounded v_{q_i}(n), or ord_{q_{i+1}}(k) bounds).\n3. Seek a genuine unconditional theorem removing or replacing ExcessChainBound (not just another conditional finiteness bound with an equivalent hypothesis)."
+  },
+  {
+    "task_id": "W1_Tinsel_TrackC_MonomialChains",
+    "track": "Track C",
+    "model": "opencode/tinsel-alpha-free",
+    "timeout": 420,
+    "out_path": "erdos-479-research/agent_outputs/phase7/wave1/W1_Tinsel_TrackC_MonomialChains.md",
+    "prompt": "Do NOT call any tools or edit any files. Reply in plain markdown text only.\n\nYou are Tinsel Alpha attacking TRACK C (Higher-Order Monomial Chains, d >= 2) for Erdős Problem 479.\n\nExact Phase 6 baseline:\n- ExcessEdge C n q p means q, p | oddPart n and v_q(C) + v_q(n) < v_q(ord_p(2)).\n- Theorem: {n in A(k) | ord_{n_odd}(2) | C * n^d and ExcessChainBound C n H} is FINITE for all d, H.\n- Note: for d >= 2, outside A(k), Zsigmondy gives arbitrarily long prime chains p_1 -> p_2 -> ... with ord_{p_{i+1}}(2) = p_i^2.\n\nASSIGNMENT:\n1. Check precisely WHY d = 1 has ExcessChainBound = 1 vacuously, whereas d >= 2 allows v_q(ord_p(2)) > v_q(C) + v_q(n).\n2. Wait: if n in A(k) has an ExcessEdge q -> p, what is v_q(ord_p(k))? Since ord_p(k) = ord_p(2) / gcd(ord_p(2), n), compute v_q(ord_p(k))! Notice that v_q(ord_p(k)) >= v_q(ord_p(2)) - v_q(n) > v_q(C)! Does an ExcessChain inside A(k) force v_{q_1}(X(n)) or the length/prime-size of X(n) to grow?! Check carefully if an infinite subset of A(k) satisfying ord_{n_odd}(2) | C * n^d with unbounded ExcessChain height can have bounded or controlled X(n), or whether we already know A(k) infinite <-> X(n) unbounded, so the real question is: can we rule out ord_{n_odd}(2) | C * n^d (e.g. d=2) inside A(k) unconditionally, or prove a sharper finiteness theorem for a weaker condition?\n3. Produce explicit counterexamples (outside A(k) or inside Zsigmondy) to any false shortcut, and state any valid new theorem clearly."
+  },
+  {
+    "task_id": "W1_SubQ_TrackD_AlignmentConstruct",
+    "track": "Track D",
+    "model": "opencode/subq-savant-1.4-free",
+    "timeout": 420,
+    "out_path": "erdos-479-research/agent_outputs/phase7/wave1/W1_SubQ_TrackD_AlignmentConstruct.md",
+    "prompt": "Do NOT call any tools or edit any files. Reply in plain markdown text only.\n\nYou are SubQ Savant attacking TRACK D (Repairing & Constructing Exponent Alignment) for Erdős Problem 479.\n\nVerified Lean definitions:\n- ExpFamAP k: exists D > 0, s0 such that for all t, exists odd Q > 2^t with Q | 2^{s0 + D*t} - k and for all odd p^e | Q, Q == s0 + D*t (mod ord_{p^e}(2)).\n- ExpFamSeq k s: replaces s0 + D*t with an arbitrary sequence s(t).\n- NAPUnbounded k: for all B, exists s, Q odd with B < Q, Q | 2^s - k, and Q == s (mod ord_{p^e}(2)) for all odd p^e | Q.\n- RecurrenceAlign k: s(t+1) = s(t) + ord_{Q(t)}(2), Q(t+1) = Q(t) * q, q | 2^{s(t+1)} - k, q == 1 (mod ord_{Q(t)}(2)), Q(t) == s(t+1) (mod ord_q(2)).\n- GoodBlockStep k m Q: 1 < Q odd squarefree coprime to m, ord_{m_odd}(k) | Q - 1, and for all p | Q, p | 2^{m*(Q/p)} - k.\n\nASSIGNMENT:\n1. Explore whether a concrete non-AP prescribed sequence s(t) (e.g., s(t) = a + b * M_t where M_t is highly divisible like t! or lcm(1..t) or prime powers, as in expFamSeq_neg_one_three_pow!) can be designed for general k or broad classes of k in K_remaining to eliminate discrete-log alignment obstructions.\n2. Investigate whether GoodBlockStep or RecurrenceAlign can be forced for specific k (or whether imposing q == 1 mod ord_{Q_t}(2) simultaneously with Q_t == s_{t+1} mod ord_q(2) has a structural obstruction or hidden equivalence).\n3. Distinguish every proved sufficient step from unproved prime-existence assumptions."
+  },
+  {
+    "task_id": "W1_Tinsel_TrackD_AlignmentEliminate",
+    "track": "Track D",
+    "model": "opencode/tinsel-alpha-free",
+    "timeout": 420,
+    "out_path": "erdos-479-research/agent_outputs/phase7/wave1/W1_Tinsel_TrackD_AlignmentEliminate.md",
+    "prompt": "Do NOT call any tools or edit any files. Reply in plain markdown text only.\n\nYou are Tinsel Alpha attacking TRACK D (Exponent Alignment & Anti-Circularity Audit).\n\nContext: Phase 6 refuted bare NAPBare and formalized ExpFamAP, ExpFamSeq, NAPUnbounded, RecurrenceAlign, GoodPrimeStep, GoodBlockStep.\n\nASSIGNMENT:\n1. Analyze each of ExpFamAP, ExpFamSeq, ExpFamPoly, NAPUnbounded, RecurrenceAlign, GoodBlockStep: prove exact logical implications / non-implications between them, and test whether NAPUnbounded is strictly equivalent to A(k) infinite (or strictly stronger? Wait: if n in A(k) is odd, take s = n, Q = n! What if k is even? If k is even, n in A(k) can be even 2^a * Q! Does NAPUnbounded even hold when k is odd vs even?! CHECK THIS CAREFULLY!).\n2. Check the prime-witness obstruction: if Q = p^e is aligned at s, then p | k - 2, so aligned witnesses for k != 2 MUST be composite! What about 2-prime aligned witnesses Q = p*q? Derive the exact equations for p*q | 2^s - k and p*q == s (mod lcm(ord_p(2), ord_q(2))).\n3. Can any alignment condition be derived unconditionally from k, or are all of them obstructed by primitive-divisor/Artin gaps?"
+  },
+  {
+    "task_id": "W1_SubQ_TrackE_pAdicCyclotomic",
+    "track": "Track E",
+    "model": "opencode/subq-savant-1.4-free",
+    "timeout": 420,
+    "out_path": "erdos-479-research/agent_outputs/phase7/wave1/W1_SubQ_TrackE_pAdicCyclotomic.md",
+    "prompt": "Do NOT call any tools or edit any files. Reply in plain markdown text only.\n\nYou are SubQ Savant pursuing TRACK E (Independent Approach 1: p-adic Valuations, LTE, and Cyclotomic/Zsigmondy Constructions), completely independent of Phase 5/6's outsideOrderIndex and ExpFamAP framework.\n\nASSIGNMENT:\n1. Attack n | 2^n - k directly using LTE (v_p(x^m - y^m)), cyclotomic polynomials Phi_d(2), and Zsigmondy/Bang primitive prime divisors.\n2. Specifically: can we construct infinitely many n = 2^a * M (or odd M) by choosing exponents e_i so that primitive prime divisors p of Phi_{d}(2) or factors of 2^{m} - k satisfy n | 2^n - k via non-coprime lifting, Carmichael-like exponent identities (lambda(n) | n - s), or p-adic Hensel/LTE lifting?\n3. Explicitly state: (a) Main idea, (b) Strongest proved lemma, (c) Exact remaining gap, (d) Whether the gap is genuinely new or equivalent to an existing unresolved obligation, (e) Whether it covers the prime-power gap, (f) Whether it forces unbounded X(n)."
+  },
+  {
+    "task_id": "W1_Tinsel_TrackE_DynamicsAndComb",
+    "track": "Track E",
+    "model": "opencode/tinsel-alpha-free",
+    "timeout": 420,
+    "out_path": "erdos-479-research/agent_outputs/phase7/wave1/W1_Tinsel_TrackE_DynamicsAndComb.md",
+    "prompt": "Do NOT call any tools or edit any files. Reply in plain markdown text only.\n\nYou are Tinsel Alpha pursuing TRACK E (Independent Approach 2: Dynamical Orbit T_k(n) = 2^n - k, Prime-Pair/Pseudoprime Constructions, and Covering/Combinatorial Methods), bypassing outsideOrderIndex completely.\n\nASSIGNMENT:\n1. Investigate the dynamical map T_k(n) = 2^n - k: when n in A(k), T_k(n) = m*n; when does T_k(n) itself lie in A(k), or when do iterated compositions / shifted maps yield solutions? Prove exact obstructions (like prime images T_k(n) = p not in A(k)) and explore composite-image conditions.\n2. Investigate reciprocal prime pairs (p | 2^q - k and q | 2^p - k) or multi-prime Carmichael-style cycles (p_i | 2^{N/p_i} - k) and covering-system / Chebotarev-density-style heuristics vs deterministic covering.\n3. Explicitly state: (a) Main idea, (b) Strongest proved lemma, (c) Exact remaining gap, (d) Whether the gap is genuinely new or equivalent to an existing unresolved obligation, (e) Whether it covers the prime-power gap, (f) Whether it forces unbounded X(n)."
+  }
+]

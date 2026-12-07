@@ -22,6 +22,11 @@ public import ProofGen.Erdos479.TransferAndMultiplicity
 public import ProofGen.Erdos479.Phase6LiftingDichotomy
 public import ProofGen.Erdos479.Phase6PrimePowerGap
 public import ProofGen.Erdos479.Phase6MonomialAndAlignment
+public import ProofGen.Erdos479.BridgeLiftingTransfer
+public import ProofGen.Erdos479.TrackFAnalyticDynamics
+public import ProofGen.Erdos479.Phase7UnboundedLiftAndTrackE
+public import ProofGen.Erdos479.Phase7PrimePowerGap
+public import ProofGen.Erdos479.Phase7MonomialAndAlignment
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

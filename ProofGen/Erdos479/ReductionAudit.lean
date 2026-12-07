@@ -605,6 +605,326 @@ theorem ExpFamAP_implies_infinite {k : ℤ} (hk : k ≠ 1) (h : ExpFamAP k) :
     rwa [h2_eq]
   exact ⟨Q, hQ_mem, hQ_gt⟩
 
+/-! ## 2b. Track D: Sequence-Generalized Exponent Alignment & Prime-Witness Obstructions -/
+
+/-- Core alignment criterion (extracted from `ExpFamAP_implies_infinite`): an odd
+`Q` dividing `2 ^ s - k` whose residue agrees with `s` modulo `ord_{p ^ e} (2)` for
+every odd prime-power divisor `p ^ e ∣ Q` lies in `A k`.  The exponent `s` is
+arbitrary; no arithmetic-progression structure is used. -/
+theorem mem_A_of_dvd_and_orderAlign {k : ℤ} {s Q : ℕ} (hQodd : Odd Q)
+    (hQdvd : (Q : ℤ) ∣ (2 : ℤ) ^ s - k)
+    (halign : ∀ p e : ℕ, p.Prime → p ≠ 2 → 1 ≤ e → p ^ e ∣ Q →
+      Q ≡ s [MOD orderOf (2 : ZMod (p ^ e))]) :
+    Q ∈ A k := by
+  have hQ_pos : 0 < Q := hQodd.pos
+  refine ⟨hQ_pos, ?_⟩
+  have hprod_dvd : ∀ P : Finset ℕ, (∀ p ∈ P, p.Prime) →
+      (∀ p ∈ P, ((p ^ Q.factorization p : ℕ) : ℤ) ∣ (2 : ℤ) ^ Q - k) →
+      ((∏ p ∈ P, p ^ Q.factorization p : ℕ) : ℤ) ∣ (2 : ℤ) ^ Q - k := by
+    intro P
+    induction P using Finset.induction_on with
+    | empty => intro _ _; simp
+    | @insert r s hrs ih =>
+      intro hPr hall
+      have hr := hPr r (Finset.mem_insert_self r s)
+      have hs : ∀ p ∈ s, p.Prime := fun p hp => hPr p (Finset.mem_insert_of_mem hp)
+      have hcop : Nat.Coprime (r ^ Q.factorization r) (∏ p ∈ s, p ^ Q.factorization p) := by
+        refine Nat.Coprime.prod_right fun p hp => ?_
+        have hne : r ≠ p := by rintro rfl; exact hrs hp
+        exact ((Nat.coprime_primes hr (hs p hp)).mpr hne).pow _ _
+      rw [Finset.prod_insert hrs]
+      exact (Nat.isCoprime_iff_coprime.mpr hcop).mul_dvd
+        (hall r (Finset.mem_insert_self r s))
+        (ih hs fun p hp => hall p (Finset.mem_insert_of_mem hp))
+  have hQ_eq := Nat.prod_primeFactors_pow_factorization hQ_pos.ne'
+  have hQ_cast : (Q : ℤ) = ((∏ p ∈ Q.primeFactors, p ^ Q.factorization p : ℕ) : ℤ) := by
+    conv_lhs => rw [hQ_eq]
+  rw [hQ_cast]
+  refine hprod_dvd Q.primeFactors (fun p hp => Nat.prime_of_mem_primeFactors hp) fun p hp => ?_
+  have hpr := Nat.prime_of_mem_primeFactors hp
+  have hp2 : p ≠ 2 := by
+    rintro rfl
+    have h2Q : 2 ∣ Q := Nat.dvd_of_mem_primeFactors hp
+    obtain ⟨u, hu⟩ := hQodd; omega
+  have he_pos : 1 ≤ Q.factorization p :=
+    Nat.Prime.factorization_pos_of_dvd hpr hQ_pos.ne' (Nat.dvd_of_mem_primeFactors hp)
+  have hpe_dvd : p ^ Q.factorization p ∣ Q := Nat.ordProj_dvd Q p
+  have hmod := halign p (Q.factorization p) hpr hp2 he_pos hpe_dvd
+  have : NeZero (p ^ Q.factorization p) := ⟨(pow_pos hpr.pos _).ne'⟩
+  have hcop2p : Nat.Coprime 2 (p ^ Q.factorization p) :=
+    (Nat.prime_two.coprime_iff_not_dvd.mpr fun h2p =>
+      hp2 ((Nat.prime_dvd_prime_iff_eq Nat.prime_two hpr).mp h2p).symm).pow_right
+      (Q.factorization p)
+  have h2_eq : (2 : ZMod (p ^ Q.factorization p)) ^ Q =
+      (2 : ZMod (p ^ Q.factorization p)) ^ s := by
+    let d := orderOf (2 : ZMod (p ^ Q.factorization p))
+    have hd_pos : 0 < d := by
+      obtain ⟨u, hu⟩ := (ZMod.isUnit_iff_coprime 2 (p ^ Q.factorization p)).mpr hcop2p
+      have hu2 : (u : ZMod (p ^ Q.factorization p)) = 2 := by simpa using hu
+      dsimp [d]
+      rw [← hu2, orderOf_units]
+      exact orderOf_pos_iff.mpr (isOfFinOrder_of_finite u)
+    have hpow_d : (2 : ZMod (p ^ Q.factorization p)) ^ d = 1 := pow_orderOf_eq_one _
+    have hred : ∀ m : ℕ, (2 : ZMod (p ^ Q.factorization p)) ^ m =
+        (2 : ZMod (p ^ Q.factorization p)) ^ (m % d) := by
+      intro m
+      conv_lhs => rw [← Nat.div_add_mod m d, pow_add, pow_mul, hpow_d, one_pow, one_mul]
+    rw [hred Q, show Q % d = s % d from hmod, ← hred]
+  have hpe_dvd_s : ((p ^ Q.factorization p : ℕ) : ℤ) ∣ (2 : ℤ) ^ s - k :=
+    (Int.natCast_dvd_natCast.mpr hpe_dvd).trans hQdvd
+  have hz := (ZMod.intCast_zmod_eq_zero_iff_dvd _ (p ^ Q.factorization p)).2 hpe_dvd_s
+  push_cast at hz
+  rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
+  push_cast
+  rwa [h2_eq]
+
+/-- Sequence-generalized exponent-first alignment `ExpFamSeq`: the AP `s₀ + D * t`
+is replaced by an arbitrary prescribed exponent sequence `s`.  Non-circularity is
+preserved exactly when `s` is specified independently of the chosen divisors
+(e.g. by a finite-parameter formula), as for `ExpFamAP`. -/
+def ExpFamSeq (k : ℤ) (s : ℕ → ℕ) : Prop :=
+  ∀ t : ℕ, ∃ Q : ℕ,
+    Odd Q ∧ 2 ^ t < Q ∧ (Q : ℤ) ∣ (2 : ℤ) ^ (s t) - k ∧
+    ∀ p e : ℕ, p.Prime → p ≠ 2 → 1 ≤ e → p ^ e ∣ Q →
+      Q ≡ s t [MOD orderOf (2 : ZMod (p ^ e))]
+
+/-- Alignment along a prescribed infinite index set `T` for a prescribed exponent
+sequence `s` still implies infinitude.  (If `T` and `s` were instead chosen
+post hoc from `A k` itself, the condition would collapse to infinitude; the
+non-circular content is in prescribing `s` and `T` in advance.) -/
+def ExpFamSeqOn (k : ℤ) (s : ℕ → ℕ) (T : Set ℕ) : Prop :=
+  ∀ t ∈ T, ∃ Q : ℕ,
+    Odd Q ∧ 2 ^ t < Q ∧ (Q : ℤ) ∣ (2 : ℤ) ^ (s t) - k ∧
+    ∀ p e : ℕ, p.Prime → p ≠ 2 → 1 ≤ e → p ^ e ∣ Q →
+      Q ≡ s t [MOD orderOf (2 : ZMod (p ^ e))]
+
+theorem ExpFamSeqOn_implies_infinite {k : ℤ} (hk : k ≠ 1) {s : ℕ → ℕ} {T : Set ℕ}
+    (hT : T.Infinite) (h : ExpFamSeqOn k s T) :
+    (solutionSet k).Infinite := by
+  rw [solutionSet_eq_A hk]
+  refine Set.infinite_of_forall_exists_gt fun B => ?_
+  obtain ⟨t, htT, hBt⟩ := hT.exists_gt B
+  obtain ⟨Q, hQodd, h2tQ, hQdvd, halign⟩ := h t htT
+  exact ⟨Q, mem_A_of_dvd_and_orderAlign hQodd hQdvd halign,
+    lt_trans (lt_trans hBt Nat.lt_two_pow_self) h2tQ⟩
+
+theorem ExpFamSeq_implies_infinite {k : ℤ} (hk : k ≠ 1) {s : ℕ → ℕ}
+    (h : ExpFamSeq k s) : (solutionSet k).Infinite :=
+  ExpFamSeqOn_implies_infinite hk Set.infinite_univ (fun t _ => h t)
+
+/-- `ExpFamAP` is the linear case of `ExpFamSeq`. -/
+theorem ExpFamAP_implies_ExpFamSeq {k : ℤ} (h : ExpFamAP k) :
+    ∃ s : ℕ → ℕ, ExpFamSeq k s := by
+  obtain ⟨D, s₀, _, hstep⟩ := h
+  exact ⟨fun t => s₀ + D * t, hstep⟩
+
+/-- Polynomial-sequence weakening of `ExpFamAP` (degree `r ≥ 1`, all `t`):
+strictly more general exponent sequences at the same proof cost. -/
+def ExpFamPoly (k : ℤ) : Prop :=
+  ∃ D s₀ r : ℕ, 0 < D ∧ 1 ≤ r ∧ ExpFamSeq k (fun t => s₀ + D * t ^ r)
+
+theorem ExpFamPoly_implies_infinite {k : ℤ} (hk : k ≠ 1) (h : ExpFamPoly k) :
+    (solutionSet k).Infinite := by
+  obtain ⟨_, _, _, _, _, hseq⟩ := h
+  exact ExpFamSeq_implies_infinite hk hseq
+
+theorem ExpFamAP_implies_ExpFamPoly {k : ℤ} (h : ExpFamAP k) : ExpFamPoly k := by
+  obtain ⟨D, s₀, hD, hstep⟩ := h
+  refine ⟨D, s₀, 1, hD, le_refl 1, fun t => ?_⟩
+  simpa using hstep t
+
+/-- Order monotonicity under modulus divisibility: `m ∣ n` implies
+`orderOf (2 : ZMod m) ∣ orderOf (2 : ZMod n)` (via `ZMod.castHom`). -/
+theorem orderOf_two_zmod_dvd_of_dvd {m n : ℕ} (h : m ∣ n) :
+    orderOf (2 : ZMod m) ∣ orderOf (2 : ZMod n) := by
+  let φ := ZMod.castHom h (ZMod m)
+  rw [orderOf_dvd_iff_pow_eq_one]
+  have h1 : (2 : ZMod n) ^ orderOf (2 : ZMod n) = 1 := pow_orderOf_eq_one _
+  have h2 : φ ((2 : ZMod n) ^ orderOf (2 : ZMod n)) = φ 1 := by rw [h1]
+  rw [map_pow, map_one, map_ofNat] at h2
+  exact h2
+
+private lemma two_pow_eq_two_of_modEq_one {p s : ℕ} (hp : p.Prime) (hp2 : p ≠ 2)
+    (hs1 : s ≡ 1 [MOD orderOf (2 : ZMod p)]) :
+    (2 : ZMod p) ^ s = 2 := by
+  have : Fact p.Prime := ⟨hp⟩
+  have h2ne0 : (2 : ZMod p) ≠ 0 := fun h => hp2 (by
+    have := (ZMod.natCast_eq_zero_iff 2 p).1 (by simpa using h)
+    exact (Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp this)
+  set d := orderOf (2 : ZMod p) with hd
+  have hd_pos : 0 < d :=
+    Nat.pos_of_dvd_of_pos (ZMod.orderOf_dvd_card_sub_one h2ne0)
+      (Nat.sub_pos_of_lt hp.one_lt)
+  have hpow_d : (2 : ZMod p) ^ d = 1 := pow_orderOf_eq_one _
+  have hred : ∀ m : ℕ, (2 : ZMod p) ^ m = (2 : ZMod p) ^ (m % d) := by
+    intro m
+    conv_lhs => rw [← Nat.div_add_mod m d, pow_add, pow_mul, hpow_d, one_pow, one_mul]
+  rw [hred s, show s % d = 1 % d from hs1, ← hred 1, pow_one]
+
+/-- **Prime-witness obstruction:** if a prime `p` satisfies the `ExpFamAP`
+alignment `p ≡ s [MOD orderOf (2 : ZMod p)]` and `p ∣ 2 ^ s - k`, then
+`p ∣ k - 2`.  Indeed `orderOf (2 : ZMod p) ∣ p - 1` forces `s ≡ 1` modulo the
+order, hence `2 ^ s ≡ 2`, hence `k ≡ 2 [MOD p]`.  Consequently, for `k ≠ 2`,
+prime witnesses are confined to the finitely many prime divisors of `k - 2`,
+and `ExpFamAP` witnesses for `k ≠ 2` must be genuinely composite. -/
+theorem prime_dvd_k_sub_two_of_prime_aligned {k : ℤ} {s p : ℕ} (hp : p.Prime)
+    (hp2 : p ≠ 2) (hdvd : (p : ℤ) ∣ (2 : ℤ) ^ s - k)
+    (halign : p ≡ s [MOD orderOf (2 : ZMod p)]) :
+    (p : ℤ) ∣ k - 2 := by
+  have : Fact p.Prime := ⟨hp⟩
+  have h2ne0 : (2 : ZMod p) ≠ 0 := fun h => hp2 (by
+    have := (ZMod.natCast_eq_zero_iff 2 p).1 (by simpa using h)
+    exact (Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp this)
+  have hdvd_p1 : orderOf (2 : ZMod p) ∣ p - 1 := ZMod.orderOf_dvd_card_sub_one h2ne0
+  have hp1 : p ≡ 1 [MOD orderOf (2 : ZMod p)] :=
+    ((Nat.modEq_iff_dvd' hp.one_lt.le).mpr hdvd_p1).symm
+  have hs1 : s ≡ 1 [MOD orderOf (2 : ZMod p)] := halign.symm.trans hp1
+  have hpow := two_pow_eq_two_of_modEq_one hp hp2 hs1
+  have h2s2 : (p : ℤ) ∣ (2 : ℤ) ^ s - 2 := by
+    rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
+    push_cast
+    rw [hpow, sub_self]
+  have hdiff := dvd_sub h2s2 hdvd
+  have heq : ((2 : ℤ) ^ s - 2) - ((2 : ℤ) ^ s - k) = k - 2 := by ring
+  rwa [heq] at hdiff
+
+/-- **Prime-power-witness obstruction:** the same conclusion holds for a
+prime-power witness `Q = p ^ e` (`e ≥ 1`): alignment modulo
+`orderOf (2 : ZMod (p ^ e))` reduces modulo `orderOf (2 : ZMod p)`, where
+`p ^ e ≡ 1`, forcing `s ≡ 1` modulo `orderOf (2 : ZMod p)` and hence
+`p ∣ k - 2`. -/
+theorem prime_dvd_k_sub_two_of_prime_pow_aligned {k : ℤ} {s p e : ℕ} (hp : p.Prime)
+    (hp2 : p ≠ 2) (he : 1 ≤ e) (hdvd : ((p ^ e : ℕ) : ℤ) ∣ (2 : ℤ) ^ s - k)
+    (halign : p ^ e ≡ s [MOD orderOf (2 : ZMod (p ^ e))]) :
+    (p : ℤ) ∣ k - 2 := by
+  have : Fact p.Prime := ⟨hp⟩
+  have h2ne0 : (2 : ZMod p) ≠ 0 := fun h => hp2 (by
+    have := (ZMod.natCast_eq_zero_iff 2 p).1 (by simpa using h)
+    exact (Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp this)
+  have hdvd_p1 : orderOf (2 : ZMod p) ∣ p - 1 := ZMod.orderOf_dvd_card_sub_one h2ne0
+  have hp_dvd : (p : ℤ) ∣ (2 : ℤ) ^ s - k :=
+    (Int.natCast_dvd_natCast.mpr (dvd_pow_self p (by omega : e ≠ 0))).trans hdvd
+  have hord_dvd : orderOf (2 : ZMod p) ∣ orderOf (2 : ZMod (p ^ e)) :=
+    orderOf_two_zmod_dvd_of_dvd (dvd_pow_self p (by omega : e ≠ 0))
+  have halign_p : p ^ e ≡ s [MOD orderOf (2 : ZMod p)] := halign.of_dvd hord_dvd
+  have hp1 : p ≡ 1 [MOD orderOf (2 : ZMod p)] :=
+    ((Nat.modEq_iff_dvd' hp.one_lt.le).mpr hdvd_p1).symm
+  have hpe1 : p ^ e ≡ 1 [MOD orderOf (2 : ZMod p)] := by
+    simpa using hp1.pow e
+  have hs1 : s ≡ 1 [MOD orderOf (2 : ZMod p)] := halign_p.symm.trans hpe1
+  have hpow := two_pow_eq_two_of_modEq_one hp hp2 hs1
+  have h2s2 : (p : ℤ) ∣ (2 : ℤ) ^ s - 2 := by
+    rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
+    push_cast
+    rw [hpow, sub_self]
+  have hdiff := dvd_sub h2s2 hp_dvd
+  have heq : ((2 : ℤ) ^ s - 2) - ((2 : ℤ) ^ s - k) = k - 2 := by ring
+  rwa [heq] at hdiff
+
+/-- For `k ≠ 2`, only finitely many primes can occur as prime aligned witnesses
+(at any exponent `s`): they all divide the fixed nonzero integer `k - 2`. -/
+theorem finite_prime_aligned_dvd_k_sub_two {k : ℤ} (hk : k ≠ 2) :
+    { p : ℕ | p.Prime ∧ p ≠ 2 ∧ ∃ s : ℕ, ((p : ℕ) : ℤ) ∣ (2 : ℤ) ^ s - k ∧
+      p ≡ s [MOD orderOf (2 : ZMod p)] }.Finite := by
+  refine ((k - 2).natAbs.primeFactors.finite_toSet).subset ?_
+  rintro p ⟨hp, hp2, s, hdvd, halign⟩
+  have hpdvd := prime_dvd_k_sub_two_of_prime_aligned hp hp2 hdvd halign
+  exact Nat.mem_primeFactors.mpr ⟨hp, Int.natCast_dvd.mp hpdvd,
+    Int.natAbs_ne_zero.mpr (sub_ne_zero.mpr hk)⟩
+
+private lemma three_pow_succ_dvd_two_pow_pow_add_one_nat {r j : ℕ} (hj : j ≤ r) :
+    3 ^ (j + 1) ∣ 2 ^ (3 ^ r) + 1 := by
+  have h1nat : 3 ^ (j + 1) ∣ 2 ^ (3 ^ j) + 1 := by
+    have h1z := three_pow_succ_dvd_two_pow_three_pow_add_one j
+    rw [← Int.natCast_dvd_natCast]
+    push_cast
+    exact_mod_cast h1z
+  have h2nat : 2 ^ (3 ^ j) + 1 ∣ 2 ^ (3 ^ r) + 1 := by
+    have hexp : (3 : ℕ) ^ r = 3 ^ j * 3 ^ (r - j) := by
+      rw [← pow_add, Nat.add_sub_cancel' hj]
+    have htodd : Odd (3 ^ (r - j)) := (by decide : Odd (3 : ℕ)).pow
+    rw [hexp, pow_mul]
+    simpa using htodd.nat_add_dvd_pow_add_pow (2 ^ (3 ^ j)) 1
+  exact h1nat.trans h2nat
+
+/-- **Geometric-sequence alignment for `k = -1`** (a solved case outside
+`K_remaining`): with the recurrence/geometric exponents `s_r = 3 ^ r` and
+`Q_r = 2 ^ (3 ^ r) + 1`, every aligned-divisor condition in `ExpFamSeq` holds.
+Indeed, for `p ^ e ∣ Q_r` the order `d = orderOf (2 : ZMod (p ^ e))` divides
+`2 * 3 ^ r` and is even, say `d = 2 * 3 ^ j` with `j ≤ r`; then both `Q_r` and
+`3 ^ r` are `0` modulo `3 ^ j` (as `3 ^ (j + 1) ∣ Q_r`) and odd, hence agree
+modulo `2 * 3 ^ j`.  This shows the fixed-AP restriction in `ExpFamAP` is
+artificial: non-AP prescribed sequences can succeed where AP alignment is at
+best sporadic (cf. computation in the Track D report). -/
+theorem expFamSeq_neg_one_three_pow : ExpFamSeq (-1) (fun r => 3 ^ r) := by
+  intro r
+  have hoddQ : Odd (2 ^ (3 ^ r) + 1) := by
+    obtain ⟨a, ha⟩ : ∃ a, 3 ^ r = a + 1 :=
+      ⟨3 ^ r - 1, (Nat.sub_add_cancel (Nat.one_le_pow r 3 (by norm_num))).symm⟩
+    rw [ha, pow_succ]
+    exact ⟨2 ^ a, by ring⟩
+  refine ⟨2 ^ (3 ^ r) + 1, hoddQ, ?_, ?_, ?_⟩
+  · have h1 : r ≤ 3 ^ r :=
+      Nat.lt_two_pow_self.le.trans (Nat.pow_le_pow_left (by norm_num) r)
+    have h2 : 2 ^ r ≤ 2 ^ (3 ^ r) := Nat.pow_le_pow_right (by norm_num) h1
+    omega
+  · have hcast : ((2 ^ (3 ^ r) + 1 : ℕ) : ℤ) = (2 : ℤ) ^ (3 ^ r) + 1 := by
+      push_cast; ring
+    rw [hcast, sub_neg_eq_add]
+  · intro p e hp hp2 he hpe_dvd
+    have hmpos : 0 < p ^ e := pow_pos hp.pos e
+    haveI : NeZero (p ^ e) := ⟨hmpos.ne'⟩
+    set d := orderOf (2 : ZMod (p ^ e)) with hd_def
+    have hzpow : (2 : ZMod (p ^ e)) ^ (3 ^ r) = -1 := by
+      have h0 : ((2 ^ (3 ^ r) + 1 : ℕ) : ZMod (p ^ e)) = 0 :=
+        (ZMod.natCast_eq_zero_iff _ _).mpr hpe_dvd
+      push_cast at h0
+      exact eq_neg_of_add_eq_zero_left h0
+    have hd_dvd_two_mul : d ∣ 2 * 3 ^ r := by
+      rw [hd_def, orderOf_dvd_iff_pow_eq_one, mul_comm 2 (3 ^ r), pow_mul, hzpow]
+      norm_num
+    have hd_not_dvd : ¬ d ∣ 3 ^ r := by
+      intro hdvd3
+      have h1 : (2 : ZMod (p ^ e)) ^ (3 ^ r) = 1 :=
+        orderOf_dvd_iff_pow_eq_one.mp hdvd3
+      rw [hzpow] at h1
+      have hm3 : 3 ≤ p ^ e := by
+        have hp3 : 3 ≤ p := by have h2le := hp.two_le; omega
+        exact hp3.trans (Nat.le_self_pow (by omega : e ≠ 0) p)
+      have htwo : (2 : ZMod (p ^ e)) = 0 := by linear_combination -h1
+      have hm_dvd_two : p ^ e ∣ 2 :=
+        (ZMod.natCast_eq_zero_iff 2 _).mp (by exact_mod_cast htwo)
+      have hle := Nat.le_of_dvd (by norm_num) hm_dvd_two
+      omega
+    have hd_even : 2 ∣ d := by
+      by_contra hnot
+      have hcop : Nat.Coprime d 2 :=
+        (Nat.prime_two.coprime_iff_not_dvd.mpr hnot).symm
+      exact hd_not_dvd (hcop.dvd_of_dvd_mul_left hd_dvd_two_mul)
+    obtain ⟨d', hd'⟩ := hd_even
+    have hd'_dvd : d' ∣ 3 ^ r := by
+      have h := hd_dvd_two_mul
+      rw [hd'] at h
+      exact Nat.dvd_of_mul_dvd_mul_left (by norm_num) h
+    obtain ⟨j, hjr, hjd'⟩ := (Nat.dvd_prime_pow Nat.prime_three).mp hd'_dvd
+    have hQ_sub : d ∣ (2 ^ (3 ^ r) + 1) - 3 ^ r := by
+      rw [hd', hjd']
+      refine Nat.Coprime.mul_dvd_of_dvd_of_dvd ?_ ?_ ?_
+      · exact Nat.Coprime.pow_right _
+          ((Nat.coprime_primes Nat.prime_two Nat.prime_three).mpr (by norm_num))
+      · have hodd2 : Odd (3 ^ r) := (by decide : Odd (3 : ℕ)).pow
+        obtain ⟨a, ha⟩ := hoddQ
+        obtain ⟨b, hb⟩ := hodd2
+        exact ⟨a - b, by omega⟩
+      · refine Nat.dvd_sub ?_ (pow_dvd_pow 3 hjr)
+        rcases j with _ | j
+        · simp
+        · exact three_pow_succ_dvd_two_pow_pow_add_one_nat (by omega)
+    have hle : 3 ^ r ≤ 2 ^ (3 ^ r) + 1 := by
+      have h3r := Nat.lt_two_pow_self (n := 3 ^ r)
+      omega
+    exact ((Nat.modEq_iff_dvd' hle).mpr hQ_sub).symm
+
 /-- Genuinely non-tautological closing reduction replacing `H_multi_pair` with `H_fs2 ∨ ExpFamAP`. -/
 theorem erdos_479_reduced_to_H_alt_or_ExpFamAP
     (hrem : ∀ k : ℤ, k ≠ 0 → k ≠ 1 → k ≠ -1 →

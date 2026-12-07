@@ -51,6 +51,11 @@ import ProofGen.Erdos479.TransferAndMultiplicity
 import ProofGen.Erdos479.Phase6LiftingDichotomy
 import ProofGen.Erdos479.Phase6PrimePowerGap
 import ProofGen.Erdos479.Phase6MonomialAndAlignment
+import ProofGen.Erdos479.BridgeLiftingTransfer
+import ProofGen.Erdos479.TrackFAnalyticDynamics
+import ProofGen.Erdos479.Phase7UnboundedLiftAndTrackE
+import ProofGen.Erdos479.Phase7PrimePowerGap
+import ProofGen.Erdos479.Phase7MonomialAndAlignment
 import ProofGen.Erdos479.Main
 
 /-!
