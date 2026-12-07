@@ -1,0 +1,57 @@
+[
+  {
+    "task_id": "W4_SubQ_GroupA_Hfs1",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T10:03:26Z",
+    "duration_s": 234.84,
+    "returncode": 0,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W4_SubQ_GroupA_Hfs1.md",
+    "stdout_chars": 1852,
+    "stderr_snippet": "\u001b[0m\n> build \u00b7 subq-savant-1.4-free",
+    "status": "OK"
+  },
+  {
+    "task_id": "W4_SubQ_GroupB_ExpFamAP",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T10:03:26Z",
+    "duration_s": 300.03,
+    "returncode": -1,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W4_SubQ_GroupB_ExpFamAP.md",
+    "stdout_chars": 0,
+    "stderr_snippet": "Timeout after 300s",
+    "status": "TIMEOUT"
+  },
+  {
+    "task_id": "W4_Tinsel_CrossExam_SubQ_Transfer",
+    "model": "opencode/tinsel-alpha-free",
+    "started_utc": "2026-12-07T10:03:26Z",
+    "duration_s": 63.59,
+    "returncode": 0,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W4_Tinsel_CrossExam_SubQ_Transfer.md",
+    "stdout_chars": 3938,
+    "stderr_snippet": "\u001b[0m\n> build \u00b7 tinsel-alpha-free",
+    "status": "OK"
+  },
+  {
+    "task_id": "W4_Tinsel_CrossExam_SubQ_Triangular_Twist",
+    "model": "opencode/tinsel-alpha-free",
+    "started_utc": "2026-12-07T10:03:26Z",
+    "duration_s": 50.5,
+    "returncode": 0,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W4_Tinsel_CrossExam_SubQ_Triangular_Twist.md",
+    "stdout_chars": 1459,
+    "stderr_snippet": "\u001b[0m\n> build \u00b7 tinsel-alpha-free",
+    "status": "OK"
+  },
+  {
+    "task_id": "W4_Tinsel_GroupG_LeanRef",
+    "model": "opencode/tinsel-alpha-free",
+    "started_utc": "2026-12-07T10:03:26Z",
+    "duration_s": 135.49,
+    "returncode": 0,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W4_Tinsel_GroupG_LeanRef.md",
+    "stdout_chars": 4393,
+    "stderr_snippet": "\u001b[0m\n> build \u00b7 tinsel-alpha-free",
+    "status": "OK"
+  }
+]

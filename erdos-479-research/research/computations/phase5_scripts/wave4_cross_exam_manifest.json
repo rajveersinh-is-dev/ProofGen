@@ -1,0 +1,37 @@
+[
+  {
+    "task_id": "W4_SubQ_GroupA_Hfs1",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "erdos-479-research/agent_outputs/phase5/W4_SubQ_GroupA_Hfs1.md",
+    "timeout": 300,
+    "prompt": "Do NOT call tools. Keep output <=15 lines, rigorous, tagging [PROVED]/[REFUTED]/[OPEN].\nDefinitions: A(k) = {n >= 1 : n | 2^n - k}, k ∉ {-1,0,1}.\nLet F ⊆ A(k) be finite and nonempty. Define Reach_1(F) as the smallest subset of A(k) containing F and closed under steps n -> n*Q ∈ A(k) (Q>1) such that Q has AT MOST ONE odd prime factor not dividing n.\nProve in detail via König's lemma: Reach_1(F) is infinite ↔ H_seeded_noncoprime_adjoin(k) holds! (Check finite out-degree at each node n ∈ A(k): new odd prime p | 2^n - k has finitely many choices, and existing prime boosts p | n have bounded exponent v_p(k^(p-1)-1), v_2 <= v_2(k).)"
+  },
+  {
+    "task_id": "W4_SubQ_GroupB_ExpFamAP",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "erdos-479-research/agent_outputs/phase5/W4_SubQ_GroupB_ExpFamAP.md",
+    "timeout": 300,
+    "prompt": "Do NOT call tools. Keep output <=15 lines, rigorous, tagging [PROVED]/[REFUTED]/[OPEN].\nDefinitions: solutionSet(k) = {n : ℕ | 2^n ≡ k [ZMOD n]}. ExpFamAP(k) means ∃ D>0, s_0, ∀ t, ∃ Q_t odd, Q_t > 2^t, Q_t | 2^(s_0+Dt) - k, and ∀ p^e | Q_t, Q_t ≡ s_0+Dt (mod ord_{p^e}(2)).\nCheck strictly:\n1. Does ExpFamAP(k) imply (solutionSet k).Infinite?\n2. Test ExpFamAP(k) on solved cases k = -1, k = 2, and k = 2^(2^s): does it hold or fail on any of them? Give explicit parameters or exact obstructions."
+  },
+  {
+    "task_id": "W4_Tinsel_CrossExam_SubQ_Transfer",
+    "model": "opencode/tinsel-alpha-free",
+    "out_path": "erdos-479-research/agent_outputs/phase5/W4_Tinsel_CrossExam_SubQ_Transfer.md",
+    "timeout": 300,
+    "prompt": "Do NOT call tools. Keep output <=30 lines, rigorous, tagging [PROVED]/[REFUTED]/[OPEN].\nCross-examine SubQ Savant's Exact Power-Transfer IFF (Group F):\nClaim: For c ≠ 0, t ∈ A(c), m >= 1:\n  m*t ∈ A(c^m) ↔ (2 | m → Even c) ∧ ∀ odd prime p | m, (¬(p : ℤ) | c ∧ ord_p(2^t * c^(-1)) | m).\nAnd for c = 0: m*t ∈ A(0) ↔ m is a power of 2.\n1. Independently verify EVERY case of both directions (p=2 with c odd/even; p odd with p|c, p|2^t-c, p∤2^t-c) looking for ANY counterexample or missing hypothesis (check t=1, m=1, negative c, v_p(t)>=1, v_p(m)>=2, v_2(c)=1 with m=2^b).\n2. Check whether for k = 2 + 5^m (m ≡ 4 mod 16), 85 ∈ A(k) holds unconditionally, and generalize this prime-power-gap multiplicity construction to arbitrary odd primes (p, q)."
+  },
+  {
+    "task_id": "W4_Tinsel_CrossExam_SubQ_Triangular_Twist",
+    "model": "opencode/tinsel-alpha-free",
+    "out_path": "erdos-479-research/agent_outputs/phase5/W4_Tinsel_CrossExam_SubQ_Triangular_Twist.md",
+    "timeout": 300,
+    "prompt": "Do NOT call tools. Keep output <=30 lines, rigorous, tagging [PROVED]/[REFUTED]/[OPEN].\nCross-examine two SubQ Savant claims:\n1. (Twisted Cyclotomic Repair): SubQ refuted your naive Q ≡ 1 (mod D) extension with p=19, ζ=7 (D=3), k=4, n=8, Q=7, and proved the exact iff for Q ≡ 1 (mod D): p | 2^(nQ)-k ↔ k^(Q-1) ≡ ζ^(-1) (mod p). Verify SubQ's counterexample and iff!\n2. (Monomial Bridge with ω_O unrestricted): SubQ showed for d=1 squarefree n ∈ A(k) with ord_p(2) | C*n, p | k^C - 1 so ω_O ≤ R is removable; whereas for d >= 2, Zsigmondy chains ord_{p_{i+1}}(2) = p_i^2 evade triangularity unless v_{p_i}(n) >= 2. Can you either close or sharpen the d >= 2 gap inside A(k) (e.g. if ord_p(2) | C*n for all p | oddPart(n))?"
+  },
+  {
+    "task_id": "W4_Tinsel_GroupG_LeanRef",
+    "model": "opencode/tinsel-alpha-free",
+    "out_path": "erdos-479-research/agent_outputs/phase5/W4_Tinsel_GroupG_LeanRef.md",
+    "timeout": 300,
+    "prompt": "Do NOT call tools. Keep output <=35 lines, rigorous, tagging [PROVED]/[REFUTED]/[OPEN].\nAct as Independent Mathematical Referee for our proposed Phase 5 Lean 4 Formalization Suite (k ∈ K_remaining unless stated):\n1. `exact_power_transfer_mem_A_iff` (c ≠ 0, t ∈ A c, m ≥ 1: m*t ∈ A(c^m) ↔ (2∣m → Even c) ∧ ∀ p odd prime ∣ m, ¬(p:ℤ)∣c ∧ orderOf ((2:ZMod p)^t * (c:ZMod p)⁻¹) ∣ m).\n2. `card_A_gt_one_ge_omega_two_sub` + `exists_two_gt_one_mem_A_of_not_prime_power` (completing natural density-1 `|A(k) ∩ {n>1}| ≥ 2` across all `k ∉ {1,2}` with `|2-k|` not a prime power or 1) + `eighty_five_mem_A_two_add_five_pow` (infinite prime-power-gap family `k = 2 + 5^m`, `m ≡ 4 mod 16`).\n3. `orderOf_k_prime_pow_eq_of_mem_A` & `Lambda_vs_excess_lifting_dichotomy` (N2 & N3).\n4. `shift_step_mem_A_iff` & `shift_order_dvd_u_pow_bound` (NGW threshold).\n5. `H_alt_implies_infinite` & `erdos_479_reduced_to_H_alt_or_ExpFamAP` (genuinely non-tautological replacement for `H_multi_pair`).\n6. `flt_divisor_finset_mem_A_iff` & `twisted_cyclotomic_mem_iff`.\nAudit EVERY statement above for missing edge-case hypotheses, quantifier errors, or novelty gaps!"
+  }
+]

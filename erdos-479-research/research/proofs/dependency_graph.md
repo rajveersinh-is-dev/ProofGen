@@ -1,57 +1,49 @@
-# Theorem Dependency Graph — `ProofGen.Erdos479` (Phase 4)
+# Erdős Problem 479 — Verified Proof Dependency Graph (Phases 1–5)
 
-```mermaid
-flowchart TD
-    ST["Statement.lean<br/>(Erdos479Statement, A, mem_A_one_iff)"]
-    PA["PrimeAdjoining.lean<br/>(adjoin_coprime_of_dvd, adjoin_prime_of_dvd)"]
-    LO["LocalObstructions.lean<br/>(odd_of_mem_A_of_odd, two_pow_dvd_k_of_mem_A,<br/>not_dvd_of_mem_A_of_odd_prime_dvd_k, exists_gt_one_mem_A)"]
-    SC["SpecialCases.lean<br/>(erdos_479_zero, erdos_479_two,<br/>erdos_479_neg_one, erdos_479_two_pow)"]
-    NT["NegTwoPow.lean<br/>(erdos_479_neg_two_pow)"]
-    TH["StructuralTheorems.lean<br/>(odd_prime_pow_dvd_k_pow_pred_sub_one,<br/>finite_mem_A_of_primeFactors_subset)"]
-    BS["BoundedSupport.lean<br/>(A_le_one_infinite_iff, A_neg_one_omegaO_eq_infinite,<br/>exists_aurifeuillean_primes_gt, A_two_omegaO_eq_two_infinite,<br/>finite_mem_A_of_primeFactors_sdiff_card_le_one)"]
-    MP["MultiPrime.lean<br/>(adjoin_coprime_iff, adjoin_squarefree_finset_iff,<br/>bypass_ten_witness, bypass_twelve_witness)"]
-    RC["Recurrences.lean<br/>(ngai_lam_wong_step, alekseyev_map_mem_A)"]
-    TPS["TwoPrimeStructure.lean<br/>(A_two_pow_two_pow_omegaO_eq_two, insideCofactor_le_max,<br/>finite_mem_A_of_order_aligned_outside_support)"]
-    MPE["MultiPrimeExtensions.lean<br/>(odd_prime_pow_dvd_two_pow_mul_sub_iff, adjoin_composite_odd_iff,<br/>pow_modEq_self_mem_A_iff_orderOf,<br/>unbounded_orderOf_k_mod_oddPart_of_infinite, H_adjoin_implies_infinite)"]
-    SB["StructuralBarriers.lean<br/>(two_adic_descent_neg_two_pow_empty, gcd_orderOf_dvd_of_mem_A_*pow,<br/>finite_mem_A_of_linear_order_dvd, finite_mem_A_of_bounded_order_exponent)"]
-    CR["ClosingReductions.lean<br/>(adjoin_two_primes_iff, H_pair_implies_infinite,<br/>erdos_479_reduced_to_remaining)"]
-    WR["WeakenedReductions.lean (Phase 4)<br/>(not_H_adjoin_*, not_T3_of_two_pow_gt_natAbs,<br/>H_seeded_noncoprime_adjoin, H_multi_pair, H_analytic_anchored,<br/>erdos_479_reduced_to_weakened)"]
-    CO["CyclotomicObstructions.lean (Phase 4)<br/>(finite_mem_A_of_bounded_index_outside_support,<br/>exponential_factor_*, finite_odd_of_bounded_fraction_order,<br/>finite_mem_A_of_linear_order_dvd_iff, orderOf_two_dvd_*_pow)"]
-    SUB["SubclassClassification.lean (Phase 4)<br/>(orderOf_k_eq_orderOf_two_div_gcd_of_mem_A,<br/>finite_mem_A_lt_two_large_order_*, non_coprime_*,<br/>two_stage_crt_repair_compat_iff, A_inter_omegaO_eq_one_empty_iff,<br/>even_base_unified_power_transfer_infinite)"]
-    MN["Main.lean<br/>(Unified Barrel & Export)"]
+Root target (`Statement.lean`, unchanged):
+`Erdos479Statement := ∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`
 
-    ST --> PA
-    ST --> LO
-    ST --> NT
-    ST --> RC
-    LO --> SC
-    LO --> TH
-    PA --> MP
-    TH --> BS
-    BS --> TPS
-    MP --> MPE
-    TH --> MPE
-    TPS --> SB
-    MPE --> SB
-    TPS --> CR
-    MPE --> CR
-    SB --> CR
-    SC --> CR
-    NT --> CR
-    CR --> WR
-    SC --> WR
-    NT --> WR
-    TPS --> CO
-    MPE --> CO
-    SB --> CO
-    SC --> CO
-    NT --> CO
-    TPS --> SUB
-    MPE --> SUB
-    SB --> SUB
-    WR --> SUB
-    WR --> MN
-    CO --> MN
-    SUB --> MN
-    RC --> MN
+```text
+Statement.lean (A, solutionSet, Erdos479Statement)
+ ├── LocalObstructions.lean (2^a ∣ n → 2^a ∣ k, prime_mem_A_iff, p ∣ 2^p - k)
+ ├── PrimeAdjoining.lean (single coprime prime adjoining)
+ ├── SpecialCases.lean (k ∈ {0, -1, 1} ∪ {2^i : i ≥ 1}, 4700063497 ∈ A 3)
+ ├── NegTwoPow.lean (k = -2^i infinite for all i ≥ 1)
+ ├── StructuralTheorems.lean (finite_mem_A_of_primeFactors_subset, fixed-cofactor barrier)
+ ├── BoundedSupport.lean (A_le_one_infinite_iff, two_primes_gt_of_infinite_subset_A)
+ ├── MultiPrime.lean (adjoin_coprime_iff, adjoin_squarefree_finset_iff)
+ ├── Recurrences.lean (ngai_lam_wong_step, alekseyev_map_mem_A)
+ │
+ ├── TwoPrimeStructure.lean + MultiPrimeExtensions.lean (Phase 3)
+ ├── StructuralBarriers.lean + ClosingReductions.lean (Phase 3 → K_remaining reduction)
+ ├── WeakenedReductions.lean (Phase 4 weakened reduction, H_seeded, H_multi_pair, H_analytic_anchored)
+ ├── CyclotomicObstructions.lean (Phase 4 order-power / linear-order barriers)
+ ├── SubclassClassification.lean (Phase 4 orderOf_k = orderOf_2 / gcd, mod 6 multiplicity, even/odd transfers)
+ │
+ └── PHASE 5 MODULES:
+      ├── ReductionAudit.lean
+      │    ├── weakened_disjunction_iff_infinite (audits Phase 4 H_multi_pair tautology)
+      │    ├── H_seeded_neg_two_pow & neg_two_pow_chain_two_val_tail
+      │    ├── H_fs1_implies_H_seeded (König tree) & H_fs2_implies_infinite
+      │    ├── erdos_479_reduced_to_H_alt_or_ExpFamAP (non-tautological replacement)
+      │    └── flt_divisor_finset_mem_A_iff & twisted_cyclotomic_mem_iff
+      │
+      ├── OrderLiftingAndShift.lean
+      │    ├── orderOf_k_prime_pow_eq_of_mem_A & odd_prime_pow_dvd_k_pow_orderOf_sub_one (N2)
+      │    ├── infinite_imp_unbounded_outsideOrderIndex_or_infinite_wieferichOrderPrimes (N3)
+      │    ├── monomial_triangular_order_primeFactors & finite_mem_A_of_forall_prime_orderOf_two_dvd_mul_n (N4)
+      │    └── shift_order_dvd_u_pow_bound, finite_ngw_linear_shift_of_not_two_pow,
+      │        alekseyev_no_nontrivial_power_cycle, bang_adjoin_index_bound (Group E)
+      │
+      └── TransferAndMultiplicity.lean
+           ├── modEq_pow_prime_pow_from_ge, exact_power_transfer_zero_iff,
+           │   exact_power_transfer_mem_A_iff (Group F exact transfer iff)
+           ├── density_one_exists_two_gt_one_mem_A (natural density-1 multiplicity ≥ 2)
+           └── two_prime_add_prime_pow_mem_A, crt_prime_pair_gap_family_mem_A,
+               eighty_five_mem_A_two_add_five_pow, two_hundred_seventeen_mem_A_two_add_seven_pow
 ```
+
+## Non-Circularity Verification (Phase 5 Audit)
+- `weakened_disjunction_iff_infinite` proves `H_multi_pair k ↔ (solutionSet k).Infinite`, showing the Phase 4 disjunction is equivalent to its target.
+- `erdos_479_reduced_to_H_alt_or_ExpFamAP` replaces `H_multi_pair` with the genuinely constructive exponential-AP condition `ExpFamAP` and König finite-seed-set condition `H_alt := H_seeded_noncoprime_adjoin ∨ H_fs2`.
+- None of `ReductionAudit`, `OrderLiftingAndShift`, `TransferAndMultiplicity` introduces any new axiom (`AxiomAudit.lean`: 159 declarations, standard Lean axioms only).

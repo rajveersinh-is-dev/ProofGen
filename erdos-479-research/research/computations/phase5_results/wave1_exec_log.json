@@ -1,0 +1,156 @@
+[
+  {
+    "task_id": "W1_SubQ_GroupA",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T09:21:39Z",
+    "duration_s": 240.03,
+    "returncode": -1,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W1_SubQ_GroupA.md",
+    "stdout_chars": 0,
+    "stderr_snippet": "Timeout after 240s",
+    "status": "TIMEOUT"
+  },
+  {
+    "task_id": "W1_Tinsel_GroupA",
+    "model": "opencode/tinsel-alpha-free",
+    "started_utc": "2026-12-07T09:21:39Z",
+    "duration_s": 240.03,
+    "returncode": -1,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W1_Tinsel_GroupA.md",
+    "stdout_chars": 0,
+    "stderr_snippet": "Timeout after 240s",
+    "status": "TIMEOUT"
+  },
+  {
+    "task_id": "W1_SubQ_GroupB",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T09:21:39Z",
+    "duration_s": 240.04,
+    "returncode": -1,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W1_SubQ_GroupB.md",
+    "stdout_chars": 0,
+    "stderr_snippet": "Timeout after 240s",
+    "status": "TIMEOUT"
+  },
+  {
+    "task_id": "W1_Tinsel_GroupB",
+    "model": "opencode/tinsel-alpha-free",
+    "started_utc": "2026-12-07T09:21:39Z",
+    "duration_s": 222.25,
+    "returncode": 0,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W1_Tinsel_GroupB.md",
+    "stdout_chars": 28060,
+    "stderr_snippet": "\u001b[0m\n> build \u00b7 tinsel-alpha-free",
+    "status": "OK"
+  },
+  {
+    "task_id": "W1_SubQ_GroupC",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T09:21:39Z",
+    "duration_s": 240.02,
+    "returncode": -1,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W1_SubQ_GroupC.md",
+    "stdout_chars": 0,
+    "stderr_snippet": "Timeout after 240s",
+    "status": "TIMEOUT"
+  },
+  {
+    "task_id": "W1_Tinsel_GroupC",
+    "model": "opencode/tinsel-alpha-free",
+    "started_utc": "2026-12-07T09:21:39Z",
+    "duration_s": 158.58,
+    "returncode": 0,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W1_Tinsel_GroupC.md",
+    "stdout_chars": 23966,
+    "stderr_snippet": "\u001b[0m\n> build \u00b7 tinsel-alpha-free",
+    "status": "OK"
+  },
+  {
+    "task_id": "W1_SubQ_GroupD",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T09:24:17Z",
+    "duration_s": 240.02,
+    "returncode": -1,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W1_SubQ_GroupD.md",
+    "stdout_chars": 0,
+    "stderr_snippet": "Timeout after 240s",
+    "status": "TIMEOUT"
+  },
+  {
+    "task_id": "W1_Tinsel_GroupD",
+    "model": "opencode/tinsel-alpha-free",
+    "started_utc": "2026-12-07T09:25:21Z",
+    "duration_s": 240.03,
+    "returncode": -1,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W1_Tinsel_GroupD.md",
+    "stdout_chars": 0,
+    "stderr_snippet": "Timeout after 240s",
+    "status": "TIMEOUT"
+  },
+  {
+    "task_id": "W1_SubQ_GroupE",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T09:25:39Z",
+    "duration_s": 240.04,
+    "returncode": -1,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W1_SubQ_GroupE.md",
+    "stdout_chars": 0,
+    "stderr_snippet": "Timeout after 240s",
+    "status": "TIMEOUT"
+  },
+  {
+    "task_id": "W1_Tinsel_GroupE",
+    "model": "opencode/tinsel-alpha-free",
+    "started_utc": "2026-12-07T09:25:39Z",
+    "duration_s": 227.09,
+    "returncode": 0,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W1_Tinsel_GroupE.md",
+    "stdout_chars": 14325,
+    "stderr_snippet": "\u001b[0m\n> build \u00b7 tinsel-alpha-free",
+    "status": "OK"
+  },
+  {
+    "task_id": "W1_SubQ_GroupF",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T09:25:39Z",
+    "duration_s": 240.04,
+    "returncode": -1,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W1_SubQ_GroupF.md",
+    "stdout_chars": 0,
+    "stderr_snippet": "Timeout after 240s",
+    "status": "TIMEOUT"
+  },
+  {
+    "task_id": "W1_Tinsel_GroupF",
+    "model": "opencode/tinsel-alpha-free",
+    "started_utc": "2026-12-07T09:25:39Z",
+    "duration_s": 176.72,
+    "returncode": 0,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W1_Tinsel_GroupF.md",
+    "stdout_chars": 8197,
+    "stderr_snippet": "\u001b[0m\n> build \u00b7 tinsel-alpha-free",
+    "status": "OK"
+  },
+  {
+    "task_id": "W1_SubQ_GroupG_Lean",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T09:28:17Z",
+    "duration_s": 240.02,
+    "returncode": -1,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W1_SubQ_GroupG_Lean.md",
+    "stdout_chars": 0,
+    "stderr_snippet": "Timeout after 240s",
+    "status": "TIMEOUT"
+  },
+  {
+    "task_id": "W1_Tinsel_GroupG_Adversarial",
+    "model": "opencode/tinsel-alpha-free",
+    "started_utc": "2026-12-07T09:28:35Z",
+    "duration_s": 240.03,
+    "returncode": -1,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W1_Tinsel_GroupG_Adversarial.md",
+    "stdout_chars": 0,
+    "stderr_snippet": "Timeout after 240s",
+    "status": "TIMEOUT"
+  }
+]

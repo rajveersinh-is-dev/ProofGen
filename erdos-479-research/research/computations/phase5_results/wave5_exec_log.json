@@ -1,0 +1,24 @@
+[
+  {
+    "task_id": "W5_SubQ_Referee",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T10:26:59Z",
+    "duration_s": 300.03,
+    "returncode": -1,
+    "out_path": "c:\\Users\\davea\\OneDrive\\Desktop\\ProofGen\\erdos-479-research\\agent_outputs\\phase5\\W5_SubQ_Referee.md",
+    "stdout_chars": 0,
+    "stderr_snippet": "Timeout after 300s",
+    "status": "TIMEOUT"
+  },
+  {
+    "task_id": "W5_Tinsel_Referee",
+    "model": "opencode/tinsel-alpha-free",
+    "started_utc": "2026-12-07T10:26:59Z",
+    "duration_s": 153.15,
+    "returncode": 0,
+    "out_path": "c:\\Users\\davea\\OneDrive\\Desktop\\ProofGen\\erdos-479-research\\agent_outputs\\phase5\\W5_Tinsel_Referee.md",
+    "stdout_chars": 12199,
+    "stderr_snippet": "\u001b[0m\n> build \u00b7 tinsel-alpha-free\n\u001b[0m\u2192 \u001b[0mRead . \n> build \u00b7 tinsel-alpha-free\n\u001b[0m\u2731 \u001b[0mGlob \"ProofGen/Erdos479/*.lean\" \u001b[90m20 matches\u001b[0m\n\u001b[0m\u2731 \u001b[0mGrep \"Erdos479Statement|erdos479Statement_iff|H_multi_pair|erdos_479_reduced_to\" \u001b[90min ProofGen \u00b7 42 matches\u001b[0m\n> build \u00b7 tinsel-alpha-free\n\u001b[0m\u2192 \u001b[0mRead ProofGen/Erdos479/WeakenedReductions.lean \u001b[90m[offset=470, limit=170]\u001b[0m\n\u001b[0m\u2192 \u001b[0mRead P",
+    "status": "OK"
+  }
+]

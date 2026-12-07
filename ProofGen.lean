@@ -45,6 +45,9 @@ import ProofGen.Erdos479.ClosingReductions
 import ProofGen.Erdos479.WeakenedReductions
 import ProofGen.Erdos479.CyclotomicObstructions
 import ProofGen.Erdos479.SubclassClassification
+import ProofGen.Erdos479.ReductionAudit
+import ProofGen.Erdos479.OrderLiftingAndShift
+import ProofGen.Erdos479.TransferAndMultiplicity
 import ProofGen.Erdos479.Main
 
 /-!

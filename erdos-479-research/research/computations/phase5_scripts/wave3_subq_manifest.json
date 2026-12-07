@@ -1,0 +1,65 @@
+[
+  {
+    "task_id": "W3_SubQ_GroupA_FiniteSeeds",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "erdos-479-research/agent_outputs/phase5/W3_SubQ_GroupA_FiniteSeeds.md",
+    "timeout": 320,
+    "prompt": "Do NOT call tools. Keep output <=25 lines, dense and rigorous, tagging claims [PROVED]/[REFUTED]/[OPEN].\nDefinitions: A(k) = {n >= 1 : n | 2^n - k}; K_remaining = Z \\ ({0,-1,1} ∪ {±2^i : i>=1}). H_seeded(k) means ∃ P ⊆ A(k), P.Nonempty ∧ ∀ n ∈ P, ∃ Q > 1, n*Q ∈ P.\nSingle task (Group A + Cross-Check): Tinsel Alpha proposed H_fs2(k): ∃ finite nonempty F ⊆ A(k) such that Reach_2(F) is infinite, where Reach_2(F) closes under n -> n*Q ∈ A(k) (Q>1) adding at most 2 odd primes not dividing n (and H_fs1 allows at most 1 new odd prime).\nProve rigorously: (1) For k ∉ {-1,0,1}, does H_fs1(k) imply H_seeded(k) (check finite out-degree via p | 2^n - k and p^e | k^(p-1)-1 and König's lemma)? (2) For k = -2^(2^a) (S=2^a), verify Tinsel's tail v_2 restriction on any divisibility chain n_0 | n_1 | ... in A(-2^S): v_2(n_i) is eventually constant B != a."
+  },
+  {
+    "task_id": "W3_SubQ_GroupB_MultiStageCRT",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "erdos-479-research/agent_outputs/phase5/W3_SubQ_GroupB_MultiStageCRT.md",
+    "timeout": 320,
+    "prompt": "Do NOT call tools. Keep output <=25 lines, dense and rigorous, tagging claims [PROVED]/[REFUTED]/[OPEN].\nDefinitions: A(k) = {n >= 1 : n | 2^n - k}; K_remaining = Z \\ ({0,-1,1} ∪ {±2^i : i>=1}).\nSingle task (Group B): Tinsel Alpha proposed ExpFamAP(k): ∃ D>0, s_0, ∀ t, ∃ Q_t odd, Q_t > 2^t, Q_t | 2^(s_0+Dt) - k, and Q_t ≡ s_0+Dt (mod ord_{p^e}(2)) for every p^e | Q_t.\n(1) Prove ExpFamAP(k) -> A(k).Infinite cleanly. (2) Test ExpFamAP(k) on solved cases k = -1, k = 2, k = 2^(2^s): does it hold or fail on them? (3) Give a clean r-stage CRT compatibility condition extending Q_1 ≡ 1 (mod gcd(d_0, D_1)) to stages Q_1, ..., Q_r."
+  },
+  {
+    "task_id": "W3_SubQ_GroupC_Subgroup",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "erdos-479-research/agent_outputs/phase5/W3_SubQ_GroupC_Subgroup.md",
+    "timeout": 320,
+    "prompt": "Do NOT call tools. Keep output <=25 lines, dense and rigorous, tagging claims [PROVED]/[REFUTED]/[OPEN].\nDefinitions: A(k) = {n >= 1 : n | 2^n - k}; K_remaining = Z \\ ({0,-1,1} ∪ {±2^i : i>=1}).\nSingle task (Group C): For n = 2^a * m ∈ A(k) (m = oddPart(n) > 1):\n(1) Characterize n ∈ A(k) in terms of the cyclic subgroup <2> ⊆ (Z/mZ)^x, index [(Z/mZ)^x : <2>], and ord_m(k) = ord_m(2) / gcd(ord_m(2), n).\n(2) Suppose [(Z/pZ)^x : <2>] <= B for every odd prime p | n (bounded index of <2> in F_p^x — e.g. Artin primitive roots have index 1). Does bounding [(Z/pZ)^x : <2>] <= B force A(k) to be finite, or is it compatible with infinitude? Prove your answer!"
+  },
+  {
+    "task_id": "W3_SubQ_GroupC_FLTPair",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "erdos-479-research/agent_outputs/phase5/W3_SubQ_GroupC_FLTPair.md",
+    "timeout": 320,
+    "prompt": "Do NOT call tools. Keep output <=25 lines, dense and rigorous, tagging claims [PROVED]/[REFUTED]/[OPEN].\nDefinitions: A(k) = {n >= 1 : n | 2^n - k}.\nSingle task (Group C Cross-Check): Let n ∈ A(k) and let P be a finite set of distinct odd primes not dividing n such that ∀ p ∈ P, p | 2^n - k.\n(1) Prove the exact iff theorem for n * (∏_{p∈P} p) ∈ A(k) solely in terms of multiplicative orders ord_{oddPart n}(k) and ord_p(k) (no discrete log conditions on 2 needed!). Check edge cases (k = 0, p | k, n = 1, |P| = 1, |P| = 2).\n(2) Verify Tinsel's twisted cyclotomic obstruction: if 2^n ≡ ζ*k (mod p) with ζ ≠ 1 of order D > 1 (p odd, p ∤ k) and p ≡ 1 (mod D), then p ∤ 2^(n*p) - k (and generalize to n*Q when Q ≡ 1 mod D)."
+  },
+  {
+    "task_id": "W3_SubQ_GroupE_ShiftThreshold",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "erdos-479-research/agent_outputs/phase5/W3_SubQ_GroupE_ShiftThreshold.md",
+    "timeout": 320,
+    "prompt": "Do NOT call tools. Keep output <=25 lines, dense and rigorous, tagging claims [PROVED]/[REFUTED]/[OPEN].\nDefinitions: A(k) = {n >= 1 : n | 2^n - k}; k = 2^s * u with u odd, |u| > 1 (so k ∈ K_remaining). For n > s with N = 2^n - k > 0, write M = 2^(n-s) - u (odd) and d = n - s.\nSingle task (Group E Cross-Check): Verify and tighten Tinsel Alpha's shift-map threshold:\n(1) N ∈ A(k) ↔ ord_M(2) | N - n (check M = 1 or M < 0 edge cases!).\n(2) If ord_M(2) | D, show gcd(u, M) = 1 and M | u^(D / gcd(D, d)) - 1 (exact Lean-friendly divisibility!).\n(3) Deduce why D = L * d (fixed L) is impossible for large n, and give the sharp lower bound on D / gcd(D, d) in terms of d and |u|."
+  },
+  {
+    "task_id": "W3_SubQ_GroupE_NewFamily",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "erdos-479-research/agent_outputs/phase5/W3_SubQ_GroupE_NewFamily.md",
+    "timeout": 320,
+    "prompt": "Do NOT call tools. Keep output <=25 lines, dense and rigorous, tagging claims [PROVED]/[REFUTED]/[OPEN].\nDefinitions: A(k) = {n >= 1 : n | 2^n - k}; K_remaining = Z \\ ({0,-1,1} ∪ {±2^i : i>=1}).\nSingle task (Group E): Can ANY algebraic or cyclotomic factorization of 2^(c*m) - k (for example when k = c^r is a perfect power, e.g. k = 9 = 3^2 or k = 27 = 3^3 or k = 6 or k = 10) yield an infinite family n(t) ∈ A(k), OR can you prove an exact obstruction explaining why Aurifeuillean/cyclotomic factorizations of 2^M - k fail to align n(t) with ord(2) across K_remaining?"
+  },
+  {
+    "task_id": "W3_SubQ_GroupF_Multiplicity",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "erdos-479-research/agent_outputs/phase5/W3_SubQ_GroupF_Multiplicity.md",
+    "timeout": 320,
+    "prompt": "Do NOT call tools. Keep output <=25 lines, dense and rigorous, tagging claims [PROVED]/[REFUTED]/[OPEN].\nDefinitions: A(k) = {n >= 1 : n | 2^n - k}.\nSingle task (Group F): Let k ≡ 1 or 3 (mod 6) with |2 - k| = p^m (p >= 5 prime, m >= 1).\n(1) Verify the exact conditions for |A(k) ∩ {n > 1}| >= 2 via prime powers p^2 ∈ A(k) (Teichmüller / Wieferich condition) and via Tinsel's p_0*q ∈ A(k) congruence family.\n(2) Can you find ANY new infinite congruence subclass (positive density in Z, or infinite arithmetic progression in k) inside k ≡ 1,3 (mod 6) where |A(k) ∩ {n > 1}| >= 2 holds AND is NOT already covered by |2 - k| having >= 2 prime factors (remember non-prime-power |2-k| already has density 1/3, leaving only prime-power |2-k| of density 0)? Give an exact proof!"
+  },
+  {
+    "task_id": "W3_SubQ_GroupG_Lean",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "erdos-479-research/agent_outputs/phase5/W3_SubQ_GroupG_Lean.md",
+    "timeout": 320,
+    "prompt": "Do NOT call tools. Keep output <=25 lines, dense and rigorous.\nDefinitions: A(k) = {n >= 1 : n | 2^n - k} in Lean 4 + Mathlib v4.36.0.\nSingle task (Group G): Write clean, exact Lean 4 theorem signatures (plus 3-line proof sketches) for:\n(1) `card_A_gt_one_ge_omega_two_sub` (each prime p ∣ (2 - k).natAbs gives a distinct p ∈ A(k) with 1 < p, when k ≠ 1, 2).\n(2) `orderOf_k_prime_pow_eq_of_mem_A` (`p^e ∣ n → n ∈ A k → k ∉ {-1,0,1} → p odd → orderOf (k : ZMod (p^e)) = orderOf (k : ZMod p)`).\n(3) `shift_step_mem_A_iff` and `shift_order_dvd_u_pow_bound` (for k = 2^s * u, M = 2^(n-s) - u)."
+  },
+  {
+    "task_id": "W3_SubQ_GroupF_BaseTransfer",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "erdos-479-research/agent_outputs/phase5/W3_SubQ_GroupF_BaseTransfer.md",
+    "timeout": 320,
+    "prompt": "Do NOT call tools. Keep output <=25 lines, dense and rigorous, tagging claims [PROVED]/[REFUTED]/[OPEN].\nDefinitions: A(k) = {n >= 1 : n | 2^n - k}.\nSingle task (Group F): Let c ∈ Z, t ∈ A(c), m >= 1.\nProve the sharpest unified condition for m * t ∈ A(c^m) combining LTE and multiplicative orders:\n- For p = 2: 2 ∣ m -> Even c.\n- For odd prime p ∣ m: (p : Z) ∣ (2 : Z)^t - c  ∨  (¬ (p : Z) ∣ c ∧ ord_p(2) ∣ m * t ∧ ord_p(c) ∣ m).\nVerify EVERY case (v_p(t) >= 1, v_p(t) = 0 with p ∣ 2^t - c, and v_p(t) = 0 with ord_p(2) ∣ m*t ∧ ord_p(c) ∣ m) carefully, including c = 0 and p ∣ c edge cases!"
+  }
+]

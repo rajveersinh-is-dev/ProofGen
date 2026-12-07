@@ -77,4 +77,11 @@ ProofGen/
 - [BoundedSupport.lean](./ProofGen/Erdos479/BoundedSupport.lean): `A_le_one_infinite_iff`, `mem_A_neg_one_omegaO_le_one_iff`, `A_neg_one_omegaO_eq_infinite`, elementary Aurifeuillean `A_two_omegaO_eq_two_infinite`, `A_two_pow_mul_odd_prime_pow_omegaO_eq_two`, `finite_mem_A_of_primeFactors_sdiff_card_le_one`, and `two_primes_gt_of_infinite_subset_A`.
 - [MultiPrime.lean](./ProofGen/Erdos479/MultiPrime.lean): `adjoin_coprime_iff`, `adjoin_squarefree_finset_iff`, `bypass_ten_witness`, and `bypass_twelve_witness`.
 - [Recurrences.lean](./ProofGen/Erdos479/Recurrences.lean): `ngai_lam_wong_step` ($k = -2$ coupled step) and boundary-exact `alekseyev_map_mem_A`.
+- [ReductionAudit.lean](./ProofGen/Erdos479/ReductionAudit.lean): Phase 5 audit of `weakened_disjunction_iff_infinite`, non-tautological `erdos_479_reduced_to_H_alt_or_ExpFamAP`, König `H_fs1_implies_H_seeded`, FLT finset/pair criteria, and repaired `twisted_cyclotomic_mem_iff`.
+- [OrderLiftingAndShift.lean](./ProofGen/Erdos479/OrderLiftingAndShift.lean): Phase 5 N2 order-power cap, N3 `outsideOrderIndex` vs. `wieferichOrderPrimes` lifting dichotomy, N4 unconditional `d = 1` removal of `ω_o ≤ R`, and Group E NGW shift / Bang / Alekseyev bounds.
+- [TransferAndMultiplicity.lean](./ProofGen/Erdos479/TransferAndMultiplicity.lean): Phase 5 exact power-transfer iff (`exact_power_transfer_mem_A_iff`), density-1 multiplicity (`density_one_exists_two_gt_one_mem_A`), and infinite prime-power-gap composite families (`85 ∈ A(2 + 5^m)`, `217 ∈ A(2 + 7^m)`).
 - [Main.lean](./ProofGen/Erdos479/Main.lean): Top-level unified entrypoints.
+
+## Phase 5 Research Reports & Status
+- **Status**: `Erdos479Statement` remains **OPEN** on $K_{\mathrm{remaining}}$ (`6546` build jobs, `159` audited Lean declarations, standard axioms only).
+- See [erdos-479-research/reports/PHASE5_FINAL_REPORT.md](./erdos-479-research/reports/PHASE5_FINAL_REPORT.md), [erdos-479-research/reports/PHASE5_PROGRESS_REPORT.md](./erdos-479-research/reports/PHASE5_PROGRESS_REPORT.md), [erdos-479-research/STATUS.md](./erdos-479-research/STATUS.md), and [erdos-479-research/research/reviews/phase5_referee_reviews.md](./erdos-479-research/research/reviews/phase5_referee_reviews.md).

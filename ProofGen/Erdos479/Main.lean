@@ -16,6 +16,9 @@ public import ProofGen.Erdos479.ClosingReductions
 public import ProofGen.Erdos479.WeakenedReductions
 public import ProofGen.Erdos479.CyclotomicObstructions
 public import ProofGen.Erdos479.SubclassClassification
+public import ProofGen.Erdos479.ReductionAudit
+public import ProofGen.Erdos479.OrderLiftingAndShift
+public import ProofGen.Erdos479.TransferAndMultiplicity
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -76,6 +79,20 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `even_base_two_pow_transfer_infinite`, `even_or_odd_power_transfer_mem_A`,
     `odd_prime_pow_transfer_mem_A`, `even_or_odd_power_transfer_infinite`,
     `even_ne_zero_exists_two_gt_one_mem_A`, and `mod_six_eq_five_exists_two_gt_one_mem_A`.
+14. Phase 5 Bottleneck Audit, Order/Shift Obstructions & Multiplicity/Transfer
+    (`ReductionAudit.lean`, `OrderLiftingAndShift.lean`, `TransferAndMultiplicity.lean`):
+    `weakened_disjunction_iff_infinite`, `H_seeded_neg_two_pow`,
+    `neg_two_pow_chain_two_val_tail`, `H_fs1_implies_H_seeded`,
+    `erdos_479_reduced_to_H_alt_or_ExpFamAP`, `flt_divisor_finset_mem_A_iff`,
+    `twisted_cyclotomic_mem_iff`, `orderOf_k_prime_pow_eq_of_mem_A`,
+    `infinite_imp_unbounded_outsideOrderIndex_or_infinite_wieferichOrderPrimes`,
+    `monomial_triangular_order_primeFactors`,
+    `finite_mem_A_of_forall_prime_orderOf_two_dvd_mul_n`, `shift_order_dvd_u_pow_bound`,
+    `finite_ngw_linear_shift_of_not_two_pow`, `alekseyev_no_nontrivial_power_cycle`,
+    `bang_adjoin_index_bound`, `exact_power_transfer_zero_iff`,
+    `exact_power_transfer_mem_A_iff`, `density_one_exists_two_gt_one_mem_A`,
+    `crt_prime_pair_gap_family_mem_A`, `eighty_five_mem_A_two_add_five_pow`, and
+    `two_hundred_seventeen_mem_A_two_add_seven_pow`.
 -/
 
 @[expose] public section

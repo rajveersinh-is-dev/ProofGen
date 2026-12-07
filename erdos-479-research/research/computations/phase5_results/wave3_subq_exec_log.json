@@ -1,0 +1,101 @@
+[
+  {
+    "task_id": "W3_SubQ_GroupA_FiniteSeeds",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T09:55:01Z",
+    "duration_s": 320.04,
+    "returncode": -1,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W3_SubQ_GroupA_FiniteSeeds.md",
+    "stdout_chars": 0,
+    "stderr_snippet": "Timeout after 320s",
+    "status": "TIMEOUT"
+  },
+  {
+    "task_id": "W3_SubQ_GroupB_MultiStageCRT",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T09:55:01Z",
+    "duration_s": 320.04,
+    "returncode": -1,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W3_SubQ_GroupB_MultiStageCRT.md",
+    "stdout_chars": 0,
+    "stderr_snippet": "Timeout after 320s",
+    "status": "TIMEOUT"
+  },
+  {
+    "task_id": "W3_SubQ_GroupC_Subgroup",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T09:55:01Z",
+    "duration_s": 256.34,
+    "returncode": 0,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W3_SubQ_GroupC_Subgroup.md",
+    "stdout_chars": 1879,
+    "stderr_snippet": "\u001b[0m\n> build \u00b7 subq-savant-1.4-free",
+    "status": "OK"
+  },
+  {
+    "task_id": "W3_SubQ_GroupC_FLTPair",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T09:55:01Z",
+    "duration_s": 201.39,
+    "returncode": 0,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W3_SubQ_GroupC_FLTPair.md",
+    "stdout_chars": 2507,
+    "stderr_snippet": "\u001b[0m\n> build \u00b7 subq-savant-1.4-free",
+    "status": "OK"
+  },
+  {
+    "task_id": "W3_SubQ_GroupE_ShiftThreshold",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T09:55:01Z",
+    "duration_s": 284.06,
+    "returncode": 0,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W3_SubQ_GroupE_ShiftThreshold.md",
+    "stdout_chars": 1901,
+    "stderr_snippet": "\u001b[0m\n> build \u00b7 subq-savant-1.4-free",
+    "status": "OK"
+  },
+  {
+    "task_id": "W3_SubQ_GroupE_NewFamily",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T09:58:22Z",
+    "duration_s": 160.22,
+    "returncode": 0,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W3_SubQ_GroupE_NewFamily.md",
+    "stdout_chars": 1669,
+    "stderr_snippet": "\u001b[0m\n> build \u00b7 subq-savant-1.4-free",
+    "status": "OK"
+  },
+  {
+    "task_id": "W3_SubQ_GroupF_Multiplicity",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T09:59:17Z",
+    "duration_s": 185.26,
+    "returncode": 0,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W3_SubQ_GroupF_Multiplicity.md",
+    "stdout_chars": 1808,
+    "stderr_snippet": "\u001b[0m\n> build \u00b7 subq-savant-1.4-free",
+    "status": "OK"
+  },
+  {
+    "task_id": "W3_SubQ_GroupG_Lean",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T09:59:45Z",
+    "duration_s": 150.77,
+    "returncode": 0,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W3_SubQ_GroupG_Lean.md",
+    "stdout_chars": 1430,
+    "stderr_snippet": "\u001b[0m\n> build \u00b7 subq-savant-1.4-free",
+    "status": "OK"
+  },
+  {
+    "task_id": "W3_SubQ_GroupF_BaseTransfer",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T10:00:21Z",
+    "duration_s": 149.63,
+    "returncode": 0,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W3_SubQ_GroupF_BaseTransfer.md",
+    "stdout_chars": 1833,
+    "stderr_snippet": "\u001b[0m\n> build \u00b7 subq-savant-1.4-free",
+    "status": "OK"
+  }
+]

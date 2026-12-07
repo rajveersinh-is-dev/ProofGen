@@ -1,0 +1,13 @@
+[
+  {
+    "task_id": "W5b_SubQ_Referee",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T10:32:21Z",
+    "duration_s": 300.03,
+    "returncode": -1,
+    "out_path": "c:\\Users\\davea\\OneDrive\\Desktop\\ProofGen\\erdos-479-research\\agent_outputs\\phase5\\W5b_SubQ_Referee.md",
+    "stdout_chars": 0,
+    "stderr_snippet": "Timeout after 300s",
+    "status": "TIMEOUT"
+  }
+]

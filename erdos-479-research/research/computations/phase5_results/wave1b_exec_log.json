@@ -1,0 +1,68 @@
+[
+  {
+    "task_id": "W1_Tinsel_GroupA",
+    "model": "opencode/tinsel-alpha-free",
+    "started_utc": "2026-12-07T09:36:19Z",
+    "duration_s": 191.81,
+    "returncode": 0,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W1_Tinsel_GroupA.md",
+    "stdout_chars": 11442,
+    "stderr_snippet": "\u001b[0m\n> build \u00b7 tinsel-alpha-free",
+    "status": "OK"
+  },
+  {
+    "task_id": "W1_Tinsel_GroupD",
+    "model": "opencode/tinsel-alpha-free",
+    "started_utc": "2026-12-07T09:36:19Z",
+    "duration_s": 218.5,
+    "returncode": 0,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W1_Tinsel_GroupD.md",
+    "stdout_chars": 19956,
+    "stderr_snippet": "\u001b[0m\n> build \u00b7 tinsel-alpha-free",
+    "status": "OK"
+  },
+  {
+    "task_id": "W1_Tinsel_GroupG_Adversarial",
+    "model": "opencode/tinsel-alpha-free",
+    "started_utc": "2026-12-07T09:36:19Z",
+    "duration_s": 197.97,
+    "returncode": 0,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W1_Tinsel_GroupG_Adversarial.md",
+    "stdout_chars": 21253,
+    "stderr_snippet": "\u001b[0m\n> build \u00b7 tinsel-alpha-free",
+    "status": "OK"
+  },
+  {
+    "task_id": "W1_SubQ_GroupA",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T09:36:19Z",
+    "duration_s": 480.03,
+    "returncode": -1,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W1_SubQ_GroupA.md",
+    "stdout_chars": 0,
+    "stderr_snippet": "Timeout after 480s",
+    "status": "TIMEOUT"
+  },
+  {
+    "task_id": "W1_SubQ_GroupD",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T09:36:19Z",
+    "duration_s": 480.02,
+    "returncode": -1,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W1_SubQ_GroupD.md",
+    "stdout_chars": 0,
+    "stderr_snippet": "Timeout after 480s",
+    "status": "TIMEOUT"
+  },
+  {
+    "task_id": "W1_SubQ_GroupF",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T09:36:19Z",
+    "duration_s": 480.02,
+    "returncode": -1,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W1_SubQ_GroupF.md",
+    "stdout_chars": 0,
+    "stderr_snippet": "Timeout after 480s",
+    "status": "TIMEOUT"
+  }
+]

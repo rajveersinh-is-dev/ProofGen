@@ -1,0 +1,28 @@
+[
+  {
+    "task_id": "W5_SubQ_Referee",
+    "model": "opencode/subq-savant-1.4-free",
+    "timeout": 300,
+    "cwd": "c:/Users/davea/OneDrive/Desktop/ProofGen",
+    "files": [
+      "ProofGen/Erdos479/ReductionAudit.lean",
+      "ProofGen/Erdos479/OrderLiftingAndShift.lean",
+      "ProofGen/Erdos479/TransferAndMultiplicity.lean"
+    ],
+    "out_path": "c:/Users/davea/OneDrive/Desktop/ProofGen/erdos-479-research/agent_outputs/phase5/W5_SubQ_Referee.md",
+    "prompt": "You are an independent mathematical referee for Erdős Problem 479, where A(k) = {n >= 1 : n | 2^n - k}. Read the three attached Lean 4 files (ReductionAudit.lean, OrderLiftingAndShift.lean, TransferAndMultiplicity.lean). Audit every main theorem mathematically: check quantifier order, edge cases (k in {-1,0,1,2,3}, p=2, n<s, r=0 vs r>=1), non-circularity of erdos_479_reduced_to_H_alt_or_ExpFamAP, and whether any theorem has hidden vacuity or overclaiming. Give a structured verdict (VERIFIED / CAVEAT / ISSUE) per theorem and confirm whether Erdos479Statement remains OPEN."
+  },
+  {
+    "task_id": "W5_Tinsel_Referee",
+    "model": "opencode/tinsel-alpha-free",
+    "timeout": 300,
+    "cwd": "c:/Users/davea/OneDrive/Desktop/ProofGen",
+    "files": [
+      "ProofGen/Erdos479/ReductionAudit.lean",
+      "ProofGen/Erdos479/OrderLiftingAndShift.lean",
+      "ProofGen/Erdos479/TransferAndMultiplicity.lean"
+    ],
+    "out_path": "c:/Users/davea/OneDrive/Desktop/ProofGen/erdos-479-research/agent_outputs/phase5/W5_Tinsel_Referee.md",
+    "prompt": "Act as a strict adversarial mathematical & Lean 4 referee for Erdős Problem 479 (A(k) = {n >= 1 : n | 2^n - k}). Inspect all attached Lean modules (ReductionAudit.lean, OrderLiftingAndShift.lean, TransferAndMultiplicity.lean). For each module and each major theorem: (1) check whether the Lean formalization faithfully captures the mathematical claim without hidden assumptions, degenerate hypotheses, or weakening; (2) check whether erdos_479_reduced_to_H_alt_or_ExpFamAP genuinely avoids the tautology of H_multi_pair; (3) check exact_power_transfer_mem_A_iff, finite_mem_A_of_forall_prime_orderOf_two_dvd_mul_n, bang_adjoin_index_bound, alekseyev_no_nontrivial_power_cycle, density_one_exists_two_gt_one_mem_A, and crt_prime_pair_gap_family_mem_A for any boundary issues; (4) verify honest research status (Erdos479Statement remains OPEN). Report concisely with exact Lean symbol names."
+  }
+]
