@@ -97,6 +97,7 @@ import ProofGen.Erdos479.Phase35TopT1
 import ProofGen.Erdos479.Phase36Comp
 import ProofGen.Erdos479.Phase37Sharp
 import ProofGen.Erdos479.Phase38DivEquid
+import ProofGen.Erdos479.Phase39Density
 import ProofGen.Erdos479.Main
 
 /-!

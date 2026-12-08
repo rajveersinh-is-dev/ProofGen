@@ -68,6 +68,7 @@ public import ProofGen.Erdos479.Phase35TopT1
 public import ProofGen.Erdos479.Phase36Comp
 public import ProofGen.Erdos479.Phase37Sharp
 public import ProofGen.Erdos479.Phase38DivEquid
+public import ProofGen.Erdos479.Phase39Density
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -398,7 +399,14 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `divMainFour` (2^{ω'}/φ), `tendsto_divMainFour_of_eventually_omega`,
     `DivEquidHypFour`, and `exists_gt_of_DivEquid` (arbitrarily large
     divisor hits — no sharpness, hence no A(k) membership claimed).
+49. Phase 39 reciprocal divergence from density (`Phase39Density.lean`):
+    `DensityHypFour` (positive lower density of admissible primes),
+    `primeCounting_bounds_eventually` from PNT, and
+    `tendsto_sumInvPrimeFour_of_DensityHyp` (geometric blocks R>16/c +
+    harmonic divergence; no AP uniformity needed), with Phase 38
+    corollaries. DensityHyp remains open (GRH-Chebotarev strength).
 -/
+
 
 @[expose] public section
 

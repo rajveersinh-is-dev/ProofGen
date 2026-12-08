@@ -1,12 +1,18 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 38 (`Divisor-Class First Moment`)**; Phases 9-37 committed on branch `erdos-479-phase9` (latest `926c067`).
+- **Latest Phase**: **Phase 39 (`Density Reciprocal Divergence`)**; Phases 9-38 committed on branch `erdos-479-phase9` (latest `eae040b`).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,354` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,356` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 39 Key Formalized Advances
+1. **DensityHyp formalized**: positive lower density of admissible primes P_k (cumulative form).
+2. **Derivation proved**: DensityHyp ⟹ Σ_{P_k}1/p→∞ (geometric blocks R>16/c, PNT bounds, harmonic divergence; no AP uniformity needed).
+3. **Corollaries**: Density ⟹ divMain→∞ (Phase 38 chain) and divisor-hit existence with DivEquid.
+4. **Honest outcome**: no G1–G4 milestone; DensityHyp is GRH-Chebotarev-strength (Hooley fixed-index route; fixed-d sectors finite). Empirical ratios stable ≥0.19.
 
 ## Phase 38 Key Formalized Advances
 1. **DivEquidHyp formalized**: all-squarefree divisor hits with ω′-main term divMain (Σ2^{ω'}/φ).
