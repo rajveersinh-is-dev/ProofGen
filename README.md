@@ -30,6 +30,12 @@ ProofGen/
 │   ├── Conjecture84*.lean         # WOWII Conjecture 84 modules
 │   ├── Conjecture199.lean         # WOWII Conjecture 199 module
 │   └── <NewProblem>/              # Recommended folder for new multi-file proofs
+├── reports/                       # Unified research, referee, and verification reports
+│   ├── README.md                  # Master report index
+│   └── erdos-479/                 # Erdős 479 reports (general, phase5, phase6, phase8, phase9)
+├── research/                      # Computational verification suites & datasets
+│   ├── phase8/computational/
+│   └── phase9/computational/
 ├── findings/                      # Counterexample hunts, proof blueprints, and scripts
 │   ├── <problem>_*.{md,js,py}     # Keep new problem notes/scripts prefixed or in subfolders
 ├── AGENTS.md                      # Mandatory Lean verification & axiom rules
@@ -80,8 +86,10 @@ ProofGen/
 - [ReductionAudit.lean](./ProofGen/Erdos479/ReductionAudit.lean): Phase 5 audit of `weakened_disjunction_iff_infinite`, non-tautological `erdos_479_reduced_to_H_alt_or_ExpFamAP`, König `H_fs1_implies_H_seeded`, FLT finset/pair criteria, and repaired `twisted_cyclotomic_mem_iff`.
 - [OrderLiftingAndShift.lean](./ProofGen/Erdos479/OrderLiftingAndShift.lean): Phase 5 N2 order-power cap, N3 `outsideOrderIndex` vs. `wieferichOrderPrimes` lifting dichotomy, N4 unconditional `d = 1` removal of `ω_o ≤ R`, and Group E NGW shift / Bang / Alekseyev bounds.
 - [TransferAndMultiplicity.lean](./ProofGen/Erdos479/TransferAndMultiplicity.lean): Phase 5 exact power-transfer iff (`exact_power_transfer_mem_A_iff`), density-1 multiplicity (`density_one_exists_two_gt_one_mem_A`), and infinite prime-power-gap composite families (`85 ∈ A(2 + 5^m)`, `217 ∈ A(2 + 7^m)`).
+- Phases 6–8 ([Phase6*](./ProofGen/Erdos479/Phase6LiftingDichotomy.lean), [Phase7*](./ProofGen/Erdos479/Phase7UnboundedLiftAndTrackE.lean), [Phase8*](./ProofGen/Erdos479/Phase8TransferGraph.lean)): Lifting-dichotomy collapse, `outsideOrderIndex` framework, sharp transfer graph, and anchored reciprocal-prime reduction (`anchored_reciprocal_two_implies_infinite`).
+- Phase 9 ([Phase9ReciprocalOrders.lean](./ProofGen/Erdos479/Phase9ReciprocalOrders.lean), [Phase9PrimePairConstruction.lean](./ProofGen/Erdos479/Phase9PrimePairConstruction.lean), [Phase9DirectSeed.lean](./ProofGen/Erdos479/Phase9DirectSeed.lean), [Phase9TransferExtensions.lean](./ProofGen/Erdos479/Phase9TransferExtensions.lean), [Phase9Obstructions.lean](./ProofGen/Erdos479/Phase9Obstructions.lean)): Exact discrete-log/subgroup `iff`, unconditional Dirichlet infinitude of admissible primes `P_k` (`admissibleFourPrimes_infinite_iff`), new gap/even witnesses (`k = 6, 9, 10, 12, 27, -29`), `k = -6` `T_k`-orbit refutation, transfer-graph rigidity, and algebraic/congruence obstructions.
 - [Main.lean](./ProofGen/Erdos479/Main.lean): Top-level unified entrypoints.
 
-## Phase 5 Research Reports & Status
-- **Status**: `Erdos479Statement` remains **OPEN** on $K_{\mathrm{remaining}}$ (`6546` build jobs, `159` audited Lean declarations, standard axioms only).
-- See [erdos-479-research/reports/PHASE5_FINAL_REPORT.md](./erdos-479-research/reports/PHASE5_FINAL_REPORT.md), [erdos-479-research/reports/PHASE5_PROGRESS_REPORT.md](./erdos-479-research/reports/PHASE5_PROGRESS_REPORT.md), [erdos-479-research/STATUS.md](./erdos-479-research/STATUS.md), and [erdos-479-research/research/reviews/phase5_referee_reviews.md](./erdos-479-research/research/reviews/phase5_referee_reviews.md).
+## Research Reports & Status
+- **Status**: `Erdos479Statement` remains **OPEN** on $K_{\mathrm{remaining}}$ (`8246` build jobs, `348` audited Lean declarations, standard axioms only).
+- See the unified report index at [reports/README.md](./reports/README.md), [Phase 9 Final Report](./reports/erdos-479/phase9/PHASE9_FINAL_REPORT.md), [Phase 9 Verification Report](./reports/erdos-479/phase9/PHASE9_VERIFICATION_REPORT.md), and [erdos-479-research/STATUS.md](./erdos-479-research/STATUS.md).
