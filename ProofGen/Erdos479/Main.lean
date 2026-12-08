@@ -35,6 +35,21 @@ public import ProofGen.Erdos479.Phase9PrimePairConstruction
 public import ProofGen.Erdos479.Phase9DirectSeed
 public import ProofGen.Erdos479.Phase9TransferExtensions
 public import ProofGen.Erdos479.Phase9Obstructions
+public import ProofGen.Erdos479.ProgrammeE
+public import ProofGen.Erdos479.Phase10ReciprocalNetworks
+public import ProofGen.Erdos479.Phase10StructuralAndObstructions
+public import ProofGen.Erdos479.Phase11DivisorSpectrum
+public import ProofGen.Erdos479.Phase12SupplyEquivalence
+public import ProofGen.Erdos479.Phase13FactorizedTarget
+public import ProofGen.Erdos479.Phase14CoherentPool
+public import ProofGen.Erdos479.Phase15OddSupply
+public import ProofGen.Erdos479.Phase15NestedTower
+public import ProofGen.Erdos479.Phase15HDBridge
+public import ProofGen.Erdos479.Phase16OddInfinitude
+public import ProofGen.Erdos479.Phase16HDBridgeTwo
+public import ProofGen.Erdos479.Phase19ABC
+public import ProofGen.Erdos479.Phase20AbcBridge
+public import ProofGen.Erdos479.Phase21ErrorBridge
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -169,6 +184,100 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     rigidity/closure (`alekseyev_add_sign_flip_mem_A`, `odd_order_power_transfer_mul_closed`,
     `twenty_one_no_nontrivial_universal_transfer`), `k = -(2^(2^a))` impossibility,
     pure-congruence obstruction, and Mersenne/Fermat map finiteness.
+19. Independent Programme E group-theoretic obstructions (`ProgrammeE.lean`):
+    Teichmüller stabilization (`zmod_two_pow_prime_pow_stable`), fixed-prime
+    power finiteness (`finite_prime_pow_mem_A_of_not_novak`: infinite only for
+    `(p, k) = (3, -1)`), and prime cyclotomic/Mersenne norm finiteness
+    (`zmod_mersenne_pow_eq_two`, `finite_mersenne_prime_mem_A_of_ne_two`,
+    `mersenne_prime_mem_A_two`).
+20. Phase 11 self-log reciprocal pairs and divisor spectrum
+    (`Phase11DivisorSpectrum.lean`): `selfLog_two_mul_mem_A` and `selfLog_mem_A`
+    (a prime discrete log that divides `4^p - k` yields `2 * p * a ∈ A k` for even
+    `k`, respectively `p * a ∈ A k` for odd `k`), the admissible-partner theorem
+    `prime_dvd_four_pow_sub_mem_admissibleFourPrimes`, the supply bridge
+    `selfLogSupply_implies_infinite`, the composite divisor-spectrum criterion
+    `composite_spectrum_mem_A`, and the witnesses
+    `selfLog_witness_neg_thirty` (`3634 ∈ A (-30)`), `selfLog_witness_thirty_six`
+    (`1738 ∈ A 36`), `selfLog_witness_neg_seven` (`15 ∈ A (-7)`), and
+    `selfLog_witness_seven` (`1727 ∈ A 7`), plus the Fermat-on-base power
+    transfer `mem_A_prime_mul_of_prime_dvd_two_pow_sub`
+    (`t ∈ A c`, `r ∤ t`, `r ∣ 2^t - c` ⟹ `r * t ∈ A (c^r)`), its infinite
+    form `infinite_pow_of_infinite_prime_dvd_two_pow_sub`, and the witness
+    `powerTransfer_witness` (`13 * 1727 ∈ A (7 ^ 13)`).
+21. Phase 12 recursive frontier, supply dictionary (`Phase12SupplyEquivalence.lean`):
+    `orderOf_four_dvd_half` (`orderOf (4 : ZMod p) ∣ (p - 1) / 2`),
+    `four_pow_sub_dvd_iff_modEq_discreteLog`
+    (`p ∣ 4^q - k ↔ q ≡ a [MOD orderOf (4 : ZMod p)]` for `4^a ≡ k`),
+    `gcd_pow_discreteLog_orderOf` (`gcd a (orderOf (4 : ZMod p)) = 1`),
+    `prime_dvd_four_pow_sub_dichotomy` (`q ∣ 4^p - k`, `q` odd prime, `q ≠ p`,
+    `q ∤ k` ⟹ `q ∈ admissibleFourPrimes k ∨ p ∣ q - 1`),
+    and the odd-`k` supply bridge `SelfLogSupplyOdd` /
+    `selfLogSupplyOdd_implies_infinite`.
+22. Phase 13 factorized targets (`Phase13FactorizedTarget.lean`):
+    `compositeSharp_of_squarefree_carmichael` (an odd squarefree `M` with
+    `r - 1 ∣ M - 1` for every prime `r ∣ M` is sharp for every `p`) and
+    `carmichael_divisor_mem_A` (a Carmichael-type divisor of `4^p - k` in the
+    discrete-log class `a_p (mod d_p)` gives `2 * p * M ∈ A k` for even `k`).
+23. Phase 14 coherent pools and signed-pair obstructions (`Phase14CoherentPool.lean`):
+    `coherent_pool_mem_A` (a pool of odd primes with `p - 1 ∣ L`, `2^E ≡ k (mod p)`
+    and `∏ S ≡ E (mod L)` gives `∏ S ∈ A k`), `finite_pool_of_ne_two_pow`
+    (`k ≠ 2^E` ⟹ `{p : p prime, p ∣ 2^E - k}` is finite), and the signed-pair
+    obstructions `dvd_c_mul_c_sub_one_of_mem_sq` / `dvd_c_mul_c_add_one_of_mem_sq`
+    (`p q ∈ A (c^2)` and `2^p ≡ ±c (mod q)` force `q ∣ c (c ∓ 1)`).
+24. Phase 15 odd-track supply dictionary (`Phase15OddSupply.lean`):
+    `two_pow_sub_dvd_iff_modEq_discreteLog`
+    (`p ∣ 2^q - k ↔ q ≡ a [MOD orderOf (2 : ZMod p)]` for `2^a ≡ k`),
+    `admissibleTwoPrimes` and `mem_admissibleTwoPrimes_of_pair`,
+    `gcd_two_discreteLog_orderOf`, and the exact equivalence
+    `reciprocalTwoPrimeSupply_iff_trackF` with `ReciprocalTwoPrimeSupply`.
+25. Phase 15 nested-order towers (`Phase15NestedTower.lean`):
+    `nested_order_adjoin_mem_A` (adjoining a prime whose `2`-order is a multiple of
+    the current odd-part order), its 2-power specialization
+    `nested_two_pow_order_adjoin_mem_A`, and
+    `orderOf_two_eq_two_pow_succ_of_dvd_fermat` (prime divisors of Fermat numbers have
+    exact 2-power order).
+26. Phase 15 finite averaged bridge (`Phase15HDBridge.lean`): concrete
+    `mainFour`/`errSumFour`/`nuSumFour` definitions, the orthogonality bound
+    `mainTermFour_sub_errFour_le` (hence `hdPerPrimeBound_all`), and
+    `hdPrimeHalf_reciprocalFourPrimeSupply`: `HDPrimeHalf k` implies
+    `ReciprocalFourPrimeSupply k`. `HDPrimeHalf` itself remains an open
+    analytic hypothesis.
+27. Phase 16 base-2 admissible infinitude (`Phase16OddInfinitude.lean`):
+    `admissibleTwoPrimes_infinite` and `admissibleTwoPrimes_infinite_iff`
+    (`admissibleTwoPrimes k` is infinite iff `k ∉ {-1, 0, 1}`), ported from the
+    Phase 9 Dirichlet argument with `c = 1 - 2k`.
+28. Phase 16 base-2 averaged bridge (`Phase16HDBridgeTwo.lean`):
+    `exists_discreteLog_two_of_orderOf_dvd`, the orthogonality bound
+    `mainTermTwo_sub_errTwo_le`, and `hdPrimeHalfTwo_reciprocalTwoPrimeSupply` /
+    `hdPrimeHalfTwo_solutionSet_infinite`: `HDPrimeHalfTwo k` implies the odd-track
+    master supply. `HDPrimeHalfTwo` remains an open analytic hypothesis.
+29. Phase 19 conditional ABC route (`Phase19ABC.lean`):
+    `AbcPow10` (abc at ε = 1/10, integer-power form, a *hypothesis*) and
+    `omegaFour_pos_eventually_of_abcPow10`: `AbcPow10` implies eventual
+    non-smoothness (`0 < omegaFour k p` for all large admissible `p`, fixed
+    `k ≠ 0`), via `radical_le_primorial_of_smooth` and the PNT primorial bound
+    `exists_primorial_le_exp`. `AbcPow10` itself is unproved.
+30. Phase 20 rpow bridge, base-2 obstruction, reciprocal reduction
+    (`Phase20AbcBridge.lean`): `abcConjecture_imp_abcPow10` (full rpow abc
+    implies `AbcPow10`, specialized at ε = 1/10) and
+    `omegaFour_pos_eventually_of_abcConjecture`; `ten_log_two_lt` and
+    `no_primorial_constant_for_base_two` (the primorial/abc argument cannot
+    port to base 2: it would need `(11/10)·c < log 2`, forcing `c < 1`,
+    contradicting PNT); and the reciprocal reductions
+    `inv_le_invTotientFour` / `inv_le_invTotientTwo` with
+    `tendsto_sumInvTotientFour_of_tendsto_sumInvPrimeFour` /
+    `tendsto_sumInvTotientTwo_of_tendsto_sumInvPrimeTwo`, chained in
+    `tendsto_mainFour_of_abcConjecture_of_tendsto_sumInvPrimeFour`.
+    `AbcConjecture`, reciprocal-prime divergence, and the HD′ error clause
+    remain open.
+31. Phase 21 error-clause barrier and complete conditional chains
+    (`Phase21ErrorBridge.lean`): `errFour_le_totient_mul_mainTermFour`
+    (per-prime `err ≤ (φ(d_p) − 1)·main`, sharp at ω = 1 — the half bound is
+    genuinely averaged), and the complete chains
+    `solutionSet_infinite_of_abcConjecture_of_tendsto_sumInvPrimeFour_of_isLittleO_errFour`
+    (even `k ≠ 0`: abc + `Σ_{P_k} 1/p = ∞` + `err = o(main)` ⟹ infinite) and
+    `solutionSet_infinite_of_eventually_omegaTwo_pos_of_tendsto_sumInvPrimeTwo_of_isLittleO_errTwo`.
+    All analytic inputs remain open hypotheses.
 -/
 
 @[expose] public section

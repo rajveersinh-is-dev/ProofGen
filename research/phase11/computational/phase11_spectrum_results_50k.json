@@ -1,0 +1,712 @@
+{
+  "bound": 50000,
+  "band_t_max": 40,
+  "stats": [
+    {
+      "track": "even",
+      "k": -30,
+      "base": 4,
+      "p_considered": 5130,
+      "a_exists": 1722,
+      "admissible": 1079,
+      "selflog_hits": 2,
+      "band_hits": 2,
+      "t_distribution": {
+        "7": 1,
+        "4": 1
+      }
+    },
+    {
+      "track": "even",
+      "k": -6,
+      "base": 4,
+      "p_considered": 5131,
+      "a_exists": 1773,
+      "admissible": 1142,
+      "selflog_hits": 1,
+      "band_hits": 0,
+      "t_distribution": {}
+    },
+    {
+      "track": "even",
+      "k": 10,
+      "base": 4,
+      "p_considered": 5131,
+      "a_exists": 1745,
+      "admissible": 1124,
+      "selflog_hits": 1,
+      "band_hits": 0,
+      "t_distribution": {}
+    },
+    {
+      "track": "even",
+      "k": 18,
+      "base": 4,
+      "p_considered": 5131,
+      "a_exists": 1409,
+      "admissible": 1009,
+      "selflog_hits": 0,
+      "band_hits": 2,
+      "t_distribution": {
+        "5": 1,
+        "1": 1
+      }
+    },
+    {
+      "track": "even",
+      "k": 36,
+      "base": 4,
+      "p_considered": 5131,
+      "a_exists": 3426,
+      "admissible": 2041,
+      "selflog_hits": 2,
+      "band_hits": 2,
+      "t_distribution": {
+        "15": 1,
+        "9": 1
+      }
+    },
+    {
+      "track": "even",
+      "k": 50,
+      "base": 4,
+      "p_considered": 5131,
+      "a_exists": 1422,
+      "admissible": 1025,
+      "selflog_hits": 0,
+      "band_hits": 0,
+      "t_distribution": {}
+    },
+    {
+      "track": "even",
+      "k": -26,
+      "base": 4,
+      "p_considered": 5131,
+      "a_exists": 1762,
+      "admissible": 1134,
+      "selflog_hits": 0,
+      "band_hits": 6,
+      "t_distribution": {
+        "5": 1,
+        "1": 2,
+        "3": 2,
+        "4": 1
+      }
+    },
+    {
+      "track": "odd",
+      "k": 3,
+      "base": 2,
+      "p_considered": 5131,
+      "a_exists": 2965,
+      "admissible": 1441,
+      "selflog_hits": 0,
+      "band_hits": 0,
+      "t_distribution": {}
+    },
+    {
+      "track": "odd",
+      "k": 5,
+      "base": 2,
+      "p_considered": 5131,
+      "a_exists": 2889,
+      "admissible": 1389,
+      "selflog_hits": 1,
+      "band_hits": 1,
+      "t_distribution": {
+        "23": 1
+      }
+    },
+    {
+      "track": "odd",
+      "k": 7,
+      "base": 2,
+      "p_considered": 5131,
+      "a_exists": 2934,
+      "admissible": 1361,
+      "selflog_hits": 1,
+      "band_hits": 1,
+      "t_distribution": {
+        "15": 1
+      }
+    },
+    {
+      "track": "odd",
+      "k": 9,
+      "base": 2,
+      "p_considered": 5131,
+      "a_exists": 3770,
+      "admissible": 1150,
+      "selflog_hits": 0,
+      "band_hits": 0,
+      "t_distribution": {}
+    },
+    {
+      "track": "odd",
+      "k": 11,
+      "base": 2,
+      "p_considered": 5131,
+      "a_exists": 2917,
+      "admissible": 1368,
+      "selflog_hits": 1,
+      "band_hits": 1,
+      "t_distribution": {
+        "8": 1
+      }
+    },
+    {
+      "track": "odd",
+      "k": 21,
+      "base": 2,
+      "p_considered": 5130,
+      "a_exists": 2927,
+      "admissible": 1380,
+      "selflog_hits": 0,
+      "band_hits": 2,
+      "t_distribution": {
+        "8": 1,
+        "9": 1
+      }
+    },
+    {
+      "track": "odd",
+      "k": 25,
+      "base": 2,
+      "p_considered": 5131,
+      "a_exists": 3795,
+      "admissible": 1146,
+      "selflog_hits": 0,
+      "band_hits": 0,
+      "t_distribution": {}
+    },
+    {
+      "track": "odd",
+      "k": 49,
+      "base": 2,
+      "p_considered": 5131,
+      "a_exists": 3803,
+      "admissible": 1113,
+      "selflog_hits": 1,
+      "band_hits": 2,
+      "t_distribution": {
+        "3": 1,
+        "1": 1
+      }
+    },
+    {
+      "track": "odd",
+      "k": -3,
+      "base": 2,
+      "p_considered": 5131,
+      "a_exists": 2822,
+      "admissible": 1445,
+      "selflog_hits": 5,
+      "band_hits": 3,
+      "t_distribution": {
+        "29": 1,
+        "22": 1,
+        "39": 1
+      }
+    },
+    {
+      "track": "odd",
+      "k": -7,
+      "base": 2,
+      "p_considered": 5131,
+      "a_exists": 2901,
+      "admissible": 1386,
+      "selflog_hits": 1,
+      "band_hits": 1,
+      "t_distribution": {
+        "2": 1
+      }
+    },
+    {
+      "track": "odd",
+      "k": -11,
+      "base": 2,
+      "p_considered": 5131,
+      "a_exists": 2918,
+      "admissible": 1423,
+      "selflog_hits": 0,
+      "band_hits": 0,
+      "t_distribution": {}
+    }
+  ],
+  "hits": [
+    {
+      "track": "even",
+      "source": "band",
+      "k": -30,
+      "p": 23,
+      "d": 11,
+      "a": 2,
+      "t": 7,
+      "q": 79,
+      "n": 3634,
+      "validated": true
+    },
+    {
+      "track": "even",
+      "source": "selflog",
+      "k": -30,
+      "p": 79,
+      "d": 39,
+      "a": 23,
+      "t": 0,
+      "q": 23,
+      "n": 3634,
+      "validated": true
+    },
+    {
+      "track": "even",
+      "source": "band",
+      "k": -30,
+      "p": 79,
+      "d": 39,
+      "a": 23,
+      "t": 4,
+      "q": 179,
+      "n": 28282,
+      "validated": true
+    },
+    {
+      "track": "even",
+      "source": "selflog",
+      "k": -30,
+      "p": 179,
+      "d": 89,
+      "a": 79,
+      "t": 0,
+      "q": 79,
+      "n": 28282,
+      "validated": true
+    },
+    {
+      "track": "even",
+      "source": "selflog",
+      "k": -6,
+      "p": 103,
+      "d": 51,
+      "a": 5,
+      "t": 0,
+      "q": 5,
+      "n": 1030,
+      "validated": true
+    },
+    {
+      "track": "even",
+      "source": "selflog",
+      "k": 10,
+      "p": 641,
+      "d": 32,
+      "a": 13,
+      "t": 0,
+      "q": 13,
+      "n": 16666,
+      "validated": true
+    },
+    {
+      "track": "even",
+      "source": "band",
+      "k": 18,
+      "p": 137,
+      "d": 34,
+      "a": 21,
+      "t": 5,
+      "q": 191,
+      "n": 52334,
+      "validated": true
+    },
+    {
+      "track": "even",
+      "source": "band",
+      "k": 18,
+      "p": 191,
+      "d": 95,
+      "a": 42,
+      "t": 1,
+      "q": 137,
+      "n": 52334,
+      "validated": true
+    },
+    {
+      "track": "even",
+      "source": "band",
+      "k": 36,
+      "p": 11,
+      "d": 5,
+      "a": 4,
+      "t": 15,
+      "q": 79,
+      "n": 1738,
+      "validated": true
+    },
+    {
+      "track": "even",
+      "source": "band",
+      "k": 36,
+      "p": 47,
+      "d": 23,
+      "a": 20,
+      "t": 9,
+      "q": 227,
+      "n": 21338,
+      "validated": true
+    },
+    {
+      "track": "even",
+      "source": "selflog",
+      "k": 36,
+      "p": 79,
+      "d": 39,
+      "a": 11,
+      "t": 0,
+      "q": 11,
+      "n": 1738,
+      "validated": true
+    },
+    {
+      "track": "even",
+      "source": "selflog",
+      "k": 36,
+      "p": 227,
+      "d": 113,
+      "a": 47,
+      "t": 0,
+      "q": 47,
+      "n": 21338,
+      "validated": true
+    },
+    {
+      "track": "even",
+      "source": "band",
+      "k": -26,
+      "p": 3,
+      "d": 1,
+      "a": 0,
+      "t": 5,
+      "q": 5,
+      "n": 30,
+      "validated": true
+    },
+    {
+      "track": "even",
+      "source": "band",
+      "k": -26,
+      "p": 5,
+      "d": 2,
+      "a": 1,
+      "t": 1,
+      "q": 3,
+      "n": 30,
+      "validated": true
+    },
+    {
+      "track": "even",
+      "source": "band",
+      "k": -26,
+      "p": 5,
+      "d": 2,
+      "a": 1,
+      "t": 3,
+      "q": 7,
+      "n": 70,
+      "validated": true
+    },
+    {
+      "track": "even",
+      "source": "band",
+      "k": -26,
+      "p": 7,
+      "d": 3,
+      "a": 2,
+      "t": 1,
+      "q": 5,
+      "n": 70,
+      "validated": true
+    },
+    {
+      "track": "even",
+      "source": "band",
+      "k": -26,
+      "p": 17207,
+      "d": 8603,
+      "a": 3224,
+      "t": 3,
+      "q": 29033,
+      "n": 999141662,
+      "validated": true
+    },
+    {
+      "track": "even",
+      "source": "band",
+      "k": -26,
+      "p": 29033,
+      "d": 3629,
+      "a": 2691,
+      "t": 4,
+      "q": 17207,
+      "n": 999141662,
+      "validated": true
+    },
+    {
+      "track": "odd",
+      "source": "band",
+      "k": 5,
+      "p": 41,
+      "d": 20,
+      "a": 7,
+      "t": 23,
+      "q": 467,
+      "n": 19147,
+      "validated": true
+    },
+    {
+      "track": "odd",
+      "source": "selflog",
+      "k": 5,
+      "p": 467,
+      "d": 466,
+      "a": 41,
+      "t": 0,
+      "q": 41,
+      "n": 19147,
+      "validated": true
+    },
+    {
+      "track": "odd",
+      "source": "band",
+      "k": 7,
+      "p": 11,
+      "d": 10,
+      "a": 7,
+      "t": 15,
+      "q": 157,
+      "n": 1727,
+      "validated": true
+    },
+    {
+      "track": "odd",
+      "source": "selflog",
+      "k": 7,
+      "p": 157,
+      "d": 52,
+      "a": 11,
+      "t": 0,
+      "q": 11,
+      "n": 1727,
+      "validated": true
+    },
+    {
+      "track": "odd",
+      "source": "band",
+      "k": 11,
+      "p": 353,
+      "d": 88,
+      "a": 39,
+      "t": 8,
+      "q": 743,
+      "n": 262279,
+      "validated": true
+    },
+    {
+      "track": "odd",
+      "source": "selflog",
+      "k": 11,
+      "p": 743,
+      "d": 371,
+      "a": 353,
+      "t": 0,
+      "q": 353,
+      "n": 262279,
+      "validated": true
+    },
+    {
+      "track": "odd",
+      "source": "band",
+      "k": 21,
+      "p": 1069,
+      "d": 356,
+      "a": 123,
+      "t": 8,
+      "q": 2971,
+      "n": 3175999,
+      "validated": true
+    },
+    {
+      "track": "odd",
+      "source": "band",
+      "k": 21,
+      "p": 2971,
+      "d": 110,
+      "a": 79,
+      "t": 9,
+      "q": 1069,
+      "n": 3175999,
+      "validated": true
+    },
+    {
+      "track": "odd",
+      "source": "band",
+      "k": 49,
+      "p": 23,
+      "d": 11,
+      "a": 8,
+      "t": 3,
+      "q": 41,
+      "n": 943,
+      "validated": true
+    },
+    {
+      "track": "odd",
+      "source": "band",
+      "k": 49,
+      "p": 41,
+      "d": 20,
+      "a": 3,
+      "t": 1,
+      "q": 23,
+      "n": 943,
+      "validated": true
+    },
+    {
+      "track": "odd",
+      "source": "selflog",
+      "k": 49,
+      "p": 11087,
+      "d": 5543,
+      "a": 97,
+      "t": 0,
+      "q": 97,
+      "n": 1075439,
+      "validated": true
+    },
+    {
+      "track": "odd",
+      "source": "band",
+      "k": -3,
+      "p": 11,
+      "d": 10,
+      "a": 3,
+      "t": 29,
+      "q": 293,
+      "n": 3223,
+      "validated": true
+    },
+    {
+      "track": "odd",
+      "source": "band",
+      "k": -3,
+      "p": 53,
+      "d": 52,
+      "a": 43,
+      "t": 22,
+      "q": 1187,
+      "n": 62911,
+      "validated": true
+    },
+    {
+      "track": "odd",
+      "source": "band",
+      "k": -3,
+      "p": 101,
+      "d": 100,
+      "a": 19,
+      "t": 39,
+      "q": 3919,
+      "n": 395819,
+      "validated": true
+    },
+    {
+      "track": "odd",
+      "source": "selflog",
+      "k": -3,
+      "p": 131,
+      "d": 130,
+      "a": 7,
+      "t": 0,
+      "q": 7,
+      "n": 917,
+      "validated": true
+    },
+    {
+      "track": "odd",
+      "source": "selflog",
+      "k": -3,
+      "p": 293,
+      "d": 292,
+      "a": 11,
+      "t": 0,
+      "q": 11,
+      "n": 3223,
+      "validated": true
+    },
+    {
+      "track": "odd",
+      "source": "selflog",
+      "k": -3,
+      "p": 1187,
+      "d": 1186,
+      "a": 53,
+      "t": 0,
+      "q": 53,
+      "n": 62911,
+      "validated": true
+    },
+    {
+      "track": "odd",
+      "source": "selflog",
+      "k": -3,
+      "p": 3919,
+      "d": 1959,
+      "a": 101,
+      "t": 0,
+      "q": 101,
+      "n": 395819,
+      "validated": true
+    },
+    {
+      "track": "odd",
+      "source": "selflog",
+      "k": -3,
+      "p": 5531,
+      "d": 790,
+      "a": 59,
+      "t": 0,
+      "q": 59,
+      "n": 326329,
+      "validated": true
+    },
+    {
+      "track": "odd",
+      "source": "band",
+      "k": -7,
+      "p": 3,
+      "d": 2,
+      "a": 1,
+      "t": 2,
+      "q": 5,
+      "n": 15,
+      "validated": true
+    },
+    {
+      "track": "odd",
+      "source": "selflog",
+      "k": -7,
+      "p": 5,
+      "d": 4,
+      "a": 3,
+      "t": 0,
+      "q": 3,
+      "n": 15,
+      "validated": true
+    }
+  ],
+  "summary": {
+    "total_hit_records": 39,
+    "selflog": 16,
+    "band": 23,
+    "failed": 0
+  }
+}

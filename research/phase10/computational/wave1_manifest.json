@@ -1,0 +1,110 @@
+[
+  {
+    "task_id": "w1_progF_phase9_audit",
+    "role": "Phase 9 Auditor",
+    "programme": "Programme F",
+    "model": "opencode/tinsel-alpha-free",
+    "out_path": "research/phase10/agent_outputs/wave1/w1_progF_phase9_audit.md",
+    "timeout": 420,
+    "prompt": "You are the Phase 9 Auditor (Programme F) for ProofGen Erdos Problem 479. Inspect the actual Lean 4 source files: ProofGen/Erdos479/Statement.lean, ProofGen/Erdos479/Phase6LiftingDichotomy.lean, ProofGen/Erdos479/Phase8SeedAndObstructions.lean, ProofGen/Erdos479/Phase9ReciprocalOrders.lean, ProofGen/Erdos479/Phase9PrimePairConstruction.lean, ProofGen/Erdos479/Phase9DirectSeed.lean, ProofGen/Erdos479/Phase9TransferExtensions.lean, and ProofGen/Erdos479/Phase9Obstructions.lean. Audit infinite_A_iff_unbounded_outsideOrderIndex, anchored_reciprocal_two_implies_infinite, admissibleFourPrimes_infinite, admissibleFourPrimes_infinite_iff, four_pow_sub_dvd_iff_discreteLog, reciprocalFourPrimeSupply_iff_reciprocalTwoHypothesis, reciprocalFourPrimeSupply_implies_infinite, prime_le_two_pow_orderOf_four_add_one, and preseed_cofactor_residue_pinning. Check exact signatures, hidden hypotheses, casts, coercions, domain restrictions, vacuity, or circularity. Return your report with: (1) Precise research question, (2) Definitions and assumptions used, (3) Complete mathematical audit / findings, (4) Counterexamples and edge cases examined, (5) Sources consulted (exact file paths and line numbers), (6) Lean declarations inspected, (7) Remaining gaps, (8) Candid confidence assessment."
+  },
+  {
+    "task_id": "w1_progA_prime_supply_1",
+    "role": "Prime-Supply Analyst 1",
+    "programme": "Programme A",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "research/phase10/agent_outputs/wave1/w1_progA_prime_supply_1.md",
+    "timeout": 420,
+    "prompt": "You are Prime-Supply Analyst 1 (Programme A) for Erdos Problem 479 on K_remaining = Z \\ ({0,-1,1} U {+-2^i : i>=1}). Inspect ProofGen/Erdos479/Phase9ReciprocalOrders.lean and Phase9PrimePairConstruction.lean. For fixed even k in K_remaining (e.g., k=6,10,12) and p in P_k (odd prime, p nmid k, ord_p(k)=ord_p(4)=d_p, 4^{a_p} == k mod p), investigate: (1) distribution of prime factors q | 4^p - k across residue classes mod d_p, (2) constraints imposed by ord_q(4), (3) whether choosing p and q simultaneously or selecting q from a controlled factor of 4^p - k can force q == a_p (mod d_p) and p | 4^q - k. Produce a precise theorem candidate or prove the exact obstruction. Return all 8 required sections: (1) Precise research question, (2) Definitions and assumptions used, (3) Complete mathematical argument or explicit failed attempt, (4) Counterexamples and edge cases examined, (5) Sources consulted, (6) Lean declarations or computational artifacts proposed, (7) Remaining gaps, (8) Candid confidence assessment."
+  },
+  {
+    "task_id": "w1_progA_prime_supply_2",
+    "role": "Prime-Supply Analyst 2",
+    "programme": "Programme A",
+    "model": "opencode/tinsel-alpha-free",
+    "out_path": "research/phase10/agent_outputs/wave1/w1_progA_prime_supply_2.md",
+    "timeout": 420,
+    "prompt": "You are Prime-Supply Analyst 2 (Programme A) for Erdos Problem 479. Inspect ProofGen/Erdos479/Phase9ReciprocalOrders.lean and Phase9PrimePairConstruction.lean. Investigate discrete logarithms of k in <4> mod p, whether a stronger prime-pair relation can replace q == a_p (mod d_p), whether a composite reciprocal partner M can replace q (e.g. p | 4^M - k and M | 4^p - k with 2*p*M in A(k)) without losing infinitude, and whether p <= 2^{ord_p(4)} + 1 creates an obstruction or a usable sieve constraint. Produce a precise theorem candidate or prove the obstruction. Return all 8 required sections: (1) Precise research question, (2) Definitions and assumptions used, (3) Complete mathematical argument or explicit failed attempt, (4) Counterexamples and edge cases examined, (5) Sources consulted, (6) Lean declarations or computational artifacts proposed, (7) Remaining gaps, (8) Candid confidence assessment."
+  },
+  {
+    "task_id": "w1_progA_analytic_nt",
+    "role": "Analytic Number Theory Researcher",
+    "programme": "Programme A",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "research/phase10/agent_outputs/wave1/w1_progA_analytic_nt.md",
+    "timeout": 420,
+    "prompt": "You are the Analytic Number Theory Researcher (Programme A) for Erdos Problem 479. Investigate whether sieve methods, character sums, Bombieri-Vinogradov, Chebotarev density, or multiplicative-order distribution results can prove unconditionally for some fixed k in K_remaining that infinitely many primes p admit a prime divisor q | 4^p - k with q == a_p (mod d_p) (or a genuinely sufficient replacement). Do NOT invoke any theorem whose hypotheses are unsatisfied (e.g., GRH, Artin's conjecture, Bateman-Horn). Explicitly check applicability of every analytic tool. Return all 8 required sections: (1) Precise research question, (2) Definitions and assumptions used, (3) Complete mathematical argument or explicit failed attempt, (4) Counterexamples and edge cases examined, (5) Sources consulted, (6) Lean declarations or computational artifacts proposed, (7) Remaining gaps, (8) Candid confidence assessment."
+  },
+  {
+    "task_id": "w1_progA_algebraic_nt",
+    "role": "Algebraic Number Theory Researcher",
+    "programme": "Programme A",
+    "model": "opencode/tinsel-alpha-free",
+    "out_path": "research/phase10/agent_outputs/wave1/w1_progA_algebraic_nt.md",
+    "timeout": 420,
+    "prompt": "You are the Algebraic Number Theory Researcher (Programme A) for Erdos Problem 479. Inspect ProofGen/Erdos479/Phase9Obstructions.lean (especially poly_four_mul_pow_four_factorizations and quartic_reducible_324_counterexample). Investigate whether cyclotomic decompositions, Aurifeuillean/algebraic factorizations, or number-field / Frobenius / Chebotarev constructions for 4^p - k or 2^n - k can force reciprocal divisibility or an infinite family in A(k) for some k in K_remaining. Return all 8 required sections: (1) Precise research question, (2) Definitions and assumptions used, (3) Complete mathematical argument or explicit failed attempt, (4) Counterexamples and edge cases examined, (5) Sources consulted, (6) Lean declarations or computational artifacts proposed, (7) Remaining gaps, (8) Candid confidence assessment."
+  },
+  {
+    "task_id": "w1_progB_direct_even",
+    "role": "Direct-Seed Researcher (Even k)",
+    "programme": "Programme B",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "research/phase10/agent_outputs/wave1/w1_progB_direct_even.md",
+    "timeout": 420,
+    "prompt": "You are the Direct-Seed Researcher for even parameters (Programme B) on Erdos Problem 479. Inspect ProofGen/Erdos479/Phase9DirectSeed.lean and Phase6LiftingDichotomy.lean. Search for a direct unconditional proof that A(k0) is infinite for at least one fixed even k0 in K_remaining (prioritize k0 = 6, 10, 12, or any even k0 in K_remaining where order/transfer structure helps), WITHOUT relying on reciprocal prime pairs. Use Phase 6's outsideOrderIndex X(n) as diagnostic (any infinite family must have unbounded X(n)). Investigate CRT exponent constructions, prime-adjoining, algebraic identities, and recursive constructions. Return all 8 required sections: (1) Precise research question, (2) Definitions and assumptions used, (3) Complete mathematical argument or explicit failed attempt, (4) Counterexamples and edge cases examined, (5) Sources consulted, (6) Lean declarations or computational artifacts proposed, (7) Remaining gaps, (8) Candid confidence assessment."
+  },
+  {
+    "task_id": "w1_progB_direct_odd",
+    "role": "Direct-Seed Researcher (Odd k)",
+    "programme": "Programme B",
+    "model": "opencode/tinsel-alpha-free",
+    "out_path": "research/phase10/agent_outputs/wave1/w1_progB_direct_odd.md",
+    "timeout": 420,
+    "prompt": "You are the Direct-Seed Researcher for odd parameters (Programme B) on Erdos Problem 479. Inspect ProofGen/Erdos479/Phase9DirectSeed.lean and Phase9TransferExtensions.lean. Search for a direct unconditional proof that A(k0) is infinite for at least one fixed odd k0 in K_remaining (e.g., k0 in {3, 5, 9, 21, 27, -3, -29} or another odd k0 in K_remaining). Use Phase 6's outsideOrderIndex X(n) as diagnostic. Investigate prime-power solutions, controlled composite solutions, CRT constructions, algebraic identities, and recursive steps. Return all 8 required sections: (1) Precise research question, (2) Definitions and assumptions used, (3) Complete mathematical argument or explicit failed attempt, (4) Counterexamples and edge cases examined, (5) Sources consulted, (6) Lean declarations or computational artifacts proposed, (7) Remaining gaps, (8) Candid confidence assessment."
+  },
+  {
+    "task_id": "w1_progC_reciprocal_net",
+    "role": "Reciprocal-Network Researcher",
+    "programme": "Programme C",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "research/phase10/agent_outputs/wave1/w1_progC_reciprocal_net.md",
+    "timeout": 420,
+    "prompt": "You are the Reciprocal-Network Researcher (Programme C) for Erdos Problem 479. Inspect ProofGen/Erdos479/Phase9ReciprocalOrders.lean and Phase8SeedAndObstructions.lean. Generalize the anchored 2-prime reciprocal construction to: (1) directed cycles p_1,...,p_r (r >= 3) with p_i | 4^{p_{i+1}} - k (or 2^{c * prod_{j!=i} p_j} == k mod p_i), (2) directed graphs with a distinguished 2^c anchor, (3) composite exponent multipliers and unequal exponents, (4) weaker order-divisibility conditions than reciprocal prime pairs that still force 2^c * prod p_i in A(k) and unbounded outsideOrderIndex. Prove every proposed construction from explicit hypotheses and check for counterexamples. Return all 8 required sections: (1) Precise research question, (2) Definitions and assumptions used, (3) Complete mathematical argument or explicit failed attempt, (4) Counterexamples and edge cases examined, (5) Sources consulted, (6) Lean declarations or computational artifacts proposed, (7) Remaining gaps, (8) Candid confidence assessment."
+  },
+  {
+    "task_id": "w1_progD_structural",
+    "role": "Structural Theorem Researcher",
+    "programme": "Programme D",
+    "model": "opencode/tinsel-alpha-free",
+    "out_path": "research/phase10/agent_outputs/wave1/w1_progD_structural.md",
+    "timeout": 420,
+    "prompt": "You are the Structural Theorem Researcher (Programme D) for Erdos Problem 479. Inspect ProofGen/Erdos479/Phase6LiftingDichotomy.lean, Phase8SeedAndObstructions.lean, and Phase9DirectSeed.lean (preseed_cofactor_residue_pinning). Investigate only extensions that genuinely advance infinitude or unbounded X(n): (1) stronger lower bounds on X(n) or restrictions on ord_{n_odd}(k), (2) combining preseed_cofactor_residue_pinning with prime-order growth p <= 2^{ord_p(4)}+1, (3) weakening reciprocal-pair conditions to order-divisibility conditions, (4) eliminating conditional branches in previous reductions. Do NOT generate disconnected helper lemmas. Return all 8 required sections: (1) Precise research question, (2) Definitions and assumptions used, (3) Complete mathematical argument or explicit failed attempt, (4) Counterexamples and edge cases examined, (5) Sources consulted, (6) Lean declarations or computational artifacts proposed, (7) Remaining gaps, (8) Candid confidence assessment."
+  },
+  {
+    "task_id": "w1_progE_indep_crt",
+    "role": "Independent Approach A (Elementary & CRT)",
+    "programme": "Programme E",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "research/phase10/agent_outputs/wave1/w1_progE_indep_crt.md",
+    "timeout": 420,
+    "prompt": "You are Independent Approach A (Elementary & CRT Constructions, Programme E) for Erdos Problem 479. Work INDEPENDENTLY of Phase 9's reciprocal-prime route (do NOT start from ReciprocalTwoPair or P_k). Attempt to prove a concrete theorem toward A(k) infinite for some k in K_remaining = Z \\ ({0,-1,1} U {+-2^i : i>=1}) using elementary number theory, CRT, or congruence constructions on 2^n == k (mod n). If the approach fails, state the exact obstruction and whether it rules out the whole CRT method or only one implementation. Return all 8 required sections: (1) Precise research question, (2) Definitions and assumptions used, (3) Complete mathematical argument or explicit failed attempt, (4) Counterexamples and edge cases examined, (5) Sources consulted, (6) Lean declarations or computational artifacts proposed, (7) Remaining gaps, (8) Candid confidence assessment."
+  },
+  {
+    "task_id": "w1_progE_indep_group",
+    "role": "Independent Approach B (Group-Theoretic & Algebraic)",
+    "programme": "Programme E",
+    "model": "opencode/tinsel-alpha-free",
+    "out_path": "research/phase10/agent_outputs/wave1/w1_progE_indep_group.md",
+    "timeout": 420,
+    "prompt": "You are Independent Approach B (Group-Theoretic & Algebraic Constructions, Programme E) for Erdos Problem 479. Work INDEPENDENTLY of Phase 9's reciprocal-prime route. Attempt to prove a concrete theorem toward A(k) infinite for some k in K_remaining using finite group theory, multiplicative orders, or algebraic identities (e.g., polynomial/cyclotomic/norm identities). Note Phase 9's k=324 quartic counterexample and pure_congruence_obstruction_zmod_units. If blocked, state the exact obstruction. Return all 8 required sections: (1) Precise research question, (2) Definitions and assumptions used, (3) Complete mathematical argument or explicit failed attempt, (4) Counterexamples and edge cases examined, (5) Sources consulted, (6) Lean declarations or computational artifacts proposed, (7) Remaining gaps, (8) Candid confidence assessment."
+  },
+  {
+    "task_id": "w1_progE_indep_dyn",
+    "role": "Independent Approach C (Dynamical & Exponential Congruences)",
+    "programme": "Programme E",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "research/phase10/agent_outputs/wave1/w1_progE_indep_dyn.md",
+    "timeout": 420,
+    "prompt": "You are Independent Approach C (Dynamical, Recurrence & Exponential Congruences, Programme E) for Erdos Problem 479. Work INDEPENDENTLY of Phase 9's reciprocal-prime route. Attempt to prove a concrete theorem toward A(k) infinite for some k in K_remaining using dynamical/recurrence sequences, p-adic valuations, or exponential congruence bounds (note Phase 9's k=-6 T_k refutation at 1030). If blocked, state the exact obstruction. Return all 8 required sections: (1) Precise research question, (2) Definitions and assumptions used, (3) Complete mathematical argument or explicit failed attempt, (4) Counterexamples and edge cases examined, (5) Sources consulted, (6) Lean declarations or computational artifacts proposed, (7) Remaining gaps, (8) Candid confidence assessment."
+  }
+]

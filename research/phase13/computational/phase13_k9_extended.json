@@ -1,0 +1,48 @@
+{
+  "bound": 300000,
+  "k": 9,
+  "track": "odd/base-2",
+  "stats": [
+    {
+      "track": "odd",
+      "k": 9,
+      "base": 2,
+      "p_considered": 25995,
+      "a_exists": 19114,
+      "admissible": 5807,
+      "selflog_hits": 2,
+      "band_hits": 0,
+      "t_distribution": {}
+    }
+  ],
+  "hits": [
+    {
+      "track": "odd",
+      "source": "selflog",
+      "k": 9,
+      "p": 70663,
+      "d": 35331,
+      "a": 239,
+      "t": 0,
+      "q": 239,
+      "n": 16888457,
+      "validated": true
+    },
+    {
+      "track": "odd",
+      "source": "selflog",
+      "k": 9,
+      "p": 131063,
+      "d": 65531,
+      "a": 17,
+      "t": 0,
+      "q": 17,
+      "n": 2228071,
+      "validated": true
+    }
+  ],
+  "summary": {
+    "hits": 2,
+    "failed": 0
+  }
+}

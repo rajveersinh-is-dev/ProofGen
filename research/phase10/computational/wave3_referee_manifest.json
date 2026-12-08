@@ -1,0 +1,11 @@
+[
+  {
+    "task_id": "w3_final_referee",
+    "role": "Final Formalization & Integrity Referee",
+    "programme": "Programme F",
+    "model": "opencode/tinsel-alpha-free",
+    "out_path": "research/phase10/agent_outputs/wave3/w3_final_referee.md",
+    "timeout": 420,
+    "prompt": "You are the Final Formalization & Integrity Referee (Cycle 3, Programme F) for ProofGen Erdos Problem 479. Inspect the actual Lean source files: ProofGen/Erdos479/Phase10ReciprocalNetworks.lean, ProofGen/Erdos479/Phase10StructuralAndObstructions.lean, ProofGen/Erdos479/Statement.lean, ProofGen/Erdos479/Main.lean, and research/phase10/computational/axiom_audit_phase10.txt. Verify: (1) exact theorem types and hypotheses of all 18 new Phase 10 public theorems (no vacuity, no circularity, no hidden assumptions in CompositeSharp or ReciprocalCompositeSupply, no weakened Erdős 479 statement), (2) all Wave 2 referee repairs were incorporated (c=1 in neutral_rest_cycle_mem_A_iff, prime quantifier in odd_squarefree_cross_criterion, k != 0 and k != 4^a in Lemma U, max prime power vs r^e in CompositeSharp), (3) axiom audit has zero sorryAx/custom axioms, only standard [propext, Classical.choice, Quot.sound]. Return a crisp final referee verdict (PASS / CONDITIONAL / FAIL) with all 8 required sections."
+  }
+]

@@ -356,3 +356,134 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.self_mul_two_pow_add_one_mem_A_finite
 #print axioms ProofGen.Erdos479.poly_four_mul_pow_four_factorizations
 #print axioms ProofGen.Erdos479.quartic_reducible_324_counterexample
+-- Independent Programme E: group-theoretic obstructions
+#print axioms ProofGen.Erdos479.pow_prime_pow_eq_of_pow_sub_one_eq_one
+#print axioms ProofGen.Erdos479.zmod_two_pow_prime_pow_stable
+#print axioms ProofGen.Erdos479.zmod_two_pow_prime_pow_eq_two
+#print axioms ProofGen.Erdos479.finite_prime_pow_mem_A_of_not_novak
+#print axioms ProofGen.Erdos479.zmod_mersenne_pow_eq_two
+#print axioms ProofGen.Erdos479.finite_mersenne_prime_mem_A_of_ne_two
+#print axioms ProofGen.Erdos479.mersenne_prime_mem_A_two
+#print axioms ProofGen.Erdos479.squarefree_anchored_network_mem_A_iff
+#print axioms ProofGen.Erdos479.neutral_rest_cycle_mem_A_iff
+#print axioms ProofGen.Erdos479.two_mul_prime_mul_composite_mem_A_iff
+#print axioms ProofGen.Erdos479.reciprocalCompositeSupply_implies_infinite
+#print axioms ProofGen.Erdos479.reciprocalFourPrimeSupply_implies_composite
+#print axioms ProofGen.Erdos479.k_neg_six_three_cycle_not_mem_A
+#print axioms ProofGen.Erdos479.k_neg_eight_non_cyclic_mem_A
+#print axioms ProofGen.Erdos479.k_four_c2_unweighted_cycle_counterexample
+#print axioms ProofGen.Erdos479.naive_composite_counterexample_ten
+#print axioms ProofGen.Erdos479.composite_only_two_witness
+#print axioms ProofGen.Erdos479.orderOf_two_pow_mod_oddPart_eq_outsideOrderIndex
+#print axioms ProofGen.Erdos479.preseed_adjoin_prime_iff
+#print axioms ProofGen.Erdos479.mem_A_le_abs_mul_pow_outsideOrderIndex
+#print axioms ProofGen.Erdos479.admissibleFourPrimes_discreteLog_endpoint_finite
+#print axioms ProofGen.Erdos479.exists_admissible_gt_and_log_far
+#print axioms ProofGen.Erdos479.odd_squarefree_cross_criterion
+#print axioms ProofGen.Erdos479.k_125_witnesses
+#print axioms ProofGen.Erdos479.k_neg_six_new_pair_witness
+#print axioms ProofGen.Erdos479.k_14_new_pair_witness
+-- Phase 11: self-log reciprocal pairs and divisor spectrum
+#print axioms ProofGen.Erdos479.selfLog_two_mul_mem_A
+#print axioms ProofGen.Erdos479.selfLog_mem_A
+#print axioms ProofGen.Erdos479.prime_dvd_four_pow_sub_mem_admissibleFourPrimes
+#print axioms ProofGen.Erdos479.selfLogSupply_implies_infinite
+#print axioms ProofGen.Erdos479.composite_spectrum_mem_A
+#print axioms ProofGen.Erdos479.selfLog_witness_neg_thirty
+#print axioms ProofGen.Erdos479.selfLog_witness_thirty_six
+#print axioms ProofGen.Erdos479.selfLog_witness_neg_seven
+#print axioms ProofGen.Erdos479.selfLog_witness_seven
+#print axioms ProofGen.Erdos479.mem_A_prime_mul_of_prime_dvd_two_pow_sub
+#print axioms ProofGen.Erdos479.infinite_pow_of_infinite_prime_dvd_two_pow_sub
+#print axioms ProofGen.Erdos479.powerTransfer_witness
+-- Phase 12: supply dictionary and recursive frontier
+#print axioms ProofGen.Erdos479.orderOf_four_dvd_half
+#print axioms ProofGen.Erdos479.four_pow_sub_dvd_iff_modEq_discreteLog
+#print axioms ProofGen.Erdos479.gcd_pow_discreteLog_orderOf
+#print axioms ProofGen.Erdos479.prime_dvd_four_pow_sub_dichotomy
+#print axioms ProofGen.Erdos479.selfLogSupplyOdd_implies_infinite
+-- Phase 13: factorized targets
+#print axioms ProofGen.Erdos479.compositeSharp_of_squarefree_carmichael
+#print axioms ProofGen.Erdos479.carmichael_divisor_mem_A
+#print axioms ProofGen.Erdos479.three_mul_mem_A_125_of_mem_A_five
+#print axioms ProofGen.Erdos479.A_125_infinite_of_A_five_infinite
+#print axioms ProofGen.Erdos479.eq_zero_of_infinite_prime_dvd
+#print axioms ProofGen.Erdos479.eq_two_pow_of_infinite_prime_dvd_sub
+#print axioms ProofGen.Erdos479.not_isSquare_two_of_mod_eight
+#print axioms ProofGen.Erdos479.even_of_two_pow_eq_sq_of_not_isSquare
+#print axioms ProofGen.Erdos479.not_selfLog_of_mod_eight
+#print axioms ProofGen.Erdos479.mod_three_eq_one_of_prime_dvd_four_pow_add_three
+#print axioms ProofGen.Erdos479.mod_five_eq_one_or_four_of_prime_dvd_four_pow_sub_five
+#print axioms ProofGen.Erdos479.prime_dvd_two_pow_sub_or_add_of_dvd_four_pow_sub_sq
+#print axioms ProofGen.Erdos479.networkSupply_implies_infinite
+#print axioms ProofGen.Erdos479.networkSupply_implies_solutionSet_infinite
+#print axioms ProofGen.Erdos479.trackF_composite_mem_A
+-- Phase 14: coherent pools and signed-pair obstructions
+#print axioms ProofGen.Erdos479.coherent_pool_mem_A
+#print axioms ProofGen.Erdos479.finite_pool_of_ne_two_pow
+#print axioms ProofGen.Erdos479.dvd_c_mul_c_sub_one_of_mem_sq
+#print axioms ProofGen.Erdos479.dvd_c_mul_c_add_one_of_mem_sq
+-- Phase 15: odd-track supply dictionary
+#print axioms ProofGen.Erdos479.two_discreteLog_unique
+#print axioms ProofGen.Erdos479.two_pow_sub_dvd_iff_modEq_discreteLog
+#print axioms ProofGen.Erdos479.gcd_two_discreteLog_orderOf
+#print axioms ProofGen.Erdos479.mem_admissibleTwoPrimes_of_pair
+#print axioms ProofGen.Erdos479.reciprocalTwoPrimeSupply_implies_trackF
+#print axioms ProofGen.Erdos479.reciprocalTwoPrimeSupply_iff_trackF
+#print axioms ProofGen.Erdos479.reciprocalTwoPrimeSupply_implies_infinite
+#print axioms ProofGen.Erdos479.reciprocalTwoPrimeSupply_implies_solutionSet_infinite
+#print axioms ProofGen.Erdos479.nested_order_adjoin_mem_A
+#print axioms ProofGen.Erdos479.nested_two_pow_order_adjoin_mem_A
+#print axioms ProofGen.Erdos479.orderOf_two_eq_two_pow_succ_of_dvd_fermat
+#print axioms ProofGen.Erdos479.hdPrimeHalf_reciprocalFourPrimeSupply_of_perPrimeBound
+#print axioms ProofGen.Erdos479.mainTermFour_sub_errFour_le
+#print axioms ProofGen.Erdos479.hdPerPrimeBound_all
+#print axioms ProofGen.Erdos479.hdPrimeHalf_reciprocalFourPrimeSupply
+#print axioms ProofGen.Erdos479.hdPrimeHalf_solutionSet_infinite
+#print axioms ProofGen.Erdos479.eventually_errSumFour_le_half_of_isLittleO
+#print axioms ProofGen.Erdos479.invTotientFour_le_mainTermFour
+#print axioms ProofGen.Erdos479.sumInvTotientFour_le_mainFour_add_prefix
+#print axioms ProofGen.Erdos479.tendsto_mainFour_of_eventually_omegaFour_pos_of_tendsto_sumInvTotient
+#print axioms ProofGen.Erdos479.invTotientTwo_le_mainTermTwo
+#print axioms ProofGen.Erdos479.sumInvTotientTwo_le_mainTwo_add_prefix
+#print axioms ProofGen.Erdos479.tendsto_mainTwo_of_eventually_omegaTwo_pos_of_tendsto_sumInvTotient
+#print axioms ProofGen.Erdos479.not_dvd_ordFour_of_gt
+#print axioms ProofGen.Erdos479.omegaFour_eq_zero_iff_smooth
+#print axioms ProofGen.Erdos479.mainTermFour_le_errFour_of_nuFour_eq_zero
+#print axioms ProofGen.Erdos479.bounded_mainFour_of_bounded_hits
+#print axioms ProofGen.Erdos479.not_dvd_ordTwo_of_gt
+#print axioms ProofGen.Erdos479.omegaTwo_eq_zero_iff_smooth
+#print axioms ProofGen.Erdos479.mainTermTwo_le_errTwo_of_nuTwo_eq_zero
+#print axioms ProofGen.Erdos479.bounded_mainTwo_of_bounded_hits
+-- Phase 16: base-2 admissible infinitude
+#print axioms ProofGen.Erdos479.admissibleTwoPrimes_infinite
+#print axioms ProofGen.Erdos479.admissibleTwoPrimes_infinite_iff
+#print axioms ProofGen.Erdos479.exists_discreteLog_two_of_orderOf_dvd
+#print axioms ProofGen.Erdos479.mainTermTwo_sub_errTwo_le
+#print axioms ProofGen.Erdos479.hdPrimeHalfTwo_reciprocalTwoPrimeSupply
+#print axioms ProofGen.Erdos479.hdPrimeHalfTwo_solutionSet_infinite
+
+-- Phase 19: conditional ABC route to eventual non-smoothness
+#print axioms ProofGen.Erdos479.radical_four_pow
+#print axioms ProofGen.Erdos479.radical_le_primorial_of_smooth
+#print axioms ProofGen.Erdos479.exists_primorial_le_exp
+#print axioms ProofGen.Erdos479.omegaFour_pos_eventually_of_abcPow10
+
+-- Phase 20: rpow bridge, base-2 obstruction, reciprocal reduction
+#print axioms ProofGen.Erdos479.abcConjecture_imp_abcPow10
+#print axioms ProofGen.Erdos479.omegaFour_pos_eventually_of_abcConjecture
+#print axioms ProofGen.Erdos479.ten_log_two_lt
+#print axioms ProofGen.Erdos479.not_exists_primorial_le_exp_of_lt_one
+#print axioms ProofGen.Erdos479.no_primorial_constant_for_base_two
+#print axioms ProofGen.Erdos479.inv_le_invTotientFour
+#print axioms ProofGen.Erdos479.sumInvPrimeFour_le_sumInvTotientFour
+#print axioms ProofGen.Erdos479.tendsto_sumInvTotientFour_of_tendsto_sumInvPrimeFour
+#print axioms ProofGen.Erdos479.inv_le_invTotientTwo
+#print axioms ProofGen.Erdos479.sumInvPrimeTwo_le_sumInvTotientTwo
+#print axioms ProofGen.Erdos479.tendsto_sumInvTotientTwo_of_tendsto_sumInvPrimeTwo
+#print axioms ProofGen.Erdos479.tendsto_mainFour_of_abcConjecture_of_tendsto_sumInvPrimeFour
+
+-- Phase 21: error-clause barrier and complete conditional chains
+#print axioms ProofGen.Erdos479.errFour_le_totient_mul_mainTermFour
+#print axioms ProofGen.Erdos479.solutionSet_infinite_of_abcConjecture_of_tendsto_sumInvPrimeFour_of_isLittleO_errFour
+#print axioms ProofGen.Erdos479.solutionSet_infinite_of_eventually_omegaTwo_pos_of_tendsto_sumInvPrimeTwo_of_isLittleO_errTwo

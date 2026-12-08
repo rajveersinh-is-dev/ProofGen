@@ -1,0 +1,411 @@
+{
+ "parameters": {
+  "special_ks": [
+   1,
+   -1,
+   2,
+   -2,
+   4,
+   -4,
+   8,
+   -8,
+   16,
+   -16,
+   32,
+   -32
+  ],
+  "special_p_max": 2000,
+  "new_k": 3,
+  "new_k_p_max": 50000,
+  "deterministic": "standard library only, no randomness"
+ },
+ "part_a_phase18_reparse": {
+  "source": "C:\\Users\\davea\\OneDrive\\Desktop\\ProofGen\\research\\phase18\\computational\\phase18_smoothness_two.json",
+  "per_k": {
+   "-3": {
+    "admissible_count": 11706,
+    "smooth_count": 0,
+    "smooth_ps": [],
+    "max_p": 499979
+   },
+   "5": {
+    "admissible_count": 11300,
+    "smooth_count": 1,
+    "smooth_ps": [
+     3
+    ],
+    "max_p": 499973
+   },
+   "9": {
+    "admissible_count": 9285,
+    "smooth_count": 0,
+    "smooth_ps": [],
+    "max_p": 499943
+   },
+   "27": {
+    "admissible_count": 10310,
+    "smooth_count": 1,
+    "smooth_ps": [
+     5
+    ],
+    "max_p": 499943
+   },
+   "-7": {
+    "admissible_count": 11246,
+    "smooth_count": 0,
+    "smooth_ps": [],
+    "max_p": 499973
+   },
+   "11": {
+    "admissible_count": 11074,
+    "smooth_count": 1,
+    "smooth_ps": [
+     3
+    ],
+    "max_p": 499957
+   },
+   "21": {
+    "admissible_count": 11128,
+    "smooth_count": 0,
+    "smooth_ps": [],
+    "max_p": 499979
+   },
+   "125": {
+    "admissible_count": 9416,
+    "smooth_count": 0,
+    "smooth_ps": [],
+    "max_p": 499973
+   }
+  },
+  "total_admissible_records": 85465,
+  "total_smooth": 3,
+  "smooth_cases": [
+   {
+    "k": 5,
+    "p": 3,
+    "abs_2powp_minus_k": 3,
+    "abs_equals_p": true,
+    "p_dvd_k_minus_2": true,
+    "stripped_factors": {
+     "3": 1
+    }
+   },
+   {
+    "k": 27,
+    "p": 5,
+    "abs_2powp_minus_k": 5,
+    "abs_equals_p": true,
+    "p_dvd_k_minus_2": true,
+    "stripped_factors": {
+     "5": 1
+    }
+   },
+   {
+    "k": 11,
+    "p": 3,
+    "abs_2powp_minus_k": 3,
+    "abs_equals_p": true,
+    "p_dvd_k_minus_2": true,
+    "stripped_factors": {
+     "3": 1
+    }
+   }
+  ],
+  "inconsistencies": 0,
+  "verified": true
+ },
+ "part_b_special_k_scan": {
+  "1": {
+   "p_max": 2000,
+   "smooth_ps": [],
+   "zero_ps_N_eq_0_excluded": [],
+   "smooth_factorizations_of_abs_value": {}
+  },
+  "-1": {
+   "p_max": 2000,
+   "smooth_ps": [
+    3
+   ],
+   "zero_ps_N_eq_0_excluded": [],
+   "smooth_factorizations_of_abs_value": {
+    "3": {
+     "3": 2
+    }
+   }
+  },
+  "2": {
+   "p_max": 2000,
+   "smooth_ps": [
+    2,
+    3,
+    5,
+    7,
+    13
+   ],
+   "zero_ps_N_eq_0_excluded": [],
+   "smooth_factorizations_of_abs_value": {
+    "2": {
+     "2": 1
+    },
+    "3": {
+     "2": 1,
+     "3": 1
+    },
+    "5": {
+     "2": 1,
+     "3": 1,
+     "5": 1
+    },
+    "7": {
+     "2": 1,
+     "3": 2,
+     "7": 1
+    },
+    "13": {
+     "2": 1,
+     "3": 2,
+     "5": 1,
+     "7": 1,
+     "13": 1
+    }
+   }
+  },
+  "-2": {
+   "p_max": 2000,
+   "smooth_ps": [],
+   "zero_ps_N_eq_0_excluded": [],
+   "smooth_factorizations_of_abs_value": {}
+  },
+  "4": {
+   "p_max": 2000,
+   "smooth_ps": [
+    3
+   ],
+   "zero_ps_N_eq_0_excluded": [
+    2
+   ],
+   "smooth_factorizations_of_abs_value": {
+    "3": {
+     "2": 2
+    }
+   }
+  },
+  "-4": {
+   "p_max": 2000,
+   "smooth_ps": [
+    2,
+    3,
+    5
+   ],
+   "zero_ps_N_eq_0_excluded": [],
+   "smooth_factorizations_of_abs_value": {
+    "2": {
+     "2": 3
+    },
+    "3": {
+     "2": 2,
+     "3": 1
+    },
+    "5": {
+     "2": 2,
+     "3": 2
+    }
+   }
+  },
+  "8": {
+   "p_max": 2000,
+   "smooth_ps": [
+    2,
+    5,
+    7
+   ],
+   "zero_ps_N_eq_0_excluded": [
+    3
+   ],
+   "smooth_factorizations_of_abs_value": {
+    "2": {
+     "2": 2
+    },
+    "5": {
+     "2": 3,
+     "3": 1
+    },
+    "7": {
+     "2": 3,
+     "3": 1,
+     "5": 1
+    }
+   }
+  },
+  "-8": {
+   "p_max": 2000,
+   "smooth_ps": [
+    3,
+    5
+   ],
+   "zero_ps_N_eq_0_excluded": [],
+   "smooth_factorizations_of_abs_value": {
+    "3": {
+     "2": 4
+    },
+    "5": {
+     "2": 3,
+     "5": 1
+    }
+   }
+  },
+  "16": {
+   "p_max": 2000,
+   "smooth_ps": [
+    3,
+    5,
+    7
+   ],
+   "zero_ps_N_eq_0_excluded": [],
+   "smooth_factorizations_of_abs_value": {
+    "3": {
+     "2": 3
+    },
+    "5": {
+     "2": 4
+    },
+    "7": {
+     "2": 4,
+     "7": 1
+    }
+   }
+  },
+  "-16": {
+   "p_max": 2000,
+   "smooth_ps": [
+    3,
+    5,
+    7
+   ],
+   "zero_ps_N_eq_0_excluded": [],
+   "smooth_factorizations_of_abs_value": {
+    "3": {
+     "2": 3,
+     "3": 1
+    },
+    "5": {
+     "2": 4,
+     "3": 1
+    },
+    "7": {
+     "2": 4,
+     "3": 2
+    }
+   }
+  },
+  "32": {
+   "p_max": 2000,
+   "smooth_ps": [
+    3,
+    7,
+    11,
+    17
+   ],
+   "zero_ps_N_eq_0_excluded": [
+    5
+   ],
+   "smooth_factorizations_of_abs_value": {
+    "3": {
+     "2": 3,
+     "3": 1
+    },
+    "7": {
+     "2": 5,
+     "3": 1
+    },
+    "11": {
+     "2": 5,
+     "3": 2,
+     "7": 1
+    },
+    "17": {
+     "2": 5,
+     "3": 2,
+     "5": 1,
+     "7": 1,
+     "13": 1
+    }
+   }
+  },
+  "-32": {
+   "p_max": 2000,
+   "smooth_ps": [
+    5,
+    7
+   ],
+   "zero_ps_N_eq_0_excluded": [],
+   "smooth_factorizations_of_abs_value": {
+    "5": {
+     "2": 6
+    },
+    "7": {
+     "2": 5,
+     "5": 1
+    }
+   }
+  }
+ },
+ "part_c_new_k_3_admissible_scan": {
+  "k": 3,
+  "p_max": 50000,
+  "admissible_count": 1441,
+  "admissible_first_last": [
+   5,
+   49991
+  ],
+  "smooth_ps": [],
+  "smooth_factorizations": {}
+ },
+ "part_d_lte_cancellation_v5": {
+  "records": [
+   {
+    "p": 7,
+    "v5_of_2powp_minus_3": 3,
+    "note": "2^7-3 = 125 = 5^3; mu_5 = v_5(2^3-3) = 1, nu_5 = v_5(2^4-1) = 1, t=(7-3)/4=1"
+   },
+   {
+    "E": 1,
+    "modulus_5powE": 5,
+    "ord_of_2": 4,
+    "alpha_discrete_log_of_3": 3,
+    "least_prime_in_class": 3,
+    "v5_at_that_prime_at_least_E": true,
+    "exact_v5": 1
+   },
+   {
+    "E": 2,
+    "modulus_5powE": 25,
+    "ord_of_2": 20,
+    "alpha_discrete_log_of_3": 7,
+    "least_prime_in_class": 7,
+    "v5_at_that_prime_at_least_E": true,
+    "exact_v5": 3
+   },
+   {
+    "E": 3,
+    "modulus_5powE": 125,
+    "ord_of_2": 100,
+    "alpha_discrete_log_of_3": 7,
+    "least_prime_in_class": 7,
+    "v5_at_that_prime_at_least_E": true,
+    "exact_v5": 3
+   },
+   {
+    "E": 4,
+    "modulus_5powE": 625,
+    "ord_of_2": 500,
+    "alpha_discrete_log_of_3": 107,
+    "least_prime_in_class": 107,
+    "v5_at_that_prime_at_least_E": true,
+    "exact_v5": 4
+   }
+  ]
+ },
+ "runtime_seconds": 3.048,
+ "all_checks_passed": true
+}

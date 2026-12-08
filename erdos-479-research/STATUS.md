@@ -1,24 +1,57 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Current Phase Completed**: **Phase 7 (`Operation Unbounded Lift`, branch `erdos-479-phase7`)**.
-- **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phase 7 Outcome: **B. Substantial Partial Progress**).
+- **Latest Phase**: **Phase 20 (`RPow Bridge + Base-2 Obstruction`)** in the working tree (Phases 10–19 are also uncommitted on branch `erdos-479-phase9`).
+- **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–20: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`6,562` jobs**, zero errors, zero `sorry` warnings.
-- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`242` audited theorems** (`193` Phases 1–6 committed + `25` inherited Phase 6 drafts repaired/audited + `24` Phase 7), foundational axioms only (`[propext]`, `[propext, Quot.sound]`, `[propext, Classical.choice, Quot.sound]`).
-- `ProofGen/Erdos479/Statement.lean`: Untouched (`git diff cb7f876 -- ProofGen/Erdos479/Statement.lean` empty).
+- `lake build`: **Exit `0`**, **`8,316` jobs**, zero errors, zero `sorry` warnings.
+- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`463` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 20 Key Formalized Advances
+1. **RPow bridge** (`abcConjecture_imp_abcPow10`, `omegaFour_pos_eventually_of_abcConjecture`): the full abc conjecture (rpow form) implies `AbcPow10`, hence eventual non-smoothness at base 4 — in Lean, from the named conjecture.
+2. **Base-2 obstruction** (`no_primorial_constant_for_base_two`): the primorial+abc route provably cannot port to base 2 (needs `(11/10)c < log 2`, forcing `c < 1`, contradicting PNT). Base 4 is minimal.
+3. **Reciprocal reduction** (`inv_le_invTotientFour/Two`, `tendsto_sumInvTotient*_of_tendsto_sumInvPrime*`): `Σ_{P_k} 1/p = ∞` implies `Σ 1/φ(d_p) = ∞` in both tracks; chained in `tendsto_mainFour_of_abcConjecture_of_tendsto_sumInvPrimeFour`.
+4. **Honest outcome**: no G1–G4 milestone; abc, reciprocal-prime divergence, and the HD′ error clause remain open.
+
+## Phase 19 Key Formalized Advances
+1. **Conditional ABC bridge** (`omegaFour_pos_eventually_of_abcPow10` in `Phase19ABC.lean`): assuming `AbcPow10` (abc at ε = 1/10, integer-power form — a hypothesis, not a theorem), every fixed `k ≠ 0` has `0 < omegaFour k p` for all large admissible `p`.
+2. **PNT primorial bound** (`exists_primorial_le_exp`): eventual `(primorial p : ℝ) ≤ exp((6/5)p)` from `Nat.tendsto_log_primorial_div_atTop`.
+3. **Radical wrappers** (`radical_four_pow`, `radical_le_primorial_of_smooth`) over `UniqueFactorizationMonoid.radical`.
+4. **Honest outcome**: no G1–G4 milestone; `AbcPow10`, reciprocal-totient divergence, and the HD′ error clause remain open. The rpow bridge from full abc is paper-only.
+- `ProofGen/Erdos479/Statement.lean`: Untouched (`0` bytes diff).
 - Forbidden markers: zero code occurrences across `ProofGen/Erdos479/*.lean`.
 
-## Phase 7 Key Formalized Advances
-1. **Tracks A & E** ([Phase7UnboundedLiftAndTrackE.lean](file:///c:/Users/davea/OneDrive/Desktop/ProofGen/ProofGen/Erdos479/Phase7UnboundedLiftAndTrackE.lean)): `legendre_two_mul_k_eq_one_of_odd_dvd_mem_A`, `legendre_two_mul_k_eq_one_of_reciprocal_pair`, `orderOf_k_dvd_outsideOrderIndex`, `carmichael_alignment_mem_A`, `finite_carmichael_alignment_s_one`.
-2. **Track B** ([Phase7PrimePowerGap.lean](file:///c:/Users/davea/OneDrive/Desktop/ProofGen/ProofGen/Erdos479/Phase7PrimePowerGap.lean)): `gap_coprime_six_mem_A`, `gap_four_way_classification`, 3-witness CRT gap progressions (`three_sols_two_sub_five_pow_mod_144`, `three_sols_two_add_five_pow_mod_592`), generalized `c ≡ 5 (mod 6)` quadratic-chain power transfer (`mod_six_eq_five_pow_quad_chain_infinite`, `mod_six_eq_five_pow_three_mul_seven_infinite`), sharp order-based even transfer (`even_order_power_transfer_infinite`), and negative-transfer impossibility (`finite_neg_power_transfer_domain`).
-3. **Tracks C & D** ([Phase7MonomialAndAlignment.lean](file:///c:/Users/davea/OneDrive/Desktop/ProofGen/ProofGen/Erdos479/Phase7MonomialAndAlignment.lean)): `excessEdge_lt_and_dvd_outsideOrderIndex`, `excessChain_pairwise_lt`, `excessChain_length_bound_of_mem_A`, `excessChainBound_outsideOrderIndex_of_mem_A`, `mem_A_neg_two_of_odd_eq_one`, `not_NAPUnbounded_neg_two`, `not_ExpFamSeq_neg_two`, `odd_k_NAPUnbounded_iff_infinite`, `odd_gt_one_exists_lt_aligned`.
+## Phase 17 Key Formalized Advances
+1. **Redundancy lemma** (`not_dvd_ordFour_of_gt`, `not_dvd_ordTwo_of_gt`): for admissible `p`, every `q > p` automatically satisfies `q ∤ d_p`, so the reduced-count filter is redundant on that range.
+2. **Smoothness reformulation** (`omegaFour_eq_zero_iff_smooth`, `omegaTwo_eq_zero_iff_smooth`): `ω(p) = 0` iff `4^p − k` (resp. `2^p − k`) is `p`-smooth. Computationally exactly one smooth admissible case occurs up to `p ≤ 500000` (`k=10, p=3`), and a rigorous lower bound for `Main` grows log-log-like to `X = 10^6`.
+3. **Dichotomy packaging** (`mainTerm*_le_err*_of_nu*_eq_zero`, `bounded_main*_of_bounded_hits`): bounded hits + half-error ⟹ bounded main sum; hence the divergence clause of `HDPrimeHalf` is necessary for unbounded hits under the error clause.
+4. **Computational verdict**: across 72,002 admissible primes (`p ≤ 500000`, seven even `k`), exactly one smooth case occurs (`k=10, p=3`).
+5. **Honest outcome**: no G1–G4 milestone; the supply bottleneck is unchanged.
 
 ## Key Reports
-- [PHASE7_FINAL_REPORT.md](../reports/erdos-479/phase7/PHASE7_FINAL_REPORT.md)
-- [PHASE7_PROGRESS_REPORT.md](../reports/erdos-479/phase7/PHASE7_PROGRESS_REPORT.md)
-- [PHASE7_BASELINE_AUDIT.md](../reports/erdos-479/phase7/PHASE7_BASELINE_AUDIT.md)
-- [PHASE7_VERIFICATION_REPORT.md](../reports/erdos-479/phase7/PHASE7_VERIFICATION_REPORT.md)
-- [PHASE7_OPENCODE_MODEL_UTILIZATION.md](../reports/erdos-479/phase7/PHASE7_OPENCODE_MODEL_UTILIZATION.md)
-- [PHASE7_REFEREE_REVIEWS.md](../reports/erdos-479/phase7/PHASE7_REFEREE_REVIEWS.md)
+- [PHASE20_FINAL_REPORT.md](../research/phase20/PHASE20_FINAL_REPORT.md)
+- [PHASE20_VERIFICATION_REPORT.md](../research/phase20/PHASE20_VERIFICATION_REPORT.md)
+- [PHASE19_FINAL_REPORT.md](../research/phase19/PHASE19_FINAL_REPORT.md)
+- [PHASE19_VERIFICATION_REPORT.md](../research/phase19/PHASE19_VERIFICATION_REPORT.md)
+- [PHASE19_ABC_PROOF.md](../research/phase19/PHASE19_ABC_PROOF.md)
+- [PHASE18_FINAL_REPORT.md](../research/phase18/PHASE18_FINAL_REPORT.md)
+- [PHASE17_BASELINE_AUDIT.md](../research/phase17/PHASE17_BASELINE_AUDIT.md)
+- [PHASE17_RECURSION_LEDGER.md](../research/phase17/PHASE17_RECURSION_LEDGER.md)
+- [PHASE15_BASELINE_AUDIT.md](../research/phase15/PHASE15_BASELINE_AUDIT.md)
+- [PHASE15_RECURSION_LEDGER.md](../research/phase15/PHASE15_RECURSION_LEDGER.md)
+- [PHASE15_HD_BRIDGE_DESIGN.md](../research/phase15/PHASE15_HD_BRIDGE_DESIGN.md)
+- [PHASE14_FINAL_REPORT.md](../research/phase14/PHASE14_FINAL_REPORT.md)
+- [PHASE14_VERIFICATION_REPORT.md](../research/phase14/PHASE14_VERIFICATION_REPORT.md)
+- [PHASE14_COHERENT_POOL.md](../research/phase14/PHASE14_COHERENT_POOL.md)
+- [PHASE14_RECURSION_LEDGER.md](../research/phase14/PHASE14_RECURSION_LEDGER.md)
+- [PHASE11_FINAL_REPORT.md](../research/phase11/PHASE11_FINAL_REPORT.md)
+- [PHASE11_VERIFICATION_REPORT.md](../research/phase11/PHASE11_VERIFICATION_REPORT.md)
+- [PHASE11_SELFLOG_DESCENT.md](../research/phase11/PHASE11_SELFLOG_DESCENT.md)
+- [PHASE11_AVERAGE_SUPPLY.md](../research/phase11/PHASE11_AVERAGE_SUPPLY.md)
+- [PHASE10_FINAL_REPORT.md](../research/phase10/PHASE10_FINAL_REPORT.md)
+- [PHASE10_VERIFICATION_REPORT.md](../research/phase10/PHASE10_VERIFICATION_REPORT.md)
+- [PHASE10_BASELINE_AUDIT.md](../research/phase10/PHASE10_BASELINE_AUDIT.md)
+- [PHASE10_NOVELTY_AUDIT.md](../research/phase10/PHASE10_NOVELTY_AUDIT.md)
+- [PHASE10_REFEREE_REVIEWS.md](../research/phase10/PHASE10_REFEREE_REVIEWS.md)
+- [PHASE10_UNRESOLVED_OBLIGATIONS.md](../research/phase10/PHASE10_UNRESOLVED_OBLIGATIONS.md)

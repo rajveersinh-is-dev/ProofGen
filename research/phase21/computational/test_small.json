@@ -1,0 +1,415 @@
+{
+ "parameters": {
+  "ks": [
+   18
+  ],
+  "xmax": 10000,
+  "trial_limit_Q": 100000,
+  "qcut": 100000,
+  "checkpoints": [
+   1000,
+   10000
+  ],
+  "direct_d_limit": 256,
+  "crosscheck_p_max": 200,
+  "definitions": {
+   "P_k": "odd primes p not dividing k with ord_p(k)=ord_p(4)",
+   "d_p": "ord_p(4)",
+   "a_p": "0<=a<d_p with 4^a==k (mod p)",
+   "B_Q(p)": "prime q<=Q, q>p, q|4^p-k, q not dividing d_p",
+   "omega_Q_nu_Q_main_Q": "truncated counts/main term (see docstring)",
+   "dev_q": "|nu_Q - main_Q| <= err_Q(p) (truncated orthogonality)",
+   "l2lb_q": "sqrt(max(phi*sum_b N_b^2-omega_Q^2,0))/phi <= err_Q(p) (Parseval)",
+   "omega_lb": "omega_Q + 1_{rem>1} <= true omega(p) (Phase 17)",
+   "label": "[COMPUTED lower-bound proxy] for truncated err/main; NOT a rigorous lower bound for the full errFour ratio"
+  }
+ },
+ "run_info": {
+  "runtime_seconds": 0.231,
+  "direct_crosscheck": {
+   "checked_pairs": 8,
+   "mismatch_count": 0
+  },
+  "inconsistencies": 0,
+  "failure_notes_sample": []
+ },
+ "phase17_crosscheck": {
+  "available": false,
+  "skipped": true
+ },
+ "per_k": {
+  "18": {
+   "checkpoints": [
+    {
+     "X": 1000,
+     "adm_count": 35,
+     "S": 1.0269660461677281,
+     "phi_median": 110,
+     "phi_min": 2,
+     "main_q": 0.9669278793238301,
+     "main_lb": 1.4938939254915582,
+     "main_cut_q1e5": 0.9669278793238301,
+     "nu_q_sum": 1,
+     "nu_cut_sum": 1,
+     "dev_q_sum": 1.71692787932383,
+     "dev_over_main_q": 1.775652472162115,
+     "dev_over_main_lb": 1.1492970484894929,
+     "dev_cut_over_main_cut": 1.775652472162115,
+     "l2lb_q_sum": 3.0260731574507482,
+     "l2_over_main_q": 3.1295748340267866,
+     "l2_cut_over_main_cut": 3.1295748340267866,
+     "sum_sqrt_main_lb": 5.507402752556458,
+     "sqrtmainlb_over_main_lb": 3.686608974425192,
+     "sum_n2": 23,
+     "sum_omega_q": 23,
+     "sum_omega_q_sq_over_phi": 1.1127612126571633,
+     "nu_q_distribution": {
+      "0": 34,
+      "1": 1,
+      "2": 0,
+      ">=3": 0
+     },
+     "omega_q_distribution": {
+      "0": 14,
+      "1": 19,
+      "2": 2,
+      "3": 0,
+      ">=4": 0
+     },
+     "max_main_q": 0.5,
+     "max_main_lb": 0.5,
+     "count_main_lb_ge_1": 0,
+     "count_main_lb_ge_half": 1,
+     "count_main_q_ge_1": 0,
+     "rem_gt_1_count": 34,
+     "valuation_capped_count": 0,
+     "rel_class_order_counts": {
+      "order_1_hits": 1,
+      "order_2": 1,
+      "order_3_to_10": 6,
+      "order_gt_10": 15,
+      "total_reduced_hits_with_order": 23
+     },
+     "phi_buckets": [
+      {
+       "phi_range": [
+        1,
+        2
+       ],
+       "count": 1,
+       "S": 0.5,
+       "main_q": 0.5,
+       "main_lb": 0.5,
+       "nu_q": 0,
+       "dev_q": 0.5,
+       "l2lb_q": 0.5,
+       "dev_over_main_q": 1.0,
+       "l2_over_main_q": 1.0
+      },
+      {
+       "phi_range": [
+        3,
+        10
+       ],
+       "count": 1,
+       "S": 0.1,
+       "main_q": 0.1,
+       "main_lb": 0.2,
+       "nu_q": 0,
+       "dev_q": 0.1,
+       "l2lb_q": 0.3,
+       "dev_over_main_q": 1.0,
+       "l2_over_main_q": 2.9999999999999996
+      },
+      {
+       "phi_range": [
+        11,
+        100
+       ],
+       "count": 15,
+       "S": 0.3421536356597332,
+       "main_q": 0.32173696899306653,
+       "main_lb": 0.6638906046527998,
+       "nu_q": 1,
+       "dev_q": 1.0717369689930665,
+       "l2lb_q": 1.6097617931425567,
+       "dev_over_main_q": 3.331096741376222,
+       "l2_over_main_q": 5.003347293848744
+      },
+      {
+       "phi_range": [
+        101,
+        1000
+       ],
+       "count": 18,
+       "S": 0.08481241050799491,
+       "main_q": 0.045190910330763535,
+       "main_lb": 0.13000332083875846,
+       "nu_q": 0,
+       "dev_q": 0.045190910330763535,
+       "l2lb_q": 0.6163113643081917,
+       "dev_over_main_q": 1.0,
+       "l2_over_main_q": 13.637949751338382
+      }
+     ]
+    },
+    {
+     "X": 10000,
+     "adm_count": 242,
+     "S": 1.2766392852934711,
+     "phi_median": 1210,
+     "phi_min": 2,
+     "main_q": 1.0624058829378804,
+     "main_lb": 1.8390451682313516,
+     "main_cut_q1e5": 1.0624058829378804,
+     "nu_q_sum": 1,
+     "nu_cut_sum": 1,
+     "dev_q_sum": 1.8124058829378804,
+     "dev_over_main_q": 1.7059448860787727,
+     "dev_over_main_lb": 0.9855146106503242,
+     "dev_cut_over_main_cut": 1.7059448860787727,
+     "l2lb_q_sum": 4.991332424623269,
+     "l2_over_main_q": 4.698140799842611,
+     "l2_cut_over_main_cut": 4.698140799842611,
+     "sum_sqrt_main_lb": 12.71997660269063,
+     "sqrtmainlb_over_main_lb": 6.916620006089192,
+     "sum_n2": 85,
+     "sum_omega_q": 85,
+     "sum_omega_q_sq_over_phi": 1.2426800184287399,
+     "nu_q_distribution": {
+      "0": 241,
+      "1": 1,
+      "2": 0,
+      ">=3": 0
+     },
+     "omega_q_distribution": {
+      "0": 169,
+      "1": 61,
+      "2": 12,
+      "3": 0,
+      ">=4": 0
+     },
+     "max_main_q": 0.5,
+     "max_main_lb": 0.5,
+     "count_main_lb_ge_1": 0,
+     "count_main_lb_ge_half": 1,
+     "count_main_q_ge_1": 0,
+     "rem_gt_1_count": 241,
+     "valuation_capped_count": 0,
+     "rel_class_order_counts": {
+      "order_1_hits": 1,
+      "order_2": 1,
+      "order_3_to_10": 8,
+      "order_gt_10": 75,
+      "total_reduced_hits_with_order": 85
+     },
+     "phi_buckets": [
+      {
+       "phi_range": [
+        1,
+        2
+       ],
+       "count": 1,
+       "S": 0.5,
+       "main_q": 0.5,
+       "main_lb": 0.5,
+       "nu_q": 0,
+       "dev_q": 0.5,
+       "l2lb_q": 0.5,
+       "dev_over_main_q": 1.0,
+       "l2_over_main_q": 1.0
+      },
+      {
+       "phi_range": [
+        3,
+        10
+       ],
+       "count": 1,
+       "S": 0.1,
+       "main_q": 0.1,
+       "main_lb": 0.2,
+       "nu_q": 0,
+       "dev_q": 0.1,
+       "l2lb_q": 0.3,
+       "dev_over_main_q": 1.0,
+       "l2_over_main_q": 2.9999999999999996
+      },
+      {
+       "phi_range": [
+        11,
+        100
+       ],
+       "count": 17,
+       "S": 0.367947286453384,
+       "main_q": 0.33364173089782845,
+       "main_lb": 0.7015890173512125,
+       "nu_q": 1,
+       "dev_q": 1.0836417308978286,
+       "l2lb_q": 1.7182193357514175,
+       "dev_over_main_q": 3.2479202406178427,
+       "l2_over_main_q": 5.149893363542074
+      },
+      {
+       "phi_range": [
+        101,
+        1000
+       ],
+       "count": 87,
+       "S": 0.24180730041892604,
+       "main_q": 0.11259198706253674,
+       "main_lb": 0.35439928748146277,
+       "nu_q": 0,
+       "dev_q": 0.11259198706253674,
+       "l2lb_q": 1.8345758630873017,
+       "dev_over_main_q": 1.0,
+       "l2_over_main_q": 16.294017993201656
+      },
+      {
+       "phi_range": [
+        1001,
+        10000
+       ],
+       "count": 136,
+       "S": 0.06688469842116108,
+       "main_q": 0.01617216497751516,
+       "main_lb": 0.08305686339867625,
+       "nu_q": 0,
+       "dev_q": 0.01617216497751516,
+       "l2lb_q": 0.6385372257845499,
+       "dev_over_main_q": 1.0,
+       "l2_over_main_q": 39.48371950646899
+      }
+     ]
+    }
+   ],
+   "final": {
+    "X": 10000,
+    "adm_count": 242,
+    "S": 1.2766392852934711,
+    "phi_median": 1210,
+    "phi_min": 2,
+    "main_q": 1.0624058829378804,
+    "main_lb": 1.8390451682313516,
+    "main_cut_q1e5": 1.0624058829378804,
+    "nu_q_sum": 1,
+    "nu_cut_sum": 1,
+    "dev_q_sum": 1.8124058829378804,
+    "dev_over_main_q": 1.7059448860787727,
+    "dev_over_main_lb": 0.9855146106503242,
+    "dev_cut_over_main_cut": 1.7059448860787727,
+    "l2lb_q_sum": 4.991332424623269,
+    "l2_over_main_q": 4.698140799842611,
+    "l2_cut_over_main_cut": 4.698140799842611,
+    "sum_sqrt_main_lb": 12.71997660269063,
+    "sqrtmainlb_over_main_lb": 6.916620006089192,
+    "sum_n2": 85,
+    "sum_omega_q": 85,
+    "sum_omega_q_sq_over_phi": 1.2426800184287399,
+    "nu_q_distribution": {
+     "0": 241,
+     "1": 1,
+     "2": 0,
+     ">=3": 0
+    },
+    "omega_q_distribution": {
+     "0": 169,
+     "1": 61,
+     "2": 12,
+     "3": 0,
+     ">=4": 0
+    },
+    "max_main_q": 0.5,
+    "max_main_lb": 0.5,
+    "count_main_lb_ge_1": 0,
+    "count_main_lb_ge_half": 1,
+    "count_main_q_ge_1": 0,
+    "rem_gt_1_count": 241,
+    "valuation_capped_count": 0,
+    "rel_class_order_counts": {
+     "order_1_hits": 1,
+     "order_2": 1,
+     "order_3_to_10": 8,
+     "order_gt_10": 75,
+     "total_reduced_hits_with_order": 85
+    },
+    "phi_buckets": [
+     {
+      "phi_range": [
+       1,
+       2
+      ],
+      "count": 1,
+      "S": 0.5,
+      "main_q": 0.5,
+      "main_lb": 0.5,
+      "nu_q": 0,
+      "dev_q": 0.5,
+      "l2lb_q": 0.5,
+      "dev_over_main_q": 1.0,
+      "l2_over_main_q": 1.0
+     },
+     {
+      "phi_range": [
+       3,
+       10
+      ],
+      "count": 1,
+      "S": 0.1,
+      "main_q": 0.1,
+      "main_lb": 0.2,
+      "nu_q": 0,
+      "dev_q": 0.1,
+      "l2lb_q": 0.3,
+      "dev_over_main_q": 1.0,
+      "l2_over_main_q": 2.9999999999999996
+     },
+     {
+      "phi_range": [
+       11,
+       100
+      ],
+      "count": 17,
+      "S": 0.367947286453384,
+      "main_q": 0.33364173089782845,
+      "main_lb": 0.7015890173512125,
+      "nu_q": 1,
+      "dev_q": 1.0836417308978286,
+      "l2lb_q": 1.7182193357514175,
+      "dev_over_main_q": 3.2479202406178427,
+      "l2_over_main_q": 5.149893363542074
+     },
+     {
+      "phi_range": [
+       101,
+       1000
+      ],
+      "count": 87,
+      "S": 0.24180730041892604,
+      "main_q": 0.11259198706253674,
+      "main_lb": 0.35439928748146277,
+      "nu_q": 0,
+      "dev_q": 0.11259198706253674,
+      "l2lb_q": 1.8345758630873017,
+      "dev_over_main_q": 1.0,
+      "l2_over_main_q": 16.294017993201656
+     },
+     {
+      "phi_range": [
+       1001,
+       10000
+      ],
+      "count": 136,
+      "S": 0.06688469842116108,
+      "main_q": 0.01617216497751516,
+      "main_lb": 0.08305686339867625,
+      "nu_q": 0,
+      "dev_q": 0.01617216497751516,
+      "l2lb_q": 0.6385372257845499,
+      "dev_over_main_q": 1.0,
+      "l2_over_main_q": 39.48371950646899
+     }
+    ]
+   }
+  }
+ }
+}

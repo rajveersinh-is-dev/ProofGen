@@ -59,10 +59,26 @@ import ProofGen.Erdos479.Phase7MonomialAndAlignment
 import ProofGen.Erdos479.Phase8TransferGraph
 import ProofGen.Erdos479.Phase8SeedAndObstructions
 import ProofGen.Erdos479.Phase9ReciprocalOrders
+import ProofGen.Erdos479.Phase9ReciprocalCycles
 import ProofGen.Erdos479.Phase9PrimePairConstruction
 import ProofGen.Erdos479.Phase9DirectSeed
 import ProofGen.Erdos479.Phase9TransferExtensions
 import ProofGen.Erdos479.Phase9Obstructions
+import ProofGen.Erdos479.ProgrammeE
+import ProofGen.Erdos479.Phase10ReciprocalNetworks
+import ProofGen.Erdos479.Phase10StructuralAndObstructions
+import ProofGen.Erdos479.Phase11DivisorSpectrum
+import ProofGen.Erdos479.Phase12SupplyEquivalence
+import ProofGen.Erdos479.Phase13FactorizedTarget
+import ProofGen.Erdos479.Phase14CoherentPool
+import ProofGen.Erdos479.Phase15OddSupply
+import ProofGen.Erdos479.Phase15NestedTower
+import ProofGen.Erdos479.Phase15HDBridge
+import ProofGen.Erdos479.Phase16OddInfinitude
+import ProofGen.Erdos479.Phase16HDBridgeTwo
+import ProofGen.Erdos479.Phase19ABC
+import ProofGen.Erdos479.Phase20AbcBridge
+import ProofGen.Erdos479.Phase21ErrorBridge
 import ProofGen.Erdos479.Main
 
 /-!
