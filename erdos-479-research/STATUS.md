@@ -1,12 +1,18 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 32 (`Top Dyadic Block Attack`)**; Phases 9-31 committed on branch `erdos-479-phase9` (latest `5073521`).
+- **Latest Phase**: **Phase 33 (`Adjoin-Iteration Mechanism`)**; Phases 9-32 committed on branch `erdos-479-phase9` (latest `dfb3b97`).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,342` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,344` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 33 Key Formalized Advances
+1. **Adjoin iteration formalized**: seed + adjoinability ⟹ infinite both forms; k=27 corollary.
+2. **Chains dead at step 1** (S1 computed): all 12 seeds, 0 admissible primes ≤10^7 (k^p congruence obstruction).
+3. **Interval attack blocked** (S3): effective-Chebotarev uniformity, error/main→∞ ∀θ>0.
+4. **Honest outcome**: no G1–G4 milestone; outside-HD′ mechanism refuted at searched seeds.
 
 ## Phase 32 Key Formalized Advances
 1. **Moving split formalized**: small/top sums at threshold X/4, split identities both tracks.

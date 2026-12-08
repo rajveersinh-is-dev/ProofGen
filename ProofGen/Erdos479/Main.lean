@@ -62,6 +62,7 @@ public import ProofGen.Erdos479.Phase29QSide
 public import ProofGen.Erdos479.Phase30Split
 public import ProofGen.Erdos479.Phase31Dyadic
 public import ProofGen.Erdos479.Phase32TopBlock
+public import ProofGen.Erdos479.Phase33Adjoin
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -359,6 +360,12 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `smallMovingSum*_sq_le`, `SmallMovingBoundHyp*` (heuristic-false
     CS-route requirement), `TopBlockHyp*` (singleton-fibre regime),
     derivations `HTAD*_of_top_small`, complete top-block chains.
+43. Phase 33 adjoin-iteration mechanism (`Phase33Adjoin.lean`): outside
+    the HD′ framework — `AdjoinableHyp`/`AdjoinableAboveHyp` (adjoin prime
+    p∣2^n−k with k^p≡k mod n at every element), iteration steps, and
+    infinitude from one seed (`solutionSet_infinite_of_adjoinableHyp`,
+    `solutionSet_infinite_of_adjoinableAboveHyp`, k=27 corollary).
+    Computational chains: length 0 at all 12 seeds (congruence fails).
 -/
 
 @[expose] public section

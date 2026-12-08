@@ -644,3 +644,10 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.HTADTwo_of_top_small
 #print axioms ProofGen.Erdos479.solutionSet_infinite_of_abcConjecture_of_tendsto_sumInvPrimeFour_of_TopBlockHypFour
 #print axioms ProofGen.Erdos479.solutionSet_infinite_of_eventually_omegaTwo_pos_of_tendsto_sumInvPrimeTwo_of_TopBlockHypTwo
+
+-- Phase 33: adjoin-iteration mechanism (outside HD' framework)
+#print axioms ProofGen.Erdos479.exists_gt_mem_A_of_adjoinableHyp
+#print axioms ProofGen.Erdos479.exists_gt_mem_A_of_adjoinableAboveHyp
+#print axioms ProofGen.Erdos479.solutionSet_infinite_of_adjoinableHyp
+#print axioms ProofGen.Erdos479.solutionSet_infinite_of_adjoinableAboveHyp
+#print axioms ProofGen.Erdos479.solutionSet_infinite_27_of_adjoinableAboveHyp
