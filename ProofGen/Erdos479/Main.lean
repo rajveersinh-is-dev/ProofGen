@@ -70,6 +70,7 @@ public import ProofGen.Erdos479.Phase37Sharp
 public import ProofGen.Erdos479.Phase38DivEquid
 public import ProofGen.Erdos479.Phase39Density
 public import ProofGen.Erdos479.Phase40Sector
+public import ProofGen.Erdos479.Phase41UB
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -412,7 +413,16 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     ⟹ reciprocal divergence (Phase 39) plus divMain/hit-existence
     corollaries. Sector density remains open (Phase 40 audits:
     Hooley error budget — unconditional vs GRH).
+51. Phase 41 UB input (`Phase41UB.lean`): unconditional double-Möbius
+    identity `sectorCard_eq_moebius` over level counts, FinPass/Bad
+    decomposition (`finPass_card_le`), per-prime UB hypothesis
+    (`UBPerPrimeHypFour`: Bad ≪ π(X)/ℓ²), summed via Σ1/ℓ²≤1/y₀, and
+    `SectorDensityHypFour_of_SectorUBHypFour` derivation to Σ1/p→∞.
+    UB remains open (averaged Chebotarev strength; TailAbs route
+    obstructed by multiplicity per S1). Boundary map updated (Phases
+    31–40 appended to Phase 30 survey).
 -/
+
 
 
 

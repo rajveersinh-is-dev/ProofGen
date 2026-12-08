@@ -710,3 +710,9 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.sectorLeFour_mono
 #print axioms ProofGen.Erdos479.card_sectorLeFour_le_card_admLeFour
 #print axioms ProofGen.Erdos479.sectorTwoFour_iff_orderOf_k
+
+-- Phase 41: Mobius identity + UB derivation (FinPass route)
+#print axioms ProofGen.Erdos479.sectorCard_eq_moebius
+#print axioms ProofGen.Erdos479.finPass_card_le
+#print axioms ProofGen.Erdos479.SectorDensityHypFour_of_SectorUBHypFour
+#print axioms ProofGen.Erdos479.tendsto_sumInvPrimeFour_of_SectorUBHyp
