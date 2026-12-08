@@ -7,9 +7,9 @@ For every fixed `k ∈ K_remaining`, `(A k).Infinite`. **OPEN.** G1–G4 not ach
 ## 2. Exact missing statements (after Phase 40)
 
 - `SectorDensityHypFour k` (j=2 sector density) — implies DensityHypFour
-  ⟹ Σ_{P_k}1/p→∞ (proved chain). Unconditionality pending S1 audit
-  (Hooley error budget: finite Chebotarev unconditional per field;
-  tail/summed-error is the issue).
+  ⟹ Σ_{P_k}1/p→∞ (proved chain). S1 audit: GRH needed at intermediate
+  ℓ∈(y₀,√X log X]; unconditional input (UB): averaged #Bad_ℓ≪π(X)/ℓ²
+  for K_ℓ up to ℓ≍√X. Finite-ℓ and large-ℓ ends unconditional.
 - HD′ track (per track): abc/ω₂, HT-AD equivalents.
 - Composite/divisor tracks: SharpCompSupplyHypFour, DivEquidHypFour.
 

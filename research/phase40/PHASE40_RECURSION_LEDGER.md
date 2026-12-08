@@ -12,11 +12,13 @@ SectorDensityHypFour. Subset/card lemmas proved.
 [PROVED-LEAN] SectorDensity ⟹ DensityHypFour (same c,X₀) ⟹
 Σ_{P_k}1/p→∞ (Phase 39) ⟹ divMain→∞ ⟹ (with DivEquid) divisor hits.
 
-## Step R3 — Unconditionality audit (S1, pending)
+## Step R3 — Unconditionality audit (S1)
 
-Hooley inclusion–exclusion error budget: finite Chebotarev per field
-unconditional; summed error over m≤y and tail m>y (Brun–Titchmarsh)
-decide GRH vs unconditional positive lower density.
+[GRH NEEDED at one step] δ̂_{k,2} model matches empirical ≤0.3%.
+Finite part (ℓ≤y₀) + large-ℓ part (ℓ>√X logX) unconditional; gap =
+intermediate ℓ where BT ≪π(X)/ℓ insufficient, need averaged
+≪π(X)/ℓ² Chebotarev for K_ℓ to ℓ≍√X (LO effective only ℓ≤(logX)^c).
+Corrections: residues not non-residues; DOUBLE Möbius sum required.
 
 ## Step R4 — Sector census (S2); red team (S3, pending)
 

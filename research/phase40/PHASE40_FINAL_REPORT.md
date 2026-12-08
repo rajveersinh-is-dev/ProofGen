@@ -21,10 +21,19 @@ Audit total: **636 declarations**, standard axioms only.
 
 ## 3. Programme results (3 subagents, pending at report time)
 
-- **S1 sector theory:** δ_{k,2} product formulas; Hooley
-  inclusion–exclusion error budget (summed Chebotarev error over m≤y,
-  Brun–Titchmarsh tail) — verdict [unconditional | GRH-needed] —
-  follow-up commit.
+- **S1 sector theory:** δ̂_{k,2} joint-corrected model (odd product
+  0.58940; (2,3)/(2,5) entanglement corrections) matches empirical to
+  ≤0.3% all five k (0.34004, 0.14735, 0.18783, 0.19836, 0.18419).
+  Corrections: in j=2 sector 4,k are
+  quadratic RESIDUES (Euler); inclusion–exclusion is a DOUBLE Möbius
+  sum (single sum counts gcd-sector ⊄ P_k, counterexample k=36,p=5).
+  **Unconditionality verdict: GRH needed at one precise step.**
+  Finite part (ℓ≤y₀, qualitative Chebotarev) and large-ℓ part
+  (ℓ>√X log X, Φ_d counting O(X/log²X)) unconditional; intermediate
+  range y₀<ℓ≲√X log X is the gap: BT gives ≪π(X)/ℓ (sum diverges),
+  needed ≪π(X)/ℓ² averaged Chebotarev for K_ℓ (degree ≍ℓ³) up to
+  ℓ≍√X. Unconditional Lagarias–Odlyzko effective only ℓ≤(log X)^c.
+  Sufficient unconditional input (UB) stated explicitly.
 - **S2 sector census:** [COMPUTED exact to 10⁷] sector ratio ≥0.147 for
   all five k (worst k=18: 0.147433 at 10⁷), |ratio(10⁷)−ratio(10⁶)|≤0.01;
   Σ_sector 1/p slopes agree with final ratios within 0.0025. Verdict
