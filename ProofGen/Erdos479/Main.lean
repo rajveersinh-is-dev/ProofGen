@@ -71,6 +71,7 @@ public import ProofGen.Erdos479.Phase38DivEquid
 public import ProofGen.Erdos479.Phase39Density
 public import ProofGen.Erdos479.Phase40Sector
 public import ProofGen.Erdos479.Phase41UB
+public import ProofGen.Erdos479.Phase42LargeTail
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -421,7 +422,15 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     UB remains open (averaged Chebotarev strength; TailAbs route
     obstructed by multiplicity per S1). Boundary map updated (Phases
     31–40 appended to Phase 30 survey).
+52. Phase 42 large tail discharged (`Phase42LargeTail.lean`):
+    `LargeTailHypFour_of_ne` — for k∉{1,−1} the large-level bad set is
+    o(π(X)) unconditionally, by elementary divisor counting
+    (#{p: ord_p(a)≤Y} ≤ Σ_{d≤Y} log₂|a^d−1| ≪ Y², Y=√X/(2logX)).
+    Exceptions k=±1 are sharp (positive density). Corollary
+    `SectorDensityHypFour_of_SectorUBHypFour'`: UB package without the
+    large-tail component still yields sector density.
 -/
+
 
 
 

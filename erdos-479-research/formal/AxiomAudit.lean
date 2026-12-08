@@ -716,3 +716,9 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.finPass_card_le
 #print axioms ProofGen.Erdos479.SectorDensityHypFour_of_SectorUBHypFour
 #print axioms ProofGen.Erdos479.tendsto_sumInvPrimeFour_of_SectorUBHyp
+
+-- Phase 42: large tail discharged unconditionally (k not +-1)
+#print axioms ProofGen.Erdos479.card_smallOrder_le
+#print axioms ProofGen.Erdos479.largeBadSetFour_subset
+#print axioms ProofGen.Erdos479.LargeTailHypFour_of_ne
+#print axioms ProofGen.Erdos479.SectorDensityHypFour_of_SectorUBHypFour'
