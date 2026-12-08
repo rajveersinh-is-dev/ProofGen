@@ -81,6 +81,7 @@ import ProofGen.Erdos479.Phase20AbcBridge
 import ProofGen.Erdos479.Phase21ErrorBridge
 import ProofGen.Erdos479.Phase21Base2Bang
 import ProofGen.Erdos479.Phase22SignedEquid
+import ProofGen.Erdos479.Phase23HTAD
 import ProofGen.Erdos479.Main
 
 /-!

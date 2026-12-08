@@ -1,12 +1,18 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 22 (`Signed Equidistribution Hypothesis and Chains`)**; Phases 9–21 committed (`eef260a`, `3c20d51`) on branch `erdos-479-phase9`.
+- **Latest Phase**: **Phase 23 (`HT-AD + k=−3 Certified Seeds`)**; Phases 9–22 committed (`eef260a`, `3c20d51`, `28bfde8`, `062ee93`, `3975f8b`) on branch `erdos-479-phase9`.
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,322` jobs**, zero errors, zero `sorry` warnings.
-- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`481` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+- `lake build`: **Exit `0`**, **`8,324` jobs**, zero errors, zero `sorry` warnings.
+- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`502` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 23 Key Formalized Advances
+1. **HT-AD formalized** (`HTADFour/Two`): νSum−Main=o(Main) ⟹ signed at any δ<1; err=o(main) ⟹ HT-AD (two-sided orthogonality extracted).
+2. **Complete HT-AD chains** both tracks + k=−3 conditional corollaries.
+3. **Six certified A(−3) seeds in Lean**: 5, 917, 3223, 62911, 326329, 395819 — complete census in box p≤10⁶, q≤10⁷ (S1).
+4. **Honest outcome**: no G1–G4 milestone; HT-AD/abc/divergence open; finite seeds ≠ infinitude.
 
 ## Phase 22 Key Formalized Advances
 1. **Signed hypothesis named** (`SignedEquidHypFour/Two` in `Phase22SignedEquid.lean`): eventually `νSum ≥ (1/2)·main`.

@@ -52,6 +52,7 @@ public import ProofGen.Erdos479.Phase20AbcBridge
 public import ProofGen.Erdos479.Phase21ErrorBridge
 public import ProofGen.Erdos479.Phase21Base2Bang
 public import ProofGen.Erdos479.Phase22SignedEquid
+public import ProofGen.Erdos479.Phase23HTAD
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -293,6 +294,12 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `solutionSet_infinite_of_abcConjecture_of_tendsto_sumInvPrimeFour_of_signedEquidFour`
     and `solutionSet_infinite_of_eventually_omegaTwo_pos_of_tendsto_sumInvPrimeTwo_of_signedEquidTwo`.
     The signed hypothesis remains open (Chebotarev-strength).
+33. Phase 23 HT-AD averaged first-moment hypothesis (`Phase23HTAD.lean`):
+    `HTADFour` / `HTADTwo` (`νSum − Main = o(Main)`),
+    `signedEquidHyp*_of_HTAD`, two-sided orthogonality
+    `abs_nu*_sub_mainTerm*_le_err*` and summed versions,
+    `HTAD*_of_isLittleO_err`, complete HT-AD chains both tracks, and
+    k=−3 conditional corollaries. HT-AD remains open.
 -/
 
 @[expose] public section

@@ -506,3 +506,28 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.solutionSet_infinite_of_tendsto_nuSumTwo
 #print axioms ProofGen.Erdos479.tendsto_nuSumTwo_of_tendsto_mainTwo_of_signed
 #print axioms ProofGen.Erdos479.solutionSet_infinite_of_eventually_omegaTwo_pos_of_tendsto_sumInvPrimeTwo_of_signedEquidTwo
+
+-- Phase 23: HT-AD averaged first-moment hypothesis
+#print axioms ProofGen.Erdos479.abs_nuFour_sub_mainTermFour_le_errFour
+#print axioms ProofGen.Erdos479.abs_mainTermFour_sub_nuFour_le_errFour
+#print axioms ProofGen.Erdos479.abs_nuTwo_sub_mainTermTwo_le_errTwo
+#print axioms ProofGen.Erdos479.signedEquidHypFour_of_HTAD
+#print axioms ProofGen.Erdos479.signedEquidHypTwo_of_HTAD
+#print axioms ProofGen.Erdos479.abs_nuSumFour_sub_mainFour_le_errSumFour
+#print axioms ProofGen.Erdos479.abs_nuSumTwo_sub_mainTwo_le_errSumTwo
+#print axioms ProofGen.Erdos479.HTADFour_of_isLittleO_err
+#print axioms ProofGen.Erdos479.HTADTwo_of_isLittleO_err
+#print axioms ProofGen.Erdos479.solutionSet_infinite_of_abcConjecture_of_tendsto_sumInvPrimeFour_of_HTADFour
+#print axioms ProofGen.Erdos479.solutionSet_infinite_of_eventually_omegaTwo_pos_of_tendsto_sumInvPrimeTwo_of_HTADTwo
+#print axioms ProofGen.Erdos479.solutionSet_infinite_neg_three_of_supply
+#print axioms ProofGen.Erdos479.solutionSet_infinite_neg_three_of_eventually_omegaTwo_of_tendsto_sumInvPrimeTwo_of_HTADTwo
+
+-- Phase 23: explicit A(-3) witnesses
+#print axioms ProofGen.Erdos479.five_mem_A_neg_three
+#print axioms ProofGen.Erdos479.mem_A_neg_three_917
+#print axioms ProofGen.Erdos479.mem_A_neg_three_3223
+#print axioms ProofGen.Erdos479.mem_A_neg_three_62911
+#print axioms ProofGen.Erdos479.mem_A_neg_three_326329
+#print axioms ProofGen.Erdos479.mem_A_neg_three_395819
+#print axioms ProofGen.Erdos479.eventually_le_nuSumFour_of_HTAD
+#print axioms ProofGen.Erdos479.eventually_le_nuSumTwo_of_HTAD
