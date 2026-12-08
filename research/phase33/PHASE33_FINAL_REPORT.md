@@ -29,8 +29,17 @@ Audit total: **598 declarations**, standard axioms only.
   at attempted step 1 (p≤10⁷): 49 prime divisors of 2^n−k found, 25 divide n,
   47 fail k^p≡k (mod n), only 2 pass congruence (both p=5=n, excluded).
   All p∤n divisors fail congruence. No admissible prime at any seed.
-- **S2 adjoinability theory:** pending at report time (terminal-seed
-  obstruction classes); integrated in follow-up commit.
+- **S2 adjoinability theory:** exact criterion
+  `k^p≡k (mod n) ⟺ ord_{oddPart n}(k) | p−1` (nested-order is strictly
+  stronger; CRT formula brute-verified 50,000 triples). Obstructions split
+  (S) support-closed vs (O) order-blocked (D_n huge: 7,287,800 at
+  (27,174934013) — explains S1's universal failure). Global AdjoinableHyp
+  **false** for 36,6,−3,27 (explicit witnesses); AboveHyp provable only
+  for ±2^m Bang classes (already-solved k); for 36/6/−3/27 open beyond
+  dead witnesses, heuristically false conditional on infinitude
+  (E[#qualifying]≈ω(2^n−k)/φ(D_n)→0). **Audit flag applied:** the B=5
+  k=27 corollary premise was false (n=5 dead) — repaired to seed
+  174934013 with B=174934013, premise now open (not known false).
 - **S3 interval red team:** [BLOCKED by effective-Chebotarev uniformity]
   per-(d,q) fibres expected ≪1; exact-order sectors finite per (d,a);
   GRH error/main→∞ ∀θ>0; INT-CHEB = HT-AD restated. Lean bookkeeping

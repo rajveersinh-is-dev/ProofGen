@@ -17,10 +17,16 @@ sufficient packaging of it.
 All p∤n divisors fail congruence. Adjoin iteration cannot take its first
 step from any known seed within searched range.
 
-## Step R3 — Theory audit (S2, pending integration)
+## Step R3 — Theory audit (S2)
 
-Adjoinability obstruction classes (n=5,k=27 terminal: 2^5−27=5 only
-prime factor 5∣n — global form false there, hence AboveHyp formulation).
+Exact criterion `k^p≡k ⟺ ord_{oddPart n}(k)|p−1` (CRT formula verified
+50k triples); nested-order strictly stronger. Obstructions:
+(S) support-closed (2^n−k all prime factors |n; e.g. (27,5): 2^5−27=5);
+(O) order-blocked (D_n huge, e.g. 7,287,800 at (27,174934013) — explains
+S1 universal failure). Global AdjoinableHyp FALSE for 36,6,−3,27.
+AboveHyp provable only ±2^m Bang classes (solved k anyway); for
+36/6/−3/27 open beyond dead witnesses, heuristic-false conditional on
+infinitude (E≈ω(2^n−k)/φ(D_n)→0). k=27 corollary repaired (B=5 false).
 
 ## Step R4 — Interval character-sum red team (S3)
 

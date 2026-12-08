@@ -33,7 +33,9 @@ namespace ProofGen.Erdos479
 
 open Classical
 
-/-- **Adjoinability hypothesis (global form).** -/
+/-- **Adjoinability hypothesis (global form).** WARNING (Phase 33 S2 audit):
+false for k=36 (n=2), k=6 (n=2), k=−3 (n=5), k=27 (n=5) by explicit
+complete-factorisation witnesses; use the eventual form below. -/
 def AdjoinableHyp (k : ℤ) : Prop :=
   ∀ n ∈ A k, 1 ≤ n → ∃ p : ℕ, p.Prime ∧ ¬ p ∣ n ∧
     (p : ℤ) ∣ (2 : ℤ) ^ n - k ∧ k ^ p ≡ k [ZMOD (n : ℤ)]
@@ -116,12 +118,16 @@ theorem solutionSet_infinite_of_adjoinableAboveHyp {k : ℤ} (hk1 : k ≠ 1) {B 
     obtain ⟨n, hn, hsn, -, -⟩ := key (a + 1)
     exact ⟨n, hn, by omega⟩)
 
-/-- **k=27 conditional infinitude via adjoin iteration** (seed 5 ∈ A 27,
-Phase 9 `gap_twenty_seven_second_witness`; eventual adjoinability open). -/
+/-- **k=27 conditional infinitude via adjoin iteration** (seed
+`174934013 ∈ A 27`, Phase 9/Phase 25 census; eventual adjoinability at
+B=174934013 open — heuristically false conditional on infinitude per
+Phase 33 S2 audit, since E[#qualifying primes] ≈ ω(2^n−k)/φ(D_n) → 0).
+The B=5 form would be vacuous: `AdjoinableAboveHyp 27 5` is **false**
+(n=5 is dead: 2^5−27=5, only prime factor divides n). -/
 theorem solutionSet_infinite_27_of_adjoinableAboveHyp
-    (h : AdjoinableAboveHyp 27 5) :
+    (h : AdjoinableAboveHyp 27 174934013) :
     (solutionSet 27).Infinite :=
   solutionSet_infinite_of_adjoinableAboveHyp (by norm_num) h
-    ⟨5, gap_twenty_seven_second_witness.1, le_refl 5, by norm_num⟩
+    ⟨174934013, mem_A_27_174934013, le_refl 174934013, by norm_num⟩
 
 end ProofGen.Erdos479
