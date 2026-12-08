@@ -581,3 +581,11 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.solutionSet_infinite_of_abcConjecture_of_tendsto_sumInvPrimeFour_of_BMHypFour
 #print axioms ProofGen.Erdos479.solutionSet_infinite_of_eventually_omegaTwo_pos_of_tendsto_sumInvPrimeTwo_of_BMHypTwo
 #print axioms ProofGen.Erdos479.mem_A_6_6611474
+
+-- Phase 28: periodic-coefficient bilinear hypothesis BMRespHyp
+#print axioms ProofGen.Erdos479.BMRespHypFour_of_BMHypFour
+#print axioms ProofGen.Erdos479.BMRespHypTwo_of_BMHypTwo
+#print axioms ProofGen.Erdos479.HTADFour_of_BMRespHypFour
+#print axioms ProofGen.Erdos479.HTADTwo_of_BMRespHypTwo
+#print axioms ProofGen.Erdos479.solutionSet_infinite_of_abcConjecture_of_tendsto_sumInvPrimeFour_of_BMRespHypFour
+#print axioms ProofGen.Erdos479.solutionSet_infinite_of_eventually_omegaTwo_pos_of_tendsto_sumInvPrimeTwo_of_BMRespHypTwo

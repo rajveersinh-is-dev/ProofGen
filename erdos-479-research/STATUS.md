@@ -1,12 +1,18 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 27 (`Bilinear First-Moment Hypothesis + k=6 Census`)**; Phases 9–26 committed on branch `erdos-479-phase9` (latest `a33d3e8`).
+- **Latest Phase**: **Phase 28 (`Periodic Bilinear Layer BMRespHyp`)**; Phases 9–27 committed on branch `erdos-479-phase9` (latest `2de690c`).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,332` jobs**, zero errors, zero `sorry` warnings.
-- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`544` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+- `lake build`: **Exit `0`**, **`8,334` jobs**, zero errors, zero `sorry` warnings.
+- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`550` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 28 Key Formalized Advances
+1. **BMRespHyp formalized** (both tracks): fixed-modulus periodic coefficients β(q)=f(q mod M).
+2. **Hierarchy proved**: BMHyp ⟹ BMRespHyp(M) ⟹ HT-AD (specialization).
+3. **Calibration**: BMHyp heuristic-false (uniform phases); BMResp plausible conditional on gcd-bias vanishing; HT-AD weakest/open.
+4. **Honest outcome**: no G1–G4 milestone; strength ladder complete with proved implications.
 
 ## Phase 27 Key Formalized Advances
 1. **BMHyp formalized** (`BMHypFour/Two`): uniform bounded-β bilinear first-moment hypothesis over admLe primes.

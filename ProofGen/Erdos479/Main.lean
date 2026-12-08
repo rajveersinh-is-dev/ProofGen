@@ -57,6 +57,7 @@ public import ProofGen.Erdos479.Phase24AvgChar
 public import ProofGen.Erdos479.Phase25MV
 public import ProofGen.Erdos479.Phase26LSQ
 public import ProofGen.Erdos479.Phase27BM
+public import ProofGen.Erdos479.Phase28BMResp
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -327,6 +328,12 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     systems β), specialization identities `bmSum*_one_per_prime`,
     `bmSum*_one`, derivations `HTAD*_of_BMHyp*`, complete BM chains.
     BMHyp is stronger than HT-AD; heuristic truth doubtful (audits).
+38. Phase 28 periodic-coefficient bilinear hypothesis
+    (`Phase28BMResp.lean`): `BMRespHypFour/Two` (fixed modulus M,
+    `β(q)=f(q mod M)`), hierarchy `BMRespHyp*_of_BMHyp*`, specialization
+    derivations `HTAD*_of_BMRespHyp*`, complete BMResp chains both tracks.
+    BMRespHyp(M) is stronger than HT-AD, weaker than BMHyp; plausibly true
+    conditional on Main→∞ + gcd-bias vanishing (audits).
 -/
 
 @[expose] public section

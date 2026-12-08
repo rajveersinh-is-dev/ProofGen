@@ -86,6 +86,7 @@ import ProofGen.Erdos479.Phase24AvgChar
 import ProofGen.Erdos479.Phase25MV
 import ProofGen.Erdos479.Phase26LSQ
 import ProofGen.Erdos479.Phase27BM
+import ProofGen.Erdos479.Phase28BMResp
 import ProofGen.Erdos479.Main
 
 /-!
