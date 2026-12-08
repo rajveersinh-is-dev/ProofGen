@@ -22,6 +22,16 @@ Equivalence proof details, heuristic density C_k, Paley–Zygmund status.
 
 Formalization audit (decidability, edge cases).
 
+## Step R5 — Formalization red team (S3)
+
+[CONFIRMED] Plan matches committed file verbatim; scratch replica +
+in-place compile exit 0, standard axioms. Traps documented: Classical
+decidability load-bearing (file-local), filter conjunct order shifts,
+CompositeSharp p 1 vacuous (excluded by 1<M), k=4^p edge ∅ compiled.
+Terminology: primes are sharp — "composite" overstates; new content is
+|supp M|≥2. Independent small census: 7 sharp-only hits (e.g. k=34,p=5,
+M=33) among 59 sharp hits, all verified.
+
 ## Fixpoint
 
 Sharp (exact) composite filter formalized with complete chain; hypothesis

@@ -26,8 +26,15 @@ Audit total: **623 declarations**, standard axioms only.
   k=36/18/10/6) vs Carmichael-zero baseline — follow-up commit.
 - **S2 sharp theory:** ord-Korselt equivalence details, heuristic
   density C_k, Paley–Zygmund status — follow-up commit.
-- **S3 formalization red team:** decidability/edge-case audit —
-  follow-up commit.
+- **S3 formalization red team:** [PASS with prose nits] — committed file
+  matches plan verbatim, compiles exit 0, standard axioms; hypothesis
+  match exact vs Phase 11; `open Classical` load-bearing for
+  CompositeSharp decidability (file-local, not carried by imports);
+  M=1 vacuous-sharp excluded by 1<M; k=4^p edge ∅ verified. Terminology:
+  "composite" overstates — primes are sharp (`compositeSharp_of_prime`
+  compiled), so novelty is only |supp M|≥2 sharp hits. Independent small
+  census: 59 sharp hits (52 prime, 7 sharp-only e.g. k=34,p=5,M=33,
+  all verified ∈A k) — sharp-only supply is nonempty at small scales.
 
 ## 4. Verification evidence
 
