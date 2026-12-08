@@ -546,3 +546,14 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.mem_A_36_21338
 #print axioms ProofGen.Erdos479.AvgCharHypFour_of_isLittleO_err
 #print axioms ProofGen.Erdos479.AvgCharHypTwo_of_isLittleO_err
+
+-- Phase 25: mean-value double-sum form of AvgCharHyp
+#print axioms ProofGen.Erdos479.avgCharSumFour_per_prime
+#print axioms ProofGen.Erdos479.avgCharSumTwo_per_prime
+#print axioms ProofGen.Erdos479.AvgCharSumFour_eq_double
+#print axioms ProofGen.Erdos479.AvgCharSumTwo_eq_double
+#print axioms ProofGen.Erdos479.MVHypFour_iff_AvgCharHypFour
+#print axioms ProofGen.Erdos479.MVHypTwo_iff_AvgCharHypTwo
+#print axioms ProofGen.Erdos479.solutionSet_infinite_of_abcConjecture_of_tendsto_sumInvPrimeFour_of_MVHypFour
+#print axioms ProofGen.Erdos479.solutionSet_infinite_of_eventually_omegaTwo_pos_of_tendsto_sumInvPrimeTwo_of_MVHypTwo
+#print axioms ProofGen.Erdos479.mem_A_27_174934013

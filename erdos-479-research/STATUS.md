@@ -1,12 +1,18 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 24 (`Averaged Character-Sum Form + k=36 Census`)**; Phases 9–23 committed on branch `erdos-479-phase9` (latest `496558a`).
+- **Latest Phase**: **Phase 25 (`Mean-Value Double-Sum Form + k=27 Census`)**; Phases 9–24 committed on branch `erdos-479-phase9` (latest `0fe4ef4`).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,326` jobs**, zero errors, zero `sorry` warnings.
-- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`515` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+- `lake build`: **Exit `0`**, **`8,328` jobs**, zero errors, zero `sorry` warnings.
+- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`524` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 25 Key Formalized Advances
+1. **MV double-sum form** (`MVHyp*_iff_AvgCharHyp*`): HT-AD ≡ AvgCharHyp ≡ MVHyp (repackaging, honestly labeled).
+2. **Complete MV chains** both tracks.
+3. **k=27 census exhausted**: exactly 1 pair seed (174934013, Lean) + prime 5.
+4. **Honest outcome**: no G1–G4 milestone; annealed inputs unchanged in substance.
 
 ## Phase 24 Key Formalized Advances
 1. **AvgChar equivalence** (`HTAD*_iff_AvgCharHyp*`): HT-AD is exactly first-moment averaged character cancellation; strictly weaker input than err=o.

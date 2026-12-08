@@ -54,6 +54,7 @@ public import ProofGen.Erdos479.Phase21Base2Bang
 public import ProofGen.Erdos479.Phase22SignedEquid
 public import ProofGen.Erdos479.Phase23HTAD
 public import ProofGen.Erdos479.Phase24AvgChar
+public import ProofGen.Erdos479.Phase25MV
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -307,6 +308,11 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `HTAD*_iff_AvgCharHyp*` (HT-AD is exactly first-moment averaged
     character cancellation), and complete AvgChar chains both tracks.
     AvgCharHyp remains open.
+35. Phase 25 mean-value double-sum form (`Phase25MV.lean`):
+    `AvgCharDoubleSumFour/Two`, `MVHypFour/Two`, per-prime rearrangements
+    `avgCharSum*_per_prime`, summed `AvgCharSum*_eq_double`, equivalence
+    `MVHyp*_iff_AvgCharHyp*`, and complete MV chains both tracks.
+    MVHyp retains all analytic difficulty of HT-AD (repackaging, labeled).
 -/
 
 @[expose] public section
