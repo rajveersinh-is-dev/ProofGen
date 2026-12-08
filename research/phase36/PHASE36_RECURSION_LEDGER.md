@@ -25,6 +25,14 @@ assessed in audit).
 
 Formalization audit (cast route, decidability, edge cases).
 
+## Step R5 — Composite census (S1)
+
+[COMPUTED truncated] ν^comp_Q ≡ 0 at all checkpoints (k=36/18/10/6,
+X≤10⁶, Q≤10⁷): 0 of 6,716 enumerated subsets Carmichael (size-2
+impossible by Korselt; size≥3 subsets exist but fail r−1∣M−1).
+Composite supply produces 0 new p beyond prime hits in box.
+Heuristic scale Σ2^ω/φ=27.2 total vs 6 mod-only hits.
+
 ## Fixpoint
 
 Composite supply formalized end-to-end (def + criterion + infinitude);

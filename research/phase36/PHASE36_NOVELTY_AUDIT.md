@@ -16,7 +16,7 @@ Taxonomy: **1** formalization; **5** obstruction; **6** conditional reduction; *
 
 | Output | Class | Assessment |
 |---|---|---|
-| S1 composite census | **7** | Pending integration (truncated hit counts vs (log X)³ scale). |
+| S1 composite census | **7/5** | ν^comp≡0 in box (0/6716 Carmichael); Korselt filter binding — composite supply adds 0 new p. |
 | S2 composite theory | **5** | Pending integration (divisor equidistribution strength, Paley–Zygmund assessment). |
 | S3 formalization red team | **5** | Pending integration. |
 

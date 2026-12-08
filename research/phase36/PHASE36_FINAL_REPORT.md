@@ -20,8 +20,11 @@ Audit total: **619 declarations**, standard axioms only.
 
 ## 3. Programme results (3 subagents, pending at report time)
 
-- **S1 census:** truncated composite-hit counts (k=36/18/10/6) vs
-  Σ2^{ω^Q}/φ scale — follow-up commit.
+- **S1 census:** [COMPUTED truncated] ν^comp_Q ≡ 0 at every checkpoint
+  (X≤10⁶, Q≤10⁷) for all four k: of 6,716 enumerated squarefree subsets
+  (1,113 of size ≥3), **0 satisfy Carmichael** (6 satisfy mod condition
+  alone vs ≈7.5 heuristic) — Korselt filter is binding, composite supply
+  adds 0 new p beyond the 5 prime hits. ω_p^Q ≤ 5 throughout.
 - **S2 theory:** divisor character sums ∏(1+χ(q)), Paley–Zygmund
   viability, Korselt density (≥3 prime factors forced for 2-prime
   products impossible) — follow-up commit.
