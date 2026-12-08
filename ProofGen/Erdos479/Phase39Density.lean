@@ -371,7 +371,6 @@ theorem tendsto_sumInvPrimeFour_of_DensityHyp {k : ℤ}
         ∑ j ∈ Finset.range J1, (1 / ((j : ℝ) + 1)) := by
       apply Finset.sum_congr rfl
       intro j _
-      push_cast
       ring_nf
     rwa [hcast] at h
   have hfact : (c / (4 * L)) * ((4 * L / c) * b) = b := by

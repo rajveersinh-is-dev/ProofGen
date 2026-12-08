@@ -36,7 +36,15 @@ Audit total: **632 declarations**, standard axioms only.
   cumulative-only partial summation at c=0.19 needs R=10 at reachable X
   (formal proof chooses R>16/c freely — no reachability constraint).
   Sectors d_p≤1000: 83–163 primes carrying 67–80% of S.
-- **S3 red team:** pending integration (follow-up commit).
+- **S3 derivation red team:** [PASS] — independent scratch proof
+  (Phase39Scratch5.lean, exit 0, standard axioms) via abstract
+  block_numeric + sdiff card route confirms exactly the committed
+  choices: R>16/c (forced by coarse π bounds, not 2/c), base
+  Y≥max(X₀,Xπ,3,R), right-closed blocks (X_j,X_{j+1}] (exact card
+  subtraction, no π(X−1) friction). Exact Mathlib names verified
+  (Nat.isEquivalent_primeCounting WeakPNT:143;
+  Real.tendsto_sum_range_one_div_nat_succ_atTop PSeries:359).
+  One cosmetic unused-push_cast linter warning removed in follow-up.
 
 ## 4. Verification evidence
 

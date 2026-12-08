@@ -30,7 +30,9 @@ GRH-Chebotarev; unconditional tail uncontrolled. Naive δ̂_k:
 safe witness c=1/10.
 S2 data [COMPUTED]: ratios at 10⁶ stable (0.3983/0.1949/0.2183/0.2240/
 0.2151), last-decade ±0.0027; SUPPORTED ≥0.15.
-S3 red team pending integration.
+S3 red team [PASS]: independent scratch proof compiles (exit 0,
+standard axioms); confirms R>16/c forced by coarse π bounds,
+Y≥max(X₀,Xπ,3,R), right-closed blocks; exact Mathlib names verified.
 
 ## Fixpoint
 
