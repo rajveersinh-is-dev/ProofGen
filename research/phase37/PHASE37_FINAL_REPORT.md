@@ -22,8 +22,13 @@ Audit total: **623 declarations**, standard axioms only.
 
 ## 3. Programme results (3 subagents, pending at report time)
 
-- **S1 sharp census:** ν^sharp counts incl. 2-prime M (base 4,
-  k=36/18/10/6) vs Carmichael-zero baseline — follow-up commit.
+- **S1 sharp census:** [COMPUTED truncated] ν^sharp,comp ≡ **0** at every
+  checkpoint (X≤10⁶, Q≤10⁷, k=36/18/10/6): of 6,716 enumerated subsets
+  (sizes 2–5) **none satisfies even sharp divisibility** (ord-Korselt
+  alone) — bottleneck is upstream of mod filter, so Carmichael→sharp
+  relaxation changed nothing at matched truncation. Mod-only subsets: 6
+  total. 0 new p. Cross-validated exact vs Phases 20/36; independent
+  re-enumeration reproduced sharp=0.
 - **S2 sharp theory:** ord-Korselt equivalence details, heuristic
   density C_k, Paley–Zygmund status — follow-up commit.
 - **S3 formalization red team:** [PASS with prose nits] — committed file

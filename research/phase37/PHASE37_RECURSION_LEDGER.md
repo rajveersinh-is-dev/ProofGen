@@ -32,6 +32,13 @@ Terminology: primes are sharp — "composite" overstates; new content is
 |supp M|≥2. Independent small census: 7 sharp-only hits (e.g. k=34,p=5,
 M=33) among 59 sharp hits, all verified.
 
+## Step R6 — Sharp census (S1)
+
+[COMPUTED truncated] ν^sharp,comp ≡ 0 in box (X≤10⁶,Q≤10⁷): 0/6716 subsets
+sharp (bottleneck upstream of mod filter); Carmichael→sharp relaxation
+changed nothing at matched truncation. S3's small-box sharp-only hits
+(k=34,p=5,M=33) are outside the census k-set/box (small p, tiny moduli).
+
 ## Fixpoint
 
 Sharp (exact) composite filter formalized with complete chain; hypothesis

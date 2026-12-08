@@ -17,7 +17,7 @@ Taxonomy: **1** formalization; **3** reformulation; **5** obstruction; **6** con
 
 | Output | Class | Assessment |
 |---|---|---|
-| S1 sharp census | **7** | Pending integration (ν^sharp incl. 2-prime M). |
+| S1 sharp census | **7/5** | ν^sharp,comp≡0 in box (0/6716 sharp); bottleneck is sharpness itself, upstream of mod filter — relaxation changed nothing at matched truncation. |
 | S2 sharp theory | **5** | Pending integration (ord-Korselt equivalence, density). |
 | S3 formalization red team | **5** | Pending integration. |
 
