@@ -92,6 +92,7 @@ import ProofGen.Erdos479.Phase30Split
 import ProofGen.Erdos479.Phase31Dyadic
 import ProofGen.Erdos479.Phase32TopBlock
 import ProofGen.Erdos479.Phase33Adjoin
+import ProofGen.Erdos479.Phase34TopChar
 import ProofGen.Erdos479.Main
 
 /-!

@@ -1,12 +1,18 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 33 (`Adjoin-Iteration Mechanism`)**; Phases 9-32 committed on branch `erdos-479-phase9` (latest `dfb3b97`).
+- **Latest Phase**: **Phase 34 (`Top-Block Character Sums + UTCHyp`)**; Phases 9-33 committed on branch `erdos-479-phase9` (latest `ff06c6a`).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,344` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,346` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 34 Key Formalized Advances
+1. **t_p=1 characterization proved**: top block ord>X/4 forces 2·ord=p−1 (injective moduli).
+2. **Top character-sum identity + UTCHyp** formalized both tracks; UTCHyp ⟹ TopBlockHyp proved.
+3. **Uniform Chebotarev BLOCKED at every θ** (S1 exact budget: error/main≍X^{2θ−1/2}, summed ≍X^{5/2}≫main).
+4. **Honest outcome**: no G1–G4 milestone; UTCHyp≡TopBlockHyp remains open analytic input.
 
 ## Phase 33 Key Formalized Advances
 1. **Adjoin iteration formalized**: seed + adjoinability ⟹ infinite both forms; k=27 corollary.

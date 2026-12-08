@@ -63,6 +63,7 @@ public import ProofGen.Erdos479.Phase30Split
 public import ProofGen.Erdos479.Phase31Dyadic
 public import ProofGen.Erdos479.Phase32TopBlock
 public import ProofGen.Erdos479.Phase33Adjoin
+public import ProofGen.Erdos479.Phase34TopChar
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -366,6 +367,12 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     infinitude from one seed (`solutionSet_infinite_of_adjoinableHyp`,
     `solutionSet_infinite_of_adjoinableAboveHyp`, k=27 corollary).
     Computational chains: length 0 at all 12 seeds (congruence fails).
+44. Phase 34 top-block character sums (`Phase34TopChar.lean`):
+    t_p=1 characterization `ordFour_eq_half_of_gt` (2·ord=p−1 in top
+    block), top character sums `TopCharSum*`, cast identities
+    `cast_topMovingSum*_eq`, uniform top Chebotarev hypothesis
+    `UTCHyp*` with derivations `TopBlockHyp*_of_UTCHyp*` and complete
+    UTC chains both tracks. UTCHyp remains open (singleton regime).
 -/
 
 @[expose] public section

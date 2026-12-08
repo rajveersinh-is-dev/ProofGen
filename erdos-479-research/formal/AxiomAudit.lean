@@ -651,3 +651,13 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.solutionSet_infinite_of_adjoinableHyp
 #print axioms ProofGen.Erdos479.solutionSet_infinite_of_adjoinableAboveHyp
 #print axioms ProofGen.Erdos479.solutionSet_infinite_27_of_adjoinableAboveHyp
+
+-- Phase 34: top-block character sums and UTCHyp
+#print axioms ProofGen.Erdos479.ordFour_eq_half_of_gt
+#print axioms ProofGen.Erdos479.ordTwo_le_sub_one_of_mem
+#print axioms ProofGen.Erdos479.cast_topMovingSumFour_eq
+#print axioms ProofGen.Erdos479.cast_topMovingSumTwo_eq
+#print axioms ProofGen.Erdos479.TopBlockHypFour_of_UTCHypFour
+#print axioms ProofGen.Erdos479.TopBlockHypTwo_of_UTCHypTwo
+#print axioms ProofGen.Erdos479.solutionSet_infinite_of_abcConjecture_of_tendsto_sumInvPrimeFour_of_UTCHypFour
+#print axioms ProofGen.Erdos479.solutionSet_infinite_of_eventually_omegaTwo_pos_of_tendsto_sumInvPrimeTwo_of_UTCHypTwo
