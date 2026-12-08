@@ -672,3 +672,7 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.norm_topMovingSumTwo_sq_le
 #print axioms ProofGen.Erdos479.solutionSet_infinite_of_abcConjecture_of_tendsto_sumInvPrimeFour_of_UTCHyp1Four
 #print axioms ProofGen.Erdos479.solutionSet_infinite_of_eventually_omegaTwo_pos_of_tendsto_sumInvPrimeTwo_of_UTCHyp1Two
+
+-- Phase 35b: UTCHyp1 iff calibrations
+#print axioms ProofGen.Erdos479.UTCHyp1Four_iff_UTCHypFour
+#print axioms ProofGen.Erdos479.UTCHyp1Two_iff_UTCHypTwo

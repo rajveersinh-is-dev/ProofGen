@@ -32,8 +32,11 @@ Audit total: **615 declarations**, standard axioms only.
   UTCHyp ⟺ TopBlockHyp [PROVED equivalence, zero weakening].
 - **S2 top CS computation:** pending at report time (CS overshoot
   factors in top regime); follow-up commit.
-- **S3 derivation red team:** pending at report time (filter/identity
-  audit); follow-up commit.
+- **S3 derivation red team:** [CONFIRMED] filter equality (both mem_admLe
+  components load-bearing; unconditional predicate iff false — countermodel
+  p=100,X=30,d=10; edges ordFour 3=1, ordFour 5=2 verified), TopT1/UTCHyp1
+  in actual form, CS bound via real Chebyshev route (lead used real sq_sum
+  version ✓). Recommended iff UTCHyp1⟺UTCHyp added (proved, both tracks).
 
 ## 4. Verification evidence
 

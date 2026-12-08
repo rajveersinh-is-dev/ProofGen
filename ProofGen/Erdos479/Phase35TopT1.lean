@@ -170,4 +170,20 @@ theorem solutionSet_infinite_of_eventually_omegaTwo_pos_of_tendsto_sumInvPrimeTw
   solutionSet_infinite_of_eventually_omegaTwo_pos_of_tendsto_sumInvPrimeTwo_of_UTCHypTwo
     hk1 hω hS (UTCHypTwo_of_UTCHyp1Two hu) hsmall
 
+/-- **UTCHyp1 ⟺ UTCHyp (base 4)** — filter equality calibration. -/
+theorem UTCHyp1Four_iff_UTCHypFour {k : ℤ} :
+    UTCHyp1Four k ↔ UTCHypFour k := by
+  have hfun : TopT1CharSumFour k = TopCharSumFour k :=
+    funext fun X => (TopCharSumFour_eq_TopT1 k X).symm
+  unfold UTCHyp1Four UTCHypFour
+  rw [hfun]
+
+/-- **UTCHyp1 ⟺ UTCHyp (base 2).** -/
+theorem UTCHyp1Two_iff_UTCHypTwo {k : ℤ} :
+    UTCHyp1Two k ↔ UTCHypTwo k := by
+  have hfun : TopT1CharSumTwo k = TopCharSumTwo k :=
+    funext fun X => (TopCharSumTwo_eq_TopT1 k X).symm
+  unfold UTCHyp1Two UTCHypTwo
+  rw [hfun]
+
 end ProofGen.Erdos479
