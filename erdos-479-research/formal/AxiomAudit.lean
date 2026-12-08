@@ -620,3 +620,15 @@ import ProofGen.Erdos479.Main
 -- Phase 30b: fixed-Y equivalence calibrations
 #print axioms ProofGen.Erdos479.largeOrdHypFour_iff_HTAD
 #print axioms ProofGen.Erdos479.largeOrdHypTwo_iff_HTAD
+
+-- Phase 31: dyadic uniformity in d_p
+#print axioms ProofGen.Erdos479.ordFour_le_of_mem
+#print axioms ProofGen.Erdos479.ordTwo_le_of_mem
+#print axioms ProofGen.Erdos479.nuSumFour_sub_mainFour_eq_sum_dyadic
+#print axioms ProofGen.Erdos479.nuSumTwo_sub_mainTwo_eq_sum_dyadic
+#print axioms ProofGen.Erdos479.exactOrdHypFour_of_tendsto_mainFour
+#print axioms ProofGen.Erdos479.exactOrdHypTwo_of_tendsto_mainTwo
+#print axioms ProofGen.Erdos479.HTADFour_of_UniDyadicHyp
+#print axioms ProofGen.Erdos479.HTADTwo_of_UniDyadicHyp
+#print axioms ProofGen.Erdos479.solutionSet_infinite_of_abcConjecture_of_tendsto_sumInvPrimeFour_of_UniDyadicHypFour
+#print axioms ProofGen.Erdos479.solutionSet_infinite_of_eventually_omegaTwo_pos_of_tendsto_sumInvPrimeTwo_of_UniDyadicHypTwo

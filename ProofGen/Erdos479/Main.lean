@@ -60,6 +60,7 @@ public import ProofGen.Erdos479.Phase27BM
 public import ProofGen.Erdos479.Phase28BMResp
 public import ProofGen.Erdos479.Phase29QSide
 public import ProofGen.Erdos479.Phase30Split
+public import ProofGen.Erdos479.Phase31Dyadic
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -347,6 +348,11 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `HTAD*_of_largeOrdHyp`, and the signed⇏HT-AD sequence countermodel
     (`signed_not_implies_HTAD_abstract`). Boundary-map survey in
     `research/phase30/PHASE30_BOUNDARY_MAP.md`.
+41. Phase 31 dyadic uniformity (`Phase31Dyadic.lean`): dyadic partition
+    identities, per-d free finiteness (`exactOrdHyp*_of_tendsto_main*`),
+    uniform dyadic hypothesis `UniDyadicHyp*` (smallest unresolved
+    analytic sub-statement from Phase 30 split), derivations
+    `HTAD*_of_UniDyadicHyp`, complete UniDyadic chains both tracks.
 -/
 
 @[expose] public section
