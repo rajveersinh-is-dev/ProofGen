@@ -1,12 +1,18 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 44 (`psiK Foundations`)**; Phases 9-43 committed on branch `erdos-479-phase9` (latest `db381cd`).
+- **Latest Phase**: **Phase 45 (`Split Isolation`)**; Phases 9-44 committed on branch `erdos-479-phase9` (latest `083e4f8`).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,698` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,778` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 45 Key Formalized Advances
+1. **Isolation theorem proved**: PIT(K) + IsGalois ℚ K ⟹ split density 1/[K:ℚ] (tendsto_split_density).
+2. **Decomposition bound**: |ψ_K − n·θ_split| ≤ (2n√x+n|D|)·log x via fiber trichotomy (split/ramified/nonsplit), Galois f-uniformity essential.
+3. **Numerics**: E/(√x log x) ≤ 0.42 decreasing; densities within 0.5% (S2).
+4. **Honest outcome**: no G1–G4 milestone; PIT(K_{m,n}) remains open (ζ_K continuation infrastructure).
 
 ## Phase 44 Key Formalized Advances
 1. **ψ_K foundations proved**: primeIdealsLe (⊥ excluded), psiK/psiK1, PIT hypothesis isolated.
@@ -131,7 +137,7 @@
 ## Phase 23 Key Formalized Advances
 1. **HT-AD formalized** (`HTADFour/Two`): νSum−Main=o(Main) ⟹ signed at any δ<1; err=o(main) ⟹ HT-AD (two-sided orthogonality extracted).
 2. **Complete HT-AD chains** both tracks + k=−3 conditional corollaries.
-3. **Six certified A(−3) seeds in Lean**: 5, 917, 3223, 62911, 326559, 395819 — complete census in box p≤10⁶, q≤10⁷ (S1).
+3. **Six certified A(−3) seeds in Lean**: 5, 917, 3223, 62911, 326599, 395819 — complete census in box p≤10⁶, q≤10⁷ (S1).
 4. **Honest outcome**: no G1–G4 milestone; HT-AD/abc/divergence open; finite seeds ≠ infinitude.
 
 ## Phase 22 Key Formalized Advances

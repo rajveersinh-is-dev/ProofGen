@@ -74,6 +74,7 @@ public import ProofGen.Erdos479.Phase41UB
 public import ProofGen.Erdos479.Phase42LargeTail
 public import ProofGen.Erdos479.Phase43Split
 public import ProofGen.Erdos479.Phase44SplitDensity
+public import ProofGen.Erdos479.Phase45Isolation
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -445,7 +446,16 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `psiK_le_psiK1_add`, ψ_K≤2x under PIT). Audits: ζ_K route blocked at
     continuation (multi-phase); isolation needs Galois + inertiaDeg API
     (Phase 45). Degree formula matches empiricals ≤1.6%.
+55. Phase 45 split isolation (`Phase45Isolation.lean`): fiber
+    decomposition of ψ_K over rational primes, fiber card = finrank for
+    split primes (Σef), ramified ⊆ discr divisors (finite), nonsplit
+    vanishing above √x (Galois uniformity), decomposition bound
+    |ψ_K − n·θ_split| ≤ (2n√x+n|D|)·log x, and
+    `tendsto_split_density`: PIT + IsGalois ⟹ split density 1/[K:ℚ]
+    (via θ_split~x/n and Mathlib's Chebyshev subset lemma).
+    PIT itself remains open (ζ_K continuation, Phase 44 S1).
 -/
+
 
 
 

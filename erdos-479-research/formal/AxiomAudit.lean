@@ -734,3 +734,9 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.card_primeIdealsLe_le
 #print axioms ProofGen.Erdos479.psiK_le_psiK1_add
 #print axioms ProofGen.Erdos479.psiK_le_two_mul_of_PIT
+
+-- Phase 45: split-prime isolation (PIT + Galois => density 1/[K:Q])
+#print axioms ProofGen.Erdos479.card_fiber_eq_of_split
+#print axioms ProofGen.Erdos479.psiK_decomp_bound
+#print axioms ProofGen.Erdos479.thetaSplit_div_tendsto_of_PIT
+#print axioms ProofGen.Erdos479.tendsto_split_density
