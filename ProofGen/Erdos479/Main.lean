@@ -51,6 +51,7 @@ public import ProofGen.Erdos479.Phase19ABC
 public import ProofGen.Erdos479.Phase20AbcBridge
 public import ProofGen.Erdos479.Phase21ErrorBridge
 public import ProofGen.Erdos479.Phase21Base2Bang
+public import ProofGen.Erdos479.Phase22SignedEquid
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -285,6 +286,13 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     (νSum→∞ alone ⟹ infinite), and unconditional base-2 Bang classes in
     `Phase21Base2Bang.lean` (`omegaTwo_pos_eventually_neg_two_pow`,
     `omegaTwo_pos_eventually_two_pow_even`).
+32. Phase 22 signed equidistribution (`Phase22SignedEquid.lean`):
+    `SignedEquidHypFour` / `SignedEquidHypTwo` (eventually
+    `νSum ≥ (1/2)·main`), `tendsto_nuSum*_of_tendsto_main*_of_signed`, and
+    the complete signed chains
+    `solutionSet_infinite_of_abcConjecture_of_tendsto_sumInvPrimeFour_of_signedEquidFour`
+    and `solutionSet_infinite_of_eventually_omegaTwo_pos_of_tendsto_sumInvPrimeTwo_of_signedEquidTwo`.
+    The signed hypothesis remains open (Chebotarev-strength).
 -/
 
 @[expose] public section

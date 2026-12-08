@@ -497,3 +497,12 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.exists_prime_gt_dvd_two_pow_sub_two_pow_of_even
 #print axioms ProofGen.Erdos479.omegaTwo_pos_eventually_neg_two_pow
 #print axioms ProofGen.Erdos479.omegaTwo_pos_eventually_two_pow_even
+
+-- Phase 22: signed equidistribution hypothesis and chains
+#print axioms ProofGen.Erdos479.tendsto_nuSumFour_of_tendsto_mainFour_of_signed
+#print axioms ProofGen.Erdos479.solutionSet_infinite_of_abcConjecture_of_tendsto_sumInvPrimeFour_of_signedEquidFour
+#print axioms ProofGen.Erdos479.nuSumTwo_tendsto_unbounded
+#print axioms ProofGen.Erdos479.reciprocalTwoPrimeSupply_of_tendsto_nuSumTwo
+#print axioms ProofGen.Erdos479.solutionSet_infinite_of_tendsto_nuSumTwo
+#print axioms ProofGen.Erdos479.tendsto_nuSumTwo_of_tendsto_mainTwo_of_signed
+#print axioms ProofGen.Erdos479.solutionSet_infinite_of_eventually_omegaTwo_pos_of_tendsto_sumInvPrimeTwo_of_signedEquidTwo

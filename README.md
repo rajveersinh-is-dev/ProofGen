@@ -104,5 +104,5 @@ ProofGen/
 - [Main.lean](./ProofGen/Erdos479/Main.lean): Top-level unified entrypoints.
 
 ## Research Reports & Status
-- **Status**: `Erdos479Statement` remains **OPEN** on $K_{\mathrm{remaining}}$ (`8320` build jobs, `474` audited Lean declarations, standard axioms only; Phases 9–20 committed as `eef260a`, Phase 21 partial).
+- **Status**: `Erdos479Statement` remains **OPEN** on $K_{\mathrm{remaining}}$ (`8322` build jobs, `481` audited Lean declarations, standard axioms only; Phases 9–20 committed as `eef260a`, Phase 21 committed (3c20d51)).
 - See the unified report index at [reports/README.md](./reports/README.md), [Phase 14 Verification Report](./research/phase14/PHASE14_VERIFICATION_REPORT.md), [Phase 13 Verification Report](./research/phase13/PHASE13_VERIFICATION_REPORT.md), [Phase 12 Verification Report](./research/phase12/PHASE12_VERIFICATION_REPORT.md), [Phase 11 Verification Report](./research/phase11/PHASE11_VERIFICATION_REPORT.md), [Phase 10 Final Report](./research/phase10/PHASE10_FINAL_REPORT.md), [Phase 9 Final Report](./reports/erdos-479/phase9/PHASE9_FINAL_REPORT.md), and [erdos-479-research/STATUS.md](./erdos-479-research/STATUS.md).
