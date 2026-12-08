@@ -65,6 +65,8 @@ def factor_small(n, primes):
             out[q] = e
         if n == 1:
             break
+    if n > 1:
+        out[n] = out.get(n, 0) + 1  # remaining cofactor is prime
     return out, n
 
 
@@ -463,14 +465,7 @@ def main():
                 continue
             facg, remg = factor_small(g, trial_primes)
             cnt = 0
-            cand = list(facg)
-            if remg > 1:
-                if is_probable_prime(remg):
-                    cand.append(remg)
-                else:
-                    dd = pollard_brent(remg, args.pollard_steps)
-                    if dd and 1 < dd < remg:
-                        cand += [dd, remg // dd]
+            cand = list(facg)  # factor_small already includes a prime remainder
             for r in cand:
                 if r <= 2 or k % r == 0:
                     continue

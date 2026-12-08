@@ -25,9 +25,15 @@ Audit total: **619 declarations**, standard axioms only.
   (1,113 of size ≥3), **0 satisfy Carmichael** (6 satisfy mod condition
   alone vs ≈7.5 heuristic) — Korselt filter is binding, composite supply
   adds 0 new p beyond the 5 prime hits. ω_p^Q ≤ 5 throughout.
-- **S2 theory:** divisor character sums ∏(1+χ(q)), Paley–Zygmund
-  viability, Korselt density (≥3 prime factors forced for 2-prime
-  products impossible) — follow-up commit.
+- **S2 theory:** verdict **composite supply ≙ HT-AD-strength**, not
+  genuinely weaker via Paley–Zygmund. Correction: exact criterion is
+  sharpness ⟺ ord-Korselt `ord_r(k)∣M−1` ∀r∣M (2-prime sharp allowed;
+  Carmichael strictly stronger — our formalized filter is sufficient,
+  not necessary). Heuristic Σν^comp ~ C_k·S(X) ~ loglog X (c=0),
+  suppressed vs prime Main~log X. Probe (p≤500, complete factorisation):
+  0 sharp-compound of 389 candidates; k=2 positive control sharp
+  composites exist. Paley–Zygmund moments = sharp-divisor equidistribution
+  + pair/AP uniformity = HT-AD-strength; even S(X)→∞ open in that form.
 - **S3 red team:** [CONFIRMED sound] scratch replica + in-place compile
   exit 0, standard axioms; hypothesis match exact (12/12 args); traps
   cleared (M=1 excluded, divisors 0 = ∅ handles k=4^p, hk1 redundant).

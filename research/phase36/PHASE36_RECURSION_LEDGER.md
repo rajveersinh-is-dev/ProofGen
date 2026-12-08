@@ -33,6 +33,15 @@ impossible by Korselt; size≥3 subsets exist but fail r−1∣M−1).
 Composite supply produces 0 new p beyond prime hits in box.
 Heuristic scale Σ2^ω/φ=27.2 total vs 6 mod-only hits.
 
+## Step R6 — Composite theory (S2)
+
+Exact criterion: sharp ⟺ ord-Korselt ord_r(k)∣M−1 (Carmichael strictly
+stronger; 2-prime sharp allowed). Heuristic Σν^comp ~ C_k·S(X)~loglog X
+(c=0), suppressed vs prime Main~log X. Probe: 0/389 sharp-compound
+(p≤500 complete factorisation); k=2 control positive. Paley–Zygmund
+moments = HT-AD-strength (sharp-divisor equidistribution + pair/AP
+uniformity). Composite supply ≙ HT-AD, not weaker.
+
 ## Fixpoint
 
 Composite supply formalized end-to-end (def + criterion + infinitude);
