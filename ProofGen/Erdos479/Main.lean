@@ -64,6 +64,7 @@ public import ProofGen.Erdos479.Phase31Dyadic
 public import ProofGen.Erdos479.Phase32TopBlock
 public import ProofGen.Erdos479.Phase33Adjoin
 public import ProofGen.Erdos479.Phase34TopChar
+public import ProofGen.Erdos479.Phase35TopT1
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -373,6 +374,11 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `cast_topMovingSum*_eq`, uniform top Chebotarev hypothesis
     `UTCHyp*` with derivations `TopBlockHyp*_of_UTCHyp*` and complete
     UTC chains both tracks. UTCHyp remains open (singleton regime).
+45. Phase 35 t_p=1 top regime (`Phase35TopT1.lean`): filter
+    characterization `filter_top_eq_t1Four` (top = {2·ord=p−1 ∧ X<4·ord}),
+    `TopT1CharSum*` identities, `UTCHyp1*` with derivations
+    `UTCHyp*_of_UTCHyp1*`, top CS bounds `norm_topMovingSum*_sq_le`,
+    complete UTCHyp1 chains. UTCHyp1 ≡ UTCHyp (filter equality).
 -/
 
 @[expose] public section

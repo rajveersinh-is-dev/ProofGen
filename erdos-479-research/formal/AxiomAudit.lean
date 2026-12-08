@@ -661,3 +661,14 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.TopBlockHypTwo_of_UTCHypTwo
 #print axioms ProofGen.Erdos479.solutionSet_infinite_of_abcConjecture_of_tendsto_sumInvPrimeFour_of_UTCHypFour
 #print axioms ProofGen.Erdos479.solutionSet_infinite_of_eventually_omegaTwo_pos_of_tendsto_sumInvPrimeTwo_of_UTCHypTwo
+
+-- Phase 35: t_p=1 top regime and UTCHyp1
+#print axioms ProofGen.Erdos479.filter_top_eq_t1Four
+#print axioms ProofGen.Erdos479.TopCharSumFour_eq_TopT1
+#print axioms ProofGen.Erdos479.TopCharSumTwo_eq_TopT1
+#print axioms ProofGen.Erdos479.UTCHypFour_of_UTCHyp1Four
+#print axioms ProofGen.Erdos479.UTCHypTwo_of_UTCHyp1Two
+#print axioms ProofGen.Erdos479.norm_topMovingSumFour_sq_le
+#print axioms ProofGen.Erdos479.norm_topMovingSumTwo_sq_le
+#print axioms ProofGen.Erdos479.solutionSet_infinite_of_abcConjecture_of_tendsto_sumInvPrimeFour_of_UTCHyp1Four
+#print axioms ProofGen.Erdos479.solutionSet_infinite_of_eventually_omegaTwo_pos_of_tendsto_sumInvPrimeTwo_of_UTCHyp1Two
