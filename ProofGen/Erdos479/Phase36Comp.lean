@@ -13,6 +13,10 @@ A supply mechanism outside prime-hit HD′: composite divisors.
 
 - `compHitDivsFour k p`: odd squarefree Carmichael divisors `M > 1` of
   `4^p − k`, coprime to `p`, in the discrete-log class `a_p (mod d_p)`.
+  NOTE (Phase 36 S3 audit): prime M also satisfy the filter (Korselt
+  vacuous for primes), so `CompSupplyHypFour` is *weaker* than prime-hit
+  supply — "composite mechanism" overstates novelty; the genuinely new
+  content is M with ≥3 prime factors (2-prime impossible by Korselt).
 - `mem_A_of_compHit`: each such M gives `2·p·M ∈ A k` (even k) via
   `carmichael_divisor_mem_A` (Phase 13).
 - `CompSupplyHypFour k`: arbitrarily large admissible primes carry a

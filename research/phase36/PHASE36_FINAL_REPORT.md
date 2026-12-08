@@ -25,8 +25,12 @@ Audit total: **619 declarations**, standard axioms only.
 - **S2 theory:** divisor character sums ∏(1+χ(q)), Paley–Zygmund
   viability, Korselt density (≥3 prime factors forced for 2-prime
   products impossible) — follow-up commit.
-- **S3 red team:** formalization audit (cast route, decidability,
-  edge case 4^p=k) — follow-up commit.
+- **S3 red team:** [CONFIRMED sound] scratch replica + in-place compile
+  exit 0, standard axioms; hypothesis match exact (12/12 args); traps
+  cleared (M=1 excluded, divisors 0 = ∅ handles k=4^p, hk1 redundant).
+  Terminology correction: prime M also satisfy filter (census hits all
+  prime) — CompSupplyHyp strictly weaker than prime-hit supply;
+  genuinely new content is |supp M|≥3. Docstring fixed.
 
 ## 4. Verification evidence
 
