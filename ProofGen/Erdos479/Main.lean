@@ -58,6 +58,7 @@ public import ProofGen.Erdos479.Phase25MV
 public import ProofGen.Erdos479.Phase26LSQ
 public import ProofGen.Erdos479.Phase27BM
 public import ProofGen.Erdos479.Phase28BMResp
+public import ProofGen.Erdos479.Phase29QSide
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -334,6 +335,11 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     derivations `HTAD*_of_BMRespHyp*`, complete BMResp chains both tracks.
     BMRespHyp(M) is stronger than HT-AD, weaker than BMHyp; plausibly true
     conditional on Main→∞ + gcd-bias vanishing (audits).
+39. Phase 29 q-side double-count identity (`Phase29QSide.lean`):
+    per-pair orthogonality `avgCharPair*_eq`, fiberwise rearrangement
+    `AvgCharDoubleSum*_eq_QSide`, `QSideSum*`/`QSHyp*` definitions,
+    equivalences `QSHyp*_iff_HTAD*`, complete QSHyp chains both tracks.
+    Direct q-side attack blocked at varying-modulus inner sums (audits).
 -/
 
 @[expose] public section

@@ -597,3 +597,13 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.BMRespHypTwo_one_iff
 #print axioms ProofGen.Erdos479.BMRespHypFour_zero_iff
 #print axioms ProofGen.Erdos479.BMRespHypTwo_zero_iff
+
+-- Phase 29: q-side double-count identity and QSHyp equivalence
+#print axioms ProofGen.Erdos479.avgCharPairFour_eq
+#print axioms ProofGen.Erdos479.avgCharPairTwo_eq
+#print axioms ProofGen.Erdos479.AvgCharDoubleSumFour_eq_QSide
+#print axioms ProofGen.Erdos479.AvgCharDoubleSumTwo_eq_QSide
+#print axioms ProofGen.Erdos479.QSHypFour_iff_HTADFour
+#print axioms ProofGen.Erdos479.QSHypTwo_iff_HTADTwo
+#print axioms ProofGen.Erdos479.solutionSet_infinite_of_abcConjecture_of_tendsto_sumInvPrimeFour_of_QSHypFour
+#print axioms ProofGen.Erdos479.solutionSet_infinite_of_eventually_omegaTwo_pos_of_tendsto_sumInvPrimeTwo_of_QSHypTwo
