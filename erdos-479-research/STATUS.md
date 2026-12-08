@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 39 (`Density Reciprocal Divergence`)**; Phases 9-38 committed on branch `erdos-479-phase9` (latest `eae040b`).
+- **Latest Phase**: **Phase 40 (`Fixed-Index Sector Density`)**; Phases 9-39 committed on branch `erdos-479-phase9` (latest `f96d506`).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,356` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,358` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 40 Key Formalized Advances
+1. **j=2 sector formalized**: sectorTwoFour/sectorLeFour (admissible with 2·d_p=p−1), SectorDensityHypFour.
+2. **Chain proved**: sector density ⟹ DensityHypFour ⟹ Σ_{P_k}1/p→∞ ⟹ divMain→∞ / divisor hits (with DivEquid).
+3. **Honest outcome**: no G1–G4 milestone; sector density open (Hooley unconditionality audit pending). Sector is 75–89% of P_k empirically.
 
 ## Phase 39 Key Formalized Advances
 1. **DensityHyp formalized**: positive lower density of admissible primes P_k (cumulative form).
@@ -100,7 +105,7 @@
 ## Phase 23 Key Formalized Advances
 1. **HT-AD formalized** (`HTADFour/Two`): νSum−Main=o(Main) ⟹ signed at any δ<1; err=o(main) ⟹ HT-AD (two-sided orthogonality extracted).
 2. **Complete HT-AD chains** both tracks + k=−3 conditional corollaries.
-3. **Six certified A(−3) seeds in Lean**: 5, 917, 3223, 62911, 326329, 395819 — complete census in box p≤10⁶, q≤10⁷ (S1).
+3. **Six certified A(−3) seeds in Lean**: 5, 917, 3223, 62911, 326369, 395819 — complete census in box p≤10⁶, q≤10⁷ (S1).
 4. **Honest outcome**: no G1–G4 milestone; HT-AD/abc/divergence open; finite seeds ≠ infinitude.
 
 ## Phase 22 Key Formalized Advances

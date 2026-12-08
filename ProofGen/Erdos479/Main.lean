@@ -69,6 +69,7 @@ public import ProofGen.Erdos479.Phase36Comp
 public import ProofGen.Erdos479.Phase37Sharp
 public import ProofGen.Erdos479.Phase38DivEquid
 public import ProofGen.Erdos479.Phase39Density
+public import ProofGen.Erdos479.Phase40Sector
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -405,7 +406,14 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `tendsto_sumInvPrimeFour_of_DensityHyp` (geometric blocks R>16/c +
     harmonic divergence; no AP uniformity needed), with Phase 38
     corollaries. DensityHyp remains open (GRH-Chebotarev strength).
+50. Phase 40 fixed-index sector (`Phase40Sector.lean`): j=2 sector
+    `sectorTwoFour`/`sectorLeFour` (admissible with 2·d_p=p−1),
+    `SectorDensityHypFour`, and chain sector density ⟹ DensityHypFour
+    ⟹ reciprocal divergence (Phase 39) plus divMain/hit-existence
+    corollaries. Sector density remains open (Phase 40 audits:
+    Hooley error budget — unconditional vs GRH).
 -/
+
 
 
 @[expose] public section

@@ -699,3 +699,9 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.tendsto_sumInvPrimeFour_of_DensityHyp
 #print axioms ProofGen.Erdos479.tendsto_divMainFour_of_DensityHyp
 #print axioms ProofGen.Erdos479.exists_gt_of_DivEquid_of_DensityHyp
+
+-- Phase 40: fixed-index (j=2) sector density
+#print axioms ProofGen.Erdos479.card_sectorLeFour_le_primeCounting
+#print axioms ProofGen.Erdos479.DensityHypFour_of_SectorDensityHypFour
+#print axioms ProofGen.Erdos479.tendsto_sumInvPrimeFour_of_SectorDensityHypFour
+#print axioms ProofGen.Erdos479.sectorLeFour_subset_admLeFour
