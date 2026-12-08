@@ -18,7 +18,11 @@ Hooley inclusion–exclusion error budget: finite Chebotarev per field
 unconditional; summed error over m≤y and tail m>y (Brun–Titchmarsh)
 decide GRH vs unconditional positive lower density.
 
-## Step R4 — Sector census (S2, pending); red team (S3, pending)
+## Step R4 — Sector census (S2); red team (S3, pending)
+
+S2 census [COMPUTED exact to 10⁷]: sector ratio ≥0.147 all k (worst
+k=18: 0.147433@10⁷), stable |Δ|≤0.01 last decade; Σ_sector slopes match
+ratios within 0.0025. SUPPORTED.
 
 ## Fixpoint
 

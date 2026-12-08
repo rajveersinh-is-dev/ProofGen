@@ -18,7 +18,7 @@ Taxonomy: **1** formalization; **3** reformulation; **5** obstruction; **6** con
 | Output | Class | Assessment |
 |---|---|---|
 | S1 sector theory | **5/8** | Pending integration (δ_{k,2} formulas; Hooley unconditionality verdict). |
-| S2 sector census | **7** | Pending integration (sector ratios/Σ1/p to 10⁷). |
+| S2 sector census | **7** | Sector ratio ≥0.147 all k at 10⁷ (stable); SUPPORTED. |
 | S3 formalization red team | **5** | Pending integration (incl. Mathlib Chebotarev grep). |
 
 ## Outcome

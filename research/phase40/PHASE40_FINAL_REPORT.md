@@ -25,8 +25,10 @@ Audit total: **636 declarations**, standard axioms only.
   inclusion–exclusion error budget (summed Chebotarev error over m≤y,
   Brun–Titchmarsh tail) — verdict [unconditional | GRH-needed] —
   follow-up commit.
-- **S2 sector census:** sector counts/ratios/Σ1/p to 10⁷, j-distribution
-  — follow-up commit.
+- **S2 sector census:** [COMPUTED exact to 10⁷] sector ratio ≥0.147 for
+  all five k (worst k=18: 0.147433 at 10⁷), |ratio(10⁷)−ratio(10⁶)|≤0.01;
+  Σ_sector 1/p slopes agree with final ratios within 0.0025. Verdict
+  SUPPORTED (ratio ≳0.10).
 - **S3 red team:** formalization audit + Mathlib Chebotarev grep
   — follow-up commit.
 
