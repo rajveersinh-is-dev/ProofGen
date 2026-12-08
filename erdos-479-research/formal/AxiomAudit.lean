@@ -692,3 +692,4 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.exists_gt_of_DivEquid
 #print axioms ProofGen.Erdos479.compHitDivsFour_subset_allSqfreeDivsFour
 #print axioms ProofGen.Erdos479.nuAllSumFour_eq_of_forall_zero_gt
+#print axioms ProofGen.Erdos479.tendsto_divMainFour_of_tendsto_sumInvPrime

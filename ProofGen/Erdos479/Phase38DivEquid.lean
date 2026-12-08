@@ -211,4 +211,36 @@ theorem exists_gt_of_DivEquid {k : ℤ} {B₀ : ℕ}
   have hconst := nuAllSumFour_eq_of_forall_zero_gt hzero X hX2
   linarith [hX1, hconst]
 
+/-- **divMain diverges from Σ1/p alone** (Phase 38 S3 strengthening):
+`2^{ω'}/φ ≥ 1/p` unconditionally (ω'≥0), so eventual ω≥1 is not needed. -/
+theorem tendsto_divMainFour_of_tendsto_sumInvPrime {k : ℤ}
+    (hS : Filter.Tendsto (sumInvPrimeFour k) Filter.atTop Filter.atTop) :
+    Filter.Tendsto (divMainFour k) Filter.atTop Filter.atTop := by
+  classical
+  rw [Filter.tendsto_atTop] at hS ⊢
+  intro b
+  filter_upwards [hS b] with X hX
+  have hterm : ∀ p ∈ admLeFour k X,
+      ((p : ℝ))⁻¹ ≤ (2 : ℝ) ^ (omegaCoprimeFour k p) / (Nat.totient (ordFour p) : ℝ) := by
+    intro p hp
+    have hpAdm : p ∈ admissibleFourPrimes k := (mem_admLeFour_iff.mp hp).2
+    have hφpos_nat : 0 < Nat.totient (ordFour p) :=
+      Nat.totient_pos.mpr (ordFour_pos_of_mem_admFour hpAdm)
+    have hφposR : (0 : ℝ) < (Nat.totient (ordFour p) : ℝ) := by exact_mod_cast hφpos_nat
+    have hφle : (Nat.totient (ordFour p) : ℝ) ≤ (p : ℝ) := by
+      have h1 : Nat.totient (ordFour p) ≤ ordFour p := Nat.totient_le _
+      have h2 : ordFour p ≤ p := ordFour_le_of_mem hpAdm
+      exact_mod_cast le_trans h1 h2
+    have h2ω : (1 : ℝ) ≤ (2 : ℝ) ^ (omegaCoprimeFour k p) :=
+      one_le_pow₀ (by norm_num)
+    have hppos : (0 : ℝ) < (p : ℝ) := by
+      obtain ⟨hprime, hp2, -, -⟩ := hpAdm
+      exact_mod_cast (by omega : 0 < p)
+    calc ((p : ℝ))⁻¹ = 1 / (p : ℝ) := (one_div (p : ℝ)).symm
+      _ ≤ (2 : ℝ) ^ (omegaCoprimeFour k p) / (p : ℝ) := by gcongr
+      _ ≤ (2 : ℝ) ^ (omegaCoprimeFour k p) / (Nat.totient (ordFour p) : ℝ) := by
+          gcongr
+  unfold divMainFour sumInvPrimeFour at *
+  exact le_trans hX (Finset.sum_le_sum hterm)
+
 end ProofGen.Erdos479

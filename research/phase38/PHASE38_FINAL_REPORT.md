@@ -20,11 +20,16 @@ Erdős Problem 479 remains **OPEN**. `Statement.lean` byte-identical.
 3. Supporting: omegaCoprimeFour mono, admLe prefix split, νAll eventual
    constancy pattern.
 
-Audit total: **627 declarations**, standard axioms only.
+Audit total: **628 declarations**, standard axioms only.
 
 ## 3. Programme results (3 subagents, pending at report time)
 
-- **S1 census:** Σν^{all,Q} vs Σ2^{ω^Q}/φ trend — follow-up commit.
+- **S1 census:** [COMPUTED truncated] A′_Q (full ω′ divisors incl. 2, q≤p):
+  Σν=103 vs ΣE=123.7 (ratio 0.833, per-k 0.78–0.93) — tracks E within
+  factor-2 band; B-primary (q>p only) Σν=13 vs ΣE=27.2 (0.478, borderline
+  outside band). pow(2,2pM,2pM) true exactly on size≤1 hits (14/103),
+  false on all size≥2 — no sharpness, as expected. Cross-validated vs
+  Phases 20/36/37 exactly (0 mismatches, 220,524 hits powmod-verified).
 - **S2 theory:** exact character formula proved (q∣d_p factors delete via
   χ(q)=0; main term counts exactly 2^{ω'} unit squarefree divisors;
   subgroup obstruction: a_p∉H_p ⇒ ν^{all}_p=0). Parseval correction:
@@ -37,13 +42,21 @@ Audit total: **627 declarations**, standard axioms only.
   sharp fraction ≈C_k/2^{ω'}→0 (census p≤500: Σν^{all}=39 with 8 values
   ν^{all}>0 but sharp=0). DivEquid ⟹ hits i.o. proved conditional —
   no A(k) elements follow.
-- **S3 red team:** formalization audit (ω' main-term correction adopted
-  pre-emptively in lead design) — follow-up commit.
+- **S3 formalization red team:** definitions confirmed correct as
+  implemented (no Odd filter — even hits genuine when d_p odd, e.g.
+  k=4,p=7: ν^{all}=8 vs ν^{odd}=4; ω′ must count all q∤d_p not just q>p ✓
+  as implemented). Counting identity #{M sqfree, gcd(M,d)=1}=2^{ω'}
+  scratch-proved (needs N_p≠0: k=64,p=3 phantom main term 1 vs ∅ —
+  per-prime caveat recorded). **Stronger finding adopted:**
+  divMain→∞ from Σ1/p alone (2^{ω'}≥1 unconditional) —
+  `tendsto_divMainFour_of_tendsto_sumInvPrime` proved this phase;
+  ω-eventual redundant for divMain divergence. Warning: ν^{all}>0 alone
+  is not supply (M=1/even/p-dividing/non-Korselt hits).
 
 ## 4. Verification evidence
 
 - `lake build`: **exit 0**, `Build completed successfully (8354 jobs)`.
-- Axiom audit: **exit 0**, **627** declarations, **0** non-standard.
+- Axiom audit: **exit 0**, **628** declarations, **0** non-standard.
 - `Statement.lean`: **0-byte diff**; marker scan: **0 code hits**.
 - `phase38_verify_suite.py`: **exit 0**, `PASS` (12 records).
 

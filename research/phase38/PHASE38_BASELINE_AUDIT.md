@@ -10,7 +10,7 @@ divisor-class sums in varying moduli (all-squarefree divisor hits), formalized.
 | Check | Result |
 |---|---|
 | `lake build` | exit 0, `8354` jobs |
-| Axiom audit | exit 0, `627` declarations, 0 non-standard |
+| Axiom audit | exit 0, `628` declarations, 0 non-standard |
 | `git diff -- ProofGen/Erdos479/Statement.lean` | 0 bytes |
 | Forbidden markers | 0 code hits |
 

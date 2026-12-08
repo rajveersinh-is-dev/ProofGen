@@ -16,7 +16,7 @@
 - **Command:** `lake env lean erdos-479-research/formal/AxiomAudit.lean`
 - **Exit code:** `0`
 - **Saved output:** `research/phase38/computational/axiom_audit_phase38.txt`
-- **Audited declarations:** `627` (`623` pre-Phase-38 + `4` Phase 38 entries).
+- **Audited declarations:** `628` (`623` pre-Phase-38 + `4` Phase 38 entries).
 - **Non-standard axioms:** `0`.
 - Spot-verified: `tendsto_divMainFour_of_eventually_omega`,
   `exists_gt_of_DivEquid` on `[propext, Classical.choice, Quot.sound]`.
