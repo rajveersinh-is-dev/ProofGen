@@ -50,6 +50,7 @@ public import ProofGen.Erdos479.Phase16HDBridgeTwo
 public import ProofGen.Erdos479.Phase19ABC
 public import ProofGen.Erdos479.Phase20AbcBridge
 public import ProofGen.Erdos479.Phase21ErrorBridge
+public import ProofGen.Erdos479.Phase21Base2Bang
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -277,7 +278,13 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `solutionSet_infinite_of_abcConjecture_of_tendsto_sumInvPrimeFour_of_isLittleO_errFour`
     (even `k ≠ 0`: abc + `Σ_{P_k} 1/p = ∞` + `err = o(main)` ⟹ infinite) and
     `solutionSet_infinite_of_eventually_omegaTwo_pos_of_tendsto_sumInvPrimeTwo_of_isLittleO_errTwo`.
-    All analytic inputs remain open hypotheses.
+    All analytic inputs remain open hypotheses. Addenda (same phase):
+    `sqrt_mainTermFour_sub_sq_le_errFour` (Parseval: `err ≥ √(main−main²)` —
+    the literal `err ≤ main/2` clause is heuristically false since
+    `main_p ≪ 1`), the signed repair `solutionSet_infinite_of_tendsto_nuSumFour`
+    (νSum→∞ alone ⟹ infinite), and unconditional base-2 Bang classes in
+    `Phase21Base2Bang.lean` (`omegaTwo_pos_eventually_neg_two_pow`,
+    `omegaTwo_pos_eventually_two_pow_even`).
 -/
 
 @[expose] public section

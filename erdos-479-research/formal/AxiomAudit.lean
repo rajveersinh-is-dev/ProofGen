@@ -487,3 +487,13 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.errFour_le_totient_mul_mainTermFour
 #print axioms ProofGen.Erdos479.solutionSet_infinite_of_abcConjecture_of_tendsto_sumInvPrimeFour_of_isLittleO_errFour
 #print axioms ProofGen.Erdos479.solutionSet_infinite_of_eventually_omegaTwo_pos_of_tendsto_sumInvPrimeTwo_of_isLittleO_errTwo
+
+-- Phase 21b: signed repair, Parseval lower bound, base-2 Bang classes
+#print axioms ProofGen.Erdos479.nuSumFour_tendsto_unbounded
+#print axioms ProofGen.Erdos479.reciprocalFourPrimeSupply_of_tendsto_nuSumFour
+#print axioms ProofGen.Erdos479.solutionSet_infinite_of_tendsto_nuSumFour
+#print axioms ProofGen.Erdos479.sqrt_mainTermFour_sub_sq_le_errFour
+#print axioms ProofGen.Erdos479.exists_prime_gt_dvd_two_pow_sub_neg_two_pow
+#print axioms ProofGen.Erdos479.exists_prime_gt_dvd_two_pow_sub_two_pow_of_even
+#print axioms ProofGen.Erdos479.omegaTwo_pos_eventually_neg_two_pow
+#print axioms ProofGen.Erdos479.omegaTwo_pos_eventually_two_pow_even

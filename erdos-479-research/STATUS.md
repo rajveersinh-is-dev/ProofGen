@@ -1,12 +1,18 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 20 (`RPow Bridge + Base-2 Obstruction`)** in the working tree (Phases 10–19 are also uncommitted on branch `erdos-479-phase9`).
-- **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–20: no G1–G4 milestone, no new fixed $k$ solved).
+- **Latest Phase**: **Phase 21 (`Error Barrier + Complete Conditional Chains`)**; Phases 9–20 committed as `eef260a` on branch `erdos-479-phase9`.
+- **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–21: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,316` jobs**, zero errors, zero `sorry` warnings.
-- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`463` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+- `lake build`: **Exit `0`**, **`8,320` jobs**, zero errors, zero `sorry` warnings.
+- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`474` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 21 Key Formalized Advances
+1. **Per-prime error barrier** (`errFour_le_totient_mul_mainTermFour`): `err ≤ (φ(d_p)−1)·main`, sharp at ω=1 — the half bound is irreducibly averaged.
+2. **Complete conditional chains** (both tracks): abc/eω₂ + `Σ1/p` divergence + `err=o(main)` ⟹ `(solutionSet k).Infinite`.
+3. **Commit** `eef260a`: Phases 9–20 (+ Phase 21 Lean). Large regenerable JSONs excluded; Conjecture 84 files untouched.
+4. **Honest outcome**: no G1–G4 milestone; abc, reciprocal divergence, error little-o remain open.
 
 ## Phase 20 Key Formalized Advances
 1. **RPow bridge** (`abcConjecture_imp_abcPow10`, `omegaFour_pos_eventually_of_abcConjecture`): the full abc conjecture (rpow form) implies `AbcPow10`, hence eventual non-smoothness at base 4 — in Lean, from the named conjecture.

@@ -501,7 +501,7 @@ def main() -> int:
     if not checkpoints or checkpoints[-1] != xmax:
         checkpoints.append(xmax)
     out_path = args.out or (Path(__file__).resolve().parent / "phase21_equidistribution_proxy.json")
-    path17 = Path(__file__).resolve().parents[2] / "research" / "phase17" / "computational" / "phase17_hd_divergence2.json"
+    path17 = Path(__file__).resolve().parents[2] / "phase17" / "computational" / "phase17_hd_divergence2.json"
 
     print(f"Phase21 proxy: ks={ks} X={xmax} Q={trial_limit} Qcut={qcut}", flush=True)
     primes_all = sieve_primes(max(xmax, trial_limit))

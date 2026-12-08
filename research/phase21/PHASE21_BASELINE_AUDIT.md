@@ -9,8 +9,8 @@ search for a non-primorial base-2 non-smoothness argument; commit Phases 10–20
 
 | Check | Result |
 |---|---|
-| `lake build` | exit 0, `8318` jobs |
-| Axiom audit | exit 0, `466` declarations, 0 non-standard |
+| `lake build` | exit 0, `8320` jobs |
+| Axiom audit | exit 0, `474` declarations, 0 non-standard |
 | `git diff -- ProofGen/Erdos479/Statement.lean` | 0 bytes |
 | Forbidden markers | 0 code hits |
 

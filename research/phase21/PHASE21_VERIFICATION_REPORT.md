@@ -9,7 +9,7 @@
 
 - **Command:** `lake build`
 - **Exit code:** `0`
-- **Result:** `Build completed successfully (8318 jobs).`
+- **Result:** `Build completed successfully (8320 jobs).`
 - **Errors:** `0`; **`sorry` warnings:** `0`.
 
 ## 2. Axiom / trust-base audit
@@ -17,7 +17,7 @@
 - **Command:** `lake env lean erdos-479-research/formal/AxiomAudit.lean`
 - **Exit code:** `0`
 - **Saved output:** `research/phase21/computational/axiom_audit_phase21.txt`
-- **Audited declarations:** `466` (`463` pre-Phase-21 + `3` Phase 21 entries).
+- **Audited declarations:** `474` (`463` pre-Phase-21 + `3` Phase 21 entries).
 - **Non-standard axioms:** `0`.
 - Phase 21 entries on `[propext, Classical.choice, Quot.sound]`:
   `errFour_le_totient_mul_mainTermFour` and the two complete-chain theorems.

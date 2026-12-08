@@ -138,7 +138,7 @@ def part_a() -> dict:
           and len(smooth_cases) == run_info["total_smooth"] == 3
           and inconsistencies == 0)
     return {
-        "source": str(PHASE18_JSON),
+        "source": "research/phase18/computational/phase18_smoothness_two.json",
         "per_k": per_k,
         "total_admissible_records": total_adm,
         "total_smooth": len(smooth_cases),
