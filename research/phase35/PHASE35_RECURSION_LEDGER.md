@@ -25,6 +25,13 @@ X^{5/2} vs X/logX; no truncation window θ<1/6 vs θ>1/2); large sieve
 blocked (injective moduli, p-dependent coefficients, length 4^X).
 UTCHyp1⟺UTCHyp⟺TopBlockHyp proved equivalence.
 
+## Step R5 — Top CS computation (S2)
+
+[COMPUTED truncated] CS-pairs/Main_Q = 1443/1514/1518 at corner, growing
+monotonically; rescue condition Main_true ≥ 7513/2250/2871 (~10³× scale).
+CS route dead in top regime (strategy, not TopBlockHyp). t_p=1 filter
+equality verified on 21/21 checkpoint×k instances.
+
 ## Fixpoint
 
 t_p=1 regime isolated exactly in Lean; analytic content unchanged

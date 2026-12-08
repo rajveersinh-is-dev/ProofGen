@@ -30,8 +30,14 @@ Audit total: **615 declarations**, standard axioms only.
   ≍X^{3θ−1/2}(log X)², summed ≍X^{5/2} vs main X/log X (ratio ~10¹⁴–10¹⁹
   at X=10⁶); truncation tradeoff no window (θ<1/6 vs θ>1/2). UTCHyp1 ⟺
   UTCHyp ⟺ TopBlockHyp [PROVED equivalence, zero weakening].
-- **S2 top CS computation:** pending at report time (CS overshoot
-  factors in top regime); follow-up commit.
+- **S2 top CS computation:** [COMPUTED truncated] CS-pairs overshoot
+  √(N_top·Σpairs_top)/Main_Q = 1443/1514/1518 (k=36/18/10) at corner,
+  growing monotonically (≥6 already at X=10³); rescue needs
+  Main_true ≥ √(N·Σpairs^Q) = 7513/2250/2871 (~10³× certified scale).
+  Σ|D^Q|² tiny only because ν_top^Q≡0 (truncation artefact, not a lower
+  bound). Verdict: **CS route dead in top regime** — kills the proof
+  strategy, not TopBlockHyp (whose smallness is first-moment, CS-inaccessible).
+  t_p=1 filter equality verified computationally (21/21 instances exact).
 - **S3 derivation red team:** [CONFIRMED] filter equality (both mem_admLe
   components load-bearing; unconditional predicate iff false — countermodel
   p=100,X=30,d=10; edges ordFour 3=1, ordFour 5=2 verified), TopT1/UTCHyp1
