@@ -29,6 +29,13 @@ p-dependent — blocked.
 
 Identity/derivation audit; follow-up commit.
 
+## Step R5 — Derivation red team (S2)
+
+[CONFIRMED] ord characterization, cast identity (plain exact; push_cast
+route unnecessary), UTCHyp transfer both directions — equivalence/
+repackaging flagged: "uniform" has no ∀j quantifier. All scratch-compiled
+with standard axioms.
+
 ## Fixpoint
 
 Top-block character sums formalized; uniform Chebotarev route proved

@@ -17,7 +17,7 @@ Taxonomy: **1** formalization; **3** reformulation; **5** obstruction; **6** con
 | Output | Class | Assessment |
 |---|---|---|
 | S1 top-block audit | **5** | BLOCKED at every θ: GRH-Chebotarev error/main ≍X^{2θ−1/2} (optimistic) / X^{3θ−1/2} (realistic degree ℓ(ℓ−1)); summed error ≍X^{5/2} vs main X/logX; truncation tradeoff no window (θ<1/4 vs θ>1/2). |
-| S2 derivation red team | **5** | Pending integration. |
+| S2 derivation red team | **5** | All PASS scratch-compiled; repackaging flagged ("uniform" has no ∀j quantifier); inclusion-only top filter ⊊ half-order set noted. |
 
 ## Outcome
 

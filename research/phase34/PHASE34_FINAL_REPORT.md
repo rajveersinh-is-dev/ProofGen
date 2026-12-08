@@ -36,7 +36,10 @@ Audit total: **606 declarations**, standard axioms only.
   Numerics: diagonal |TopSum_Q|/Main_Q strictly decreasing (corner
   0.0037/0.0022/0.0027), ν_top≡0 so ratio = truncated top main share;
   bias scale exceeds it 77–328× — inconclusive alone.
-- **S2 derivation red team:** pending at report time; follow-up commit.
+- **S2 derivation red team:** all items [CONFIRMED] scratch-compiled
+  (ord characterization, cast identity via plain `exact`, UTCHyp transfer
+  both directions); repackaging flagged — "uniform" carries no ∀j
+  quantifier. Lead lake build gate subsequently passed (8346 jobs).
 
 ## 4. Verification evidence
 
