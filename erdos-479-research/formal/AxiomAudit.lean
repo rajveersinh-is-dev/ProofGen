@@ -557,3 +557,16 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.solutionSet_infinite_of_abcConjecture_of_tendsto_sumInvPrimeFour_of_MVHypFour
 #print axioms ProofGen.Erdos479.solutionSet_infinite_of_eventually_omegaTwo_pos_of_tendsto_sumInvPrimeTwo_of_MVHypTwo
 #print axioms ProofGen.Erdos479.mem_A_27_174934013
+
+-- Phase 26: Parseval identity, off-diagonal LSQ hypothesis, CS barrier
+#print axioms ProofGen.Erdos479.parseval_sum_norm_sq_four
+#print axioms ProofGen.Erdos479.parseval_sum_norm_sq_two
+#print axioms ProofGen.Erdos479.sum_norm_sq_erase_four
+#print axioms ProofGen.Erdos479.sum_norm_sq_erase_two
+#print axioms ProofGen.Erdos479.norm_sum_sq_le_card_mul_sum_norm_sq
+#print axioms ProofGen.Erdos479.defectSqFour_term_le
+#print axioms ProofGen.Erdos479.defectSqTwo_term_le
+#print axioms ProofGen.Erdos479.defectSqFour_le
+#print axioms ProofGen.Erdos479.defectSqTwo_le
+#print axioms ProofGen.Erdos479.norm_AvgCharSumFour_sq_le
+#print axioms ProofGen.Erdos479.norm_AvgCharSumTwo_sq_le

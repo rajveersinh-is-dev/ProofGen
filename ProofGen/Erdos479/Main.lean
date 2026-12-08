@@ -55,6 +55,7 @@ public import ProofGen.Erdos479.Phase22SignedEquid
 public import ProofGen.Erdos479.Phase23HTAD
 public import ProofGen.Erdos479.Phase24AvgChar
 public import ProofGen.Erdos479.Phase25MV
+public import ProofGen.Erdos479.Phase26LSQ
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -313,6 +314,13 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `avgCharSum*_per_prime`, summed `AvgCharSum*_eq_double`, equivalence
     `MVHyp*_iff_AvgCharHyp*`, and complete MV chains both tracks.
     MVHyp retains all analytic difficulty of HT-AD (repackaging, labeled).
+36. Phase 26 large-sieve-strength off-diagonal layer (`Phase26LSQ.lean`):
+    Parseval identities `parseval_sum_norm_sq_*`, erased forms,
+    `pairsCard*`/`OffDiag*`/`LSQHyp*` (off-diagonal = o(Main)),
+    defect-square bounds `defectSq*_le : Σ‖ν−main‖² ≤ Σ pairs`, generic
+    Cauchy–Schwarz, and barriers `norm_AvgCharSum*_sq_le`
+    (`‖AvgCharSum‖² ≤ N_X·PairsSum` — the √N loss). LSQHyp is
+    insufficient for HT-AD (countermodels in audits); labeled honestly.
 -/
 
 @[expose] public section
