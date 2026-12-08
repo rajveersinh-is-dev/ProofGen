@@ -72,6 +72,7 @@ public import ProofGen.Erdos479.Phase39Density
 public import ProofGen.Erdos479.Phase40Sector
 public import ProofGen.Erdos479.Phase41UB
 public import ProofGen.Erdos479.Phase42LargeTail
+public import ProofGen.Erdos479.Phase43Split
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -429,7 +430,16 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     Exceptions k=±1 are sharp (positive density). Corollary
     `SectorDensityHypFour_of_SectorUBHypFour'`: UB package without the
     large-tail component still yields sector density.
+53. Phase 43 split densities (`Phase43Split.lean`): unconditional finite
+    inclusion–exclusion `finPassCard_eq_sum_split` (FinPass = Σ±levelCount
+    over radicals, no tail), `SectorSplitHypFour` (complete-splitting
+    densities c_{m,n}>0 uniformly + uniform δ(y₁) positivity), derivation
+    `finPass_lower_bound_of_SectorSplitHypFour`, and
+    `SectorDensityHypFour_of_SectorChebUBHypFour` (split + intermediate UB
+    ⟹ sector density, large tail from Phase 42). Split densities remain
+    open (abelian Chebotarev-identity, absent from Mathlib).
 -/
+
 
 
 

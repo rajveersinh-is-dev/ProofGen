@@ -1,12 +1,18 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 42 (`Large Tail Discharged`)**; Phases 9-41 committed on branch `erdos-479-phase9` (latest `e51ec6e`).
+- **Latest Phase**: **Phase 43 (`Split Densities for FinPass`)**; Phases 9-42 committed on branch `erdos-479-phase9` (latest `8916755`).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,362` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,364` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 43 Key Formalized Advances
+1. **Exact FinPass identity proved**: FinPass(X)=Σ±levelCount(rad,rad) over powersets (finite, no tail), via radCondEquiv.
+2. **FinPassHyp eliminated**: replaced by SectorSplitHypFour (complete-splitting densities c_{m,n}=1/[K_{m,n}:Q]>0 uniform + δ(y₁)≥δ uniform); derivation in Lean.
+3. **S1 corrections**: K_{m,n} nonabelian metabelian (identity-class density via ζ_K prime ideal theorem suffices); δ(y₀)≥δ∞/2 ∀y₀; k=−30 δ∞=0.182786 (Phase 40 value corrected).
+4. **Honest outcome**: no G1–G4 milestone; split densities open (Dedekind-zeta infrastructure absent from Mathlib).
 
 ## Phase 42 Key Formalized Advances
 1. **LargeTailHypFour proved unconditional** (k∉{1,−1}): elementary divisor counting, ω(N)≤log₂N, small-order bound ≪Y².
@@ -118,7 +124,7 @@
 ## Phase 23 Key Formalized Advances
 1. **HT-AD formalized** (`HTADFour/Two`): νSum−Main=o(Main) ⟹ signed at any δ<1; err=o(main) ⟹ HT-AD (two-sided orthogonality extracted).
 2. **Complete HT-AD chains** both tracks + k=−3 conditional corollaries.
-3. **Six certified A(−3) seeds in Lean**: 5, 917, 3223, 62911, 326479, 395819 — complete census in box p≤10⁶, q≤10⁷ (S1).
+3. **Six certified A(−3) seeds in Lean**: 5, 917, 3223, 62911, 326519, 395819 — complete census in box p≤10⁶, q≤10⁷ (S1).
 4. **Honest outcome**: no G1–G4 milestone; HT-AD/abc/divergence open; finite seeds ≠ infinitude.
 
 ## Phase 22 Key Formalized Advances

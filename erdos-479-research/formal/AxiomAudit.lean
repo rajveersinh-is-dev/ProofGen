@@ -722,3 +722,9 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.largeBadSetFour_subset
 #print axioms ProofGen.Erdos479.LargeTailHypFour_of_ne
 #print axioms ProofGen.Erdos479.SectorDensityHypFour_of_SectorUBHypFour'
+
+-- Phase 43: complete-splitting (FinPass) densities
+#print axioms ProofGen.Erdos479.radCondEquiv
+#print axioms ProofGen.Erdos479.finPassCard_eq_sum_split
+#print axioms ProofGen.Erdos479.finPass_lower_bound_of_SectorSplitHypFour
+#print axioms ProofGen.Erdos479.SectorDensityHypFour_of_SectorChebUBHypFour
