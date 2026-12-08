@@ -105,7 +105,7 @@
 ## Phase 23 Key Formalized Advances
 1. **HT-AD formalized** (`HTADFour/Two`): νSum−Main=o(Main) ⟹ signed at any δ<1; err=o(main) ⟹ HT-AD (two-sided orthogonality extracted).
 2. **Complete HT-AD chains** both tracks + k=−3 conditional corollaries.
-3. **Six certified A(−3) seeds in Lean**: 5, 917, 3223, 62911, 326369, 395819 — complete census in box p≤10⁶, q≤10⁷ (S1).
+3. **Six certified A(−3) seeds in Lean**: 5, 917, 3223, 62911, 326399, 395819 — complete census in box p≤10⁶, q≤10⁷ (S1).
 4. **Honest outcome**: no G1–G4 milestone; HT-AD/abc/divergence open; finite seeds ≠ infinitude.
 
 ## Phase 22 Key Formalized Advances

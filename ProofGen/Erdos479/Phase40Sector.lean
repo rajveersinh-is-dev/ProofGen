@@ -103,4 +103,31 @@ theorem exists_gt_of_DivEquid_of_SectorDensityHyp {k : ℤ} {B₀ : ℕ}
   exists_gt_of_DivEquid_of_DensityHyp hω
     (DensityHypFour_of_SectorDensityHypFour hS) hE
 
+/-- Monotonicity of sector prefixes. -/
+theorem sectorLeFour_mono {k : ℤ} {X Y : ℕ} (hXY : X ≤ Y) :
+    sectorLeFour k X ⊆ sectorLeFour k Y := by
+  intro p hp
+  obtain ⟨hpX, hpSec⟩ := mem_sectorLeFour_iff.mp hp
+  exact mem_sectorLeFour_iff.mpr ⟨le_trans hpX hXY, hpSec⟩
+
+/-- Sector card ≤ admissible card. -/
+theorem card_sectorLeFour_le_card_admLeFour (k : ℤ) (X : ℕ) :
+    (sectorLeFour k X).card ≤ (admLeFour k X).card :=
+  Finset.card_le_card (sectorLeFour_subset_admLeFour k X)
+
+/-- j=2 for k as well as for 4 (admissibility identifies the orders). -/
+theorem sectorTwoFour_iff_orderOf_k {k : ℤ} {p : ℕ} :
+    sectorTwoFour k p ↔
+      p ∈ admissibleFourPrimes k ∧ 2 * orderOf (k : ZMod p) = p - 1 := by
+  constructor
+  · intro h
+    obtain ⟨-, -, -, hord⟩ := h.1
+    exact ⟨h.1, by rw [hord]; exact h.2⟩
+  · intro h
+    obtain ⟨-, -, -, hord⟩ := h.1
+    exact ⟨h.1, by
+      show 2 * orderOf (4 : ZMod p) = p - 1
+      rw [← hord]
+      exact h.2⟩
+
 end ProofGen.Erdos479

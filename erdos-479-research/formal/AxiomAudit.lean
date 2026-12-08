@@ -705,3 +705,8 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.DensityHypFour_of_SectorDensityHypFour
 #print axioms ProofGen.Erdos479.tendsto_sumInvPrimeFour_of_SectorDensityHypFour
 #print axioms ProofGen.Erdos479.sectorLeFour_subset_admLeFour
+
+-- Phase 40 follow-up: sector monotonicity/card/orderOf-k characterization (S3 additions)
+#print axioms ProofGen.Erdos479.sectorLeFour_mono
+#print axioms ProofGen.Erdos479.card_sectorLeFour_le_card_admLeFour
+#print axioms ProofGen.Erdos479.sectorTwoFour_iff_orderOf_k

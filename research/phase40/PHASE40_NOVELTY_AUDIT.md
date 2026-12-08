@@ -19,7 +19,7 @@ Taxonomy: **1** formalization; **3** reformulation; **5** obstruction; **6** con
 |---|---|---|
 | S1 sector theory | **5/8** | δ_{k,2} model ≤0.3% of empirical; GRH needed at intermediate-ℓ range (precise gap isolated, unconditional ends proved); double-Möbius correction. |
 | S2 sector census | **7** | Sector ratio ≥0.147 all k at 10⁷ (stable); SUPPORTED. |
-| S3 formalization red team | **5** | Pending integration (incl. Mathlib Chebotarev grep). |
+| S3 formalization red team | **5** | PASS (scratch + in-place); junk-p=0 trap documented; Mathlib Chebotarev density ABSENT (new formalization needed for any such step). |
 
 ## Outcome
 

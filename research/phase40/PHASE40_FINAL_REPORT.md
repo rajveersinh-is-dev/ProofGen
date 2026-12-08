@@ -17,7 +17,7 @@ Erdős Problem 479 remains **OPEN**. `Statement.lean` byte-identical.
 3. `tendsto_sumInvPrimeFour_of_SectorDensityHypFour` (Phase 39 chain).
 4. Corollaries: divMain divergence; divisor-hit existence with DivEquid.
 
-Audit total: **636 declarations**, standard axioms only.
+Audit total: **639 declarations**, standard axioms only.
 
 ## 3. Programme results (3 subagents, pending at report time)
 
@@ -38,13 +38,20 @@ Audit total: **636 declarations**, standard axioms only.
   all five k (worst k=18: 0.147433 at 10⁷), |ratio(10⁷)−ratio(10⁶)|≤0.01;
   Σ_sector 1/p slopes agree with final ratios within 0.0025. Verdict
   SUPPORTED (ratio ≳0.10).
-- **S3 red team:** formalization audit + Mathlib Chebotarev grep
-  — follow-up commit.
+- **S3 red team:** [PASS] — independent scratch skeleton compiles
+  (exit 0, standard axioms); committed file matches plan. Traps:
+  file-local `open Classical` load-bearing (negative probe fails);
+  bare `2*ordFour p = p−1` true at junk p=0 — admissibility conjunct
+  load-bearing, never drop. **Mathlib Chebotarev density theorem
+  ABSENT** (0 hits in Mathlib/Archive v4.36.0; only Dirichlet-density
+  definition + infinitude results) — any Chebotarev step is new
+  formalization. Three scratch-proved lemmas added in follow-up
+  (`sectorLeFour_mono`, card mono, `sectorTwoFour_iff_orderOf_k`).
 
 ## 4. Verification evidence
 
 - `lake build`: **exit 0**, `Build completed successfully (8358 jobs)`.
-- Axiom audit: **exit 0**, **636** declarations, **0** non-standard.
+- Axiom audit: **exit 0**, **639** declarations, **0** non-standard.
 - `Statement.lean`: **0-byte diff**; marker scan: **0 code hits**.
 - `phase40_verify_suite.py`: **exit 0**, `PASS` (11 records).
 

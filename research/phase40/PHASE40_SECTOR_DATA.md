@@ -7,7 +7,7 @@
 No Lean files were edited.
 
 **Reproduce:** `python research\phase40\computational\phase40_sector.py`
-from the repo root (standard library only; runtime 25.6 s in the recorded
+from the repo root (standard library only; runtime ≈26 s in the recorded
 run, well under the 12-minute budget).
 
 ## Definitions

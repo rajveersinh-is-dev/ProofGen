@@ -16,7 +16,7 @@
 - **Command:** `lake env lean erdos-479-research/formal/AxiomAudit.lean`
 - **Exit code:** `0`
 - **Saved output:** `research/phase40/computational/axiom_audit_phase40.txt`
-- **Audited declarations:** `636` (`632` pre-Phase-40 + `4` Phase 40 entries).
+- **Audited declarations:** `639` (`632` pre-Phase-40 + `4` Phase 40 entries).
 - **Non-standard axioms:** `0`.
 - Spot-verified: `DensityHypFour_of_SectorDensityHypFour`,
   `tendsto_sumInvPrimeFour_of_SectorDensityHypFour`

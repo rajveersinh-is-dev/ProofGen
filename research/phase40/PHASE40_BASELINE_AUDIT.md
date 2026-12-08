@@ -10,7 +10,7 @@ chain to reciprocal divergence; audit unconditionality (Hooley budget).
 | Check | Result |
 |---|---|
 | `lake build` | exit 0, `8358` jobs |
-| Axiom audit | exit 0, `636` declarations, 0 non-standard |
+| Axiom audit | exit 0, `639` declarations, 0 non-standard |
 | `git diff -- ProofGen/Erdos479/Statement.lean` | 0 bytes |
 | Forbidden markers | 0 code hits |
 
