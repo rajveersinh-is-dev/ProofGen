@@ -19,5 +19,5 @@ p≤10⁶, q≤10⁷. No iteration mechanism at any target.
 
 ## 3. Recorded defects / housekeeping
 
-1. Phase 27 to be committed (follow-up to `a33d3e8`); S2/S3 integration pending.
+1. Phase 27 committed (`61b0dce` + follow-up); S3 integrated, S2 BM design pending/follow-up.
 2. `PHASE11_SELFLOG_DESCENT.md` §5 still needs an explicit König's-lemma step.

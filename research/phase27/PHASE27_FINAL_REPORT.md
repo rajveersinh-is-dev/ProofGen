@@ -31,9 +31,11 @@ Audit total: **544 declarations**, standard axioms only.
 - **S2 BM design:** uniform-over-β truth doubtful (per-q adversarial
   alignment ≫ Main heuristically); restricted classes assessed;
   recommended statement adopted by lead with honest labeling.
-- **S3 BM red team:** pending at report time; integrated in follow-up
-  commit (derivation audit). Lead implementation follows the
-  Phase 24/25-confirmed patterns.
+- **S3 BM red team:** specialization algebra [CONFIRMED] (scratch-compiled
+  both indicator forms); uniform-β BMHyp [HEURISTIC-FALSE] (envelope
+  A(X)≍Θ(Main), ratio→~2; truncated A_Q/Main_Q≈1.4–1.9); restricted
+  periodic class β(q)=f(q mod M) recommended (contains β≡1, plausibly
+  true modulo gcd-bias B_r) — adopted as Phase 28 BMRespHyp.
 
 ## 4. Verification evidence
 
