@@ -95,6 +95,7 @@ import ProofGen.Erdos479.Phase33Adjoin
 import ProofGen.Erdos479.Phase34TopChar
 import ProofGen.Erdos479.Phase35TopT1
 import ProofGen.Erdos479.Phase36Comp
+import ProofGen.Erdos479.Phase37Sharp
 import ProofGen.Erdos479.Main
 
 /-!

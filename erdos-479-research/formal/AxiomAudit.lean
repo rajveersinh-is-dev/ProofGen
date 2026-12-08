@@ -680,3 +680,9 @@ import ProofGen.Erdos479.Main
 -- Phase 36: composite Carmichael-divisor supply
 #print axioms ProofGen.Erdos479.mem_A_of_compHit
 #print axioms ProofGen.Erdos479.solutionSet_infinite_of_CompSupplyHypFour
+
+-- Phase 37: sharp (relaxed) composite supply
+#print axioms ProofGen.Erdos479.mem_A_of_sharpCompHit
+#print axioms ProofGen.Erdos479.compHitDivsFour_subset_sharpCompHitDivsFour
+#print axioms ProofGen.Erdos479.sharpCompSupplyHypFour_of_compSupplyHypFour
+#print axioms ProofGen.Erdos479.solutionSet_infinite_of_SharpCompSupplyHypFour

@@ -66,6 +66,7 @@ public import ProofGen.Erdos479.Phase33Adjoin
 public import ProofGen.Erdos479.Phase34TopChar
 public import ProofGen.Erdos479.Phase35TopT1
 public import ProofGen.Erdos479.Phase36Comp
+public import ProofGen.Erdos479.Phase37Sharp
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -385,6 +386,12 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     a_p), `mem_A_of_compHit` (via Phase 13 criterion), and
     `solutionSet_infinite_of_CompSupplyHypFour`. Composite supply remains
     open (divisor-class equidistribution strength).
+47. Phase 37 sharp composite supply (`Phase37Sharp.lean`): relaxed filter
+    from Carmichael to exact sharpness — `sharpCompHitDivsFour`
+    (CompositeSharp, no squarefree requirement), inclusion
+    `compHitDivsFour_subset_sharpCompHitDivsFour`, `mem_A_of_sharpCompHit`
+    via `composite_spectrum_mem_A`, `SharpCompSupplyHypFour` and
+    infinitude chain. Sharp supply remains open (equidistribution strength).
 -/
 
 @[expose] public section

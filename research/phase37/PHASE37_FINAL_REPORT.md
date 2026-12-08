@@ -1,0 +1,61 @@
+# Phase 37 — Sharp (Relaxed) Composite Supply: Exact Criterion Formalized
+
+**Outcome: FAILED to achieve G1–G4.** Erdős 479 remains OPEN. Phase 37
+relaxed the composite filter from Carmichael/Korselt to the exact
+sharpness criterion in Lean, with the complete infinitude chain —
+whether any sharp-composite hits exist beyond prime hits in searched
+boxes is the pending census question (S1).
+
+## 1. Primary target status
+
+Erdős Problem 479 remains **OPEN**. `Statement.lean` byte-identical.
+
+## 2. Kernel-checked Lean results (`Phase37Sharp.lean`, 4 theorems)
+
+1. `sharpCompHitDivsFour`: divisors M>1 odd, coprime p, CompositeSharp p M,
+   class a_p — no Squarefree requirement.
+2. `mem_A_of_sharpCompHit`: via `composite_spectrum_mem_A` (Phase 11).
+3. `compHitDivsFour_subset_sharpCompHitDivsFour`: Carmichael ⊆ sharp.
+4. `SharpCompSupplyHypFour` + `solutionSet_infinite_of_SharpCompSupplyHypFour`.
+
+Audit total: **623 declarations**, standard axioms only.
+
+## 3. Programme results (3 subagents, pending at report time)
+
+- **S1 sharp census:** ν^sharp counts incl. 2-prime M (base 4,
+  k=36/18/10/6) vs Carmichael-zero baseline — follow-up commit.
+- **S2 sharp theory:** ord-Korselt equivalence details, heuristic
+  density C_k, Paley–Zygmund status — follow-up commit.
+- **S3 formalization red team:** decidability/edge-case audit —
+  follow-up commit.
+
+## 4. Verification evidence
+
+- `lake build`: **exit 0**, `Build completed successfully (8352 jobs)`.
+- Axiom audit: **exit 0**, **623** declarations, **0** non-standard.
+- `Statement.lean`: **0-byte diff**; marker scan: **0 code hits**.
+- `phase37_verify_suite.py`: **exit 0**, `PASS` (11 records).
+
+## 5. WHAT IS NOT PROVED
+
+- Erdős 479 for any k; SharpCompSupplyHyp (divisor equidistribution
+  strength); abc; reciprocal divergence; HT-AD and equivalents;
+  eventual ω₂ (general k).
+
+## 6. Honest assessment
+
+The relaxation is exact on paper and in Lean: sharpness is the
+necessary-and-sufficient condition (Phase 10 iff), Carmichael was merely
+sufficient. Whether the weaker filter admits any composite hits at all —
+even in searched boxes — is now a concrete census question (S1), and
+whether such hits occur infinitely often remains equidistribution-strength
+(S2). Either outcome is informative: hits found would give a second
+supply channel disjoint from prime hits; none would close composite
+supply entirely at searched scales.
+
+## 7. Recommendation
+
+Next: commit Phase 37 (+S1–S3 follow-up); then census-guided decision:
+if sharp hits exist, formalize the smallest ones as witnesses (pair-route
+decide) and reassess; if none, composite supply joins the refuted list
+and consolidation (boundary map update) is the remaining deliverable.
