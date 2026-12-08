@@ -686,3 +686,9 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.compHitDivsFour_subset_sharpCompHitDivsFour
 #print axioms ProofGen.Erdos479.sharpCompSupplyHypFour_of_compSupplyHypFour
 #print axioms ProofGen.Erdos479.solutionSet_infinite_of_SharpCompSupplyHypFour
+
+-- Phase 38: divisor-class first-moment equidistribution
+#print axioms ProofGen.Erdos479.tendsto_divMainFour_of_eventually_omega
+#print axioms ProofGen.Erdos479.exists_gt_of_DivEquid
+#print axioms ProofGen.Erdos479.compHitDivsFour_subset_allSqfreeDivsFour
+#print axioms ProofGen.Erdos479.nuAllSumFour_eq_of_forall_zero_gt

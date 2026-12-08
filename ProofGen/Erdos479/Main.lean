@@ -67,6 +67,7 @@ public import ProofGen.Erdos479.Phase34TopChar
 public import ProofGen.Erdos479.Phase35TopT1
 public import ProofGen.Erdos479.Phase36Comp
 public import ProofGen.Erdos479.Phase37Sharp
+public import ProofGen.Erdos479.Phase38DivEquid
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -392,6 +393,11 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `compHitDivsFour_subset_sharpCompHitDivsFour`, `mem_A_of_sharpCompHit`
     via `composite_spectrum_mem_A`, `SharpCompSupplyHypFour` and
     infinitude chain. Sharp supply remains open (equidistribution strength).
+48. Phase 38 divisor-class equidistribution (`Phase38DivEquid.lean`):
+    all-squarefree divisor hits `allSqfreeDivsFour`/`nuAllFour`, main term
+    `divMainFour` (2^{ω'}/φ), `tendsto_divMainFour_of_eventually_omega`,
+    `DivEquidHypFour`, and `exists_gt_of_DivEquid` (arbitrarily large
+    divisor hits — no sharpness, hence no A(k) membership claimed).
 -/
 
 @[expose] public section
