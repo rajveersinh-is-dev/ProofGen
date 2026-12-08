@@ -607,3 +607,16 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.QSHypTwo_iff_HTADTwo
 #print axioms ProofGen.Erdos479.solutionSet_infinite_of_abcConjecture_of_tendsto_sumInvPrimeFour_of_QSHypFour
 #print axioms ProofGen.Erdos479.solutionSet_infinite_of_eventually_omegaTwo_pos_of_tendsto_sumInvPrimeTwo_of_QSHypTwo
+
+-- Phase 30: small/large order split; signed-vs-HTAD countermodel
+#print axioms ProofGen.Erdos479.small_add_largeOrdFour
+#print axioms ProofGen.Erdos479.smallOrdHypFour_of_tendsto_mainFour
+#print axioms ProofGen.Erdos479.HTADFour_of_largeOrdHyp
+#print axioms ProofGen.Erdos479.small_add_largeOrdTwo
+#print axioms ProofGen.Erdos479.smallOrdHypTwo_of_tendsto_mainTwo
+#print axioms ProofGen.Erdos479.HTADTwo_of_largeOrdHyp
+#print axioms ProofGen.Erdos479.signed_not_implies_HTAD_abstract
+
+-- Phase 30b: fixed-Y equivalence calibrations
+#print axioms ProofGen.Erdos479.largeOrdHypFour_iff_HTAD
+#print axioms ProofGen.Erdos479.largeOrdHypTwo_iff_HTAD

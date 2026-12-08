@@ -59,6 +59,7 @@ public import ProofGen.Erdos479.Phase26LSQ
 public import ProofGen.Erdos479.Phase27BM
 public import ProofGen.Erdos479.Phase28BMResp
 public import ProofGen.Erdos479.Phase29QSide
+public import ProofGen.Erdos479.Phase30Split
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -340,6 +341,12 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `AvgCharDoubleSum*_eq_QSide`, `QSideSum*`/`QSHyp*` definitions,
     equivalences `QSHyp*_iff_HTAD*`, complete QSHyp chains both tracks.
     Direct q-side attack blocked at varying-modulus inner sums (audits).
+40. Phase 30 small/large order split (`Phase30Split.lean`): split
+    identities `small_add_largeOrd*`, free fixed-Y small part
+    (`smallOrdHyp*_of_tendsto_main*`: p | 4^ord−1 ⇒ p ≤ 4^Y finite),
+    `HTAD*_of_largeOrdHyp`, and the signed⇏HT-AD sequence countermodel
+    (`signed_not_implies_HTAD_abstract`). Boundary-map survey in
+    `research/phase30/PHASE30_BOUNDARY_MAP.md`.
 -/
 
 @[expose] public section

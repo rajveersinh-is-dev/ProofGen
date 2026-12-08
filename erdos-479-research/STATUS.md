@@ -1,12 +1,18 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 29 (`Q-Side Direct Attack: Identity Proved, Proof Blocked`)**; Phases 9–28 committed on branch `erdos-479-phase9` (latest `ff41b1b`).
+- **Latest Phase**: **Phase 30 (`Boundary Map + Small/Large Split`)**; Phases 9–29 committed on branch `erdos-479-phase9` (latest `955101d`).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,336` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,338` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 30 Key Formalized Advances
+1. **Boundary map** (730 lines, citations verified): 16 refuted routes with formalized obstructions.
+2. **Free small part proved**: ord≤Y forces p≤4^Y (resp. 2^Y) — finite, bounded, o(Main).
+3. **Fixed-Y equivalence proved**: LargeOrdHyp(Y) ⟺ HT-AD given Main→∞ (vacuous restructuring, machine-checked).
+4. **Signed⇏HT-AD countermodel proved** (sequence level). Split attack blocked at both parts quantitatively (S2).
 
 ## Phase 29 Key Formalized Advances
 1. **Q-side identity** (`AvgCharDoubleSum*_eq_QSide`): fiberwise rearrangement + per-pair orthogonality, both tracks.

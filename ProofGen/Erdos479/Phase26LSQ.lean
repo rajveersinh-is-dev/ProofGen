@@ -363,8 +363,8 @@ noncomputable def defectSqFour (k : ℤ) (X : ℕ) : ℝ :=
 noncomputable def defectSqTwo (k : ℤ) (X : ℕ) : ℝ :=
   ∑ p ∈ admLeTwo k X, ‖(((nuTwo k p : ℝ) - mainTermTwo k p : ℝ) : ℂ)‖ ^ 2
 
-/-- Per-prime defect bound (base 4):
-`‖ν_p − main_p‖² ≤ pairs_p/φ_p = main_p + offdiag_p`. -/
+/-- Per-prime defect bound (base 4): `‖ν_p − main_p‖² ≤ pairs_p`
+(corrected bound; the sharper `≤ pairs_p/φ_p` is false — Phase 26 S1/S3). -/
 theorem defectSqFour_term_le {k : ℤ} {p : ℕ} (hp : p ∈ admissibleFourPrimes k) :
     ‖(((nuFour k p : ℝ) - mainTermFour k p : ℝ) : ℂ)‖ ^ 2 ≤
       (pairsCardFour k p : ℝ) := by
