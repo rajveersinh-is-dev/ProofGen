@@ -32,6 +32,13 @@ nonvanishing/PIT absent).
 S2: identity exact 100/100 combos; empirical δ(y₀) ↓ toward δ_{k,2}.
 S3 pending integration.
 
+## Step R6 — FinPass identity red team (S3)
+
+[PASS] radCondEquiv (t=0, S=∅ edges verified), expansion, per-prime +
+summed identities, split⟹FinPass derivation — all independently
+scratch-compiled exit 0, no warnings; committed file exit 0.
+Flag adopted: 0<c_{m,n} → 0≤c_{m,n} (falsified at k=0).
+
 ## Fixpoint
 
 FinPass density reduced to complete-splitting densities with exact

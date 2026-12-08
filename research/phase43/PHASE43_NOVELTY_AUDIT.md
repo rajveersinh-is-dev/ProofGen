@@ -20,7 +20,7 @@ Taxonomy: **1** formalization; **3** reformulation; **5** obstruction; **6** con
 |---|---|---|
 | S1 split theory | **5/8** | Identity proved; degree formula [K:Q]; δ(y₀) explicit, uniform positivity; K nonabelian correction; Dedekind-zeta route scoped (Mathlib gaps itemized). |
 | S2 split census | **7** | Identity exact 100/100; empirical c_{m,n}, δ(y₀)↓δ_{k,2}. |
-| S3 formalization red team | **5** | Pending integration. |
+| S3 formalization red team | **5** | PASS (all identities + derivation scratch-compiled exit 0); flag adopted: 0≤c_{m,n} (strict falsified at k=0, unused). |
 
 ## Outcome
 

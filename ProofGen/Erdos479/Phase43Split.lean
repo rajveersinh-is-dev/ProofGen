@@ -366,7 +366,7 @@ theorem finPassCard_eq_sum_split {k : ℤ} (X y₀ : ℕ) :
 densities `c_{m,n}` uniformly on finite ranges, and the FinPass
 alternating sum stays ≥δ>0 at all large cutoffs. -/
 def SectorSplitHypFour (k : ℤ) : Prop :=
-  ∃ c : ℕ → ℕ → ℝ, (∀ m n, 1 ≤ m → 1 ≤ n → 0 < c m n) ∧
+  ∃ c : ℕ → ℕ → ℝ, (∀ m n, 1 ≤ m → 1 ≤ n → 0 ≤ c m n) ∧
   (∀ M : ℕ, ∀ ε : ℝ, 0 < ε → ∃ X₀ : ℕ, ∀ X ≥ X₀, ∀ m ≤ M, ∀ n ≤ M,
     |(levelCountFour k X m n : ℝ) - c m n * (Nat.primeCounting X : ℝ)| ≤
       ε * (Nat.primeCounting X : ℝ)) ∧

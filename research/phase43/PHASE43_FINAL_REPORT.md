@@ -40,7 +40,13 @@ Audit total: **651 declarations**, standard axioms only.
   cyclotomic finrank present).
 - **S2 census:** identity exact (integer diff 0) in all 100
   (k,X,y₀) combinations; empirical δ(y₀) decreasing to δ_{k,2} targets.
-- **S3 red team:** pending integration (follow-up commit).
+- **S3 red team:** [PASS] — radCondEquiv, expansion, per-prime and summed
+  identities and the split⟹FinPass derivation all independently
+  scratch-compiled (exit 0, no warnings); committed file builds exit 0,
+  standard axioms. Flags adopted: `0<c_{m,n}` weakened to `0≤c_{m,n}`
+  (strict positivity unused by derivation and falsified at k=0 where
+  levelCount≡0); uniform ∀y₁ δ-clause verified correct as packaged
+  (S1: δ(y₁)≥δ∞/2 ∀y₁).
 
 ## 4. Verification evidence
 
