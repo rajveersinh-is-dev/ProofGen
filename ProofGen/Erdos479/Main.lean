@@ -56,6 +56,7 @@ public import ProofGen.Erdos479.Phase23HTAD
 public import ProofGen.Erdos479.Phase24AvgChar
 public import ProofGen.Erdos479.Phase25MV
 public import ProofGen.Erdos479.Phase26LSQ
+public import ProofGen.Erdos479.Phase27BM
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -321,6 +322,11 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     Cauchy–Schwarz, and barriers `norm_AvgCharSum*_sq_le`
     (`‖AvgCharSum‖² ≤ N_X·PairsSum` — the √N loss). LSQHyp is
     insufficient for HT-AD (countermodels in audits); labeled honestly.
+37. Phase 27 bilinear first-moment hypothesis (`Phase27BM.lean`):
+    `bmSumFour/Two`, `BMHypFour/Two` (uniform over bounded coefficient
+    systems β), specialization identities `bmSum*_one_per_prime`,
+    `bmSum*_one`, derivations `HTAD*_of_BMHyp*`, complete BM chains.
+    BMHyp is stronger than HT-AD; heuristic truth doubtful (audits).
 -/
 
 @[expose] public section

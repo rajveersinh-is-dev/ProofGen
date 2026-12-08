@@ -570,3 +570,14 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.defectSqTwo_le
 #print axioms ProofGen.Erdos479.norm_AvgCharSumFour_sq_le
 #print axioms ProofGen.Erdos479.norm_AvgCharSumTwo_sq_le
+
+-- Phase 27: bilinear first-moment hypothesis BMHyp
+#print axioms ProofGen.Erdos479.bmSumFour_one_per_prime
+#print axioms ProofGen.Erdos479.bmSumTwo_one_per_prime
+#print axioms ProofGen.Erdos479.bmSumFour_one
+#print axioms ProofGen.Erdos479.bmSumTwo_one
+#print axioms ProofGen.Erdos479.HTADFour_of_BMHypFour
+#print axioms ProofGen.Erdos479.HTADTwo_of_BMHypTwo
+#print axioms ProofGen.Erdos479.solutionSet_infinite_of_abcConjecture_of_tendsto_sumInvPrimeFour_of_BMHypFour
+#print axioms ProofGen.Erdos479.solutionSet_infinite_of_eventually_omegaTwo_pos_of_tendsto_sumInvPrimeTwo_of_BMHypTwo
+#print axioms ProofGen.Erdos479.mem_A_6_6611474

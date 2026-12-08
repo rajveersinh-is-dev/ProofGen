@@ -1,12 +1,18 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 26 (`LSQ Layer: Formalized and Refuted as Sufficient`)**; Phases 9–25 committed on branch `erdos-479-phase9` (latest `86a06a5`).
+- **Latest Phase**: **Phase 27 (`Bilinear First-Moment Hypothesis + k=6 Census`)**; Phases 9–26 committed on branch `erdos-479-phase9` (latest `a33d3e8`).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,330` jobs**, zero errors, zero `sorry` warnings.
-- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`535` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+- `lake build`: **Exit `0`**, **`8,332` jobs**, zero errors, zero `sorry` warnings.
+- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`544` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 27 Key Formalized Advances
+1. **BMHyp formalized** (`BMHypFour/Two`): uniform bounded-β bilinear first-moment hypothesis over admLe primes.
+2. **Derivation** `HTAD*_of_BMHyp*` by β≡1 specialization (identities proved); complete BM chains both tracks.
+3. **k=6 census exhausted**: exactly 1 seed (6611474, Lean alias) — seed scarcity universal (−3:6, 36:2, 27:1, 6:1).
+4. **Honest outcome**: no G1–G4 milestone; BMHyp stronger than HT-AD and heuristically doubtful (uniformity breaks the LS analogy).
 
 ## Phase 26 Key Formalized Advances
 1. **Parseval identities** (`parseval_sum_norm_sq_*`, erased forms) extracted and proved both tracks.
