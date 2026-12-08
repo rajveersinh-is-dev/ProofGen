@@ -31,7 +31,7 @@ import json
 import math
 import random
 import time
-from itertools import combinations
+from itertools import combinations, combinations_with_replacement
 
 RNG = random.Random(47937)
 
@@ -523,7 +523,7 @@ def main():
         kk["pool_sum_A_le_dmax"] = sum(A_d.values())
         kk["pool_by_threshold"] = {
             str(D): sum(1 for v in pool.values() if v["f"] <= D)
-            for D in [30, 60, 90, 120, 180, 240] if D <= args.dmax
+            for D in [30, 60, 90, 120, 180, 240, 360, 600] if D <= args.dmax
         }
 
         # ---- subset enumeration on pool f<=dmax with alpha known ----
@@ -538,6 +538,9 @@ def main():
             w_sharp_any = 0.0
             w_compat_any = 0.0
             examples = []
+            sharp_any_examples = []
+            w_sharp_randcompat = 0.0
+            sum_prob_compat_sharp = 0.0
             by_maxf = {}
             for combo in combinations(entries, size):
                 M = 1
@@ -562,8 +565,23 @@ def main():
                 if sharp:
                     n_sharp += 1
                     w_sharp_any += w
+                    # expected compat weight if alphas were independent uniform units:
+                    # Prob(compat)/phi(L) = [phi(L)/prod phi(f_i)]/phi(L) = 1/prod phi(f_i)
+                    _prodphi = 1
+                    for v in combo:
+                        _prodphi *= phi_small(v["f"], small_primes_for_phi)
+                    w_sharp_randcompat += 1.0 / _prodphi
+                    sum_prob_compat_sharp += phi_small(L, small_primes_for_phi) / _prodphi
+                    if len(sharp_any_examples) < 80:
+                        sharp_any_examples.append({
+                            "M": str(M), "factors": [str(v["r"]) for v in combo],
+                            "f": [v["f"] for v in combo], "alpha": [v["alpha"] for v in combo],
+                            "lcm_f": L, "compat": bool(compat),
+                            "korselt": bool(korselt), "weight": w,
+                            "randcompat_weight": 1.0 / _prodphi,
+                        })
                     slot = by_maxf.setdefault("sharp_any_w", {})
-                    for Dthr in (60, 120, 180, 240):
+                    for Dthr in (60, 120, 180, 240, 360, 600):
                         if maxf <= Dthr:
                             slot[f"maxf_le_{Dthr}"] = slot.get(f"maxf_le_{Dthr}", 0.0) + w
                 if compat:
@@ -591,8 +609,11 @@ def main():
                 "n_sharp": n_sharp, "n_sharp_compat": n_sharp_compat,
                 "n_korselt_compat": n_korselt_compat,
                 "w_sharp_any_precompat": w_sharp_any,
+                "w_sharp_randcompat_expectation": w_sharp_randcompat,
+                "sum_prob_compat_over_sharp": sum_prob_compat_sharp,
                 "w_sharp_compat": w_sharp_compat,
                 "by_maxf_weights": by_maxf,
+                "examples_sharp_any": sharp_any_examples,
                 "examples_sharp_compat": examples,
             }
 
@@ -621,6 +642,31 @@ def main():
 
         kk["subsets"] = [st2, st3, st4]
         kk["C_trunc_dmax_sizes234"] = st2["w_sharp_compat"] + st3["w_sharp_compat"] + st4["w_sharp_compat"]
+
+        # Specimen (pre-data) random-pool model from A_d counts, sizes 2,3:
+        # per f-multiset specimen, E[compat^sharp count]=1/phi(L)^2,
+        # E[C contribution]=1/phi(L)^3 (uniform-alpha x uniform-residue model,
+        # NO size guard; see MD for the size-guard caveat, esp. k=10 f=1).
+        _spec = {}
+        _ds = sorted(A_d)
+        for _sz in ((2, 3) if k != 2 else ()):
+            _ec = _ew = 0.0
+            for _combo in combinations_with_replacement(_ds, _sz):
+                _ways = 1
+                _L = 1
+                _cnt = {}
+                for _dd in _combo:
+                    _cnt[_dd] = _cnt.get(_dd, 0) + 1
+                    _L = _L * _dd // math.gcd(_L, _dd)
+                for _dd, _m in _cnt.items():
+                    _ways *= math.comb(A_d[_dd], _m)
+                if not _ways:
+                    continue
+                _ph = phi_small(_L, small_primes_for_phi)
+                _ec += _ways / float(_ph * _ph)
+                _ew += _ways / float(_ph ** 3)
+            _spec[f"size{_sz}"] = {"E_compat_sharp_count": _ec, "E_C_weight": _ew}
+        kk["specimen_model_sizes23_le_dmax"] = _spec
 
         # ---- small-q divisor census for admissible p<=pmax_adm ----
         # precompute f_q, phi_f, fac_f for q<=qsmall
@@ -660,6 +706,7 @@ def main():
         f_logs = []
         adm_type_divisors = 0
         caseii_divisors = 0
+        pair_agg = {}
         S_X = 0.0
         for p in adm_ps:
             fac_pm1 = factor_by_spf(p - 1, spf)
@@ -692,7 +739,8 @@ def main():
             for q1, q2 in combinations(divs, 2):
                 f1, f2 = qdata[q1]["f"], qdata[q2]["f"]
                 M = q1 * q2
-                if (M - 1) % f1 == 0 and (M - 1) % f2 == 0:
+                _exact = ((M - 1) % f1 == 0 and (M - 1) % f2 == 0)
+                if _exact:
                     exact_pairs += 1
                 # phi(lcm)
                 fac1, fac2 = qdata[q1]["fac_f"], qdata[q2]["fac_f"]
@@ -702,9 +750,18 @@ def main():
                 phiL = phi_from_fac(facL)
                 prob = qdata[q1]["phi_f"] * qdata[q2]["phi_f"] / float(phiL * phiL)
                 pmns += prob
-                if f1 <= q2 - 1 and f2 <= q1 - 1:
+                _size_ok = (f1 <= q2 - 1 and f2 <= q1 - 1)
+                if _size_ok:
                     pm += prob
                 pn += 1.0 / (f1 * f2)
+                _key = (q1, q2)
+                _rec = pair_agg.setdefault(_key, {
+                    "q1": q1, "q2": q2, "f1": f1, "f2": f2, "occurrences": 0,
+                    "exact_sharp": bool(_exact), "model_prob_nosize": prob,
+                    "model_prob_sizeguard": prob if _size_ok else 0.0,
+                    "naive_1_over_f1f2": 1.0 / (f1 * f2),
+                })
+                _rec["occurrences"] += 1
             per_p_pair_model.append(pm)
             per_p_pair_model_nosize.append(pmns)
             per_p_pair_naive.append(pn)
@@ -718,6 +775,13 @@ def main():
             return sum(xs) / len(xs) if xs else 0.0
 
         f_logs_sorted = sorted(f_logs)
+        _n_adm = max(len(adm_ps), 1)
+        _top_pairs = sorted(
+            pair_agg.values(),
+            key=lambda rec: rec["occurrences"] * rec["model_prob_sizeguard"], reverse=True)[:15]
+        for _rec in _top_pairs:
+            _rec["contrib_to_mean_model"] = _rec["occurrences"] * _rec["model_prob_sizeguard"] / _n_adm
+            _rec["contrib_to_mean_naive"] = _rec["occurrences"] * _rec["naive_1_over_f1f2"] / _n_adm
         kk["smallq_census"] = {
             "pmax_adm": args.pmax_adm, "qsmall": args.qsmall,
             "n_adm_p": len(adm_ps), "S_X_at_pmax": S_X,
@@ -733,6 +797,7 @@ def main():
             "mean_per_p_pair_model_sizeguard": _mean(per_p_pair_model),
             "mean_per_p_pair_model_nosize": _mean(per_p_pair_model_nosize),
             "mean_per_p_pair_naive_1_over_f1f2": _mean(per_p_pair_naive),
+            "top_pair_contributors_model": _top_pairs,
             "note": "smallq only (q<=qsmall); large-q small-f pool primes captured in dual pool sum, not here",
         }
         print(f"  smallq: adm_p={len(adm_ps)} div_instances={total_small_divisors} "
@@ -778,9 +843,11 @@ def main():
         # ---- adm-type prime squares (t=0 segment) over sieve primes ----
         adm_sq_total = 0
         adm_sq_nolift = 0
+        adm_sq_nolift_both = 0
         adm_sq_nolift_r_not_dvd_f = 0
         adm_sq_examples_nolift = []
-        dual_w_primepower_sq = 0.0  # sum 1/phi(ord_{r^2}(4)) over nolift adm squares (omega=1 sector)
+        dual_w_primepower_sq = 0.0  # sum 1/phi(ord_{r^2}(4)) over k-nolift adm squares (omega=1 sector)
+        dual_w_primepower_sq_both = 0.0  # same restricted to both-4-and-k nolift
         for r in primes_upto_spf:
             if r <= 2 or r > args.sieve_r or k % r == 0:
                 continue
@@ -796,6 +863,9 @@ def main():
             adm_sq_total += 1
             if fr2 == fr:
                 adm_sq_nolift += 1
+                _both_nolift = (e42 == f4)
+                if _both_nolift:
+                    adm_sq_nolift_both += 1
                 if fr % r != 0:
                     adm_sq_nolift_r_not_dvd_f += 1
                     # weight for M=r^2 (prime-power, omega(M)=1): 1/phi(e42)
@@ -806,13 +876,17 @@ def main():
                     else:
                         wgt = 0.0
                     dual_w_primepower_sq += wgt
+                    if _both_nolift:
+                        dual_w_primepower_sq_both += wgt
                     if len(adm_sq_examples_nolift) < 20:
                         adm_sq_examples_nolift.append({"r": r, "f": fr, "ord_r2_k": fr2, "ord_r2_4": e42, "weight": wgt})
         kk["adm_prime_squares"] = {
             "n_adm_type_r_le_sieve": adm_sq_total,
-            "n_nolift_t0": adm_sq_nolift,
+            "n_nolift_t0_k_only": adm_sq_nolift,
+            "n_nolift_both_4_and_k": adm_sq_nolift_both,
             "n_nolift_and_r_not_dvd_f": adm_sq_nolift_r_not_dvd_f,
             "dual_weight_primepower_M_equals_r2_trunc": dual_w_primepower_sq,
+            "dual_weight_primepower_both_nolift_trunc": dual_w_primepower_sq_both,
             "examples_nolift": adm_sq_examples_nolift,
             "note": "sieve-truncated r<=sieve_r; omega(M)=1 sector (M=r^2), not omega>=2 composite",
         }

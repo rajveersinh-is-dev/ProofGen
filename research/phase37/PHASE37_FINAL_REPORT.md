@@ -29,8 +29,14 @@ Audit total: **623 declarations**, standard axioms only.
   relaxation changed nothing at matched truncation. Mod-only subsets: 6
   total. 0 new p. Cross-validated exact vs Phases 20/36; independent
   re-enumeration reproduced sharp=0.
-- **S2 sharp theory:** ord-Korselt equivalence details, heuristic
-  density C_k, Paley–Zygmund status — follow-up commit.
+- **S2 sharp theory:** prime-power equivalence [PROVED on paper]:
+  CompositeSharp ⟺ ord_{r^e}(k)∣M−1 ∀r^e‖M (e≥2 needs no-lifting
+  ord_{r^e}(k)=ord_r(k); naive extension false, k=34,p=5,M=9
+  counterexample exhibited). Verdict **still rare/blocked**: dual pools
+  to f≤600 have C_k^{(600)}=0 for all target k (all sharp subsets
+  CRT-incompatible); random-compat constants C₃₆~10⁻², C₁₈,C₆~10⁻³,
+  C₁₀≪10⁻³ (possibly exactly 0 in adm sector); expected hits
+  ≲0.03 by X=10⁶. Paley–Zygmund moments = HT-AD-strength (M1/M2/M3).
 - **S3 formalization red team:** [PASS with prose nits] — committed file
   matches plan verbatim, compiles exit 0, standard axioms; hypothesis
   match exact vs Phase 11; `open Classical` load-bearing for

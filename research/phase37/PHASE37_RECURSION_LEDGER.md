@@ -39,6 +39,14 @@ sharp (bottleneck upstream of mod filter); Carmichael→sharp relaxation
 changed nothing at matched truncation. S3's small-box sharp-only hits
 (k=34,p=5,M=33) are outside the census k-set/box (small p, tiny moduli).
 
+## Step R7 — Sharp theory (S2)
+
+Prime-power equivalence [PROVED paper]: sharp ⟺ ord_{r^e}(k)∣M−1 ∀r^e‖M;
+e≥2 needs no-lifting (counterexample k=34,p=5,M=9). Dual pools f≤600:
+C_k^{(600)}=0 all target k (CRT-incompatible); random-compat
+C₃₆~10⁻², C₁₈,C₆~10⁻³, C₁₀≪10⁻³ possibly 0. Paley–Zygmund moments =
+HT-AD-strength. Sharp supply blocked heuristically at all feasible X.
+
 ## Fixpoint
 
 Sharp (exact) composite filter formalized with complete chain; hypothesis

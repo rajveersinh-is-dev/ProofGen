@@ -18,7 +18,7 @@ Taxonomy: **1** formalization; **3** reformulation; **5** obstruction; **6** con
 | Output | Class | Assessment |
 |---|---|---|
 | S1 sharp census | **7/5** | ν^sharp,comp≡0 in box (0/6716 sharp); bottleneck is sharpness itself, upstream of mod filter — relaxation changed nothing at matched truncation. |
-| S2 sharp theory | **5** | Pending integration (ord-Korselt equivalence, density). |
+| S2 sharp theory | **5/8** | Prime-power equivalence proved; dual pools CRT-incompatible (C_k^{(600)}=0); Paley–Zygmund = HT-AD-strength. Sharp supply blocked. |
 | S3 formalization red team | **5** | Pending integration. |
 
 ## Outcome
