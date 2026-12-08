@@ -16,9 +16,9 @@
 3. **Tracks C & D** ([Phase7MonomialAndAlignment.lean](file:///c:/Users/davea/OneDrive/Desktop/ProofGen/ProofGen/Erdos479/Phase7MonomialAndAlignment.lean)): `excessEdge_lt_and_dvd_outsideOrderIndex`, `excessChain_pairwise_lt`, `excessChain_length_bound_of_mem_A`, `excessChainBound_outsideOrderIndex_of_mem_A`, `mem_A_neg_two_of_odd_eq_one`, `not_NAPUnbounded_neg_two`, `not_ExpFamSeq_neg_two`, `odd_k_NAPUnbounded_iff_infinite`, `odd_gt_one_exists_lt_aligned`.
 
 ## Key Reports
-- [PHASE7_FINAL_REPORT.md](file:///c:/Users/davea/OneDrive/Desktop/ProofGen/erdos-479-research/research/phase7/PHASE7_FINAL_REPORT.md)
-- [PHASE7_PROGRESS_REPORT.md](file:///c:/Users/davea/OneDrive/Desktop/ProofGen/erdos-479-research/research/phase7/PHASE7_PROGRESS_REPORT.md)
-- [PHASE7_BASELINE_AUDIT.md](file:///c:/Users/davea/OneDrive/Desktop/ProofGen/erdos-479-research/research/phase7/PHASE7_BASELINE_AUDIT.md)
-- [PHASE7_VERIFICATION_REPORT.md](file:///c:/Users/davea/OneDrive/Desktop/ProofGen/erdos-479-research/research/phase7/PHASE7_VERIFICATION_REPORT.md)
-- [PHASE7_OPENCODE_MODEL_UTILIZATION.md](file:///c:/Users/davea/OneDrive/Desktop/ProofGen/erdos-479-research/research/phase7/PHASE7_OPENCODE_MODEL_UTILIZATION.md)
-- [PHASE7_REFEREE_REVIEWS.md](file:///c:/Users/davea/OneDrive/Desktop/ProofGen/erdos-479-research/research/phase7/PHASE7_REFEREE_REVIEWS.md)
+- [PHASE7_FINAL_REPORT.md](../reports/erdos-479/phase7/PHASE7_FINAL_REPORT.md)
+- [PHASE7_PROGRESS_REPORT.md](../reports/erdos-479/phase7/PHASE7_PROGRESS_REPORT.md)
+- [PHASE7_BASELINE_AUDIT.md](../reports/erdos-479/phase7/PHASE7_BASELINE_AUDIT.md)
+- [PHASE7_VERIFICATION_REPORT.md](../reports/erdos-479/phase7/PHASE7_VERIFICATION_REPORT.md)
+- [PHASE7_OPENCODE_MODEL_UTILIZATION.md](../reports/erdos-479/phase7/PHASE7_OPENCODE_MODEL_UTILIZATION.md)
+- [PHASE7_REFEREE_REVIEWS.md](../reports/erdos-479/phase7/PHASE7_REFEREE_REVIEWS.md)
