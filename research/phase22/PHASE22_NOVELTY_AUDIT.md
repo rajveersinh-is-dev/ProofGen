@@ -17,7 +17,7 @@ Taxonomy: **3** reformulation; **5** obstruction; **6** conditional reduction; *
 
 | Output | Class | Assessment |
 |---|---|---|
-| S1 signed theory | **5** | Uniform-Chebotarev obstruction isolated; GRH wrong-shape argument; minimal sufficient statement. |
+| S1 signed theory | **5/8** | OPEN verdict: not uniform-Chebotarev (wrong set at every scale); GRH-insufficiency in method/scale; exact sufficient HT-AD averaged first-moment form; variance countermodel ν≡0. |
 | S2 νSum growth | **7** | WEAK verdict: truncated νSum flat (7 hits), ratios 0.30–0.59 at 10⁶; Poisson noise + truncation ≈ signal — undecidable at reachable Q. Cross-validated exact vs Phase 17. |
 | S3 signed red team | **5** | Logical audit of νSum⟹supply chain; random-model consistency (νSum/mainSum→1); minimal factor audit. |
 

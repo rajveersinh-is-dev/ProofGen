@@ -12,8 +12,9 @@ Per track, the complete chains need exactly:
 2. **Eventual ω₂ ≥ 1** for general k — base 2 only (Bang classes done).
 3. **Reciprocal-prime divergence** `Σ_{p∈P_k} 1/p = ∞`.
 4. **Signed equidistribution** `SignedEquidHyp*` (νSum ≥ main/2 eventually):
-   Chebotarev-strength with uniformity in d_p ≪ p; GRH wrong shape;
-   truncated computation (Q≤10⁶) too noisy/truncated to test (S2: WEAK).
+   equivalently HT-AD averaged first-moment cancellation (S1); GRH
+   compatible but insufficient in method/scale; truncated computation
+   (Q≤10⁶) too noisy/truncated to test (S2: WEAK).
 
 ## 3. Recorded defects / housekeeping
 

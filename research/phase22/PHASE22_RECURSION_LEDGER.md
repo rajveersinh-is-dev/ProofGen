@@ -9,14 +9,16 @@ Labels: [PROVED-LEAN | PROVED-INFORMAL | CONDITIONAL | COMPUTED | HEURISTIC | RE
 hypotheses named, tendsto transfers proved, complete chains assembled.
 The signed hypothesis itself [OPEN].
 
-## Step R2 — Provability routes (S1, pending full report)
+## Step R2 — Provability routes (S1)
 
-Chebotarev in Q(ζ_{d_p}, k^{1/d_p}) has varying fields (conductor →∞ with p);
-ν_p counts divisors of one integer, not primes ≤y — duality via
-p ≡ a_q(k) (mod ord_q 4) swaps the roles but introduces unbounded q-range.
-GRH bounds prime sums, wrong shape (Phase 21 S3). Uniform/effective
-Chebotarev with conductor uniformity is the missing theorem class.
-**Verdict.** [OPEN — needs uniform Chebotarev-strength input]; see S1 report.
+[OPEN] — not merely uniform Chebotarev: Chebotarev counts primes ≤y in a
+Frobenius class, ν_p counts the ω_p divisors of a single integer (wrong
+set at every y); duality p≡α_q (mod e_q) has five proved obstructions
+(p<q kills fixed-q density, e_q up to 4^X vs range X, hit condition
+p-dependent, P_k no AP/density). GRH-insufficiency verified in
+method/scale (signed is GRH-compatible). Variance at Poisson scale is
+compatible with ν≡0 — signed needs first-moment cancellation across p:
+exact sufficient HT-AD `Σ_{p≤X}(ν_p − ω_p/φ(d_p)) = o(Main(X))`.
 
 ## Step R3 — Computational νSum growth (S2)
 

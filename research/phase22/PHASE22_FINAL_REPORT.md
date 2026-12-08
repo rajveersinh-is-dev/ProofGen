@@ -27,10 +27,17 @@ Audit total: **481 declarations**, standard axioms only.
 
 ## 3. Programme results (3 subagents)
 
-- **S1 signed theory:** minimal sufficient statement isolated; standard
-  Chebotarev does not apply directly (varying fields Q(ζ_{d_p},k^{1/d_p}),
-  divisor-counting vs prime-counting duality); GRH wrong shape. Needs
-  uniform effective Chebotarev — absent from Mathlib. [OPEN]
+- **S1 signed theory:** verdict **[OPEN]** — heuristically true, not
+  provable by standard inputs, and not merely "uniform Chebotarev":
+  Chebotarev counts primes ≤y in a Frobenius class, ν_p counts the ω_p
+  *divisors* of one integer — wrong set at every scale. GRH-insufficiency
+  verified in method/scale (compatible, not logical non-implication).
+  Variance at natural Poisson scale is compatible with total signed
+  failure (ν≡0 countermodel), so signed needs first-moment cancellation
+  across p. Exact sufficient form **HT-AD**:
+  `Σ_{p≤X}(ν_p − ω_p/φ(d_p)) = o(Main(X))` averaged simultaneously over
+  all d_p ≤ X/2. Supporting computation: truncated V_Q/Main_Q = 344–489
+  vs Cauchy threshold ~10⁻³ at X=10⁵.
 - **S2 νSum growth:** [COMPUTED, WEAK] truncated νSum_Q (Q≤10⁶, X≤10⁶,
   5 even k): only 7 hits total (all p≤137), νSum_Q flat while main_lb
   grows log-log; ratios at 10⁶ = 0.30–0.59 (≥1/2 only k=−30), decreasing.
