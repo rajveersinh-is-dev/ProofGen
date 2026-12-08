@@ -20,9 +20,12 @@ decide GRH vs unconditional positive lower density.
 
 ## Step R4 — Sector census (S2); red team (S3, pending)
 
-S2 census [COMPUTED exact to 10⁷]: sector ratio ≥0.147 all k (worst
-k=18: 0.147433@10⁷), stable |Δ|≤0.01 last decade; Σ_sector slopes match
-ratios within 0.0025. SUPPORTED.
+S2 census [COMPUTED exact to 10⁷]: sector/π at 10⁷: k36 0.3405,
+k18 0.1474, k10 0.1873, k6 0.1985, k−30 0.1832 (sector/adm 0.75–0.89);
+stable |Δ|≤0.0011 last decade; Σ_sector slopes match ratios ≤0.0025.
+All 372,986 sector memberships re-verified (0 failures). Correction:
+pow(4,(p−1)/2,p)=p−1 never holds ((4|p)=1) — odd j structurally 0 for
+base 4 since d_p∣(p−1)/2; correct full-order check used. SUPPORTED.
 
 ## Fixpoint
 
