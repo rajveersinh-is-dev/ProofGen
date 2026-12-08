@@ -21,5 +21,5 @@ yields infinitude at searched targets.
 
 ## 3. Recorded defects / housekeeping
 
-1. Phase 29 to be committed (follow-up to `ff41b1b`); S2 integration pending.
+1. Phase 29 committed (`0a7d36f` + this follow-up, follow-up to `ff41b1b`).
 2. `PHASE11_SELFLOG_DESCENT.md` §5 still needs an explicit König's-lemma step.

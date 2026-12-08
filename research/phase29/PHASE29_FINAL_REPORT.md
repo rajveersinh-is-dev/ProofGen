@@ -33,8 +33,14 @@ Audit total: **564 declarations**, standard axioms only.
   a_p≡q (mod d_p) with d_p unbounded; fixed-modulus projections lose
   φ(d_p)/φ(g); counting even the fibre needs P_k in APs at Chebotarev
   strength [OPEN].
-- **S2 direct HT-AD computation:** pending at report time (truncated
-  signed-sum trend); integrated in follow-up commit.
+- **S2 direct HT-AD computation:** verdict **[INCONCLUSIVE]** (186s,
+  X≤10⁶, Q≤10⁷, cross-validated vs Phases 20/22 exactly): signed ratios
+  ΣD^Q/Main_Q at corner = −0.62/−0.33/−0.47 with νSum_Q frozen (all hits
+  p≤137; each Q-decade adds ΔMain>0, Δν=0) — negative drift is truncation
+  bias (missing q>Q hits expected ≈0 mean, scale √(missing mass)≈1.1–1.5
+  lower-bounded; |z|≤1.41 within √(Main_Q) noise). Absolute ratios
+  ≍Main_Q (0.26–2.03). Predeclared rule: 1/3 support, 0/3 contradict;
+  all k low-power (Main_Q<6). Truncation cannot decide HT-AD.
 - **S3 outside-HD′ mechanisms:** coherent pools at k=18 extended to E≤200:
   parity forces odd E; max size 3, no size≥4, no growth (4 distinct n).
   Self-log: a_p prime is common (2112–4784 cases) but verified

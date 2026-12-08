@@ -19,9 +19,13 @@ hits need a_p≡q (mod d_p) with d_p unbounded; fixed-modulus projections
 lose factor φ(d_p)/φ(g); counting even |A_q| needs P_k in APs at
 Chebotarev strength [OPEN].
 
-## Step R3 — Direct HT-AD computation (S2, pending)
+## Step R3 — Direct HT-AD computation (S2)
 
-Truncated ΣD^Q/Main_Q trend — integrated on landing.
+[INCONCLUSIVE] truncated signed ratios drift negative (−0.33…−0.62 at
+corner) from truncation bias (νSum_Q frozen, ΔMain>0 per Q-decade);
+|z|≤1.41 within √(Main) noise; absolute ratios ≍Main. 1/3 support by
+predeclared rule, 0/3 contradict. Computation cannot decide HT-AD at
+reachable (X,Q) — consistent with Phase 22 ν-truncation inconclusiveness.
 
 ## Step R4 — Outside-HD′ mechanisms (S3)
 
