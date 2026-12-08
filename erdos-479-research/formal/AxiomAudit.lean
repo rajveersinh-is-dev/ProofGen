@@ -531,3 +531,18 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.mem_A_neg_three_395819
 #print axioms ProofGen.Erdos479.eventually_le_nuSumFour_of_HTAD
 #print axioms ProofGen.Erdos479.eventually_le_nuSumTwo_of_HTAD
+
+-- Phase 24: averaged character-sum form of HT-AD
+#print axioms ProofGen.Erdos479.nuFour_sub_mainTermFour_eq
+#print axioms ProofGen.Erdos479.mainTermFour_sub_nuFour_eq
+#print axioms ProofGen.Erdos479.nuTwo_sub_mainTermTwo_eq
+#print axioms ProofGen.Erdos479.cast_nuSumFour_sub_mainFour_eq
+#print axioms ProofGen.Erdos479.cast_nuSumTwo_sub_mainTwo_eq
+#print axioms ProofGen.Erdos479.HTADFour_iff_AvgCharHypFour
+#print axioms ProofGen.Erdos479.HTADTwo_iff_AvgCharHypTwo
+#print axioms ProofGen.Erdos479.solutionSet_infinite_of_abcConjecture_of_tendsto_sumInvPrimeFour_of_AvgCharHypFour
+#print axioms ProofGen.Erdos479.solutionSet_infinite_of_eventually_omegaTwo_pos_of_tendsto_sumInvPrimeTwo_of_AvgCharHypTwo
+#print axioms ProofGen.Erdos479.mem_A_36_1738
+#print axioms ProofGen.Erdos479.mem_A_36_21338
+#print axioms ProofGen.Erdos479.AvgCharHypFour_of_isLittleO_err
+#print axioms ProofGen.Erdos479.AvgCharHypTwo_of_isLittleO_err

@@ -53,6 +53,7 @@ public import ProofGen.Erdos479.Phase21ErrorBridge
 public import ProofGen.Erdos479.Phase21Base2Bang
 public import ProofGen.Erdos479.Phase22SignedEquid
 public import ProofGen.Erdos479.Phase23HTAD
+public import ProofGen.Erdos479.Phase24AvgChar
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -300,6 +301,12 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `abs_nu*_sub_mainTerm*_le_err*` and summed versions,
     `HTAD*_of_isLittleO_err`, complete HT-AD chains both tracks, and
     k=−3 conditional corollaries. HT-AD remains open.
+34. Phase 24 averaged character-sum form (`Phase24AvgChar.lean`):
+    per-prime identity `nu*_sub_mainTerm*_eq`, summed identities
+    `cast_nuSum*_sub_main*_eq`, equivalence
+    `HTAD*_iff_AvgCharHyp*` (HT-AD is exactly first-moment averaged
+    character cancellation), and complete AvgChar chains both tracks.
+    AvgCharHyp remains open.
 -/
 
 @[expose] public section
