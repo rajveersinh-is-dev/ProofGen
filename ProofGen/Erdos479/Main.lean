@@ -61,6 +61,7 @@ public import ProofGen.Erdos479.Phase28BMResp
 public import ProofGen.Erdos479.Phase29QSide
 public import ProofGen.Erdos479.Phase30Split
 public import ProofGen.Erdos479.Phase31Dyadic
+public import ProofGen.Erdos479.Phase32TopBlock
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -353,6 +354,11 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     uniform dyadic hypothesis `UniDyadicHyp*` (smallest unresolved
     analytic sub-statement from Phase 30 split), derivations
     `HTAD*_of_UniDyadicHyp`, complete UniDyadic chains both tracks.
+42. Phase 32 top dyadic block (`Phase32TopBlock.lean`): moving-threshold
+    split at X/4 (`smallMovingSum*`/`topMovingSum*`), CS bound
+    `smallMovingSum*_sq_le`, `SmallMovingBoundHyp*` (heuristic-false
+    CS-route requirement), `TopBlockHyp*` (singleton-fibre regime),
+    derivations `HTAD*_of_top_small`, complete top-block chains.
 -/
 
 @[expose] public section

@@ -632,3 +632,15 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.HTADTwo_of_UniDyadicHyp
 #print axioms ProofGen.Erdos479.solutionSet_infinite_of_abcConjecture_of_tendsto_sumInvPrimeFour_of_UniDyadicHypFour
 #print axioms ProofGen.Erdos479.solutionSet_infinite_of_eventually_omegaTwo_pos_of_tendsto_sumInvPrimeTwo_of_UniDyadicHypTwo
+
+-- Phase 32: moving-threshold top block split
+#print axioms ProofGen.Erdos479.small_add_topMovingFour
+#print axioms ProofGen.Erdos479.small_add_topMovingTwo
+#print axioms ProofGen.Erdos479.smallMovingSumFour_sq_le
+#print axioms ProofGen.Erdos479.smallMovingSumTwo_sq_le
+#print axioms ProofGen.Erdos479.smallMovingSumFour_isLittleO_of_bound
+#print axioms ProofGen.Erdos479.smallMovingSumTwo_isLittleO_of_bound
+#print axioms ProofGen.Erdos479.HTADFour_of_top_small
+#print axioms ProofGen.Erdos479.HTADTwo_of_top_small
+#print axioms ProofGen.Erdos479.solutionSet_infinite_of_abcConjecture_of_tendsto_sumInvPrimeFour_of_TopBlockHypFour
+#print axioms ProofGen.Erdos479.solutionSet_infinite_of_eventually_omegaTwo_pos_of_tendsto_sumInvPrimeTwo_of_TopBlockHypTwo
