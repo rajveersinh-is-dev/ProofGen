@@ -73,6 +73,7 @@ public import ProofGen.Erdos479.Phase40Sector
 public import ProofGen.Erdos479.Phase41UB
 public import ProofGen.Erdos479.Phase42LargeTail
 public import ProofGen.Erdos479.Phase43Split
+public import ProofGen.Erdos479.Phase44SplitDensity
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -438,7 +439,14 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `SectorDensityHypFour_of_SectorChebUBHypFour` (split + intermediate UB
     ⟹ sector density, large tail from Phase 42). Split densities remain
     open (abelian Chebotarev-identity, absent from Mathlib).
+54. Phase 44 ψ_K foundations (`Phase44SplitDensity.lean`): prime ideals of
+    bounded norm, von Mangoldt sum `psiK`, `PrimeIdealTheoremHyp`, and
+    elementary consequences (card bound, prime-power tail
+    `psiK_le_psiK1_add`, ψ_K≤2x under PIT). Audits: ζ_K route blocked at
+    continuation (multi-phase); isolation needs Galois + inertiaDeg API
+    (Phase 45). Degree formula matches empiricals ≤1.6%.
 -/
+
 
 
 

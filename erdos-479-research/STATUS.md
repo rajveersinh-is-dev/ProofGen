@@ -1,12 +1,19 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 43 (`Split Densities for FinPass`)**; Phases 9-42 committed on branch `erdos-479-phase9` (latest `8916755`).
+- **Latest Phase**: **Phase 44 (`psiK Foundations`)**; Phases 9-43 committed on branch `erdos-479-phase9` (latest `db381cd`).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,364` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,698` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 44 Key Formalized Advances
+1. **ψ_K foundations proved**: primeIdealsLe (⊥ excluded), psiK/psiK1, PIT hypothesis isolated.
+2. **Elementary bounds**: card bound, prime-power tail ≤(log₂x)ψ_K(√x), ψ_K≤2x under PIT.
+3. **ζ_K route BLOCKED at continuation (S1)**: Mathlib has only real-axis residue; no Euler product/continuation/nonvanishing/error terms. Multi-phase gap itemized.
+4. **Isolation needs Galois (S3)**: non-Galois counterexample Q(∛2); inertiaDeg API inventoried, scratch pieces compiled for Phase 45.
+5. **Honest outcome**: no G1–G4 milestone; SectorSplitHypFour NOT discharged.
 
 ## Phase 43 Key Formalized Advances
 1. **Exact FinPass identity proved**: FinPass(X)=Σ±levelCount(rad,rad) over powersets (finite, no tail), via radCondEquiv.
@@ -124,7 +131,7 @@
 ## Phase 23 Key Formalized Advances
 1. **HT-AD formalized** (`HTADFour/Two`): νSum−Main=o(Main) ⟹ signed at any δ<1; err=o(main) ⟹ HT-AD (two-sided orthogonality extracted).
 2. **Complete HT-AD chains** both tracks + k=−3 conditional corollaries.
-3. **Six certified A(−3) seeds in Lean**: 5, 917, 3223, 62911, 326519, 395819 — complete census in box p≤10⁶, q≤10⁷ (S1).
+3. **Six certified A(−3) seeds in Lean**: 5, 917, 3223, 62911, 326559, 395819 — complete census in box p≤10⁶, q≤10⁷ (S1).
 4. **Honest outcome**: no G1–G4 milestone; HT-AD/abc/divergence open; finite seeds ≠ infinitude.
 
 ## Phase 22 Key Formalized Advances

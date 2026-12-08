@@ -728,3 +728,9 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.finPassCard_eq_sum_split
 #print axioms ProofGen.Erdos479.finPass_lower_bound_of_SectorSplitHypFour
 #print axioms ProofGen.Erdos479.SectorDensityHypFour_of_SectorChebUBHypFour
+
+-- Phase 44: psiK foundations (prime ideal theorem route, step 1)
+#print axioms ProofGen.Erdos479.psiK1_le_psiK
+#print axioms ProofGen.Erdos479.card_primeIdealsLe_le
+#print axioms ProofGen.Erdos479.psiK_le_psiK1_add
+#print axioms ProofGen.Erdos479.psiK_le_two_mul_of_PIT
