@@ -45,10 +45,17 @@ Audit total: **481 declarations**, standard axioms only.
   (Poisson noise), and omitted q>10⁶ mass (≈S(X)) is comparable to the
   main/2 threshold itself — truncation cannot confirm or refute signed.
   Cross-validated exactly against Phase 17 (0 mismatches).
-- **S3 signed red team:** chain logic audited (νSum→∞ ⟹ arbitrarily large
-  hit primes ⟹ supply — no uniformity gap); random-residue model gives
-  νSum/mainSum → 1 concentrated, factor 1/2 has margin; no bias mechanism
-  against class a_p identified. Signed hypothesis CONSISTENT heuristically.
+- **S3 signed red team (21 findings: 10 CONFIRMED, 4 CONSISTENT, 2 TENSION,
+  5 FALSE):** chain logic verified line-by-line — νSum→∞ ⟹ hits at
+  arbitrarily large p ⟹ supply, no quantifier/uniformity hole; Parseval
+  contradicts err½, not signed. Random model: νSum/mainSum→1,
+  Var≈mainSum. Complete-record true ratios 0.54–1.16 [CONSISTENT]; the
+  truncated decline to 0.28–0.57 is [FALSE] as evidence against (trial
+  division captures only ~16–27% of expected hits). Top risk: the direct
+  form νSum→∞ is informally equivalent to supply itself (repackaging);
+  the ratio form adds real content and fails exactly under main-weighted
+  depletion δ̄>1−c (no mechanism found, none excluded). Abstract avoidance
+  countermodel: signed independent of main→∞+ω≥1+Parseval as sequences.
 
 ## 4. Verification evidence
 

@@ -31,11 +31,15 @@ equidistribution) and omitted q>10⁶ mass (expected ≈S(X)=1.7–3.3) is
 comparable to the main/2 threshold. Does **not** refute the true signed
 hypothesis; truncation at reachable Q cannot decide it.
 
-## Step R4 — Consistency (S3, pending full report)
+## Step R4 — Consistency (S3 red team, 21 findings)
 
-Random-residue model: ν_p ~ Poisson(main_p), νSum/mainSum → 1 concentrated;
-signed factor 1/2 has margin. No bias mechanism for the class a_p known.
-**Verdict.** [CONSISTENT heuristically]; see S3 report for audit counts.
+Chain νSum→∞⟹supply [CONFIRMED line-by-line]; Parseval vs signed
+[CONSISTENT — contradicts err½ only]; random model νSum/mainSum→1
+[CONSISTENT]; complete-record true ratios 0.54–1.16 [CONSISTENT];
+truncated decline [FALSE as evidence against]. Top risk: direct νSum→∞
+form ≈ supply itself (repackaging); ratio form fails exactly under
+main-weighted depletion δ̄>1−c — no mechanism found, none excluded;
+abstract countermodel shows independence from main→∞+ω≥1+Parseval.
 
 ## Fixpoint
 
