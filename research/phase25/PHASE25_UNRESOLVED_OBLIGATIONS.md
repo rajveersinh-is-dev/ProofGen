@@ -19,6 +19,6 @@ all in searched boxes p≤10⁶, q≤10⁷. No iteration mechanism at any target
 
 ## 3. Recorded defects / housekeeping
 
-1. Phase 25 to be committed (follow-up to `0fe4ef4`); S3 integration pending.
+1. Phase 25 committed (`8bde7b9` + this follow-up, follow-up to `0fe4ef4`).
 2. `PHASE11_SELFLOG_DESCENT.md` §5 still needs an explicit König's-lemma step.
 3. MVHyp equivalence is repackaging (S2/S3): no analytic progress claimed.

@@ -23,9 +23,13 @@ Exactly 1 reciprocal-pair seed in complete box (p≤10⁶, q≤10⁷):
 12.9M-test brute sub-box). Prime seed 5 only (p|25 forcing). Density
 5.1·10⁻⁵/admissible. [COMPUTED]; formalized alias [PROVED-LEAN].
 
-## Step R4 — Red team (S3, pending integration)
+## Step R4 — Red team (S3)
 
-Sign/cast/rearrangement audit + MV-L2 falsity computation; follow-up commit.
+Rearrangement/congruence CONFIRMED (scratch-compiled); MVHyp =
+REPACKAGING (top risk flagged); MV-abs-p heuristic-false (ratio ≍1,
+prior Σ√main proxy corrected to RMS scale); MV-L2 implication true but
+hypothesis verified heuristic-false (Σ|D_p|²~Main, factor 877×) — not
+formalized. k=27 pair route confirmed (existing Phase 9 witness).
 
 ## Fixpoint
 

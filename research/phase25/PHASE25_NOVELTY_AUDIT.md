@@ -19,7 +19,7 @@ Taxonomy: **1** formalization; **3** reformulation; **5** obstruction; **7** fin
 |---|---|---|
 | S1 k=27 census | **7** | Exactly 1 pair seed + prime 5 in box; density 5.1·10⁻⁵; cross-validated Phase 18/20 exactly. |
 | S2 MV audit | **5/3** | Identical repackaging verdict; classical MV inapplicable (support/modulus/moment mismatches); L² strengthening heuristically false. |
-| S3 MV red team | **5** | Rearrangement/sign audit + MV-L2 computation (pending integration). |
+| S3 MV red team | **5/8** | Rearrangement/congruence CONFIRMED (scratch); MVHyp REPACKAGING top risk; MV-abs/MV-L2 heuristic-false verified — correctly not formalized. |
 
 ## Outcome
 

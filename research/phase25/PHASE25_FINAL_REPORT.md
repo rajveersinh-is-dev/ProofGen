@@ -32,9 +32,14 @@ Audit total: **524 declarations**, standard axioms only.
   (11213·15601; 12.9M-test brute sub-box, 0 mismatches; counts/S match
   Phase 18/20 exactly). Prime seed 5 only (p|25 forcing). Density
   5.1·10⁻⁵/admissible.
-- **S3 MV red team:** pending at report time — sign/rearrangement audit;
-  integrated in follow-up commit. (Lead implementation independently
-  follows the confirmed pattern from Phase 24 S3.)
+- **S3 MV red team:** rearrangement + IsLittleO congruence [CONFIRMED]
+  (scratch-compiled; `IsLittleO.congr'`/`congr_left`); strength verdict
+  [REPACKAGING] for MVHyp (top risk: mistaken for a mean-value theorem);
+  MV-abs-p heuristic-false at ratio ≍1; MV-L2 implication confirmed but
+  hypothesis [HEURISTIC-FALSE] verified — Σ|D_p|²~Main ≫ Main²/N by
+  factor 877× already in truncated k=36 data — **not formalized**, per
+  recommendation. k=27 route confirmed (`trackF_pair_mem_A`; existing
+  Phase 9 witness, alias adopted).
 
 ## 4. Verification evidence
 
