@@ -20,11 +20,15 @@ restricted class of **fixed-modulus periodic coefficients**
   no admissibility needed for the identity, junk-φ cases harmless).
 - Complete BMResp chains in both tracks.
 
-**Honest labeling:** BMRespHyp(M) is strictly stronger than HT-AD for
-M>1 (it is HT-AD in every residue class mod M simultaneously), weaker
-than BMHyp. Plausibility is conditional on Main→∞ plus vanishing of the
-gcd(d_p,M)>1 bias terms (Phase 28 audits). At M=1 it collapses to HT-AD.
-It remains **open**.
+**Honest labeling (corrected per Phase 28 S2 audit):** BMRespHyp(M) is
+strictly stronger than HT-AD exactly when `φ(M) > 1` (i.e. M ≥ 3): at
+M=1 it collapses to HT-AD (proved below), and at M=2 it also collapses
+to HT-AD (support primes q are odd, so f is constant on support;
+audit-compiled). At M=0 it is exactly BMHyp (proved below). It is
+weaker than BMHyp for M ≥ 1. Plausibility is conditional on Main→∞ plus
+vanishing of the gcd(d_p,M)>1 bias terms, and is (k,M)-dependent:
+generic (k,M) plausibly true, Kummer-dependent (k,M) heuristic-false
+(Phase 28 S1 audit, exact bias formula). It remains **open**.
 -/
 
 @[expose] public section
@@ -103,5 +107,111 @@ theorem solutionSet_infinite_of_eventually_omegaTwo_pos_of_tendsto_sumInvPrimeTw
     (solutionSet k).Infinite :=
   solutionSet_infinite_of_eventually_omegaTwo_pos_of_tendsto_sumInvPrimeTwo_of_HTADTwo
     hk1 hω hS (HTADTwo_of_BMRespHypTwo hbm)
+
+/-- Constant-coefficient scaling (base 4): `bmSum` at constant `c` is `c` times `bmSum` at 1. -/
+theorem bmSumFour_const_mul (c : ℂ) (k : ℤ) (X : ℕ) :
+    bmSumFour (fun _ => c) k X = c * bmSumFour (fun _ => 1) k X := by
+  unfold bmSumFour
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro p _
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro q _
+  simp [mul_assoc]
+
+/-- Constant-coefficient scaling (base 2). -/
+theorem bmSumTwo_const_mul (c : ℂ) (k : ℤ) (X : ℕ) :
+    bmSumTwo (fun _ => c) k X = c * bmSumTwo (fun _ => 1) k X := by
+  unfold bmSumTwo
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro p _
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro q _
+  simp [mul_assoc]
+
+/-- **Calibration (base 4): `BMRespHypFour k 1 ↔ HTADFour k`.** -/
+theorem BMRespHypFour_one_iff {k : ℤ} :
+    BMRespHypFour k 1 ↔ HTADFour k := by
+  constructor
+  · intro h
+    exact HTADFour_of_BMRespHypFour h
+  · intro h f hf
+    have hC : Asymptotics.IsLittleO Filter.atTop (bmSumFour (fun _ => (1 : ℂ)) k)
+        (fun X => ((mainFour k X : ℝ) : ℂ)) := by
+      unfold HTADFour at h
+      rw [Asymptotics.isLittleO_iff] at h ⊢
+      intro c hc
+      filter_upwards [h hc] with X hX
+      rw [bmSumFour_one, Complex.norm_real, Complex.norm_real]
+      exact hX
+    have hβ : (fun q : ℕ => f (q : ZMod 1)) = fun _ => f 0 := by
+      funext q
+      congr 1
+      exact Subsingleton.elim _ _
+    rw [hβ]
+    have hfun : bmSumFour (fun _ => f 0) k =
+        fun X => f 0 * bmSumFour (fun _ => 1) k X :=
+      funext fun X => bmSumFour_const_mul (f 0) k X
+    rw [hfun]
+    exact hC.const_smul_left (f 0)
+
+/-- **Calibration (base 2): `BMRespHypTwo k 1 ↔ HTADTwo k`.** -/
+theorem BMRespHypTwo_one_iff {k : ℤ} :
+    BMRespHypTwo k 1 ↔ HTADTwo k := by
+  constructor
+  · intro h
+    exact HTADTwo_of_BMRespHypTwo h
+  · intro h f hf
+    have hC : Asymptotics.IsLittleO Filter.atTop (bmSumTwo (fun _ => (1 : ℂ)) k)
+        (fun X => ((mainTwo k X : ℝ) : ℂ)) := by
+      unfold HTADTwo at h
+      rw [Asymptotics.isLittleO_iff] at h ⊢
+      intro c hc
+      filter_upwards [h hc] with X hX
+      rw [bmSumTwo_one, Complex.norm_real, Complex.norm_real]
+      exact hX
+    have hβ : (fun q : ℕ => f (q : ZMod 1)) = fun _ => f 0 := by
+      funext q
+      congr 1
+      exact Subsingleton.elim _ _
+    rw [hβ]
+    have hfun : bmSumTwo (fun _ => f 0) k =
+        fun X => f 0 * bmSumTwo (fun _ => 1) k X :=
+      funext fun X => bmSumTwo_const_mul (f 0) k X
+    rw [hfun]
+    exact hC.const_smul_left (f 0)
+
+/-- **Calibration (base 4): `BMRespHypFour k 0 ↔ BMHypFour k`** (M=0 is the uniform hypothesis). -/
+theorem BMRespHypFour_zero_iff {k : ℤ} :
+    BMRespHypFour k 0 ↔ BMHypFour k := by
+  constructor
+  · intro h β hβ
+    have h1 := h (fun z : ZMod 0 => β (ZMod.val z)) (fun r => by
+      have := hβ (ZMod.val r)
+      simpa using this)
+    have hfun : (fun q : ℕ => (fun z : ZMod 0 => β (ZMod.val z)) (q : ZMod 0)) = β := by
+      funext q
+      simp
+    rwa [hfun] at h1
+  · intro h
+    exact BMRespHypFour_of_BMHypFour h 0
+
+/-- **Calibration (base 2): `BMRespHypTwo k 0 ↔ BMHypTwo k`.** -/
+theorem BMRespHypTwo_zero_iff {k : ℤ} :
+    BMRespHypTwo k 0 ↔ BMHypTwo k := by
+  constructor
+  · intro h β hβ
+    have h1 := h (fun z : ZMod 0 => β (ZMod.val z)) (fun r => by
+      have := hβ (ZMod.val r)
+      simpa using this)
+    have hfun : (fun q : ℕ => (fun z : ZMod 0 => β (ZMod.val z)) (q : ZMod 0)) = β := by
+      funext q
+      simp
+    rwa [hfun] at h1
+  · intro h
+    exact BMRespHypTwo_of_BMHypTwo h 0
 
 end ProofGen.Erdos479

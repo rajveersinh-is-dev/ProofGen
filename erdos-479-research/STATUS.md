@@ -6,7 +6,7 @@
 
 ## Verification Snapshot (Latest Run)
 - `lake build`: **Exit `0`**, **`8,334` jobs**, zero errors, zero `sorry` warnings.
-- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`550` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
 
 ## Phase 28 Key Formalized Advances
 1. **BMRespHyp formalized** (both tracks): fixed-modulus periodic coefficients β(q)=f(q mod M).

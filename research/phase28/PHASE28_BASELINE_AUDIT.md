@@ -10,7 +10,7 @@ primes deriving HT-AD (honest conditional layer) — periodic-coefficient form.
 | Check | Result |
 |---|---|
 | `lake build` | exit 0, `8334` jobs |
-| Axiom audit | exit 0, `550` declarations, 0 non-standard |
+| Axiom audit | exit 0, `556` declarations, 0 non-standard |
 | `git diff -- ProofGen/Erdos479/Statement.lean` | 0 bytes |
 | Forbidden markers | 0 code hits |
 

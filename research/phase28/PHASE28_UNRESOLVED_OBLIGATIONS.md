@@ -16,5 +16,5 @@ Per track, complete chains need exactly:
 
 ## 3. Recorded defects / housekeeping
 
-1. Phase 28 to be committed (follow-up to `2de690c`); S1/S2 audits pending integration.
+1. Phase 28 committed (`cc18d83` + calibration follow-up); M=1/M=0 iffs proved; M=2 collapse documented (audit-compiled).
 2. `PHASE11_SELFLOG_DESCENT.md` §5 still needs an explicit König's-lemma step.

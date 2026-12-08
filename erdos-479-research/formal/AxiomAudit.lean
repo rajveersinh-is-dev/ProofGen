@@ -589,3 +589,11 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.HTADTwo_of_BMRespHypTwo
 #print axioms ProofGen.Erdos479.solutionSet_infinite_of_abcConjecture_of_tendsto_sumInvPrimeFour_of_BMRespHypFour
 #print axioms ProofGen.Erdos479.solutionSet_infinite_of_eventually_omegaTwo_pos_of_tendsto_sumInvPrimeTwo_of_BMRespHypTwo
+
+-- Phase 28b: M=1/M=0 calibrations
+#print axioms ProofGen.Erdos479.bmSumFour_const_mul
+#print axioms ProofGen.Erdos479.bmSumTwo_const_mul
+#print axioms ProofGen.Erdos479.BMRespHypFour_one_iff
+#print axioms ProofGen.Erdos479.BMRespHypTwo_one_iff
+#print axioms ProofGen.Erdos479.BMRespHypFour_zero_iff
+#print axioms ProofGen.Erdos479.BMRespHypTwo_zero_iff

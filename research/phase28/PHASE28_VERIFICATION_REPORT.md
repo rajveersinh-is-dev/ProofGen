@@ -16,7 +16,7 @@
 - **Command:** `lake env lean erdos-479-research/formal/AxiomAudit.lean`
 - **Exit code:** `0`
 - **Saved output:** `research/phase28/computational/axiom_audit_phase28.txt`
-- **Audited declarations:** `550` (`544` pre-Phase-28 + `6` Phase 28 entries).
+- **Audited declarations:** `556` (`544` pre-Phase-28 + `6` Phase 28 entries).
 - **Non-standard axioms:** `0`.
 - Spot-verified: `BMRespHypFour_of_BMHypFour`, `HTADFour_of_BMRespHypFour`
   on `[propext, Classical.choice, Quot.sound]`.

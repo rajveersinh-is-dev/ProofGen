@@ -8,14 +8,15 @@ Periodic-coefficient hypothesis named both tracks [PROVED-LEAN defs];
 hierarchy BMHyp ⟹ BMRespHyp [PROVED-LEAN]; specialization f≡1 ⟹ HT-AD
 [PROVED-LEAN, S2 scratch-confirmed patterns].
 
-## Step R2 — Truth assessment (S1 bias audit, pending integration)
+## Step R2 — Truth assessment (S1 bias audit)
 
-BMResp(M) ⟺ per-residue-class cancellation S_r=o(Main) for all r mod M.
-gcd(d_p,M)=1 classes: CRT independence gives bias 0. gcd>1 classes:
-bias B_r from a_p mod g restrictions — vanishing requires a_p
-equidistribution mod g (HT-AD-strength per residue). Plausible
-conditional on Main→∞ + bias vanishing (S3 Phase 27 numerics: B_r
-saturating O(1)).
+Bias formula proved on paper: `B_r = Σ_p (m_p/φ(M))(φ(g_p)1[a_p≡r mod g_p]−1)`.
+Generic (k,M): plausibly true conditional on Main→∞ (a_p proportions
+uniform within noise, |B_r| saturating O(1), c_g≈0.4–0.6 mass but
+cancelling). Kummer-dependent (k,M) ([k]=λ[4]≠0 mod ℓ-th powers):
+heuristic-FALSE (a_p mod ℓ concentrates 96–99%, B≍0.15–0.19·Main;
+k=±2ⁿ elementary forcing). S2: M=2 collapses to HT-AD (support odd),
+M=1≡HT-AD and M=0≡BMHyp proved in Lean this phase.
 
 ## Step R3 — Strength hierarchy
 
