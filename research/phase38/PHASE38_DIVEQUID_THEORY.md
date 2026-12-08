@@ -86,7 +86,7 @@ Q'_p  = { q ∈ 𝒫_p : q ∤ d_p },     ω'_p = |Q'_p|,
 𝒟_p   = { ∏_{q∈S} q : S ⊆ 𝒫_p }   (all positive squarefree divisors of N_p),
 𝒟'_p  = { ∏_{q∈S} q : S ⊆ Q'_p }  (the squarefree divisors coprime to d_p),
 ν^{all}_p = #{ M ∈ 𝒟_p : M ≡ a_p (mod d_p) },
-m_p       = 2^{ω'_p} / φ_p          (Lean: divMainFour, §5),
+m_p       = 2^{ω'_p} / φ_p          (summand of Lean divMainFour k X, §5),
 E_p       = ν^{all}_p − m_p.
 ```
 
@@ -408,66 +408,67 @@ does not control joint residues of several `q∣N_p`). "Equivalent-strength"
 in the verdict means: same open analytic core, no known proof route at
 lower strength.
 
-## 5. DivEquidHyp in Lean-friendly form (proposed, not formalized)
+## 5. DivEquidHyp in Lean-friendly form
 
-Mirror `Phase15HDBridge.lean:56-95` (`omegaFour`, `mainTermFour`,
-`mainFour`) and `Phase23HTAD.lean:306-307` (`HTADFour`):
+As formalized in the parallel Phase 38 Lean file
+(`ProofGen/Erdos479/Phase38DivEquid.lean:37-61`), mirroring
+`Phase15HDBridge.lean:56-95` and `Phase23HTAD.lean:306-307`. Note the
+naming convention: `divMainFour k X` is the **summed** main term; the
+per-prime main term `m_p=2^{ω'_p}/φ_p` appears as its summand (no separate
+per-prime definition in Lean):
 
 ```lean
-noncomputable def divPrimeDivsFour (k : ℤ) (p : ℕ) : Finset ℕ :=
-  (((4 : ℤ) ^ p - k).natAbs.primeFactors).filter fun q => ¬ q ∣ ordFour p
+/-- All squarefree divisors of 4^p - k in class a_p (even M allowed). -/
+noncomputable def allSqfreeDivsFour (k : ℤ) (p : ℕ) : Finset ℕ :=
+  (((4 : ℤ) ^ p - k).natAbs.divisors).filter (fun M =>
+    Squarefree M ∧ M ≡ discLogFour k p [MOD ordFour p])
 
 /-- ω'_p: prime divisors of 4^p - k not dividing d_p (all sizes, incl. 2). -/
-noncomputable def omegaDivFour (k : ℤ) (p : ℕ) : ℕ :=
-  (divPrimeDivsFour k p).card
+noncomputable def omegaCoprimeFour (k : ℤ) (p : ℕ) : ℕ :=
+  (((4 : ℤ) ^ p - k).natAbs.primeFactors.filter
+    (fun q => ¬ q ∣ ordFour p)).card
 
-/-- Divisor main term m_p = 2^{ω'_p} / φ(d_p). -/
-noncomputable def divMainFour (k : ℤ) (p : ℕ) : ℝ :=
-  (2 : ℝ) ^ (omegaDivFour k p) / (Nat.totient (ordFour p) : ℝ)
-
-/-- ν^{all}_p: squarefree divisors (M=1 and even M included) in class a_p. -/
+/-- ν^{all}_p. -/
 noncomputable def nuAllFour (k : ℤ) (p : ℕ) : ℕ :=
-  ((((4 : ℤ) ^ p - k).natAbs.divisors).filter fun M =>
-    Squarefree M ∧ M ≡ discLogFour k p [MOD ordFour p]).card
+  (allSqfreeDivsFour k p).card
 
-/-- Signed per-prime error. -/
-noncomputable def divErrFour (k : ℤ) (p : ℕ) : ℝ :=
-  (nuAllFour k p : ℝ) - divMainFour k p
+/-- Summed divisor main term M(X) = Σ_{p≤X} 2^{ω'_p}/φ(d_p). -/
+noncomputable def divMainFour (k : ℤ) (X : ℕ) : ℝ :=
+  ∑ p ∈ admLeFour k X, (2 : ℝ) ^ (omegaCoprimeFour k p) /
+    (Nat.totient (ordFour p) : ℝ)
 
-noncomputable def divMainSumFour (k : ℤ) (X : ℕ) : ℝ :=
-  ∑ p ∈ admLeFour k X, divMainFour k p
-
-noncomputable def divErrSumFour (k : ℤ) (X : ℕ) : ℝ :=
-  ∑ p ∈ admLeFour k X, divErrFour k p
+noncomputable def nuAllSumFour (k : ℤ) (X : ℕ) : ℝ :=
+  ∑ p ∈ admLeFour k X, (nuAllFour k p : ℝ)
 
 /-- **DivEquidHyp (base 4).** Signed averaged divisor equidistribution. -/
 def DivEquidHypFour (k : ℤ) : Prop :=
-  Asymptotics.IsLittleO Filter.atTop (divErrSumFour k) (divMainSumFour k)
+  Asymptotics.IsLittleO Filter.atTop
+    (fun X => nuAllSumFour k X - divMainFour k X) (divMainFour k)
 ```
 
-Formalization notes for a future S3: (i) `open Classical` (as in Phase 15)
-for `Squarefree`/filter decidability; `nuAllFour` at `N_p=0` needs the
-`N_p≠0` hypothesis in every lemma (§1.2). (ii) The exact-formula lemma
-would parallel `mainTermFour_sub_errFour_le`
-(`Phase15HDBridge.lean:194-324`): same orthogonality step, with
-`charSumFour` replaced by the multiplicative product
-`∏_{q∈divPrimeDivsFour}(1+χ(q))` — the product expansion (§2 step 3,
-`Finset.prod_add` over subsets vs `Nat.divisors` filter) is the new
-formalization work, plus the deletion of `q∣d_p` factors via
-`χ(q)=0` for non-units. (iii) `divMainFour_nonneg` on `admLeFour` needs
-`0<φ(d_p)` (`ordFour_pos_of_mem_admFour`). (iv) Divergence of
-`divMainSumFour` is **not** part of `DivEquidHypFour` (matching
-`HTADFour`, which also omits it); it is the separate input of §4.3/§6.
+Remarks. (i) The hypothesis is stated for the signed discrepancy
+`Σν^{all}−divMain`, exactly the `HTADFour` shape; per-prime signed errors
+`E_p=ν^{all}_p−2^{ω'_p}/φ_p` are the summands. (ii) Remaining
+formalization work (not done here): the exact-formula lemma of §2 would
+parallel `mainTermFour_sub_errFour_le` (`Phase15HDBridge.lean:194-324`)
+with `charSumFour` replaced by `∏_{q∤d_p}(1+χ(q))` — new work is the
+product expansion (§2 step 3) and the `N_p≠0` side condition (§1.2).
+(iii) Divergence of `divMainFour` is **not** part of `DivEquidHypFour`
+(matching `HTADFour`); in Lean it is the separate proved-implication
+`tendsto_divMainFour_of_eventually_omega`
+(`Phase38DivEquid.lean:98-101`), whose hypotheses are the §4.3 inputs.
 
 ## 6. Consequence: `ν^{all}_p>0` infinitely often **[PROVED, conditional]**
 
 **Proposition.** Assume `DivEquidHypFour k` and
-`Filter.Tendsto (divMainSumFour k) atTop atTop`. Then
-`∀ B, ∃ p>B, p∈admissibleFourPrimes k ∧ 0<nuAllFour k p`.
+`Filter.Tendsto (divMainFour k) atTop atTop`. Then
+`∀ B, ∃ p>B, p∈admissibleFourPrimes k ∧ 0<nuAllFour k p`. (This is
+`exists_gt_of_DivEquid` in `Phase38DivEquid.lean:187-188`.)
 
-*Proof.* `Σ_{adm≤X}ν^{all} = divMainSum + divErrSum` (definition chase).
-`IsLittleO` with `ε=1/2` gives eventually
-`|divErrSum|≤½·divMainSum` (main sum `≥0`), so `Σν^{all}≥½·divMainSum→∞`.
+*Proof.* `Σ_{adm≤X}ν^{all} = divMainFour + (signed error sum)` (definition
+chase). `IsLittleO` with `ε=1/2` gives eventually
+`|error sum|≤½·divMainFour` (main sum `≥0`, `divMainFour_nonneg`), so
+`Σν^{all}≥½·divMainFour→∞`.
 If `ν^{all}_p=0` for all admissible `p>B`, then `Σν^{all}(X)` is constant
 for `X≥B` (monotonicity of `admLeFour` + `Finset.sum_subset`, exactly as
 `nuSumFour_eq_of_forall_zero_gt`, `Phase15HDBridge.lean:340-352`),
@@ -661,6 +662,10 @@ non-sharp.
   pattern for §6).
 - `ProofGen/Erdos479/Phase23HTAD.lean:304-311` (`HTADFour`, the signed
   `o(main)` shape §4/§5 mirror).
+- `ProofGen/Erdos479/Phase38DivEquid.lean:37-61,98-101,187-188`
+  (`allSqfreeDivsFour`, `omegaCoprimeFour`, `nuAllFour`, summed
+  `divMainFour`, `DivEquidHypFour`, divergence implication, and the §6
+  consequence `exists_gt_of_DivEquid`; parallel Phase 38 formalization).
 - `ProofGen/Erdos479/Phase20AbcBridge.lean:89-93` (abc ⇒ eventual
   `ω_p≥1`), `:144-181` (`1/p≤1/φ(d_p)`, reciprocal divergence reduction;
   §4.3/§6 inputs).

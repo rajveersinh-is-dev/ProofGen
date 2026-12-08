@@ -25,10 +25,18 @@ Audit total: **627 declarations**, standard axioms only.
 ## 3. Programme results (3 subagents, pending at report time)
 
 - **S1 census:** Σν^{all,Q} vs Σ2^{ω^Q}/φ trend — follow-up commit.
-- **S2 theory:** divisor character sums ∏(1+χ(q)), CLT-scale assessment
-  (Σ_p error² ~ Σ2^{ω'}/φ ~ (log X)³ vs main² ~ (log X)⁶ — cancellation
-  plausible iff cross-p uncorrelated, which is HT-AD-strength) —
-  follow-up commit.
+- **S2 theory:** exact character formula proved (q∣d_p factors delete via
+  χ(q)=0; main term counts exactly 2^{ω'} unit squarefree divisors;
+  subgroup obstruction: a_p∉H_p ⇒ ν^{all}_p=0). Parseval correction:
+  RMS² ≈ m_p (not m_p+m_p²; m_p² is principal char). **Scale correction:**
+  ω'_p normal order ~log p (not loglog) ⇒ 2^{ω'} polynomial in p,
+  Σm_p polynomially large (≫(log X)³) — CLT ratio M^{-1/2}=o(1) holds
+  a fortiori; no known theorem (large sieve/BV/GRH/finite Chebotarev/
+  Erdős–Kac all structurally inapplicable: modulus tied to index p).
+  Sharpness gap quantified: hits decompose M=1/even/non-sharp/prime,
+  sharp fraction ≈C_k/2^{ω'}→0 (census p≤500: Σν^{all}=39 with 8 values
+  ν^{all}>0 but sharp=0). DivEquid ⟹ hits i.o. proved conditional —
+  no A(k) elements follow.
 - **S3 red team:** formalization audit (ω' main-term correction adopted
   pre-emptively in lead design) — follow-up commit.
 
