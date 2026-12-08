@@ -65,6 +65,7 @@ public import ProofGen.Erdos479.Phase32TopBlock
 public import ProofGen.Erdos479.Phase33Adjoin
 public import ProofGen.Erdos479.Phase34TopChar
 public import ProofGen.Erdos479.Phase35TopT1
+public import ProofGen.Erdos479.Phase36Comp
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -379,6 +380,11 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `TopT1CharSum*` identities, `UTCHyp1*` with derivations
     `UTCHyp*_of_UTCHyp1*`, top CS bounds `norm_topMovingSum*_sq_le`,
     complete UTCHyp1 chains. UTCHyp1 ≡ UTCHyp (filter equality).
+46. Phase 36 composite Carmichael-divisor supply (`Phase36Comp.lean`):
+    `compHitDivsFour` (odd squarefree Korselt divisors of 4^p−k in class
+    a_p), `mem_A_of_compHit` (via Phase 13 criterion), and
+    `solutionSet_infinite_of_CompSupplyHypFour`. Composite supply remains
+    open (divisor-class equidistribution strength).
 -/
 
 @[expose] public section

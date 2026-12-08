@@ -1,0 +1,59 @@
+# Phase 36 — Composite Carmichael-Divisor Supply: Formalized Outside HD′
+
+**Outcome: FAILED to achieve G1–G4.** Erdős 479 remains OPEN. Phase 36
+opened a genuinely different supply route — composite Korselt divisors
+instead of prime hits — formalized it end-to-end in Lean, and left its
+hypothesis (divisor-class equidistribution) as the named open input.
+
+## 1. Primary target status
+
+Erdős Problem 479 remains **OPEN**. `Statement.lean` byte-identical.
+
+## 2. Kernel-checked Lean results (`Phase36Comp.lean`, 2 theorems)
+
+1. `mem_A_of_compHit`: composite hit M at admissible p ⟹ 2·p·M ∈ A k
+   (even k), via Phase 13 `carmichael_divisor_mem_A`. Definition uses
+   ℤ natAbs divisors (truncated ℕ subtraction would be incorrect).
+2. `solutionSet_infinite_of_CompSupplyHypFour`: CompSupplyHyp ⟹ infinite.
+
+Audit total: **619 declarations**, standard axioms only.
+
+## 3. Programme results (3 subagents, pending at report time)
+
+- **S1 census:** truncated composite-hit counts (k=36/18/10/6) vs
+  Σ2^{ω^Q}/φ scale — follow-up commit.
+- **S2 theory:** divisor character sums ∏(1+χ(q)), Paley–Zygmund
+  viability, Korselt density (≥3 prime factors forced for 2-prime
+  products impossible) — follow-up commit.
+- **S3 red team:** formalization audit (cast route, decidability,
+  edge case 4^p=k) — follow-up commit.
+
+## 4. Verification evidence
+
+- `lake build`: **exit 0**, `Build completed successfully (8350 jobs)`.
+- Axiom audit: **exit 0**, **619** declarations, **0** non-standard.
+- `Statement.lean`: **0-byte diff**; marker scan: **0 code hits**.
+- `phase36_verify_suite.py`: **exit 0**, `PASS` (10 records).
+
+## 5. WHAT IS NOT PROVED
+
+- Erdős 479 for any k; CompSupplyHyp (divisor equidistribution open);
+  abc; reciprocal divergence; HT-AD and equivalents; eventual ω₂.
+
+## 6. Honest assessment
+
+Composite hits are far more abundant than prime hits (divisor counts
+scale like (log X)³ vs Main ~ log X), so existence of hits at infinitely
+many p is heuristically robust — but proving even one hit in the correct
+class a_p at arbitrarily large p requires equidistribution of divisor
+classes mod d_p, the same wall as HT-AD in divisor form. Phase 36's
+contribution is the complete formal chain from that hypothesis to
+infinitude, outside the prime-hit framework.
+
+## 7. Recommendation
+
+Next: commit Phase 36 (+S1–S3 follow-up); the composite route's remaining
+hope is a second-moment/Paley–Zygmund argument for divisor-class counts
+(S2 assessment) — if divisor correlations across p are controllable
+without full equidistribution, CompSupplyHyp could fall to weaker input
+than HT-AD. That is the sharpest remaining analytic question.

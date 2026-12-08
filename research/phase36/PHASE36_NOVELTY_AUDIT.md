@@ -1,0 +1,26 @@
+# Phase 36 — Novelty Audit
+
+Taxonomy: **1** formalization; **5** obstruction; **6** conditional reduction; **7** finite data.
+
+> Search caveat: no web search (HTTP 402), no MathSciNet/zbMATH.
+
+## Lean results
+
+| Result | Class | Assessment |
+|---|---|---|
+| `compHitDivsFour` | **3** | Composite Carmichael-divisor hits (≥3 prime factors forced by Korselt). |
+| `mem_A_of_compHit` | **6** | Hit ⟹ 2pM∈A(k) via Phase 13 criterion. |
+| `solutionSet_infinite_of_CompSupplyHypFour` | **6** | Supply ⟹ infinite (even k). |
+
+## Research outputs
+
+| Output | Class | Assessment |
+|---|---|---|
+| S1 composite census | **7** | Pending integration (truncated hit counts vs (log X)³ scale). |
+| S2 composite theory | **5** | Pending integration (divisor equidistribution strength, Paley–Zygmund assessment). |
+| S3 formalization red team | **5** | Pending integration. |
+
+## Outcome
+
+**G1–G4: NOT ACHIEVED.** Phase 36 opens the composite-divisor supply
+route in Lean; its hypothesis is open at divisor-equidistribution strength.

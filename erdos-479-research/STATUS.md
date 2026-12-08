@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 35 (`t_p=1 Top Regime + UTCHyp1`)**; Phases 9-34 committed on branch `erdos-479-phase9` (latest `967e350`).
+- **Latest Phase**: **Phase 36 (`Composite Carmichael-Divisor Supply`)**; Phases 9-35 committed on branch `erdos-479-phase9` (latest `10132f1`).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,348` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,350` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 36 Key Formalized Advances
+1. **Composite supply formalized**: compHitDivsFour (Korselt divisors, >=3 prime factors forced), mem_A_of_compHit via Phase 13 criterion.
+2. **Infinitude conditional proved**: CompSupplyHypFour (even k) ⟹ solutionSet infinite.
+3. **Honest outcome**: no G1–G4 milestone; divisor-class equidistribution is HT-AD-strength (audits pending).
 
 ## Phase 35 Key Formalized Advances
 1. **Filter characterization proved**: top filter = {2·ord=p−1 ∧ X<4·ord} (brute-force verified, S1).

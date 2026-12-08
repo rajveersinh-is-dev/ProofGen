@@ -676,3 +676,7 @@ import ProofGen.Erdos479.Main
 -- Phase 35b: UTCHyp1 iff calibrations
 #print axioms ProofGen.Erdos479.UTCHyp1Four_iff_UTCHypFour
 #print axioms ProofGen.Erdos479.UTCHyp1Two_iff_UTCHypTwo
+
+-- Phase 36: composite Carmichael-divisor supply
+#print axioms ProofGen.Erdos479.mem_A_of_compHit
+#print axioms ProofGen.Erdos479.solutionSet_infinite_of_CompSupplyHypFour
