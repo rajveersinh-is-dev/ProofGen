@@ -1,12 +1,18 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 64 (`G5 Descent`)**; Phases 9-63 committed on branch `erdos-479-phase9` (latest `f31082d`).
+- **Latest Phase**: **Phase 65 (`Pairing Assembly`)**; Phases 9-64 committed on branch `erdos-479-phase9` (latest `9d91e3f`).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,848` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,850` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 65 Key Formalized Advances
+1. **Symmetry**: `depends_symm` — dependence is symmetric in `Fˣ/(Fˣ)^q`.
+2. **Prime order**: `finrank_adjoin_prime_pow_order` — single-step degree `∈{1,q}`.
+3. **Assembly**: `finrank_adjoin_pair_prime` — `[F⟮α,β⟯:F] ∈ {1,q,q²}` by dependence pattern.
+4. Remaining: odd evaluation over `Fcyc`, 2-part (G7–G8). No infinitude; G1–G4 not achieved.
 
 ## Phase 64 Key Formalized Advances
 1. **Descent**: `exists_pow_eq_mul_pow_of_mem_adjoin` — `a₂` a `q`-th power in `F⟮α⟯` (`[F⟮α⟯:F]=q`) ⟹ `a₂ = c^q·a₁^i` in `F`.

@@ -1066,3 +1066,6 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.adjoin_pair_eq_sup_pow
 #print axioms ProofGen.Erdos479.finrank_adjoin_pair_eq_prod
 #print axioms ProofGen.Erdos479.exists_pow_eq_mul_pow_of_mem_adjoin
+#print axioms ProofGen.Erdos479.depends_symm
+#print axioms ProofGen.Erdos479.finrank_adjoin_prime_pow_order
+#print axioms ProofGen.Erdos479.finrank_adjoin_pair_prime

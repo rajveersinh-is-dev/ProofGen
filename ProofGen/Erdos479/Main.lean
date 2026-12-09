@@ -94,6 +94,7 @@ public import ProofGen.Erdos479.Phase61Degree
 public import ProofGen.Erdos479.Phase62Injectivity
 public import ProofGen.Erdos479.Phase63Pairing
 public import ProofGen.Erdos479.Phase64Descent
+public import ProofGen.Erdos479.Phase65Assembly2
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -627,6 +628,12 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `σ(α)=ζq·α` via `PowerBasis.lift`, coefficient comparison).
     Pairing count assembly, 2-part tests, closed form, and PIT
     remain open.
+76. Phase 65 pairing assembly (`Phase65Assembly2.lean`): symmetry
+    of dependence (`depends_symm`), prime order helper
+    (`finrank_adjoin_prime_pow_order` ∈ {1,q} by D1 + sInf), and
+    `finrank_adjoin_pair_prime`: `[F⟮α,β⟯:F] ∈ {1,q,q²}` by the
+    dependence pattern (both powers / dependence / independence).
+    Odd evaluation over `Fcyc`, 2-part, closed form, PIT remain open.
 -/
 
 

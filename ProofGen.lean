@@ -123,6 +123,7 @@ import ProofGen.Erdos479.Phase61Degree
 import ProofGen.Erdos479.Phase62Injectivity
 import ProofGen.Erdos479.Phase63Pairing
 import ProofGen.Erdos479.Phase64Descent
+import ProofGen.Erdos479.Phase65Assembly2
 import ProofGen.Erdos479.Main
 
 /-!
