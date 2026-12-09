@@ -2,8 +2,8 @@
 """Phase 47 verification suite.
 
 1. Re-runs the Phase 46 verification suite (chains to Phase 17).
-2. Structural checks on Phase47Seeds.lean (51 witness theorems, no
-   forbidden markers in code).
+2. Structural checks on Phase47Seeds.lean (51 witness theorems) and
+   Phase47LargeSeeds.lean (38 large witnesses), no forbidden markers.
 3. Census sanity: phase47_search.json summary totals.
 
 Exit code 0 iff every check passes.
@@ -54,6 +54,16 @@ def main() -> int:
     for bad in ("sorry", "admit", "native_decide", "ofReduceBool", "trustCompiler"):
         hits = [ln for ln in code.splitlines() if re.search(rf"\b{bad}\b", ln)]
         check(not hits, f"no {bad} in Phase47Seeds.lean (code lines)")
+
+    src2 = (ROOT / "ProofGen" / "Erdos479" / "Phase47LargeSeeds.lean").read_text(encoding="utf-8")
+    code2 = strip_comments(src2)
+    names2 = re.findall(r"^theorem (mem_A_\S+)", src2, flags=re.M)
+    check(len(names2) == 38, f"Phase47LargeSeeds.lean has 38 theorems (got {len(names2)})")
+    for nm in ("mem_A_30_6588043", "mem_A_neg_54_3752623", "mem_A_18_6469715"):
+        check(nm in names2, f"contains {nm}")
+    for bad in ("sorry", "admit", "native_decide", "ofReduceBool", "trustCompiler"):
+        hits = [ln for ln in code2.splitlines() if re.search(rf"\b{bad}\b", ln)]
+        check(not hits, f"no {bad} in Phase47LargeSeeds.lean (code lines)")
 
     data = json.loads(
         (ROOT / "research" / "phase47" / "computational" / "phase47_search.json")

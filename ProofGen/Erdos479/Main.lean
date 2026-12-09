@@ -77,6 +77,7 @@ public import ProofGen.Erdos479.Phase44SplitDensity
 public import ProofGen.Erdos479.Phase45Isolation
 public import ProofGen.Erdos479.Phase46Euler
 public import ProofGen.Erdos479.Phase47Seeds
+public import ProofGen.Erdos479.Phase47LargeSeeds
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -468,6 +469,10 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     (direct scan to `NMAX ≥ 20,000,000` over 87 values of `k`, 746 hits;
     one witness per newly covered `k` formalized, plus `3763, 1803962 ∈ A 12`,
     `1010 ∈ A 14`, `2951 ∈ A 20`). Infinitude remains open for every `k`.
+58. Phase 47 follow-up large witnesses (`Phase47LargeSeeds.lean`): 38 further
+    kernel-verified elements with `3,000,000 < n ≤ 6,611,474` (multiprime/
+    semiprime shapes) by the direct kernel-`decide` route scoped in S2's
+    verification-route audit. Total Phase 47 witnesses: 89.
 -/
 
 

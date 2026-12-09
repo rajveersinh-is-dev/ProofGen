@@ -5,7 +5,7 @@
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,782` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,784` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
 
 ## Phase 47 Key Formalized Advances
@@ -14,6 +14,7 @@
 3. **Structured large-exponent proof**: 2817889∈A(-62) via ZMod 41 exponent reduction (ord=20).
 4. **Exclusions honored**: already-formalized hits for k=5,11,21 (and earlier seeds) not re-claimed.
 5. **Honest outcome**: no G1–G4 milestone; infinitude remains open for all k.
+6. **Follow-up (S2 integrated)**: verification-route audit delivered; 38 large witnesses (`n ≤ 6,611,474`) formalized by direct kernel `decide` — 89 Phase 47 witnesses total, 60 values of `k` covered.
 
 ## Phase 46 Key Formalized Advances
 1. **Ideal-count multiplicativity proved**: a(mn)=a(m)a(n) coprime via unique-factorization Equiv splitting by primes below.
@@ -151,7 +152,7 @@
 ## Phase 23 Key Formalized Advances
 1. **HT-AD formalized** (`HTADFour/Two`): νSum−Main=o(Main) ⟹ signed at any δ<1; err=o(main) ⟹ HT-AD (two-sided orthogonality extracted).
 2. **Complete HT-AD chains** both tracks + k=−3 conditional corollaries.
-3. **Six certified A(−3) seeds in Lean**: 5, 917, 3223, 62911, 327149, 395819 — complete census in box p≤10⁶, q≤10⁷ (S1).
+3. **Six certified A(−3) seeds in Lean**: 5, 917, 3223, 62911, 327529, 395819 — complete census in box p≤10⁶, q≤10⁷ (S1).
 4. **Honest outcome**: no G1–G4 milestone; HT-AD/abc/divergence open; finite seeds ≠ infinitude.
 
 ## Phase 22 Key Formalized Advances

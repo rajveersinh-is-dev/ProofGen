@@ -106,6 +106,7 @@ import ProofGen.Erdos479.Phase44SplitDensity
 import ProofGen.Erdos479.Phase45Isolation
 import ProofGen.Erdos479.Phase46Euler
 import ProofGen.Erdos479.Phase47Seeds
+import ProofGen.Erdos479.Phase47LargeSeeds
 import ProofGen.Erdos479.Main
 
 /-!

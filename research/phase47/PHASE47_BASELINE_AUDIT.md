@@ -6,22 +6,24 @@
 at larger scale for `k ∈ K_remaining`, with kernel-verified formalization
 of new witnesses.
 
-Outcome: **51 new kernel-verified witnesses** formalized in
-`Phase47Seeds.lean` (one per newly covered `k` for 47 values of `k`, plus
-`3763, 1803962 ∈ A 12`, `1010 ∈ A 14`, `2951 ∈ A 20`), backed by a direct
+Outcome: **89 new kernel-verified witnesses** formalized (`Phase47Seeds`:
+51 pair-route theorems — one per newly covered `k` for 47 values of `k`,
+plus `3763, 1803962 ∈ A 12`, `1010 ∈ A 14`, `2951 ∈ A 20`; follow-up
+`Phase47LargeSeeds`: 38 large direct-decide theorems), backed by a direct
 census of 746 hits. Erdős 479 remains OPEN; no infinitude proved for any `k`.
 
 ## 1. Verified state (after Lean additions)
 
 | Check | Result |
 |---|---|
-| `lake build` | exit 0, `8782` jobs |
-| Axiom audit | exit 0, `714` declarations, 0 non-standard |
+| `lake build` | exit 0, `8784` jobs |
+| Axiom audit | exit 0, `752` declarations, 0 non-standard |
 | `git diff -- ProofGen/Erdos479/Statement.lean` | 0 bytes |
 | Forbidden markers | 0 code hits (1 prose mention, header line 20) |
 
 Pre-Phase-47 baseline was 8780 jobs / 663 declarations; Phase 47 added
-51 audited witness theorems.
+89 audited witness theorems (51 pair-route + 38 large direct-decide
+follow-up, after S2's audit scoped the direct route).
 
 Warnings: 30 `exponentiation.threshold` elaborator warnings on the
 large-exponent `decide`s (the kernel still checks every proof term);
@@ -50,7 +52,16 @@ were excluded (`19147 ∈ A 5`, `262279 ∈ A 11` in `SubclassClassification`;
 (`2817889 ∈ A (-62)`, exponent 68729) is proved by exponent reduction
 modulo `ord_{41}(2) = 20` instead of direct `decide`.
 
+## 3b. Follow-up module `Phase47LargeSeeds.lean` (S2-integrated)
+
+38 further theorems by direct kernel `decide` (settings per S2 audit
+`PHASE47_VERIFY_ROUTES.md` §2.0/§3), covering census hits with
+`3,000,000 < n ≤ 6,611,474` across 26 values of `k` (newly covered:
+`-27,-25,13,29,40,44,68`). Total Phase 47 witnesses: **89** across
+60 values of `k`.
+
 ## 4. Scope
 
-Touched `Phase47Seeds.lean` (new), `Main.lean`, `ProofGen.lean`,
-`AxiomAudit.lean`, `research/phase47/`, indexes. `Statement.lean` untouched.
+Touched `Phase47Seeds.lean`, `Phase47LargeSeeds.lean` (new), `Main.lean`,
+`ProofGen.lean`, `AxiomAudit.lean`, `research/phase47/`, indexes.
+`Statement.lean` untouched.

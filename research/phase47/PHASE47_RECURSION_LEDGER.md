@@ -26,17 +26,30 @@ kernel `decide` residue goals. Large exponents use raised `maxRecDepth`
 kernel-checked, no native evaluation). The `p = 68729` divisibility is
 proved by `ZMod 41` exponent reduction (`ord = 20`, `68729 = 20·3436 + 9`).
 
+## Step R3b — Large direct-decide witnesses (follow-up)
+
+[PROVED-LEAN] 38 further theorems in `Phase47LargeSeeds.lean`, all census
+hits with `3,000,000 < n ≤ 6,611,474` (multiprime/semiprime shapes),
+formalized by `⟨by norm_num, by decide⟩` under
+`exponentiation.threshold 10000000` + `maxRecDepth 100000` — the route
+S2 scoped and scratch-proved (§2.0/§3: works at `6,611,474`, hard kernel
+ceiling by `174,934,013`). Newly covered `k` include `-27,-25,13,29,40,44,68`.
+
 ## Step R4 — Audits
 
 S1 census delivered and independently re-verified in-script.
-S2 verification-route audit not delivered at commit time (pending);
-formalization used only the established Phase 11 pair routes.
+S2 verification-route audit delivered (`PHASE47_VERIFY_ROUTES.md`):
+full seed inventory with routes; direct-decide settings/timing tests;
+trap recorded — never `decide orderOf` (noncomputable), use explicit
+power equalities. The 51 pair-route witnesses do not rely on S2; the
+38 large witnesses use its direct route.
 
 ## Fixpoint
 
-51 new elements of `A k` across 50 values of `k` are now kernel-verified.
-Unformalized census remainder: multiprime-shape hits and large-pair hits
-(98 NEW with `n > 3M` in Python only). No G1–G4 / infinitude claim.
+89 new elements of `A k` across 60 values of `k` are now kernel-verified.
+Unformalized census remainder: the 60 NEW hits with `n > 6,611,474`
+(Python only; direct route blocked by kernel numeral-size ceiling,
+pair/CRT routes not yet built for their shapes). No G1–G4 claim.
 Seed existence does not imply adjoin-iteration (Phase 33: chains of
 length 0 at earlier seeds); infinitude still rests on the open analytic
 hypotheses (HT-AD / SectorSplitHyp / PIT route, Phases 22–46).
