@@ -1,12 +1,18 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 54 (`K_mn Construction`)**; Phases 9-53 committed on branch `erdos-479-phase9` (latest `f662806`).
+- **Latest Phase**: **Phase 55 (`Kummer Ingredients + Lemma C1`)**; Phases 9-54 committed on branch `erdos-479-phase9` (latest `a27c61e`).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,814` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,816` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 55 Key Formalized Advances
+1. **ℤ/p power criterion + primitive roots**: `exists_pow_zmod_iff`, `exists_primitive_root_zmod` in `ZMod p` for `N ∣ p-1`.
+2. **Residue-field glue**: `quotientEquivZModOfInertiaDegEqOne` — inertia degree 1 prime over `p` has residue field `𝓞F/𝔓 ≃+* ℤ/p`.
+3. **Lemma C1 (conductor denominators)**: `exists_denom_ringOfIntegers` + `exists_conductor_denom` — nonzero `d ∈ 𝓞F` with `d·𝓞E ⊆ 𝓞F[x]` for primitive generator `x`.
+4. Remaining: Lemma R (relative Kummer–Dedekind), splitting characterization, degree closed form (G4–G8). No infinitude; G1–G4 not achieved.
 
 ## Phase 54 Key Formalized Advances
 1. **`K_{m,n}` constructed** (ℂ-adjoin route (a), Phase 46 S1): explicit exp/log generators with root power laws and integrality; `numberField_KMN`.

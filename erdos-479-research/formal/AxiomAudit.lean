@@ -1013,3 +1013,8 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.splits_minpoly_radical
 #print axioms ProofGen.Erdos479.isGalois_of_splits
 #print axioms ProofGen.Erdos479.isGalois_KMN
+#print axioms ProofGen.Erdos479.exists_pow_zmod_iff
+#print axioms ProofGen.Erdos479.exists_primitive_root_zmod
+#print axioms ProofGen.Erdos479.quotientEquivZModOfInertiaDegEqOne
+#print axioms ProofGen.Erdos479.exists_denom_ringOfIntegers
+#print axioms ProofGen.Erdos479.exists_conductor_denom

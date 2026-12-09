@@ -84,6 +84,7 @@ public import ProofGen.Erdos479.Phase50Adjoin
 public import ProofGen.Erdos479.Phase51Factor
 public import ProofGen.Erdos479.Phase52Adjoin
 public import ProofGen.Erdos479.Phase53LocalFactor
+public import ProofGen.Erdos479.Phase55Kummer
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -536,6 +537,16 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     and `isGalois_KMN : IsGalois ℚ (KMN m n k)`. Feeds Phase 45 isolation;
     splitting characterization (relative Kummer–Dedekind) and degree
     closed form remain open.
+66. Phase 55 Kummer ingredients (`Phase55Kummer.lean`): ℤ/p power
+    criterion `exists_pow_zmod_iff`, primitive root existence
+    `exists_primitive_root_zmod`, residue-field glue
+    `quotientEquivZModOfInertiaDegEqOne` (inertia degree 1 ⇒ residue
+    field `ℤ/p`), denominator clearing
+    `exists_denom_ringOfIntegers`, and conductor Lemma C1
+    `exists_conductor_denom` (nonzero `d ∈ 𝓞F` with
+    `d·𝓞E ⊆ 𝓞F[x]` for a primitive generator `x`). Relative
+    Kummer–Dedekind Lemma R, the splitting characterization, and the
+    degree closed form remain open.
 -/
 
 

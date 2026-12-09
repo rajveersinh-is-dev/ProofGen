@@ -113,6 +113,7 @@ import ProofGen.Erdos479.Phase50Adjoin
 import ProofGen.Erdos479.Phase51Factor
 import ProofGen.Erdos479.Phase52Adjoin
 import ProofGen.Erdos479.Phase53LocalFactor
+import ProofGen.Erdos479.Phase55Kummer
 import ProofGen.Erdos479.Main
 
 /-!
