@@ -740,3 +740,9 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.psiK_decomp_bound
 #print axioms ProofGen.Erdos479.thetaSplit_div_tendsto_of_PIT
 #print axioms ProofGen.Erdos479.tendsto_split_density
+
+-- Phase 46: zeta_K Euler product over rational primes
+#print axioms ProofGen.Erdos479.idealCount_mul
+#print axioms ProofGen.Erdos479.summable_norm_idealCount_term
+#print axioms ProofGen.Erdos479.dedekindZeta_eq_eulerProduct
+#print axioms ProofGen.Erdos479.card_le_eq_one_add_sum

@@ -75,6 +75,7 @@ public import ProofGen.Erdos479.Phase42LargeTail
 public import ProofGen.Erdos479.Phase43Split
 public import ProofGen.Erdos479.Phase44SplitDensity
 public import ProofGen.Erdos479.Phase45Isolation
+public import ProofGen.Erdos479.Phase46Euler
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -454,7 +455,15 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `tendsto_split_density`: PIT + IsGalois ⟹ split density 1/[K:ℚ]
     (via θ_split~x/n and Mathlib's Chebyshev subset lemma).
     PIT itself remains open (ζ_K continuation, Phase 44 S1).
+56. Phase 46 Euler product (`Phase46Euler.lean`): ideal-count
+    multiplicativity `idealCount_mul` (unique factorization splitting by
+    rational primes below), summability for Re s>1 via partial summation
+    against ideal-counting asymptotics, and rational Euler product
+    `dedekindZeta_eq_eulerProduct` via Mathlib's eulerProduct_tprod.
+    Local factor over prime ideals + continuation/nonvanishing remain
+    (Phase 47+). K_{m,n} construction audited (ℂ-adjoin route).
 -/
+
 
 
 
