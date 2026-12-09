@@ -1,12 +1,18 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 66 (`Odd Evaluation Bridge`)**; Phases 9-65 committed on branch `erdos-479-phase9` (latest `050d4c0`).
+- **Latest Phase**: **Phase 67 (`Odd Evaluation`)**; Phases 9-66 committed on branch `erdos-479-phase9` (latest `704e656`).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,852` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,854` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 67 Key Formalized Advances
+1. **Valuations of `4`**: `v₂(4)=2`, `v_r(4)=0` odd `r`.
+2. **Power criteria**: `4^e`/`k^e` are `q`-th powers iff `q∣e` (odd `q`, given `r₀∣pk` hypothesis).
+3. **Dependence forces**: `dvd_of_depends_k_four`, `dvd_of_depends_four_k`.
+4. Remaining: odd product assembly, 2-part (G7–G8). No infinitude; G1–G4 not achieved.
 
 ## Phase 66 Key Formalized Advances
 1. **Nat root**: `exists_pow_eq_of_forall_prime_dvd_factorization` — `q`-divisible factorization ⟹ `q`-th power.

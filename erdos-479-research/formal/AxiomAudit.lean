@@ -1074,3 +1074,9 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.exists_pow_rat_iff_forall_dvd
 #print axioms ProofGen.Erdos479.exists_pow_cyclotomic_iff
 #print axioms ProofGen.Erdos479.depends_cyclotomic_iff
+#print axioms ProofGen.Erdos479.padicValRat_two_four
+#print axioms ProofGen.Erdos479.padicValRat_four_eq_zero
+#print axioms ProofGen.Erdos479.exists_pow_four_pow_iff
+#print axioms ProofGen.Erdos479.exists_pow_k_pow_iff
+#print axioms ProofGen.Erdos479.dvd_of_depends_k_four
+#print axioms ProofGen.Erdos479.dvd_of_depends_four_k

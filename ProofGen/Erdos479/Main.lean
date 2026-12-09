@@ -96,6 +96,7 @@ public import ProofGen.Erdos479.Phase63Pairing
 public import ProofGen.Erdos479.Phase64Descent
 public import ProofGen.Erdos479.Phase65Assembly2
 public import ProofGen.Erdos479.Phase66OddEval
+public import ProofGen.Erdos479.Phase67OddProduct
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -642,6 +643,16 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     at all primes, odd `q`), and G6 descents to `ℚ`
     (`exists_pow_cyclotomic_iff`, `depends_cyclotomic_iff`).
     Odd product formula, 2-part, closed form, PIT remain open.
+78. Phase 67 odd evaluation (`Phase67OddProduct.lean`): valuation
+    criteria over `ℚ` — `4^e` is a `q`-th power iff `q ∣ e`;
+    `k^e` is a `q`-th power iff `q ∣ e` (given odd prime
+    `r₀ ∣ k` with `q ∤ v_{r₀}(k)`); dependence
+    `k^e₂ = c^q·(4^e₁)^i` forces `q ∣ e₂`, and
+    `4^e₁ = c^q·(k^e₂)^i` forces `q ∣ e₁ ∨ q ∣ e₂`
+    (`padicValRat_two_four`, `padicValRat_four_eq_zero`,
+    `exists_pow_four_pow_iff`, `exists_pow_k_pow_iff`,
+    `dvd_of_depends_k_four`, `dvd_of_depends_four_k`).
+    Odd product assembly, 2-part, closed form, PIT remain open.
 -/
 
 
