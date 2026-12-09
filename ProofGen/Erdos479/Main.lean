@@ -95,6 +95,7 @@ public import ProofGen.Erdos479.Phase62Injectivity
 public import ProofGen.Erdos479.Phase63Pairing
 public import ProofGen.Erdos479.Phase64Descent
 public import ProofGen.Erdos479.Phase65Assembly2
+public import ProofGen.Erdos479.Phase66OddEval
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -634,6 +635,13 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `finrank_adjoin_pair_prime`: `[F⟮α,β⟯:F] ∈ {1,q,q²}` by the
     dependence pattern (both powers / dependence / independence).
     Odd evaluation over `Fcyc`, 2-part, closed form, PIT remain open.
+77. Phase 66 odd evaluation bridge (`Phase66OddEval.lean`): Nat
+    q-th root from factorization (`exists_pow_eq_of_forall_prime_dvd_factorization`),
+    `padicValRat` factorization formula, rational q-th power
+    criterion (`exists_pow_rat_iff_forall_dvd`: `q ∣padicValRat`
+    at all primes, odd `q`), and G6 descents to `ℚ`
+    (`exists_pow_cyclotomic_iff`, `depends_cyclotomic_iff`).
+    Odd product formula, 2-part, closed form, PIT remain open.
 -/
 
 

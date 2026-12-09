@@ -1069,3 +1069,8 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.depends_symm
 #print axioms ProofGen.Erdos479.finrank_adjoin_prime_pow_order
 #print axioms ProofGen.Erdos479.finrank_adjoin_pair_prime
+#print axioms ProofGen.Erdos479.exists_pow_eq_of_forall_prime_dvd_factorization
+#print axioms ProofGen.Erdos479.padicValRat_eq_factorization_sub
+#print axioms ProofGen.Erdos479.exists_pow_rat_iff_forall_dvd
+#print axioms ProofGen.Erdos479.exists_pow_cyclotomic_iff
+#print axioms ProofGen.Erdos479.depends_cyclotomic_iff
