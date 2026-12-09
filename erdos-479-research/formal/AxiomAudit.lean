@@ -1080,3 +1080,5 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.exists_pow_k_pow_iff
 #print axioms ProofGen.Erdos479.dvd_of_depends_k_four
 #print axioms ProofGen.Erdos479.dvd_of_depends_four_k
+#print axioms ProofGen.Erdos479.finrank_adjoin_pair_prime_eq_sq
+#print axioms ProofGen.Erdos479.finrank_step_odd_prime

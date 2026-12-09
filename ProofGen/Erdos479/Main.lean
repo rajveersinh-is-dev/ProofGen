@@ -97,6 +97,7 @@ public import ProofGen.Erdos479.Phase64Descent
 public import ProofGen.Erdos479.Phase65Assembly2
 public import ProofGen.Erdos479.Phase66OddEval
 public import ProofGen.Erdos479.Phase67OddProduct
+public import ProofGen.Erdos479.Phase68OddStep
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -652,6 +653,12 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     (`padicValRat_two_four`, `padicValRat_four_eq_zero`,
     `exists_pow_four_pow_iff`, `exists_pow_k_pow_iff`,
     `dvd_of_depends_k_four`, `dvd_of_depends_four_k`).
+    Odd product assembly, 2-part, closed form, PIT remain open.
+79. Phase 68 odd prime step (`Phase68OddStep.lean`): independence
+    helper `finrank_adjoin_pair_prime_eq_sq` (descent ⟹ `q²`) and
+    `finrank_step_odd_prime`: for odd prime `q ∣ l`, squarefree
+    `m, n`, the `q`-step over `Fcyc` has degree
+    `q^(1 + [q ∣ gcd(m,n)])` (both-divide `q²`, exactly-one `q`).
     Odd product assembly, 2-part, closed form, PIT remain open.
 -/
 
