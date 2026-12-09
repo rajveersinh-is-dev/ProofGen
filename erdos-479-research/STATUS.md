@@ -1,12 +1,18 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 49 (`Adjoin Continuation`)**; Phases 9-48 committed on branch `erdos-479-phase9` (latest `5915e6f`).
+- **Latest Phase**: **Phase 50 (`Pollard Cofactors`)**; Phases 9-49 committed on branch `erdos-479-phase9` (latest `3b33caa`).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,788` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,790` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 50 Key Formalized Advances
+1. **Pollard factoring** (batched Brent, 19s/10 workers) of the 10 remaining ≤600-bit cofactors of `2^n−k` at Phase 49 stop points.
+2. **5 qualifying adjoin primes `>10⁸`** found (`k=-26`, `k=-10`, `k=-34`×3); all five single-step continuations kernel-verified (`Phase50Adjoin`). 204 repo witnesses total.
+3. **Sequential adjoins fail**: all 6 orders for the k=-34 triple fail at step 2; combined products fail too.
+4. Unresolved cofactors 118–584 bits remain (Pollard caps; ECM not available in env). No infinitude; G1–G4 not achieved.
 
 ## Phase 49 Key Formalized Advances
 1. **Per-prime search to 10⁸** at all 94 Phase 48 stop points: exactly 1 continuation (`k=98`, p=27196313).
@@ -165,7 +171,7 @@
 ## Phase 23 Key Formalized Advances
 1. **HT-AD formalized** (`HTADFour/Two`): νSum−Main=o(Main) ⟹ signed at any δ<1; err=o(main) ⟹ HT-AD (two-sided orthogonality extracted).
 2. **Complete HT-AD chains** both tracks + k=−3 conditional corollaries.
-3. **Six certified A(−3) seeds in Lean**: 5, 917, 3223, 62911, 328659, 395819 — complete census in box p≤10⁶, q≤10⁷ (S1).
+3. **Six certified A(−3) seeds in Lean**: 5, 917, 3223, 62911, 328709, 395819 — complete census in box p≤10⁶, q≤10⁷ (S1).
 4. **Honest outcome**: no G1–G4 milestone; HT-AD/abc/divergence open; finite seeds ≠ infinitude.
 
 ## Phase 22 Key Formalized Advances

@@ -956,3 +956,10 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.mem_A_98_5629636791
 #print axioms ProofGen.Erdos479.mem_A_37_2475880078570760549798248411
 #print axioms ProofGen.Erdos479.mem_A_22_4398046511082
+
+-- Phase 50: Pollard-factored cofactor continuations
+#print axioms ProofGen.Erdos479.mem_A_neg_26_475749230901986627019428656483165045460915550
+#print axioms ProofGen.Erdos479.mem_A_neg_10_1852673427797059126777135760139006525652319754650249024631321344126610074238981
+#print axioms ProofGen.Erdos479.mem_A_neg_34_1569224462169
+#print axioms ProofGen.Erdos479.mem_A_neg_34_9128786561349
+#print axioms ProofGen.Erdos479.mem_A_neg_34_39480804350577575214986502914911785471901950893178220769192517

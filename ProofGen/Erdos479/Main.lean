@@ -80,6 +80,7 @@ public import ProofGen.Erdos479.Phase47Seeds
 public import ProofGen.Erdos479.Phase47LargeSeeds
 public import ProofGen.Erdos479.Phase48Seeds
 public import ProofGen.Erdos479.Phase49Adjoin
+public import ProofGen.Erdos479.Phase50Adjoin
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -492,6 +493,14 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     At all other tested stop
     points no adjoin prime `≤10^8` exists and the remaining cofactor is
     composite. No infinitude proved; Erdős 479 remains open.
+61. Phase 50 Pollard-factored cofactor continuations (`Phase50Adjoin.lean`):
+    Brent Pollard factoring (≤600-bit cofactors of `2^n − k` at Phase 49
+    stop points) found qualifying adjoin primes `>10^8` at three more
+    stop points (`k=-26`, `k=-10`, `k=-34` ×3 primes); the five
+    single-step continuations are kernel-verified via
+    `adjoin_coprime_of_dvd`. Sequential/combined adjoins fail
+    numerically. Remaining cofactors (118–584 bits) unresolved within
+    Pollard caps. No infinitude proved; Erdős 479 remains open.
 -/
 
 
