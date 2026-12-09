@@ -86,6 +86,7 @@ public import ProofGen.Erdos479.Phase52Adjoin
 public import ProofGen.Erdos479.Phase53LocalFactor
 public import ProofGen.Erdos479.Phase55Kummer
 public import ProofGen.Erdos479.Phase56LemmaR
+public import ProofGen.Erdos479.Phase57Conductor
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -558,6 +559,13 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `α^N = a`, conductor coprime to `𝔓`, every prime over `𝔓` has
     `e = f = 1` iff `ā` is an `N`-th power in `𝓞F/𝔓`. Splitting
     characterization assembly, degree closed form, and PIT remain open.
+68. Phase 57 conductor bound (`Phase57Conductor.lean`): bridges
+    Lemma C1 to Lemma R's hypothesis — some nonzero `d ∈ 𝓞F` lies
+    in the conductor comap (`exists_mem_comap_conductor`), coprime
+    at `𝔓` when `d ∉ 𝔓` (`conductor_sup_eq_top_of_mem_not_mem`),
+    and exceptional primes divide `|Norm(d)|`
+    (`dvd_norm_natAbs_of_mem_liesOver`, `exists_conductor_bound`).
+    Splitting assembly, degree closed form, and PIT remain open.
 -/
 
 

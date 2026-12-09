@@ -1,12 +1,18 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 56 (`Lemma R`)**; Phases 9-55 committed on branch `erdos-479-phase9` (latest `0a7bfaa`).
+- **Latest Phase**: **Phase 57 (`Conductor Bound`)**; Phases 9-56 committed on branch `erdos-479-phase9` (latest `f31ad58`).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,826` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,828` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 57 Key Formalized Advances
+1. **C1 ⟹ conductor comap**: `exists_mem_comap_conductor` — nonzero `d` in `(conductor 𝓞F x).comap`.
+2. **Coprimality criterion**: `conductor_sup_eq_top_of_mem_not_mem` — `d ∉ 𝔓` ⟹ comap `⊔ 𝔓 = ⊤`.
+3. **Norm bound**: `dvd_norm_natAbs_of_mem_liesOver` — `d ∈ 𝔓` over `p` ⟹ `p ∣ |Norm(d)|`; combined `exists_conductor_bound`.
+4. Remaining: `K_{m,n}` splitting assembly, degree closed form (G4–G8). No infinitude; G1–G4 not achieved.
 
 ## Phase 56 Key Formalized Advances
 1. **Relativized `f`/`e` formulas**: `inertiaDeg_span_aeval_eq_natDegree`, `ramificationIdx_span_aeval_eq_multiplicity` over `R = 𝓞F` (double-quotient equiv `quotSpanFactorEquiv`).

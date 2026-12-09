@@ -1026,3 +1026,7 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.forall_factors_eq_one_iff_exists_root
 #print axioms ProofGen.Erdos479.lemmaR_generic
 #print axioms ProofGen.Erdos479.lemmaR
+#print axioms ProofGen.Erdos479.exists_mem_comap_conductor
+#print axioms ProofGen.Erdos479.conductor_sup_eq_top_of_mem_not_mem
+#print axioms ProofGen.Erdos479.dvd_norm_natAbs_of_mem_liesOver
+#print axioms ProofGen.Erdos479.exists_conductor_bound
