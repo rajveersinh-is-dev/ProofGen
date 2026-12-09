@@ -1,0 +1,9 @@
+sieved in 4s
+ord_P37(2) = 2720747339088747856921152
+k37-next: k=37 n=2475880078570760549798248411 ord_lam=2720747339088747856921152 L=388678191298392550988736
+  no adjoin prime <=1e8 (candidates tested: 0) [4s]
+P22-1 fac: {2: 5, 3: 2, 5: 1, 13: 1, 19: 1, 37: 1, 73: 1, 109: 1} rem: 1
+ord_P22(2) = 52357696560
+k22-next: k=22 n=4398046511082 ord_lam=52357696560 L=8726282760
+  no adjoin prime <=1e8 (candidates tested: 0) [4s]
+done 4s

@@ -951,3 +951,8 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.mem_A_94_930
 #print axioms ProofGen.Erdos479.mem_A_98_207
 #print axioms ProofGen.Erdos479.mem_A_98_7268495
+
+-- Phase 49: adjoin continuations beyond 1.1e6
+#print axioms ProofGen.Erdos479.mem_A_98_5629636791
+#print axioms ProofGen.Erdos479.mem_A_37_2475880078570760549798248411
+#print axioms ProofGen.Erdos479.mem_A_22_4398046511082

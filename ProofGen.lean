@@ -108,6 +108,7 @@ import ProofGen.Erdos479.Phase46Euler
 import ProofGen.Erdos479.Phase47Seeds
 import ProofGen.Erdos479.Phase47LargeSeeds
 import ProofGen.Erdos479.Phase48Seeds
+import ProofGen.Erdos479.Phase49Adjoin
 import ProofGen.Erdos479.Main
 
 /-!

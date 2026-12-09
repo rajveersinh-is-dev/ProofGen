@@ -79,6 +79,7 @@ public import ProofGen.Erdos479.Phase46Euler
 public import ProofGen.Erdos479.Phase47Seeds
 public import ProofGen.Erdos479.Phase47LargeSeeds
 public import ProofGen.Erdos479.Phase48Seeds
+public import ProofGen.Erdos479.Phase49Adjoin
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -480,6 +481,17 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `n ↦ n·p` with `L | p − 1`). T_k/adjoin iteration tested across the
     census: no unconditional infinitude mechanism found (chains ≤3 steps
     within prime bound 1.1×10^6). Erdős 479 remains open.
+60. Phase 49 adjoin continuations (`Phase49Adjoin.lean`): extended
+    adjoin-prime search at all Phase 48 chain stop points (per-prime to
+    10^8; primorial extraction of `2^n − k` with cofactor primality).
+    Exactly three continuations above the old bound, all kernel-verified
+    via `adjoin_coprime_of_dvd`: `5629636791 ∈ A 98` (prime 27196313),
+    `2475880078570760549798248411 ∈ A 37` (cofactor prime
+    27207473390887478569211521 of `2^91 − 37`), and
+    `4398046511082 ∈ A 22` (cofactor prime 104715393121 of `2^42 − 22`).
+    At all other tested stop
+    points no adjoin prime `≤10^8` exists and the remaining cofactor is
+    composite. No infinitude proved; Erdős 479 remains open.
 -/
 
 
