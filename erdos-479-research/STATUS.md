@@ -1,12 +1,19 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 52 (`Higher-B1 ECM`)**; Phases 9-51 committed on branch `erdos-479-phase9` (latest `09f9c7b`).
+- **Latest Phase**: **Phase 53 (`Prime-Ideal Euler Product`)**; Phases 9-52 committed on branch `erdos-479-phase9` (latest `db3440f`).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,794` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,800` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 53 Key Formalized Advances
+1. **Support lemma**: prime factors of norm-`p^e` ideals lie over `p` with `N𝔭=p^{inertiaDeg}`.
+2. **Counting equiv** `idealEquivExp`: ideals of norm `p^e` ↔ exponent functions of weighted degree `e`; `idealCount_prime_pow`.
+3. **Pi-type geometric HasSum** by Finset induction (manual insert equiv; no Mathlib pi-HasSum lemma exists).
+4. **Local factor identity** `localFactor_eq` and **global prime-ideal Euler product** `dedekindZeta_eq_eulerProduct_primeIdeals` (sigma-fiber tprod + sigma≃height-one equiv via `primeBelow`).
+5. Continuation/nonvanishing/PIT remain open (Phase 44 roadmap (ii)); no infinitude; G1–G4 not achieved.
 
 ## Phase 52 Key Formalized Advances
 1. **Higher-B1 ECM campaign** (360 curves, B1≤3×10⁶, 1891s) on 9 unresolved cofactors (348–923 bits): exactly 2 qualifying adjoin primes found.
@@ -28,7 +35,7 @@
 
 ## Phase 49 Key Formalized Advances
 1. **Per-prime search to 10⁸** at all 94 Phase 48 stop points: exactly 1 continuation (`k=98`, p=27196313).
-2. **Primorial extraction** (`2^n−k`, factors ≤10⁸ removed, cofactor primality): 2 cofactor-prime continuations (`k=37` P=27207473390887678569211521; `k=22` p=104715393121); other cofactors composite >10⁸ (undetermined beyond).
+2. **Primorial extraction** (`2^n−k`, factors ≤10⁸ removed, cofactor primality): 2 cofactor-prime continuations (`k=37` P=27207473390889778569211521; `k=22` p=104715393121); other cofactors composite >10⁸ (undetermined beyond).
 3. **Next stops terminate within bound**: k=37/k=22 successors have L>10⁸ (zero candidates ≤10⁸, rigorous); k=98 successor none ≤10⁸.
 4. **3 continuations kernel-verified** (`Phase49Adjoin`) via `adjoin_coprime_of_dvd` (no primality needed). 202 repo witnesses total. No infinitude; G1–G4 not achieved.
 
@@ -183,7 +190,7 @@
 ## Phase 23 Key Formalized Advances
 1. **HT-AD formalized** (`HTADFour/Two`): νSum−Main=o(Main) ⟹ signed at any δ<1; err=o(main) ⟹ HT-AD (two-sided orthogonality extracted).
 2. **Complete HT-AD chains** both tracks + k=−3 conditional corollaries.
-3. **Six certified A(−3) seeds in Lean**: 5, 917, 3223, 62911, 328769, 395819 — complete census in box p≤10⁶, q≤10⁷ (S1).
+3. **Six certified A(−3) seeds in Lean**: 5, 917, 3223, 62911, 328979, 395819 — complete census in box p≤10⁶, q≤10⁷ (S1).
 4. **Honest outcome**: no G1–G4 milestone; HT-AD/abc/divergence open; finite seeds ≠ infinitude.
 
 ## Phase 22 Key Formalized Advances

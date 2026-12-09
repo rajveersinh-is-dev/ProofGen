@@ -83,6 +83,7 @@ public import ProofGen.Erdos479.Phase49Adjoin
 public import ProofGen.Erdos479.Phase50Adjoin
 public import ProofGen.Erdos479.Phase51Factor
 public import ProofGen.Erdos479.Phase52Adjoin
+public import ProofGen.Erdos479.Phase53LocalFactor
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -517,6 +518,16 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     both kernel-verified via `adjoin_coprime_of_dvd`. Their successors
     have `L > 10^8`, so no adjoin prime `≤10^8` exists there
     (rigorous). No infinitude proved; Erdős 479 remains open.
+64. Phase 53 prime-ideal local factor + Euler product
+    (`Phase53LocalFactor.lean`): counting ideals of norm `p^e` by
+    exponent functions on primes over `p` (support lemma via
+    `exists_prime_and_absNorm_eq_pow`), pi-type geometric HasSum by
+    Finset induction, local identity
+    `∑'_e a(p^e)(p^e)^{-s} = ∏_{𝔭∣p}(1−N𝔭^{-s})^{-1}`, and global
+    assembly `dedekindZeta_eq_eulerProduct_primeIdeals`:
+    `ζ_K(s) = ∏'_{𝔭}(1−N𝔭^{-s})^{-1}` (Re s>1), via sigma-fiber
+    tprod and the primes-over-p ≃ height-one-spectrum equiv.
+    Continuation/nonvanishing remain open.
 -/
 
 

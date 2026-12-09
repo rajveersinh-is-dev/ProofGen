@@ -973,3 +973,26 @@ import ProofGen.Erdos479.Main
 -- Phase 52: ECM adjoin continuations
 #print axioms ProofGen.Erdos479.mem_A_82_55619730959085420534
 #print axioms ProofGen.Erdos479.mem_A_94_32360547675460201794930
+
+-- Phase 53: prime-ideal local factor + Euler product
+#print axioms ProofGen.Erdos479.factorization_prime_single
+#print axioms ProofGen.Erdos479.factorization_prod_finset
+#print axioms ProofGen.Erdos479.multiset_prod_eq_prod_toFinset_pow
+#print axioms ProofGen.Erdos479.mem_primesOverFinsetP_iff
+#print axioms ProofGen.Erdos479.mem_primesOverFinset_of_factorization_ne_zero
+#print axioms ProofGen.Erdos479.absNorm_eq_pow_inertiaDeg_of_mem
+#print axioms ProofGen.Erdos479.prod_factorization_support
+#print axioms ProofGen.Erdos479.idealCount_prime_pow
+#print axioms ProofGen.Erdos479.prod_pi_insert
+#print axioms ProofGen.Erdos479.summable_norm_pi_pow
+#print axioms ProofGen.Erdos479.hasSum_pi_pow
+#print axioms ProofGen.Erdos479.cast_prod_cpow
+#print axioms ProofGen.Erdos479.localFactor_eq
+#print axioms ProofGen.Erdos479.summable_norm_ideal_subtype
+#print axioms ProofGen.Erdos479.primeBelow_prime
+#print axioms ProofGen.Erdos479.liesOver_primeBelow
+#print axioms ProofGen.Erdos479.primeBelow_mem
+#print axioms ProofGen.Erdos479.summable_norm_heightOne
+#print axioms ProofGen.Erdos479.summable_norm_sigma
+#print axioms ProofGen.Erdos479.multipliable_sigma_local
+#print axioms ProofGen.Erdos479.dedekindZeta_eq_eulerProduct_primeIdeals
