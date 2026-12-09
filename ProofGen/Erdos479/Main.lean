@@ -93,6 +93,7 @@ public import ProofGen.Erdos479.Phase60Assembly
 public import ProofGen.Erdos479.Phase61Degree
 public import ProofGen.Erdos479.Phase62Injectivity
 public import ProofGen.Erdos479.Phase63Pairing
+public import ProofGen.Erdos479.Phase64Descent
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -619,6 +620,13 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `LinearDisjoint.finrank_sup`/`of_finrank_coprime`), combined
     `finrank_adjoin_pair_eq_prod`. Pairing count for `d i`, 2-part
     tests, and PIT remain open.
+75. Phase 64 G5 descent (`Phase64Descent.lean`):
+    `exists_pow_eq_mul_pow_of_mem_adjoin` — if `[F⟮α⟯:F]=q`
+    (prime `q`, `α^q=a₁`, `ζq∈F`) and `a₂` is a `q`-th power in
+    `F⟮α⟯`, then `a₂ = c^q·a₁^i` in `F` (Galois conjugate
+    `σ(α)=ζq·α` via `PowerBasis.lift`, coefficient comparison).
+    Pairing count assembly, 2-part tests, closed form, and PIT
+    remain open.
 -/
 
 
