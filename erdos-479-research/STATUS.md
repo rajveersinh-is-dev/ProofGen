@@ -1,12 +1,18 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 55 (`Kummer Ingredients + Lemma C1`)**; Phases 9-54 committed on branch `erdos-479-phase9` (latest `a27c61e`).
+- **Latest Phase**: **Phase 56 (`Lemma R`)**; Phases 9-55 committed on branch `erdos-479-phase9` (latest `0a7bfaa`).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,816` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,826` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 56 Key Formalized Advances
+1. **Relativized `f`/`e` formulas**: `inertiaDeg_span_aeval_eq_natDegree`, `ramificationIdx_span_aeval_eq_multiplicity` over `R = 𝓞F` (double-quotient equiv `quotSpanFactorEquiv`).
+2. **Factor criterion + root step**: `forall_eq_one_iff_forall_factors`, `forall_factors_eq_one_iff_exists_root` (separability + `X_pow_sub_C_eq_prod`).
+3. **Lemma R (`lemmaR`)**: `α^N = a`, conductor coprime to `𝔓`, `p∤N`, `N∣p-1`, `f(𝔓/ℤ)=1` ⟹ `(∀𝔭∣𝔓, e=f=1) ↔ ā` is an `N`-th power in `𝓞F/𝔓`.
+4. Remaining: `K_{m,n}` splitting assembly, degree closed form (G4–G8). No infinitude; G1–G4 not achieved.
 
 ## Phase 55 Key Formalized Advances
 1. **ℤ/p power criterion + primitive roots**: `exists_pow_zmod_iff`, `exists_primitive_root_zmod` in `ZMod p` for `N ∣ p-1`.

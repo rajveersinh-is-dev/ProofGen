@@ -1018,3 +1018,11 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.quotientEquivZModOfInertiaDegEqOne
 #print axioms ProofGen.Erdos479.exists_denom_ringOfIntegers
 #print axioms ProofGen.Erdos479.exists_conductor_denom
+#print axioms ProofGen.Erdos479.quotSpanFactorEquiv
+#print axioms ProofGen.Erdos479.span_map_aeval_isMaximal_liesOver
+#print axioms ProofGen.Erdos479.inertiaDeg_span_aeval_eq_natDegree
+#print axioms ProofGen.Erdos479.ramificationIdx_span_aeval_eq_multiplicity
+#print axioms ProofGen.Erdos479.forall_eq_one_iff_forall_factors
+#print axioms ProofGen.Erdos479.forall_factors_eq_one_iff_exists_root
+#print axioms ProofGen.Erdos479.lemmaR_generic
+#print axioms ProofGen.Erdos479.lemmaR

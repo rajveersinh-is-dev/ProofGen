@@ -85,6 +85,7 @@ public import ProofGen.Erdos479.Phase51Factor
 public import ProofGen.Erdos479.Phase52Adjoin
 public import ProofGen.Erdos479.Phase53LocalFactor
 public import ProofGen.Erdos479.Phase55Kummer
+public import ProofGen.Erdos479.Phase56LemmaR
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -547,6 +548,16 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `d·𝓞E ⊆ 𝓞F[x]` for a primitive generator `x`). Relative
     Kummer–Dedekind Lemma R, the splitting characterization, and the
     degree closed form remain open.
+67. Phase 56 relative Kummer–Dedekind Lemma R (`Phase56LemmaR.lean`):
+    relativized double-quotient equiv `quotSpanFactorEquiv` over
+    `R ∣ S`, `f`/`e` formulas `inertiaDeg_span_aeval_eq_natDegree` /
+    `ramificationIdx_span_aeval_eq_multiplicity`, factor criterion
+    `forall_eq_one_iff_forall_factors`, root step
+    `forall_factors_eq_one_iff_exists_root`, and Lemma R in generic
+    (`lemmaR_generic`) and number-field (`lemmaR`) form: for
+    `α^N = a`, conductor coprime to `𝔓`, every prime over `𝔓` has
+    `e = f = 1` iff `ā` is an `N`-th power in `𝓞F/𝔓`. Splitting
+    characterization assembly, degree closed form, and PIT remain open.
 -/
 
 
