@@ -1,12 +1,18 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 57 (`Conductor Bound`)**; Phases 9-56 committed on branch `erdos-479-phase9` (latest `f31ad58`).
+- **Latest Phase**: **Phase 58 (`Splitting Infrastructure`)**; Phases 9-57 committed on branch `erdos-479-phase9` (latest `ed47ba1`).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,828` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,830` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 58 Key Formalized Advances
+1. **`Fα` tower**: `Falpha = Fcyc(α)` inside `K_{m,n}`, `alphaFa`, NumberField instances for `Fcyc`/`Falpha`.
+2. **Integral generators + power laws**: `alphaO ∈ 𝓞Fα` with `α^(2m)=4` (`alphaO_pow`), `betaO ∈ 𝓞K_{m,n}` with `β^(2n)=k` (`betaO_pow`).
+3. **Primitive generation**: `adjoin_alphaFa_eq_top`, `adjoin_betaK_eq_top` — both Lemma R steps fully instantiated.
+4. Remaining: cyclotomic step, tower assembly, degree closed form (G4–G8). No infinitude; G1–G4 not achieved.
 
 ## Phase 57 Key Formalized Advances
 1. **C1 ⟹ conductor comap**: `exists_mem_comap_conductor` — nonzero `d` in `(conductor 𝓞F x).comap`.

@@ -87,6 +87,7 @@ public import ProofGen.Erdos479.Phase53LocalFactor
 public import ProofGen.Erdos479.Phase55Kummer
 public import ProofGen.Erdos479.Phase56LemmaR
 public import ProofGen.Erdos479.Phase57Conductor
+public import ProofGen.Erdos479.Phase58Split
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -566,6 +567,14 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     and exceptional primes divide `|Norm(d)|`
     (`dvd_norm_natAbs_of_mem_liesOver`, `exists_conductor_bound`).
     Splitting assembly, degree closed form, and PIT remain open.
+69. Phase 58 splitting-assembly infrastructure (`Phase58Split.lean`):
+    intermediate field `Falpha = Fcyc(α)` in `K_{m,n}` with
+    `alphaFa`, integral generators `alphaO ∈ 𝓞Fα`, `betaO ∈ 𝓞K_{m,n}`,
+    power laws `alphaO_pow` (`α^(2m)=4`), `betaO_pow` (`β^(2n)=k`),
+    NumberField instances for `Fcyc`/`Falpha`, and primitive
+    generation at both Lemma R steps (`adjoin_alphaFa_eq_top`,
+    `adjoin_betaK_eq_top`). Cyclotomic step, tower assembly, degree
+    closed form, and PIT remain open.
 -/
 
 
