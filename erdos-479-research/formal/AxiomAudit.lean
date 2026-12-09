@@ -1047,3 +1047,7 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.KMN_toSubalgebra
 #print axioms ProofGen.Erdos479.adjoin_alphaFa_eq_top
 #print axioms ProofGen.Erdos479.adjoin_betaK_eq_top
+#print axioms ProofGen.Erdos479.orderOf_zmod_eq_one_iff
+#print axioms ProofGen.Erdos479.forall_ramificationInertia_fcyc_iff
+#print axioms ProofGen.Erdos479.inertiaDeg_eq_one_and_eq_one_of_tower
+#print axioms ProofGen.Erdos479.ramificationIdx_eq_one_and_eq_one_of_tower

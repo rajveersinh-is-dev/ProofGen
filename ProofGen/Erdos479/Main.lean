@@ -88,6 +88,7 @@ public import ProofGen.Erdos479.Phase55Kummer
 public import ProofGen.Erdos479.Phase56LemmaR
 public import ProofGen.Erdos479.Phase57Conductor
 public import ProofGen.Erdos479.Phase58Split
+public import ProofGen.Erdos479.Phase59Cyclotomic
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -575,6 +576,14 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     generation at both Lemma R steps (`adjoin_alphaFa_eq_top`,
     `adjoin_betaK_eq_top`). Cyclotomic step, tower assembly, degree
     closed form, and PIT remain open.
+70. Phase 59 cyclotomic step + tower packaging (`Phase59Cyclotomic.lean`):
+    glue `orderOf_zmod_eq_one_iff` (`orderOf (p : ZMod N) = 1 ↔ N ∣ p-1`),
+    cyclotomic step `forall_ramificationInertia_fcyc_iff` (every prime
+    over `p` in `𝓞Fcyc` has `e=f=1` iff `2l ∣ p-1`, for `p ∤ 2l`, via
+    Mathlib's cyclotomic formulas), and tower splitting lemmas
+    `inertiaDeg_eq_one_and_eq_one_of_tower`,
+    `ramificationIdx_eq_one_and_eq_one_of_tower`. Tower assembly,
+    degree closed form, and PIT remain open.
 -/
 
 

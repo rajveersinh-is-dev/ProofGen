@@ -1,12 +1,18 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 58 (`Splitting Infrastructure`)**; Phases 9-57 committed on branch `erdos-479-phase9` (latest `ed47ba1`).
+- **Latest Phase**: **Phase 59 (`Cyclotomic Step`)**; Phases 9-58 committed on branch `erdos-479-phase9` (latest `82374cf`).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,830` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,838` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 59 Key Formalized Advances
+1. **`orderOf` glue**: `orderOf_zmod_eq_one_iff` — `orderOf (p : ZMod N) = 1 ↔ N ∣ p-1`.
+2. **Cyclotomic step**: `forall_ramificationInertia_fcyc_iff` — `e=f=1` at all primes over `p` in `𝓞Fcyc` iff `2l ∣ p-1`.
+3. **Tower packaging**: `inertiaDeg/ramificationIdx_eq_one_and_eq_one_of_tower`.
+4. Remaining: tower assembly to `splitCompletely ⟺ Level`, degree closed form (G4–G8). No infinitude; G1–G4 not achieved.
 
 ## Phase 58 Key Formalized Advances
 1. **`Fα` tower**: `Falpha = Fcyc(α)` inside `K_{m,n}`, `alphaFa`, NumberField instances for `Fcyc`/`Falpha`.
