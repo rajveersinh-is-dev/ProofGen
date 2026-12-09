@@ -81,6 +81,7 @@ public import ProofGen.Erdos479.Phase47LargeSeeds
 public import ProofGen.Erdos479.Phase48Seeds
 public import ProofGen.Erdos479.Phase49Adjoin
 public import ProofGen.Erdos479.Phase50Adjoin
+public import ProofGen.Erdos479.Phase51Factor
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -501,6 +502,13 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `adjoin_coprime_of_dvd`. Sequential/combined adjoins fail
     numerically. Remaining cofactors (118–584 bits) unresolved within
     Pollard caps. No infinitude proved; Erdős 479 remains open.
+62. Phase 51 ECM completion (`Phase51Factor.lean`): Montgomery-curve
+    ECM (pure Python, ladder validated against affine arithmetic)
+    factored the remaining unresolved cofactors at 12 stop points.
+    No new qualifying adjoin prime found; the `k=98` cofactor is now
+    fully factored (complete factorization of `2^207 − 98`
+    kernel-verified, with the other three Phase 50 factorizations),
+    so its adjoin chain provably terminates. Erdős 479 remains open.
 -/
 
 

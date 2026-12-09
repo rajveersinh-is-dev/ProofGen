@@ -963,3 +963,9 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.mem_A_neg_34_1569224462169
 #print axioms ProofGen.Erdos479.mem_A_neg_34_9128786561349
 #print axioms ProofGen.Erdos479.mem_A_neg_34_39480804350577575214986502914911785471901950893178220769192517
+
+-- Phase 51: complete factorizations
+#print axioms ProofGen.Erdos479.two_pow_207_sub_98_factorization
+#print axioms ProofGen.Erdos479.two_pow_150_add_26_factorization
+#print axioms ProofGen.Erdos479.two_pow_261_add_10_factorization
+#print axioms ProofGen.Erdos479.two_pow_273_add_34_factorization
