@@ -78,6 +78,7 @@ public import ProofGen.Erdos479.Phase45Isolation
 public import ProofGen.Erdos479.Phase46Euler
 public import ProofGen.Erdos479.Phase47Seeds
 public import ProofGen.Erdos479.Phase47LargeSeeds
+public import ProofGen.Erdos479.Phase48Seeds
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -473,6 +474,12 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     kernel-verified elements with `3,000,000 < n ≤ 6,611,474` (multiprime/
     semiprime shapes) by the direct kernel-`decide` route scoped in S2's
     verification-route audit. Total Phase 47 witnesses: 89.
+59. Phase 48 extended-band + adjoin-endpoint witnesses (`Phase48Seeds.lean`):
+    110 further kernel-verified elements (direct band extended to
+    `n ≤ 16,297,953` by binary-search ceiling audit; adjoin-chain endpoints
+    `n ↦ n·p` with `L | p − 1`). T_k/adjoin iteration tested across the
+    census: no unconditional infinitude mechanism found (chains ≤3 steps
+    within prime bound 1.1×10^6). Erdős 479 remains open.
 -/
 
 
