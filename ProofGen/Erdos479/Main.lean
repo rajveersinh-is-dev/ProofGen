@@ -76,6 +76,7 @@ public import ProofGen.Erdos479.Phase43Split
 public import ProofGen.Erdos479.Phase44SplitDensity
 public import ProofGen.Erdos479.Phase45Isolation
 public import ProofGen.Erdos479.Phase46Euler
+public import ProofGen.Erdos479.Phase47Seeds
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -462,6 +463,11 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `dedekindZeta_eq_eulerProduct` via Mathlib's eulerProduct_tprod.
     Local factor over prime ideals + continuation/nonvanishing remain
     (Phase 47+). K_{m,n} construction audited (ℂ-adjoin route).
+57. Phase 47 direct-scan seed witnesses (`Phase47Seeds.lean`): 51
+    kernel-verified new elements of `A k` via the self-log pair theorems
+    (direct scan to `NMAX ≥ 20,000,000` over 87 values of `k`, 746 hits;
+    one witness per newly covered `k` formalized, plus `3763, 1803962 ∈ A 12`,
+    `1010 ∈ A 14`, `2951 ∈ A 20`). Infinitude remains open for every `k`.
 -/
 
 
