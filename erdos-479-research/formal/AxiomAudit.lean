@@ -1058,3 +1058,6 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.tower_inertiaDeg_eq_one
 #print axioms ProofGen.Erdos479.tower_ramificationIdx_eq_one
 #print axioms ProofGen.Erdos479.splitCompletely_KMN_iff_level
+#print axioms ProofGen.Erdos479.exists_algebraMap_eq_pow_of_exists_pow
+#print axioms ProofGen.Erdos479.exists_algebraMap_eq_pow_minpoly
+#print axioms ProofGen.Erdos479.finrank_adjoin_radical

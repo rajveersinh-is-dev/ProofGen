@@ -90,6 +90,7 @@ public import ProofGen.Erdos479.Phase57Conductor
 public import ProofGen.Erdos479.Phase58Split
 public import ProofGen.Erdos479.Phase59Cyclotomic
 public import ProofGen.Erdos479.Phase60Assembly
+public import ProofGen.Erdos479.Phase61Degree
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -594,6 +595,15 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `splitCompletely (K_{m,n}) p ↔ levelPred m n k p`
     (`levelPred` = the `levelCountFour` filter condition).
     Degree closed form and PIT remain open.
+72. Phase 61 Lemma D1 (`Phase61Degree.lean`): single-generator
+    degree formula `finrank_adjoin_radical` —
+    `[F⟮α⟯ : F] = min{t > 0 : ∃x ∈ F, x^N = a^t}` for `α^N = a`
+    with primitive `N`-th root in `F` (order of `[a]` in
+    `Fˣ/(Fˣ)ᴺ`), via coefficient-of-product-of-roots
+    (`exists_algebraMap_eq_pow_minpoly`) and the identification
+    (`exists_algebraMap_eq_pow_of_exists_pow`). Two-generator
+    pairing (G5), odd injectivity (G6), 2-part tests (G7), and PIT
+    remain open.
 -/
 
 
