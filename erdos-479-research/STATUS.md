@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 62 (`Odd Injectivity G6`)**; Phases 9-61 committed on branch `erdos-479-phase9` (latest `2981f89`).
+- **Latest Phase**: **Phase 63 (`G5 Infrastructure`)**; Phases 9-62 committed on branch `erdos-479-phase9` (latest `fc96f3a`).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,844` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,846` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 63 Key Formalized Advances
+1. **Bézout compositum**: `adjoin_pair_eq_sup_pow` — `F⟮α,β⟯ = ⨆ᵢ F⟮α^(eᵢ),β^(eᵢ)⟯` when `∑uᵢeᵢ=1`.
+2. **Coprime product**: `finrank_sup_finset_eq_prod` + `finrank_adjoin_pair_eq_prod` — `[F⟮α,β⟯:F] = ∏dᵢ`.
+3. Remaining: pairing count (G5 proper), 2-part (G7–G8). No infinitude; G1–G4 not achieved.
 
 ## Phase 62 Key Formalized Advances
 1. **G6 odd injectivity**: `exists_pow_eq_of_cyclotomic` — `q`-th powers in `ℚ(ζ_N)` (`q` odd prime `∣N`) descend to `ℚ`.

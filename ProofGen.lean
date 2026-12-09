@@ -121,6 +121,7 @@ import ProofGen.Erdos479.Phase59Cyclotomic
 import ProofGen.Erdos479.Phase60Assembly
 import ProofGen.Erdos479.Phase61Degree
 import ProofGen.Erdos479.Phase62Injectivity
+import ProofGen.Erdos479.Phase63Pairing
 import ProofGen.Erdos479.Main
 
 /-!

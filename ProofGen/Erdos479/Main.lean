@@ -92,6 +92,7 @@ public import ProofGen.Erdos479.Phase59Cyclotomic
 public import ProofGen.Erdos479.Phase60Assembly
 public import ProofGen.Erdos479.Phase61Degree
 public import ProofGen.Erdos479.Phase62Injectivity
+public import ProofGen.Erdos479.Phase63Pairing
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -611,6 +612,13 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     the minpoly-degree argument, abelian-Galois normality forcing
     `ζq ∈ ℚ(x)`, contradiction `q-1 ∣ q`). Two-generator pairing
     (G5), 2-part tests (G7–G8), and PIT remain open.
+74. Phase 63 G5 infrastructure (`Phase63Pairing.lean`): Bézout
+    compositum `adjoin_pair_eq_sup_pow`
+    (`F⟮α,β⟯ = ⨆ i, F⟮α^(e i),β^(e i)⟯` when `∑u i·e i = 1`),
+    coprime finrank product `finrank_sup_finset_eq_prod` (iterated
+    `LinearDisjoint.finrank_sup`/`of_finrank_coprime`), combined
+    `finrank_adjoin_pair_eq_prod`. Pairing count for `d i`, 2-part
+    tests, and PIT remain open.
 -/
 
 
