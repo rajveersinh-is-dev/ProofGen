@@ -528,6 +528,14 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `ζ_K(s) = ∏'_{𝔭}(1−N𝔭^{-s})^{-1}` (Re s>1), via sigma-fiber
     tprod and the primes-over-p ≃ height-one-spectrum equiv.
     Continuation/nonvanishing remain open.
+65. Phase 54 `K_{m,n}` construction + Galois (`Phase53LocalFactor.lean`
+    second part): ℂ-adjoin definition `KMN m n k = ℚ(ζ_{2l},4^{1/2m},k^{1/2n})`
+    with root power laws, integrality, `numberField_KMN`, internal
+    cyclotomic subfield `Fcyc` with `finrank = φ(2l)` and tower formula
+    `finrank_KMN_eq`, radical splitting lemma `splits_minpoly_radical`,
+    and `isGalois_KMN : IsGalois ℚ (KMN m n k)`. Feeds Phase 45 isolation;
+    splitting characterization (relative Kummer–Dedekind) and degree
+    closed form remain open.
 -/
 
 

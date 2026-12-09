@@ -4,6 +4,7 @@ public import ProofGen.Erdos479.Phase46Euler
 public import ProofGen.Erdos479.Phase45Isolation
 public import Mathlib.RingTheory.UniqueFactorizationDomain.Finsupp
 public import Mathlib.Analysis.SpecialFunctions.Log.Summable
+public import Mathlib.NumberTheory.NumberField.Cyclotomic.Basic
 
 /-!
 # Erdős Problem 479: Phase 53 — Prime-Ideal Local Factor of `dedekindZeta`
@@ -1031,5 +1032,229 @@ theorem dedekindZeta_eq_eulerProduct_primeIdeals {s : ℂ} (hs : 1 < s.re) :
         Equiv.tprod_eq (primeIdealsEquiv K)
           (fun v : IsDedekindDomain.HeightOneSpectrum (𝓞 K) =>
             (1 - ((Ideal.absNorm v.asIdeal : ℕ) : ℂ) ^ (-s))⁻¹)
+
+/-! ## Phase 54 — `K_{m,n}` construction (ℂ-adjoin route)
+
+`K_{m,n} = ℚ(ζ_{2l}, 4^{1/(2m)}, k^{1/(2n}))` inside `ℂ`,
+`l = lcm(m,n)`, following the Phase 46 S1 audit route (a):
+explicit exp/log generators, `NumberField` instance, internal
+tower packaging, and `IsGalois ℚ K_{m,n}`. -/
+
+/-- The canonical primitive `2l`-th root of unity in `ℂ`. -/
+noncomputable def zetaC (l : ℕ) : ℂ :=
+  Complex.exp (2 * Real.pi * Complex.I / (2 * l))
+
+/-- The canonical `(2m)`-th root of `4` in `ℂ`. -/
+noncomputable def alphaC (m : ℕ) : ℂ :=
+  Complex.exp (Complex.log (4 : ℂ) / (((2 * m : ℕ)) : ℂ))
+
+/-- The canonical `(2n)`-th root of `k` in `ℂ`. -/
+noncomputable def betaC (n : ℕ) (k : ℤ) : ℂ :=
+  Complex.exp (Complex.log (k : ℂ) / (((2 * n : ℕ)) : ℂ))
+
+/-- `K_{m,n} = ℚ(ζ_{2l}, 4^{1/(2m)}, k^{1/(2n}))` as an intermediate
+field of `ℂ`, `l = lcm(m, n)`. -/
+noncomputable def KMN (m n : ℕ) (k : ℤ) : IntermediateField ℚ ℂ :=
+  IntermediateField.adjoin ℚ {zetaC (Nat.lcm m n), alphaC m, betaC n k}
+
+/-- Uniform root power law in `ℂ`. -/
+theorem exp_log_div_pow {a : ℂ} (ha : a ≠ 0) {N : ℕ} (hN : N ≠ 0) :
+    (Complex.exp (Complex.log a / (N : ℂ))) ^ N = a := by
+  rw [← Complex.exp_nat_mul, mul_div_cancel₀ _ (by exact_mod_cast hN),
+    Complex.exp_log ha]
+
+theorem zetaC_prim {l : ℕ} (hl : l ≠ 0) : IsPrimitiveRoot (zetaC l) (2 * l) := by
+  have h := Complex.isPrimitiveRoot_exp (2 * l) (by positivity)
+  simpa [zetaC] using h
+
+theorem alphaC_pow {m : ℕ} (hm : m ≠ 0) : (alphaC m) ^ (2 * m) = 4 := by
+  have h := exp_log_div_pow (a := (4 : ℂ)) (by norm_num) (N := 2 * m) (by positivity)
+  exact h
+
+theorem betaC_pow {n : ℕ} (hn : n ≠ 0) {k : ℤ} (hk : k ≠ 0) :
+    (betaC n k) ^ (2 * n) = (k : ℂ) := by
+  have h := exp_log_div_pow (a := (k : ℂ)) (by exact_mod_cast hk) (N := 2 * n)
+    (by positivity)
+  exact h
+
+theorem isIntegral_zetaC {l : ℕ} (hl : l ≠ 0) : IsIntegral ℚ (zetaC l) :=
+  ((zetaC_prim hl).isIntegral (by positivity)).tower_top
+
+theorem isIntegral_alphaC {m : ℕ} (hm : m ≠ 0) : IsIntegral ℚ (alphaC m) := by
+  refine ⟨Polynomial.X ^ (2 * m) - Polynomial.C (4 : ℚ),
+    Polynomial.monic_X_pow_sub_C _ (by positivity), ?_⟩
+  simp [alphaC_pow hm]
+
+theorem isIntegral_betaC {n : ℕ} (hn : n ≠ 0) {k : ℤ} (hk : k ≠ 0) :
+    IsIntegral ℚ (betaC n k) := by
+  refine ⟨Polynomial.X ^ (2 * n) - Polynomial.C ((k : ℤ) : ℚ),
+    Polynomial.monic_X_pow_sub_C _ (by positivity), ?_⟩
+  rw [Polynomial.eval₂_sub, Polynomial.eval₂_pow, Polynomial.eval₂_X,
+    Polynomial.eval₂_C, betaC_pow hn hk]
+  simp
+
+/-- `K_{m,n}` is a number field. -/
+theorem numberField_KMN {m n : ℕ} (hm : m ≠ 0) (hn : n ≠ 0) {k : ℤ} (hk : k ≠ 0) :
+    NumberField (KMN m n k) := by
+  have hl : Nat.lcm m n ≠ 0 := by
+    rw [Ne, Nat.lcm_eq_zero_iff]
+    push_neg
+    exact ⟨hm, hn⟩
+  have hfin : FiniteDimensional ℚ (KMN m n k) :=
+    IntermediateField.finiteDimensional_adjoin (fun x hx => by
+      simp only [KMN, Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact isIntegral_zetaC hl
+      · exact isIntegral_alphaC hm
+      · exact isIntegral_betaC hn hk)
+  haveI := hfin
+  exact NumberField.of_module_finite ℚ _
+
+/-- `ζ_{2l}` as an element of `K_{m,n}` (internal packaging). -/
+noncomputable def zetaK (m n : ℕ) (k : ℤ) : (KMN m n k) :=
+  ⟨zetaC (Nat.lcm m n), IntermediateField.subset_adjoin ℚ _ (by simp)⟩
+
+/-- `4^{1/(2m)}` as an element of `K_{m,n}`. -/
+noncomputable def alphaK (m n : ℕ) (k : ℤ) : (KMN m n k) :=
+  ⟨alphaC m, IntermediateField.subset_adjoin ℚ _ (by simp)⟩
+
+/-- `k^{1/(2n)}` as an element of `K_{m,n}`. -/
+noncomputable def betaK (m n : ℕ) (k : ℤ) : (KMN m n k) :=
+  ⟨betaC n k, IntermediateField.subset_adjoin ℚ _ (by simp)⟩
+
+/-- The cyclotomic subfield `ℚ(ζ_{2l})` inside `K_{m,n}`. -/
+noncomputable def Fcyc (m n : ℕ) (k : ℤ) : IntermediateField ℚ (KMN m n k) :=
+  IntermediateField.adjoin ℚ {zetaK m n k}
+
+theorem zetaK_prim {m n : ℕ} (hm : m ≠ 0) (hn : n ≠ 0) (k : ℤ) :
+    IsPrimitiveRoot (zetaK m n k) (2 * Nat.lcm m n) := by
+  have hl : Nat.lcm m n ≠ 0 := by simp [Nat.lcm_eq_zero_iff, hm, hn]
+  have hC := zetaC_prim hl
+  refine ⟨?_, ?_⟩
+  · apply Subtype.ext
+    simp [zetaK, hC.pow_eq_one]
+  · intro l hlpow
+    apply hC.dvd_of_pow_eq_one
+    have h := congrArg Subtype.val hlpow
+    simpa [zetaK] using h
+
+theorem isCyclotomicExtension_fcyc {m n : ℕ} (hm : m ≠ 0) (hn : n ≠ 0) (k : ℤ) :
+    IsCyclotomicExtension {2 * Nat.lcm m n} ℚ (Fcyc m n k) := by
+  haveI : NeZero (2 * Nat.lcm m n) := by
+    have h1 : Nat.lcm m n ≠ 0 := by simp [Nat.lcm_eq_zero_iff, hm, hn]
+    exact ⟨by omega⟩
+  exact (IntermediateField.isCyclotomicExtension_singleton_iff_eq_adjoin
+    (2 * Nat.lcm m n) ℚ (KMN m n k) (Fcyc m n k) (zetaK_prim hm hn k)).mpr rfl
+
+theorem finrank_fcyc {m n : ℕ} (hm : m ≠ 0) (hn : n ≠ 0) (k : ℤ) :
+    Module.finrank ℚ (Fcyc m n k) = (2 * Nat.lcm m n).totient := by
+  haveI : IsCyclotomicExtension {2 * Nat.lcm m n} ℚ (Fcyc m n k) :=
+    isCyclotomicExtension_fcyc hm hn k
+  haveI : NeZero (2 * Nat.lcm m n) := by
+    have h1 : Nat.lcm m n ≠ 0 := by simp [Nat.lcm_eq_zero_iff, hm, hn]
+    exact ⟨by omega⟩
+  exact IsCyclotomicExtension.Rat.finrank (2 * Nat.lcm m n) (Fcyc m n k)
+
+/-- Tower formula: `[K_{m,n} : ℚ] = φ(2l) · [K_{m,n} : ℚ(ζ_{2l})]`. -/
+theorem finrank_KMN_eq {m n : ℕ} (hm : m ≠ 0) (hn : n ≠ 0) (k : ℤ)
+    [NumberField (KMN m n k)] :
+    Module.finrank ℚ (KMN m n k) =
+      (2 * Nat.lcm m n).totient * Module.finrank (Fcyc m n k) (KMN m n k) := by
+  rw [← Module.finrank_mul_finrank ℚ (Fcyc m n k) (KMN m n k), finrank_fcyc hm hn k]
+
+/-- (S1) The minimal polynomial of a radical generator splits over
+any intermediate field containing the generator and a primitive
+`N`-th root of unity. -/
+theorem splits_minpoly_radical {E : IntermediateField ℚ ℂ} {r η : ℂ} {N : ℕ}
+    (hN : N ≠ 0) (hη : IsPrimitiveRoot η N) (a : ℚ) (ha : a ≠ 0)
+    (hrpow : r ^ N = algebraMap ℚ ℂ a) (hrE : r ∈ E) (hηE : η ∈ E) :
+    ((minpoly ℚ r).map (algebraMap ℚ E)).Splits := by
+  haveI : NeZero N := ⟨hN⟩
+  have hr0 : r ≠ 0 := by
+    intro hr
+    have h1 : algebraMap ℚ ℂ a = 0 := by rw [← hrpow, hr, zero_pow hN]
+    exact ha (FaithfulSMul.algebraMap_injective ℚ ℂ (by rw [h1, map_zero]))
+  have hsplitC : ((Polynomial.X ^ N - Polynomial.C a).map (algebraMap ℚ ℂ)).Splits :=
+    IsAlgClosed.splits _
+  have hsplitE : ((Polynomial.X ^ N - Polynomial.C a).map (algebraMap ℚ E)).Splits := by
+    refine IntermediateField.splits_of_splits hsplitC (fun x hx => ?_)
+    have hxpow : x ^ N = algebraMap ℚ ℂ a := by
+      have h0 := (Polynomial.mem_rootSet.mp hx).2
+      simp only [map_sub, map_pow, Polynomial.aeval_X, Polynomial.aeval_C] at h0
+      exact sub_eq_zero.mp h0
+    have h1 : (x / r) ^ N = 1 := by
+      rw [div_pow, hxpow, hrpow,
+        div_self ((map_ne_zero_iff _ (FaithfulSMul.algebraMap_injective ℚ ℂ)).mpr ha)]
+    obtain ⟨j, -, hj⟩ := hη.eq_pow_of_pow_eq_one h1
+    have hxE : x = r * η ^ j := by
+      rw [hj, mul_div_cancel₀ x hr0]
+    rw [hxE]
+    exact E.mul_mem hrE (E.pow_mem hηE j)
+  have hdvd : (minpoly ℚ r) ∣ Polynomial.X ^ N - Polynomial.C a := by
+    refine minpoly.dvd ℚ r ?_
+    rw [map_sub, map_pow, Polynomial.aeval_X, Polynomial.aeval_C, hrpow, sub_self]
+  have hr_int : IsIntegral ℚ r :=
+    ⟨Polynomial.X ^ N - Polynomial.C a,
+      Polynomial.monic_X_pow_sub_C _ hN, by simp [hrpow]⟩
+  refine Polynomial.Splits.of_dvd hsplitE ?_ ?_
+  · exact (Polynomial.map_ne_zero_iff (FaithfulSMul.algebraMap_injective ℚ E)).mpr
+      (Polynomial.X_pow_sub_C_ne_zero (Nat.pos_of_ne_zero hN) a)
+  · exact (Polynomial.map_dvd_map (algebraMap ℚ E)
+      (FaithfulSMul.algebraMap_injective ℚ E) (minpoly.monic hr_int)).mpr hdvd
+
+/-- (S2) An intermediate field generated by integral elements whose
+minimal polynomials split is Galois. -/
+theorem isGalois_of_splits {E : IntermediateField ℚ ℂ} {S : Set ℂ}
+    (hE : E = IntermediateField.adjoin ℚ S)
+    (hS : ∀ x ∈ S, IsIntegral ℚ x ∧ ((minpoly ℚ x).map (algebraMap ℚ E)).Splits)
+    [FiniteDimensional ℚ E] : IsGalois ℚ E := by
+  rw [isGalois_iff]
+  refine ⟨inferInstance, ?_⟩
+  rw [normal_iff]
+  intro x
+  refine ⟨Algebra.IsIntegral.isIntegral x, ?_⟩
+  rw [IntermediateField.minpoly_eq]
+  have hxE : (x : ℂ) ∈ IntermediateField.adjoin ℚ S := by
+    rw [← hE]
+    exact x.2
+  exact IntermediateField.splits_of_mem_adjoin (F := ℚ) (K := ℂ) (L := E) hS hxE
+
+/-- `K_{m,n}` is Galois over `ℚ`. -/
+theorem isGalois_KMN {m n : ℕ} (hm : m ≠ 0) (hn : n ≠ 0) {k : ℤ} (hk : k ≠ 0)
+    [NumberField (KMN m n k)] : IsGalois ℚ (KMN m n k) := by
+  have hl0 : Nat.lcm m n ≠ 0 := by simp [Nat.lcm_eq_zero_iff, hm, hn]
+  have hz_mem : zetaC (Nat.lcm m n) ∈ KMN m n k :=
+    IntermediateField.subset_adjoin ℚ _ (by simp)
+  have hα_mem : alphaC m ∈ KMN m n k :=
+    IntermediateField.subset_adjoin ℚ _ (by simp)
+  have hβ_mem : betaC n k ∈ KMN m n k :=
+    IntermediateField.subset_adjoin ℚ _ (by simp)
+  refine isGalois_of_splits rfl (fun x hx => ?_)
+  simp only [KMN, Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+  rcases hx with rfl | rfl | rfl
+  · refine ⟨isIntegral_zetaC hl0, splits_minpoly_radical (r := zetaC (Nat.lcm m n))
+      (η := zetaC (Nat.lcm m n)) (N := 2 * Nat.lcm m n)
+      (by omega) (zetaC_prim hl0) 1 one_ne_zero ?_
+      (IntermediateField.subset_adjoin ℚ _ (by simp))
+      (IntermediateField.subset_adjoin ℚ _ (by simp))⟩
+    simp [(zetaC_prim hl0).pow_eq_one]
+  · refine ⟨isIntegral_alphaC hm, splits_minpoly_radical (r := alphaC m)
+      (η := (zetaC (Nat.lcm m n)) ^ (Nat.lcm m n / m)) (N := 2 * m)
+      (by omega) ?_ 4 (by norm_num) ?_
+      hα_mem
+      ((KMN m n k).pow_mem hz_mem (Nat.lcm m n / m))⟩
+    · exact (zetaC_prim hl0).pow (by omega) (by
+        rw [show (Nat.lcm m n / m) * (2 * m) = (Nat.lcm m n / m) * m * 2 from by ring,
+          Nat.div_mul_cancel (Nat.dvd_lcm_left m n)]; ring)
+    · simp [alphaC_pow hm]
+  · refine ⟨isIntegral_betaC hn hk, splits_minpoly_radical (r := betaC n k)
+      (η := (zetaC (Nat.lcm m n)) ^ (Nat.lcm m n / n)) (N := 2 * n)
+      (by omega) ?_ ((k : ℤ) : ℚ) (by exact_mod_cast hk) ?_
+      hβ_mem
+      ((KMN m n k).pow_mem hz_mem (Nat.lcm m n / n))⟩
+    · exact (zetaC_prim hl0).pow (by omega) (by
+        rw [show (Nat.lcm m n / n) * (2 * n) = (Nat.lcm m n / n) * n * 2 from by ring,
+          Nat.div_mul_cancel (Nat.dvd_lcm_right m n)]; ring)
+    · simp [betaC_pow hn hk]
 
 end ProofGen.Erdos479

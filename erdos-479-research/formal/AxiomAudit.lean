@@ -996,3 +996,20 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.summable_norm_sigma
 #print axioms ProofGen.Erdos479.multipliable_sigma_local
 #print axioms ProofGen.Erdos479.dedekindZeta_eq_eulerProduct_primeIdeals
+
+-- Phase 54: KMN construction + Galois
+#print axioms ProofGen.Erdos479.exp_log_div_pow
+#print axioms ProofGen.Erdos479.zetaC_prim
+#print axioms ProofGen.Erdos479.alphaC_pow
+#print axioms ProofGen.Erdos479.betaC_pow
+#print axioms ProofGen.Erdos479.isIntegral_zetaC
+#print axioms ProofGen.Erdos479.isIntegral_alphaC
+#print axioms ProofGen.Erdos479.isIntegral_betaC
+#print axioms ProofGen.Erdos479.numberField_KMN
+#print axioms ProofGen.Erdos479.zetaK_prim
+#print axioms ProofGen.Erdos479.isCyclotomicExtension_fcyc
+#print axioms ProofGen.Erdos479.finrank_fcyc
+#print axioms ProofGen.Erdos479.finrank_KMN_eq
+#print axioms ProofGen.Erdos479.splits_minpoly_radical
+#print axioms ProofGen.Erdos479.isGalois_of_splits
+#print axioms ProofGen.Erdos479.isGalois_KMN

@@ -46,7 +46,7 @@ def main() -> int:
     src = (ROOT / "ProofGen" / "Erdos479" / "Phase53LocalFactor.lean").read_text(encoding="utf-8")
     code = strip_comments(src)
     names = re.findall(r"^theorem (\S+)", src, flags=re.M)
-    check(len(names) == 21, f"Phase53LocalFactor.lean has 21 theorems (got {len(names)})")
+    check(len(names) >= 21, f"Phase53LocalFactor.lean has >=21 theorems (got {len(names)}; Phase 54 appended)")
     for nm in ("localFactor_eq", "dedekindZeta_eq_eulerProduct_primeIdeals"):
         check(nm in names, f"contains {nm}")
     for bad in ("sorry", "admit", "native_decide", "ofReduceBool", "trustCompiler"):
