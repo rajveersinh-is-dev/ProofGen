@@ -1,12 +1,18 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 59 (`Cyclotomic Step`)**; Phases 9-58 committed on branch `erdos-479-phase9` (latest `82374cf`).
+- **Latest Phase**: **Phase 60 (`Splitting Assembly`)**; Phases 9-59 committed on branch `erdos-479-phase9` (latest `7da8026`).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,838` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,840` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 60 Key Formalized Advances
+1. **Splitting characterization**: `splitCompletely_KMN_iff_level` — `splitCompletely (K_{m,n}) p ↔ levelPred m n k p` outside finite exceptions (fixed conductor norms `dα, dβ`, discriminant).
+2. **Assembly**: Lemma R ×2 through `ℚ ⊆ Fcyc ⊆ Fα ⊆ K_{m,n}` + cyclotomic step + residue glue + `ℤ/p` criterion + discriminant control.
+3. **Tower chains**: `tower_inertiaDeg_eq_one`, `tower_ramificationIdx_eq_one` over the three-step tower.
+4. Remaining: degree closed form (G4–G8), PIT (continuation — deepest blocker). No infinitude; G1–G4 not achieved.
 
 ## Phase 59 Key Formalized Advances
 1. **`orderOf` glue**: `orderOf_zmod_eq_one_iff` — `orderOf (p : ZMod N) = 1 ↔ N ∣ p-1`.

@@ -1051,3 +1051,10 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.forall_ramificationInertia_fcyc_iff
 #print axioms ProofGen.Erdos479.inertiaDeg_eq_one_and_eq_one_of_tower
 #print axioms ProofGen.Erdos479.ramificationIdx_eq_one_and_eq_one_of_tower
+#print axioms ProofGen.Erdos479.levelPred
+#print axioms ProofGen.Erdos479.intCast_not_mem_of_not_dvd
+#print axioms ProofGen.Erdos479.exists_pow_of_equiv
+#print axioms ProofGen.Erdos479.exists_pow_of_equiv'
+#print axioms ProofGen.Erdos479.tower_inertiaDeg_eq_one
+#print axioms ProofGen.Erdos479.tower_ramificationIdx_eq_one
+#print axioms ProofGen.Erdos479.splitCompletely_KMN_iff_level

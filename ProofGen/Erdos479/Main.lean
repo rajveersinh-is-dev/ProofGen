@@ -89,6 +89,7 @@ public import ProofGen.Erdos479.Phase56LemmaR
 public import ProofGen.Erdos479.Phase57Conductor
 public import ProofGen.Erdos479.Phase58Split
 public import ProofGen.Erdos479.Phase59Cyclotomic
+public import ProofGen.Erdos479.Phase60Assembly
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -584,6 +585,15 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `inertiaDeg_eq_one_and_eq_one_of_tower`,
     `ramificationIdx_eq_one_and_eq_one_of_tower`. Tower assembly,
     degree closed form, and PIT remain open.
+71. Phase 60 splitting assembly (`Phase60Assembly.lean`): two
+    Lemma R applications matched through the tower
+    `ℚ ⊆ Fcyc ⊆ Fα ⊆ K_{m,n}` prove
+    `splitCompletely_KMN_iff_level`: there are fixed nonzero
+    conductor denominators `dα, dβ` such that for prime `p ∤ 2l`,
+    `p ∤ k`, `p ∤ Norm(dα)Norm(dβ)`, `p ∤ discr(K_{m,n})`:
+    `splitCompletely (K_{m,n}) p ↔ levelPred m n k p`
+    (`levelPred` = the `levelCountFour` filter condition).
+    Degree closed form and PIT remain open.
 -/
 
 

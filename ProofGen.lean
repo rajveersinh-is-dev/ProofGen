@@ -118,6 +118,7 @@ import ProofGen.Erdos479.Phase56LemmaR
 import ProofGen.Erdos479.Phase57Conductor
 import ProofGen.Erdos479.Phase58Split
 import ProofGen.Erdos479.Phase59Cyclotomic
+import ProofGen.Erdos479.Phase60Assembly
 import ProofGen.Erdos479.Main
 
 /-!
