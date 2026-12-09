@@ -82,6 +82,7 @@ public import ProofGen.Erdos479.Phase48Seeds
 public import ProofGen.Erdos479.Phase49Adjoin
 public import ProofGen.Erdos479.Phase50Adjoin
 public import ProofGen.Erdos479.Phase51Factor
+public import ProofGen.Erdos479.Phase52Adjoin
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -509,6 +510,13 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     fully factored (complete factorization of `2^207 − 98`
     kernel-verified, with the other three Phase 50 factorizations),
     so its adjoin chain provably terminates. Erdős 479 remains open.
+63. Phase 52 higher-B1 ECM continuations (`Phase52Adjoin.lean`):
+    stage-1 ECM campaign (B1 ∈ {10^6, 3×10^6}, 360 curves) on the
+    nine unresolved cofactors (348–923 bits) left by Phase 51 found
+    exactly two qualifying adjoin primes `>10^8` (`k=82`, `k=94`),
+    both kernel-verified via `adjoin_coprime_of_dvd`. Their successors
+    have `L > 10^8`, so no adjoin prime `≤10^8` exists there
+    (rigorous). No infinitude proved; Erdős 479 remains open.
 -/
 
 

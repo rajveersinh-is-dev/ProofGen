@@ -969,3 +969,7 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.two_pow_150_add_26_factorization
 #print axioms ProofGen.Erdos479.two_pow_261_add_10_factorization
 #print axioms ProofGen.Erdos479.two_pow_273_add_34_factorization
+
+-- Phase 52: ECM adjoin continuations
+#print axioms ProofGen.Erdos479.mem_A_82_55619730959085420534
+#print axioms ProofGen.Erdos479.mem_A_94_32360547675460201794930
