@@ -1061,3 +1061,4 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.exists_algebraMap_eq_pow_of_exists_pow
 #print axioms ProofGen.Erdos479.exists_algebraMap_eq_pow_minpoly
 #print axioms ProofGen.Erdos479.finrank_adjoin_radical
+#print axioms ProofGen.Erdos479.exists_pow_eq_of_cyclotomic

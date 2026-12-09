@@ -91,6 +91,7 @@ public import ProofGen.Erdos479.Phase58Split
 public import ProofGen.Erdos479.Phase59Cyclotomic
 public import ProofGen.Erdos479.Phase60Assembly
 public import ProofGen.Erdos479.Phase61Degree
+public import ProofGen.Erdos479.Phase62Injectivity
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -604,6 +605,12 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     (`exists_algebraMap_eq_pow_of_exists_pow`). Two-generator
     pairing (G5), odd injectivity (G6), 2-part tests (G7), and PIT
     remain open.
+73. Phase 62 odd injectivity (`Phase62Injectivity.lean`): G6 —
+    `exists_pow_eq_of_cyclotomic`: for odd prime `q ∣ N`, a `q`-th
+    power in `ℚ(ζ_N)` already is one in `ℚ` (via `[ℚ(x):ℚ]=q` from
+    the minpoly-degree argument, abelian-Galois normality forcing
+    `ζq ∈ ℚ(x)`, contradiction `q-1 ∣ q`). Two-generator pairing
+    (G5), 2-part tests (G7–G8), and PIT remain open.
 -/
 
 
