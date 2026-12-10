@@ -136,6 +136,7 @@ public import ProofGen.Erdos479.Phase106MoreK6
 public import ProofGen.Erdos479.Phase107MoreK7
 public import ProofGen.Erdos479.Phase108MoreK8
 public import ProofGen.Erdos479.Phase109MoreK9
+public import ProofGen.Erdos479.Phase110MoreK10
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1009,6 +1010,11 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     3,13,53,5,17; DeltaBasePosFour exact values at yB=|k|;
     102/110 64-pair bases). k=108 excluded: HrAll 108 is
     false (v₃=3∉{1,2}). Coverage now fifty-three values.
+118. Phase 110 batch (`Phase110MoreK10.lean`): master corollaries
+    for k=112, 114, 116, 118, 120, −38 (valuation-1 witnesses
+    7,3,29,59,3,19; DeltaBasePosFour exact values at yB=|k|;
+    114/120 64-pair bases). Coverage now fifty-nine values,
+    each under uniform split bound + abc + HTADFour.
 -/
 
 
