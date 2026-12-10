@@ -126,6 +126,7 @@ public import ProofGen.Erdos479.Phase96Exceptions
 public import ProofGen.Erdos479.Phase97ExplicitConductor
 public import ProofGen.Erdos479.Phase98SplitUniform
 public import ProofGen.Erdos479.Phase99Implication
+public import ProofGen.Erdos479.Phase100MasterReduction
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -939,6 +940,15 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     le_natAbs_of_pow_eq). Corollary capstone for k=6 from the
     π_K hypothesis. Phase 99 HTAD scout: HTADFour is minimal
     (no reduction; absolute err form heuristically false).
+108. Phase 100 master reduction (`Phase100MasterReduction.lean`):
+    consolidation theorem `A_infinite_of_uniformSplit_abc_HTAD`
+    for general even k≠0,±1: HrAll k + DeltaBasePosFour k +
+    UniformSplitPrimeUpperHypFour k + AbcConjecture + HTADFour k
+    ⟹ (A k).Infinite (all other links discharged: counting
+    Phase90, ∀-PIT bridge Phase80, sector split Phase75,
+    density Phase80, divergence Phase40, HTAD bridge Phase23).
+    Corollaries at k=6,10 with finite checks discharged.
+    Remaining open inputs: uniform split bound, abc, HTADFour.
 -/
 
 
