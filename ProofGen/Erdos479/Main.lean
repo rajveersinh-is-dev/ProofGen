@@ -106,6 +106,7 @@ public import ProofGen.Erdos479.Phase73ArithComplete
 public import ProofGen.Erdos479.Phase74SectorDensity
 public import ProofGen.Erdos479.Phase75Delta
 public import ProofGen.Erdos479.Phase76Capstone
+public import ProofGen.Erdos479.Phase77WienerIkehara
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -751,6 +752,16 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     hypotheses (∀-PIT(KMN), `UBPerPrimeHypFour k`,
     `AbcConjecture`, err `IsLittleO`). Strictly conditional;
     no unconditional infinitude claimed.
+88. Phase 77 conditional PIT (`Phase77WienerIkehara.lean`):
+    `PrimeIdealTheoremHyp K` from two named inputs
+    `ZetaKContinuationHyp K` (extension of `(s−1)ζ_K` to
+    `Re≥1`) and `ZetaKNonvanishingHyp K` (no zeros on
+    `Re=1`, `t≠0`), via Mathlib Wiener–Ikehara; `Λ_K`
+    Chebyshev bound and the log-derivative identity
+    `LSeries Λ_K = −ζ_K'/ζ_K` (Re>1) proved unconditionally
+    (`zetaKLogDerivHyp_proved`); KMN corollary in the exact
+    binder form consumed by Phases 74–76. Continuation +
+    nonvanishing remain open.
 -/
 
 

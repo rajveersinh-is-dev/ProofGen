@@ -56,17 +56,20 @@ characterization (Phase 60), then PIT (Phase 44: deepest blocker —
 - Phase 76: conditional capstones for k=6,10
   (`A_six/ten_infinite_of_primeIdealTheoremHyp_UB_abc`) under
   ∀-PIT + UB + abc + error-IsLittleO (all named, all open).
+- Phase 77: conditional PIT via Wiener–Ikehara
+  (`primeIdealTheoremHyp_of_continuation_nonvanishing`); Λ_K
+  Chebyshev + log-derivative identity proved.
 
 ## Remaining (never claim closed)
 
-1. PIT from continuation/nonvanishing (Phase 77 Wiener–Ikehara);
-   intermediate UB; abc/error hyps; ζ_K continuation itself;
+1. Nonvanishing from continuation, 3-4-1 (Phase 78); ζ_K
+   continuation itself; intermediate UB; abc/error hyps;
    non-squarefree steps; general k beyond 6/10.
 3. Closed form `[K_{m,n}:ℚ] = φ(2l)·l_odd·gcd_odd·d₂`.
 4. ζ_K continuation / PIT; abc/ω₂/HT-AD/intermediate-UB routes
    stay conditional hypotheses, always named as such.
 
-Numbers of record (Phase 76): build 8896 jobs, 1349 audited
+Numbers of record (Phase 77): build 8898 jobs, 1378 audited
 declarations. Empirical census: 746 hits to
 NMAX≥20M (87 k), 206 witnesses through Phase 52; adjoin
 continuations are single-step only at 8/94 stop points — iteration

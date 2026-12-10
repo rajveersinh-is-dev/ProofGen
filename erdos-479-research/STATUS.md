@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 76 (`Conditional Capstone`)**; Phases 9-75 committed on branch `erdos-479-phase9` (latest Erdős commit `df8d469`, plus OpenCode math-research stack; Phases 69–75 independently audited PASS).
+- **Latest Phase**: **Phase 77 (`Conditional PIT`)**; Phases 9-76 committed on branch `erdos-479-phase9` (latest Erdős commit `1d93549`, plus OpenCode math-research stack; Phases 69–76 independently audited PASS).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,896` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,898` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 77 Key Formalized Advances
+1. **Conditional PIT**: `primeIdealTheoremHyp_of_continuation_nonvanishing` from ZetaKContinuationHyp + ZetaKNonvanishingHyp (both named OPEN).
+2. **Unconditional Λ_K theory**: Chebyshev bound, `psiK_eq_sum_LambdaK`, log-derivative identity (`zetaKLogDerivHyp_proved`).
+3. Remaining: nonvanishing from continuation (3-4-1, Phase 78), continuation itself, UB/abc. No unconditional claim.
 
 ## Phase 76 Key Formalized Advances
 1. **Base checks**: `deltaBasePosFour_six` (637/2880), `deltaBasePosFour_ten` (105937/529200); `hrOne_six/ten`.
