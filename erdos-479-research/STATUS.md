@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 78 (`Nonvanishing 3-4-1`)**; Phases 9-77 committed on branch `erdos-479-phase9` (latest Erdős commit `378f437`, plus OpenCode math-research stack; Phases 69–77 independently audited PASS).
+- **Latest Phase**: **Phase 79 (`Continuation from Counting`)**; Phases 9-78 committed on branch `erdos-479-phase9` (latest Erdős commit `3ed6233`, plus OpenCode math-research stack; Phases 69–78 independently audited PASS).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,900` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,902` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 79 Key Formalized Advances
+1. **Continuation reduced**: `ZetaKContinuationHyp_of_idealCountingHyp` (partial summation; remainder holomorphic Re>θ, no extra hyps).
+2. **Single-estimate PIT**: `primeIdealTheoremHyp_of_idealCountingHyp` (+KMN form) — θ<1 counting error is the sole PIT-side wall (Mathlib θ=1 insufficient).
+3. Remaining: IdealCountingHyp itself, UB (Phase 80 scoping), abc. No unconditional claim.
 
 ## Phase 78 Key Formalized Advances
 1. **3-4-1**: `norm_dedekindZeta_product_ge_one` (termwise 2(1+cosθ)²≥0, Λ_K/log coefficients ≥0).

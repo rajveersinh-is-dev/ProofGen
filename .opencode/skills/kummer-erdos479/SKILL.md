@@ -61,17 +61,18 @@ characterization (Phase 60), then PIT (Phase 44: deepest blocker —
   Chebyshev + log-derivative identity proved.
 - Phase 78: nonvanishing from continuation (3-4-1);
   `primeIdealTheoremHyp_of_continuation` (single-hyp PIT).
+- Phase 79: continuation from counting error
+  (`primeIdealTheoremHyp_of_idealCountingHyp`); Mathlib θ=1 only.
 
 ## Remaining (never claim closed)
 
-1. Continuation from ideal-counting error (Phase 79); counting
-   estimate itself; intermediate UB; abc/error hyps;
-   non-squarefree steps; general k beyond 6/10.
+1. IdealCountingHyp(θ<1) itself; intermediate UB (Phase 80
+   scoping); abc/error hyps; non-squarefree; general k.
 3. Closed form `[K_{m,n}:ℚ] = φ(2l)·l_odd·gcd_odd·d₂`.
 4. ζ_K continuation / PIT; abc/ω₂/HT-AD/intermediate-UB routes
    stay conditional hypotheses, always named as such.
 
-Numbers of record (Phase 78): build 8900 jobs, 1389 audited
+Numbers of record (Phase 79): build 8902 jobs, 1412 audited
 declarations. Empirical census: 746 hits to
 NMAX≥20M (87 k), 206 witnesses through Phase 52; adjoin
 continuations are single-step only at 8/94 stop points — iteration

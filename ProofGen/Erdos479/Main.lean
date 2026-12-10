@@ -108,6 +108,7 @@ public import ProofGen.Erdos479.Phase75Delta
 public import ProofGen.Erdos479.Phase76Capstone
 public import ProofGen.Erdos479.Phase77WienerIkehara
 public import ProofGen.Erdos479.Phase78Nonvanishing
+public import ProofGen.Erdos479.Phase79Continuation
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -772,6 +773,15 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `ZetaKNonvanishingHyp_of_continuation` and single-hypothesis
     `primeIdealTheoremHyp_of_continuation` (+ KMN form).
     ζ_K continuation itself remains the sole PIT-side wall.
+90. Phase 79 continuation from counting (`Phase79Continuation.lean`):
+    `IdealCountingHyp K θ` (`|A_K(x)−κx| ≤ C·x^θ`, θ<1) ⟹
+    `ZetaKContinuationHyp K` via partial summation
+    (`LSeries_eq_mul_integral`, `ζ_K = κs/(s−1) + remainder`
+    holomorphic for Re>θ), hence PIT from counting error alone
+    (`primeIdealTheoremHyp_of_idealCountingHyp`, +KMN form).
+    Mathlib scouting: only θ=1 main-term ideal asymptotics
+    exist — insufficient; the θ<1 estimate is the final named
+    analytic wall on the PIT side.
 -/
 
 
