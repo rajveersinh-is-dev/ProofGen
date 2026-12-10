@@ -1,0 +1,69 @@
+# Erdos479 — Nested Instructions (loaded when working in this directory)
+
+## Current verified state
+
+- Branch `erdos-479-phase9`, HEAD `bdf0b7b` (Phase 68 committed).
+- Verified baseline: `lake build` exit 0, 8856 jobs; axiom audit
+  981 declarations, 0 non-standard; `Statement.lean` 0-byte diff.
+- Phase 69 WIP: `Phase69OddProduct.lean` (untracked) — odd product
+  assembly `[K_{m,n}:Fcyc] = d₂ · l_odd · gcd(m,n)_odd`.
+- Do NOT touch unrelated untracked files
+  `ProofGen/Conjecture84Rad4Ecc4Part1.lean`,
+  `ProofGen/Conjecture84Rad5Ecc6.lean`, or dirty phase21/28/29/36
+  research files. Large regenerable JSONs (>1MB) stay uncommitted.
+
+## Roadmap pointers (read before proving)
+
+- `research/phase46/PHASE46_KMN_AUDIT.md` — K_{m,n} roadmap:
+  §3.5 Lemma R, §3.6 Lemma C1, §4 degree formula (G4–G8).
+- `research/phase43/PHASE43_SPLIT_THEORY.md` — §3.3 odd-prime
+  computation, §3.4 2-part, §3.5 assembled degree formula.
+- `research/phase44/PHASE44_ZETAK_AUDIT.md` — ζ_K continuation gaps;
+  roadmap (i)–(v). Continuation/PIT is the deepest blocker.
+
+## Key modules
+
+- Phase 53: KMN construction, Galois, `primeBelow`/`primeIdealsEquiv`.
+- Phase 58: `Falpha`, `alphaO`/`betaO`, power laws, generation.
+- Phase 60: `splitCompletely_KMN_iff_level`, tower chains, `levelPred`.
+- Phase 61: Lemma D1 (`finrank_adjoin_radical`). Phase 62: G6.
+- Phase 63: Bézout compositum + coprime finrank product.
+- Phase 64: descent. Phase 65: pairing assembly.
+- Phase 66–67: odd evaluation (`padicValRat` criteria). Phase 68:
+  per-odd-prime step degree `q^(1+[q∣gcd])`.
+
+## Lean pitfalls (accumulated, likely to recur)
+
+- `ℕ` subtraction truncates: use `((4:ℤ)^p−k).natAbs`.
+- `orderOf 0 = 0` junk; `Fintype (primesOver)` is NOT synthesized —
+  use `fintypePrimesOverSpanInt`.
+- `open Classical` is load-bearing in these files (decidability).
+- `Ideal.absNorm` is a `MonoidZeroHom` (junk 0 at ⊥).
+- Kernel `Nat.pow` numeral cap (~2²¹ bytes) bounds direct `decide`;
+  `norm_num` primality fails at 27196313; primality-by-`decide` can
+  OOM — prefer `adjoin_coprime_of_dvd` (no primality needed).
+- Huge `exponentiation.threshold` (10²⁹) panics kernel `Nat.pow`.
+- `IsPrimitiveRoot.pow` signature: `(hn : 0 < n) (h) (hprod : n = a*b)`.
+- `IsCyclotomicExtension.Rat.finrank (k K)` takes explicit args and
+  needs a `[NeZero k]` instance.
+- `subset_adjoin` base-field argument must be the true base (`ℚ`),
+  not the intermediate field, or elaboration diverges (whnf loop).
+- `haveI` algebra instances are opaque to simp/defeq — use `letI`
+  when unfolding is needed; `set` tactic renames dependent hyps —
+  use `let` for field abbreviations.
+- Taken from Mathlib: `Polynomial.finsetSum_coeff`,
+  `Module.Basis.repr_self`, `Nat.factorization_def`,
+  `Nat.squarefree_iff_factorization_le_one (hn : n ≠ 0)`,
+  `Nat.factorization_lcm (hm hn)`, `Nat.lcm_dvd` (a function).
+- Docstrings must not have `set_option ... in` inserted between the
+  docstring and the declaration — put `set_option` first.
+- `if_pos`/`if_neg` are deprecated in favour of
+  `ite_eq_left`/`ite_eq_right` (warnings only, still work).
+
+## Open hypotheses (never claim proved)
+
+`AbcConjecture`, `AbcPow10`, `HDPrimeHalf*`, `SignedEquidHyp*`,
+`HTADFour/Two`, `AvgCharHyp*`, `MVHyp*`, `SectorSplitHypFour`,
+`PrimeIdealTheoremHyp K`, `H_adjoin`/`AdjoinableAboveHyp`, eventual
+ω₂≥1. Conditional results must name their hypotheses. Erdős 479 is
+OPEN; no infinitude is proved.

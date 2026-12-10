@@ -1,0 +1,53 @@
+---
+name: kummer-erdos479
+description: Use for any Erdős 479 / K_{m,n} degree-formula work. Domain state: KMN construction, Fcyc, Lemmas R/C1/D1, G5/G6, pairing assembly, odd steps, and the remaining gaps (odd product, 2-part G7/G8, PIT/continuation). Read references/roadmap-index.md first.
+---
+
+# Kummer / Erdős 479 Domain State
+
+Goal: prove every `k ≠ 1` has `A(k) = {n ≥ 1 : n ∣ 2^n − k}`
+infinite. Route: degree formula for `K_{m,n} = ℚ(ζ_{2l}, 4^{1/m}·…,
+k^{1/n}·…)`-type fields (Phase 46 audit §4), splitting
+characterization (Phase 60), then PIT (Phase 44: deepest blocker —
+ζ_K continuation/nonvanishing absent from Mathlib).
+
+## Verified Lean spine (all kernel-checked, standard axioms)
+
+- Phase 53: KMN construction via ℂ-adjoin, NumberField, Galois;
+  Euler product for ζ_K (Re s > 1).
+- Phase 55: Lemma C1 conductor denominators; ℤ/p power criterion.
+- Phase 56: Lemma R (relative Kummer–Dedekind): double-quotient
+  equiv, `f`/`e` formulas, factor criterion, root step.
+- Phase 57: conductor bound (G2 bridge).
+- Phase 58: `Falpha = Fcyc(α)`, integral generators + power laws,
+  primitive generation both steps, tower packaging.
+- Phase 59: cyclotomic step (`e=f=1` iff `2l ∣p−1`).
+- Phase 60: `splitCompletely (KMN) p ↔ levelPred p` outside finite
+  exceptions (conductor norms + discriminant).
+- Phase 61: Lemma D1 `[F⟮α⟯:F] = min{t>0 : ∃x∈F, x^N=a^t}`.
+- Phase 62: G6 — `q`-th powers in `ℚ(ζ_N)` descend to `ℚ`.
+- Phase 63: Bézout compositum `adjoin_pair_eq_sup_pow`; coprime
+  finrank product `finrank_sup_finset_eq_prod`.
+- Phase 64: G5 descent. Phase 65: pairing assembly
+  `[F⟮α,β⟯:F] ∈ {1,q,q²}` by dependence pattern; `depends_symm`.
+- Phase 66: `padicValRat` criterion in ℚ + G6 descents.
+- Phase 67: odd evaluation over ℚ (`4^e`/`k^e` criteria, dependence
+  divisibility forces).
+- Phase 68: per-odd-prime step `q^(1+[q∣gcd(m,n)])` over Fcyc for
+  squarefree `m,n` (`finrank_step_odd_prime`).
+
+## Remaining (never claim closed)
+
+1. Odd product assembly: `∏_{q odd} = l_odd · gcd(m,n)_odd`
+   (Phase 69, via Phase 63 + Phase 68 + 2-step coprimality).
+2. G7–G8: 2-part step degree `d₂` tests (`s₂ ∈ {1,2}`).
+3. Closed form `[K_{m,n}:ℚ] = φ(2l)·l_odd·gcd_odd·d₂`.
+4. ζ_K continuation / PIT; abc/ω₂/HT-AD/intermediate-UB routes
+   stay conditional hypotheses, always named as such.
+
+Numbers of record (Phase 68): build 8856 jobs, 981 audited
+declarations, HEAD `bdf0b7b`. Empirical census: 746 hits to
+NMAX≥20M (87 k), 206 witnesses through Phase 52; adjoin
+continuations are single-step only at 8/94 stop points — iteration
+mechanisms are REFUTED as unconditional routes (see phase48/51/52
+ledgers). Load `lean-pitfalls` before debugging Lean in this area.
