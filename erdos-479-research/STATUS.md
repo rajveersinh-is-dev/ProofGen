@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 102 (`Expanded Batch`)**; Phases 9-101 committed on branch `erdos-479-phase9` (latest Erdős commit `31440b7`, plus OpenCode math-research stack; Phases 69–101 independently audited PASS). Phases 91/94 scout-only.
+- **Latest Phase**: **Phase 103 (`Batch 20-40`)**; Phases 9-102 committed on branch `erdos-479-phase9` (latest Erdős commit `341ec53`, plus OpenCode math-research stack; Phases 69–102 independently audited PASS). Phases 91/94 scout-only.
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,942` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,944` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 103 Key Formalized Advances
+1. **Batch**: master corollaries k=20,24,28,34,38,40 (val=1 witnesses; exact δ-bases yB=|k|).
+2. **Coverage**: eighteen k values in master form, each under UniformSplit+abc+HTAD.
+3. Remaining: uniform split bound, abc, HTADFour (Phase 104: batch 42,44,46,48,50,52). No unconditional claim.
 
 ## Phase 102 Key Formalized Advances
 1. **Batch**: master corollaries k=12,14,22,26,−10,−14 (HrAll val=1 witnesses; exact δ-bases, Python cross-checked).

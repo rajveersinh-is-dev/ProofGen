@@ -129,6 +129,7 @@ public import ProofGen.Erdos479.Phase99Implication
 public import ProofGen.Erdos479.Phase100MasterReduction
 public import ProofGen.Erdos479.Phase101MasterCorollaries
 public import ProofGen.Erdos479.Phase102MoreK2
+public import ProofGen.Erdos479.Phase103MoreK3
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -962,6 +963,11 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     valuation-1 witnesses (3,7,11,13,5,7), DeltaBasePosFour by
     exact finite computation (values in file; Python-mirror
     cross-checked vs Phases 76/82). Coverage now twelve values.
+111. Phase 103 batch (`Phase103MoreK3.lean`): master corollaries
+    for k=20, 24, 28, 34, 38, 40 (valuation-1 HrAll witnesses
+    5,3,7,17,19,5; DeltaBasePosFour exact values at yB=|k|,
+    Python-mirror cross-checked). Coverage now eighteen values,
+    each under uniform split bound + abc + HTADFour.
 -/
 
 
