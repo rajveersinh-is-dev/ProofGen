@@ -42,16 +42,18 @@ characterization (Phase 60), then PIT (Phase 44: deepest blocker —
   `[K_{m,n}:ℚ] = φ(2l)·l_odd·gcd_odd·d₂closed`; s=1 unconditional;
   descent at 2 (`exists_pow_four_eq_of_mem_adjoin_sq`); undecided
   regime keeps named `Dep₁` predicate.
+- Phase 71: (T-sq) unconditional for Fcyc
+  (`exists_sq_fcyc_iff_natAbs_quadDisc_sqfInt_dvd_uncond`, D4 by
+  ζ_{4m} descent); headline `finrank_KMN_eq_arith_uncond`.
 
 ## Remaining (never claim closed)
 
-1. (T-sq)/D4: arithmetic evaluation of Fcyc square tests
-   (`|disc(sqf(a))| ∣ 2l`) + `Dep₁` quartic test (Phase 71).
+1. Quartic `Dep₁` test: √√k ∈ ℚ(ζ_{2l})? (Phase 72).
 3. Closed form `[K_{m,n}:ℚ] = φ(2l)·l_odd·gcd_odd·d₂`.
 4. ζ_K continuation / PIT; abc/ω₂/HT-AD/intermediate-UB routes
    stay conditional hypotheses, always named as such.
 
-Numbers of record (Phase 70): build 8860 jobs, 1004 audited
+Numbers of record (Phase 71): build 8886 jobs, 1086 audited
 declarations. Empirical census: 746 hits to
 NMAX≥20M (87 k), 206 witnesses through Phase 52; adjoin
 continuations are single-step only at 8/94 stop points — iteration

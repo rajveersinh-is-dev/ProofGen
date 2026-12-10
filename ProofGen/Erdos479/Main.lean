@@ -100,6 +100,7 @@ public import ProofGen.Erdos479.Phase67OddProduct
 public import ProofGen.Erdos479.Phase68OddStep
 public import ProofGen.Erdos479.Phase69OddProduct
 public import ProofGen.Erdos479.Phase70TwoPart
+public import ProofGen.Erdos479.Phase71SquareTests
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -686,6 +687,17 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     predicate (missing quartic test); arithmetic evaluation of
     the `Fcyc` square tests is the named (T-sq)/D4 input.
     PIT, (T-sq)/D4 evaluation remain open.
+82. Phase 71 square tests (`Phase71SquareTests.lean`): (T-sq)
+    proved unconditionally for `Fcyc` —
+    `exists_sq_fcyc_iff_natAbs_quadDisc_sqfInt_dvd_uncond`:
+    `∃x∈Fcyc, x²=(a:ℚ) ↔ |(quadDisc (sqfInt a))| ∣ 2l`
+    (Gauss-sum sufficiency, discriminant formula, ramification
+    necessity; D4 proved by descent along `ℚ(ζ_{4m})=ℚ(ζ_m)(i)`,
+    `twoPartSqNecessity_proved`). Headline
+    `finrank_KMN_eq_arith_uncond`: full closed form with
+    arithmetic disc-divisibility tests. Sole residual: the
+    quartic `Dep₁` test in the undecided regime (√√k ∈ Fcyc),
+    named precisely in `undecided_regime_dep1`. PIT remains open.
 -/
 
 

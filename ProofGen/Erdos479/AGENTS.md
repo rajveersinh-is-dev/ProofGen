@@ -2,14 +2,14 @@
 
 ## Current verified state
 
-- Branch `erdos-479-phase9`; Phases 68 (`bdf0b7b`) and 69
-  (`c216f03`) committed, OpenCode math-research stack (`5ba48ae`),
-  Phase 69 independently audited PASS; Phase 70 on top (git log).
-- Verified baseline (Phase 70): `lake build` exit 0, 8860 jobs;
-  axiom audit 1004 declarations, 0 non-standard;
+- Branch `erdos-479-phase9`; Phases 68–70 committed
+  (`bdf0b7b`/`c216f03`/`a466330`), OpenCode stack (`5ba48ae`),
+  Phases 69–70 independently audited PASS; Phase 71 on top.
+- Verified baseline (Phase 71): `lake build` exit 0, 8886 jobs;
+  axiom audit 1086 declarations, 0 non-standard;
   `Statement.lean` 0-byte diff.
-- Next: Phase 71 (T-sq)/D4 — arithmetic evaluation of Fcyc
-  square tests (`|disc(sqf(a))| ∣ 2l`) + `Dep₁` quartic test.
+- Next: Phase 72 — quartic `Dep₁` test (√√k ∈ Fcyc?) in the
+  undecided regime; then single-valued `d₂` everywhere.
 - Do NOT touch unrelated untracked files
   `ProofGen/Conjecture84Rad4Ecc4Part1.lean`,
   `ProofGen/Conjecture84Rad5Ecc6.lean`, or dirty phase21/28/29/36
@@ -37,7 +37,9 @@
   assembly `finrank_fcyc_KMN_eq_d2_mul_odd_prod` (d₂∣2^(2s), odd
   product = oddPart(l)·oddPart(gcd), under hypothesis `hr`).
   Phase 70: two-part closed form `finrank_KMN_eq_twoPart_closed`
-  (`Dep₁` named predicate in undecided regime; (T-sq)/D4 open).
+  (`Dep₁` named predicate in undecided regime). Phase 71: (T-sq)
+  unconditional (`exists_sq_fcyc_iff_natAbs_quadDisc_sqfInt_dvd_uncond`),
+  headline `finrank_KMN_eq_arith_uncond`; `Dep₁` = √√k test open.
 
 ## Lean pitfalls (accumulated, likely to recur)
 

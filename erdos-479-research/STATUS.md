@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 70 (`Two-Part Closed Form`)**; Phases 9-69 committed on branch `erdos-479-phase9` (latest Erdős commit `c216f03`, plus OpenCode math-research stack; Phase 69 independently audited PASS).
+- **Latest Phase**: **Phase 71 (`Square Tests (T-sq)`)**; Phases 9-70 committed on branch `erdos-479-phase9` (latest Erdős commit `a466330`, plus OpenCode math-research stack; Phases 69–70 independently audited PASS).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,860` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,886` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 71 Key Formalized Advances
+1. **(T-sq) unconditional**: `exists_sq_fcyc_iff_natAbs_quadDisc_sqfInt_dvd_uncond` (Gauss sums + discr formula + ramification; D4 by `ℚ(ζ_{4m})=ℚ(ζ_m)(i)` descent).
+2. **Arithmetic headline**: `finrank_KMN_eq_arith_uncond` — closed form with disc-divisibility tests; ±1/±2 decided.
+3. Remaining: quartic `Dep₁` test (√√k ∈ Fcyc, Phase 72); PIT. No infinitude; G1–G4 not achieved.
 
 ## Phase 70 Key Formalized Advances
 1. **Closed form**: `finrank_KMN_eq_twoPart_closed` — `[K_{m,n}:ℚ] = φ(2l)·l_odd·gcd_odd·d₂closed` (squarefree, `hr`); `s=1` unconditional.
