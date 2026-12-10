@@ -2,14 +2,14 @@
 
 ## Current verified state
 
-- Branch `erdos-479-phase9`; Phases 68–103 committed
-  (`bdf0b7b`/`c216f03`/`a466330`/`edda672`/`56266a2`/`5dff4fa`/`7151193`/`df8d469`/`1d93549`/`378f437`/`3ed6233`/`c726636`/`4054d2d`/`85bb718`/`6fdc6df`/`37f4165`/`1c4f998`/`8e48814`/`cf80427`/`ccdf4eb`/`3461f5c`/`1173f69`/`498f9c3`/`57cfebc`/`8e8e3c6`/`b82fba3`/`340dcca`/`a96e91e`/`3e9b8ab`/`930ee2e`/`31440b7`/`341ec53`/`8c3411f`),
-  OpenCode stack (`5ba48ae`), Phases 69–103 audited PASS; Phase 104 on top (91/94 scout-only).
-- Verified baseline (Phase 104): `lake build` exit 0, 8946 jobs;
-  axiom audit 3595 declarations, 0 non-standard;
+- Branch `erdos-479-phase9`; Phases 68–104 committed
+  (`bdf0b7b`/`c216f03`/`a466330`/`edda672`/`56266a2`/`5dff4fa`/`7151193`/`df8d469`/`1d93549`/`378f437`/`3ed6233`/`c726636`/`4054d2d`/`85bb718`/`6fdc6df`/`37f4165`/`1c4f998`/`8e48814`/`cf80427`/`ccdf4eb`/`3461f5c`/`1173f69`/`498f9c3`/`57cfebc`/`8e8e3c6`/`b82fba3`/`340dcca`/`a96e91e`/`3e9b8ab`/`930ee2e`/`31440b7`/`341ec53`/`8c3411f`/`54bbd96`),
+  OpenCode stack (`5ba48ae`), Phases 69–104 audited PASS; Phase 105 on top (91/94 scout-only).
+- Verified baseline (Phase 105): `lake build` exit 0, 8948 jobs;
+  axiom audit 4203 declarations, 0 non-standard;
   `Statement.lean` 0-byte diff.
-- Master coverage: twenty-four k values (Phases 100-104).
-- Next: Phase 105 — batch k=56,58,60,−12,−18,−22.
+- Master coverage: thirty k values (Phases 100-105).
+- Next: Phase 106 — batch k=62,66,68,70,74,76.
 - Do NOT touch unrelated untracked files
   `ProofGen/Conjecture84Rad4Ecc4Part1.lean`,
   `ProofGen/Conjecture84Rad5Ecc6.lean`, or dirty phase21/28/29/36
@@ -70,6 +70,7 @@
   Phase 102: expanded batch k=12,14,22,26,−10,−14.
   Phase 103: batch k=20,24,28,34,38,40.
   Phase 104: batch k=42,44,46,48,50,52.
+  Phase 105: batch k=56,58,60,−12,−18,−22.
 
 ## Lean pitfalls (accumulated, likely to recur)
 
