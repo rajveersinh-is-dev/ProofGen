@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 75 (`Delta Positivity`)**; Phases 9-74 committed on branch `erdos-479-phase9` (latest Erdős commit `7151193`, plus OpenCode math-research stack; Phases 69–74 independently audited PASS).
+- **Latest Phase**: **Phase 76 (`Conditional Capstone`)**; Phases 9-75 committed on branch `erdos-479-phase9` (latest Erdős commit `df8d469`, plus OpenCode math-research stack; Phases 69–75 independently audited PASS).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,894` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,896` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 76 Key Formalized Advances
+1. **Base checks**: `deltaBasePosFour_six` (637/2880), `deltaBasePosFour_ten` (105937/529200); `hrOne_six/ten`.
+2. **Capstone**: `A_six_infinite_of_primeIdealTheoremHyp_UB_abc`, `A_ten_...` — (A k).Infinite for k=6,10 under ∀-PIT + UB + abc + error hyps (all named, all open).
+3. Remaining: PIT assembly from continuation/nonvanishing (Phase 77), UB, abc. No unconditional infinitude; Erdős 479 open.
 
 ## Phase 75 Key Formalized Advances
 1. **δ clause**: `sectorSplitHypFour_of_hrOne_deltaBasePosFour` — SectorSplitHypFour from HrOne + ∀-PIT + finite base positivity.

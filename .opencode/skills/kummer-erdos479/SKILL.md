@@ -53,16 +53,20 @@ characterization (Phase 60), then PIT (Phase 44: deepest blocker —
   (`sectorDensityUniform_of_forall_primeIdealTheoremHyp_KMN`).
 - Phase 75: δ clause (`sectorSplitHypFour_of_hrOne_deltaBasePosFour`),
   d₂ prime-invariance, tail ≥ 1/2.
+- Phase 76: conditional capstones for k=6,10
+  (`A_six/ten_infinite_of_primeIdealTheoremHyp_UB_abc`) under
+  ∀-PIT + UB + abc + error-IsLittleO (all named, all open).
 
 ## Remaining (never claim closed)
 
-1. DeltaBasePosFour k finite check (Phase 76, k=6); intermediate
-   UB; abc/error hyps; PIT/ζ_K continuation; non-squarefree.
+1. PIT from continuation/nonvanishing (Phase 77 Wiener–Ikehara);
+   intermediate UB; abc/error hyps; ζ_K continuation itself;
+   non-squarefree steps; general k beyond 6/10.
 3. Closed form `[K_{m,n}:ℚ] = φ(2l)·l_odd·gcd_odd·d₂`.
 4. ζ_K continuation / PIT; abc/ω₂/HT-AD/intermediate-UB routes
    stay conditional hypotheses, always named as such.
 
-Numbers of record (Phase 75): build 8894 jobs, 1202 audited
+Numbers of record (Phase 76): build 8896 jobs, 1349 audited
 declarations. Empirical census: 746 hits to
 NMAX≥20M (87 k), 206 witnesses through Phase 52; adjoin
 continuations are single-step only at 8/94 stop points — iteration

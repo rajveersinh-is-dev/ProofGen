@@ -105,6 +105,7 @@ public import ProofGen.Erdos479.Phase72Quartic
 public import ProofGen.Erdos479.Phase73ArithComplete
 public import ProofGen.Erdos479.Phase74SectorDensity
 public import ProofGen.Erdos479.Phase75Delta
+public import ProofGen.Erdos479.Phase76Capstone
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -739,6 +740,17 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `DeltaBasePosFour k` (sole residual δ input; explorer
     numerics: S∞ ≈ 0.15–0.34 for tested hr-valid k).
     Intermediate UB, PIT remain open.
+87. Phase 76 conditional capstone (`Phase76Capstone.lean`):
+    finite checks discharged for `k=6` (`hrOne_six` via `r₀=3`;
+    `deltaBasePosFour_six` at `yB=6` with exact value
+    `637/2880`) and `k=10` (`105937/529200` at `yB=10`);
+    `SectorSplitHypFour 6` (resp. 10) under ∀-PIT; headlines
+    `A_six_infinite_of_primeIdealTheoremHyp_UB_abc` and
+    `A_ten_infinite_of_primeIdealTheoremHyp_UB_abc`:
+    `(A k).Infinite` for k=6,10 under exactly four named open
+    hypotheses (∀-PIT(KMN), `UBPerPrimeHypFour k`,
+    `AbcConjecture`, err `IsLittleO`). Strictly conditional;
+    no unconditional infinitude claimed.
 -/
 
 
