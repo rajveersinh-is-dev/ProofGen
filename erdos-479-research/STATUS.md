@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 74 (`Sector Density Assembly`)**; Phases 9-73 committed on branch `erdos-479-phase9` (latest Erdős commit `5dff4fa`, plus OpenCode math-research stack; Phases 69–73 independently audited PASS).
+- **Latest Phase**: **Phase 75 (`Delta Positivity`)**; Phases 9-74 committed on branch `erdos-479-phase9` (latest Erdős commit `7151193`, plus OpenCode math-research stack; Phases 69–74 independently audited PASS).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,892` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,894` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 75 Key Formalized Advances
+1. **δ clause**: `sectorSplitHypFour_of_hrOne_deltaBasePosFour` — SectorSplitHypFour from HrOne + ∀-PIT + finite base positivity.
+2. **d₂-invariance**: `d2InvAtPrime_of_not_dvd` (prime multiplication away from k); tail ∏L_q ≥ 1/2.
+3. Remaining: DeltaBasePosFour for concrete k (Phase 76, k=6), UB, PIT. No infinitude; G1–G4 not achieved.
 
 ## Phase 74 Key Formalized Advances
 1. **Density assembly**: `sectorDensityUniform_of_forall_primeIdealTheoremHyp_KMN` — ∀-PIT ⟹ SectorSplitDensityFour (clauses 1–2).

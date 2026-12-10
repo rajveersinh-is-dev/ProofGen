@@ -1,0 +1,151 @@
+Phase 75 -- delta-positivity numeric sanity check
+======================================================================
+Clause checked: SectorSplitHypFour delta clause (Phase43Split.lean 368-376),
+  S_k(y1) = sum_{A,B subseteq primes<=y1} (-1)^(|A|+|B|) c(prod A, prod B),
+  c(m,n) = 1/finrank from Phase 73 formula (under hr).
+Bounds: k in {6,-6,10,18,30,2,-2,36}; y1 in {10,20,30,60} requested (+{2,3,5,7} trend);
+        census squarefree 1<=m,n<=60; tail product p<=100000.
+
+[VERIFIED FACT within bounds] basic asserts passed (sqfInt/quadDisc/quartic hand cases, 637 checks)
+census: 37 squarefree integers in [1,60]
+  k=6: census pairs=1369, hr-valid=1369, d2 observed by (s,(v2m,v2n)): (1, (0, 0)):[2], (2, (0, 1)):[4], (2, (1, 0)):[2, 4], (2, (1, 1)):[4, 8]; second factor by case: (0, 1):[4], (1, 0):[1, 2], (1, 1):[2, 4]
+  k=-6: census pairs=1369, hr-valid=1369, d2 observed by (s,(v2m,v2n)): (1, (0, 0)):[2], (2, (0, 1)):[4], (2, (1, 0)):[2, 4], (2, (1, 1)):[4, 8]; second factor by case: (0, 1):[4], (1, 0):[1, 2], (1, 1):[2, 4]
+  k=10: census pairs=1369, hr-valid=1369, d2 observed by (s,(v2m,v2n)): (1, (0, 0)):[2], (2, (0, 1)):[4], (2, (1, 0)):[2, 4], (2, (1, 1)):[4, 8]; second factor by case: (0, 1):[4], (1, 0):[1, 2], (1, 1):[2, 4]
+  k=18: census pairs=1369, hr-valid=1369, d2 observed by (s,(v2m,v2n)): (1, (0, 0)):[2], (2, (0, 1)):[4], (2, (1, 0)):[2], (2, (1, 1)):[4]; second factor by case: (0, 1):[4], (1, 0):[1], (1, 1):[2]
+  k=30: census pairs=1369, hr-valid=1369, d2 observed by (s,(v2m,v2n)): (1, (0, 0)):[2], (2, (0, 1)):[4], (2, (1, 0)):[2, 4], (2, (1, 1)):[4, 8]; second factor by case: (0, 1):[4], (1, 0):[1, 2], (1, 1):[2, 4]
+  k=2: census pairs=1369, hr-valid=4, d2 observed by (s,(v2m,v2n)): (1, (0, 0)):[2], (2, (0, 1)):[4], (2, (1, 0)):[2], (2, (1, 1)):[4]; second factor by case: (0, 1):[4], (1, 0):[1], (1, 1):[2]
+  k=-2: census pairs=1369, hr-valid=4, d2 observed by (s,(v2m,v2n)): (1, (0, 0)):[2], (2, (0, 1)):[4], (2, (1, 0)):[2], (2, (1, 1)):[4]; second factor by case: (0, 1):[4], (1, 0):[1], (1, 1):[2]
+  k=36: census pairs=1369, hr-valid=1369, d2 observed by (s,(v2m,v2n)): (1, (0, 0)):[1], (2, (0, 1)):[2], (2, (1, 0)):[2], (2, (1, 1)):[2, 4]; second factor by case: (0, 1):[2], (1, 0):[1], (1, 1):[1, 2]
+[VERIFIED FACT within bounds] census asserts passed (finrank>0, phi two ways, d2 patterns, hr witness=gcd criterion)
+
+[VERIFIED FACT within bounds] tail factor prod_{61<=p<=100000} L_p = 0.9935239210999 (p>100000 excluded; analytic bound < 4e-5 in log-factor)
+
+--- k = 6 ---
+  relevant odd primes R_k = [3] (discs seen: [1, 3, 4, 8, 12, 24]); G_k = 1; hr_for_all_pairs = True
+  S(10) =  0.211400462962963   [VERIFIED FACT within bounds]
+      exact fraction = 3653/17280
+  S(20) =  0.202546581805482   [VERIFIED FACT within bounds]
+      exact fraction = 1526978089064729/7538898338611200
+  S(30) =  0.201275020303334   [VERIFIED FACT within bounds]
+      exact fraction = 2048491225963129216009/10177573068311828889600
+  S(60) =  0.199648217410596   [VERIFIED FACT within bounds]
+  [VERIFIED FACT within bounds] y=10 brute exact == factorized (pairs=256, hr-valid pairs=256)
+  [VERIFIED FACT within bounds] y=20 brute float 0.202546581805482, |diff|=0 (pairs=65536, hr-valid=65536)
+  [VERIFIED FACT within bounds] y=30 grouped float 0.201275020303334, |diff|=0 (keys=78732, invariance samples=1485, all equal)
+  [HEURISTIC trend] signs at y=[2, 3, 5, 7, 10, 20, 30, 60]: ++++++++; min over requested y at y=60: 0.199648217410596; S_inf estimate = S(60)*tail = 0.198355279802381
+  [HEURISTIC trend] beyond y*=5 (past all relevant primes and 2) each added prime multiplies S by L_p in (0,1) under the validated factorization, so the sign at y=60 persists to the limit and, if positive, S decreases to S_inf > 0
+
+--- k = -6 ---
+  relevant odd primes R_k = [3] (discs seen: [1, 3, 4, 8, 12, 24]); G_k = 1; hr_for_all_pairs = True
+  S(10) =  0.211400462962963   [VERIFIED FACT within bounds]
+      exact fraction = 3653/17280
+  S(20) =  0.202546581805482   [VERIFIED FACT within bounds]
+      exact fraction = 1526978089064729/7538898338611200
+  S(30) =  0.201275020303334   [VERIFIED FACT within bounds]
+      exact fraction = 2048491225963129216009/10177573068311828889600
+  S(60) =  0.199648217410596   [VERIFIED FACT within bounds]
+  [VERIFIED FACT within bounds] y=10 brute exact == factorized (pairs=256, hr-valid pairs=256)
+  [VERIFIED FACT within bounds] y=20 brute float 0.202546581805482, |diff|=0 (pairs=65536, hr-valid=65536)
+  [VERIFIED FACT within bounds] y=30 grouped float 0.201275020303334, |diff|=0 (keys=78732, invariance samples=1485, all equal)
+  [HEURISTIC trend] signs at y=[2, 3, 5, 7, 10, 20, 30, 60]: ++++++++; min over requested y at y=60: 0.199648217410596; S_inf estimate = S(60)*tail = 0.198355279802381
+  [HEURISTIC trend] beyond y*=5 (past all relevant primes and 2) each added prime multiplies S by L_p in (0,1) under the validated factorization, so the sign at y=60 persists to the limit and, if positive, S decreases to S_inf > 0
+
+--- k = 10 ---
+  relevant odd primes R_k = [5] (discs seen: [1, 4, 5, 8, 20, 40]); G_k = 1; hr_for_all_pairs = True
+  S(10) =  0.200183295540438   [VERIFIED FACT within bounds]
+      exact fraction = 105937/529200
+  S(20) =  0.191799212158661   [VERIFIED FACT within bounds]
+      exact fraction = 6326052083268163/32982680231424000
+  S(30) =  0.190595121266831   [VERIFIED FACT within bounds]
+      exact fraction = 2048491225963129216009/10747868110932750336000
+  S(60) =  0.189054638527585   [VERIFIED FACT within bounds]
+  [VERIFIED FACT within bounds] y=10 brute exact == factorized (pairs=256, hr-valid pairs=256)
+  [VERIFIED FACT within bounds] y=20 brute float 0.191799212158661, |diff|=0 (pairs=65536, hr-valid=65536)
+  [VERIFIED FACT within bounds] y=30 grouped float 0.190595121266831, |diff|=0 (keys=78732, invariance samples=1485, all equal)
+  [HEURISTIC trend] signs at y=[2, 3, 5, 7, 10, 20, 30, 60]: ++++++++; min over requested y at y=60: 0.189054638527585; S_inf estimate = S(60)*tail = 0.18783030577205
+  [HEURISTIC trend] beyond y*=5 (past all relevant primes and 2) each added prime multiplies S by L_p in (0,1) under the validated factorization, so the sign at y=60 persists to the limit and, if positive, S decreases to S_inf > 0
+
+--- k = 18 ---
+  relevant odd primes R_k = [] (discs seen: [1, 4, 8]); G_k = 2; hr_for_all_pairs = True
+  S(10) =  0.157040343915344   [VERIFIED FACT within bounds]
+      exact fraction = 47489/302400
+  S(20) =  0.150463175055501   [VERIFIED FACT within bounds]
+      exact fraction = 2835816451120211/18847245846528000
+  S(30) =  0.149518586511048   [VERIFIED FACT within bounds]
+      exact fraction = 26630385937520679808117/178107528695457005568000
+  S(60) =  0.148310104362157   [VERIFIED FACT within bounds]
+  [VERIFIED FACT within bounds] y=10 brute exact == factorized (pairs=256, hr-valid pairs=256)
+  [VERIFIED FACT within bounds] y=20 brute float 0.150463175055501, |diff|=0 (pairs=65536, hr-valid=65536)
+  [VERIFIED FACT within bounds] y=30 grouped float 0.149518586511048, |diff|=0 (keys=78732, invariance samples=1485, all equal)
+  [HEURISTIC trend] signs at y=[2, 3, 5, 7, 10, 20, 30, 60]: ++++++++; min over requested y at y=60: 0.148310104362157; S_inf estimate = S(60)*tail = 0.147349636424626
+  [HEURISTIC trend] beyond y*=5 (past all relevant primes and 2) each added prime multiplies S by L_p in (0,1) under the validated factorization, so the sign at y=60 persists to the limit and, if positive, S decreases to S_inf > 0
+
+--- k = 30 ---
+  relevant odd primes R_k = [3, 5] (discs seen: [1, 4, 8, 15, 60, 120]); G_k = 1; hr_for_all_pairs = True
+  S(10) =  0.194807020030234   [VERIFIED FACT within bounds]
+      exact fraction = 164947/846720
+  S(20) =  0.186648105996575   [VERIFIED FACT within bounds]
+      exact fraction = 128048019754427989/686039748813619200
+  S(30) =  0.185476353089572   [VERIFIED FACT within bounds]
+      exact fraction = 92497257664642834599791/498701080347279615590400
+  S(60) =  0.183977242731585   [VERIFIED FACT within bounds]
+  [VERIFIED FACT within bounds] y=10 brute exact == factorized (pairs=256, hr-valid pairs=256)
+  [VERIFIED FACT within bounds] y=20 brute float 0.186648105996575, |diff|=0 (pairs=65536, hr-valid=65536)
+  [VERIFIED FACT within bounds] y=30 grouped float 0.185476353089572, |diff|=2.78e-17 (keys=78732, invariance samples=1485, all equal)
+  [HEURISTIC trend] signs at y=[2, 3, 5, 7, 10, 20, 30, 60]: ++++++++; min over requested y at y=60: 0.183977242731585; S_inf estimate = S(60)*tail = 0.182785791591833
+  [HEURISTIC trend] beyond y*=5 (past all relevant primes and 2) each added prime multiplies S by L_p in (0,1) under the validated factorization, so the sign at y=60 persists to the limit and, if positive, S decreases to S_inf > 0
+
+--- k = 2 ---
+  relevant odd primes R_k = [] (discs seen: [1, 4, 8]); G_k = 0; hr_for_all_pairs = False  [hr fails iff lcm has an odd prime factor]
+  S(10) =  0.157040343915344   [NAIVE-FORMULA, hr-invalid: NOT certified c]
+      exact fraction = 47489/302400
+  S(20) =  0.150463175055501   [NAIVE-FORMULA, hr-invalid: NOT certified c]
+      exact fraction = 2835816451120211/18847245846528000
+  S(30) =  0.149518586511048   [NAIVE-FORMULA, hr-invalid: NOT certified c]
+      exact fraction = 26630385937520679808117/178107528695457005568000
+  S(60) =  0.148310104362157   [NAIVE-FORMULA, hr-invalid: NOT certified c]
+  [VERIFIED FACT within bounds] y=10 brute exact == factorized (pairs=256, hr-valid pairs=4)
+  [VERIFIED FACT within bounds] y=20 brute float 0.150463175055501, |diff|=0 (pairs=65536, hr-valid=4)
+  [VERIFIED FACT within bounds] y=30 grouped float 0.149518586511048, |diff|=0 (keys=78732, invariance samples=1485, all equal)
+  [HEURISTIC trend, naive formula] signs at y=[2, 3, 5, 7, 10, 20, 30, 60]: ++++++++; min over requested y at y=60: 0.148310104362157; S_inf estimate (factorization claim): 0.147349636424626
+  [diagnostic] hr-valid-only sub-sum over A,B subseteq {2} = 0.25 (NOT the delta sum; pairs with odd primes in the lcm have no certified c here)
+
+--- k = -2 ---
+  relevant odd primes R_k = [] (discs seen: [1, 4, 8]); G_k = 0; hr_for_all_pairs = False  [hr fails iff lcm has an odd prime factor]
+  S(10) =  0.157040343915344   [NAIVE-FORMULA, hr-invalid: NOT certified c]
+      exact fraction = 47489/302400
+  S(20) =  0.150463175055501   [NAIVE-FORMULA, hr-invalid: NOT certified c]
+      exact fraction = 2835816451120211/18847245846528000
+  S(30) =  0.149518586511048   [NAIVE-FORMULA, hr-invalid: NOT certified c]
+      exact fraction = 26630385937520679808117/178107528695457005568000
+  S(60) =  0.148310104362157   [NAIVE-FORMULA, hr-invalid: NOT certified c]
+  [VERIFIED FACT within bounds] y=10 brute exact == factorized (pairs=256, hr-valid pairs=4)
+  [VERIFIED FACT within bounds] y=20 brute float 0.150463175055501, |diff|=0 (pairs=65536, hr-valid=4)
+  [VERIFIED FACT within bounds] y=30 grouped float 0.149518586511048, |diff|=0 (keys=78732, invariance samples=1485, all equal)
+  [HEURISTIC trend, naive formula] signs at y=[2, 3, 5, 7, 10, 20, 30, 60]: ++++++++; min over requested y at y=60: 0.148310104362157; S_inf estimate (factorization claim): 0.147349636424626
+  [diagnostic] hr-valid-only sub-sum over A,B subseteq {2} = 0.25 (NOT the delta sum; pairs with odd primes in the lcm have no certified c here)
+
+--- k = 36 ---
+  relevant odd primes R_k = [3] (discs seen: [1, 3, 4, 8, 12, 24]); G_k = 2; hr_for_all_pairs = True
+  S(10) =  0.362400793650794   [VERIFIED FACT within bounds]
+      exact fraction = 3653/10080
+  S(20) =  0.347222711666541   [VERIFIED FACT within bounds]
+      exact fraction = 218139727009247/628241528217600
+  S(30) =  0.345042891948573   [VERIFIED FACT within bounds]
+      exact fraction = 2048491225963129216009/5936917623181900185600
+  S(60) =  0.342254086989593   [VERIFIED FACT within bounds]
+  [VERIFIED FACT within bounds] y=10 brute exact == factorized (pairs=256, hr-valid pairs=256)
+  [VERIFIED FACT within bounds] y=20 brute float 0.347222711666541, |diff|=5.55e-17 (pairs=65536, hr-valid=65536)
+  [VERIFIED FACT within bounds] y=30 grouped float 0.345042891948573, |diff|=0 (keys=78732, invariance samples=1485, all equal)
+  [HEURISTIC trend] signs at y=[2, 3, 5, 7, 10, 20, 30, 60]: ++++++++; min over requested y at y=60: 0.342254086989593; S_inf estimate = S(60)*tail = 0.340037622518367
+  [HEURISTIC trend] beyond y*=5 (past all relevant primes and 2) each added prime multiplies S by L_p in (0,1) under the validated factorization, so the sign at y=60 persists to the limit and, if positive, S decreases to S_inf > 0
+
+======================================================================
+[HEURISTIC overall] If S_k(y1) > 0 at y1=60 (hr-valid k), the validated
+factorization (sign preserved, factors L_p -> positive limit product) is
+consistent with a uniform delta > 0 for large y1; negativity at y1=60 for an
+hr-valid k would REFUTE the naive delta clause for that k within the
+Phase 73 formula.  For k=+/-2 no conclusion about the true delta sum is
+drawn: hr fails on every pair whose lcm has an odd prime factor.
+Nothing here proves SectorSplitHypFour; the density hypotheses (uniform
+level-count limits) are not tested by this computation.

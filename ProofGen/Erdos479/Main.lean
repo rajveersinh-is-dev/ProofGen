@@ -104,6 +104,7 @@ public import ProofGen.Erdos479.Phase71SquareTests
 public import ProofGen.Erdos479.Phase72Quartic
 public import ProofGen.Erdos479.Phase73ArithComplete
 public import ProofGen.Erdos479.Phase74SectorDensity
+public import ProofGen.Erdos479.Phase75Delta
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -727,6 +728,17 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     (`Finset.eventually_all`), headline
     `sectorDensityUniform_of_forall_primeIdealTheoremHyp_KMN`.
     δ-clause (Phase 75), intermediate UB, PIT remain open.
+86. Phase 75 δ-positivity (`Phase75Delta.lean`): arithmetic
+    specialization `finC_eq_arithC_of_sqf`, d₂-invariance under
+    prime multiplication away from `k`
+    (`d2InvAtPrime_of_not_dvd`), local-factor tail bound
+    (`prod_localFactor_ge_half`), headlines
+    `sectorSplitHypFour_of_hrOne_deltaBasePosFour`:
+    `SectorSplitHypFour k` from `HrOne k` (odd prime divisor
+    with valuation 1) + ∀-PIT + finite base positivity
+    `DeltaBasePosFour k` (sole residual δ input; explorer
+    numerics: S∞ ≈ 0.15–0.34 for tested hr-valid k).
+    Intermediate UB, PIT remain open.
 -/
 
 

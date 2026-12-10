@@ -51,16 +51,18 @@ characterization (Phase 60), then PIT (Phase 44: deepest blocker —
   (`finrank_KMN_eq_arithComplete`, `d2arith` def, no residuals).
 - Phase 74: SectorSplitDensityFour (clauses 1–2) under ∀-PIT
   (`sectorDensityUniform_of_forall_primeIdealTheoremHyp_KMN`).
+- Phase 75: δ clause (`sectorSplitHypFour_of_hrOne_deltaBasePosFour`),
+  d₂ prime-invariance, tail ≥ 1/2.
 
 ## Remaining (never claim closed)
 
-1. δ-positivity clause (Phase 75); intermediate UB; PIT/ζ_K
-   continuation; non-squarefree steps.
+1. DeltaBasePosFour k finite check (Phase 76, k=6); intermediate
+   UB; abc/error hyps; PIT/ζ_K continuation; non-squarefree.
 3. Closed form `[K_{m,n}:ℚ] = φ(2l)·l_odd·gcd_odd·d₂`.
 4. ζ_K continuation / PIT; abc/ω₂/HT-AD/intermediate-UB routes
    stay conditional hypotheses, always named as such.
 
-Numbers of record (Phase 74): build 8892 jobs, 1137 audited
+Numbers of record (Phase 75): build 8894 jobs, 1202 audited
 declarations. Empirical census: 746 hits to
 NMAX≥20M (87 k), 206 witnesses through Phase 52; adjoin
 continuations are single-step only at 8/94 stop points — iteration
