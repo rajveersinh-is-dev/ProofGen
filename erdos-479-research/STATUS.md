@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 86 (`Level Residuals Closed`)**; Phases 9-85 committed on branch `erdos-479-phase9` (latest Erdős commit `8e48814`, plus OpenCode math-research stack; Phases 69–85 independently audited PASS).
+- **Latest Phase**: **Phase 88 (`Lattice Counting Sandwich`)**; Phases 9-86 committed on branch `erdos-479-phase9` (latest Erdős commit `cf80427`, plus OpenCode math-research stack; Phases 69–86 independently audited PASS).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,916` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,918` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 88 Key Formalized Advances
+1. **Sandwich**: `zlat_abs_ncard_mul_covolume_sub_le` — |card·covolume − vol(S)| ≤ vol(frontier S + (F₀−F₀)) (upper/lower/difference, scaled forms).
+2. **Namespace**: `ProofGen.Erdos479.Phase88` (audit entries prefixed accordingly).
+3. Remaining: normLeOne frontier-tube bound (Phase 89), counting assembly (90), averaged UB, abc. No unconditional claim.
 
 ## Phase 86 Key Formalized Advances
 1. **Residuals closed**: prim-root maximality (ramification), tower descent coeffPair86, |sqf|=2 impossibility.

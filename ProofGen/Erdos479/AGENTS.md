@@ -2,14 +2,14 @@
 
 ## Current verified state
 
-- Branch `erdos-479-phase9`; Phases 68–85 committed
-  (`bdf0b7b`/`c216f03`/`a466330`/`edda672`/`56266a2`/`5dff4fa`/`7151193`/`df8d469`/`1d93549`/`378f437`/`3ed6233`/`c726636`/`4054d2d`/`85bb718`/`6fdc6df`/`37f4165`/`1c4f998`/`8e48814`),
-  OpenCode stack (`5ba48ae`), Phases 69–85 audited PASS; Phase 86 on top.
-- Verified baseline (Phase 86): `lake build` exit 0, 8916 jobs;
-  axiom audit 1926 declarations, 0 non-standard;
+- Branch `erdos-479-phase9`; Phases 68–86 committed
+  (`bdf0b7b`/`c216f03`/`a466330`/`edda672`/`56266a2`/`5dff4fa`/`7151193`/`df8d469`/`1d93549`/`378f437`/`3ed6233`/`c726636`/`4054d2d`/`85bb718`/`6fdc6df`/`37f4165`/`1c4f998`/`8e48814`/`cf80427`),
+  OpenCode stack (`5ba48ae`), Phases 69–86 audited PASS; Phase 88 on top.
+- Verified baseline (Phase 88): `lake build` exit 0, 8918 jobs;
+  axiom audit 1944 declarations, 0 non-standard;
   `Statement.lean` 0-byte diff.
-- Degree formula COMPLETE arithmetic (all m,n); capstones k∈{−6,6,10,18,30,36}.
-- Next: Phase 87 — IdealCountingHyp attack scoping (counting routes).
+- Degree formula COMPLETE; lattice sandwich (Phase88) proved.
+- Next: Phase 89 — normLeOne frontier-tube bound; Phase 90 assembly.
 - Do NOT touch unrelated untracked files
   `ProofGen/Conjecture84Rad4Ecc4Part1.lean`,
   `ProofGen/Conjecture84Rad5Ecc6.lean`, or dirty phase21/28/29/36
@@ -55,6 +55,7 @@
   Phase 84: neg-sq closure (`finrank_KMN_eq_arithComplete_general_s2three`).
   Phase 85: general-j criterion (`finrank_KMN_eq_arithComplete_all`).
   Phase 86: residuals closed (`finrank_KMN_eq_arithComplete_final`).
+  Phase 88: Davenport sandwich (`Phase88.zlat_abs_ncard_mul_covolume_sub_le`).
 
 ## Lean pitfalls (accumulated, likely to recur)
 

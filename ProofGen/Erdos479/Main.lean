@@ -116,6 +116,7 @@ public import ProofGen.Erdos479.Phase83TwoPartGeneral
 public import ProofGen.Erdos479.Phase84NegSq
 public import ProofGen.Erdos479.Phase85TwoPartAll
 public import ProofGen.Erdos479.Phase86LevelResiduals
+public import ProofGen.Erdos479.Phase88LatticeCount
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -849,6 +850,16 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `finrank_KMN_eq_arithComplete_final`: degree formula fully
     arithmetic for ALL m,n≠0 under hr, no residuals, no s₂ splits.
     Counting estimate/averaged UB/abc remain open.
+98. Phase 88 lattice counting (`Phase88LatticeCount.lean`):
+    generic Davenport sandwich lemma (namespace
+    `ProofGen.Erdos479.Phase88`): for discrete subgroup G with
+    fundamental domain F, bounded S:
+    card(G∩S)·μ(F) ≤ μ(S+F), erosion lower bound, and
+    `|card·μ.real F − μ.real S| ≤ μ.real(frontier S + (F−F))`
+    (segment-frontier inclusion); ZLattice specialization
+    `zlat_abs_ncard_mul_covolume_sub_le` (+ scaled form).
+    First ingredient toward IdealCountingHyp (frontier-tube
+    bound for normLeOne is Phase 89).
 -/
 
 

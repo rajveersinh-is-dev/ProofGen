@@ -145,6 +145,7 @@ import ProofGen.Erdos479.Phase83TwoPartGeneral
 import ProofGen.Erdos479.Phase84NegSq
 import ProofGen.Erdos479.Phase85TwoPartAll
 import ProofGen.Erdos479.Phase86LevelResiduals
+import ProofGen.Erdos479.Phase88LatticeCount
 import ProofGen.Erdos479.Main
 
 /-!
