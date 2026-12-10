@@ -71,3 +71,14 @@ the Phase 44 roadmap.
 ## 6. Recommendation
 
 Commit Phase 72. Next: Phase 73 conditional infinitude chain.
+
+## Errata (added at Phase 73 integration, 2026-12-10)
+
+§5 above ("fully arithmetic in ALL regimes") overstated the
+scope. Phase 72's headline `finrank_KMN_eq_arith_dep1Arith_uncond`
+is correctly scoped in its own statement to the undecided
+regime `(v₂m,v₂n)=(0,1)` WITH `(sqfInt k).natAbs ∣ oddPart(l)`.
+The `s=2` cases `(1,0)`, `(1,1)`, and `(0,1)` without `hkdvd`
+still carried `∃`-predicates (Dep₁/Dep₂) after Phase 72.
+Phase 73 (`finrank_KMN_eq_arithComplete`) closes them; the
+fully-arithmetic claim holds only from Phase 73 on.

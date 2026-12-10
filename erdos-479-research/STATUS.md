@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 72 (`Quartic Dep1 Test`)**; Phases 9-71 committed on branch `erdos-479-phase9` (latest Erdős commit `edda672`, plus OpenCode math-research stack; Phases 69–71 independently audited PASS).
+- **Latest Phase**: **Phase 73 (`Arithmetic Completion`)**; Phases 9-72 committed on branch `erdos-479-phase9` (latest Erdős commit `56266a2`, plus OpenCode math-research stack; Phases 69–72 independently audited PASS).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,888` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,890` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 73 Key Formalized Advances
+1. **Arithmetic complete**: `finrank_KMN_eq_arithComplete` — `d₂` arithmetic in all parity cases, no residuals (squarefree, `hr`).
+2. **Case table**: (0,1) w/o hkdvd, (1,0) swapped, (1,1) quartic pair; Dep₂ evaluations via (T-4)(ii)+(T-sq).
+3. Remaining: SectorSplitHypFour assembly (Phase 74), δ-positivity (75), PIT. No infinitude; G1–G4 not achieved.
 
 ## Phase 72 Key Formalized Advances
 1. **Dep₁ decided**: Galois obstruction (`false_of_pow_four_mem_cycloAdj_of_sqfInt_ne_pm_one`); `dep1_iff_dep1Arith_undecided`.

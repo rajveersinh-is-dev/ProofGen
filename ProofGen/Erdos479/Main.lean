@@ -102,6 +102,7 @@ public import ProofGen.Erdos479.Phase69OddProduct
 public import ProofGen.Erdos479.Phase70TwoPart
 public import ProofGen.Erdos479.Phase71SquareTests
 public import ProofGen.Erdos479.Phase72Quartic
+public import ProofGen.Erdos479.Phase73ArithComplete
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -706,6 +707,16 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     degree, impossible); `d=±1` cases reduce to (T-sq) tests.
     Headline `finrank_KMN_eq_arith_dep1Arith_uncond`: single-valued
     `d₂` in the undecided regime. PIT remains open.
+84. Phase 73 arithmetic completion (`Phase73ArithComplete.lean`):
+    `d₂` fully arithmetic in ALL squarefree parity cases
+    (case table for `(v₂m,v₂n) ∈ {(0,1),(1,0),(1,1)}` at `s=2`,
+    `(0,1)` without `hkdvd`, Dep₂ evaluations); headline
+    `finrank_KMN_eq_arithComplete`:
+    `[K_{m,n}:ℚ] = φ(2l)·oddPart(l)·oddPart(gcd)·d2arith m n k`
+    with `d2arith` built only from `Even/Odd`, factorization-2,
+    and `|disc(sqfInt ·)| ∣ 2l` conditions — no `∃` over `Fcyc`,
+    no residual hypotheses (squarefree + `hr` only).
+    PIT, `SectorSplitHypFour` assembly remain open.
 -/
 
 

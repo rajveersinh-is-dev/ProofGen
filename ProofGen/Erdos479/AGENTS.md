@@ -2,14 +2,14 @@
 
 ## Current verified state
 
-- Branch `erdos-479-phase9`; Phases 68–71 committed
-  (`bdf0b7b`/`c216f03`/`a466330`/`edda672`), OpenCode stack
-  (`5ba48ae`), Phases 69–71 independently audited PASS; Phase 72 on top.
-- Verified baseline (Phase 72): `lake build` exit 0, 8888 jobs;
-  axiom audit 1105 declarations, 0 non-standard;
+- Branch `erdos-479-phase9`; Phases 68–72 committed
+  (`bdf0b7b`/`c216f03`/`a466330`/`edda672`/`56266a2`), OpenCode
+  stack (`5ba48ae`), Phases 69–72 independently audited PASS; Phase 73 on top.
+- Verified baseline (Phase 73): `lake build` exit 0, 8890 jobs;
+  axiom audit 1129 declarations, 0 non-standard;
   `Statement.lean` 0-byte diff.
-- Next: Phase 73 — conditional infinitude chain under PIT
-  (Phase 44 roadmap); degree formula now fully arithmetic.
+- Next: Phase 74 — SectorSplitHypFour density assembly under
+  ∀-PIT (Phase 44 roadmap steps 5–7); PD73 errata on Phase72 report.
 - Do NOT touch unrelated untracked files
   `ProofGen/Conjecture84Rad4Ecc4Part1.lean`,
   `ProofGen/Conjecture84Rad5Ecc6.lean`, or dirty phase21/28/29/36
@@ -40,7 +40,8 @@
   (`Dep₁` named predicate in undecided regime). Phase 71: (T-sq)
   unconditional (`exists_sq_fcyc_iff_natAbs_quadDisc_sqfInt_dvd_uncond`),
   headline `finrank_KMN_eq_arith_uncond`. Phase 72: `Dep₁` decided
-  (Galois obstruction), single-valued `d₂` (`finrank_KMN_eq_arith_dep1Arith_uncond`).
+  (Galois obstruction, regime (0,1)+hkdvd only).
+  Phase 73: arithmetic complete all cases (`finrank_KMN_eq_arithComplete`).
 
 ## Lean pitfalls (accumulated, likely to recur)
 
