@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 68 (`Odd Prime Step`)**; Phases 9-67 committed on branch `erdos-479-phase9` (latest `ebf39de`).
+- **Latest Phase**: **Phase 69 (`Odd Product Assembly`)**; Phases 9-68 committed on branch `erdos-479-phase9` (latest Erdős commit `bdf0b7b`, plus OpenCode math-research stack commit).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,856` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,858` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 69 Key Formalized Advances
+1. **Odd assembly**: `finrank_fcyc_KMN_eq_d2_mul_odd_prod` — `[K_{m,n}:Fcyc] = d₂ · ∏_{odd q∣l} q^(1+[q∣gcd])` (squarefree, hypothesis `hr`).
+2. **Arithmetic identity**: `prod_odd_primeFactors_erase_two_eq` — odd product `= oddPart(l)·oddPart(gcd)`; Bézout `gcd_two_mul_lcm_exponents_eq_one`; `d₂ ∣ 2^(2s)`.
+3. Remaining: G7–G8 2-part closed form for `d₂`, full closed form, PIT. No infinitude; G1–G4 not achieved.
 
 ## Phase 68 Key Formalized Advances
 1. **Independence helper**: `finrank_adjoin_pair_prime_eq_sq` — descent contrapositive gives step-2 degree `q`.

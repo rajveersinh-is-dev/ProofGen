@@ -1082,3 +1082,10 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.dvd_of_depends_four_k
 #print axioms ProofGen.Erdos479.finrank_adjoin_pair_prime_eq_sq
 #print axioms ProofGen.Erdos479.finrank_step_odd_prime
+#print axioms ProofGen.Erdos479.finrank_adjoin_radical_dvd
+#print axioms ProofGen.Erdos479.exists_sum_mul_eq_gcd
+#print axioms ProofGen.Erdos479.prod_odd_primeFactors_erase_two_eq
+#print axioms ProofGen.Erdos479.gcd_two_mul_lcm_exponents_eq_one
+#print axioms ProofGen.Erdos479.finrank_two_step_dvd_pow_two
+#print axioms ProofGen.Erdos479.adjoin_fcyc_alphaK_betaK_eq_top
+#print axioms ProofGen.Erdos479.finrank_fcyc_KMN_eq_d2_mul_odd_prod

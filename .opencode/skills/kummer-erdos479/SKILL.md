@@ -35,18 +35,19 @@ characterization (Phase 60), then PIT (Phase 44: deepest blocker —
   divisibility forces).
 - Phase 68: per-odd-prime step `q^(1+[q∣gcd(m,n)])` over Fcyc for
   squarefree `m,n` (`finrank_step_odd_prime`).
+- Phase 69: odd product assembly (`finrank_fcyc_KMN_eq_d2_mul_odd_prod`):
+  `[K_{m,n}:Fcyc] = d₂ · oddPart(l) · oddPart(gcd)` under `hr`;
+  `d₂ ∣ 2^(2s)`; Bézout gcd lemma; generalized `finrank_adjoin_radical_dvd`.
 
 ## Remaining (never claim closed)
 
-1. Odd product assembly: `∏_{q odd} = l_odd · gcd(m,n)_odd`
-   (Phase 69, via Phase 63 + Phase 68 + 2-step coprimality).
-2. G7–G8: 2-part step degree `d₂` tests (`s₂ ∈ {1,2}`).
+1. G7–G8: 2-part closed form for `d₂` (`s₂ ∈ {1,2}`; Phase 70).
 3. Closed form `[K_{m,n}:ℚ] = φ(2l)·l_odd·gcd_odd·d₂`.
 4. ζ_K continuation / PIT; abc/ω₂/HT-AD/intermediate-UB routes
    stay conditional hypotheses, always named as such.
 
-Numbers of record (Phase 68): build 8856 jobs, 981 audited
-declarations, HEAD `bdf0b7b`. Empirical census: 746 hits to
+Numbers of record (Phase 69): build 8858 jobs, 988 audited
+declarations. Empirical census: 746 hits to
 NMAX≥20M (87 k), 206 witnesses through Phase 52; adjoin
 continuations are single-step only at 8/94 stop points — iteration
 mechanisms are REFUTED as unconditional routes (see phase48/51/52

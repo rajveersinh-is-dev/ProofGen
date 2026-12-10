@@ -2,11 +2,14 @@
 
 ## Current verified state
 
-- Branch `erdos-479-phase9`, HEAD `bdf0b7b` (Phase 68 committed).
-- Verified baseline: `lake build` exit 0, 8856 jobs; axiom audit
-  981 declarations, 0 non-standard; `Statement.lean` 0-byte diff.
-- Phase 69 WIP: `Phase69OddProduct.lean` (untracked) — odd product
-  assembly `[K_{m,n}:Fcyc] = d₂ · l_odd · gcd(m,n)_odd`.
+- Branch `erdos-479-phase9`; Phase 68 committed (`bdf0b7b`),
+  OpenCode math-research stack committed (`5ba48ae`), Phase 69
+  odd product assembly committed on top (see git log).
+- Verified baseline (Phase 69): `lake build` exit 0, 8858 jobs;
+  axiom audit 988 declarations, 0 non-standard;
+  `Statement.lean` 0-byte diff.
+- Next: Phase 70 G7–G8 — 2-part closed form for `d₂` in
+  `[K_{m,n}:Fcyc] = d₂ · oddPart(l) · oddPart(gcd)`.
 - Do NOT touch unrelated untracked files
   `ProofGen/Conjecture84Rad4Ecc4Part1.lean`,
   `ProofGen/Conjecture84Rad5Ecc6.lean`, or dirty phase21/28/29/36
@@ -30,7 +33,9 @@
 - Phase 63: Bézout compositum + coprime finrank product.
 - Phase 64: descent. Phase 65: pairing assembly.
 - Phase 66–67: odd evaluation (`padicValRat` criteria). Phase 68:
-  per-odd-prime step degree `q^(1+[q∣gcd])`.
+  per-odd-prime step degree `q^(1+[q∣gcd])`. Phase 69: odd product
+  assembly `finrank_fcyc_KMN_eq_d2_mul_odd_prod` (d₂∣2^(2s), odd
+  product = oddPart(l)·oddPart(gcd), under hypothesis `hr`).
 
 ## Lean pitfalls (accumulated, likely to recur)
 

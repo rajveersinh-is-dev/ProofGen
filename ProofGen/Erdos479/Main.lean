@@ -98,6 +98,7 @@ public import ProofGen.Erdos479.Phase65Assembly2
 public import ProofGen.Erdos479.Phase66OddEval
 public import ProofGen.Erdos479.Phase67OddProduct
 public import ProofGen.Erdos479.Phase68OddStep
+public import ProofGen.Erdos479.Phase69OddProduct
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -660,6 +661,19 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `m, n`, the `q`-step over `Fcyc` has degree
     `q^(1 + [q ∣ gcd(m,n)])` (both-divide `q²`, exactly-one `q`).
     Odd product assembly, 2-part, closed form, PIT remain open.
+80. Phase 69 odd product assembly (`Phase69OddProduct.lean`):
+    generalized order `finrank_adjoin_radical_dvd`, Finset Bézout
+    `exists_sum_mul_eq_gcd`, arithmetic identity
+    `prod_odd_primeFactors_erase_two_eq` (`∏ q^(1+[q∣gcd])` =
+    odd parts of `lcm` and `gcd`), exponent gcd
+    `gcd_two_mul_lcm_exponents_eq_one`, `2`-step bound
+    `finrank_two_step_dvd_pow_two`, generation
+    `adjoin_fcyc_alphaK_betaK_eq_top`, headline
+    `finrank_fcyc_KMN_eq_d2_mul_odd_prod`: for squarefree `m, n`
+    under the odd-prime valuation hypothesis `hr`,
+    `[K_{m,n}:Fcyc] = d₂ · ∏_{odd q∣l} q^(1+[q∣gcd(m,n)])`
+    with `d₂` the `2`-step finrank (no closed form claimed).
+    2-part closed form (G7–G8), degree closed form, PIT remain open.
 -/
 
 
