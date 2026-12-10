@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 85 (`General-j Criterion`)**; Phases 9-84 committed on branch `erdos-479-phase9` (latest Erdős commit `1c4f998`, plus OpenCode math-research stack; Phases 69–84 independently audited PASS).
+- **Latest Phase**: **Phase 86 (`Level Residuals Closed`)**; Phases 9-85 committed on branch `erdos-479-phase9` (latest Erdős commit `8e48814`, plus OpenCode math-research stack; Phases 69–85 independently audited PASS).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,914` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,916` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 86 Key Formalized Advances
+1. **Residuals closed**: prim-root maximality (ramification), tower descent coeffPair86, |sqf|=2 impossibility.
+2. **Final headline**: `finrank_KMN_eq_arithComplete_final` — degree formula fully arithmetic ∀m,n, no residuals/splits.
+3. Remaining (analytic only): IdealCountingHyp(θ<1), averaged UB, abc, error. No unconditional claim.
 
 ## Phase 85 Key Formalized Advances
 1. **General-j iff**: `exists_pow_two_pow_rat_iff_powTwoArith85` — 2^j-th powers ∀j (d=1 complete; d=−1 recursion + level-3 criterion).

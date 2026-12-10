@@ -115,6 +115,7 @@ public import ProofGen.Erdos479.Phase82MoreK
 public import ProofGen.Erdos479.Phase83TwoPartGeneral
 public import ProofGen.Erdos479.Phase84NegSq
 public import ProofGen.Erdos479.Phase85TwoPartAll
+public import ProofGen.Erdos479.Phase86LevelResiduals
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -840,6 +841,14 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `finrank_KMN_eq_arithComplete_all` (all m,n, uniform
     `d2arithAll`); regressions to Phase73/84 at s₂≤3 through
     s₂=3 fully arithmetic. Counting/UB/abc remain open.
+97. Phase 86 level residuals closed (`Phase86LevelResiduals.lean`):
+    prim-root maximality (`two_pow_dvd_of_isPrimitiveRoot_mem_cycloAdj86`,
+    ramification route), level≥3 |sqfRat|=2 impossibility
+    (tower descent `coeffPair86`), residual-free criterion
+    `exists_pow_two_pow_rat_iff_powTwoArith86`; headline
+    `finrank_KMN_eq_arithComplete_final`: degree formula fully
+    arithmetic for ALL m,n≠0 under hr, no residuals, no s₂ splits.
+    Counting estimate/averaged UB/abc remain open.
 -/
 
 
