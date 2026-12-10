@@ -70,15 +70,17 @@ characterization (Phase 60), then PIT (Phase 44: deepest blocker —
 - Phase 82: HrAll batch capstones k=18,36,−6,30.
 - Phase 83: s₂=3 arithmetic 2-part (`finrank_KMN_eq_arithComplete_general`;
   powThreeNegSq83 residual).
+- Phase 84: powThreeNegSq83 discharged (never occurs);
+  s₂=3 complete arithmetic headline.
 
 ## Remaining (never claim closed)
 
 1. IdealCountingHyp(θ<1); averaged UB; abc/error hyps;
-   powThreeNegSq83 (Phase 84); s₂≥4; general k beyond six.
+   s₂≥4 closed criterion (Phase 85); general k beyond six.
 2. ζ_K continuation / PIT (now: counting estimate); abc/ω₂/HT-AD/
    intermediate-UB routes stay conditional, always named.
 
-Numbers of record (Phase 83): build 8910 jobs, 1868 audited
+Numbers of record (Phase 84): build 8912 jobs, 1884 audited
 declarations. Empirical census: 746 hits to
 NMAX≥20M (87 k), 206 witnesses through Phase 52; adjoin
 continuations are single-step only at 8/94 stop points — iteration

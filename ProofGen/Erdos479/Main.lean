@@ -113,6 +113,7 @@ public import ProofGen.Erdos479.Phase80AvgUB
 public import ProofGen.Erdos479.Phase81GeneralMN
 public import ProofGen.Erdos479.Phase82MoreK
 public import ProofGen.Erdos479.Phase83TwoPartGeneral
+public import ProofGen.Erdos479.Phase84NegSq
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -820,6 +821,14 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     (s₂=3, k<0, |sqfRat B|∈{1,2}: predicate `powThreeNegSq83`);
     `d2arithGeneral` + headline `finrank_KMN_eq_arithComplete_general`
     for all m,n (s₂≥4 retains sInf form). Counting/UB/abc open.
+95. Phase 84 neg-sq closure (`Phase84NegSq.lean`): residual
+    `powThreeNegSq83` is **false** at s₂=3
+    (`powThreeNegSq83_iff_false84`): no x∈Fcyc with
+    x⁸=−B² when 8∣2l, 16∤2l, |sqfRat B|∈{1,2} (descent
+    ℚ(ζ_{4m})→ℚ(ζ_m) + (T-sq) contradictions). Complete
+    s₂=3 criterion `exists_pow_eight_rat_iff_powThreeArith84`;
+    headline `finrank_KMN_eq_arithComplete_general_s2three`.
+    s₂≥4 sInf form remains. Counting/UB/abc open.
 -/
 
 

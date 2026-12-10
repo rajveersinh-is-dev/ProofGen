@@ -142,6 +142,7 @@ import ProofGen.Erdos479.Phase80AvgUB
 import ProofGen.Erdos479.Phase81GeneralMN
 import ProofGen.Erdos479.Phase82MoreK
 import ProofGen.Erdos479.Phase83TwoPartGeneral
+import ProofGen.Erdos479.Phase84NegSq
 import ProofGen.Erdos479.Main
 
 /-!

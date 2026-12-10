@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 83 (`Two-Part General s2=3`)**; Phases 9-82 committed on branch `erdos-479-phase9` (latest Erdős commit `6fdc6df`, plus OpenCode math-research stack; Phases 69–82 independently audited PASS).
+- **Latest Phase**: **Phase 84 (`NegSq Closure`)**; Phases 9-83 committed on branch `erdos-479-phase9` (latest Erdős commit `37f4165`, plus OpenCode math-research stack; Phases 69–83 independently audited PASS).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,910` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,912` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 84 Key Formalized Advances
+1. **Residual discharged**: `powThreeNegSq83_iff_false84` — never occurs at s₂=3 (descent ℚ(ζ_{4m})→ℚ(ζ_m) + (T-sq)).
+2. **Complete s₂=3**: `exists_pow_eight_rat_iff_powThreeArith84`, `finrank_KMN_eq_arithComplete_general_s2three`.
+3. Remaining: s₂≥4 criterion (Phase 85), counting estimate, averaged UB, abc. No unconditional claim.
 
 ## Phase 83 Key Formalized Advances
 1. **2^j criteria**: fourth powers classified (all s₂); sqfRat∈{±1} obstruction j≥2; recursion Pow_{j+1}(b²)↔Pow_j(±b).
