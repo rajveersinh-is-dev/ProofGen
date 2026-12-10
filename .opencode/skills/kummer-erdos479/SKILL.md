@@ -87,6 +87,7 @@ characterization (Phase 60), then PIT (Phase 44: deepest blocker —
 - Phase 99: π_K⟹split implication; HTAD scout blocked/minimal.
 - Phase 100: master reduction theorem (general even k).
 - Phase 101: master corollaries k=18,36,−6,30.
+- Phase 102: expanded batch k=12,14,22,26,−10,−14 (12 covered).
 
 ## Remaining (never claim closed)
 
@@ -95,7 +96,7 @@ characterization (Phase 60), then PIT (Phase 44: deepest blocker —
 2. ζ_K continuation / PIT (now: counting estimate); abc/ω₂/HT-AD/
    intermediate-UB routes stay conditional, always named.
 
-Numbers of record (Phase 101): build 8940 jobs, 2075 audited
+Numbers of record (Phase 102): build 8942 jobs, 2525 audited
 declarations. Empirical census: 746 hits to
 NMAX≥20M (87 k), 206 witnesses through Phase 52; adjoin
 continuations are single-step only at 8/94 stop points — iteration

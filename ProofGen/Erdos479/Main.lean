@@ -128,6 +128,7 @@ public import ProofGen.Erdos479.Phase98SplitUniform
 public import ProofGen.Erdos479.Phase99Implication
 public import ProofGen.Erdos479.Phase100MasterReduction
 public import ProofGen.Erdos479.Phase101MasterCorollaries
+public import ProofGen.Erdos479.Phase102MoreK2
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -955,6 +956,12 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     (`A_{...}_infinite_of_uniformSplit_abc_HTAD` each, finite
     HrAll/DeltaBasePosFour inputs discharged by Phase82 results).
     Master-form coverage now k∈{−6,6,10,18,30,36}.
+110. Phase 102 expanded batch (`Phase102MoreK2.lean`): master
+    corollaries for k=12, 14, 22, 26, −10, −14
+    (`A_{...}_infinite_of_uniformSplit_abc_HTAD`), HrAll via
+    valuation-1 witnesses (3,7,11,13,5,7), DeltaBasePosFour by
+    exact finite computation (values in file; Python-mirror
+    cross-checked vs Phases 76/82). Coverage now twelve values.
 -/
 
 
