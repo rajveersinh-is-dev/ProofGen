@@ -124,6 +124,7 @@ public import ProofGen.Erdos479.Phase93MoreHTAD
 public import ProofGen.Erdos479.Phase95SubfieldBridge
 public import ProofGen.Erdos479.Phase96Exceptions
 public import ProofGen.Erdos479.Phase97ExplicitConductor
+public import ProofGen.Erdos479.Phase98SplitUniform
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -921,6 +922,14 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `exceptionBoundHypFour'_proved` (unconditional) and
     `UBAveragedHypFour_of_uniformPrimeIdealUpperHypFour'`
     (only UniformPrimeIdealUpperHypFour remains on UB side).
+106. Phase 98 split-uniform correction (`Phase98SplitUniform.lean`):
+    `UniformPrimeIdealUpperHypFour` (π_K form) is wrong-shaped
+    (degree≥2 prime ideals swamp π_K(X)); corrected hypothesis
+    `UniformSplitPrimeUpperHypFour` bounds split primes directly
+    (≤ C·X/(ℓ²·log X) uniform ℓ≤√X log X). Assembly
+    `UBAveragedHypFour_of_uniformSplitPrimeUpperHypFour` (open
+    effective-Chebotarev-strength input) + capstone variants
+    `A_six/ten_infinite_of_uniformSplit_abc_HTAD`.
 -/
 
 

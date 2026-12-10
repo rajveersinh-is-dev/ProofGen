@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 97 (`Explicit Conductor`)**; Phases 9-96 committed on branch `erdos-479-phase9` (latest Erdős commit `b82fba3`, plus OpenCode math-research stack; Phases 69–96 independently audited PASS). Phases 91/94 scout-only.
+- **Latest Phase**: **Phase 98 (`Split-Uniform Correction`)**; Phases 9-97 committed on branch `erdos-479-phase9` (latest Erdős commit `340dcca`, plus OpenCode math-research stack; Phases 69–97 independently audited PASS). Phases 91/94 scout-only.
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,932` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,934` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 98 Key Formalized Advances
+1. **Shape correction**: `UniformSplitPrimeUpperHypFour` (split primes ≤ C·X/(ℓ²logX) uniform) replaces π_K-form (degree-swamped, documented heuristic).
+2. **Reassembly**: `UBAveragedHypFour_of_uniformSplitPrimeUpperHypFour` + capstone variants k=6,10.
+3. Remaining: uniform split bound itself (effective Chebotarev), abc, HTADFour. No unconditional claim.
 
 ## Phase 97 Key Formalized Advances
 1. **Explicit conductors**: discrConductorM4/Mk (discriminant denominators, prime control via f′(x) norm).

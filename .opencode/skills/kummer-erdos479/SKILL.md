@@ -83,6 +83,7 @@ characterization (Phase 60), then PIT (Phase 44: deepest blocker —
 - Phase 95: subfield bridge M4/Mk (`UBAveragedHypFour_of_uniform`).
 - Phase 96: discr-prime control; conductor residual named.
 - Phase 97: explicit conductors; exception bound proved (E′ form).
+- Phase 98: split-uniform correction (`UniformSplitPrimeUpperHypFour`).
 
 ## Remaining (never claim closed)
 
@@ -91,7 +92,7 @@ characterization (Phase 60), then PIT (Phase 44: deepest blocker —
 2. ζ_K continuation / PIT (now: counting estimate); abc/ω₂/HT-AD/
    intermediate-UB routes stay conditional, always named.
 
-Numbers of record (Phase 97): build 8932 jobs, 2060 audited
+Numbers of record (Phase 98): build 8934 jobs, 2063 audited
 declarations. Empirical census: 746 hits to
 NMAX≥20M (87 k), 206 witnesses through Phase 52; adjoin
 continuations are single-step only at 8/94 stop points — iteration

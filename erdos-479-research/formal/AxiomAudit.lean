@@ -2161,3 +2161,6 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.exceptionBoundHypFour'_proved
 #print axioms ProofGen.Erdos479.UBAveragedHypFour_of_uniformPrimeIdealUpperHypFour'
 #print axioms ProofGen.Erdos479.A_six_infinite_of_uniform_abc_HTAD'
+#print axioms ProofGen.Erdos479.UBAveragedHypFour_of_uniformSplitPrimeUpperHypFour
+#print axioms ProofGen.Erdos479.A_six_infinite_of_uniformSplit_abc_HTAD
+#print axioms ProofGen.Erdos479.A_ten_infinite_of_uniformSplit_abc_HTAD
