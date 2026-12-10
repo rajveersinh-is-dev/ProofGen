@@ -2,14 +2,14 @@
 
 ## Current verified state
 
-- Branch `erdos-479-phase9`; Phases 68–80 committed
-  (`bdf0b7b`/`c216f03`/`a466330`/`edda672`/`56266a2`/`5dff4fa`/`7151193`/`df8d469`/`1d93549`/`378f437`/`3ed6233`/`c726636`/`4054d2d`),
-  OpenCode stack (`5ba48ae`), Phases 69–80 audited PASS; Phase 81 on top.
-- Verified baseline (Phase 81): `lake build` exit 0, 8906 jobs;
-  axiom audit 1435 declarations, 0 non-standard;
+- Branch `erdos-479-phase9`; Phases 68–81 committed
+  (`bdf0b7b`/`c216f03`/`a466330`/`edda672`/`56266a2`/`5dff4fa`/`7151193`/`df8d469`/`1d93549`/`378f437`/`3ed6233`/`c726636`/`4054d2d`/`85bb718`),
+  OpenCode stack (`5ba48ae`), Phases 69–81 audited PASS; Phase 82 on top.
+- Verified baseline (Phase 82): `lake build` exit 0, 8908 jobs;
+  axiom audit 1817 declarations, 0 non-standard;
   `Statement.lean` 0-byte diff.
-- Conditional capstones: (A 6)/(A 10) under counting+avgUB+abc+err (Phase80).
-- Next: Phase 82 — HrAll-route capstone batch (k=18,36,−6,30).
+- Conditional capstones: k∈{−6,6,10,18,30,36} (Phases 76/80/82).
+- Next: Phase 83 — s₂≥3 arithmetic 2-part (2^j-power criteria in Fcyc).
 - Do NOT touch unrelated untracked files
   `ProofGen/Conjecture84Rad4Ecc4Part1.lean`,
   `ProofGen/Conjecture84Rad5Ecc6.lean`, or dirty phase21/28/29/36
@@ -50,6 +50,7 @@
   Phase 79: continuation from counting (`primeIdealTheoremHyp_of_idealCountingHyp`).
   Phase 80: averaged UB (`A_six/ten_infinite_of_idealCountingHyp_UBAvg_abc`).
   Phase 81: non-squarefree formula (`finrank_KMN_eq_general`, oddPart(m)·oddPart(n)).
+  Phase 82: HrAll batch capstones k=18,36,−6,30.
 
 ## Lean pitfalls (accumulated, likely to recur)
 

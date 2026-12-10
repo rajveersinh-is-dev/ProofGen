@@ -111,6 +111,7 @@ public import ProofGen.Erdos479.Phase78Nonvanishing
 public import ProofGen.Erdos479.Phase79Continuation
 public import ProofGen.Erdos479.Phase80AvgUB
 public import ProofGen.Erdos479.Phase81GeneralMN
+public import ProofGen.Erdos479.Phase82MoreK
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -802,6 +803,13 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     headline `finrank_KMN_eq_general` (finrank d₂ form) and
     `finrank_KMN_eq_d2arith_general` (arithmetic d₂ when
     `v₂(2l) ≤ 2`). `s₂ ≥ 3` 2-part remains named `sInf` predicates.
+93. Phase 82 HrAll capstone batch (`Phase82MoreK.lean`): generic
+    criterion `HrAll_of_val_mem` (odd prime divisor with
+    valuation 1 or 2 ⟹ HrAll); finite δ-base checks for
+    k=18, 36, −6, 30 (exact rationals, explorer cross-checked);
+    capstones `A_{18,36,-6,30}_infinite_of_idealCountingHyp_UBAvg_abc`
+    under counting + averaged UB + abc + error. Strictly
+    conditional; counting estimate/averaged UB/abc remain open.
 -/
 
 

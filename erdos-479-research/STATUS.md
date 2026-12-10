@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 81 (`Non-Squarefree Degree Formula`)**; Phases 9-80 committed on branch `erdos-479-phase9` (latest Erdős commit `4054d2d`, plus OpenCode math-research stack; Phases 69–80 independently audited PASS).
+- **Latest Phase**: **Phase 82 (`HrAll Capstone Batch`)**; Phases 9-81 committed on branch `erdos-479-phase9` (latest Erdős commit `85bb718`, plus OpenCode math-research stack; Phases 69–81 independently audited PASS).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,906` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,908` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 82 Key Formalized Advances
+1. **HrAll criterion**: `HrAll_of_val_mem` (odd prime divisor valuation 1|2 ⟹ HrAll).
+2. **Capstone batch**: k=18,36,−6,30 finite δ-bases (exact, explorer-cross-checked) ⟹ conditional (A k).Infinite ×4.
+3. Remaining: s₂≥3 arithmetic (Phase 83), counting estimate, averaged UB, abc. No unconditional claim.
 
 ## Phase 81 Key Formalized Advances
 1. **Odd part general**: `finrank_step_odd_prime_pow` = q^(v_q(m)+v_q(n)), no squarefree (prime-power descent G6PP/DescentPP).

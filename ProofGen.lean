@@ -140,6 +140,7 @@ import ProofGen.Erdos479.Phase78Nonvanishing
 import ProofGen.Erdos479.Phase79Continuation
 import ProofGen.Erdos479.Phase80AvgUB
 import ProofGen.Erdos479.Phase81GeneralMN
+import ProofGen.Erdos479.Phase82MoreK
 import ProofGen.Erdos479.Main
 
 /-!
