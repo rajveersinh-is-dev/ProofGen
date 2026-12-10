@@ -95,9 +95,17 @@ export default Plugin.define({
             1800000,
             context.signal,
           )
-          const declLines = out.split("\n").filter((l) => l.includes("depends on axioms"))
-          const standard = /\[propext, Classical\.choice, Quot\.sound\]/ 
-          const nonstandard = declLines.filter((l) => !standard.test(l))
+          const lists = [...out.matchAll(/depends on axioms: \[([^\]]*)\]/gs)].map((m) => m[1])
+          const allowed = new Set(["propext", "Classical.choice", "Quot.sound"])
+          const nonstandard = lists.filter((body) =>
+            body
+              .replace(/\s+/g, " ")
+              .split(",")
+              .map((t) => t.trim())
+              .filter(Boolean)
+              .some((t) => !allowed.has(t)),
+          )
+          const declLines = lists
           return {
             content:
               `axiom audit\nexit=${code}\ndeclarations=${declLines.length}\nnonstandard=${nonstandard.length}\n` +

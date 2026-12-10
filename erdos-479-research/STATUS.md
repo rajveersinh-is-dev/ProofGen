@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 71 (`Square Tests (T-sq)`)**; Phases 9-70 committed on branch `erdos-479-phase9` (latest Erdős commit `a466330`, plus OpenCode math-research stack; Phases 69–70 independently audited PASS).
+- **Latest Phase**: **Phase 72 (`Quartic Dep1 Test`)**; Phases 9-71 committed on branch `erdos-479-phase9` (latest Erdős commit `edda672`, plus OpenCode math-research stack; Phases 69–71 independently audited PASS).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,886` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,888` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 72 Key Formalized Advances
+1. **Dep₁ decided**: Galois obstruction (`false_of_pow_four_mem_cycloAdj_of_sqfInt_ne_pm_one`); `dep1_iff_dep1Arith_undecided`.
+2. **Single-valued d₂**: `finrank_KMN_eq_arith_dep1Arith_uncond` — degree formula fully arithmetic (squarefree, `hr`).
+3. Remaining: conditional infinitude under PIT (Phase 73 chain), PIT itself, non-squarefree steps. No infinitude; G1–G4 not achieved.
 
 ## Phase 71 Key Formalized Advances
 1. **(T-sq) unconditional**: `exists_sq_fcyc_iff_natAbs_quadDisc_sqfInt_dvd_uncond` (Gauss sums + discr formula + ramification; D4 by `ℚ(ζ_{4m})=ℚ(ζ_m)(i)` descent).

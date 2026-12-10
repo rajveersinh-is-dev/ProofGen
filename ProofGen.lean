@@ -130,6 +130,7 @@ import ProofGen.Erdos479.Phase68OddStep
 import ProofGen.Erdos479.Phase69OddProduct
 import ProofGen.Erdos479.Phase70TwoPart
 import ProofGen.Erdos479.Phase71SquareTests
+import ProofGen.Erdos479.Phase72Quartic
 import ProofGen.Erdos479.Main
 
 /-!

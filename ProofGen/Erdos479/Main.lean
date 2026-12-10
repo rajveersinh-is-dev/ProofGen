@@ -101,6 +101,7 @@ public import ProofGen.Erdos479.Phase68OddStep
 public import ProofGen.Erdos479.Phase69OddProduct
 public import ProofGen.Erdos479.Phase70TwoPart
 public import ProofGen.Erdos479.Phase71SquareTests
+public import ProofGen.Erdos479.Phase72Quartic
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -698,6 +699,13 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     arithmetic disc-divisibility tests. Sole residual: the
     quartic `Dep₁` test in the undecided regime (√√k ∈ Fcyc),
     named precisely in `undecided_regime_dep1`. PIT remains open.
+83. Phase 72 quartic `Dep₁` test (`Phase72Quartic.lean`): `Dep₁`
+    decided with no residual hypothesis. Galois argument:
+    for `sqfInt k ∉ {±1}`, `√√k ∉ ℚ(ζ_N)` (a quartic root whose
+    square is non-rational would force `ℚ(i,√d) ⊆ ℚ(y)` of equal
+    degree, impossible); `d=±1` cases reduce to (T-sq) tests.
+    Headline `finrank_KMN_eq_arith_dep1Arith_uncond`: single-valued
+    `d₂` in the undecided regime. PIT remains open.
 -/
 
 
