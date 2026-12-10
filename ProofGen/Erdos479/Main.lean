@@ -122,6 +122,7 @@ public import ProofGen.Erdos479.Phase90IdealCounting
 public import ProofGen.Erdos479.Phase92SignedCapstone
 public import ProofGen.Erdos479.Phase93MoreHTAD
 public import ProofGen.Erdos479.Phase95SubfieldBridge
+public import ProofGen.Erdos479.Phase96Exceptions
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -902,6 +903,15 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `UBAveragedHypFour_of_uniform`. Counting/degree/PIT chain
     complete; uniform prime-ideal bound + exceptions + abc +
     HTAD remain open.
+104. Phase 96 exceptions partial (`Phase96Exceptions.lean`):
+    discriminant prime divisors controlled
+    (`primeFactors_discr_M4_subset` ⊆ {2,ℓ}, Mk ⊆ {2,ℓ}∪pf(k),
+    via tower ramification + derivative-in-different);
+    E4/Ek decomposed accordingly. Residual named
+    `ConductorPrimeDivisorsBound` (Classical.choose conductor
+    spec is scale-invariant — prime control needs explicit
+    conductor re-choice, Phase 97). Uniform prime-ideal bound,
+    abc, HTAD remain open.
 -/
 
 
