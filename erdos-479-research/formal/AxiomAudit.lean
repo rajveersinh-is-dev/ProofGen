@@ -2164,3 +2164,8 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.UBAveragedHypFour_of_uniformSplitPrimeUpperHypFour
 #print axioms ProofGen.Erdos479.A_six_infinite_of_uniformSplit_abc_HTAD
 #print axioms ProofGen.Erdos479.A_ten_infinite_of_uniformSplit_abc_HTAD
+#print axioms ProofGen.Erdos479.card_splitPrimesLe_le_primeCounting
+#print axioms ProofGen.Erdos479.card_splitPrimesLe_le_of_primeIdealsLe
+#print axioms ProofGen.Erdos479.card_splitPrimesLe_le_of_le_primeCounting
+#print axioms ProofGen.Erdos479.uniformSplit_of_uniformPrimeIdealUpper
+#print axioms ProofGen.Erdos479.A_six_infinite_of_uniform_abc_HTAD

@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 98 (`Split-Uniform Correction`)**; Phases 9-97 committed on branch `erdos-479-phase9` (latest Erdős commit `340dcca`, plus OpenCode math-research stack; Phases 69–97 independently audited PASS). Phases 91/94 scout-only.
+- **Latest Phase**: **Phase 99 (`Implication + HTAD Scout`)**; Phases 9-98 committed on branch `erdos-479-phase9` (latest Erdős commit `a96e91e`, plus OpenCode math-research stack; Phases 69–98 independently audited PASS). Phases 91/94 scout-only.
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,934` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,936` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 99 Key Formalized Advances
+1. **Implication**: `uniformSplit_of_uniformPrimeIdealUpper` — π_K-form ⟹ split-form (good/bad ℓ levels; C' absorption).
+2. **HTAD scout**: blocked — HTADFour minimal (AvgCharHypFour-equiv), absolute form false, per-prime GRH insufficient (Parseval), no Mathlib Chebotarev/sieve/BV/explicit formula.
+3. Remaining: uniform split bound, abc, HTADFour. Phase 100: master reduction. No unconditional claim.
 
 ## Phase 98 Key Formalized Advances
 1. **Shape correction**: `UniformSplitPrimeUpperHypFour` (split primes ≤ C·X/(ℓ²logX) uniform) replaces π_K-form (degree-swamped, documented heuristic).

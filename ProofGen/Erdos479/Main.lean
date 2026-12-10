@@ -125,6 +125,7 @@ public import ProofGen.Erdos479.Phase95SubfieldBridge
 public import ProofGen.Erdos479.Phase96Exceptions
 public import ProofGen.Erdos479.Phase97ExplicitConductor
 public import ProofGen.Erdos479.Phase98SplitUniform
+public import ProofGen.Erdos479.Phase99Implication
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -930,6 +931,14 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `UBAveragedHypFour_of_uniformSplitPrimeUpperHypFour` (open
     effective-Chebotarev-strength input) + capstone variants
     `A_six/ten_infinite_of_uniformSplit_abc_HTAD`.
+107. Phase 99 implication (`Phase99Implication.lean`):
+    `uniformSplit_of_uniformPrimeIdealUpper` —
+    UniformPrimeIdealUpperHypFour k ⟹ UniformSplitPrimeUpperHypFour k
+    (good-level fiber counting + degree ≥ ℓ(ℓ−1); bad levels
+    ℓ≤|k| absorbed via π(X)≤2X/logX; hkpow for ℓ>|k| via
+    le_natAbs_of_pow_eq). Corollary capstone for k=6 from the
+    π_K hypothesis. Phase 99 HTAD scout: HTADFour is minimal
+    (no reduction; absolute err form heuristically false).
 -/
 
 
