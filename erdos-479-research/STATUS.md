@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 92 (`Signed Capstone`)**; Phases 9-90 committed on branch `erdos-479-phase9` (latest Erdős commit `1173f69`, plus OpenCode math-research stack; Phases 69–90 independently audited PASS). Phase 91 was scouting-only (no commit).
+- **Latest Phase**: **Phase 93 (`HTAD Batch`)**; Phases 9-92 committed on branch `erdos-479-phase9` (latest Erdős commit `498f9c3`, plus OpenCode math-research stack; Phases 69–92 independently audited PASS). Phase 91 was scouting-only.
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,924` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,926` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 93 Key Formalized Advances
+1. **Generic helper**: `A_infinite_of_UBAvg_abc_HTAD_of_sectorSplit` (SectorSplitHypFour ⟹ conditional infinitude).
+2. **Batch**: HTAD capstones k=18,36,−6,30 — coverage k∈{−6,6,10,18,30,36}, each under UBavg+abc+HTAD.
+3. Remaining: averaged UB (Phase 94 uniformity scout), abc, HTADFour. No unconditional claim.
 
 ## Phase 92 Key Formalized Advances
 1. **Signed rewiring**: `A_six/ten_infinite_of_UBAvg_abc_HTAD` — err-route replaced by HTADFour (err=o(main) heuristically false, Phase91 scout).

@@ -120,6 +120,7 @@ public import ProofGen.Erdos479.Phase88LatticeCount
 public import ProofGen.Erdos479.Phase89TubeBound
 public import ProofGen.Erdos479.Phase90IdealCounting
 public import ProofGen.Erdos479.Phase92SignedCapstone
+public import ProofGen.Erdos479.Phase93MoreHTAD
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -886,6 +887,11 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     Phase23 HTAD bridge (counting discharged Phase90).
     Obstruction lemma `sum_sector_errFour_ge_sqrt` (sector
     Parseval lower bound). Remaining hyps: UBavg, abc, HTAD.
+102. Phase 93 HTAD batch (`Phase93MoreHTAD.lean`): generic helper
+    `A_infinite_of_UBAvg_abc_HTAD_of_sectorSplit` + capstones for
+    k=18, 36, −6, 30 (`A_{...}_infinite_of_UBAvg_abc_HTAD`), each
+    under averaged UB + abc + HTADFour. HTAD coverage now
+    k∈{−6,6,10,18,30,36}. Remaining hyps open.
 -/
 
 

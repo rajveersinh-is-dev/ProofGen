@@ -149,6 +149,7 @@ import ProofGen.Erdos479.Phase88LatticeCount
 import ProofGen.Erdos479.Phase89TubeBound
 import ProofGen.Erdos479.Phase90IdealCounting
 import ProofGen.Erdos479.Phase92SignedCapstone
+import ProofGen.Erdos479.Phase93MoreHTAD
 import ProofGen.Erdos479.Main
 
 /-!
