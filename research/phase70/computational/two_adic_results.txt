@@ -1,0 +1,215 @@
+Phase 70 -- 2-adic check of Phase 43 section 3.4 transcription
+[HEURISTIC / necessary-condition sanity] overall; individual
+items are labelled VERIFIED FACT (recomputed, within bounds)
+or UNDECIDED BY SECTION 3.4 AS WRITTEN, as marked.  This script
+does NOT prove any degree formula and does NOT decide
+membership in Q(zeta_{2l}) beyond the transcribed 3.4 criteria
+(quadratic-subfield criterion + fourth-power tests (i)/(ii)),
+which are taken as named inputs from section 3.4, not proved here.
+
+BOUNDS
+  full census (fast): squarefree 1<=m,n<=200: 122 values, 14884 pairs; k in [-50,50]\{0}: 100 values; 1488400 (m,n,k) combos
+  direct validation + NC pass: m,n<=60 squarefree (1369 pairs) x 100 k = 136900 combos
+  Table 3.2 direct validation: k in [36, 18, 10, 6, -30], m,n<=200 squarefree
+  NOTE: Table 3.2 in section 3.4 is stated only for k in [36, 18, 10, 6, -30]; for other k the predictor below is the general
+  (i)/(ii)/D-rule transcription, NOT a table extrapolation.
+
+TRANSCRIPTION CROSS-CHECKS [VERIFIED FACT within bounds]
+  direct(3.4 (i)/(ii) enumeration) vs fast(parity simplification), m,n<=60, all 100 k: 136900 combos, mismatches = 0
+  D-rule vs direct (ii) disagreements (validation pass): 0
+  D1-step/bound anomalies in validation pass: 0
+
+  direct AND fast vs Table 3.2, k in [36, 18, 10, 6, -30], squarefree m,n<=200 (74420 combos): mismatches = 0
+  D-rule vs direct (ii) disagreements (table pass): 0
+
+FULL CENSUS (fast predictor; equals direct on validation range)
+  combos = 1488400
+  d2 possible-set distribution (whole census):
+    (1,)                       86623  
+    (2,)                      728951  
+    (4,)                      487222  
+    (8,)                      102446  
+    (1, 2)                     55031  UNDECIDED (set-valued)
+    (2, 4)                     28127  UNDECIDED (set-valued)
+  combos with >=1 undecided relation: 83158 (5.59% of census); of these, possible-set still singleton: 0
+  characterisation check [undecided iff s=2, vn=1, sqf(k) odd !=1,
+  |sqf(k)| | l0]: mismatches = 0
+  D1-step/bound anomalies (d2 | 2^(2s), step1 | 2^s, step2=d2/step1 | 2^s, for every possible d2): 0
+  step1 distribution by (s, step1): {(1, 1): 656100, (2, 1): 332100, (2, 2): 500200}
+
+  d2 distribution by (vm,vn) [singleton outcomes only; set-valued rows shown as tuples]:
+    (vm,vn)=(0, 0)  possible=(1,)  n=76779
+    (vm,vn)=(0, 0)  possible=(2,)  n=579321
+    (vm,vn)=(0, 1)  possible=(1,)  n=9844
+    (vm,vn)=(0, 1)  possible=(1, 2)  n=55031
+    (vm,vn)=(0, 1)  possible=(2,)  n=13403
+    (vm,vn)=(0, 1)  possible=(4,)  n=253822
+    (vm,vn)=(1, 0)  possible=(2,)  n=128834
+    (vm,vn)=(1, 0)  possible=(4,)  n=203266
+    (vm,vn)=(1, 1)  possible=(2,)  n=7393
+    (vm,vn)=(1, 1)  possible=(2, 4)  n=28127
+    (vm,vn)=(1, 1)  possible=(4,)  n=30134
+    (vm,vn)=(1, 1)  possible=(8,)  n=102446
+
+  first undecided examples (deterministic loop order):
+    m=1 n=2 k=-49 l=2 l0=1 sqf(k)=-1 possible_d2=(1, 2)
+    m=1 n=2 k=-36 l=2 l0=1 sqf(k)=-1 possible_d2=(1, 2)
+    m=1 n=2 k=-25 l=2 l0=1 sqf(k)=-1 possible_d2=(1, 2)
+    m=1 n=2 k=-16 l=2 l0=1 sqf(k)=-1 possible_d2=(1, 2)
+    m=1 n=2 k=-9 l=2 l0=1 sqf(k)=-1 possible_d2=(1, 2)
+    m=1 n=2 k=-4 l=2 l0=1 sqf(k)=-1 possible_d2=(1, 2)
+    m=1 n=2 k=-1 l=2 l0=1 sqf(k)=-1 possible_d2=(1, 2)
+    m=1 n=6 k=-49 l=6 l0=3 sqf(k)=-1 possible_d2=(1, 2)
+
+TEST-INPUT TABULATION (section 3.4 inputs)
+  v2(l) = s-1 for squarefree m,n (l squarefree); s = v2(2l).
+  pair counts by (s, vm, vn, v2(l/m), v2(l/n)) (14884 pairs; multiply by 100 for combos):
+    s=1 vm=0 vn=0 v2e1=0 v2e2=0  pairs=6561
+    s=2 vm=0 vn=1 v2e1=1 v2e2=0  pairs=3321
+    s=2 vm=1 vn=0 v2e1=0 v2e2=1  pairs=3321
+    s=2 vm=1 vn=1 v2e1=0 v2e2=0  pairs=1681
+
+  k inventory: k | v2(k) | |oddpart| mod4 | mod8 | sqf(k) | disc(sqf(k)) | category | undecided combos in census
+    k=-50 v2k=1 oddmod4=1 oddmod8=1 sqf= -2 disc=  -8 SQF_EVEN     undec=0
+    k=-49 v2k=0 oddmod4=1 oddmod8=1 sqf= -1 disc=  -4 SQF_ODD_NE1  undec=5002
+    k=-48 v2k=4 oddmod4=3 oddmod8=3 sqf= -3 disc=  -3 SQF_ODD_NE1  undec=2150
+    k=-47 v2k=0 oddmod4=3 oddmod8=7 sqf=-47 disc= -47 SQF_ODD_NE1  undec=242
+    k=-46 v2k=1 oddmod4=3 oddmod8=7 sqf=-46 disc=-184 SQF_EVEN     undec=0
+    k=-45 v2k=0 oddmod4=1 oddmod8=5 sqf= -5 disc= -20 SQF_ODD_NE1  undec=1568
+    k=-44 v2k=2 oddmod4=3 oddmod8=3 sqf=-11 disc= -11 SQF_ODD_NE1  undec=895
+    k=-43 v2k=0 oddmod4=3 oddmod8=3 sqf=-43 disc= -43 SQF_ODD_NE1  undec=242
+    k=-42 v2k=1 oddmod4=1 oddmod8=5 sqf=-42 disc=-168 SQF_EVEN     undec=0
+    k=-41 v2k=0 oddmod4=1 oddmod8=1 sqf=-41 disc=-164 SQF_ODD_NE1  undec=242
+    k=-40 v2k=3 oddmod4=1 oddmod8=5 sqf=-10 disc= -40 SQF_EVEN     undec=0
+    k=-39 v2k=0 oddmod4=3 oddmod8=7 sqf=-39 disc= -39 SQF_ODD_NE1  undec=386
+    k=-38 v2k=1 oddmod4=3 oddmod8=3 sqf=-38 disc=-152 SQF_EVEN     undec=0
+    k=-37 v2k=0 oddmod4=1 oddmod8=5 sqf=-37 disc=-148 SQF_ODD_NE1  undec=282
+    k=-36 v2k=2 oddmod4=1 oddmod8=1 sqf= -1 disc=  -4 SQF_ODD_NE1  undec=5002
+    k=-35 v2k=0 oddmod4=3 oddmod8=3 sqf=-35 disc= -35 SQF_ODD_NE1  undec=380
+    k=-34 v2k=1 oddmod4=1 oddmod8=1 sqf=-34 disc=-136 SQF_EVEN     undec=0
+    k=-33 v2k=0 oddmod4=1 oddmod8=1 sqf=-33 disc=-132 SQF_ODD_NE1  undec=395
+    k=-32 v2k=5 oddmod4=1 oddmod8=1 sqf= -2 disc=  -8 SQF_EVEN     undec=0
+    k=-31 v2k=0 oddmod4=3 oddmod8=7 sqf=-31 disc= -31 SQF_ODD_NE1  undec=439
+    k=-30 v2k=1 oddmod4=3 oddmod8=7 sqf=-30 disc=-120 SQF_EVEN     undec=0
+    k=-29 v2k=0 oddmod4=1 oddmod8=5 sqf=-29 disc=-116 SQF_ODD_NE1  undec=439
+    k=-28 v2k=2 oddmod4=3 oddmod8=7 sqf= -7 disc=  -7 SQF_ODD_NE1  undec=1114
+    k=-27 v2k=0 oddmod4=3 oddmod8=3 sqf= -3 disc=  -3 SQF_ODD_NE1  undec=2150
+    k=-26 v2k=1 oddmod4=1 oddmod8=5 sqf=-26 disc=-104 SQF_EVEN     undec=0
+    k=-25 v2k=0 oddmod4=1 oddmod8=1 sqf= -1 disc=  -4 SQF_ODD_NE1  undec=5002
+    k=-24 v2k=3 oddmod4=3 oddmod8=3 sqf= -6 disc= -24 SQF_EVEN     undec=0
+    k=-23 v2k=0 oddmod4=3 oddmod8=7 sqf=-23 disc= -23 SQF_ODD_NE1  undec=478
+    k=-22 v2k=1 oddmod4=3 oddmod8=3 sqf=-22 disc= -88 SQF_EVEN     undec=0
+    k=-21 v2k=0 oddmod4=1 oddmod8=5 sqf=-21 disc= -84 SQF_ODD_NE1  undec=449
+    k=-20 v2k=2 oddmod4=1 oddmod8=5 sqf= -5 disc= -20 SQF_ODD_NE1  undec=1568
+    k=-19 v2k=0 oddmod4=3 oddmod8=3 sqf=-19 disc= -19 SQF_ODD_NE1  undec=632
+    k=-18 v2k=1 oddmod4=1 oddmod8=1 sqf= -2 disc=  -8 SQF_EVEN     undec=0
+    k=-17 v2k=0 oddmod4=1 oddmod8=1 sqf=-17 disc= -68 SQF_ODD_NE1  undec=670
+    k=-16 v2k=4 oddmod4=1 oddmod8=1 sqf= -1 disc=  -4 SQF_ODD_NE1  undec=5002
+    k=-15 v2k=0 oddmod4=3 oddmod8=7 sqf=-15 disc= -15 SQF_ODD_NE1  undec=616
+    k=-14 v2k=1 oddmod4=3 oddmod8=7 sqf=-14 disc= -56 SQF_EVEN     undec=0
+    k=-13 v2k=0 oddmod4=1 oddmod8=5 sqf=-13 disc= -52 SQF_ODD_NE1  undec=858
+    k=-12 v2k=2 oddmod4=3 oddmod8=3 sqf= -3 disc=  -3 SQF_ODD_NE1  undec=2150
+    k=-11 v2k=0 oddmod4=3 oddmod8=3 sqf=-11 disc= -11 SQF_ODD_NE1  undec=895
+    k=-10 v2k=1 oddmod4=1 oddmod8=5 sqf=-10 disc= -40 SQF_EVEN     undec=0
+    k= -9 v2k=0 oddmod4=1 oddmod8=1 sqf= -1 disc=  -4 SQF_ODD_NE1  undec=5002
+    k= -8 v2k=3 oddmod4=1 oddmod8=1 sqf= -2 disc=  -8 SQF_EVEN     undec=0
+    k= -7 v2k=0 oddmod4=3 oddmod8=7 sqf= -7 disc=  -7 SQF_ODD_NE1  undec=1114
+    k= -6 v2k=1 oddmod4=3 oddmod8=3 sqf= -6 disc= -24 SQF_EVEN     undec=0
+    k= -5 v2k=0 oddmod4=1 oddmod8=5 sqf= -5 disc= -20 SQF_ODD_NE1  undec=1568
+    k= -4 v2k=2 oddmod4=1 oddmod8=1 sqf= -1 disc=  -4 SQF_ODD_NE1  undec=5002
+    k= -3 v2k=0 oddmod4=3 oddmod8=3 sqf= -3 disc=  -3 SQF_ODD_NE1  undec=2150
+    k= -2 v2k=1 oddmod4=1 oddmod8=1 sqf= -2 disc=  -8 SQF_EVEN     undec=0
+    k= -1 v2k=0 oddmod4=1 oddmod8=1 sqf= -1 disc=  -4 SQF_ODD_NE1  undec=5002
+    k=  1 v2k=0 oddmod4=1 oddmod8=1 sqf=  1 disc=   1 SQF1         undec=0
+    k=  2 v2k=1 oddmod4=1 oddmod8=1 sqf=  2 disc=   8 SQF_EVEN     undec=0
+    k=  3 v2k=0 oddmod4=3 oddmod8=3 sqf=  3 disc=  12 SQF_ODD_NE1  undec=2150
+    k=  4 v2k=2 oddmod4=1 oddmod8=1 sqf=  1 disc=   1 SQF1         undec=0
+    k=  5 v2k=0 oddmod4=1 oddmod8=5 sqf=  5 disc=   5 SQF_ODD_NE1  undec=1568
+    k=  6 v2k=1 oddmod4=3 oddmod8=3 sqf=  6 disc=  24 SQF_EVEN     undec=0
+    k=  7 v2k=0 oddmod4=3 oddmod8=7 sqf=  7 disc=  28 SQF_ODD_NE1  undec=1114
+    k=  8 v2k=3 oddmod4=1 oddmod8=1 sqf=  2 disc=   8 SQF_EVEN     undec=0
+    k=  9 v2k=0 oddmod4=1 oddmod8=1 sqf=  1 disc=   1 SQF1         undec=0
+    k= 10 v2k=1 oddmod4=1 oddmod8=5 sqf= 10 disc=  40 SQF_EVEN     undec=0
+    k= 11 v2k=0 oddmod4=3 oddmod8=3 sqf= 11 disc=  44 SQF_ODD_NE1  undec=895
+    k= 12 v2k=2 oddmod4=3 oddmod8=3 sqf=  3 disc=  12 SQF_ODD_NE1  undec=2150
+    k= 13 v2k=0 oddmod4=1 oddmod8=5 sqf= 13 disc=  13 SQF_ODD_NE1  undec=858
+    k= 14 v2k=1 oddmod4=3 oddmod8=7 sqf= 14 disc=  56 SQF_EVEN     undec=0
+    k= 15 v2k=0 oddmod4=3 oddmod8=7 sqf= 15 disc=  60 SQF_ODD_NE1  undec=616
+    k= 16 v2k=4 oddmod4=1 oddmod8=1 sqf=  1 disc=   1 SQF1         undec=0
+    k= 17 v2k=0 oddmod4=1 oddmod8=1 sqf= 17 disc=  17 SQF_ODD_NE1  undec=670
+    k= 18 v2k=1 oddmod4=1 oddmod8=1 sqf=  2 disc=   8 SQF_EVEN     undec=0
+    k= 19 v2k=0 oddmod4=3 oddmod8=3 sqf= 19 disc=  76 SQF_ODD_NE1  undec=632
+    k= 20 v2k=2 oddmod4=1 oddmod8=5 sqf=  5 disc=   5 SQF_ODD_NE1  undec=1568
+    k= 21 v2k=0 oddmod4=1 oddmod8=5 sqf= 21 disc=  21 SQF_ODD_NE1  undec=449
+    k= 22 v2k=1 oddmod4=3 oddmod8=3 sqf= 22 disc=  88 SQF_EVEN     undec=0
+    k= 23 v2k=0 oddmod4=3 oddmod8=7 sqf= 23 disc=  92 SQF_ODD_NE1  undec=478
+    k= 24 v2k=3 oddmod4=3 oddmod8=3 sqf=  6 disc=  24 SQF_EVEN     undec=0
+    k= 25 v2k=0 oddmod4=1 oddmod8=1 sqf=  1 disc=   1 SQF1         undec=0
+    k= 26 v2k=1 oddmod4=1 oddmod8=5 sqf= 26 disc= 104 SQF_EVEN     undec=0
+    k= 27 v2k=0 oddmod4=3 oddmod8=3 sqf=  3 disc=  12 SQF_ODD_NE1  undec=2150
+    k= 28 v2k=2 oddmod4=3 oddmod8=7 sqf=  7 disc=  28 SQF_ODD_NE1  undec=1114
+    k= 29 v2k=0 oddmod4=1 oddmod8=5 sqf= 29 disc=  29 SQF_ODD_NE1  undec=439
+    k= 30 v2k=1 oddmod4=3 oddmod8=7 sqf= 30 disc= 120 SQF_EVEN     undec=0
+    k= 31 v2k=0 oddmod4=3 oddmod8=7 sqf= 31 disc= 124 SQF_ODD_NE1  undec=439
+    k= 32 v2k=5 oddmod4=1 oddmod8=1 sqf=  2 disc=   8 SQF_EVEN     undec=0
+    k= 33 v2k=0 oddmod4=1 oddmod8=1 sqf= 33 disc=  33 SQF_ODD_NE1  undec=395
+    k= 34 v2k=1 oddmod4=1 oddmod8=1 sqf= 34 disc= 136 SQF_EVEN     undec=0
+    k= 35 v2k=0 oddmod4=3 oddmod8=3 sqf= 35 disc= 140 SQF_ODD_NE1  undec=380
+    k= 36 v2k=2 oddmod4=1 oddmod8=1 sqf=  1 disc=   1 SQF1         undec=0
+    k= 37 v2k=0 oddmod4=1 oddmod8=5 sqf= 37 disc=  37 SQF_ODD_NE1  undec=282
+    k= 38 v2k=1 oddmod4=3 oddmod8=3 sqf= 38 disc= 152 SQF_EVEN     undec=0
+    k= 39 v2k=0 oddmod4=3 oddmod8=7 sqf= 39 disc= 156 SQF_ODD_NE1  undec=386
+    k= 40 v2k=3 oddmod4=1 oddmod8=5 sqf= 10 disc=  40 SQF_EVEN     undec=0
+    k= 41 v2k=0 oddmod4=1 oddmod8=1 sqf= 41 disc=  41 SQF_ODD_NE1  undec=242
+    k= 42 v2k=1 oddmod4=1 oddmod8=5 sqf= 42 disc= 168 SQF_EVEN     undec=0
+    k= 43 v2k=0 oddmod4=3 oddmod8=3 sqf= 43 disc= 172 SQF_ODD_NE1  undec=242
+    k= 44 v2k=2 oddmod4=3 oddmod8=3 sqf= 11 disc=  44 SQF_ODD_NE1  undec=895
+    k= 45 v2k=0 oddmod4=1 oddmod8=5 sqf=  5 disc=   5 SQF_ODD_NE1  undec=1568
+    k= 46 v2k=1 oddmod4=3 oddmod8=7 sqf= 46 disc= 184 SQF_EVEN     undec=0
+    k= 47 v2k=0 oddmod4=3 oddmod8=7 sqf= 47 disc= 188 SQF_ODD_NE1  undec=242
+    k= 48 v2k=4 oddmod4=3 oddmod8=3 sqf=  3 disc=  12 SQF_ODD_NE1  undec=2150
+    k= 49 v2k=0 oddmod4=1 oddmod8=1 sqf=  1 disc=   1 SQF1         undec=0
+    k= 50 v2k=1 oddmod4=1 oddmod8=1 sqf=  2 disc=   8 SQF_EVEN     undec=0
+
+NECESSARY CONDITIONS [VERIFIED FACT that no violation occurs in
+the stated ranges; the conditions themselves are necessary,
+not sufficient -- membership in F is not decided by them]
+  validation pass (direct, m,n<=60, all k):
+    NC1 (norm square) checked=468055 fail=0 (phi(N) odd cases: 7; NC1 is vacuous on exponents whenever phi(N) even)
+    NC2 (norm 4th power) checked=183564 fail=0
+    NC3 (local mod8) eligible(odd a)=159432 active(d_lambda odd)=136 fail=0
+    NC4 (local mod16/val) checked=183564 odd-active=106666 fail=0
+  table pass (direct, five k, m,n<=200):
+    NC1 (norm square) checked=259449 fail=0 (phi(N) odd cases: 1; NC1 is vacuous on exponents whenever phi(N) even)
+    NC2 (norm 4th power) checked=106787 fail=0
+    NC3 (local mod8) eligible(odd a)=41615 active(d_lambda odd)=0 fail=0
+    NC4 (local mod16/val) checked=106787 odd-active=41615 fail=0
+  NC/D-rule failure examples recorded: 0
+
+ANOMALIES
+  total anomaly count (all categories above): 0
+  NONE.  In particular: predicted d2 always divides 2^(2s),
+  step1 always divides 2^s, step2 = d2/step1 always divides
+  2^s (for every element of every possible-set), and the
+  transcription reproduces Table 3.2 exactly for its five k.
+  SEPARATE FROM ANOMALIES: 'undecided' combos above are not
+  transcription errors; they are cases section 3.4 as written
+  does not decide (see header).  Phase 70 G7-G8 must supply
+  the missing quartic test for sqf(k) odd != 1 with |sqf(k)| | l0
+  (and vn=1, s=2) before a single-valued d2 exists there.
+
+WHAT THIS DOES / DOES NOT SHOW
+  DOES: validates the transcription (direct (i)/(ii) enumeration
+  == parity simplification on m,n<=60 all k; == Table 3.2 for the
+  five k to m,n<=200; D-rule == (ii) everywhere tested); tabulates
+  section 3.4 test inputs and predicted d2 over the full census;
+  confirms Phase 69 bound structure (2^(2s), steps | 2^s) for
+  every prediction (including every member of undecided
+  possible-sets); confirms Q-side necessary conditions NC1-NC4
+  in the stated ranges (mostly vacuous parts counted honestly).
+  DOES NOT: prove d2 values (section 3.4 criteria are inputs,
+  not proved here); decide the undecided cases; say anything
+  about k outside |k|<=50, non-squarefree m,n, or True degrees
+  where the possible-set has >1 element.
+
+REPRODUCE: python research/phase70/computational/two_adic_check.py

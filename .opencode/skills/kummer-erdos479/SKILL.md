@@ -38,15 +38,20 @@ characterization (Phase 60), then PIT (Phase 44: deepest blocker —
 - Phase 69: odd product assembly (`finrank_fcyc_KMN_eq_d2_mul_odd_prod`):
   `[K_{m,n}:Fcyc] = d₂ · oddPart(l) · oddPart(gcd)` under `hr`;
   `d₂ ∣ 2^(2s)`; Bézout gcd lemma; generalized `finrank_adjoin_radical_dvd`.
+- Phase 70: two-part closed form (`finrank_KMN_eq_twoPart_closed`):
+  `[K_{m,n}:ℚ] = φ(2l)·l_odd·gcd_odd·d₂closed`; s=1 unconditional;
+  descent at 2 (`exists_pow_four_eq_of_mem_adjoin_sq`); undecided
+  regime keeps named `Dep₁` predicate.
 
 ## Remaining (never claim closed)
 
-1. G7–G8: 2-part closed form for `d₂` (`s₂ ∈ {1,2}`; Phase 70).
+1. (T-sq)/D4: arithmetic evaluation of Fcyc square tests
+   (`|disc(sqf(a))| ∣ 2l`) + `Dep₁` quartic test (Phase 71).
 3. Closed form `[K_{m,n}:ℚ] = φ(2l)·l_odd·gcd_odd·d₂`.
 4. ζ_K continuation / PIT; abc/ω₂/HT-AD/intermediate-UB routes
    stay conditional hypotheses, always named as such.
 
-Numbers of record (Phase 69): build 8858 jobs, 988 audited
+Numbers of record (Phase 70): build 8860 jobs, 1004 audited
 declarations. Empirical census: 746 hits to
 NMAX≥20M (87 k), 206 witnesses through Phase 52; adjoin
 continuations are single-step only at 8/94 stop points — iteration

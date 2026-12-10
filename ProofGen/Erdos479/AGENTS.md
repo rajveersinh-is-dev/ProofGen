@@ -2,14 +2,14 @@
 
 ## Current verified state
 
-- Branch `erdos-479-phase9`; Phase 68 committed (`bdf0b7b`),
-  OpenCode math-research stack committed (`5ba48ae`), Phase 69
-  odd product assembly committed on top (see git log).
-- Verified baseline (Phase 69): `lake build` exit 0, 8858 jobs;
-  axiom audit 988 declarations, 0 non-standard;
+- Branch `erdos-479-phase9`; Phases 68 (`bdf0b7b`) and 69
+  (`c216f03`) committed, OpenCode math-research stack (`5ba48ae`),
+  Phase 69 independently audited PASS; Phase 70 on top (git log).
+- Verified baseline (Phase 70): `lake build` exit 0, 8860 jobs;
+  axiom audit 1004 declarations, 0 non-standard;
   `Statement.lean` 0-byte diff.
-- Next: Phase 70 G7–G8 — 2-part closed form for `d₂` in
-  `[K_{m,n}:Fcyc] = d₂ · oddPart(l) · oddPart(gcd)`.
+- Next: Phase 71 (T-sq)/D4 — arithmetic evaluation of Fcyc
+  square tests (`|disc(sqf(a))| ∣ 2l`) + `Dep₁` quartic test.
 - Do NOT touch unrelated untracked files
   `ProofGen/Conjecture84Rad4Ecc4Part1.lean`,
   `ProofGen/Conjecture84Rad5Ecc6.lean`, or dirty phase21/28/29/36
@@ -36,6 +36,8 @@
   per-odd-prime step degree `q^(1+[q∣gcd])`. Phase 69: odd product
   assembly `finrank_fcyc_KMN_eq_d2_mul_odd_prod` (d₂∣2^(2s), odd
   product = oddPart(l)·oddPart(gcd), under hypothesis `hr`).
+  Phase 70: two-part closed form `finrank_KMN_eq_twoPart_closed`
+  (`Dep₁` named predicate in undecided regime; (T-sq)/D4 open).
 
 ## Lean pitfalls (accumulated, likely to recur)
 

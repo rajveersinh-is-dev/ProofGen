@@ -99,6 +99,7 @@ public import ProofGen.Erdos479.Phase66OddEval
 public import ProofGen.Erdos479.Phase67OddProduct
 public import ProofGen.Erdos479.Phase68OddStep
 public import ProofGen.Erdos479.Phase69OddProduct
+public import ProofGen.Erdos479.Phase70TwoPart
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -674,6 +675,17 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `[K_{m,n}:Fcyc] = d₂ · ∏_{odd q∣l} q^(1+[q∣gcd(m,n)])`
     with `d₂` the `2`-step finrank (no closed form claimed).
     2-part closed form (G7–G8), degree closed form, PIT remain open.
+81. Phase 70 two-part closed form (`Phase70TwoPart.lean`): prime-2
+    pairing `finrank_adjoin_pair_sq`, new descent
+    `exists_pow_four_eq_of_mem_adjoin_sq`, pair-four assembly
+    `finrank_adjoin_pair_four`, unconditional `s=1` value
+    (`d₂ = if Pow2(k in Fcyc) then 1 else 2`), `s=2` product
+    formula, headline `finrank_KMN_eq_twoPart_closed`:
+    `[K_{m,n}:ℚ] = φ(2l)·l_odd·gcd_odd·d₂closed` under `hr`.
+    In the undecided census regime `Dep₁` stays a named
+    predicate (missing quartic test); arithmetic evaluation of
+    the `Fcyc` square tests is the named (T-sq)/D4 input.
+    PIT, (T-sq)/D4 evaluation remain open.
 -/
 
 

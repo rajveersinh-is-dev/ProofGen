@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 69 (`Odd Product Assembly`)**; Phases 9-68 committed on branch `erdos-479-phase9` (latest Erdős commit `bdf0b7b`, plus OpenCode math-research stack commit).
+- **Latest Phase**: **Phase 70 (`Two-Part Closed Form`)**; Phases 9-69 committed on branch `erdos-479-phase9` (latest Erdős commit `c216f03`, plus OpenCode math-research stack; Phase 69 independently audited PASS).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,858` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,860` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 70 Key Formalized Advances
+1. **Closed form**: `finrank_KMN_eq_twoPart_closed` — `[K_{m,n}:ℚ] = φ(2l)·l_odd·gcd_odd·d₂closed` (squarefree, `hr`); `s=1` unconditional.
+2. **Descent at 2**: `exists_pow_four_eq_of_mem_adjoin_sq` (eigenvalue descent), `finrank_adjoin_pair_sq`, `finrank_adjoin_pair_four`.
+3. Remaining: (T-sq)/D4 arithmetic evaluation of Fcyc square tests + `Dep₁` quartic test (Phase 71); PIT. No infinitude; G1–G4 not achieved.
 
 ## Phase 69 Key Formalized Advances
 1. **Odd assembly**: `finrank_fcyc_KMN_eq_d2_mul_odd_prod` — `[K_{m,n}:Fcyc] = d₂ · ∏_{odd q∣l} q^(1+[q∣gcd])` (squarefree, hypothesis `hr`).
