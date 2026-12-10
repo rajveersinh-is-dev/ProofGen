@@ -2,14 +2,15 @@
 
 ## Current verified state
 
-- Branch `erdos-479-phase9`; Phases 68–107 committed
-  (`bdf0b7b`/`c216f03`/`a466330`/`edda672`/`56266a2`/`5dff4fa`/`7151193`/`df8d469`/`1d93549`/`378f437`/`3ed6233`/`c726636`/`4054d2d`/`85bb718`/`6fdc6df`/`37f4165`/`1c4f998`/`8e48814`/`cf80427`/`ccdf4eb`/`3461f5c`/`1173f69`/`498f9c3`/`57cfebc`/`8e8e3c6`/`b82fba3`/`340dcca`/`a96e91e`/`3e9b8ab`/`930ee2e`/`31440b7`/`341ec53`/`8c3411f`/`54bbd96`/`98692d4`/`6194505`/`201a884`),
-  OpenCode stack (`5ba48ae`), Phases 69–107 audited PASS; Phase 108 on top (91/94 scout-only).
-- Verified baseline (Phase 108): `lake build` exit 0, 8954 jobs;
-  axiom audit 6475 declarations, 0 non-standard;
+- Branch `erdos-479-phase9`; Phases 68–108 committed
+  (`bdf0b7b`/`c216f03`/`a466330`/`edda672`/`56266a2`/`5dff4fa`/`7151193`/`df8d469`/`1d93549`/`378f437`/`3ed6233`/`c726636`/`4054d2d`/`85bb718`/`6fdc6df`/`37f4165`/`1c4f998`/`8e48814`/`cf80427`/`ccdf4eb`/`3461f5c`/`1173f69`/`498f9c3`/`57cfebc`/`8e8e3c6`/`b82fba3`/`340dcca`/`a96e91e`/`3e9b8ab`/`930ee2e`/`31440b7`/`341ec53`/`8c3411f`/`54bbd96`/`98692d4`/`6194505`/`201a884`/`2d7cf2e`),
+  OpenCode stack (`5ba48ae`), Phases 69–108 audited PASS; Phase 109 on top (91/94 scout-only).
+- Verified baseline (Phase 109): `lake build` exit 0, 8956 jobs;
+  axiom audit 7148 declarations, 0 non-standard;
   `Statement.lean` 0-byte diff.
-- Master coverage: forty-eight k values (Phases 100-108).
-- Next: Phase 109 — batch k=102,104,106,108,110,−34.
+- Master coverage: fifty-three k values (Phases 100-109). HrAll
+  false when odd part is p^e (e≥3) — k=108 excluded.
+- Next: Phase 110 — batch k=112,114,116,118,120,−38.
 - Do NOT touch unrelated untracked files
   `ProofGen/Conjecture84Rad4Ecc4Part1.lean`,
   `ProofGen/Conjecture84Rad5Ecc6.lean`, or dirty phase21/28/29/36
@@ -74,6 +75,7 @@
   Phase 106: batch k=62,66,68,70,74,76.
   Phase 107: batch k=78,82,84,88,90,−26.
   Phase 108: batch k=92,94,96,98,100,−30.
+  Phase 109: batch k=102,104,106,110,−34 (108 HrAll false, excluded).
 
 ## Lean pitfalls (accumulated, likely to recur)
 
