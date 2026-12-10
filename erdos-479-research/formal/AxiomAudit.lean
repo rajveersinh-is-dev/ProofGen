@@ -2065,3 +2065,15 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.Phase89.volume_normAtAllPlaces_image_frontier_add_closedBall_le
 #print axioms ProofGen.Erdos479.Phase89.normLeOneFrontierTubeHyp_of_isBounded
 #print axioms ProofGen.Erdos479.Phase89.normLeOne_frontier_tube_bound
+#print axioms ProofGen.Erdos479.rpow_inv_natCast_pow
+#print axioms ProofGen.Erdos479.card_mk_eq_card_principal_dvd
+#print axioms ProofGen.Erdos479.natCard_eq_sum_fiber
+#print axioms ProofGen.Erdos479.idealSummatory_eq_sum_class
+#print axioms ProofGen.Erdos479.volumeReal_normLeOne_pos
+#print axioms ProofGen.Erdos479.classCoeff_pos
+#print axioms ProofGen.Erdos479.card_idealSet_le_eq_ncard_smul_inter
+#print axioms ProofGen.Erdos479.class_abs_sub_le
+#print axioms ProofGen.Erdos479.idealCountingHyp_proved
+#print axioms ProofGen.Erdos479.idealCountingHyp_KMN
+#print axioms ProofGen.Erdos479.A_six_infinite_of_UBAvg_abc
+#print axioms ProofGen.Erdos479.A_ten_infinite_of_UBAvg_abc

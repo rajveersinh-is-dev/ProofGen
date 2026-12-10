@@ -2,14 +2,14 @@
 
 ## Current verified state
 
-- Branch `erdos-479-phase9`; Phases 68–88 committed
-  (`bdf0b7b`/`c216f03`/`a466330`/`edda672`/`56266a2`/`5dff4fa`/`7151193`/`df8d469`/`1d93549`/`378f437`/`3ed6233`/`c726636`/`4054d2d`/`85bb718`/`6fdc6df`/`37f4165`/`1c4f998`/`8e48814`/`cf80427`/`ccdf4eb`),
-  OpenCode stack (`5ba48ae`), Phases 69–88 audited PASS; Phase 89 on top.
-- Verified baseline (Phase 89): `lake build` exit 0, 8920 jobs;
-  axiom audit 1964 declarations, 0 non-standard;
+- Branch `erdos-479-phase9`; Phases 68–89 committed
+  (`bdf0b7b`/`c216f03`/`a466330`/`edda672`/`56266a2`/`5dff4fa`/`7151193`/`df8d469`/`1d93549`/`378f437`/`3ed6233`/`c726636`/`4054d2d`/`85bb718`/`6fdc6df`/`37f4165`/`1c4f998`/`8e48814`/`cf80427`/`ccdf4eb`/`3461f5c`),
+  OpenCode stack (`5ba48ae`), Phases 69–89 audited PASS; Phase 90 on top.
+- Verified baseline (Phase 90): `lake build` exit 0, 8922 jobs;
+  axiom audit 1976 declarations, 0 non-standard;
   `Statement.lean` 0-byte diff.
-- Degree formula COMPLETE; sandwich (88) + tube bound (89) proved.
-- Next: Phase 90 — IdealCountingHyp assembly (Asymptotics skeleton).
+- Degree formula COMPLETE; IdealCountingHyp PROVED ∀K (Phase90).
+- Next: Phase 91 — err IsLittleO derivability scout.
 - Do NOT touch unrelated untracked files
   `ProofGen/Conjecture84Rad4Ecc4Part1.lean`,
   `ProofGen/Conjecture84Rad5Ecc6.lean`, or dirty phase21/28/29/36
@@ -57,6 +57,7 @@
   Phase 86: residuals closed (`finrank_KMN_eq_arithComplete_final`).
   Phase 88: Davenport sandwich (`Phase88.zlat_abs_ncard_mul_covolume_sub_le`).
   Phase 89: tube bound (`Phase89.normLeOne_frontier_tube_bound`).
+  Phase 90: counting proved (`idealCountingHyp_proved`, all K).
 
 ## Lean pitfalls (accumulated, likely to recur)
 

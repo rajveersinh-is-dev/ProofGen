@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 89 (`Frontier Tube Bound`)**; Phases 9-88 committed on branch `erdos-479-phase9` (latest Erdős commit `ccdf4eb`, plus OpenCode math-research stack; Phases 69–88 independently audited PASS).
+- **Latest Phase**: **Phase 90 (`Ideal Counting Assembled`)**; Phases 9-89 committed on branch `erdos-479-phase9` (latest Erdős commit `3461f5c`, plus OpenCode math-research stack; Phases 69–89 independently audited PASS).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,920` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,922` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 90 Key Formalized Advances
+1. **Counting proved**: `idealCountingHyp_proved` — IdealCountingHyp K (1−1/finrank) ∀K (sandwich+tube along Asymptotics skeleton).
+2. **Capstones discharged**: `A_six/ten_infinite_of_UBAvg_abc` (counting hyp removed; UBavg+abc+err remain).
+3. Remaining: averaged UB, abc, err IsLittleO (Phase 91 scout: err derivability). No unconditional claim.
 
 ## Phase 89 Key Formalized Advances
 1. **Tube bound**: `normLeOne_frontier_tube_bound` — vol(frontier(t•normLeOne)+B) ≤ C·t^{d−1} (∀ bounded B; scaling + radial coneParam + grid tubes).

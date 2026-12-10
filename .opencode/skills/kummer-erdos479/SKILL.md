@@ -77,15 +77,15 @@ characterization (Phase 60), then PIT (Phase 44: deepest blocker —
   — degree formula DONE (all m,n, no residuals).
 - Phase 88: Davenport sandwich (`Phase88.zlat_abs_ncard_mul_covolume_sub_le`).
 - Phase 89: normLeOne tube bound (`Phase89.normLeOne_frontier_tube_bound`).
+- Phase 90: IdealCountingHyp proved ∀K (`idealCountingHyp_proved`).
 
 ## Remaining (never claim closed)
 
-1. IdealCountingHyp(θ<1) assembly (Phase 90); averaged UB;
-   abc/error hyps; general k beyond six.
+1. Averaged UB; abc/error hyps; general k beyond six.
 2. ζ_K continuation / PIT (now: counting estimate); abc/ω₂/HT-AD/
    intermediate-UB routes stay conditional, always named.
 
-Numbers of record (Phase 89): build 8920 jobs, 1964 audited
+Numbers of record (Phase 90): build 8922 jobs, 1976 audited
 declarations. Empirical census: 746 hits to
 NMAX≥20M (87 k), 206 witnesses through Phase 52; adjoin
 continuations are single-step only at 8/94 stop points — iteration

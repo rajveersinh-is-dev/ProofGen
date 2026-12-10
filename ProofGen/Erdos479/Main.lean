@@ -118,6 +118,7 @@ public import ProofGen.Erdos479.Phase85TwoPartAll
 public import ProofGen.Erdos479.Phase86LevelResiduals
 public import ProofGen.Erdos479.Phase88LatticeCount
 public import ProofGen.Erdos479.Phase89TubeBound
+public import ProofGen.Erdos479.Phase90IdealCounting
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -869,6 +870,13 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     headline `normLeOne_frontier_tube_bound`: ∃C≥0 ∀t≥1,
     vol(frontier(t•normLeOne)+B) ≤ C·t^{d−1} for bounded B.
     Assembly into IdealCountingHyp is Phase 90.
+100. Phase 90 ideal counting assembled (`Phase90IdealCounting.lean`):
+    `idealCountingHyp_proved`: `IdealCountingHyp K (1 − (finrank ℚ K)⁻¹)`
+    for EVERY number field K (mixedSpace-direct route: class
+    reduction + Phase88 sandwich + Phase89 tube, κ>0 termwise);
+    KMN corollary `idealCountingHyp_KMN` in Phase80 binder form;
+    capstones `A_six/ten_infinite_of_UBAvg_abc` with counting
+    discharged — remaining hyps: averaged UB, abc, error.
 -/
 
 
