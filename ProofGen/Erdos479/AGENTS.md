@@ -2,14 +2,14 @@
 
 ## Current verified state
 
-- Branch `erdos-479-phase9`; Phases 68–83 committed
-  (`bdf0b7b`/`c216f03`/`a466330`/`edda672`/`56266a2`/`5dff4fa`/`7151193`/`df8d469`/`1d93549`/`378f437`/`3ed6233`/`c726636`/`4054d2d`/`85bb718`/`6fdc6df`/`37f4165`),
-  OpenCode stack (`5ba48ae`), Phases 69–83 audited PASS; Phase 84 on top.
-- Verified baseline (Phase 84): `lake build` exit 0, 8912 jobs;
-  axiom audit 1884 declarations, 0 non-standard;
+- Branch `erdos-479-phase9`; Phases 68–84 committed
+  (`bdf0b7b`/`c216f03`/`a466330`/`edda672`/`56266a2`/`5dff4fa`/`7151193`/`df8d469`/`1d93549`/`378f437`/`3ed6233`/`c726636`/`4054d2d`/`85bb718`/`6fdc6df`/`37f4165`/`1c4f998`),
+  OpenCode stack (`5ba48ae`), Phases 69–84 audited PASS; Phase 85 on top.
+- Verified baseline (Phase 85): `lake build` exit 0, 8914 jobs;
+  axiom audit 1903 declarations, 0 non-standard;
   `Statement.lean` 0-byte diff.
-- Conditional capstones: k∈{−6,6,10,18,30,36}; degree arithmetic complete through s₂=3.
-- Next: Phase 85 — general-j criterion (s₂≥4 arithmetic completion).
+- Conditional capstones: k∈{−6,6,10,18,30,36}.
+- Next: Phase 86 — level≥3 d=−1 residuals (prim-root maximality + |sqf|=2).
 - Do NOT touch unrelated untracked files
   `ProofGen/Conjecture84Rad4Ecc4Part1.lean`,
   `ProofGen/Conjecture84Rad5Ecc6.lean`, or dirty phase21/28/29/36
@@ -53,6 +53,7 @@
   Phase 82: HrAll batch capstones k=18,36,−6,30.
   Phase 83: s₂=3 arithmetic (`finrank_KMN_eq_arithComplete_general`).
   Phase 84: neg-sq closure (`finrank_KMN_eq_arithComplete_general_s2three`).
+  Phase 85: general-j criterion (`finrank_KMN_eq_arithComplete_all`).
 
 ## Lean pitfalls (accumulated, likely to recur)
 

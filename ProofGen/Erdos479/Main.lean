@@ -114,6 +114,7 @@ public import ProofGen.Erdos479.Phase81GeneralMN
 public import ProofGen.Erdos479.Phase82MoreK
 public import ProofGen.Erdos479.Phase83TwoPartGeneral
 public import ProofGen.Erdos479.Phase84NegSq
+public import ProofGen.Erdos479.Phase85TwoPartAll
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -829,6 +830,16 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     s₂=3 criterion `exists_pow_eight_rat_iff_powThreeArith84`;
     headline `finrank_KMN_eq_arithComplete_general_s2three`.
     s₂≥4 sInf form remains. Counting/UB/abc open.
+96. Phase 85 general-j criterion (`Phase85TwoPartAll.lean`):
+    `exists_pow_two_pow_rat_iff_powTwoArith85` — 2^j-th powers
+    in Fcyc for all j, recursive arithmetic predicate
+    (d=1 branch complete all j; d=−1 branch: level 2 complete,
+    level 3 complete modulo named residual
+    `powNegResidual85₃` (|sqfRat s|=2 ∧ 16∣2l ∧ ∃x,x⁸=−s²),
+    levels ≥4 sufficiency + named residual). Headline
+    `finrank_KMN_eq_arithComplete_all` (all m,n, uniform
+    `d2arithAll`); regressions to Phase73/84 at s₂≤3 through
+    s₂=3 fully arithmetic. Counting/UB/abc remain open.
 -/
 
 
