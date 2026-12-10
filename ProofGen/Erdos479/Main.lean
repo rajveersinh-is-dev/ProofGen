@@ -110,6 +110,7 @@ public import ProofGen.Erdos479.Phase77WienerIkehara
 public import ProofGen.Erdos479.Phase78Nonvanishing
 public import ProofGen.Erdos479.Phase79Continuation
 public import ProofGen.Erdos479.Phase80AvgUB
+public import ProofGen.Erdos479.Phase81GeneralMN
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -792,6 +793,15 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     under (per-field ∃θ<1 IdealCountingHyp) + averaged UB + abc +
     err — strictly weaker than Phase 76 inputs. Counting estimate,
     averaged UB, abc remain open.
+92. Phase 81 general m,n (`Phase81GeneralMN.lean`): degree formula
+    without squarefree. Odd prime-power step
+    `finrank_step_odd_prime_pow` = `q^(v_q(m)+v_q(n))` (same-form
+    `hr`: ∃ odd prime r₀, `q ∤ v_{r₀}(k)`; prime-power descent
+    `exists_pow_eq_mul_pow_of_mem_adjoin_pow`, G6PP); assembly
+    `[KMN:Fcyc] = d₂·oddPart(m)·oddPart(n)` for ALL m,n≠0;
+    headline `finrank_KMN_eq_general` (finrank d₂ form) and
+    `finrank_KMN_eq_d2arith_general` (arithmetic d₂ when
+    `v₂(2l) ≤ 2`). `s₂ ≥ 3` 2-part remains named `sInf` predicates.
 -/
 
 

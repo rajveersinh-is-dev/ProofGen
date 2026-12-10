@@ -65,15 +65,17 @@ characterization (Phase 60), then PIT (Phase 44: deepest blocker —
   (`primeIdealTheoremHyp_of_idealCountingHyp`); Mathlib θ=1 only.
 - Phase 80: averaged UB rewiring; capstones under counting +
   averaged UB + abc + error (weakest sufficient hyps).
+- Phase 81: non-squarefree odd part complete
+  (`finrank_KMN_eq_general`); s₂≥3 named sInf predicates.
 
 ## Remaining (never claim closed)
 
-1. IdealCountingHyp(θ<1) itself; averaged UB; abc/error hyps;
-   non-squarefree steps (Phase 81); general k beyond 6/10.
+1. IdealCountingHyp(θ<1); averaged UB; abc/error hyps;
+   s₂≥3 arithmetic 2-part; general k beyond 6/10 (Phase 82).
 2. ζ_K continuation / PIT (now: counting estimate); abc/ω₂/HT-AD/
    intermediate-UB routes stay conditional, always named.
 
-Numbers of record (Phase 80): build 8904 jobs, 1420 audited
+Numbers of record (Phase 81): build 8906 jobs, 1435 audited
 declarations. Empirical census: 746 hits to
 NMAX≥20M (87 k), 206 witnesses through Phase 52; adjoin
 continuations are single-step only at 8/94 stop points — iteration
