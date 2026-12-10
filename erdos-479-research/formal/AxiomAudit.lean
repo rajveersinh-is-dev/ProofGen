@@ -1230,3 +1230,11 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.dep1_iff_quarticArith_or_of_odd_odd
 #print axioms ProofGen.Erdos479.finrank_KMN_eq_arithComplete
 #print axioms ProofGen.Erdos479.finrank_KMN_eq_arithComplete_of_factorization_two_eq_two
+#print axioms ProofGen.Erdos479.tendsto_split_density_KMN
+#print axioms ProofGen.Erdos479.algebraNorm_ringOfIntegers_ne_zero
+#print axioms ProofGen.Erdos479.exists_abs_levelCountFour_sub_split_card_le
+#print axioms ProofGen.Erdos479.tendsto_levelCountFour_div_primeCounting
+#print axioms ProofGen.Erdos479.levelCountFour_eq_zero_of_m_eq_zero
+#print axioms ProofGen.Erdos479.levelCountFour_eq_zero_of_n_eq_zero
+#print axioms ProofGen.Erdos479.sectorDensityUniform_ratio_of_forall_primeIdealTheoremHyp_KMN
+#print axioms ProofGen.Erdos479.sectorDensityUniform_of_forall_primeIdealTheoremHyp_KMN

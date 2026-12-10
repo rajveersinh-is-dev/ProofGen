@@ -2,14 +2,14 @@
 
 ## Current verified state
 
-- Branch `erdos-479-phase9`; Phases 68–72 committed
-  (`bdf0b7b`/`c216f03`/`a466330`/`edda672`/`56266a2`), OpenCode
-  stack (`5ba48ae`), Phases 69–72 independently audited PASS; Phase 73 on top.
-- Verified baseline (Phase 73): `lake build` exit 0, 8890 jobs;
-  axiom audit 1129 declarations, 0 non-standard;
+- Branch `erdos-479-phase9`; Phases 68–73 committed
+  (`bdf0b7b`/`c216f03`/`a466330`/`edda672`/`56266a2`/`5dff4fa`),
+  OpenCode stack (`5ba48ae`), Phases 69–73 audited PASS; Phase 74 on top.
+- Verified baseline (Phase 74): `lake build` exit 0, 8892 jobs;
+  axiom audit 1137 declarations, 0 non-standard;
   `Statement.lean` 0-byte diff.
-- Next: Phase 74 — SectorSplitHypFour density assembly under
-  ∀-PIT (Phase 44 roadmap steps 5–7); PD73 errata on Phase72 report.
+- Next: Phase 75 — δ-positivity clause of SectorSplitHypFour
+  (arithmetic c(m,n) from Phase73, hr control); then UB/PIT.
 - Do NOT touch unrelated untracked files
   `ProofGen/Conjecture84Rad4Ecc4Part1.lean`,
   `ProofGen/Conjecture84Rad5Ecc6.lean`, or dirty phase21/28/29/36
@@ -42,6 +42,7 @@
   headline `finrank_KMN_eq_arith_uncond`. Phase 72: `Dep₁` decided
   (Galois obstruction, regime (0,1)+hkdvd only).
   Phase 73: arithmetic complete all cases (`finrank_KMN_eq_arithComplete`).
+  Phase 74: SectorSplitDensityFour under ∀-PIT (`sectorDensityUniform_of_forall_primeIdealTheoremHyp_KMN`).
 
 ## Lean pitfalls (accumulated, likely to recur)
 

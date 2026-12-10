@@ -103,6 +103,7 @@ public import ProofGen.Erdos479.Phase70TwoPart
 public import ProofGen.Erdos479.Phase71SquareTests
 public import ProofGen.Erdos479.Phase72Quartic
 public import ProofGen.Erdos479.Phase73ArithComplete
+public import ProofGen.Erdos479.Phase74SectorDensity
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -717,6 +718,15 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     and `|disc(sqfInt ·)| ∣ 2l` conditions — no `∃` over `Fcyc`,
     no residual hypotheses (squarefree + `hr` only).
     PIT, `SectorSplitHypFour` assembly remain open.
+85. Phase 74 sector density assembly (`Phase74SectorDensity.lean`):
+    `SectorSplitDensityFour` (clauses 1–2 of `SectorSplitHypFour`)
+    proved from `∀ m n, PrimeIdealTheoremHyp (KMN m n k)`:
+    KMN split density (`tendsto_split_density_KMN`), counting
+    bridge `exists_abs_levelCountFour_sub_split_card_le` (finite
+    exceptional primes), ratio limit, uniformity over `m,n ≤ M`
+    (`Finset.eventually_all`), headline
+    `sectorDensityUniform_of_forall_primeIdealTheoremHyp_KMN`.
+    δ-clause (Phase 75), intermediate UB, PIT remain open.
 -/
 
 

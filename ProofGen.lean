@@ -132,6 +132,7 @@ import ProofGen.Erdos479.Phase70TwoPart
 import ProofGen.Erdos479.Phase71SquareTests
 import ProofGen.Erdos479.Phase72Quartic
 import ProofGen.Erdos479.Phase73ArithComplete
+import ProofGen.Erdos479.Phase74SectorDensity
 import ProofGen.Erdos479.Main
 
 /-!
