@@ -119,6 +119,7 @@ public import ProofGen.Erdos479.Phase86LevelResiduals
 public import ProofGen.Erdos479.Phase88LatticeCount
 public import ProofGen.Erdos479.Phase89TubeBound
 public import ProofGen.Erdos479.Phase90IdealCounting
+public import ProofGen.Erdos479.Phase92SignedCapstone
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -877,6 +878,14 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     KMN corollary `idealCountingHyp_KMN` in Phase80 binder form;
     capstones `A_six/ten_infinite_of_UBAvg_abc` with counting
     discharged — remaining hyps: averaged UB, abc, error.
+101. Phase 92 signed capstone (`Phase92SignedCapstone.lean`):
+    err-IsLittleO is heuristically false (absolute form; Phase91
+    scout) — capstones rewired to signed route:
+    `A_six/ten_infinite_of_UBAvg_abc_HTAD` under averaged UB +
+    abc + `HTADFour` (signed equidistribution, OPEN), via
+    Phase23 HTAD bridge (counting discharged Phase90).
+    Obstruction lemma `sum_sector_errFour_ge_sqrt` (sector
+    Parseval lower bound). Remaining hyps: UBavg, abc, HTAD.
 -/
 
 

@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 90 (`Ideal Counting Assembled`)**; Phases 9-89 committed on branch `erdos-479-phase9` (latest Erdős commit `3461f5c`, plus OpenCode math-research stack; Phases 69–89 independently audited PASS).
+- **Latest Phase**: **Phase 92 (`Signed Capstone`)**; Phases 9-90 committed on branch `erdos-479-phase9` (latest Erdős commit `1173f69`, plus OpenCode math-research stack; Phases 69–90 independently audited PASS). Phase 91 was scouting-only (no commit).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,922` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,924` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 92 Key Formalized Advances
+1. **Signed rewiring**: `A_six/ten_infinite_of_UBAvg_abc_HTAD` — err-route replaced by HTADFour (err=o(main) heuristically false, Phase91 scout).
+2. **Obstruction lemma**: `sum_sector_errFour_ge_sqrt` (sector Parseval lower bound, machine-checked).
+3. Remaining: averaged UB, abc, HTADFour (all open). No unconditional claim.
 
 ## Phase 90 Key Formalized Advances
 1. **Counting proved**: `idealCountingHyp_proved` — IdealCountingHyp K (1−1/finrank) ∀K (sandwich+tube along Asymptotics skeleton).

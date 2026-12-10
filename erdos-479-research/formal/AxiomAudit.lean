@@ -2077,3 +2077,6 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.idealCountingHyp_KMN
 #print axioms ProofGen.Erdos479.A_six_infinite_of_UBAvg_abc
 #print axioms ProofGen.Erdos479.A_ten_infinite_of_UBAvg_abc
+#print axioms ProofGen.Erdos479.A_six_infinite_of_UBAvg_abc_HTAD
+#print axioms ProofGen.Erdos479.A_ten_infinite_of_UBAvg_abc_HTAD
+#print axioms ProofGen.Erdos479.sum_sector_errFour_ge_sqrt
