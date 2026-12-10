@@ -2,15 +2,15 @@
 
 ## Current verified state
 
-- Branch `erdos-479-phase9`; Phases 68–76 committed
-  (`bdf0b7b`/`c216f03`/`a466330`/`edda672`/`56266a2`/`5dff4fa`/`7151193`/`df8d469`/`1d93549`),
-  OpenCode stack (`5ba48ae`), Phases 69–76 audited PASS; Phase 77 on top.
-- Verified baseline (Phase 77): `lake build` exit 0, 8898 jobs;
-  axiom audit 1378 declarations, 0 non-standard;
+- Branch `erdos-479-phase9`; Phases 68–77 committed
+  (`bdf0b7b`/`c216f03`/`a466330`/`edda672`/`56266a2`/`5dff4fa`/`7151193`/`df8d469`/`1d93549`/`378f437`),
+  OpenCode stack (`5ba48ae`), Phases 69–77 audited PASS; Phase 78 on top.
+- Verified baseline (Phase 78): `lake build` exit 0, 8900 jobs;
+  axiom audit 1389 declarations, 0 non-standard;
   `Statement.lean` 0-byte diff.
 - Conditional capstones: (A 6)/(A 10) infinite under ∀-PIT+UB+abc+err;
-  PIT itself now under ZetaKContinuationHyp+ZetaKNonvanishingHyp.
-- Next: Phase 78 — nonvanishing from continuation (3-4-1 inequality).
+  PIT itself now under ZetaKContinuationHyp alone (Phase78).
+- Next: Phase 79 — continuation from ideal-counting error hyp.
 - Do NOT touch unrelated untracked files
   `ProofGen/Conjecture84Rad4Ecc4Part1.lean`,
   `ProofGen/Conjecture84Rad5Ecc6.lean`, or dirty phase21/28/29/36
@@ -47,6 +47,7 @@
   Phase 75: δ-positivity (`sectorSplitHypFour_of_hrOne_deltaBasePosFour`).
   Phase 76: conditional capstones `A_six/ten_infinite_of_primeIdealTheoremHyp_UB_abc`.
   Phase 77: conditional PIT (`primeIdealTheoremHyp_of_continuation_nonvanishing`).
+  Phase 78: nonvanishing from continuation (`primeIdealTheoremHyp_of_continuation`).
 
 ## Lean pitfalls (accumulated, likely to recur)
 

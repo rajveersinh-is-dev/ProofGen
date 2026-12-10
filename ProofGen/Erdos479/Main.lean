@@ -107,6 +107,7 @@ public import ProofGen.Erdos479.Phase74SectorDensity
 public import ProofGen.Erdos479.Phase75Delta
 public import ProofGen.Erdos479.Phase76Capstone
 public import ProofGen.Erdos479.Phase77WienerIkehara
+public import ProofGen.Erdos479.Phase78Nonvanishing
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -762,6 +763,15 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     (`zetaKLogDerivHyp_proved`); KMN corollary in the exact
     binder form consumed by Phases 74–76. Continuation +
     nonvanishing remain open.
+89. Phase 78 nonvanishing from continuation (`Phase78Nonvanishing.lean`):
+    3-4-1 inequality `norm_dedekindZeta_product_ge_one`
+    (`‖ζ(σ)‖³‖ζ(σ+it)‖⁴‖ζ(σ+2it)‖ ≥ 1` for σ>1, via
+    `3+4cosθ+cos2θ=2(1+cosθ)²` termwise), extension uniqueness
+    (`eqOn_of_isZetaKRightExtension`), limit contradiction
+    (`ne_zero_of_isZetaKRightExtension`), hence
+    `ZetaKNonvanishingHyp_of_continuation` and single-hypothesis
+    `primeIdealTheoremHyp_of_continuation` (+ KMN form).
+    ζ_K continuation itself remains the sole PIT-side wall.
 -/
 
 

@@ -136,6 +136,7 @@ import ProofGen.Erdos479.Phase74SectorDensity
 import ProofGen.Erdos479.Phase75Delta
 import ProofGen.Erdos479.Phase76Capstone
 import ProofGen.Erdos479.Phase77WienerIkehara
+import ProofGen.Erdos479.Phase78Nonvanishing
 import ProofGen.Erdos479.Main
 
 /-!

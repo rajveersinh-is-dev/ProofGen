@@ -1479,3 +1479,14 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.zetaKLogDerivHyp_proved
 #print axioms ProofGen.Erdos479.primeIdealTheoremHyp_of_continuation_nonvanishing
 #print axioms ProofGen.Erdos479.primeIdealTheoremHyp_KMN_of_continuation_nonvanishing
+#print axioms ProofGen.Erdos479.eqOn_of_isZetaKRightExtension
+#print axioms ProofGen.Erdos479.lseriesSummable_LambdaKOverLog
+#print axioms ProofGen.Erdos479.LambdaKOverLog_eq_ofReal
+#print axioms ProofGen.Erdos479.term_LambdaKOverLog_re
+#print axioms ProofGen.Erdos479.three_four_one_term_nonneg
+#print axioms ProofGen.Erdos479.three_four_one_re_nonneg
+#print axioms ProofGen.Erdos479.norm_dedekindZeta_product_ge_one
+#print axioms ProofGen.Erdos479.ne_zero_of_isZetaKRightExtension
+#print axioms ProofGen.Erdos479.ZetaKNonvanishingHyp_of_continuation
+#print axioms ProofGen.Erdos479.primeIdealTheoremHyp_of_continuation
+#print axioms ProofGen.Erdos479.primeIdealTheoremHyp_KMN_of_continuation
