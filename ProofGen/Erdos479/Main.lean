@@ -117,6 +117,7 @@ public import ProofGen.Erdos479.Phase84NegSq
 public import ProofGen.Erdos479.Phase85TwoPartAll
 public import ProofGen.Erdos479.Phase86LevelResiduals
 public import ProofGen.Erdos479.Phase88LatticeCount
+public import ProofGen.Erdos479.Phase89TubeBound
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -860,6 +861,14 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `zlat_abs_ncard_mul_covolume_sub_le` (+ scaled form).
     First ingredient toward IdealCountingHyp (frontier-tube
     bound for normLeOne is Phase 89).
+99. Phase 89 frontier-tube bound (`Phase89TubeBound.lean`,
+    namespace `ProofGen.Erdos479.Phase89`): scaling reduction
+    (`frontier_smul_set`, one-scale ⟹ t-form) + one-scale
+    Minkowski-content bound for normLeOne frontier via radial
+    coneParam parametrization and box-face grid tubes;
+    headline `normLeOne_frontier_tube_bound`: ∃C≥0 ∀t≥1,
+    vol(frontier(t•normLeOne)+B) ≤ C·t^{d−1} for bounded B.
+    Assembly into IdealCountingHyp is Phase 90.
 -/
 
 
