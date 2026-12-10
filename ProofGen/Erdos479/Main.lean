@@ -109,6 +109,7 @@ public import ProofGen.Erdos479.Phase76Capstone
 public import ProofGen.Erdos479.Phase77WienerIkehara
 public import ProofGen.Erdos479.Phase78Nonvanishing
 public import ProofGen.Erdos479.Phase79Continuation
+public import ProofGen.Erdos479.Phase80AvgUB
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -782,6 +783,15 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     Mathlib scouting: only θ=1 main-term ideal asymptotics
     exist — insufficient; the θ<1 estimate is the final named
     analytic wall on the PIT side.
+91. Phase 80 averaged UB (`Phase80AvgUB.lean`): weaker averaged
+    input `UBAveragedHypFour k` (Σ_{y₀<ℓ≤√X log X} badFour ≤ επ(X),
+    ∀ε form) proved from pointwise `UBPerPrimeHypFour`
+    (`UBAveragedHypFour_of_UBPerPrimeHypFour`), rewired through
+    `SectorDensityHypFour_of_SectorSplitHypFour_UBAvg`; capstone
+    variants `A_six/ten_infinite_of_idealCountingHyp_UBAvg_abc`
+    under (per-field ∃θ<1 IdealCountingHyp) + averaged UB + abc +
+    err — strictly weaker than Phase 76 inputs. Counting estimate,
+    averaged UB, abc remain open.
 -/
 
 

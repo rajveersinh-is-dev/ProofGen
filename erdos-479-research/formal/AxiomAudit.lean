@@ -1513,3 +1513,11 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.ZetaKContinuationHyp_of_exists_idealCountingHyp
 #print axioms ProofGen.Erdos479.primeIdealTheoremHyp_of_idealCountingHyp
 #print axioms ProofGen.Erdos479.primeIdealTheoremHyp_KMN_of_idealCountingHyp
+#print axioms ProofGen.Erdos479.badFourSum_le_of_le
+#print axioms ProofGen.Erdos479.UBAveragedHypFour_witness_mono
+#print axioms ProofGen.Erdos479.UBAveragedHypFour_of_UBPerPrimeHypFour
+#print axioms ProofGen.Erdos479.SectorDensityHypFour_of_SectorSplitHypFour_UBAvg
+#print axioms ProofGen.Erdos479.SectorDensityHypFour_of_SectorChebAvgHypFour
+#print axioms ProofGen.Erdos479.forall_primeIdealTheoremHyp_KMN_of_forall_exists_idealCountingHyp
+#print axioms ProofGen.Erdos479.A_six_infinite_of_idealCountingHyp_UBAvg_abc
+#print axioms ProofGen.Erdos479.A_ten_infinite_of_idealCountingHyp_UBAvg_abc

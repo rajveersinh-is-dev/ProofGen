@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 79 (`Continuation from Counting`)**; Phases 9-78 committed on branch `erdos-479-phase9` (latest Erdős commit `3ed6233`, plus OpenCode math-research stack; Phases 69–78 independently audited PASS).
+- **Latest Phase**: **Phase 80 (`Averaged UB`)**; Phases 9-79 committed on branch `erdos-479-phase9` (latest Erdős commit `c726636`, plus OpenCode math-research stack; Phases 69–79 independently audited PASS).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,902` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,904` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 80 Key Formalized Advances
+1. **Averaged UB**: `UBAveragedHypFour_of_UBPerPrimeHypFour` (pointwise ⟹ averaged, provably weaker).
+2. **Rewiring**: `SectorDensityHypFour_of_SectorSplitHypFour_UBAvg`; capstones `A_six/ten_infinite_of_idealCountingHyp_UBAvg_abc`.
+3. Remaining: counting estimate, averaged UB, abc (all GRH-strength/open); non-squarefree next. No unconditional claim.
 
 ## Phase 79 Key Formalized Advances
 1. **Continuation reduced**: `ZetaKContinuationHyp_of_idealCountingHyp` (partial summation; remainder holomorphic Re>θ, no extra hyps).

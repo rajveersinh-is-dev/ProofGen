@@ -2,15 +2,14 @@
 
 ## Current verified state
 
-- Branch `erdos-479-phase9`; Phases 68–78 committed
-  (`bdf0b7b`/`c216f03`/`a466330`/`edda672`/`56266a2`/`5dff4fa`/`7151193`/`df8d469`/`1d93549`/`378f437`/`3ed6233`),
-  OpenCode stack (`5ba48ae`), Phases 69–78 audited PASS; Phase 79 on top.
-- Verified baseline (Phase 79): `lake build` exit 0, 8902 jobs;
-  axiom audit 1412 declarations, 0 non-standard;
+- Branch `erdos-479-phase9`; Phases 68–79 committed
+  (`bdf0b7b`/`c216f03`/`a466330`/`edda672`/`56266a2`/`5dff4fa`/`7151193`/`df8d469`/`1d93549`/`378f437`/`3ed6233`/`c726636`),
+  OpenCode stack (`5ba48ae`), Phases 69–79 audited PASS; Phase 80 on top.
+- Verified baseline (Phase 80): `lake build` exit 0, 8904 jobs;
+  axiom audit 1420 declarations, 0 non-standard;
   `Statement.lean` 0-byte diff.
-- Conditional capstones: (A 6)/(A 10) infinite under ∀-PIT+UB+abc+err;
-  PIT itself now under IdealCountingHyp(θ<1) alone (Phase79).
-- Next: Phase 80 — UBPerPrimeHypFour scoping/proof (scout running).
+- Conditional capstones: (A 6)/(A 10) under counting+avgUB+abc+err (Phase80, weakest hyps).
+- Next: Phase 81 — non-squarefree degree formula (prime-power steps).
 - Do NOT touch unrelated untracked files
   `ProofGen/Conjecture84Rad4Ecc4Part1.lean`,
   `ProofGen/Conjecture84Rad5Ecc6.lean`, or dirty phase21/28/29/36
@@ -49,6 +48,7 @@
   Phase 77: conditional PIT (`primeIdealTheoremHyp_of_continuation_nonvanishing`).
   Phase 78: nonvanishing from continuation (`primeIdealTheoremHyp_of_continuation`).
   Phase 79: continuation from counting (`primeIdealTheoremHyp_of_idealCountingHyp`).
+  Phase 80: averaged UB (`A_six/ten_infinite_of_idealCountingHyp_UBAvg_abc`).
 
 ## Lean pitfalls (accumulated, likely to recur)
 

@@ -63,16 +63,17 @@ characterization (Phase 60), then PIT (Phase 44: deepest blocker —
   `primeIdealTheoremHyp_of_continuation` (single-hyp PIT).
 - Phase 79: continuation from counting error
   (`primeIdealTheoremHyp_of_idealCountingHyp`); Mathlib θ=1 only.
+- Phase 80: averaged UB rewiring; capstones under counting +
+  averaged UB + abc + error (weakest sufficient hyps).
 
 ## Remaining (never claim closed)
 
-1. IdealCountingHyp(θ<1) itself; intermediate UB (Phase 80
-   scoping); abc/error hyps; non-squarefree; general k.
-3. Closed form `[K_{m,n}:ℚ] = φ(2l)·l_odd·gcd_odd·d₂`.
-4. ζ_K continuation / PIT; abc/ω₂/HT-AD/intermediate-UB routes
-   stay conditional hypotheses, always named as such.
+1. IdealCountingHyp(θ<1) itself; averaged UB; abc/error hyps;
+   non-squarefree steps (Phase 81); general k beyond 6/10.
+2. ζ_K continuation / PIT (now: counting estimate); abc/ω₂/HT-AD/
+   intermediate-UB routes stay conditional, always named.
 
-Numbers of record (Phase 79): build 8902 jobs, 1412 audited
+Numbers of record (Phase 80): build 8904 jobs, 1420 audited
 declarations. Empirical census: 746 hits to
 NMAX≥20M (87 k), 206 witnesses through Phase 52; adjoin
 continuations are single-step only at 8/94 stop points — iteration
