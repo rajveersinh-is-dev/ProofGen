@@ -112,6 +112,7 @@ public import ProofGen.Erdos479.Phase79Continuation
 public import ProofGen.Erdos479.Phase80AvgUB
 public import ProofGen.Erdos479.Phase81GeneralMN
 public import ProofGen.Erdos479.Phase82MoreK
+public import ProofGen.Erdos479.Phase83TwoPartGeneral
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -810,6 +811,15 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     capstones `A_{18,36,-6,30}_infinite_of_idealCountingHyp_UBAvg_abc`
     under counting + averaged UB + abc + error. Strictly
     conditional; counting estimate/averaged UB/abc remain open.
+94. Phase 83 two-part general (`Phase83TwoPartGeneral.lean`):
+    2^j-power criteria in `Fcyc` for rational radicands
+    (`sqfRat_eq_pm_one_of_exists_pow_two_pow` obstruction,
+    fourth-power classification `exists_pow_four_rat_iff_pow2Arith`,
+    recursion `exists_pow_two_pow_succ_eq_sq_iff`); s₂=3
+    arithmetic complete for k>0 and outside the named subcase
+    (s₂=3, k<0, |sqfRat B|∈{1,2}: predicate `powThreeNegSq83`);
+    `d2arithGeneral` + headline `finrank_KMN_eq_arithComplete_general`
+    for all m,n (s₂≥4 retains sInf form). Counting/UB/abc open.
 -/
 
 
