@@ -121,6 +121,7 @@ public import ProofGen.Erdos479.Phase89TubeBound
 public import ProofGen.Erdos479.Phase90IdealCounting
 public import ProofGen.Erdos479.Phase92SignedCapstone
 public import ProofGen.Erdos479.Phase93MoreHTAD
+public import ProofGen.Erdos479.Phase95SubfieldBridge
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -892,6 +893,15 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     k=18, 36, −6, 30 (`A_{...}_infinite_of_UBAvg_abc_HTAD`), each
     under averaged UB + abc + HTADFour. HTAD coverage now
     k∈{−6,6,10,18,30,36}. Remaining hyps open.
+103. Phase 95 subfield bridge (`Phase95SubfieldBridge.lean`):
+    controlling subfields `M4 ℓ k`/`Mk ℓ k`: Galois, degree
+    ≥ ℓ(ℓ−1), one-step splitting lemmas outside explicit
+    exception finsets E4/Ek, bad-set bridges; named uniform
+    inputs `UniformPrimeIdealUpperHypFour` +
+    `ExceptionBoundHypFour` (both OPEN) imply
+    `UBAveragedHypFour_of_uniform`. Counting/degree/PIT chain
+    complete; uniform prime-ideal bound + exceptions + abc +
+    HTAD remain open.
 -/
 
 

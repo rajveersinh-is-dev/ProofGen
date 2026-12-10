@@ -80,15 +80,16 @@ characterization (Phase 60), then PIT (Phase 44: deepest blocker —
 - Phase 90: IdealCountingHyp proved ∀K (`idealCountingHyp_proved`).
 - Phase 92: HTAD signed capstones k=6,10 (err-route heuristically false).
 - Phase 93: HTAD batch k=18,36,−6,30 (generic sector-split helper).
+- Phase 95: subfield bridge M4/Mk (`UBAveragedHypFour_of_uniform`).
 
 ## Remaining (never claim closed)
 
-1. Averaged UB (uniformity scout Phase 94); abc; HTADFour;
-   general k beyond six covered (generic helper Phase 93).
+1. UniformPrimeIdealUpperHypFour + ExceptionBoundHypFour
+   (Phase 96: exceptions via ramified-prime control); abc; HTADFour.
 2. ζ_K continuation / PIT (now: counting estimate); abc/ω₂/HT-AD/
    intermediate-UB routes stay conditional, always named.
 
-Numbers of record (Phase 93): build 8926 jobs, 1984 audited
+Numbers of record (Phase 95): build 8928 jobs, 2018 audited
 declarations. Empirical census: 746 hits to
 NMAX≥20M (87 k), 206 witnesses through Phase 52; adjoin
 continuations are single-step only at 8/94 stop points — iteration

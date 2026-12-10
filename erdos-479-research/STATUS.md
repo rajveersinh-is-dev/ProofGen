@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 93 (`HTAD Batch`)**; Phases 9-92 committed on branch `erdos-479-phase9` (latest Erdős commit `498f9c3`, plus OpenCode math-research stack; Phases 69–92 independently audited PASS). Phase 91 was scouting-only.
+- **Latest Phase**: **Phase 95 (`Subfield Bridge`)**; Phases 9-93 committed on branch `erdos-479-phase9` (latest Erdős commit `57cfebc`, plus OpenCode math-research stack; Phases 69–93 independently audited PASS). Phases 91/94 scout-only.
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,926` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,928` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 95 Key Formalized Advances
+1. **Subfield bridge**: M4/Mk Galois + degree ≥ℓ(ℓ−1) + one-step splitting lemmas outside explicit E4/Ek + bad-set bridges.
+2. **Reduction**: `UBAveragedHypFour_of_uniform` from UniformPrimeIdealUpperHypFour + ExceptionBoundHypFour (both named OPEN).
+3. Remaining: exception discharge (Phase 96), uniform prime-ideal bound, abc, HTAD. No unconditional claim.
 
 ## Phase 93 Key Formalized Advances
 1. **Generic helper**: `A_infinite_of_UBAvg_abc_HTAD_of_sectorSplit` (SectorSplitHypFour ⟹ conditional infinitude).

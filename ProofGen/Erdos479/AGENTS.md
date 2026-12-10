@@ -2,14 +2,14 @@
 
 ## Current verified state
 
-- Branch `erdos-479-phase9`; Phases 68–92 committed
-  (`bdf0b7b`/`c216f03`/`a466330`/`edda672`/`56266a2`/`5dff4fa`/`7151193`/`df8d469`/`1d93549`/`378f437`/`3ed6233`/`c726636`/`4054d2d`/`85bb718`/`6fdc6df`/`37f4165`/`1c4f998`/`8e48814`/`cf80427`/`ccdf4eb`/`3461f5c`/`1173f69`/`498f9c3`),
-  OpenCode stack (`5ba48ae`), Phases 69–92 audited PASS; Phase 93 on top (91 scout-only).
-- Verified baseline (Phase 93): `lake build` exit 0, 8926 jobs;
-  axiom audit 1984 declarations, 0 non-standard;
+- Branch `erdos-479-phase9`; Phases 68–93 committed
+  (`bdf0b7b`/`c216f03`/`a466330`/`edda672`/`56266a2`/`5dff4fa`/`7151193`/`df8d469`/`1d93549`/`378f437`/`3ed6233`/`c726636`/`4054d2d`/`85bb718`/`6fdc6df`/`37f4165`/`1c4f998`/`8e48814`/`cf80427`/`ccdf4eb`/`3461f5c`/`1173f69`/`498f9c3`/`57cfebc`),
+  OpenCode stack (`5ba48ae`), Phases 69–93 audited PASS; Phase 95 on top (91/94 scout-only).
+- Verified baseline (Phase 95): `lake build` exit 0, 8928 jobs;
+  axiom audit 2018 declarations, 0 non-standard;
   `Statement.lean` 0-byte diff.
-- Degree + counting COMPLETE; HTAD capstones k∈{−6,6,10,18,30,36}.
-- Next: Phase 94 — UB uniformity scout (constants in ℓ-family).
+- Degree + counting COMPLETE; UBavg reduced to uniform+exception hyps.
+- Next: Phase 96 — ExceptionBoundHypFour discharge (ramified primes).
 - Do NOT touch unrelated untracked files
   `ProofGen/Conjecture84Rad4Ecc4Part1.lean`,
   `ProofGen/Conjecture84Rad5Ecc6.lean`, or dirty phase21/28/29/36
@@ -60,6 +60,7 @@
   Phase 90: counting proved (`idealCountingHyp_proved`, all K).
   Phase 92: HTAD signed capstones k=6,10 (`A_six/ten_infinite_of_UBAvg_abc_HTAD`).
   Phase 93: HTAD batch k=18,36,−6,30 (generic helper).
+  Phase 95: subfield bridge (`UBAveragedHypFour_of_uniform`).
 
 ## Lean pitfalls (accumulated, likely to recur)
 
