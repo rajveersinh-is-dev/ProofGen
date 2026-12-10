@@ -163,6 +163,7 @@ import ProofGen.Erdos479.Phase104MoreK4
 import ProofGen.Erdos479.Phase105MoreK5
 import ProofGen.Erdos479.Phase106MoreK6
 import ProofGen.Erdos479.Phase107MoreK7
+import ProofGen.Erdos479.Phase108MoreK8
 import ProofGen.Erdos479.Main
 
 /-!
