@@ -159,6 +159,7 @@ import ProofGen.Erdos479.Phase100MasterReduction
 import ProofGen.Erdos479.Phase101MasterCorollaries
 import ProofGen.Erdos479.Phase102MoreK2
 import ProofGen.Erdos479.Phase103MoreK3
+import ProofGen.Erdos479.Phase104MoreK4
 import ProofGen.Erdos479.Main
 
 /-!
