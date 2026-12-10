@@ -123,6 +123,7 @@ public import ProofGen.Erdos479.Phase92SignedCapstone
 public import ProofGen.Erdos479.Phase93MoreHTAD
 public import ProofGen.Erdos479.Phase95SubfieldBridge
 public import ProofGen.Erdos479.Phase96Exceptions
+public import ProofGen.Erdos479.Phase97ExplicitConductor
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -912,6 +913,14 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     spec is scale-invariant — prime control needs explicit
     conductor re-choice, Phase 97). Uniform prime-ideal bound,
     abc, HTAD remain open.
+105. Phase 97 explicit conductor (`Phase97ExplicitConductor.lean`):
+    discriminant-denominator conductors `discrConductorM4/Mk`
+    (generic `exists_explicit_conductor` via Algebra.discr),
+    prime control from discr_powerBasis_eq_norm + derivative
+    divisibility; E′ finsets with card ≤ 2 / ≤ 2+ω(k);
+    `exceptionBoundHypFour'_proved` (unconditional) and
+    `UBAveragedHypFour_of_uniformPrimeIdealUpperHypFour'`
+    (only UniformPrimeIdealUpperHypFour remains on UB side).
 -/
 
 

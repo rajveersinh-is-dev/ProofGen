@@ -152,6 +152,7 @@ import ProofGen.Erdos479.Phase92SignedCapstone
 import ProofGen.Erdos479.Phase93MoreHTAD
 import ProofGen.Erdos479.Phase95SubfieldBridge
 import ProofGen.Erdos479.Phase96Exceptions
+import ProofGen.Erdos479.Phase97ExplicitConductor
 import ProofGen.Erdos479.Main
 
 /-!

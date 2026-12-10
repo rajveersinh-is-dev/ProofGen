@@ -2,14 +2,14 @@
 
 ## Current verified state
 
-- Branch `erdos-479-phase9`; Phases 68–95 committed
-  (`bdf0b7b`/`c216f03`/`a466330`/`edda672`/`56266a2`/`5dff4fa`/`7151193`/`df8d469`/`1d93549`/`378f437`/`3ed6233`/`c726636`/`4054d2d`/`85bb718`/`6fdc6df`/`37f4165`/`1c4f998`/`8e48814`/`cf80427`/`ccdf4eb`/`3461f5c`/`1173f69`/`498f9c3`/`57cfebc`/`8e8e3c6`),
-  OpenCode stack (`5ba48ae`), Phases 69–95 audited PASS; Phase 96 on top (91/94 scout-only).
-- Verified baseline (Phase 96): `lake build` exit 0, 8930 jobs;
-  axiom audit 2039 declarations, 0 non-standard;
+- Branch `erdos-479-phase9`; Phases 68–96 committed
+  (`bdf0b7b`/`c216f03`/`a466330`/`edda672`/`56266a2`/`5dff4fa`/`7151193`/`df8d469`/`1d93549`/`378f437`/`3ed6233`/`c726636`/`4054d2d`/`85bb718`/`6fdc6df`/`37f4165`/`1c4f998`/`8e48814`/`cf80427`/`ccdf4eb`/`3461f5c`/`1173f69`/`498f9c3`/`57cfebc`/`8e8e3c6`/`b82fba3`),
+  OpenCode stack (`5ba48ae`), Phases 69–96 audited PASS; Phase 97 on top (91/94 scout-only).
+- Verified baseline (Phase 97): `lake build` exit 0, 8932 jobs;
+  axiom audit 2060 declarations, 0 non-standard;
   `Statement.lean` 0-byte diff.
-- Degree + counting COMPLETE; discr exceptions controlled (Phase96).
-- Next: Phase 97 — explicit conductor (discriminant denominator) + E′ bridge.
+- Degree + counting + exceptions DONE; UBavg ⟸ uniform PIT hyp.
+- Next: Phase 98 — corrected uniform SPLIT-prime hypothesis + reassembly.
 - Do NOT touch unrelated untracked files
   `ProofGen/Conjecture84Rad4Ecc4Part1.lean`,
   `ProofGen/Conjecture84Rad5Ecc6.lean`, or dirty phase21/28/29/36
@@ -62,6 +62,7 @@
   Phase 93: HTAD batch k=18,36,−6,30 (generic helper).
   Phase 95: subfield bridge (`UBAveragedHypFour_of_uniform`).
   Phase 96: discr exceptions (`primeFactors_discr_M4/Mk_subset`).
+  Phase 97: explicit conductors (`exceptionBoundHypFour'_proved`).
 
 ## Lean pitfalls (accumulated, likely to recur)
 

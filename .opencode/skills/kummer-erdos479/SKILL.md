@@ -82,15 +82,16 @@ characterization (Phase 60), then PIT (Phase 44: deepest blocker —
 - Phase 93: HTAD batch k=18,36,−6,30 (generic sector-split helper).
 - Phase 95: subfield bridge M4/Mk (`UBAveragedHypFour_of_uniform`).
 - Phase 96: discr-prime control; conductor residual named.
+- Phase 97: explicit conductors; exception bound proved (E′ form).
 
 ## Remaining (never claim closed)
 
-1. UniformPrimeIdealUpperHypFour + ExceptionBoundHypFour
-   (Phase 96: exceptions via ramified-prime control); abc; HTADFour.
+1. Corrected uniform split-prime bound (Phase 98; π_K form
+   wrong-shaped); abc; HTADFour.
 2. ζ_K continuation / PIT (now: counting estimate); abc/ω₂/HT-AD/
    intermediate-UB routes stay conditional, always named.
 
-Numbers of record (Phase 96): build 8930 jobs, 2039 audited
+Numbers of record (Phase 97): build 8932 jobs, 2060 audited
 declarations. Empirical census: 746 hits to
 NMAX≥20M (87 k), 206 witnesses through Phase 52; adjoin
 continuations are single-step only at 8/94 stop points — iteration
