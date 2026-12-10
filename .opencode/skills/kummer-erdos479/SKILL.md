@@ -86,15 +86,16 @@ characterization (Phase 60), then PIT (Phase 44: deepest blocker —
 - Phase 98: split-uniform correction (`UniformSplitPrimeUpperHypFour`).
 - Phase 99: π_K⟹split implication; HTAD scout blocked/minimal.
 - Phase 100: master reduction theorem (general even k).
+- Phase 101: master corollaries k=18,36,−6,30.
 
 ## Remaining (never claim closed)
 
-1. Corrected uniform split-prime bound (Phase 98; π_K form
-   wrong-shaped); abc; HTADFour.
+1. UniformSplitPrimeUpperHypFour (effective Chebotarev);
+   abc; HTADFour; more k via finite checks (Phase 102 batch).
 2. ζ_K continuation / PIT (now: counting estimate); abc/ω₂/HT-AD/
    intermediate-UB routes stay conditional, always named.
 
-Numbers of record (Phase 100): build 8938 jobs, 2071 audited
+Numbers of record (Phase 101): build 8940 jobs, 2075 audited
 declarations. Empirical census: 746 hits to
 NMAX≥20M (87 k), 206 witnesses through Phase 52; adjoin
 continuations are single-step only at 8/94 stop points — iteration

@@ -127,6 +127,7 @@ public import ProofGen.Erdos479.Phase97ExplicitConductor
 public import ProofGen.Erdos479.Phase98SplitUniform
 public import ProofGen.Erdos479.Phase99Implication
 public import ProofGen.Erdos479.Phase100MasterReduction
+public import ProofGen.Erdos479.Phase101MasterCorollaries
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -949,6 +950,11 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     density Phase80, divergence Phase40, HTAD bridge Phase23).
     Corollaries at k=6,10 with finite checks discharged.
     Remaining open inputs: uniform split bound, abc, HTADFour.
+109. Phase 101 master corollaries (`Phase101MasterCorollaries.lean`):
+    master-theorem instances for k=18, 36, −6, 30
+    (`A_{...}_infinite_of_uniformSplit_abc_HTAD` each, finite
+    HrAll/DeltaBasePosFour inputs discharged by Phase82 results).
+    Master-form coverage now k∈{−6,6,10,18,30,36}.
 -/
 
 

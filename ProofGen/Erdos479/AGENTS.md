@@ -2,14 +2,14 @@
 
 ## Current verified state
 
-- Branch `erdos-479-phase9`; Phases 68–99 committed
-  (`bdf0b7b`/`c216f03`/`a466330`/`edda672`/`56266a2`/`5dff4fa`/`7151193`/`df8d469`/`1d93549`/`378f437`/`3ed6233`/`c726636`/`4054d2d`/`85bb718`/`6fdc6df`/`37f4165`/`1c4f998`/`8e48814`/`cf80427`/`ccdf4eb`/`3461f5c`/`1173f69`/`498f9c3`/`57cfebc`/`8e8e3c6`/`b82fba3`/`340dcca`/`a96e91e`/`3e9b8ab`),
-  OpenCode stack (`5ba48ae`), Phases 69–99 audited PASS; Phase 100 on top (91/94 scout-only).
-- Verified baseline (Phase 100): `lake build` exit 0, 8938 jobs;
-  axiom audit 2071 declarations, 0 non-standard;
+- Branch `erdos-479-phase9`; Phases 68–100 committed
+  (`bdf0b7b`/`c216f03`/`a466330`/`edda672`/`56266a2`/`5dff4fa`/`7151193`/`df8d469`/`1d93549`/`378f437`/`3ed6233`/`c726636`/`4054d2d`/`85bb718`/`6fdc6df`/`37f4165`/`1c4f998`/`8e48814`/`cf80427`/`ccdf4eb`/`3461f5c`/`1173f69`/`498f9c3`/`57cfebc`/`8e8e3c6`/`b82fba3`/`340dcca`/`a96e91e`/`3e9b8ab`/`930ee2e`),
+  OpenCode stack (`5ba48ae`), Phases 69–100 audited PASS; Phase 101 on top (91/94 scout-only).
+- Verified baseline (Phase 101): `lake build` exit 0, 8940 jobs;
+  axiom audit 2075 declarations, 0 non-standard;
   `Statement.lean` 0-byte diff.
-- Master reduction proved (general even k, Phase100).
-- Next: Phase 101 — master corollaries k=18,36,−6,30.
+- Master reduction + corollaries k∈{−6,6,10,18,30,36} (Phases 100-101).
+- Next: Phase 102 — expanded k batch (12,14,22,26,−10,−14).
 - Do NOT touch unrelated untracked files
   `ProofGen/Conjecture84Rad4Ecc4Part1.lean`,
   `ProofGen/Conjecture84Rad5Ecc6.lean`, or dirty phase21/28/29/36
@@ -66,6 +66,7 @@
   Phase 98: split-uniform correction (`UBAveragedHypFour_of_uniformSplitPrimeUpperHypFour`).
   Phase 99: π_K⟹split implication (`uniformSplit_of_uniformPrimeIdealUpper`).
   Phase 100: master reduction (`A_infinite_of_uniformSplit_abc_HTAD`).
+  Phase 101: master corollaries k=18,36,−6,30.
 
 ## Lean pitfalls (accumulated, likely to recur)
 

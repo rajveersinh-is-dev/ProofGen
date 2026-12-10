@@ -2172,3 +2172,7 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.A_infinite_of_uniformSplit_abc_HTAD
 #print axioms ProofGen.Erdos479.A_six_infinite_of_uniformSplit_abc_HTAD'
 #print axioms ProofGen.Erdos479.A_ten_infinite_of_uniformSplit_abc_HTAD'
+#print axioms ProofGen.Erdos479.A_eighteen_infinite_of_uniformSplit_abc_HTAD
+#print axioms ProofGen.Erdos479.A_thirtysix_infinite_of_uniformSplit_abc_HTAD
+#print axioms ProofGen.Erdos479.A_neg_six_infinite_of_uniformSplit_abc_HTAD
+#print axioms ProofGen.Erdos479.A_thirty_infinite_of_uniformSplit_abc_HTAD
