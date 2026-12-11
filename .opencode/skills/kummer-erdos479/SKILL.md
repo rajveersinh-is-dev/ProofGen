@@ -100,15 +100,16 @@ characterization (Phase 60), then PIT (Phase 44: deepest blocker —
 - Phase 112: batch k=134,136,138,140,144,−46 (71 covered).
 - Phase 113: batch k=146,148,150,152,154,−50 (77 covered).
 - Phase 114: batch k=156,158,160,164,166,−58 (83 covered).
+- Phase 115: batch k=168,170,172,174,176,−62 (89 covered).
 
 ## Remaining (never claim closed)
 
 1. UniformSplitPrimeUpperHypFour (effective Chebotarev);
-   abc; HTADFour; more k via batches (Phase 115: 168–176,−62).
+   abc; HTADFour; more k via batches (Phase 116: 178–186,−66).
 2. ζ_K continuation / PIT (now: counting estimate); abc/ω₂/HT-AD/
    intermediate-UB routes stay conditional, always named.
 
-Numbers of record (Phase 114): build 8966 jobs, 11078 audited
+Numbers of record (Phase 115): build 8968 jobs, 11979 audited
 declarations. Empirical census: 746 hits to
 NMAX≥20M (87 k), 206 witnesses through Phase 52; adjoin
 continuations are single-step only at 8/94 stop points — iteration
