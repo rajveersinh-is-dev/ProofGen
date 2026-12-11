@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 173 (`Principal ψ-Rate`)**; Phases 9-172 committed on branch `erdos-479-phase9` (latest Erdős commit `09d5bf7`). Roadmap execution ongoing (Track Z/T).
+- **Latest Phase**: **Phase 174 (`Conductor Grouping`)**; Phases 9-173 committed on branch `erdos-479-phase9` (latest Erdős commit `ab2d271`). Roadmap execution ongoing (Track Z/T).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`9,212` jobs**, zero errors, zero `sorry` warnings.
-- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`20,880` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+- `lake build`: **Exit `0`**, **`9,214` jobs**, zero errors, zero `sorry` warnings.
+- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`20,902` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 174 Key Formalized Advances
+1. **G2 CLOSED (general q)**: exact induced-character ψ identity with prime-power correction; ≤ω(q)logX bound; grouping Σ_{χ mod q}=Σ_{d∣q}Σ^* lift; Σ#prim=φ(q).
+2. **q=2ℓ**: grouped ψ(X;2ℓ,1) exact with ≤3logX correction.
+3. **G3 assessment**: one-sided π≤√X+2ψ/logX insufficient; needs AP-aware prime-power error + two-sided conversion (Phase 175). No unconditional claim.
 
 ## Phase 173 Key Formalized Advances
 1. **Contour obstruction proved** at β=5/8: ∀T, ψ-contour error ≥c·X(logX)^{2/5} (Perron T≫(logX)² vs vertical T≪(logX)^{8/5}) — route closed, rate not disproved.

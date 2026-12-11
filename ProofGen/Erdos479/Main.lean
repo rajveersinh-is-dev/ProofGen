@@ -197,6 +197,7 @@ public import ProofGen.Erdos479.Phase170NotAvgCheb
 public import ProofGen.Erdos479.Phase171CorrectedMaster
 public import ProofGen.Erdos479.Phase172RemainderSplit
 public import ProofGen.Erdos479.Phase173PsiRate
+public import ProofGen.Erdos479.Phase174ConductorGroup
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1459,6 +1460,14 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     identity ψ=Σμ(d)⌊X/d⌋-sums proved (`lam_eq_sum_log_mul_mu173`,
     `psiNat173_eq_sum_mu173`) with Stirling insufficiency documented
     (analysis only; sharp-width route NOT formalized). G1 remains OPEN.
+179. Phase 174 conductor grouping (`Phase174ConductorGroup.lean`):
+    tier A (G2 CLOSED, general q) — induced-character identity
+    psiChi(changeLevel ψ) = psiChi ψ − Σ_{p∣q}Σ_{a}log p·ψ(p)^a
+    (exact), correction ≤ω(q)·logX, character grouping
+    Σ_{χ mod q}=Σ_{d∣q}Σ^*_{ψ mod d} lift, count Σφ=φ(q);
+    q=2ℓ: ψ(X;2ℓ,1) grouped exact with ≤3logX correction.
+    G3 assessment: one-sided π≤√X+2ψ/logX insufficient; needs
+    AP-aware prime-power error + two-sided conversion (Phase 175).
 -/
 
 

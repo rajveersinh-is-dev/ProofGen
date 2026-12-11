@@ -226,6 +226,7 @@ import ProofGen.Erdos479.Phase170NotAvgCheb
 import ProofGen.Erdos479.Phase171CorrectedMaster
 import ProofGen.Erdos479.Phase172RemainderSplit
 import ProofGen.Erdos479.Phase173PsiRate
+import ProofGen.Erdos479.Phase174ConductorGroup
 import ProofGen.Erdos479.Main
 
 /-!
