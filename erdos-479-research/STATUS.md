@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 168 (`Terminal Repair`)**; Phases 9-167 committed on branch `erdos-479-phase9` (latest Erdős commit `fb70863`). Roadmap execution ongoing (Track Z/T).
+- **Latest Phase**: **Phase 169 (`AveragedChebotarev Correction`)**; Phases 9-168 committed on branch `erdos-479-phase9` (latest Erdős commit `26ba33b`). Roadmap execution ongoing (Track Z/T).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`9,200` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`9,204` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 169 Key Formalized Advances
+1. **CORRECTION**: Phase 134 AveragedChebotarev main term X/(ℓ²logX) incompatible with expansion mains X/(ℓ(ℓ−1)logX) (M4), X/(2ℓ(ℓ−1)logX) (Mk); corrected ∧ original impossible ∀k (ℓ=3 discrepancy).
+2. **Expansion components**: order-2ℓ split indicator, summed identities, deviation bounds.
+3. **Remainder assembly**: KMNCharRemainder169 ⟹ corrected ⟹ UBAveragedHypFour (5/2); remainder ⟹ ¬Original. Phase 170: unconditional ¬Original via ℓ=3. No discharge claimed.
 
 ## Phase 168 Key Formalized Advances
 1. **CS-repair refuted**: corrected bound exceeds CS budget ×4 in good regime (every δ<1 budget fails); weak-signed masters proved conditional (any c>0 suffices downstream, none proved).

@@ -192,6 +192,7 @@ public import ProofGen.Erdos479.Phase165PsiMean
 public import ProofGen.Erdos479.Phase166BV
 public import ProofGen.Erdos479.Phase167SecondMoment
 public import ProofGen.Erdos479.Phase168TerminalRepair
+public import ProofGen.Erdos479.Phase169AvgCheb
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1413,6 +1414,15 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     conductor regrouping components proved; blocker
     `conductorCoeff168` (d,A,q)-dependence pinpointed.
     Eventually-∀-good open (167 refutation conditional).
+174. Phase 169 AveragedChebotarev attack (`Phase169AvgCheb.lean`):
+    tier B-corrected+C — split indicator character expansion
+    (order-2ℓ chars, geometric sum) gives corrected mains
+    X/(ℓ(ℓ−1)logX) (M4) and X/(2ℓ(ℓ−1)logX) (Mk);
+    `not_corrected_and_original169`: corrected ∧ Phase 134
+    original impossible ∀k (ℓ=3 discrepancy X/(18logX)).
+    Under named `KMNCharRemainder169`: corrected AC ⟹
+    UBAveragedHypFour (coeff 5/2) — and remainder ⟹ ¬Original.
+    Phase 170: unconditional ¬Original via ℓ=3 Chebotarev.
 -/
 
 
