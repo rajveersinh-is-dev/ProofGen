@@ -207,3 +207,14 @@ the roadmap keeps those gates explicit.
 - Stop condition: a gate requiring Mathlib-absent deep input
   (uniform effective Chebotarev for KMN, abc) is recorded as
   blocked, not relabelled as progress.
+
+### Roadmap state update (2026-12-12, after Phase 175)
+- G2 conductor grouping: CLOSED (Phase 174, tier A).
+- G3 pi<->psi conversion: components only (Phase 175, tier C+);
+  completion in Phase 176.
+- G1 psi-rate: contour route at beta=5/8 CLOSED with proved
+  obstruction (Phase 173); needs sharp 1/log zero-free width
+  (open, classical-hard).
+- Uniform BT: conditional (Phase 164); single-modulus mean open.
+- Terminal package (Phase 171): KMNCharRemainder169 +
+  SignedEquidHypFour + AbcPow10 (+ finite side).
