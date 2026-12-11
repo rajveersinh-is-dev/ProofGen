@@ -5,15 +5,14 @@
 - Branch `erdos-479-phase9`; Phases 68–127 committed, roadmap `ba701ff`,
   reorg `c77bc93` (see git log for full hash chain),
   OpenCode stack (`5ba48ae`). Roadmap execution resumed (Phase 128+).
-- Verified baseline (Phase 131b): `lake build` exit 0, 8994 jobs;
-  axiom audit 19645 declarations, 0 non-standard;
+- Verified baseline (Phase 132): `lake build` exit 0, 8998 jobs;
+  axiom audit 19679 declarations, 0 non-standard;
   `Statement.lean` 0-byte diff.
 - Erdős 479 **OPEN**, reduced to UniformSplitPlusOneHypFour +
   AbcPow10 + SignedEquidHypFour (finite checks at 137 k values).
-  Split characterization (128) + tail discharged (129);
-  Parseval/primitive orthogonality (131a); weak large sieve
-  (131b, sharp form open). Gate G130 INCONCLUSIVE ×3.
-- Next: Phase 132 sharp large sieve attempt (dual form).
+  Split char (128), tail (129), Parseval (131a), weak+log large
+  sieves (131b/132); sharp sieve needs signed Hilbert.
+- Next: Phase 133 signed Hilbert inequality attempt.
 - Do NOT touch unrelated untracked files
   `ProofGen/Conjecture84Rad4Ecc4Part1.lean`,
   `ProofGen/Conjecture84Rad5Ecc6.lean`, or dirty phase21/28/29/36

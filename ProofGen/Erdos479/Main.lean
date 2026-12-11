@@ -155,6 +155,7 @@ public import ProofGen.Erdos479.Phase128SplitChar
 public import ProofGen.Erdos479.Phase129TailCount
 public import ProofGen.Erdos479.Phase131Parseval
 public import ProofGen.Erdos479.Phase131bLargeSieve
+public import ProofGen.Erdos479.Phase132SharpSieve
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1139,6 +1140,11 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     q≤Q gives `largeSieve_prim_weak` with coefficient
     `(QN+Q²)`. Sharp absolute-constant `(N+Q²)` form remains
     open (cross-modulus cancellation not formalized).
+137. Phase 132 large sieve with log loss (`Phase132SharpSieve.lean`):
+    Farey/Hilbert absolute-value route gives
+    `largeSieve_prim_log` with `C=3`, coefficient
+    `(N+Q²)·log(Q+2)`. Sharp form needs signed Hilbert
+    inequality (contour/Poisson argument absent from Mathlib).
 -/
 
 

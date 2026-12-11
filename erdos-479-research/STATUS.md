@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 130 (`SignedEquid Numerics`, integrated)**; Phases 9-131b committed on branch `erdos-479-phase9` (latest Erdős commit `a36266c`). Roadmap execution ongoing.
+- **Latest Phase**: **Phase 132 (`Large Sieve Log Loss`)**; Phases 9-131b committed on branch `erdos-479-phase9` (latest Erdős commit `0edec2b`). Roadmap execution ongoing.
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,994` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,998` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 132 Key Formalized Advances
+1. **Log-loss large sieve**: Farey/Hilbert absolute route ⇒ `largeSieve_prim_log` (C=3, (N+Q²)·log(Q+2)).
+2. Sharp form blocked on signed Hilbert inequality (absent from Mathlib).
+3. Remaining: signed Hilbert, BT, averaged Chebotarev, UBAveraged intermediate, AbcPow10, SignedEquid. No unconditional claim.
 
 ## Phase 130 Key Formalized Advances
 1. **Gate G130 INCONCLUSIVE ×3**: k=6 ratio 0.000 (main<5), k=10/18 ratios 0.667/0.798 (main<5); ECM added zero completions at k=6,10.
