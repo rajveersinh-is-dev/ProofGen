@@ -180,6 +180,7 @@ public import ProofGen.Erdos479.Phase153MiddleStrip
 public import ProofGen.Erdos479.Phase154SharpZFR
 public import ProofGen.Erdos479.Phase155Interp12
 public import ProofGen.Erdos479.Phase156Interp01
+public import ProofGen.Erdos479.Phase157MertensRate
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1314,6 +1315,12 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `MVBoundHyp` ⟹ unconditional ZFR width
     ≍1/(|t|^{5/4}(log|t|)⁵) (vs Phase 153 |t|^{−24}); sharp
     1/log width still open.
+162. Phase 157 Mertens rate attempt (`Phase157MertensRate.lean`):
+    tier B/C — rectangle contour components + conditional
+    assembly (`ZetaInvBoundHyp157` + `PerronHyp157` named) and a
+    proved obstruction: with width ≍T^{−5/4} the contour error is
+    ≳N(log N)^{1/5} for every T (no rate; route refuted at this
+    width). Sharper width exponent (<1) is Phase 158 target.
 -/
 
 
