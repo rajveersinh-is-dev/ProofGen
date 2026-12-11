@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 177 (`Sharp Width`)**; Phases 9-176 committed on branch `erdos-479-phase9` (latest Erdős commit `ec2d591`). Roadmap execution ongoing (Track Z/T).
+- **Latest Phase**: **Phase 178 (`ψ-Rate from Sharp Package`)**; Phases 9-177 committed on branch `erdos-479-phase9` (latest Erdős commit `a97f1a3`). Roadmap execution ongoing (Track Z/T).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`9,260` jobs**, zero errors, zero `sorry` warnings.
-- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`20,937` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+- `lake build`: **Exit `0`**, **`9,262` jobs**, zero errors, zero `sorry` warnings.
+- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`20,970` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 178 Key Formalized Advances
+1. **psiRate_of_sharp178**: ψ-rate O(X/log²X) under LogDerivBound177 + SharpWidth173 + SmallLogDerivHyp178 + PerronRectHyp178 (named).
+2. **Balance proved**: T=exp(η√logX), η=min(c'/4,1/2); vertical/horizontal/Perron terms ≤CX/log²X; residue X at s=1.
+3. Perron-rectangle derivation open (Phase 179). No unconditional claim.
 
 ## Phase 177 Key Formalized Advances
 1. **3-4-1 in −ζ'/ζ form** from the Λ Dirichlet series + trig positivity (unconditional).

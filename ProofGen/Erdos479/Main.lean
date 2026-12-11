@@ -201,6 +201,7 @@ public import ProofGen.Erdos479.Phase174ConductorGroup
 public import ProofGen.Erdos479.Phase175PiPsi
 public import ProofGen.Erdos479.Phase176PiPsiConv
 public import ProofGen.Erdos479.Phase177SharpWidth
+public import ProofGen.Erdos479.Phase178PsiRateSharp
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1491,6 +1492,13 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     quantified: Phase 160 polynomial 1/ζ bound forces polynomial
     log-derivative loss, circular with ZFR. Unconditional sharp
     width NOT reached.
+183. Phase 178 ψ-rate from sharp package (`Phase178PsiRateSharp.lean`):
+    tier B — named `SharpWidth173` (from 177 via ZeroPrincipalPart),
+    `SmallLogDerivHyp178`, `PerronRectHyp178`; balance
+    T(X)=exp(η√logX), η=min(c'/4,1/2): vertical/horizontal/Perron
+    terms all ≤C·X/(logX)² (proved), residue X at s=1.
+    `psiRate_of_sharp178` proved conditional; Perron-rectangle
+    derivation (Λ inversion + rectangle identity) is Phase 179.
 -/
 
 
