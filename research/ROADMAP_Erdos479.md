@@ -159,3 +159,51 @@ projects whose unconditional success is unlikely; the terminal
 state (138b) — a clean conditional theorem on standard-named
 conjectures — is the realistic best outcome. Any phase claiming
 more must show the discharged hypothesis explicitly.
+
+## Post-Phase-154 roadmap (written 2026-12-11, after Phase 154 audit PASS)
+
+State: build 9172 jobs, audit 20537 declarations. Erdos 479 OPEN.
+Terminal reduction (Phase 141) needs AveragedChebotarevHypFour +
+AbcPow10 + SecondMomentHypFour. The zeta program below feeds the
+analytic inputs (BT/Type-II/Mertens) but does NOT by itself discharge
+AveragedChebotarev (KMN-field Chebotarev), SecondMoment, or abc;
+the roadmap keeps those gates explicit.
+
+### Track Z (zeta inputs)
+- Phase 155 (selected): entire G=(z-1)zeta(z) via Mathlib
+  riemannZeta_1; a priori polynomial bound for G on [1,2] via FE
+  reflection to [-1,0] (Phase 152) + Gamma-cos shift lemma for
+  Re in [-1,0] (split [3/2,2] by series, |t|<=2 by compactness);
+  localized Hadamard interpolation with DISTINCT boundary constants
+  on [1,2] (Gaussian damping supplies BddAbove; Phase 154 pattern)
+  giving zeta(1+delta+it) << (log|t|)^{1-delta} type bound.
+  ZFR width improvement assembled honestly from the result
+  (target (log)^{-9} via Phase 151 MV assembly if quantifiers fit;
+  sharp 1/log not promised).
+- Phase 156 (gate): derivative/MV bound near Re=1 from Phase 155
+  interpolation (Cauchy on discs staying in Re>1), or sigma-dependent
+  interpolation on [0,1] if 155 stalls. Gate: explicit D(t) bound.
+- Phase 157 (gate): quantitative Mertens rate by contour shift
+  (needs ZFR width + zeta'/zeta bounds on shifted contour;
+  width (log T)^{-9} suffices for rate exp(-c (log x)^{1/10})
+  after T optimization, per classical contour-shift bookkeeping).
+- Phase 158 (gate): uniform Brun-Titchmarsh assembly from
+  Vaughan (135) + Type-II epsilon-form (149) + quantitative
+  Mertens (157). Gate: explicit uniform bound or pinpointed gap.
+
+### Track T (terminal hypotheses, parallel gates)
+- AveragedChebotarevHypFour: attempt discharge via Hooley-type
+  averaging once uniform BT (158) exists; expected hard gate
+  (KMN Chebotarev beyond cyclotomic BT). If blocked, keep named.
+- SecondMomentHypFour: attack via Phase 138 reduction converse /
+  equidistribution inputs; independent of Track Z.
+- AbcPow10: no known route except k=4^a bypass (already-known
+  family). Keep named; do not claim.
+
+### Standing rules
+- Honest tiers per phase (A/B/C); conditional results name hyps.
+- Full lake build + axiom audit after final edit of each phase;
+  independent auditor PASS before next phase.
+- Stop condition: a gate requiring Mathlib-absent deep input
+  (uniform effective Chebotarev for KMN, abc) is recorded as
+  blocked, not relabelled as progress.
