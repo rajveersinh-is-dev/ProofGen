@@ -157,6 +157,7 @@ public import ProofGen.Erdos479.Phase131Parseval
 public import ProofGen.Erdos479.Phase131bLargeSieve
 public import ProofGen.Erdos479.Phase132SharpSieve
 public import ProofGen.Erdos479.Phase133Hilbert
+public import ProofGen.Erdos479.Phase134AvgChebotarev
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1151,6 +1152,12 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     (cotangent kernel, constant 5/δ; line version 6π/δ),
     hence sharp large sieve `largeSieve_prim_sharp` with
     absolute C=8 and no logarithm. Roadmap Phase 133 complete.
+139. Phase 134 averaged Chebotarev (`Phase134AvgChebotarev.lean`):
+    Hooley-form named hypothesis `AveragedChebotarevHypFour`
+    (summed split-count error ≤ C·X/(log X)²) implies
+    `UBAveragedHypFour` (Phase 98 assembly adapted; tail not
+    used, UBAveraged sum stops at √X·log X). Master variant +
+    k=6,10 corollaries. Hypothesis remains open.
 -/
 
 

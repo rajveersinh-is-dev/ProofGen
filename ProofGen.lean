@@ -186,6 +186,7 @@ import ProofGen.Erdos479.Phase131Parseval
 import ProofGen.Erdos479.Phase131bLargeSieve
 import ProofGen.Erdos479.Phase132SharpSieve
 import ProofGen.Erdos479.Phase133Hilbert
+import ProofGen.Erdos479.Phase134AvgChebotarev
 import ProofGen.Erdos479.Main
 
 /-!

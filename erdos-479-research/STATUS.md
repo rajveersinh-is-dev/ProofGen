@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 133 (`Signed Hilbert / Sharp Sieve`)**; Phases 9-132 committed on branch `erdos-479-phase9` (latest Erdős commit `3d7b38b`). Roadmap execution ongoing.
+- **Latest Phase**: **Phase 134 (`Averaged Chebotarev`)**; Phases 9-133 committed on branch `erdos-479-phase9` (latest Erdős commit `cdced62`). Roadmap execution ongoing.
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`9,040` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`9,042` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 134 Key Formalized Advances
+1. **AveragedChebotarevHypFour** (Hooley form) named; proved to imply UBAveragedHypFour.
+2. Master variant on AveragedChebotarev + AbcPow10 + SignedEquid (k=6,10 corollaries).
+3. Remaining: AveragedChebotarev itself, BT uniform, AbcPow10, SignedEquid. No unconditional claim.
 
 ## Phase 133 Key Formalized Advances
 1. **Signed Hilbert inequality**: Abel regularisation ⇒ circle cot (5/δ), line (6π/δ), circDisp (7π/δ) forms.

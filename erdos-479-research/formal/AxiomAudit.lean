@@ -19847,3 +19847,8 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.additive_sharp_le
 #print axioms ProofGen.Erdos479.additive_farey_sharp
 #print axioms ProofGen.Erdos479.largeSieve_prim_sharp
+#print axioms ProofGen.Erdos479.exists_forall_log_ge
+#print axioms ProofGen.Erdos479.UBAveragedHypFour_of_averagedChebotarev
+#print axioms ProofGen.Erdos479.A_infinite_of_averagedChebotarev_abcPow10_signed
+#print axioms ProofGen.Erdos479.A_six_infinite_of_averagedChebotarev_abcPow10_signed
+#print axioms ProofGen.Erdos479.A_ten_infinite_of_averagedChebotarev_abcPow10_signed
