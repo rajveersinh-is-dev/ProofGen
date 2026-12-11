@@ -172,6 +172,7 @@ public import ProofGen.Erdos479.Phase145DeltaParam
 public import ProofGen.Erdos479.Phase146TerminalFam
 public import ProofGen.Erdos479.Phase147DeltaParam2
 public import ProofGen.Erdos479.Phase148CentralTypeII
+public import ProofGen.Erdos479.Phase149Mertens
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1253,6 +1254,12 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     Mertens input `|M_Q(d)|≤E(d)`. Trivial bound |M_Q(d)|≤Q/d
     loses factor ≈Q·logQ on MN term — loss localized exactly;
     quantitative Mertens absent from Mathlib (tier C).
+154. Phase 149 Mertens o(x) (`Phase149Mertens.lean`):
+    `M(x)/x → 0` proved via μ± Wiener–Ikehara (residue
+    cancellation 3/π²); ε-form Mertens input plugged into
+    Phase 148 assembly (`typeII_central_bound_epsilon_merged`,
+    MN-coefficient ε·Q·logQ + (X₀(ε)+1)·Q — sharper form not
+    claimed). Quantitative rate remains open.
 -/
 
 
