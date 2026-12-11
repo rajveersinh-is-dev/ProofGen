@@ -19730,3 +19730,15 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.tailSum_splitPrimesLe_M4_le_eps
 #print axioms ProofGen.Erdos479.tailSum_splitPrimesLe_Mk_le_eps
 #print axioms ProofGen.Erdos479.tailSum_badFour_le_eps
+#print axioms ProofGen.Erdos479.conj_char_eq_inv_char
+#print axioms ProofGen.Erdos479.sum_char_mul_conj_char
+#print axioms ProofGen.Erdos479.sum_char_mul_conj_char_nat
+#print axioms ProofGen.Erdos479.parseval_complex_pair
+#print axioms ProofGen.Erdos479.parseval_general
+#print axioms ProofGen.Erdos479.parseval_diagonal
+#print axioms ProofGen.Erdos479.parseval_Icc
+#print axioms ProofGen.Erdos479.sum_primitive_norm_sq_le_parseval
+#print axioms ProofGen.Erdos479.changeLevel_natCast
+#print axioms ProofGen.Erdos479.sum_conductor_filter_eq_sum_primitive
+#print axioms ProofGen.Erdos479.sum_char_eq_sum_primitive
+#print axioms ProofGen.Erdos479.sum_primitive_char_mul_conj_eq

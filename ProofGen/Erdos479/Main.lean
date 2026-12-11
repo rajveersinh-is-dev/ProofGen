@@ -153,6 +153,7 @@ public import ProofGen.Erdos479.Phase123MoreK23
 public import ProofGen.Erdos479.Phase124WeakMaster
 public import ProofGen.Erdos479.Phase128SplitChar
 public import ProofGen.Erdos479.Phase129TailCount
+public import ProofGen.Erdos479.Phase131Parseval
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1126,6 +1127,12 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `≤ ε·π(X)` eventually (`tailSum_badFour_le_eps`, k∉{0,±1}).
     Gate G129 passed (tail); intermediate range remains inside
     `UBAveragedHypFour`.
+135. Phase 131a Parseval + primitive orthogonality
+    (`Phase131Parseval.lean`): generalized fixed-modulus
+    Parseval (correct unit-class form; scout's double-counting
+    RHS corrected) and exact Möbius primitive orthogonality
+    summed over moduli (`sum_primitive_char_mul_conj_eq`).
+    Roadmap Phase 131a complete; large-sieve duality is 131b.
 -/
 
 
