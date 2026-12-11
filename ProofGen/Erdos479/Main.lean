@@ -169,6 +169,7 @@ public import ProofGen.Erdos479.Phase142OddBang
 public import ProofGen.Erdos479.Phase143GeneralBang
 public import ProofGen.Erdos479.Phase144Base2Bang
 public import ProofGen.Erdos479.Phase145DeltaParam
+public import ProofGen.Erdos479.Phase146TerminalFam
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1235,6 +1236,11 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     tables per parity; yB=|k| split at primeSetUpTo 3, tail
     factors positive uniformly — no enumeration), plus
     HrAll for e=2^s and averaged-form capstones for the family.
+151. Phase 146 terminal family (`Phase146TerminalFam.lean`):
+    terminal-form (SecondMoment) corollaries for k=2·3^e
+    (general e given HrAll; e=2^s unconditional finite side)
+    and PairsSecondMoment variant, via Phase 141 terminal
+    master + Phase 145 parametric finite checks.
 -/
 
 

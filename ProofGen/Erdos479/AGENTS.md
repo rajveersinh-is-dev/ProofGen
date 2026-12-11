@@ -5,8 +5,8 @@
 - Branch `erdos-479-phase9`; Phases 68–127 committed, roadmap `ba701ff`,
   reorg `c77bc93` (see git log for full hash chain),
   OpenCode stack (`5ba48ae`). Roadmap execution resumed (Phase 128+).
-- Verified baseline (Phase 145): `lake build` exit 0, 9064 jobs;
-  axiom audit 20166 declarations, 0 non-standard;
+- Verified baseline (Phase 146): `lake build` exit 0, 9066 jobs;
+  axiom audit 20169 declarations, 0 non-standard;
   `Statement.lean` 0-byte diff.
 - Erdős 479 **OPEN**, terminal form (Phase 141): AveragedChebotarevHypFour +
   AbcPow10 + SecondMomentHypFour (finite checks at 138 k values
@@ -15,8 +15,8 @@
   (133), averaged implication (134), Vaughan+mean (135),
   Type-II subrange (136), HrAll gcd classification (137),
   Signed moment reduction (138), Bang all bases (139+142+143+144),
-  Delta 162 (140), parametric Delta family (145).
-- Next: Phase 146 terminal-form family corollaries.
+  Delta 162 (140), parametric Delta family (145), terminal family (146).
+- Next: Phase 147 parametric Delta family k=2^s·3.
 - Do NOT touch unrelated untracked files
   `ProofGen/Conjecture84Rad4Ecc4Part1.lean`,
   `ProofGen/Conjecture84Rad5Ecc6.lean`, or dirty phase21/28/29/36

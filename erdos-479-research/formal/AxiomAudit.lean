@@ -20267,3 +20267,6 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.hrAll145_two_mul_three_pow_pow_two
 #print axioms ProofGen.Erdos479.A_two_mul_three_pow_infinite_of_averagedChebotarev_abcPow10_signed
 #print axioms ProofGen.Erdos479.A_two_mul_three_pow_pow_two_infinite_of_averagedChebotarev_abcPow10_signed
+#print axioms ProofGen.Erdos479.A_two_mul_three_pow_infinite_terminal_of_hrAll
+#print axioms ProofGen.Erdos479.A_two_mul_three_pow_pow_two_infinite_terminal
+#print axioms ProofGen.Erdos479.A_two_mul_three_pow_pow_two_infinite_terminal_of_pairs
