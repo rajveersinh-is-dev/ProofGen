@@ -146,6 +146,7 @@ public import ProofGen.Erdos479.Phase116MoreK16
 public import ProofGen.Erdos479.Phase117MoreK17
 public import ProofGen.Erdos479.Phase118MoreK18
 public import ProofGen.Erdos479.Phase119MoreK19
+public import ProofGen.Erdos479.Phase120MoreK20
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1074,6 +1075,12 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     210 has {2,3,5,7} 256-pair base — first four-odd-prime
     case, succeeded). Coverage now one hundred thirteen
     values, each under uniform split bound + abc + HTADFour.
+128. Phase 120 batch (`Phase120MoreK20.lean`): master corollaries
+    for k=222, 224, 226, 228, 230, −82 (valuation-1 witnesses
+    3,7,113,3,5,41; DeltaBasePosFour exact values at yB=|k|;
+    222/228/230 64-pair bases). Coverage now one hundred
+    nineteen values, each under uniform split bound + abc +
+    HTADFour.
 -/
 
 
