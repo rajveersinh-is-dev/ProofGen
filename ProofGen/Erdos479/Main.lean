@@ -159,6 +159,7 @@ public import ProofGen.Erdos479.Phase132SharpSieve
 public import ProofGen.Erdos479.Phase133Hilbert
 public import ProofGen.Erdos479.Phase134AvgChebotarev
 public import ProofGen.Erdos479.Phase135BrunTitchmarsh
+public import ProofGen.Erdos479.Phase136TypeII
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1165,6 +1166,12 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     prime-modulus π(X;q,a) bound with √φ(q)-loss error term.
     Full uniform BT NOT proved (needs BV-strength Type-II);
     general 2ℓ corollary not obtained (prime-modulus only).
+141. Phase 136 Type-II dyadic estimates (`Phase136TypeII.lean`):
+    box/dyadic bilinear mean bound in subrange Q²≲N
+    (`typeII_dyadic_mean_le_of_sq_le`, ≤24·MN·Σ|α|²Σ|β|²);
+    central BV regime blocked (sup bound loses factor M vs
+    sieve Q² term; needs joint fourth-moment treatment).
+    Vaughan-core form proved without ζ-convolution assembly.
 -/
 
 

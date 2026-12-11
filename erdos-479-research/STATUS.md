@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 135 (`Brun-Titchmarsh Attempt`)**; Phases 9-134 committed on branch `erdos-479-phase9` (latest Erdős commit `52f8f36`). Roadmap execution ongoing.
+- **Latest Phase**: **Phase 136 (`Type-II Dyadic Estimates`)**; Phases 9-135 committed on branch `erdos-479-phase9` (latest Erdős commit `60d5667`). Roadmap execution ongoing.
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`9,044` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`9,046` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 136 Key Formalized Advances
+1. **Dyadic Type-II bound** in subrange Q²≤N (≤24·MN·Σ|α|²Σ|β|²) via sharp sieve + sup CS.
+2. Central BV regime blocked (sup loses M vs Q² term; needs fourth-moment treatment) — documented.
+3. Remaining: central Type-II/BT, averaged Chebotarev, AbcPow10, SignedEquid. No unconditional claim.
 
 ## Phase 135 Key Formalized Advances
 1. **Vaughan identity** for Λ + sharp-sieve Λ mean value (96(X+Q²)X log X).

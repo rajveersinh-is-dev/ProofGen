@@ -19872,3 +19872,12 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.piAP_le_trivial
 #print axioms ProofGen.Erdos479.vaughanTypeI1_abs_le
 #print axioms ProofGen.Erdos479.sum_prim_vaughanTypeI1_le
+#print axioms ProofGen.Erdos479.bilinCharSum_eq_mul
+#print axioms ProofGen.Erdos479.norm_charSum_sq_le
+#print axioms ProofGen.Erdos479.typeII_box_mean_le
+#print axioms ProofGen.Erdos479.typeII_dyadic_mean_le
+#print axioms ProofGen.Erdos479.typeII_dyadic_mean_le_symm
+#print axioms ProofGen.Erdos479.typeII_dyadic_mean_le_min
+#print axioms ProofGen.Erdos479.typeII_dyadic_mean_le_of_sq_le
+#print axioms ProofGen.Erdos479.typeII_dyadic_support_mean_le
+#print axioms ProofGen.Erdos479.typeII_dyadic_vaughanCore_mean_le
