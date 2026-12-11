@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 165 (`Psi-Mean Components`)**; Phases 9-164 committed on branch `erdos-479-phase9` (latest Erdős commit `edc54fd`). Roadmap execution ongoing (Track Z/T).
+- **Latest Phase**: **Phase 166 (`BV Assembly`)**; Phases 9-165 committed on branch `erdos-479-phase9` (latest Erdős commit `88264e2`). Roadmap execution ongoing (Track Z/T).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`9,194` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`9,196` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 166 Key Formalized Advances
+1. **Weighted primitive means unconditional**: exact √(Q·logX) loss vs BV isolated; three-piece Vaughan split.
+2. **Conditional BVChi**: under UniformVaughanPieceMeanHyp166 (BV-strength, packages TypeI₂/TypeII/coprime/cutoff gaps).
+3. **Downstream verdict**: AveragedChebotarev NOT implied by BV (density mismatch: Kummer cut is Chebotarev itself; range; π-vs-ψ). Phase 167: SecondMoment attack. No unconditional claim.
 
 ## Phase 165 Key Formalized Advances
 1. **Prime kernel + single-modulus means**: kernel φ−1/−1/0; Parseval (X+q)Σ|a|²; TypeI₁/bilinear/Vaughan-core bounds.

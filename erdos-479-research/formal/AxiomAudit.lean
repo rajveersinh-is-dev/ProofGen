@@ -20832,3 +20832,17 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.piAP_le_of_uniformPsiMeanHyp165Log165
 #print axioms ProofGen.Erdos479.uniformBT_prime_of_uniformPsiMeanHyp165Log165_ex
 #print axioms ProofGen.Erdos479.piAP_le_prime_sq_le165
+#print axioms ProofGen.Erdos479.psiChiOf_vonMangoldt_eq166
+#print axioms ProofGen.Erdos479.sq_sum_filter_norm_div_totient_le166
+#print axioms ProofGen.Erdos479.primAbsSum166_sq_le166
+#print axioms ProofGen.Erdos479.primMeanSq166_le_unweighted166
+#print axioms ProofGen.Erdos479.primMeanSq166_psi_le_uncond166
+#print axioms ProofGen.Erdos479.primMeanSq166_typeI1_le_uncond166
+#print axioms ProofGen.Erdos479.primAbsSum166_sq_le_uncond166
+#print axioms ProofGen.Erdos479.primAbsSum166_sq_le_uncond_clean166
+#print axioms ProofGen.Erdos479.primMeanSq166_psi_le_three166
+#print axioms ProofGen.Erdos479.psiChiOf_eq_sum_filter_coprime166
+#print axioms ProofGen.Erdos479.bilinCharSum_filter_coprime166
+#print axioms ProofGen.Erdos479.mertensSum_norm_le_epsilon_fixed166
+#print axioms ProofGen.Erdos479.bvChi166_of_uniformVaughanPieceMeanHyp166
+#print axioms ProofGen.Erdos479.exists_bvChi166_of_uniformVaughanPieceMeanHyp166

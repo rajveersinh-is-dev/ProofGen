@@ -189,6 +189,7 @@ public import ProofGen.Erdos479.Phase162SmallIm
 public import ProofGen.Erdos479.Phase163Perron
 public import ProofGen.Erdos479.Phase164UniformBT
 public import ProofGen.Erdos479.Phase165PsiMean
+public import ProofGen.Erdos479.Phase166BV
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1387,6 +1388,13 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `UniformPsiMeanHyp165Log` (log¹) defined; conditional BT with
     √log loss under it; unconditional π corollary (constant 10 vs
     28, √φ loss remains). Saving TypeI₂/II (BV/BDH) still missing.
+171. Phase 166 BV assembly (`Phase166BV.lean`):
+    tier B+C — weighted primitive mean components (unconditional,
+    exact √(Q·logX) loss vs BV) + conditional BVChi under named
+    `UniformVaughanPieceMeanHyp166` (BV-strength; packages missing
+    TypeI₂/TypeII/coprime/cutoff pieces). Downstream verdict:
+    `AveragedChebotarevHypFour` NOT implied (density mismatch
+    1/φ(2ℓ) vs X/(ℓ²logX) Kummer cut; range; π-vs-ψ) — pinpointed.
 -/
 
 
