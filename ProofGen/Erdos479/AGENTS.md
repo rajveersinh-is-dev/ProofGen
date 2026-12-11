@@ -2,17 +2,18 @@
 
 ## Current verified state
 
-- Branch `erdos-479-phase9`; Phases 68–122 committed
-  (`bdf0b7b`/`c216f03`/`a466330`/`edda672`/`56266a2`/`5dff4fa`/`7151193`/`df8d469`/`1d93549`/`378f437`/`3ed6233`/`c726636`/`4054d2d`/`85bb718`/`6fdc6df`/`37f4165`/`1c4f998`/`8e48814`/`cf80427`/`ccdf4eb`/`3461f5c`/`1173f69`/`498f9c3`/`57cfebc`/`8e8e3c6`/`b82fba3`/`340dcca`/`a96e91e`/`3e9b8ab`/`930ee2e`/`31440b7`/`341ec53`/`8c3411f`/`54bbd96`/`98692d4`/`6194505`/`201a884`/`2d7cf2e`/`4bbf153`/`47f02a7`/`fd07295`/`04e0e7a`/`5dfd6f4`/`e7a3a81`/`00298f7`/`f3b71ef`/`49a4a69`/`1601d56`/`4d2a05f`/`1d996db`/`f73e32c`/`1ca0bf5`),
-  OpenCode stack (`5ba48ae`), Phases 69–122 audited PASS; Phase 123 on top (91/94 scout-only).
-- Verified baseline (Phase 123): `lake build` exit 0, 8984 jobs;
-  axiom audit 19582 declarations, 0 non-standard;
+- Branch `erdos-479-phase9`; Phases 68–123 committed
+  (`bdf0b7b`/`c216f03`/`a466330`/`edda672`/`56266a2`/`5dff4fa`/`7151193`/`df8d469`/`1d93549`/`378f437`/`3ed6233`/`c726636`/`4054d2d`/`85bb718`/`6fdc6df`/`37f4165`/`1c4f998`/`8e48814`/`cf80427`/`ccdf4eb`/`3461f5c`/`1173f69`/`498f9c3`/`57cfebc`/`8e8e3c6`/`b82fba3`/`340dcca`/`a96e91e`/`3e9b8ab`/`930ee2e`/`31440b7`/`341ec53`/`8c3411f`/`54bbd96`/`98692d4`/`6194505`/`201a884`/`2d7cf2e`/`4bbf153`/`47f02a7`/`fd07295`/`04e0e7a`/`5dfd6f4`/`e7a3a81`/`00298f7`/`f3b71ef`/`49a4a69`/`1601d56`/`4d2a05f`/`1d996db`/`f73e32c`/`1ca0bf5`/`2e295eb`),
+  OpenCode stack (`5ba48ae`), Phases 69–123 audited PASS; Phase 124 on top (91/94 scout-only).
+- Verified baseline (Phase 124): `lake build` exit 0, 8986 jobs;
+  axiom audit 19590 declarations, 0 non-standard;
   `Statement.lean` 0-byte diff.
-- Master coverage: one hundred thirty-seven k values (Phases 100-123).
+- Master coverage: one hundred thirty-seven k values (Phases 100-123),
+  now also in weakened form (Phase 124 master + k=6,10 corollaries).
   HrAll false when odd part is p^e (e≥3) — k=108 excluded.
-- BATCH PROGRAM CLOSED (user pivot 2026-12-11): per-k expansion
-  does not advance the analytic hypotheses.
-- Next: Phase 124 — hypothesis-attack scout (UniformSplit/HTAD/abc).
+- BATCH PROGRAM CLOSED (user pivot 2026-12-11).
+- Next: attack weak hypotheses (sieve route to UBAveraged /
+  computational SignedEquid evidence / construction route).
 - Do NOT touch unrelated untracked files
   `ProofGen/Conjecture84Rad4Ecc4Part1.lean`,
   `ProofGen/Conjecture84Rad5Ecc6.lean`, or dirty phase21/28/29/36
@@ -92,6 +93,7 @@
   Phase 121: batch k=232,234,236,238,240,−86.
   Phase 122: batch k=242,244,246,248,252,−90.
   Phase 123: batch k=254,258,260,262,264,−94 (FINAL batch; program closed).
+  Phase 124: weakened master (UniformSplitPlusOne + AbcPow10 + SignedEquid).
 
 ## Lean pitfalls (accumulated, likely to recur)
 

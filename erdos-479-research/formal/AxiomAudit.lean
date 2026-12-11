@@ -19683,3 +19683,11 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.padicValRat_3_twohundredsixtyfour
 #print axioms ProofGen.Erdos479.hrAll_twohundredsixtyfour
 #print axioms ProofGen.Erdos479.A_twohundredsixtyfour_infinite_of_uniformSplit_abc_HTAD
+#print axioms ProofGen.Erdos479.uniformSplitPlusOne_of_uniformSplit
+#print axioms ProofGen.Erdos479.UBAveragedHypFour_of_uniformSplitPlusOneHypFour
+#print axioms ProofGen.Erdos479.tendsto_mainFour_of_abcPow10_of_tendsto_sumInvPrimeFour
+#print axioms ProofGen.Erdos479.A_infinite_of_UBAvg_abcPow10_signed_of_sectorSplit
+#print axioms ProofGen.Erdos479.A_infinite_of_uniformSplitPlusOne_abcPow10_signed
+#print axioms ProofGen.Erdos479.A_infinite_of_strong_of_weak_master
+#print axioms ProofGen.Erdos479.A_six_infinite_of_uniformSplitPlusOne_abcPow10_signed
+#print axioms ProofGen.Erdos479.A_ten_infinite_of_uniformSplitPlusOne_abcPow10_signed

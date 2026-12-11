@@ -150,6 +150,7 @@ public import ProofGen.Erdos479.Phase120MoreK20
 public import ProofGen.Erdos479.Phase121MoreK21
 public import ProofGen.Erdos479.Phase122MoreK22
 public import ProofGen.Erdos479.Phase123MoreK23
+public import ProofGen.Erdos479.Phase124WeakMaster
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1102,6 +1103,15 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     258/260/264 64-pair bases). Coverage now one hundred
     thirty-seven values, each under uniform split bound + abc +
     HTADFour.
+132. Phase 124 weakened master (`Phase124WeakMaster.lean`):
+    scout-driven refactor — the same infinitude conclusions now
+    follow from strictly weaker named hypotheses:
+    `UniformSplitPlusOneHypFour` (+1 integrality-safe form),
+    `AbcPow10` (ε=1/10), and `SignedEquidHypFour` (one-sided,
+    replacing HTADFour's two-sided o(·)). All three remain
+    open and unproved; Mathlib contains none of the needed
+    analytic inputs (no Chebotarev, no character-sum bounds,
+    no effective uniformity). Erdős 479 remains open.
 -/
 
 

@@ -114,11 +114,13 @@ characterization (Phase 60), then PIT (Phase 44: deepest blocker —
 
 1. UniformSplitPrimeUpperHypFour (effective Chebotarev);
    abc; HTADFour. Batches CLOSED after Phase 123 (137 covered);
-   next: attack/weaken the hypotheses themselves (Phase 124).
+   Phase 124 weakened the named hyps to UniformSplitPlusOne +
+   AbcPow10 + SignedEquidHypFour (all still open); next: attack
+   those (sieve route / computational evidence / constructions).
 2. ζ_K continuation / PIT (now: counting estimate); abc/ω₂/HT-AD/
    intermediate-UB routes stay conditional, always named.
 
-Numbers of record (Phase 123): build 8984 jobs, 19582 audited
+Numbers of record (Phase 124): build 8986 jobs, 19590 audited
 declarations. Empirical census: 746 hits to
 NMAX≥20M (87 k), 206 witnesses through Phase 52; adjoin
 continuations are single-step only at 8/94 stop points — iteration
