@@ -158,6 +158,7 @@ public import ProofGen.Erdos479.Phase131bLargeSieve
 public import ProofGen.Erdos479.Phase132SharpSieve
 public import ProofGen.Erdos479.Phase133Hilbert
 public import ProofGen.Erdos479.Phase134AvgChebotarev
+public import ProofGen.Erdos479.Phase135BrunTitchmarsh
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1158,6 +1159,12 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `UBAveragedHypFour` (Phase 98 assembly adapted; tail not
     used, UBAveraged sum stops at √X·log X). Master variant +
     k=6,10 corollaries. Hypothesis remains open.
+140. Phase 135 Brun–Titchmarsh attempt (`Phase135BrunTitchmarsh.lean`):
+    Vaughan identity + sharp-sieve mean value
+    `Σ_{q≤Q}Σ_{prim χ}|ψ(X,χ)|² ≤ 96(X+Q²)X log X` and
+    prime-modulus π(X;q,a) bound with √φ(q)-loss error term.
+    Full uniform BT NOT proved (needs BV-strength Type-II);
+    general 2ℓ corollary not obtained (prime-modulus only).
 -/
 
 
