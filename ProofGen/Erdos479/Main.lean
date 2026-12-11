@@ -142,6 +142,7 @@ public import ProofGen.Erdos479.Phase112MoreK12
 public import ProofGen.Erdos479.Phase113MoreK13
 public import ProofGen.Erdos479.Phase114MoreK14
 public import ProofGen.Erdos479.Phase115MoreK15
+public import ProofGen.Erdos479.Phase116MoreK16
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1047,6 +1048,11 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     168/170/174 64-pair bases; maxHeartbeats bump on full sums).
     Coverage now eighty-nine values, each under uniform split
     bound + abc + HTADFour.
+124. Phase 116 batch (`Phase116MoreK16.lean`): master corollaries
+    for k=178, 180, 182, 184, 186, −66 (valuation-1 witnesses
+    89,5,7,23,3,3; DeltaBasePosFour exact values at yB=|k|;
+    180/182/186/−66 64-pair bases). Coverage now ninety-five
+    values, each under uniform split bound + abc + HTADFour.
 -/
 
 
