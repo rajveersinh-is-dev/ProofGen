@@ -2,15 +2,15 @@
 
 ## Current verified state
 
-- Branch `erdos-479-phase9`; Phases 68–112 committed
-  (`bdf0b7b`/`c216f03`/`a466330`/`edda672`/`56266a2`/`5dff4fa`/`7151193`/`df8d469`/`1d93549`/`378f437`/`3ed6233`/`c726636`/`4054d2d`/`85bb718`/`6fdc6df`/`37f4165`/`1c4f998`/`8e48814`/`cf80427`/`ccdf4eb`/`3461f5c`/`1173f69`/`498f9c3`/`57cfebc`/`8e8e3c6`/`b82fba3`/`340dcca`/`a96e91e`/`3e9b8ab`/`930ee2e`/`31440b7`/`341ec53`/`8c3411f`/`54bbd96`/`98692d4`/`6194505`/`201a884`/`2d7cf2e`/`4bbf153`/`47f02a7`/`fd07295`/`04e0e7a`),
-  OpenCode stack (`5ba48ae`), Phases 69–112 audited PASS; Phase 113 on top (91/94 scout-only).
-- Verified baseline (Phase 113): `lake build` exit 0, 8964 jobs;
-  axiom audit 10473 declarations, 0 non-standard;
+- Branch `erdos-479-phase9`; Phases 68–113 committed
+  (`bdf0b7b`/`c216f03`/`a466330`/`edda672`/`56266a2`/`5dff4fa`/`7151193`/`df8d469`/`1d93549`/`378f437`/`3ed6233`/`c726636`/`4054d2d`/`85bb718`/`6fdc6df`/`37f4165`/`1c4f998`/`8e48814`/`cf80427`/`ccdf4eb`/`3461f5c`/`1173f69`/`498f9c3`/`57cfebc`/`8e8e3c6`/`b82fba3`/`340dcca`/`a96e91e`/`3e9b8ab`/`930ee2e`/`31440b7`/`341ec53`/`8c3411f`/`54bbd96`/`98692d4`/`6194505`/`201a884`/`2d7cf2e`/`4bbf153`/`47f02a7`/`fd07295`/`04e0e7a`/`5dfd6f4`),
+  OpenCode stack (`5ba48ae`), Phases 69–113 audited PASS; Phase 114 on top (91/94 scout-only).
+- Verified baseline (Phase 114): `lake build` exit 0, 8966 jobs;
+  axiom audit 11078 declarations, 0 non-standard;
   `Statement.lean` 0-byte diff.
-- Master coverage: seventy-seven k values (Phases 100-113). HrAll
+- Master coverage: eighty-three k values (Phases 100-114). HrAll
   false when odd part is p^e (e≥3) — k=108 excluded.
-- Next: Phase 114 — batch k=156,158,160,164,166,−58.
+- Next: Phase 115 — batch k=168,170,172,174,176,−62.
 - Do NOT touch unrelated untracked files
   `ProofGen/Conjecture84Rad4Ecc4Part1.lean`,
   `ProofGen/Conjecture84Rad5Ecc6.lean`, or dirty phase21/28/29/36
@@ -80,6 +80,7 @@
   Phase 111: batch k=122,124,126,130,132,−42.
   Phase 112: batch k=134,136,138,140,144,−46.
   Phase 113: batch k=146,148,150,152,154,−50.
+  Phase 114: batch k=156,158,160,164,166,−58.
 
 ## Lean pitfalls (accumulated, likely to recur)
 
