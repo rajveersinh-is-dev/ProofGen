@@ -5,15 +5,15 @@
 - Branch `erdos-479-phase9`; Phases 68–127 committed, roadmap `ba701ff`,
   reorg `c77bc93` (see git log for full hash chain),
   OpenCode stack (`5ba48ae`). Roadmap execution resumed (Phase 128+).
-- Verified baseline (Phase 131a): `lake build` exit 0, 8992 jobs;
-  axiom audit 19641 declarations, 0 non-standard;
+- Verified baseline (Phase 131b): `lake build` exit 0, 8994 jobs;
+  axiom audit 19645 declarations, 0 non-standard;
   `Statement.lean` 0-byte diff.
 - Erdős 479 **OPEN**, reduced to UniformSplitPlusOneHypFour +
   AbcPow10 + SignedEquidHypFour (finite checks at 137 k values).
   Split characterization (128) + tail discharged (129);
-  Parseval/primitive orthogonality (131a). Intermediate range
-  remains in UBAveragedHypFour. Phase 130 numerics running.
-- Next: Phase 131b (large-sieve duality) + Phase 130 gate.
+  Parseval/primitive orthogonality (131a); weak large sieve
+  (131b, sharp form open). Phase 130 numerics finishing.
+- Next: integrate Phase 130 gate; Phase 132 BT decision.
 - Do NOT touch unrelated untracked files
   `ProofGen/Conjecture84Rad4Ecc4Part1.lean`,
   `ProofGen/Conjecture84Rad5Ecc6.lean`, or dirty phase21/28/29/36

@@ -19742,3 +19742,7 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.sum_conductor_filter_eq_sum_primitive
 #print axioms ProofGen.Erdos479.sum_char_eq_sum_primitive
 #print axioms ProofGen.Erdos479.sum_primitive_char_mul_conj_eq
+#print axioms ProofGen.Erdos479.card_filter_natCast_le
+#print axioms ProofGen.Erdos479.sum_primitive_Icc_norm_sq_le
+#print axioms ProofGen.Erdos479.largeSieve_prim_weak
+#print axioms ProofGen.Erdos479.largeSieve_prim

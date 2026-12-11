@@ -154,6 +154,7 @@ public import ProofGen.Erdos479.Phase124WeakMaster
 public import ProofGen.Erdos479.Phase128SplitChar
 public import ProofGen.Erdos479.Phase129TailCount
 public import ProofGen.Erdos479.Phase131Parseval
+public import ProofGen.Erdos479.Phase131bLargeSieve
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1133,6 +1134,11 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     RHS corrected) and exact Möbius primitive orthogonality
     summed over moduli (`sum_primitive_char_mul_conj_eq`).
     Roadmap Phase 131a complete; large-sieve duality is 131b.
+136. Phase 131b large sieve, weak form (`Phase131bLargeSieve.lean`):
+    per-modulus primitive bound `(N+q)·Σ‖a‖²` summed over
+    q≤Q gives `largeSieve_prim_weak` with coefficient
+    `(QN+Q²)`. Sharp absolute-constant `(N+Q²)` form remains
+    open (cross-modulus cancellation not formalized).
 -/
 
 

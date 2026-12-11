@@ -1,17 +1,22 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 131a (`Parseval/Primitive Orthogonality`)**; Phases 9-129 committed on branch `erdos-479-phase9` (latest Erdős commit `fa7b6c8`). Roadmap execution ongoing; Phase 130 numerics still running.
+- **Latest Phase**: **Phase 131b (`Large Sieve Weak Form`)**; Phases 9-131a committed on branch `erdos-479-phase9` (latest Erdős commit `7aea395`). Roadmap execution ongoing; Phase 130 numerics finishing.
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,992` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,994` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
 
 ## Phase 131 Key Formalized Advances
 1. **Generalized Parseval** (corrected unit-class form) + diagonal corollary.
 2. **Primitive orthogonality** summed over moduli (exact Möbius form).
 3. Infrastructure for 131b large sieve; no hypothesis discharged. No unconditional claim.
+
+## Phase 131 Key Formalized Advances
+1. **Parseval** generalized (corrected form) + primitive orthogonality Möbius form (131a).
+2. **Large sieve weak form** (131b): (QN+Q²) coefficient; sharp absolute-constant form open.
+3. Remaining: sharp large sieve, BT (132), averaged Chebotarev (133), SignedEquid (130 numerics finishing), AbcPow10. No unconditional claim.
 
 ## Phase 129 Key Formalized Advances
 1. **Cyclotomic bound**: ord_p(a)=d ⇒ p∣Φ_d(a); count ≤3φ(d) for a=4.
