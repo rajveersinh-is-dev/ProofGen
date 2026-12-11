@@ -187,6 +187,7 @@ public import ProofGen.Erdos479.Phase160StripLower
 public import ProofGen.Erdos479.Phase161MertensRate3
 public import ProofGen.Erdos479.Phase162SmallIm
 public import ProofGen.Erdos479.Phase163Perron
+public import ProofGen.Erdos479.Phase164UniformBT
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1369,6 +1370,14 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     UNCONDITIONAL Mertens rate
     `exists_mertensReal_abs_le_div_log_rpow_v3_corrected163`:
     |M(N)|≤C·N/(logN)^{1/3} (N≥N0). Downstream: use corrected163.
+169. Phase 164 uniform BT gate (`Phase164UniformBT.lean`):
+    tier B+C — conditional prime-modulus BT
+    (`uniformBT_prime_of_uniformPsiMeanHyp164Ex`, range q²≤X,
+    φ(q)logX≤√X) under named `UniformPsiMeanHyp164`
+    (single-modulus mean Σ_{χ≠1}|ψ(X,χ)|²≤C·X²/φ(q)); unconditional
+    subranges isolating the √φ·√log loss. Tier A blocked:
+    single-modulus extraction from averaged BV loses √φ√log;
+    sieve majorant absent (Phase 165 target: hyp discharge).
 -/
 
 

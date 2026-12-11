@@ -20806,3 +20806,10 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.mertensReal_abs_le_contourErr163
 #print axioms ProofGen.Erdos479.exists_mertensReal_abs_le_div_log_rpow_v3_163
 #print axioms ProofGen.Erdos479.exists_mertensReal_abs_le_div_log_rpow_v3_corrected163
+#print axioms ProofGen.Erdos479.psiAP_le_of_erase_normSq_le164
+#print axioms ProofGen.Erdos479.psiAP_le_of_uniformPsiMeanHyp164
+#print axioms ProofGen.Erdos479.piAP_le_of_uniformPsiMeanHyp164
+#print axioms ProofGen.Erdos479.uniformBT_prime_of_uniformPsiMeanHyp164Ex
+#print axioms ProofGen.Erdos479.piAP_le_prime_of_sq_le164
+#print axioms ProofGen.Erdos479.piAP_le_uniformBT_of_totient_le164
+#print axioms ProofGen.Erdos479.exists_mertens_X0_exp_bound163

@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 163 (`Perron Correction`)**; Phases 9-162 committed on branch `erdos-479-phase9` (latest Erdős commit `0842bfd`). Roadmap execution ongoing (Track Z/T).
+- **Latest Phase**: **Phase 164 (`Uniform BT Gate`)**; Phases 9-163 committed on branch `erdos-479-phase9` (latest Erdős commit `a7a1e05`). Roadmap execution ongoing (Track Z/T).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`9,190` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`9,192` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 164 Key Formalized Advances
+1. **Conditional prime-modulus BT**: under UniformPsiMeanHyp164, π(X;q,a)≤C′X/(φ(q)logX) (q²≤X, φlogX≤√X).
+2. **Unconditional subranges**: √φ·√log loss isolated; totient-bounded BT.
+3. Tier A blocked pinpointed: averaged→single extraction loss ≫X/φ; sieve majorant absent; composite absent. Phase 165: hyp164 discharge. No unconditional claim.
 
 ## Phase 163 Key Formalized Advances
 1. **CORRECTION**: PerronHyp157 false ∀Cp (kernel jump 1/2 at n=N); Phase 162 Perron-only headline vacuous as stated — downstream must use corrected163.
