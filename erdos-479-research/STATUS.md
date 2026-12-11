@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 152 (`Γ Decay`)**; Phases 9-151 committed on branch `erdos-479-phase9` (latest Erdős commit `a195946`). Roadmap execution ongoing (Type-II program).
+- **Latest Phase**: **Phase 153 (`Middle Strip / Unconditional ZFR`)**; Phases 9-152 committed on branch `erdos-479-phase9` (latest Erdős commit `02cc95c`). Roadmap execution ongoing (Type-II program).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`9,168` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`9,170` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 153 Key Formalized Advances
+1. **Eta infrastructure**: η defined, ‖η(s)‖≤10(1+‖s‖²) on Re>0 (double by-parts), η=(1−2^{1−s})ζ.
+2. **Middle strip ζ bounds** on (0,1) via η + FE reflection; StripBoundHyp' discharged.
+3. **Unconditional ZFR**: ζ≠0 for Re ≥ 1−1/(1536·log(|t|+2)·poly⁴) (|t|≥2). Sharp width open. No unconditional Erdős claim.
 
 ## Phase 152 Key Formalized Advances
 1. **Γ decay sharp rate**: finite-shift product bound ⟹ ‖Γ(s)‖≤4e³(|Im|+2)⁴exp(−(π/2)|Im|) on 1/4≤Re≤2; Γ·cos poly bound.

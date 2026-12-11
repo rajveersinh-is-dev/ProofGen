@@ -176,6 +176,7 @@ public import ProofGen.Erdos479.Phase149Mertens
 public import ProofGen.Erdos479.Phase150MertensRate
 public import ProofGen.Erdos479.Phase151ZeroFree
 public import ProofGen.Erdos479.Phase152GammaDecay
+public import ProofGen.Erdos479.Phase153MiddleStrip
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1282,6 +1283,13 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `‖Γ(s)cos(πs/2)‖ ≤ 4e³(|Im|+2)⁴`; ζ bound on −1≤Re≤0 via FE.
     Middle strip (0,1) still blocked: localized three-lines
     needed (Mathlib Hadamard needs whole-strip boundedness).
+158. Phase 153 middle strip (`Phase153MiddleStrip.lean`):
+    Dirichlet eta defined + `‖η(s)‖≤10(1+‖s‖²)` (0<Re s,
+    double summation by parts), `η=(1−2^{1−s})ζ`, ζ poly
+    bound on 0<Re≤1 via η + FE reflection (Γcos decay);
+    `StripBoundHyp'` discharged → unconditional ZFR
+    `riemannZeta_ne_zero_of_im_ge_two` (width ≍1/(log·|t|²⁴);
+    sharp 1/log width still needs ‖ζ'‖≪log|t|).
 -/
 
 
