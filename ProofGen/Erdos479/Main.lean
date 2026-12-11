@@ -188,6 +188,7 @@ public import ProofGen.Erdos479.Phase161MertensRate3
 public import ProofGen.Erdos479.Phase162SmallIm
 public import ProofGen.Erdos479.Phase163Perron
 public import ProofGen.Erdos479.Phase164UniformBT
+public import ProofGen.Erdos479.Phase165PsiMean
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1378,6 +1379,14 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     subranges isolating the √φ·√log loss. Tier A blocked:
     single-modulus extraction from averaged BV loses √φ√log;
     sieve majorant absent (Phase 165 target: hyp discharge).
+170. Phase 165 psi-mean components (`Phase165PsiMean.lean`):
+    tier C — prime-modulus kernel (values φ(q)−1/−1/0), Parseval
+    single-modulus means (TypeI₁, bilinear, Vaughan core), coprime
+    reduction; scale check: hyp164 as stated expected to fail by
+    log factor (typical φ(q)XlogX vs CX²/φ(q) at q²≈X). Corrected
+    `UniformPsiMeanHyp165Log` (log¹) defined; conditional BT with
+    √log loss under it; unconditional π corollary (constant 10 vs
+    28, √φ loss remains). Saving TypeI₂/II (BV/BDH) still missing.
 -/
 
 

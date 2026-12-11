@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 164 (`Uniform BT Gate`)**; Phases 9-163 committed on branch `erdos-479-phase9` (latest Erdős commit `a7a1e05`). Roadmap execution ongoing (Track Z/T).
+- **Latest Phase**: **Phase 165 (`Psi-Mean Components`)**; Phases 9-164 committed on branch `erdos-479-phase9` (latest Erdős commit `edc54fd`). Roadmap execution ongoing (Track Z/T).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`9,192` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`9,194` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 165 Key Formalized Advances
+1. **Prime kernel + single-modulus means**: kernel φ−1/−1/0; Parseval (X+q)Σ|a|²; TypeI₁/bilinear/Vaughan-core bounds.
+2. **Scale check**: hyp164 expected false by log factor (typical φXlogX at q²≈X); corrected hyp165Log (log¹) defined, conditional BT with √log loss under it.
+3. Saving TypeI₂/TypeII absent (BV/BDH strength). Phase 166: BV averaged assembly. No unconditional claim.
 
 ## Phase 164 Key Formalized Advances
 1. **Conditional prime-modulus BT**: under UniformPsiMeanHyp164, π(X;q,a)≤C′X/(φ(q)logX) (q²≤X, φlogX≤√X).
