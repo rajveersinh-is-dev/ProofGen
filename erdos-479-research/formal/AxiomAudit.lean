@@ -20686,3 +20686,11 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.norm_integral_perronIntegrand157_c_le
 #print axioms ProofGen.Erdos479.mertensReal_abs_le_contourErr157
 #print axioms ProofGen.Erdos479.contourErr157_ge
+#print axioms ProofGen.Erdos479.add_two_mul_sqrt_add_two_mul_four_add_log_mul_exp_neg_sq_le
+#print axioms ProofGen.Erdos479.exists_norm_riemannZeta₁_zero_add_I_le_v2
+#print axioms ProofGen.Erdos479.exists_norm_riemannZeta₁_le_rpow_interp01_v2
+#print axioms ProofGen.Erdos479.exists_norm_riemannZeta_le_rpow_interp01_v2
+#print axioms ProofGen.Erdos479.exists_norm_riemannZeta_le_rpow_eighth_interp01_v2
+#print axioms ProofGen.Erdos479.exists_norm_deriv_riemannZeta_le_interp01_v2
+#print axioms ProofGen.Erdos479.mvBoundHyp_of_deriv_bound_interp01_v2
+#print axioms ProofGen.Erdos479.exists_riemannZeta_ne_zero_interp01_v2

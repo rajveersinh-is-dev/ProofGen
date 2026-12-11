@@ -181,6 +181,7 @@ public import ProofGen.Erdos479.Phase154SharpZFR
 public import ProofGen.Erdos479.Phase155Interp12
 public import ProofGen.Erdos479.Phase156Interp01
 public import ProofGen.Erdos479.Phase157MertensRate
+public import ProofGen.Erdos479.Phase158SharpWidth
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1321,6 +1322,13 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     proved obstruction: with width ≍T^{−5/4} the contour error is
     ≳N(log N)^{1/5} for every T (no rate; route refuted at this
     width). Sharper width exponent (<1) is Phase 158 target.
+163. Phase 158 sharper ZFR width (`Phase158SharpWidth.lean`):
+    tier A — exact Re=0 boundary exponent 3/2 (P·√P Gaussian sup),
+    [0,1] interpolation θ(σ)=(1−σ)/2 (≤1/8 on [3/4,1]); Cauchy
+    derivative bound θ=5/32 on [3/4,5/4] (fixed radius 1/16)
+    discharges `MVBoundHyp` ⟹ ZFR v2 width polynomial part
+    |t|^{−5/8}, i.e. β=5/8<1 (vs Phase 156 β=5/4), reopening the
+    Phase 157 contour balance (Phase 159 target).
 -/
 
 
