@@ -166,6 +166,7 @@ public import ProofGen.Erdos479.Phase139AbcBypass
 public import ProofGen.Erdos479.Phase140Delta162
 public import ProofGen.Erdos479.Phase141AssemblyV2
 public import ProofGen.Erdos479.Phase142OddBang
+public import ProofGen.Erdos479.Phase143GeneralBang
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1216,6 +1217,11 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     t=1 obstruction: omegaFour eventually positive for k=4^a,
     ALL a (subsumes Phase 139 even case). Same known-family
     caveat.
+148. Phase 143 general Bang (`Phase143GeneralBang.lean`):
+    primitive prime divisor of b^n−1 for all b≥3 (sole
+    exception n=2, b+1 a power of 2) and base 2 at prime-power
+    exponents. Base 2, general n remains open (size bound
+    degenerates: (b−1)^φ(n)=1).
 -/
 
 
