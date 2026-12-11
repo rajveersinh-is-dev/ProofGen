@@ -177,6 +177,7 @@ public import ProofGen.Erdos479.Phase150MertensRate
 public import ProofGen.Erdos479.Phase151ZeroFree
 public import ProofGen.Erdos479.Phase152GammaDecay
 public import ProofGen.Erdos479.Phase153MiddleStrip
+public import ProofGen.Erdos479.Phase154SharpZFR
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1290,6 +1291,13 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `StripBoundHyp'` discharged → unconditional ZFR
     `riemannZeta_ne_zero_of_im_ge_two` (width ≍1/(log·|t|²⁴);
     sharp 1/log width still needs ‖ζ'‖≪log|t|).
+159. Phase 154 localized interpolation (`Phase154SharpZFR.lean`):
+    tier C only — Gaussian-damped Phragmén–Lindelöf lemma
+    `norm_le_of_boundary_poly_gauss` (entire f, exponential a
+    priori bound + polynomial boundary bounds of same exponent k
+    ⟹ polynomial strip bound), avoiding Hadamard's BddAbove.
+    No ZFR claimed: tiers B/A need σ-dependent interpolation for
+    (z−1)ζ(z) with an unconditional a priori bound / D≪log input.
 -/
 
 

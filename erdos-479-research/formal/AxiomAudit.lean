@@ -20634,3 +20634,7 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.mvBoundHyp_of_stripBoundHyp'
 #print axioms ProofGen.Erdos479.riemannZeta_ne_zero_of_stripBoundHyp'
 #print axioms ProofGen.Erdos479.riemannZeta_ne_zero_of_im_ge_two
+#print axioms ProofGen.Erdos479.pow_add_two_mul_exp_neg_sq_le
+#print axioms ProofGen.Erdos479.norm_exp_sq_sub
+#print axioms ProofGen.Erdos479.sq_sub_le_one
+#print axioms ProofGen.Erdos479.norm_le_of_boundary_poly_gauss

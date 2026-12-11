@@ -5,8 +5,8 @@
 - Branch `erdos-479-phase9`; Phases 68–127 committed, roadmap `ba701ff`,
   reorg `c77bc93` (see git log for full hash chain),
   OpenCode stack (`5ba48ae`). Roadmap execution resumed (Phase 128+).
-- Verified baseline (Phase 153): `lake build` exit 0, 9170 jobs;
-  axiom audit 20533 declarations, 0 non-standard;
+- Verified baseline (Phase 154): `lake build` exit 0, 9172 jobs;
+  axiom audit 20537 declarations, 0 non-standard;
   `Statement.lean` 0-byte diff.
 - Erdős 479 **OPEN**, terminal form (Phase 141): AveragedChebotarevHypFour +
   AbcPow10 + SecondMomentHypFour (finite checks at 138 k values
@@ -18,8 +18,8 @@
   Signed moment reduction (138), Bang all bases (139+142+143+144),
   Delta 162 (140), parametric Delta families (145, 147),
   conditional ZFR (151), Γ decay (152), middle strip + unconditional
-  weak ZFR (153).
-- Next: Phase 154 localized interpolation ⟹ sharp ZFR width.
+  weak ZFR (153), localized interpolation tier C (154).
+- Next: roadmap/strategy review, then Phase 155 selection.
 - Do NOT touch unrelated untracked files
   `ProofGen/Conjecture84Rad4Ecc4Part1.lean`,
   `ProofGen/Conjecture84Rad5Ecc6.lean`, or dirty phase21/28/29/36

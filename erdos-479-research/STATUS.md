@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 153 (`Middle Strip / Unconditional ZFR`)**; Phases 9-152 committed on branch `erdos-479-phase9` (latest Erdős commit `02cc95c`). Roadmap execution ongoing (Type-II program).
+- **Latest Phase**: **Phase 154 (`Localized Interpolation`)**; Phases 9-153 committed on branch `erdos-479-phase9` (latest Erdős commit `48a5c0d`). Roadmap execution ongoing (Type-II program).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`9,170` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`9,172` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 154 Key Formalized Advances
+1. **Localized interpolation (tier C)**: Gaussian-damped Phragmén–Lindelöf lemma `norm_le_of_boundary_poly_gauss` (entire f, exp prior + poly boundary same exponent ⟹ strip poly bound).
+2. No ZFR improvement: σ-dependent interpolation for (z−1)ζ(z) + unconditional a priori strip bound still missing.
+3. Session hygiene: wrong-session message corrected, both provers stopped/confirmed idle, noncompiling appended section removed by lead before integration.
 
 ## Phase 153 Key Formalized Advances
 1. **Eta infrastructure**: η defined, ‖η(s)‖≤10(1+‖s‖²) on Re>0 (double by-parts), η=(1−2^{1−s})ζ.
