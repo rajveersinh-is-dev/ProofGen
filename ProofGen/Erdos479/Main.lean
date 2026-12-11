@@ -156,6 +156,7 @@ public import ProofGen.Erdos479.Phase129TailCount
 public import ProofGen.Erdos479.Phase131Parseval
 public import ProofGen.Erdos479.Phase131bLargeSieve
 public import ProofGen.Erdos479.Phase132SharpSieve
+public import ProofGen.Erdos479.Phase133Hilbert
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1145,6 +1146,11 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `largeSieve_prim_log` with `C=3`, coefficient
     `(N+Q²)·log(Q+2)`. Sharp form needs signed Hilbert
     inequality (contour/Poisson argument absent from Mathlib).
+138. Phase 133 signed Hilbert inequality (`Phase133Hilbert.lean`):
+    Abel-regularisation proof of Montgomery–Vaughan form
+    (cotangent kernel, constant 5/δ; line version 6π/δ),
+    hence sharp large sieve `largeSieve_prim_sharp` with
+    absolute C=8 and no logarithm. Roadmap Phase 133 complete.
 -/
 
 
