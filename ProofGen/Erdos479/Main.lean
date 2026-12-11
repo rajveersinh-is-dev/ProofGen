@@ -193,6 +193,7 @@ public import ProofGen.Erdos479.Phase166BV
 public import ProofGen.Erdos479.Phase167SecondMoment
 public import ProofGen.Erdos479.Phase168TerminalRepair
 public import ProofGen.Erdos479.Phase169AvgCheb
+public import ProofGen.Erdos479.Phase170NotAvgCheb
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1423,6 +1424,14 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     Under named `KMNCharRemainder169`: corrected AC ⟹
     UBAveragedHypFour (coeff 5/2) — and remainder ⟹ ¬Original.
     Phase 170: unconditional ¬Original via ℓ=3 Chebotarev.
+175. Phase 170 not AveragedChebotarev (`Phase170NotAvgCheb.lean`):
+    tier B+C(i) — `¬AveragedChebotarevHypFour k` ∀k under named
+    `ℓ3SplitLowerHyp170` (ℓ=3 term: discrepancy 41/900·X/logX);
+    mod-6 AP lower bound unconditional via Mathlib PNT-AP
+    (`Nat.tendsto_card_prime_modEq_mul_log_div_atTop`); cubic sums
+    reduced to named `CubicCharSumSmall170` (k≠0) — blocked:
+    no cubic reciprocity / Chebotarev density in Mathlib
+    (finite-modulus impossibility examples proved).
 -/
 
 

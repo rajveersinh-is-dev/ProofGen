@@ -20926,3 +20926,16 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.not_corrected_and_original169
 #print axioms ProofGen.Erdos479.UBAveragedHypFour_of_KMNCharRemainder169
 #print axioms ProofGen.Erdos479.not_AveragedChebotarevHypFour_of_KMNCharRemainder169
+#print axioms ProofGen.Erdos479.not_AveragedChebotarevHypFour_of_ℓ3SplitLowerHyp170
+#print axioms ProofGen.Erdos479.mem_apMod6Finset170
+#print axioms ProofGen.Erdos479.card_apMod6Finset170_le
+#print axioms ProofGen.Erdos479.tendsto_apMod6Finset170_mul_log_div
+#print axioms ProofGen.Erdos479.tendsto_apFinset169_three170
+#print axioms ProofGen.Erdos479.apFinset169_three_card_lower170
+#print axioms ProofGen.Erdos479.erase_range6_170
+#print axioms ProofGen.Erdos479.elemSplit_M4_three170
+#print axioms ProofGen.Erdos479.splitM4_three_ge170
+#print axioms ProofGen.Erdos479.ℓ3SplitLowerHyp170_of_cubic
+#print axioms ProofGen.Erdos479.not_AveragedChebotarevHypFour_of_cubic170
+#print axioms ProofGen.Erdos479.two_pow_fourteen_mod43_eq_one170
+#print axioms ProofGen.Erdos479.two_pow_two_mod7_ne_one170
