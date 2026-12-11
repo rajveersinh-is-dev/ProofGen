@@ -191,6 +191,7 @@ public import ProofGen.Erdos479.Phase164UniformBT
 public import ProofGen.Erdos479.Phase165PsiMean
 public import ProofGen.Erdos479.Phase166BV
 public import ProofGen.Erdos479.Phase167SecondMoment
+public import ProofGen.Erdos479.Phase168TerminalRepair
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1404,6 +1405,14 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     (diag/off-diag, off-diag ≥0, no cancellation) + corrected
     natural-scale bound `W_X ≤ PairsSum − main` (C=1, proved) —
     honestly not a terminal substitute (Phase 138 barrier (C)).
+173. Phase 168 terminal repair (`Phase168TerminalRepair.lean`):
+    tier C — Q1 CS-repair proved NO: corrected bound exceeds CS
+    budget by factor ≥4 in good regime (even weak-signed c>0
+    unreachable via CS); weak-signed masters proved conditionally
+    (any c>0 suffices downstream). Q2 direct: first-moment
+    conductor regrouping components proved; blocker
+    `conductorCoeff168` (d,A,q)-dependence pinpointed.
+    Eventually-∀-good open (167 refutation conditional).
 -/
 
 
