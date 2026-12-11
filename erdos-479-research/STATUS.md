@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 128 (`Split Characterization`)**; Phases 9-127 committed on branch `erdos-479-phase9` (latest Erdős commit `ba701ff` roadmap + `c77bc93` reorg, plus OpenCode math-research stack). Roadmap execution resumed per user directive.
+- **Latest Phase**: **Phase 129 (`Tail Counting`)**; Phases 9-128 committed on branch `erdos-479-phase9` (latest Erdős commit `76cdd77`, plus OpenCode math-research stack). Roadmap execution ongoing (Phases 128+).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`8,988` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`8,990` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 129 Key Formalized Advances
+1. **Cyclotomic bound**: ord_p(a)=d ⇒ p∣Φ_d(a); count ≤3φ(d) for a=4.
+2. **Tail discharged**: summed tail over ℓ>√X·logX is o(π(X)) (`tailSum_badFour_le_eps`). Gate G129 passed.
+3. Remaining: intermediate range in UBAveragedHypFour; AbcPow10; SignedEquid. No unconditional claim.
 
 ## Phase 128 Key Formalized Advances
 1. **Split characterization**: M4/Mk splitting ⟺ `2ℓ∣p−1 ∧ a^{(p−1)/(2ℓ)}≡1` outside E4'/Ek' (both directions; orderOf + membership forms).

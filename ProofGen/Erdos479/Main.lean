@@ -152,6 +152,7 @@ public import ProofGen.Erdos479.Phase122MoreK22
 public import ProofGen.Erdos479.Phase123MoreK23
 public import ProofGen.Erdos479.Phase124WeakMaster
 public import ProofGen.Erdos479.Phase128SplitChar
+public import ProofGen.Erdos479.Phase129TailCount
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1119,6 +1120,12 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `2ℓ ∣ p−1 ∧ a^{(p−1)/(2ℓ)} ≡ 1 (mod p)` (a=4 resp. k),
     plus orderOf and `splitPrimesLe` membership forms.
     Roadmap Phase 128 / Gate G128 passed.
+134. Phase 129 tail counting (`Phase129TailCount.lean`):
+    cyclotomic exact-order bound `#{ord_p(a)=d} ≤ 3φ(d)` (a=4)
+    and summed tail: levels ℓ>√X·log X contribute
+    `≤ ε·π(X)` eventually (`tailSum_badFour_le_eps`, k∉{0,±1}).
+    Gate G129 passed (tail); intermediate range remains inside
+    `UBAveragedHypFour`.
 -/
 
 
