@@ -196,6 +196,7 @@ public import ProofGen.Erdos479.Phase169AvgCheb
 public import ProofGen.Erdos479.Phase170NotAvgCheb
 public import ProofGen.Erdos479.Phase171CorrectedMaster
 public import ProofGen.Erdos479.Phase172RemainderSplit
+public import ProofGen.Erdos479.Phase173PsiRate
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1449,6 +1450,15 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     tail ℓ>√X/(logX)³ unconditional; small-ℓ part blocked at
     (G1) principal ψ-rate, (G2) conductor grouping mod 2ℓ,
     (G3) two-sided π↔ψ conversion — named `APDevSmallHyp172`.
+178. Phase 173 principal ψ-rate (`Phase173PsiRate.lean`):
+    tier B+C (completed by lead after prover hit usage limit) —
+    Λ-Perron kernel bound 200·X(1+logX)²/T; contour obstruction
+    `psiContourErr173_lower173`: at β=5/8 every T gives error
+    ≥ c·X·(logX)^{2/5} (T≫(logX)² vs T≪(logX)^{8/5}
+    incompatible) — route-bound, no rate claimed; μ-transfer
+    identity ψ=Σμ(d)⌊X/d⌋-sums proved (`lam_eq_sum_log_mul_mu173`,
+    `psiNat173_eq_sum_mu173`) with Stirling insufficiency documented
+    (analysis only; sharp-width route NOT formalized). G1 remains OPEN.
 -/
 
 

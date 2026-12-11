@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 172 (`KMN Remainder Split`)**; Phases 9-171 committed on branch `erdos-479-phase9` (latest Erdős commit `487a13d`). Roadmap execution ongoing (Track Z/T).
+- **Latest Phase**: **Phase 173 (`Principal ψ-Rate`)**; Phases 9-172 committed on branch `erdos-479-phase9` (latest Erdős commit `09d5bf7`). Roadmap execution ongoing (Track Z/T).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`9,210` jobs**, zero errors, zero `sorry` warnings.
-- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+- `lake build`: **Exit `0`**, **`9,212` jobs**, zero errors, zero `sorry` warnings.
+- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`20,880` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 173 Key Formalized Advances
+1. **Contour obstruction proved** at β=5/8: ∀T, ψ-contour error ≥c·X(logX)^{2/5} (Perron T≫(logX)² vs vertical T≪(logX)^{8/5}) — route closed, rate not disproved.
+2. **μ-transfer identity** ψ(X)=Σ_{e≤X}μ(e)·Σ_{m≤X/e}log m proved; Stirling insufficiency (log)^{5/3} documented.
+3. **Sharp-width route documented only (not formalized)**: under a hypothetical `1−c/log` zero-free region + ζ'/ζ polylog the ψ-rate would follow. G1 open. Phase 174: G2 conductor grouping. No unconditional claim.
 
 ## Phase 172 Key Formalized Advances
 1. **Decomposition**: KMNCharRemainder169 = APDev + KummerCharRemainder172 (named), assemblies at both split levels.
