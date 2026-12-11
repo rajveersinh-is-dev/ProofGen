@@ -17,7 +17,7 @@ It answers the required dichotomy explicitly:
   rigorously for `δ(G) ≥ 2`, rigorously reduced to the `δ(G)=1` case, the `δ=1`
   tree-subcase is proven, and the *exact obstruction* for the remaining `δ=1` core is
   isolated as a single minimal open lemma.** The conjecture is listed in this project as
-  `research open` (`PROBLEM_SCORING.md`, source `formal-conjectures` WOWII
+  `research open` (`erdos-479-research/PROBLEM_SCORING.md`, source `formal-conjectures` WOWII
   `GraphConjecture84`); we do not claim a complete resolution.
 
 All empirical evidence below is **computational search, not a machine-checked proof.**
@@ -179,7 +179,7 @@ All steps are integer-friendly; casting `tree,r,δ ∈ ℕ` to `ℝ` preserves i
 L2+L3 is needed.** In particular for `δ≥2` the conjecture does *not* require the full
 `tree ≥ 2r` (see §8.3: δ≥2 graphs can have `tree < 2r`).
 
-**Remark (matches `PROBLEM_SCORING.md` §"Why It Scored Highest").** The project itself
+**Remark (matches `erdos-479-research/PROBLEM_SCORING.md` §"Why It Scored Highest").** The project itself
 records exactly this: `tree ≥ diam+1 ≥ rad+1 > 2rad/δ` for `δ≥2`, "the entire conjecture
 reduces to the `δ=1` case." Theorem A reproduces it rigorously.
 

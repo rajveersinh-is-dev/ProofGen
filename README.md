@@ -16,7 +16,7 @@ Every theorem in `ProofGen` is required to:
 | **WOWII Conjecture 199** | `ProofGen.Conjecture199` ([Conjecture199.lean](./ProofGen/Conjecture199.lean)) | $\mathrm{tree}(G) \le 3$ (`conjecture199_of_tree_le_three`), $\kappa(G) \le 1$ (`conjecture199_of_kappa_le_one`), $\alpha(G) \le 2$ (`hamPath_of_alpha_le_two`) | $\kappa(G) \ge 2$ and $\mathrm{tree}(G) \ge 4$ |
 | **Erdős Problem 479** | `ProofGen.Erdos479` ([Main.lean](./ProofGen/Erdos479/Main.lean)) | Exact `479.lean` binder equivalence, infinitude for $k \in \{0, -1, 2^i, -2^i : i \ge 1\}$ (`erdos_479_known_infinite`), universal non-triviality (`erdos_479_non_trivial`), complete $\omega_o(n) \le 1$ classification (`erdos_479_bounded_one_odd_prime_iff`), arbitrary-$r$ $\omega_o(n) = r$ for $k=-1$, elementary Aurifeuillean $\omega_o(n) = 2$ for $k=2$, two-prime growth barrier (`erdos_479_two_prime_growth_barrier`), multi-prime adjoining (`MultiPrime.lean`), and recurrences (`Recurrences.lean`) | Infinitude for fixed $k \notin \{0, -1, 2^i, -2^i : i \ge 1\}$ (e.g. $k = 3, -3, 5, 6$) |
 
-Problem discovery and scoring notes are tracked in [PROBLEM_SCORING.md](./PROBLEM_SCORING.md).
+Problem discovery and scoring notes are tracked in [PROBLEM_SCORING.md](./erdos-479-research/PROBLEM_SCORING.md).
 
 ---
 
@@ -30,14 +30,19 @@ ProofGen/
 │   ├── Conjecture84*.lean         # WOWII Conjecture 84 modules
 │   ├── Conjecture199.lean         # WOWII Conjecture 199 module
 │   └── <NewProblem>/              # Recommended folder for new multi-file proofs
-├── reports/                       # Unified research, referee, and verification reports
-│   ├── README.md                  # Master report index
-│   └── erdos-479/                 # Erdős 479 reports (general, phase5, phase6, phase8, phase9)
-├── research/                      # Computational verification suites & datasets
-│   ├── phase8/computational/
-│   └── phase9/computational/
-├── findings/                      # Counterexample hunts, proof blueprints, and scripts
+├── reports/                       # Report index (legacy Erdős 479 reports archived, see below)
+│   └── README.md                  # Master report index
+├── research/                      # Erdős 479 per-phase work (Phases 8–127)
+│   └── phase<N>/                  #   PHASE<N>_* reports + computational/ suites & scripts
+├── erdos-479-research/            # Erdős 479 programme home
+│   ├── STATUS.md                  #   current state / phase log
+│   ├── PROBLEM_SCORING.md         #   problem discovery & scoring notes
+│   ├── formal/AxiomAudit.lean     #   #print axioms registry (all declarations)
+│   ├── agent_outputs/             #   early agent analysis notes
+│   └── archive/                   #   legacy Phase 1–9 trees (reports-legacy/, early-research/)
+├── findings/                      # Counterexample hunts, proof blueprints, and scripts (Conjecture 84 area)
 │   ├── <problem>_*.{md,js,py}     # Keep new problem notes/scripts prefixed or in subfolders
+│   └── erdos479_programmeE/       # Erdős 479 programme-E search scripts
 ├── AGENTS.md                      # Mandatory Lean verification & axiom rules
 └── lakefile.toml                  # Lean 4 + Mathlib4 build configuration
 ```
@@ -207,4 +212,4 @@ ProofGen/
 
 ## Research Reports & Status
 - **Status**: `Erdos479Statement` remains **OPEN** on $K_{\mathrm{remaining}}$ (`8986` build jobs, `556` audited Lean declarations, standard axioms only; Phases 9–20 committed as `eef260a`, Phase 21 committed (3c20d51)).
-- See the unified report index at [reports/README.md](./reports/README.md), [Phase 14 Verification Report](./research/phase14/PHASE14_VERIFICATION_REPORT.md), [Phase 13 Verification Report](./research/phase13/PHASE13_VERIFICATION_REPORT.md), [Phase 12 Verification Report](./research/phase12/PHASE12_VERIFICATION_REPORT.md), [Phase 11 Verification Report](./research/phase11/PHASE11_VERIFICATION_REPORT.md), [Phase 10 Final Report](./research/phase10/PHASE10_FINAL_REPORT.md), [Phase 9 Final Report](./reports/erdos-479/phase9/PHASE9_FINAL_REPORT.md), and [erdos-479-research/STATUS.md](./erdos-479-research/STATUS.md).
+- See the unified report index at [reports/README.md](./reports/README.md), [Phase 14 Verification Report](./research/phase14/PHASE14_VERIFICATION_REPORT.md), [Phase 13 Verification Report](./research/phase13/PHASE13_VERIFICATION_REPORT.md), [Phase 12 Verification Report](./research/phase12/PHASE12_VERIFICATION_REPORT.md), [Phase 11 Verification Report](./research/phase11/PHASE11_VERIFICATION_REPORT.md), [Phase 10 Final Report](./research/phase10/PHASE10_FINAL_REPORT.md), [Phase 9 Final Report](./erdos-479-research/archive/reports-legacy/phase9/PHASE9_FINAL_REPORT.md), and [erdos-479-research/STATUS.md](./erdos-479-research/STATUS.md).
