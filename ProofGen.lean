@@ -189,6 +189,7 @@ import ProofGen.Erdos479.Phase133Hilbert
 import ProofGen.Erdos479.Phase134AvgChebotarev
 import ProofGen.Erdos479.Phase135BrunTitchmarsh
 import ProofGen.Erdos479.Phase136TypeII
+import ProofGen.Erdos479.Phase137HrAllClass
 import ProofGen.Erdos479.Main
 
 /-!

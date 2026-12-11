@@ -160,6 +160,7 @@ public import ProofGen.Erdos479.Phase133Hilbert
 public import ProofGen.Erdos479.Phase134AvgChebotarev
 public import ProofGen.Erdos479.Phase135BrunTitchmarsh
 public import ProofGen.Erdos479.Phase136TypeII
+public import ProofGen.Erdos479.Phase137HrAllClass
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1172,6 +1173,12 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     central BV regime blocked (sup bound loses factor M vs
     sieve Q² term; needs joint fourth-moment treatment).
     Vaughan-core form proved without ζ-convolution assembly.
+142. Phase 137 HrAll classification (`Phase137HrAllClass.lean`):
+    `¬HrAll k ↔ ∃ odd prime q ∣ valGcd k` (gcd of odd-prime
+    valuations; empty case valGcd=0 included), positive forms,
+    `hrAll_of_valGcd_eq_pow_two` strictly generalizing val∈{1,2}.
+    Instances: ¬HrAll at 108,216,250,−54; HrAll 162 (corrects
+    earlier assumption — valGcd 162=4).
 -/
 
 

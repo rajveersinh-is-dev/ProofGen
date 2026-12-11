@@ -5,15 +5,15 @@
 - Branch `erdos-479-phase9`; Phases 68–127 committed, roadmap `ba701ff`,
   reorg `c77bc93` (see git log for full hash chain),
   OpenCode stack (`5ba48ae`). Roadmap execution resumed (Phase 128+).
-- Verified baseline (Phase 136): `lake build` exit 0, 9046 jobs;
-  axiom audit 19780 declarations, 0 non-standard;
+- Verified baseline (Phase 137): `lake build` exit 0, 9048 jobs;
+  axiom audit 19800 declarations, 0 non-standard;
   `Statement.lean` 0-byte diff.
 - Erdős 479 **OPEN**, reduced to AveragedChebotarevHypFour +
   AbcPow10 + SignedEquidHypFour (finite checks at 137 k values).
   Split char (128), tail (129), Parseval (131a), sharp sieve
-  (133), averaged implication (134), Vaughan+mean value (135),
-  Type-II subrange (136).
-- Next: Phase 137 HrAll general classification.
+  (133), averaged implication (134), Vaughan+mean (135),
+  Type-II subrange (136), HrAll gcd classification (137).
+- Next: Phase 138 SignedEquid second-moment attempt.
 - Do NOT touch unrelated untracked files
   `ProofGen/Conjecture84Rad4Ecc4Part1.lean`,
   `ProofGen/Conjecture84Rad5Ecc6.lean`, or dirty phase21/28/29/36
