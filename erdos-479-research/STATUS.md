@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 154 (`Localized Interpolation`)**; Phases 9-153 committed on branch `erdos-479-phase9` (latest Erdős commit `48a5c0d`). Roadmap execution ongoing (Type-II program).
+- **Latest Phase**: **Phase 155 (`Interpolation on [1,2]`)**; Phases 9-154 committed on branch `erdos-479-phase9` (latest Erdős commit `ac9694c`). Roadmap execution ongoing (Track Z/T).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`9,172` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`9,174` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 155 Key Formalized Advances
+1. **Entire G + a priori bound**: G=riemannZeta₁, Re=1/Re=2 boundary bounds, poly-log strip bound on [1,2].
+2. **Interpolation bound**: localized Hadamard (distinct constants) ⟹ ‖ζ‖≤C(4+log)^{2−σ} on [1,2], |Im|≥2.
+3. ZFR width unchanged: MVBoundHyp needs [3/4,5/4] derivative bound (Phase 156). No unconditional Erdős claim.
 
 ## Phase 154 Key Formalized Advances
 1. **Localized interpolation (tier C)**: Gaussian-damped Phragmén–Lindelöf lemma `norm_le_of_boundary_poly_gauss` (entire f, exp prior + poly boundary same exponent ⟹ strip poly bound).

@@ -178,6 +178,7 @@ public import ProofGen.Erdos479.Phase151ZeroFree
 public import ProofGen.Erdos479.Phase152GammaDecay
 public import ProofGen.Erdos479.Phase153MiddleStrip
 public import ProofGen.Erdos479.Phase154SharpZFR
+public import ProofGen.Erdos479.Phase155Interp12
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1298,6 +1299,12 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     ⟹ polynomial strip bound), avoiding Hadamard's BddAbove.
     No ZFR claimed: tiers B/A need σ-dependent interpolation for
     (z−1)ζ(z) with an unconditional a priori bound / D≪log input.
+160. Phase 155 interpolation on [1,2] (`Phase155Interp12.lean`):
+    tier B+ — G=riemannZeta₁ entire, a priori poly-log bound on
+    [1,2], localized Hadamard (distinct constants, damped) giving
+    ‖ζ(z)‖≤C(4+log(|Im|+2))^{2−Re z} on [1,2], |Im|≥2. ZFR width
+    not improved (MVBoundHyp needs [3/4,5/4] derivative bound;
+    Phase 156 target).
 -/
 
 
