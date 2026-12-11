@@ -170,6 +170,7 @@ public import ProofGen.Erdos479.Phase143GeneralBang
 public import ProofGen.Erdos479.Phase144Base2Bang
 public import ProofGen.Erdos479.Phase145DeltaParam
 public import ProofGen.Erdos479.Phase146TerminalFam
+public import ProofGen.Erdos479.Phase147DeltaParam2
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1241,6 +1242,10 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     (general e given HrAll; e=2^s unconditional finite side)
     and PairsSecondMoment variant, via Phase 141 terminal
     master + Phase 145 parametric finite checks.
+152. Phase 147 parametric Delta family II (`Phase147DeltaParam2.lean`):
+    `DeltaBasePosFour (2^s·3)` for ALL s≥1 (uniform tables per
+    parity; bases 5/18 even, 35/144 odd), HrAll ∀s (val-1
+    witness), averaged + terminal capstones for the family.
 -/
 
 

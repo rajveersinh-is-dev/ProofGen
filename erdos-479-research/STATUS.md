@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 146 (`Terminal Family`)**; Phases 9-145 committed on branch `erdos-479-phase9` (latest Erdős commit `241e6e9`). Roadmap execution ongoing.
+- **Latest Phase**: **Phase 147 (`Parametric Delta II`)**; Phases 9-146 committed on branch `erdos-479-phase9` (latest Erdős commit `c1d40e2`). Strategy change next per user direction.
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`9,066` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`9,068` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 147 Key Formalized Advances
+1. **Parametric delta II**: DeltaBasePosFour (2^s·3) ∀s≥1 (uniform per parity; bases 5/18, 35/144).
+2. HrAll ∀s (val-1 witness); averaged/terminal family capstones.
+3. Remaining: AveragedChebotarev, AbcPow10, SecondMoment. Strategy change next (user direction). No unconditional claim.
 
 ## Phase 146 Key Formalized Advances
 1. **Terminal family corollaries**: k=2·3^e (given HrAll) and e=2^s (unconditional finite side) in SecondMoment form.
