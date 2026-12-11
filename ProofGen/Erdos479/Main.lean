@@ -179,6 +179,7 @@ public import ProofGen.Erdos479.Phase152GammaDecay
 public import ProofGen.Erdos479.Phase153MiddleStrip
 public import ProofGen.Erdos479.Phase154SharpZFR
 public import ProofGen.Erdos479.Phase155Interp12
+public import ProofGen.Erdos479.Phase156Interp01
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1305,6 +1306,14 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     ‖ζ(z)‖≤C(4+log(|Im|+2))^{2−Re z} on [1,2], |Im|≥2. ZFR width
     not improved (MVBoundHyp needs [3/4,5/4] derivative bound;
     Phase 156 target).
+161. Phase 156 interpolation on [0,1] (`Phase156Interp01.lean`):
+    tier A — a priori G bound on [0,1], Re=0 boundary (k₀=2),
+    localized Hadamard on [0,1] giving ‖ζ‖≤C(|Im|+2)^{1−Re}(4+log)
+    (≤1/4 exponent on [3/4,1]); Cauchy derivative bound
+    ‖ζ'‖≤Cd(|Im|+3)^{5/16}(4+log) on [3/4,5/4] discharges
+    `MVBoundHyp` ⟹ unconditional ZFR width
+    ≍1/(|t|^{5/4}(log|t|)⁵) (vs Phase 153 |t|^{−24}); sharp
+    1/log width still open.
 -/
 
 

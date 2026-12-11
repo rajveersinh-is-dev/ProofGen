@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 155 (`Interpolation on [1,2]`)**; Phases 9-154 committed on branch `erdos-479-phase9` (latest Erdős commit `ac9694c`). Roadmap execution ongoing (Track Z/T).
+- **Latest Phase**: **Phase 156 (`Left Interpolation / MV Discharge`)**; Phases 9-155 committed on branch `erdos-479-phase9` (latest Erdős commit `620df25`). Roadmap execution ongoing (Track Z/T).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`9,174` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`9,176` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 156 Key Formalized Advances
+1. **[0,1] interpolation**: ‖ζ‖≤C(|t|+2)^{1−σ}(4+log) on [0,1] (localized Hadamard for G, distinct Re=0/Re=1 boundaries).
+2. **Derivative bound + MV discharge**: ‖ζ'‖≤Cd(|t|+3)^{5/16}(4+log) on [3/4,5/4] ⟹ MVBoundHyp D.
+3. **Improved unconditional ZFR**: width ≍1/(|t|^{5/4}(log|t|)⁵) (vs Phase 153 |t|^{−24}log). Sharp width open. No unconditional Erdős claim.
 
 ## Phase 155 Key Formalized Advances
 1. **Entire G + a priori bound**: G=riemannZeta₁, Re=1/Re=2 boundary bounds, poly-log strip bound on [1,2].
