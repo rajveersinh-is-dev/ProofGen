@@ -185,6 +185,7 @@ public import ProofGen.Erdos479.Phase158SharpWidth
 public import ProofGen.Erdos479.Phase159MertensRate2
 public import ProofGen.Erdos479.Phase160StripLower
 public import ProofGen.Erdos479.Phase161MertensRate3
+public import ProofGen.Erdos479.Phase162SmallIm
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1351,6 +1352,13 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `SmallImInvBoundHyp160`; Re≥1 small-|Im| piece discharged by
     G-compactness, resisting piece σ∈[1−width,1),|t|<2 pinpointed
     (Phase 162 target: transfer for T≥T0).
+167. Phase 162 small-|Im| transfer (`Phase162SmallIm.lean`):
+    tier A — G lower bound c₁ on [1,2]×[−2,2] (compactness),
+    derivative sup CG on [1/2,3/2]×[−2,2], δ(T)→0 explicit
+    (T0=max 2 (exp(CG/(768c₁)))) ⟹ transfer rectangle bound
+    ‖G‖≥c₁/2 for T≥T0 ⟹ Mertens rate under `PerronHyp157` ONLY:
+    ∃Cd2 K C N0, |M(N)|≤C·N/(logN)^{1/3} (N≥N0). Perron remains
+    named (Phase 163 discharge attempt).
 -/
 
 

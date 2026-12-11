@@ -20729,3 +20729,14 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.exists_contourErr161_le_div_log_rpow
 #print axioms ProofGen.Erdos479.exists_mertensReal_abs_le_div_log_rpow_v2
 #print axioms ProofGen.Erdos479.exists_mertensReal_abs_le_div_log_rpow_v2_of_perron
+#print axioms ProofGen.Erdos479.exists_norm_riemannZeta₁_ge_of_mem_rectangle
+#print axioms ProofGen.Erdos479.exists_norm_deriv_riemannZeta₁_le_of_mem_rectangle
+#print axioms ProofGen.Erdos479.D159_ge_one
+#print axioms ProofGen.Erdos479.delta159_le_one_div_log
+#print axioms ProofGen.Erdos479.exists_T0_CG_mul_delta159_le
+#print axioms ProofGen.Erdos479.convex_rectangle_half
+#print axioms ProofGen.Erdos479.exists_T0_smallIm_rectangle_bound
+#print axioms ProofGen.Erdos479.exists_T0_smallIm_segment_bound
+#print axioms ProofGen.Erdos479.mertensReal_abs_le_contourErr162
+#print axioms ProofGen.Erdos479.exists_mertensReal_abs_le_div_log_rpow_v3
+#print axioms ProofGen.Erdos479.exists_mertensReal_abs_le_div_log_rpow_v3_of_perron

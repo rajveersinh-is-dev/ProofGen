@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 161 (`Assembly with Hyp160`)**; Phases 9-160 committed on branch `erdos-479-phase9` (latest Erdős commit `ca52c1f`). Roadmap execution ongoing (Track Z/T).
+- **Latest Phase**: **Phase 162 (`Small-Im Transfer`)**; Phases 9-161 committed on branch `erdos-479-phase9` (latest Erdős commit `7e4aaad`). Roadmap execution ongoing (Track Z/T).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`9,186` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`9,188` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 162 Key Formalized Advances
+1. **Transfer for T≥T0**: c₁/CG compactness + explicit δ(T)→0 ⟹ ‖G‖≥c₁/2 rectangle bound (|Im|<2).
+2. **Perron-only Mertens rate**: |M(N)|≤C·N/(logN)^{1/3} under PerronHyp157 only.
+3. Remaining: PerronHyp157 discharge (Phase 163); uniform BT gate. No unconditional claim.
 
 ## Phase 161 Key Formalized Advances
 1. **Polynomial-K_T assembly**: KT161 balance at T=(logN)^{4/3} gives rate under PerronHyp157 + SmallImInvBoundHyp160.
