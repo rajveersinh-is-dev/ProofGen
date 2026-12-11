@@ -168,6 +168,7 @@ public import ProofGen.Erdos479.Phase141AssemblyV2
 public import ProofGen.Erdos479.Phase142OddBang
 public import ProofGen.Erdos479.Phase143GeneralBang
 public import ProofGen.Erdos479.Phase144Base2Bang
+public import ProofGen.Erdos479.Phase145DeltaParam
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1229,6 +1230,11 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     false in general — counterexample values documented);
     hence primitive prime divisor of 2^n−1 for all n≥3, n≠6.
     Zsigmondy now complete for all bases.
+150. Phase 145 parametric Delta family (`Phase145DeltaParam.lean`):
+    `DeltaBasePosFour (2·3^e)` for ALL e≥1 (uniform d2arith
+    tables per parity; yB=|k| split at primeSetUpTo 3, tail
+    factors positive uniformly — no enumeration), plus
+    HrAll for e=2^s and averaged-form capstones for the family.
 -/
 
 
