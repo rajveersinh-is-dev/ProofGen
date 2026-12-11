@@ -5,8 +5,8 @@
 - Branch `erdos-479-phase9`; Phases 68–127 committed, roadmap `ba701ff`,
   reorg `c77bc93` (see git log for full hash chain),
   OpenCode stack (`5ba48ae`). Roadmap execution resumed (Phase 128+).
-- Verified baseline (Phase 162): `lake build` exit 0, 9188 jobs;
-  axiom audit 20639 declarations, 0 non-standard;
+- Verified baseline (Phase 163): `lake build` exit 0, 9190 jobs;
+  axiom audit 20705 declarations, 0 non-standard;
   `Statement.lean` 0-byte diff.
 - Erdős 479 **OPEN**, terminal form (Phase 141): AveragedChebotarevHypFour +
   AbcPow10 + SecondMomentHypFour (finite checks at 138 k values
@@ -23,8 +23,10 @@
   discharge + improved ZFR (156); Mertens contour obstruction (157);
   sharper ZFR width β=5/8 (158); conditional Mertens rate (159);
   strip lower bound hyp160 (160); assembly with hyp160 (161);
-  small-Im transfer, Perron-only rate (162).
-- Next: Phase 163 PerronHyp157 discharge attempt.
+  small-Im transfer, Perron-only rate (162; headline vacuous per 163
+  correction — use corrected163 unconditional rate);
+  Perron correction + unconditional Mertens rate (163).
+- Next: Phase 164 uniform Brun-Titchmarsh gate.
 - Do NOT touch unrelated untracked files
   `ProofGen/Conjecture84Rad4Ecc4Part1.lean`,
   `ProofGen/Conjecture84Rad5Ecc6.lean`, or dirty phase21/28/29/36

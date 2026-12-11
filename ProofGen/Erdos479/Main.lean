@@ -186,6 +186,7 @@ public import ProofGen.Erdos479.Phase159MertensRate2
 public import ProofGen.Erdos479.Phase160StripLower
 public import ProofGen.Erdos479.Phase161MertensRate3
 public import ProofGen.Erdos479.Phase162SmallIm
+public import ProofGen.Erdos479.Phase163Perron
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1359,6 +1360,15 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     ‖G‖≥c₁/2 for T≥T0 ⟹ Mertens rate under `PerronHyp157` ONLY:
     ∃Cd2 K C N0, |M(N)|≤C·N/(logN)^{1/3} (N≥N0). Perron remains
     named (Phase 163 discharge attempt).
+168. Phase 163 Perron correction (`Phase163Perron.lean`):
+    `PerronHyp157` as stated is FALSE for every Cp (kernel at
+    n=N tends to 1/2, not 1; `not_perronHyp157` at N=3): Phase 162
+    headline is vacuous as stated. Corrected truncated Perron
+    proved (constant 100, jump μ(N)/2 term) via kernel bounds +
+    μ Dirichlet series; rerunning Phase 162 assembly gives
+    UNCONDITIONAL Mertens rate
+    `exists_mertensReal_abs_le_div_log_rpow_v3_corrected163`:
+    |M(N)|≤C·N/(logN)^{1/3} (N≥N0). Downstream: use corrected163.
 -/
 
 
