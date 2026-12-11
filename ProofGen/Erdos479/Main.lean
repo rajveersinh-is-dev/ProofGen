@@ -190,6 +190,7 @@ public import ProofGen.Erdos479.Phase163Perron
 public import ProofGen.Erdos479.Phase164UniformBT
 public import ProofGen.Erdos479.Phase165PsiMean
 public import ProofGen.Erdos479.Phase166BV
+public import ProofGen.Erdos479.Phase167SecondMoment
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1395,6 +1396,14 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     TypeI₂/TypeII/coprime/cutoff pieces). Downstream verdict:
     `AveragedChebotarevHypFour` NOT implied (density mismatch
     1/φ(2ℓ) vs X/(ℓ²logX) Kummer cut; range; π-vs-ψ) — pinpointed.
+172. Phase 167 SecondMoment attack (`Phase167SecondMoment.lean`):
+    tier C — scale obstruction PROVED: `SecondMomentHypFour` as
+    stated is false in the good regime (bound factor 4 below the
+    Parseval diagonal; `not_secondMomentHypFour_of_eventually_...`),
+    sharpening Phase 138's proxy barrier. Exact Parseval expansion
+    (diag/off-diag, off-diag ≥0, no cancellation) + corrected
+    natural-scale bound `W_X ≤ PairsSum − main` (C=1, proved) —
+    honestly not a terminal substitute (Phase 138 barrier (C)).
 -/
 
 

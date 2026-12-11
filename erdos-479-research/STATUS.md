@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 166 (`BV Assembly`)**; Phases 9-165 committed on branch `erdos-479-phase9` (latest Erdős commit `88264e2`). Roadmap execution ongoing (Track Z/T).
+- **Latest Phase**: **Phase 167 (`SecondMoment Obstruction`)**; Phases 9-166 committed on branch `erdos-479-phase9` (latest Erdős commit `727c20f`). Roadmap execution ongoing (Track Z/T).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`9,196` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`9,198` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 167 Key Formalized Advances
+1. **Scale obstruction proved**: SecondMomentHypFour false in good regime (bound factor 4 below Parseval diagonal; φ_p≥2 for p>5 unconditional).
+2. **Exact expansion + corrected bound**: diag/off-diag split (off-diag ≥0); W_X≤PairsSum−main (C=1) — not a terminal substitute (barrier (C)).
+3. **Correction**: Phase 141 terminal headline via SecondMoment vacuous in good regime; live route = Phase 124 strong master (SignedEquid). Phase 168: SignedEquid direct / CS repair analysis.
 
 ## Phase 166 Key Formalized Advances
 1. **Weighted primitive means unconditional**: exact √(Q·logX) loss vs BV isolated; three-piece Vaughan split.

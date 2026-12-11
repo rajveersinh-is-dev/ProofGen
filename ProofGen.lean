@@ -219,6 +219,7 @@ import ProofGen.Erdos479.Phase163Perron
 import ProofGen.Erdos479.Phase164UniformBT
 import ProofGen.Erdos479.Phase165PsiMean
 import ProofGen.Erdos479.Phase166BV
+import ProofGen.Erdos479.Phase167SecondMoment
 import ProofGen.Erdos479.Main
 
 /-!
