@@ -21016,3 +21016,13 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.integral_one_div_mul_log_sq_le175
 #print axioms ProofGen.Erdos479.intervalIntegrable_abelStep175
 #print axioms ProofGen.Erdos479.thetaAP_nonneg
+#print axioms ProofGen.Erdos479.thetaAP_sub_div_totient_le176
+#print axioms ProofGen.Erdos479.thetaAP_floor_sub_div_totient_le176
+#print axioms ProofGen.Erdos479.intervalIntegrable_log_sq_inv176
+#print axioms ProofGen.Erdos479.integral_log_sq_split176
+#print axioms ProofGen.Erdos479.inv_log_two_sq_le_four176
+#print axioms ProofGen.Erdos479.integral_log_sq_le176
+#print axioms ProofGen.Erdos479.integral_sqrt_mul_log_div_log_sq_le176
+#print axioms ProofGen.Erdos479.intervalIntegrable_thetaAP_abel176
+#print axioms ProofGen.Erdos479.integral_abel_dev_le176
+#print axioms ProofGen.Erdos479.piAP_sub_main_le176

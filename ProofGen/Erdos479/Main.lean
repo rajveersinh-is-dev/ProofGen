@@ -199,6 +199,7 @@ public import ProofGen.Erdos479.Phase172RemainderSplit
 public import ProofGen.Erdos479.Phase173PsiRate
 public import ProofGen.Erdos479.Phase174ConductorGroup
 public import ProofGen.Erdos479.Phase175PiPsi
+public import ProofGen.Erdos479.Phase176PiPsiConv
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1475,6 +1476,12 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     ψ=θ+prime-power correction ≤√X·logX, ∫dt/(t log²t)≤1/log2.
     Main two-sided conversion theorem NOT completed (technical:
     sqrt-split additivity of ∫dt/log², instance gluing) — Phase 176.
+181. Phase 176 conversion completed (`Phase176PiPsiConv.lean`):
+    tier A — `piAP_sub_main_le176`: |π(X;q,a)−X/(φ(q)logX)| ≤
+    E/logX + E/log2 + 4X/log²X + 11√X under `PsiAPDevBound175`
+    (1≤q, 2≤X); explicit constants derived (9√X+2 chain; 11 stated
+    honestly). Fixes: split integral identity with explicit
+    endpoints/integrability, funext syntactic gluing.
 -/
 
 
