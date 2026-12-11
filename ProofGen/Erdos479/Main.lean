@@ -174,6 +174,7 @@ public import ProofGen.Erdos479.Phase147DeltaParam2
 public import ProofGen.Erdos479.Phase148CentralTypeII
 public import ProofGen.Erdos479.Phase149Mertens
 public import ProofGen.Erdos479.Phase150MertensRate
+public import ProofGen.Erdos479.Phase151ZeroFree
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1267,6 +1268,13 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     incl. `‖ζ(1+it)‖ ≤ 4+log(|t|+2)`; fixed-prime ψ(AP) bound
     and small-totient assembly recorded. Quantitative Mertens
     and uniform BT remain open (need strip bound + contour).
+156. Phase 151 zero-free region attempt (`Phase151ZeroFree.lean`):
+    tier B — unconditional boundary fragments (σ=0 line bound
+    via reflection, strip 1≤Re≤2 log bound, 3-4-1 product) +
+    `StripBoundHyp`/`MVBoundHyp` classes with complete
+    conditional ZFR deductions (width ≍1/(log·D⁴)). Full
+    1/log|t| width blocked: no Γ decay in Mathlib, three-lines
+    needs localized variant.
 -/
 
 

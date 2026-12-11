@@ -20570,3 +20570,16 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.sum_Icc_one_rpow_neg_le
 #print axioms ProofGen.Erdos479.norm_riemannZeta_le_log_of_one_lt_re_le_two
 #print axioms ProofGen.Erdos479.norm_riemannZeta_one_add_I_le
+#print axioms ProofGen.Erdos479.norm_Gamma_le_realGamma
+#print axioms ProofGen.Erdos479.realGamma_le_two_of_mem_Icc
+#print axioms ProofGen.Erdos479.norm_riemannZeta_le_three_of_three_half_le_re
+#print axioms ProofGen.Erdos479.riemannZeta_norm_one_sub
+#print axioms ProofGen.Erdos479.le_norm_Gamma_mul_cos_I_sq
+#print axioms ProofGen.Erdos479.norm_riemannZeta_I_mul_le
+#print axioms ProofGen.Erdos479.norm_riemannZeta_le_log_of_mem
+#print axioms ProofGen.Erdos479.one_le_norm_riemannZeta_product
+#print axioms ProofGen.Erdos479.riemannZeta_ne_zero_of_MVBoundHyp
+#print axioms ProofGen.Erdos479.riemannZeta_ne_zero_of_MVBoundHyp_log_sq
+#print axioms ProofGen.Erdos479.norm_deriv_riemannZeta_le_of_strip
+#print axioms ProofGen.Erdos479.mvBoundHyp_of_stripBoundHyp
+#print axioms ProofGen.Erdos479.riemannZeta_ne_zero_of_stripBoundHyp
