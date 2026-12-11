@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 149 (`Mertens o(x)`)**; Phases 9-148 committed on branch `erdos-479-phase9` (latest Erdős commit `4a41535`). Roadmap execution ongoing (Type-II program).
+- **Latest Phase**: **Phase 150 (`Mertens Rate Attempt`)**; Phases 9-149 committed on branch `erdos-479-phase9` (latest Erdős commit `70042ac`). Roadmap execution ongoing (Type-II program).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`9,144` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`9,146` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 150 Key Formalized Advances
+1. **Search**: no PNT error term / quantitative WI / ZFR in Mathlib (documented).
+2. **ζ bounds near Re=1**: partial-summation quantitative bounds incl. ‖ζ(1+it)‖≤4+log(|t|+2); fixed-prime ψ(AP) bound.
+3. Remaining: strip bound + three-lines ZFR (151), contour shift, AveragedChebotarev, AbcPow10, SecondMoment. No unconditional claim.
 
 ## Phase 149 Key Formalized Advances
 1. **Mertens M(x)=o(x)** via μ± Wiener–Ikehara (residue 3/π² cancellation).

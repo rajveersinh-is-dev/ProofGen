@@ -173,6 +173,7 @@ public import ProofGen.Erdos479.Phase146TerminalFam
 public import ProofGen.Erdos479.Phase147DeltaParam2
 public import ProofGen.Erdos479.Phase148CentralTypeII
 public import ProofGen.Erdos479.Phase149Mertens
+public import ProofGen.Erdos479.Phase150MertensRate
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1260,6 +1261,12 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     Phase 148 assembly (`typeII_central_bound_epsilon_merged`,
     MN-coefficient ε·Q·logQ + (X₀(ε)+1)·Q — sharper form not
     claimed). Quantitative rate remains open.
+155. Phase 150 Mertens rate attempt (`Phase150MertensRate.lean`):
+    no PNT error term/ZFR in Mathlib (search documented);
+    quantitative bounds near Re=1 proved via partial summation
+    incl. `‖ζ(1+it)‖ ≤ 4+log(|t|+2)`; fixed-prime ψ(AP) bound
+    and small-totient assembly recorded. Quantitative Mertens
+    and uniform BT remain open (need strip bound + contour).
 -/
 
 
