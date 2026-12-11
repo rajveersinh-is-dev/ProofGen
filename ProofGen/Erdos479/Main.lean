@@ -182,6 +182,7 @@ public import ProofGen.Erdos479.Phase155Interp12
 public import ProofGen.Erdos479.Phase156Interp01
 public import ProofGen.Erdos479.Phase157MertensRate
 public import ProofGen.Erdos479.Phase158SharpWidth
+public import ProofGen.Erdos479.Phase159MertensRate2
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1329,6 +1330,12 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     discharges `MVBoundHyp` ⟹ ZFR v2 width polynomial part
     |t|^{−5/8}, i.e. β=5/8<1 (vs Phase 156 β=5/4), reopening the
     Phase 157 contour balance (Phase 159 target).
+164. Phase 159 conditional Mertens rate (`Phase159MertensRate2.lean`):
+    tier A conditional — at width β=5/8 the contour balance closes
+    (T(N)=(log N)^{4/3}): under `ZetaInvBoundHyp159` + `PerronHyp157`
+    (named, Mathlib-absent), ∃C N0, |M(N)|≤C·N/(log N)^{1/3} for N≥N0.
+    Unconditional rate still needs strip 1/ζ lower bound (Phase 160)
+    + truncated Perron. No unconditional claim.
 -/
 
 

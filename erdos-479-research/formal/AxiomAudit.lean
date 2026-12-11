@@ -20694,3 +20694,17 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.exists_norm_deriv_riemannZeta_le_interp01_v2
 #print axioms ProofGen.Erdos479.mvBoundHyp_of_deriv_bound_interp01_v2
 #print axioms ProofGen.Erdos479.exists_riemannZeta_ne_zero_interp01_v2
+#print axioms ProofGen.Erdos479.D159_pos
+#print axioms ProofGen.Erdos479.D159_nonneg
+#print axioms ProofGen.Erdos479.width159_pos
+#print axioms ProofGen.Erdos479.delta159_le_width159
+#print axioms ProofGen.Erdos479.exists_riemannZeta_ne_zero_le_delta159
+#print axioms ProofGen.Erdos479.delta159_le_quarter
+#print axioms ProofGen.Erdos479.mertensReal_abs_le_contourErr159
+#print axioms ProofGen.Erdos479.log_le_eps_inv_mul_rpow
+#print axioms ProofGen.Erdos479.four_add_log_le_mul_rpow
+#print axioms ProofGen.Erdos479.delta159_ge
+#print axioms ProofGen.Erdos479.delta159_mul_log_ge
+#print axioms ProofGen.Erdos479.KT159_le
+#print axioms ProofGen.Erdos479.exists_contourErr159_le_div_log_rpow
+#print axioms ProofGen.Erdos479.exists_mertensReal_abs_le_div_log_rpow
