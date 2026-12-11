@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 174 (`Conductor Grouping`)**; Phases 9-173 committed on branch `erdos-479-phase9` (latest Erdős commit `ab2d271`). Roadmap execution ongoing (Track Z/T).
+- **Latest Phase**: **Phase 175 (`π↔ψ Components`)**; Phases 9-174 committed on branch `erdos-479-phase9` (latest Erdős commit `1cbaf73`). Roadmap execution ongoing (Track Z/T).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`9,214` jobs**, zero errors, zero `sorry` warnings.
-- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`20,902` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+- `lake build`: **Exit `0`**, **`9,216` jobs**, zero errors, zero `sorry` warnings.
+- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`20,915` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 175 Key Formalized Advances
+1. **Exact AP Abel identity**: π(X;q,a)=θ/logX+∫₂^X θ(⌊t⌋)/(tlog²t)dt (Mathlib sum_mul_eq_sub_integral_mul₁).
+2. **Prime-power correction**: ψ=θ+ppCorr exactly, 0≤ppCorr≤√X·logX; ∫1/(tlog²t)≤1/log2.
+3. Main two-sided conversion NOT completed (technical: integral additivity, instance gluing) — Phase 176. Per-level residuals ℓ-independent (X/log sum) so APDevSmall needs ψ-rate too. No unconditional claim.
 
 ## Phase 174 Key Formalized Advances
 1. **G2 CLOSED (general q)**: exact induced-character ψ identity with prime-power correction; ≤ω(q)logX bound; grouping Σ_{χ mod q}=Σ_{d∣q}Σ^* lift; Σ#prim=φ(q).

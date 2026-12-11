@@ -21003,3 +21003,16 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.primeFactors_two_mul_prime_card_le174
 #print axioms ProofGen.Erdos479.psiAP_two_mul_prime_eq_grouped174
 #print axioms ProofGen.Erdos479.psiAP_two_mul_prime_correction_norm_le174
+#print axioms ProofGen.Erdos479.log_two_ge_half175
+#print axioms ProofGen.Erdos479.log_ten_ge_two175
+#print axioms ProofGen.Erdos479.thetaAP_le_psiAP
+#print axioms ProofGen.Erdos479.psiAP_eq_thetaAP_add_ppCorr175
+#print axioms ProofGen.Erdos479.ppCorr175_nonneg
+#print axioms ProofGen.Erdos479.ppCorr175_le_sqrt_mul_log
+#print axioms ProofGen.Erdos479.piAP_eq_thetaAP_div_log_add_integral175
+#print axioms ProofGen.Erdos479.sum_Icc_zero_thetaAP175
+#print axioms ProofGen.Erdos479.lam_zero175
+#print axioms ProofGen.Erdos479.sum_Icc_zero_psiAP175
+#print axioms ProofGen.Erdos479.integral_one_div_mul_log_sq_le175
+#print axioms ProofGen.Erdos479.intervalIntegrable_abelStep175
+#print axioms ProofGen.Erdos479.thetaAP_nonneg

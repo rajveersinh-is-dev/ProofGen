@@ -198,6 +198,7 @@ public import ProofGen.Erdos479.Phase171CorrectedMaster
 public import ProofGen.Erdos479.Phase172RemainderSplit
 public import ProofGen.Erdos479.Phase173PsiRate
 public import ProofGen.Erdos479.Phase174ConductorGroup
+public import ProofGen.Erdos479.Phase175PiPsi
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1468,6 +1469,12 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     q=2ℓ: ψ(X;2ℓ,1) grouped exact with ≤3logX correction.
     G3 assessment: one-sided π≤√X+2ψ/logX insufficient; needs
     AP-aware prime-power error + two-sided conversion (Phase 175).
+180. Phase 175 π↔ψ components (`Phase175PiPsi.lean`):
+    tier C+ — exact AP Abel identity
+    `π(X;q,a)=θ(X;q,a)/logX+∫₂^X θ(⌊t⌋;q,a)/(t log²t)dt`,
+    ψ=θ+prime-power correction ≤√X·logX, ∫dt/(t log²t)≤1/log2.
+    Main two-sided conversion theorem NOT completed (technical:
+    sqrt-split additivity of ∫dt/log², instance gluing) — Phase 176.
 -/
 
 
