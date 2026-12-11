@@ -165,6 +165,7 @@ public import ProofGen.Erdos479.Phase138SignedMoment
 public import ProofGen.Erdos479.Phase139AbcBypass
 public import ProofGen.Erdos479.Phase140Delta162
 public import ProofGen.Erdos479.Phase141AssemblyV2
+public import ProofGen.Erdos479.Phase142OddBang
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1210,6 +1211,11 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     implication, terminal corollaries at k=6,10,162.
     False UniformSplit⇒AveragedChebotarev implication
     explicitly not claimed (budget mismatch documented).
+147. Phase 142 odd-a Bang (`Phase142OddBang.lean`): squareness
+    trick (4 is a square mod odd q ⟹ ord∣(q−1)/2) kills the
+    t=1 obstruction: omegaFour eventually positive for k=4^a,
+    ALL a (subsumes Phase 139 even case). Same known-family
+    caveat.
 -/
 
 

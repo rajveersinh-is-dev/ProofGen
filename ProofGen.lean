@@ -194,6 +194,7 @@ import ProofGen.Erdos479.Phase138SignedMoment
 import ProofGen.Erdos479.Phase139AbcBypass
 import ProofGen.Erdos479.Phase140Delta162
 import ProofGen.Erdos479.Phase141AssemblyV2
+import ProofGen.Erdos479.Phase142OddBang
 import ProofGen.Erdos479.Main
 
 /-!

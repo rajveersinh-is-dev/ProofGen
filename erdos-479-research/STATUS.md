@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 141 (`Assembly V2`)**; Phases 9-140 committed on branch `erdos-479-phase9` (latest Erdős commit `8d0034c`). Roadmap execution ongoing.
+- **Latest Phase**: **Phase 142 (`Odd-a Bang`)**; Phases 9-141 committed on branch `erdos-479-phase9` (latest Erdős commit `6e587e5`). Roadmap execution ongoing.
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`9,056` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`9,058` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 142 Key Formalized Advances
+1. **Squareness trick**: ord_q(4)∣(q−1)/2 ⟹ primitive divisors q≥2n+1, never n+1 (valuation 0).
+2. **omegaFour eventually** for k=4^a, ALL a (subsumes Phase 139 even case; known-family caveat).
+3. Remaining: AveragedChebotarev, AbcPow10 (general), SecondMoment. No unconditional claim.
 
 ## Phase 141 Key Formalized Advances
 1. **Terminal master**: AveragedChebotarev + AbcPow10 + SecondMoment (+finite checks) ⟹ (A k).Infinite — weakest current package.

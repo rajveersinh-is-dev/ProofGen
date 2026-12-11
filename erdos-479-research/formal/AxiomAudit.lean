@@ -20030,3 +20030,12 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.A_six_infinite_terminal
 #print axioms ProofGen.Erdos479.A_ten_infinite_terminal
 #print axioms ProofGen.Erdos479.A_hundredsixtytwo_infinite_terminal
+#print axioms ProofGen.Erdos479.dvd_half_sub_one_of_orderOf_four_eq
+#print axioms ProofGen.Erdos479.two_mul_add_one_le_of_orderOf_four_eq
+#print axioms ProofGen.Erdos479.ne_add_one_of_orderOf_four_eq_of_two_le
+#print axioms ProofGen.Erdos479.not_dvd_cycloFourNatAbs_add_one_of_prime
+#print axioms ProofGen.Erdos479.omegaFour_pos_four_pow_of_primitive_square
+#print axioms ProofGen.Erdos479.omegaFour_pos_eventually_four_pow_of_odd
+#print axioms ProofGen.Erdos479.omegaFour_pos_eventually_four_pow
+#print axioms ProofGen.Erdos479.omegaFour_pos_eventually_four
+#print axioms ProofGen.Erdos479.tendsto_mainFour_four_pow_odd_of_tendsto_sumInvTotient
