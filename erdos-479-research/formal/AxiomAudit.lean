@@ -20719,3 +20719,13 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.invZeta_norm_le_Q160
 #print axioms ProofGen.Erdos479.exists_riemannZeta_pow_four_ge_strip160
 #print axioms ProofGen.Erdos479.zetaInvBoundHyp160_proved
+#print axioms ProofGen.Erdos479.KT161_nonneg
+#print axioms ProofGen.Erdos479.le_KT161_left
+#print axioms ProofGen.Erdos479.le_KT161_right
+#print axioms ProofGen.Erdos479.zetaInvBoundHyp160_proved_four
+#print axioms ProofGen.Erdos479.exists_smallImInvBound_of_one_le_re
+#print axioms ProofGen.Erdos479.KT161_le
+#print axioms ProofGen.Erdos479.mertensReal_abs_le_contourErr161
+#print axioms ProofGen.Erdos479.exists_contourErr161_le_div_log_rpow
+#print axioms ProofGen.Erdos479.exists_mertensReal_abs_le_div_log_rpow_v2
+#print axioms ProofGen.Erdos479.exists_mertensReal_abs_le_div_log_rpow_v2_of_perron

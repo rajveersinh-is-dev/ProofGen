@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 160 (`Strip Lower Bound`)**; Phases 9-159 committed on branch `erdos-479-phase9` (latest Erdős commit `2eea576`). Roadmap execution ongoing (Track Z/T).
+- **Latest Phase**: **Phase 161 (`Assembly with Hyp160`)**; Phases 9-160 committed on branch `erdos-479-phase9` (latest Erdős commit `ca52c1f`). Roadmap execution ongoing (Track Z/T).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`9,184` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`9,186` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 161 Key Formalized Advances
+1. **Polynomial-K_T assembly**: KT161 balance at T=(logN)^{4/3} gives rate under PerronHyp157 + SmallImInvBoundHyp160.
+2. **Re≥1 small-Im discharge**: G-compactness on [1,2]×[-2,2].
+3. Remaining: σ<1 small-|Im| transfer (Phase 162, T≥T0) + PerronHyp157. No unconditional claim.
 
 ## Phase 160 Key Formalized Advances
 1. **3-4-1 strip lower bound**: ‖ζ‖⁴≥width³/(196608·log) on [1−width159,2], |t|≥2 (ε=1 favourable ratio, fourth-power forms).

@@ -184,6 +184,7 @@ public import ProofGen.Erdos479.Phase157MertensRate
 public import ProofGen.Erdos479.Phase158SharpWidth
 public import ProofGen.Erdos479.Phase159MertensRate2
 public import ProofGen.Erdos479.Phase160StripLower
+public import ProofGen.Erdos479.Phase161MertensRate3
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1343,6 +1344,13 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     [1−width159,2], |t|≥2; hence polynomial 1/ζ bound
     ‖invZeta s‖≤K(|t|+2)^{15/32}(4+log(|t|+2))⁴ (K=96000·Cd2³):
     `ZetaInvBoundHyp160` discharged unconditionally (|Im|≥2 form).
+166. Phase 161 assembly with hyp160 (`Phase161MertensRate3.lean`):
+    tier B — with `KT161=max K0 (K(T+2)^{15/32}(4+log)^4)` the
+    contour assembly + balance at T=(logN)^{4/3} gives
+    |M(N)|≤C·N/(logN)^{1/3} under `PerronHyp157` +
+    `SmallImInvBoundHyp160`; Re≥1 small-|Im| piece discharged by
+    G-compactness, resisting piece σ∈[1−width,1),|t|<2 pinpointed
+    (Phase 162 target: transfer for T≥T0).
 -/
 
 
