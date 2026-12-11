@@ -12,8 +12,8 @@
   AbcPow10 + SignedEquidHypFour (finite checks at 137 k values).
   Split characterization (128) + tail discharged (129);
   Parseval/primitive orthogonality (131a); weak large sieve
-  (131b, sharp form open). Phase 130 numerics finishing.
-- Next: integrate Phase 130 gate; Phase 132 BT decision.
+  (131b, sharp form open). Gate G130 INCONCLUSIVE ×3.
+- Next: Phase 132 sharp large sieve attempt (dual form).
 - Do NOT touch unrelated untracked files
   `ProofGen/Conjecture84Rad4Ecc4Part1.lean`,
   `ProofGen/Conjecture84Rad5Ecc6.lean`, or dirty phase21/28/29/36
