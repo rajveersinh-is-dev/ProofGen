@@ -162,6 +162,7 @@ public import ProofGen.Erdos479.Phase135BrunTitchmarsh
 public import ProofGen.Erdos479.Phase136TypeII
 public import ProofGen.Erdos479.Phase137HrAllClass
 public import ProofGen.Erdos479.Phase138SignedMoment
+public import ProofGen.Erdos479.Phase139AbcBypass
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1187,6 +1188,13 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     sharp-sieve double-sum route (A) blocked (no single-sequence
     regrouping — group pieces proved); barrier lemmas quantify
     the √N_X loss. Hypothesis remains open, repackaged honestly.
+144. Phase 139 AbcPow10 bypass attempt (`Phase139AbcBypass.lean`):
+    Bang's theorem for base 4 formalized (primitive prime
+    divisor of Φ_n(4) for all n≥1, no exceptions — absent from
+    Mathlib), hence `omegaFour_pos_eventually` unconditionally
+    for k=4^a with a even. Caveat: k=4^a lies in the known 2^i
+    family, so this is infrastructure, not new coverage; odd a
+    remains open (t=1 obstruction; evidence only).
 -/
 
 

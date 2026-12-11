@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 138 (`SignedEquid Second Moment`)**; Phases 9-137 committed on branch `erdos-479-phase9` (latest Erdős commit `14cdb03`). Roadmap execution ongoing.
+- **Latest Phase**: **Phase 139 (`AbcPow10 Bypass / Bang`)**; Phases 9-138 committed on branch `erdos-479-phase9` (latest Erdős commit `bdcb668`). Roadmap execution ongoing.
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`9,050` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`9,052` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 139 Key Formalized Advances
+1. **Bang base 4** formalized (primitive prime divisor of Φ_n(4), all n≥1; absent from Mathlib).
+2. **omegaFour>0 eventually** unconditionally for k=4^a, a even (caveat: already-known 2^i family; odd a open).
+3. Remaining: AveragedChebotarev, AbcPow10 (general), SecondMoment/SignedEquid. No unconditional claim.
 
 ## Phase 138 Key Formalized Advances
 1. **Second-moment reduction**: `SecondMomentHypFour → SignedEquidHypFour` at exact CS strength (Parseval identity + quantified √N_X loss).
