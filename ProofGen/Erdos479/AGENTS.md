@@ -5,8 +5,8 @@
 - Branch `erdos-479-phase9`; Phases 68–127 committed, roadmap `ba701ff`,
   reorg `c77bc93` (see git log for full hash chain),
   OpenCode stack (`5ba48ae`). Roadmap execution resumed (Phase 128+).
-- Verified baseline (Phase 178): `lake build` exit 0, 9262 jobs;
-  axiom audit 20970 declarations, 0 non-standard;
+- Verified baseline (Phase 179): `lake build` exit 0, 9264 jobs;
+  axiom audit 20991 declarations, 0 non-standard;
   `Statement.lean` 0-byte diff.
 - Erdős 479 **OPEN**, terminal form (Phase 141): AveragedChebotarevHypFour +
   AbcPow10 + SecondMomentHypFour (finite checks at 138 k values
@@ -36,8 +36,10 @@
   ψ-rate obstruction (173); conductor grouping G2 closed (174);
   π↔ψ components (175); two-sided conversion completed (176);
   sharp width conditional + BC obstruction quantified (177);
-  ψ-rate from sharp package conditional (178).
-- Next: Phase 179 PerronRectHyp178 derivation.
+  ψ-rate from sharp package conditional (178); ψ-rate from 3 named
+  inputs (179).
+- Next: remaining walls need direction (sharp width/logDeriv via
+  Hadamard factorization; BDH averaging; terminal hyps).
 - Do NOT touch unrelated untracked files
   `ProofGen/Conjecture84Rad4Ecc4Part1.lean`,
   `ProofGen/Conjecture84Rad5Ecc6.lean`, or dirty phase21/28/29/36

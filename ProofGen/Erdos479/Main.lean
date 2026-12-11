@@ -202,6 +202,7 @@ public import ProofGen.Erdos479.Phase175PiPsi
 public import ProofGen.Erdos479.Phase176PiPsiConv
 public import ProofGen.Erdos479.Phase177SharpWidth
 public import ProofGen.Erdos479.Phase178PsiRateSharp
+public import ProofGen.Erdos479.Phase179PerronRect
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1499,6 +1500,16 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     terms all ≤C·X/(logX)² (proved), residue X at s=1.
     `psiRate_of_sharp178` proved conditional; Perron-rectangle
     derivation (Λ inversion + rectangle identity) is Phase 179.
+184. Phase 179 Perron rectangle (`Phase179PerronRect.lean`):
+    tier B — Λ Perron inversion complete (`perron_corrected179`:
+    ψ(X)−Λ(X)/2 vs integral, error ≤200·X(1+logX)²/T), rectangle
+    identity for X^s/s·(−ζ'/ζ) with pole removed (residue X,
+    Cauchy–Goursat), norm assembly; hence
+    `psiRate_of_sharp179`: ψ-rate from ONLY
+    `SharpWidth173` + `LogDerivBound177` + `SmallLogDerivHyp178`.
+    Literal PerronRectHyp178 not derived (δ>1/2 rectangle reaches
+    Re<1/2,|Im|<2 where ζ≠0 is beyond Mathlib; Λ(X)/2 absorbed
+    in the rate constant).
 -/
 
 
