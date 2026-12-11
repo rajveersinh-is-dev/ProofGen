@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 151 (`Zero-Free Region Attempt`)**; Phases 9-150 committed on branch `erdos-479-phase9` (latest Erdős commit `c9fcdac`). Roadmap execution ongoing (Type-II program).
+- **Latest Phase**: **Phase 152 (`Γ Decay`)**; Phases 9-151 committed on branch `erdos-479-phase9` (latest Erdős commit `a195946`). Roadmap execution ongoing (Type-II program).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`9,166` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`9,168` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 152 Key Formalized Advances
+1. **Γ decay sharp rate**: finite-shift product bound ⟹ ‖Γ(s)‖≤4e³(|Im|+2)⁴exp(−(π/2)|Im|) on 1/4≤Re≤2; Γ·cos poly bound.
+2. ζ bound on −1≤Re≤0 via FE.
+3. Remaining: middle-strip interpolation (localized PL), AveragedChebotarev, AbcPow10, SecondMoment. No unconditional claim.
 
 ## Phase 151 Key Formalized Advances
 1. **Boundary fragments**: σ=0 reflection bound, strip [1,2] log bound, 3-4-1 product.

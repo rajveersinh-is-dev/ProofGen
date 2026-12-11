@@ -175,6 +175,7 @@ public import ProofGen.Erdos479.Phase148CentralTypeII
 public import ProofGen.Erdos479.Phase149Mertens
 public import ProofGen.Erdos479.Phase150MertensRate
 public import ProofGen.Erdos479.Phase151ZeroFree
+public import ProofGen.Erdos479.Phase152GammaDecay
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1275,6 +1276,12 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     conditional ZFR deductions (width ≍1/(log·D⁴)). Full
     1/log|t| width blocked: no Γ decay in Mathlib, three-lines
     needs localized variant.
+157. Phase 152 Γ decay (`Phase152GammaDecay.lean`): finite-shift
+    product bound gives sharp-rate decay
+    `‖Γ(s)‖ ≤ 4e³(|Im|+2)⁴exp(−(π/2)|Im|)` on 1/4≤Re≤2 and
+    `‖Γ(s)cos(πs/2)‖ ≤ 4e³(|Im|+2)⁴`; ζ bound on −1≤Re≤0 via FE.
+    Middle strip (0,1) still blocked: localized three-lines
+    needed (Mathlib Hadamard needs whole-strip boundedness).
 -/
 
 
