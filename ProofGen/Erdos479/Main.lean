@@ -151,6 +151,7 @@ public import ProofGen.Erdos479.Phase121MoreK21
 public import ProofGen.Erdos479.Phase122MoreK22
 public import ProofGen.Erdos479.Phase123MoreK23
 public import ProofGen.Erdos479.Phase124WeakMaster
+public import ProofGen.Erdos479.Phase128SplitChar
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1112,6 +1113,12 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     open and unproved; Mathlib contains none of the needed
     analytic inputs (no Chebotarev, no character-sum bounds,
     no effective uniformity). Erdős 479 remains open.
+133. Phase 128 split characterization (`Phase128SplitChar.lean`):
+    elementary criterion — outside Phase 97 exceptions E4'/Ek',
+    `p` splits completely in M4 ℓ k (resp. Mk ℓ k) iff
+    `2ℓ ∣ p−1 ∧ a^{(p−1)/(2ℓ)} ≡ 1 (mod p)` (a=4 resp. k),
+    plus orderOf and `splitPrimesLe` membership forms.
+    Roadmap Phase 128 / Gate G128 passed.
 -/
 
 
