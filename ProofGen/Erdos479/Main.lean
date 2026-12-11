@@ -161,6 +161,7 @@ public import ProofGen.Erdos479.Phase134AvgChebotarev
 public import ProofGen.Erdos479.Phase135BrunTitchmarsh
 public import ProofGen.Erdos479.Phase136TypeII
 public import ProofGen.Erdos479.Phase137HrAllClass
+public import ProofGen.Erdos479.Phase138SignedMoment
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1179,6 +1180,13 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `hrAll_of_valGcd_eq_pow_two` strictly generalizing val∈{1,2}.
     Instances: ¬HrAll at 108,216,250,−54; HrAll 162 (corrects
     earlier assumption — valGcd 162=4).
+143. Phase 138 SignedEquid second moment (`Phase138SignedMoment.lean`):
+    `SecondMomentHypFour k → SignedEquidHypFour k` at exact
+    Cauchy–Schwarz strength (per-prime Parseval identification
+    + N_X factor over p, both documented); PairsSum variant;
+    sharp-sieve double-sum route (A) blocked (no single-sequence
+    regrouping — group pieces proved); barrier lemmas quantify
+    the √N_X loss. Hypothesis remains open, repackaged honestly.
 -/
 
 

@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 137 (`HrAll Classification`)**; Phases 9-136 committed on branch `erdos-479-phase9` (latest Erdős commit `2240de0`). Roadmap execution ongoing.
+- **Latest Phase**: **Phase 138 (`SignedEquid Second Moment`)**; Phases 9-137 committed on branch `erdos-479-phase9` (latest Erdős commit `14cdb03`). Roadmap execution ongoing.
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`9,048` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`9,050` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 138 Key Formalized Advances
+1. **Second-moment reduction**: `SecondMomentHypFour → SignedEquidHypFour` at exact CS strength (Parseval identity + quantified √N_X loss).
+2. Sharp-sieve double-sum route blocked (no single-sequence regrouping); barrier lemmas proved.
+3. Remaining: SecondMoment/SignedEquid, AveragedChebotarev, AbcPow10. No unconditional claim.
 
 ## Phase 137 Key Formalized Advances
 1. **Gcd criterion**: `¬HrAll k ↔ ∃ odd prime q ∣ valGcd k`; pow-two gcd suffices (generalizes val∈{1,2}).
