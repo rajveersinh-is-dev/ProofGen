@@ -163,6 +163,7 @@ public import ProofGen.Erdos479.Phase136TypeII
 public import ProofGen.Erdos479.Phase137HrAllClass
 public import ProofGen.Erdos479.Phase138SignedMoment
 public import ProofGen.Erdos479.Phase139AbcBypass
+public import ProofGen.Erdos479.Phase140Delta162
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1195,6 +1196,12 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     for k=4^a with a even. Caveat: k=4^a lies in the known 2^i
     family, so this is infrastructure, not new coverage; odd a
     remains open (t=1 obstruction; evidence only).
+145. Phase 140 DeltaBasePosFour 162 (`Phase140Delta162.lean`):
+    exact delta computation at k=162 (base {2,3} sum 13/72;
+    HrAll from Phase 137), capstones in strong, weak
+    (UniformSplitPlusOne+AbcPow10+Signed) and averaged
+    (AveragedChebotarev+AbcPow10+Signed) forms. Covered set
+    now 138 values.
 -/
 
 
