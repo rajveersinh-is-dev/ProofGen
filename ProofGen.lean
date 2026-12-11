@@ -229,6 +229,7 @@ import ProofGen.Erdos479.Phase173PsiRate
 import ProofGen.Erdos479.Phase174ConductorGroup
 import ProofGen.Erdos479.Phase175PiPsi
 import ProofGen.Erdos479.Phase176PiPsiConv
+import ProofGen.Erdos479.Phase177SharpWidth
 import ProofGen.Erdos479.Main
 
 /-!

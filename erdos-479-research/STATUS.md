@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 176 (`Conversion Completed`)**; Phases 9-175 committed on branch `erdos-479-phase9` (latest Erdős commit `15908e3`). Roadmap execution ongoing (Track Z/T).
+- **Latest Phase**: **Phase 177 (`Sharp Width`)**; Phases 9-176 committed on branch `erdos-479-phase9` (latest Erdős commit `ec2d591`). Roadmap execution ongoing (Track Z/T).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`9,218` jobs**, zero errors, zero `sorry` warnings.
-- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`20,925` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+- `lake build`: **Exit `0`**, **`9,260` jobs**, zero errors, zero `sorry` warnings.
+- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`20,937` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 177 Key Formalized Advances
+1. **3-4-1 in −ζ'/ζ form** from the Λ Dirichlet series + trig positivity (unconditional).
+2. **BC+Cauchy bound**: ‖f'‖≤8M/R on R/4-disc; sharp ZFR `c'/log` conditional on LogDerivBound177 + ZeroPrincipalPartHyp177 (Hadamard principal part).
+3. **Obstruction quantified**: polynomial 1/ζ forces polynomial log-derivative loss (circular). Unconditional sharp width NOT reached. Phase 178: ψ-rate from sharp package. No unconditional claim.
 
 ## Phase 176 Key Formalized Advances
 1. **Two-sided conversion completed**: |π(X;q,a)−X/(φlogX)| ≤ E/logX+E/log2+4X/log²X+11√X under PsiAPDevBound175 (1≤q, 2≤X), explicit constants.

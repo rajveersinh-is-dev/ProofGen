@@ -21026,3 +21026,15 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.intervalIntegrable_thetaAP_abel176
 #print axioms ProofGen.Erdos479.integral_abel_dev_le176
 #print axioms ProofGen.Erdos479.piAP_sub_main_le176
+#print axioms ProofGen.Erdos479.three_four_one_trig_nonneg
+#print axioms ProofGen.Erdos479.re_vonMangoldt_term
+#print axioms ProofGen.Erdos479.additive_three_four_one
+#print axioms ProofGen.Erdos479.riemannZeta₁_ne_zero_of_mem_Icc
+#print axioms ProofGen.Erdos479.exists_neg_logDeriv_zeta_le
+#print axioms ProofGen.Erdos479.delta177_pos
+#print axioms ProofGen.Erdos479.delta177_le_half
+#print axioms ProofGen.Erdos479.delta177_mul_lt
+#print axioms ProofGen.Erdos479.four_div_lt_three_div_add
+#print axioms ProofGen.Erdos479.riemannZeta_ne_zero_of_logDeriv_zeroPrincipalPart177
+#print axioms ProofGen.Erdos479.exists_riemannZeta_ne_zero_sharp177
+#print axioms ProofGen.Erdos479.norm_deriv_le_of_borelCaratheodory

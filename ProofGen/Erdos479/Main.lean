@@ -200,6 +200,7 @@ public import ProofGen.Erdos479.Phase173PsiRate
 public import ProofGen.Erdos479.Phase174ConductorGroup
 public import ProofGen.Erdos479.Phase175PiPsi
 public import ProofGen.Erdos479.Phase176PiPsiConv
+public import ProofGen.Erdos479.Phase177SharpWidth
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1482,6 +1483,14 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     (1≤q, 2≤X); explicit constants derived (9√X+2 chain; 11 stated
     honestly). Fixes: split integral identity with explicit
     endpoints/integrability, funext syntactic gluing.
+182. Phase 177 sharp width (`Phase177SharpWidth.lean`):
+    tier B — 3-4-1 in −ζ'/ζ form (Λ-series, trig positivity),
+    BC+Cauchy derivative bound; sharp ZFR (c'/log width)
+    conditional on named `LogDerivBound177` + `ZeroPrincipalPartHyp177`
+    (Hadamard-factorization principal part). BC obstruction
+    quantified: Phase 160 polynomial 1/ζ bound forces polynomial
+    log-derivative loss, circular with ZFR. Unconditional sharp
+    width NOT reached.
 -/
 
 
