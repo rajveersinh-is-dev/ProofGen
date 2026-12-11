@@ -171,6 +171,7 @@ public import ProofGen.Erdos479.Phase144Base2Bang
 public import ProofGen.Erdos479.Phase145DeltaParam
 public import ProofGen.Erdos479.Phase146TerminalFam
 public import ProofGen.Erdos479.Phase147DeltaParam2
+public import ProofGen.Erdos479.Phase148CentralTypeII
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1246,6 +1247,12 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     `DeltaBasePosFour (2^s·3)` for ALL s≥1 (uniform tables per
     parity; bases 5/18 even, 35/144 odd), HrAll ∀s (val-1
     witness), averaged + terminal capstones for the family.
+153. Phase 148 central Type-II attempt (`Phase148CentralTypeII.lean`):
+    exact double-expansion identity + kernel closed form
+    `K_Q(u,v)=Σ_d M_Q(d)φ(d)[u≡v]`; assembly conditional on a
+    Mertens input `|M_Q(d)|≤E(d)`. Trivial bound |M_Q(d)|≤Q/d
+    loses factor ≈Q·logQ on MN term — loss localized exactly;
+    quantitative Mertens absent from Mathlib (tier C).
 -/
 
 
