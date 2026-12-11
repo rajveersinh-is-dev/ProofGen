@@ -194,6 +194,7 @@ public import ProofGen.Erdos479.Phase167SecondMoment
 public import ProofGen.Erdos479.Phase168TerminalRepair
 public import ProofGen.Erdos479.Phase169AvgCheb
 public import ProofGen.Erdos479.Phase170NotAvgCheb
+public import ProofGen.Erdos479.Phase171CorrectedMaster
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1432,6 +1433,15 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     reduced to named `CubicCharSumSmall170` (k≠0) — blocked:
     no cubic reciprocity / Chebotarev density in Mathlib
     (finite-modulus impossibility examples proved).
+176. Phase 171 corrected terminal master (`Phase171CorrectedMaster.lean`):
+    tier A — coefficient audit resolved (UBAveragedHypFour is
+    ∀ε-existential, Phase 169's 5/2 absorbed): headline
+    `A_infinite_of_KMNCharRemainder_SignedEquid_abc171`:
+    finite side (HrAll+DeltaBasePosFour, even k≠0,±1) +
+    KMNCharRemainder169 + SignedEquidHypFour + AbcPow10
+    ⟹ (A k).Infinite; weak-signed variant + k=6,10 corollaries.
+    Live package replaces dead SecondMoment/Original-AC routes;
+    all three hyps remain open.
 -/
 
 

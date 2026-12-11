@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 170 (`Not AveragedChebotarev`)**; Phases 9-169 committed on branch `erdos-479-phase9` (latest Erdős commit `27ec989`). Roadmap execution ongoing (Track Z/T).
+- **Latest Phase**: **Phase 171 (`Corrected Terminal Master`)**; Phases 9-170 committed on branch `erdos-479-phase9` (latest Erdős commit `a4e86c3`). Roadmap execution ongoing (Track Z/T).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`9,206` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`9,208` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 171 Key Formalized Advances
+1. **Corrected terminal master (tier A)**: KMNCharRemainder169 + SignedEquidHypFour + AbcPow10 + finite side ⟹ (A k).Infinite; weak variant + k=6,10 corollaries.
+2. **Coefficient audit**: UBAveragedHypFour ∀ε-form absorbs Phase 169's 5/2 — no adjustment needed.
+3. Live package replaces dead SecondMoment/Original-AC routes; all three hyps open. Phase 172: KMN remainder decomposition.
 
 ## Phase 170 Key Formalized Advances
 1. **¬AveragedChebotarevHypFour ∀k** under named ℓ3SplitLowerHyp170 (ℓ=3 term, discrepancy 41/900·X/logX).

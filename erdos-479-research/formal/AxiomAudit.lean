@@ -20939,3 +20939,7 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.not_AveragedChebotarevHypFour_of_cubic170
 #print axioms ProofGen.Erdos479.two_pow_fourteen_mod43_eq_one170
 #print axioms ProofGen.Erdos479.two_pow_two_mod7_ne_one170
+#print axioms ProofGen.Erdos479.A_infinite_of_KMNCharRemainder_SignedEquid_abc171
+#print axioms ProofGen.Erdos479.A_infinite_of_KMNCharRemainder_WeakSigned_abc171
+#print axioms ProofGen.Erdos479.A_six_infinite_of_KMNCharRemainder_SignedEquid_abc171
+#print axioms ProofGen.Erdos479.A_ten_infinite_of_KMNCharRemainder_SignedEquid_abc171
