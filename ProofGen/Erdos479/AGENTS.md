@@ -5,8 +5,8 @@
 - Branch `erdos-479-phase9`; Phases 68–127 committed, roadmap `ba701ff`,
   reorg `c77bc93` (see git log for full hash chain),
   OpenCode stack (`5ba48ae`). Roadmap execution resumed (Phase 128+).
-- Verified baseline (Phase 171): `lake build` exit 0, 9208 jobs;
-  axiom audit 20842 declarations, 0 non-standard;
+- Verified baseline (Phase 172): `lake build` exit 0, 9210 jobs;
+  axiom audit 20858 declarations, 0 non-standard;
   `Statement.lean` 0-byte diff.
 - Erdős 479 **OPEN**, terminal form (Phase 141): AveragedChebotarevHypFour +
   AbcPow10 + SecondMomentHypFour (finite checks at 138 k values
@@ -32,8 +32,8 @@
   SecondMoment headline vacuous in good regime); terminal repair:
   CS barrier proved + direct components (168); AveragedChebotarev
   main-term correction (169); ¬AveragedChebotarev conditional (170);
-  corrected terminal master tier A (171).
-- Next: Phase 172 KMNCharRemainder decomposition.
+  corrected terminal master tier A (171); KMN remainder split (172).
+- Next: Phase 173 principal ψ-rate (G1) via contour shift.
 - Do NOT touch unrelated untracked files
   `ProofGen/Conjecture84Rad4Ecc4Part1.lean`,
   `ProofGen/Conjecture84Rad5Ecc6.lean`, or dirty phase21/28/29/36

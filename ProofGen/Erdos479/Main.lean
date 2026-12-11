@@ -195,6 +195,7 @@ public import ProofGen.Erdos479.Phase168TerminalRepair
 public import ProofGen.Erdos479.Phase169AvgCheb
 public import ProofGen.Erdos479.Phase170NotAvgCheb
 public import ProofGen.Erdos479.Phase171CorrectedMaster
+public import ProofGen.Erdos479.Phase172RemainderSplit
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1442,6 +1443,12 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     ⟹ (A k).Infinite; weak-signed variant + k=6,10 corollaries.
     Live package replaces dead SecondMoment/Original-AC routes;
     all three hyps remain open.
+177. Phase 172 KMN remainder split (`Phase172RemainderSplit.lean`):
+    tier B (+unconditional tail) — KMNCharRemainder169 decomposed
+    into AP-deviation part + named `KummerCharRemainder172`;
+    tail ℓ>√X/(logX)³ unconditional; small-ℓ part blocked at
+    (G1) principal ψ-rate, (G2) conductor grouping mod 2ℓ,
+    (G3) two-sided π↔ψ conversion — named `APDevSmallHyp172`.
 -/
 
 
