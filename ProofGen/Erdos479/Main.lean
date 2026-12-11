@@ -183,6 +183,7 @@ public import ProofGen.Erdos479.Phase156Interp01
 public import ProofGen.Erdos479.Phase157MertensRate
 public import ProofGen.Erdos479.Phase158SharpWidth
 public import ProofGen.Erdos479.Phase159MertensRate2
+public import ProofGen.Erdos479.Phase160StripLower
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1336,6 +1337,12 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     (named, Mathlib-absent), ∃C N0, |M(N)|≤C·N/(log N)^{1/3} for N≥N0.
     Unconditional rate still needs strip 1/ζ lower bound (Phase 160)
     + truncated Perron. No unconditional claim.
+165. Phase 160 strip lower bound (`Phase160StripLower.lean`):
+    tier A — 3-4-1 lower bound at σ=1+w(t) + Phase 158 derivative
+    transfer gives ‖ζ(s)‖⁴ ≥ width³/(196608·log(|t|+2)) on
+    [1−width159,2], |t|≥2; hence polynomial 1/ζ bound
+    ‖invZeta s‖≤K(|t|+2)^{15/32}(4+log(|t|+2))⁴ (K=96000·Cd2³):
+    `ZetaInvBoundHyp160` discharged unconditionally (|Im|≥2 form).
 -/
 
 

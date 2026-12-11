@@ -20708,3 +20708,14 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.KT159_le
 #print axioms ProofGen.Erdos479.exists_contourErr159_le_div_log_rpow
 #print axioms ProofGen.Erdos479.exists_mertensReal_abs_le_div_log_rpow
+#print axioms ProofGen.Erdos479.one_le_log_abs_add_two
+#print axioms ProofGen.Erdos479.one_le_D159
+#print axioms ProofGen.Erdos479.width159_le_quarter
+#print axioms ProofGen.Erdos479.norm_riemannZeta_add_two_I_le
+#print axioms ProofGen.Erdos479.width159_pow_three_div_le_norm_pow_four
+#print axioms ProofGen.Erdos479.norm_riemannZeta_one_add_width_add_I_le
+#print axioms ProofGen.Erdos479.width159_pow_three_div_le_norm_pow_four_strip
+#print axioms ProofGen.Erdos479.Q160_le
+#print axioms ProofGen.Erdos479.invZeta_norm_le_Q160
+#print axioms ProofGen.Erdos479.exists_riemannZeta_pow_four_ge_strip160
+#print axioms ProofGen.Erdos479.zetaInvBoundHyp160_proved

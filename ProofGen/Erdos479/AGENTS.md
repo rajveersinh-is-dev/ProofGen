@@ -5,8 +5,8 @@
 - Branch `erdos-479-phase9`; Phases 68–127 committed, roadmap `ba701ff`,
   reorg `c77bc93` (see git log for full hash chain),
   OpenCode stack (`5ba48ae`). Roadmap execution resumed (Phase 128+).
-- Verified baseline (Phase 159): `lake build` exit 0, 9182 jobs;
-  axiom audit 20607 declarations, 0 non-standard;
+- Verified baseline (Phase 160): `lake build` exit 0, 9184 jobs;
+  axiom audit 20618 declarations, 0 non-standard;
   `Statement.lean` 0-byte diff.
 - Erdős 479 **OPEN**, terminal form (Phase 141): AveragedChebotarevHypFour +
   AbcPow10 + SecondMomentHypFour (finite checks at 138 k values
@@ -21,8 +21,9 @@
   weak ZFR (153), localized interpolation tier C (154),
   [1,2] interpolation tier B+ (155), [0,1] interpolation + MV
   discharge + improved ZFR (156); Mertens contour obstruction (157);
-  sharper ZFR width β=5/8 (158); conditional Mertens rate (159).
-- Next: Phase 160 Borel-Caratheodory strip 1/ζ bound.
+  sharper ZFR width β=5/8 (158); conditional Mertens rate (159);
+  strip lower bound hyp160 (160).
+- Next: Phase 161 assembly with hyp160 + small-|Im| piece.
 - Do NOT touch unrelated untracked files
   `ProofGen/Conjecture84Rad4Ecc4Part1.lean`,
   `ProofGen/Conjecture84Rad5Ecc6.lean`, or dirty phase21/28/29/36
