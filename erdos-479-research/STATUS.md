@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 140 (`Delta 162`)**; Phases 9-139 committed on branch `erdos-479-phase9` (latest Erdős commit `cc658df`). Roadmap execution ongoing.
+- **Latest Phase**: **Phase 141 (`Assembly V2`)**; Phases 9-140 committed on branch `erdos-479-phase9` (latest Erdős commit `8d0034c`). Roadmap execution ongoing.
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`9,054` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`9,056` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 141 Key Formalized Advances
+1. **Terminal master**: AveragedChebotarev + AbcPow10 + SecondMoment (+finite checks) ⟹ (A k).Infinite — weakest current package.
+2. Strong variant + Pairs⇒SecondMoment implication; terminal corollaries at 6,10,162. False UniformSplit⇒Averaged implication not claimed.
+3. Remaining: the three terminal hyps. No unconditional claim.
 
 ## Phase 140 Key Formalized Advances
 1. **k=162 completed**: exact delta (base 13/72, full sum at yB=162), capstones in strong/weak/averaged forms.

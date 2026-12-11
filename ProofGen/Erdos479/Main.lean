@@ -164,6 +164,7 @@ public import ProofGen.Erdos479.Phase137HrAllClass
 public import ProofGen.Erdos479.Phase138SignedMoment
 public import ProofGen.Erdos479.Phase139AbcBypass
 public import ProofGen.Erdos479.Phase140Delta162
+public import ProofGen.Erdos479.Phase141AssemblyV2
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1202,6 +1203,13 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     (UniformSplitPlusOne+AbcPow10+Signed) and averaged
     (AveragedChebotarev+AbcPow10+Signed) forms. Covered set
     now 138 values.
+146. Phase 141 assembly v2 (`Phase141AssemblyV2.lean`): terminal
+    master `A_infinite_of_terminal` on the weakest current
+    package (AveragedChebotarev + AbcPow10 + SecondMoment),
+    strong-form variant via Phase 124, Pairs→SecondMoment
+    implication, terminal corollaries at k=6,10,162.
+    False UniformSplit⇒AveragedChebotarev implication
+    explicitly not claimed (budget mismatch documented).
 -/
 
 

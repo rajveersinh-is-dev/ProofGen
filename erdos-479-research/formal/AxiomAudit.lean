@@ -20024,3 +20024,9 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.A_hundredsixtytwo_infinite_of_uniformSplit_abc_HTAD
 #print axioms ProofGen.Erdos479.A_hundredsixtytwo_infinite_of_uniformSplitPlusOne_abcPow10_signed
 #print axioms ProofGen.Erdos479.A_hundredsixtytwo_infinite_of_averagedChebotarev_abcPow10_signed
+#print axioms ProofGen.Erdos479.A_infinite_of_terminal
+#print axioms ProofGen.Erdos479.A_infinite_of_terminal_of_strong
+#print axioms ProofGen.Erdos479.pairsSecondMomentHypFour_imp_secondMomentHypFour
+#print axioms ProofGen.Erdos479.A_six_infinite_terminal
+#print axioms ProofGen.Erdos479.A_ten_infinite_terminal
+#print axioms ProofGen.Erdos479.A_hundredsixtytwo_infinite_terminal
