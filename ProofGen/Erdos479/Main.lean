@@ -167,6 +167,7 @@ public import ProofGen.Erdos479.Phase140Delta162
 public import ProofGen.Erdos479.Phase141AssemblyV2
 public import ProofGen.Erdos479.Phase142OddBang
 public import ProofGen.Erdos479.Phase143GeneralBang
+public import ProofGen.Erdos479.Phase144Base2Bang
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1222,6 +1223,12 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     exception n=2, b+1 a power of 2) and base 2 at prime-power
     exponents. Base 2, general n remains open (size bound
     degenerates: (b−1)^φ(n)=1).
+149. Phase 144 base-2 Bang completion (`Phase144Base2Bang.lean`):
+    Φ_n(2) > n for n≥3 non-prime-power (n≠6) via expand
+    identities by odd prime divisor q of n (Φ_n(2)≡1 mod n is
+    false in general — counterexample values documented);
+    hence primitive prime divisor of 2^n−1 for all n≥3, n≠6.
+    Zsigmondy now complete for all bases.
 -/
 
 

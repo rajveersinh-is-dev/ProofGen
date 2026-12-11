@@ -1,12 +1,17 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 143 (`General Bang`)**; Phases 9-142 committed on branch `erdos-479-phase9` (latest Erdős commit `1590c44`). Roadmap execution ongoing.
+- **Latest Phase**: **Phase 144 (`Base-2 Bang Completion`)**; Phases 9-143 committed on branch `erdos-479-phase9` (latest Erdős commit `50a1cdd`). Roadmap execution ongoing.
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`9,060` jobs**, zero errors, zero `sorry` warnings.
+- `lake build`: **Exit `0`**, **`9,062` jobs**, zero errors, zero `sorry` warnings.
 - `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`556` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 144 Key Formalized Advances
+1. **Φ_n(2)>n** for n≥3 non-prime-power ≠6 (expand identities; ≡1 mod n route refuted by counterexamples).
+2. **Base-2 Bang complete**: primitive prime divisor of 2^n−1 ∀n≥3≠6. Zsigmondy complete all bases.
+3. Remaining: AveragedChebotarev, AbcPow10, SecondMoment. No unconditional claim.
 
 ## Phase 143 Key Formalized Advances
 1. **General Bang b≥3**: primitive prime divisor of b^n−1, sole exception (n=2, b+1 a 2-power).
