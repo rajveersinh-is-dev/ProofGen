@@ -230,6 +230,9 @@ public import ProofGen.Erdos479.Phase189CanonicalProduct
 public import ProofGen.Erdos479.Phase190EntireLog
 public import ProofGen.Erdos479.Phase190RiemannProduct
 public import ProofGen.Erdos479.Phase190ProductLowerBound
+public import ProofGen.Erdos479.Phase191WeightedProduct
+public import ProofGen.Erdos479.Phase191CircleSelection
+public import ProofGen.Erdos479.Phase191OrderPoly
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

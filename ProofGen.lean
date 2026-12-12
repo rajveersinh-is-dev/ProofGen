@@ -259,6 +259,9 @@ import ProofGen.Erdos479.Phase189CanonicalProduct
 import ProofGen.Erdos479.Phase190EntireLog
 import ProofGen.Erdos479.Phase190RiemannProduct
 import ProofGen.Erdos479.Phase190ProductLowerBound
+import ProofGen.Erdos479.Phase191WeightedProduct
+import ProofGen.Erdos479.Phase191CircleSelection
+import ProofGen.Erdos479.Phase191OrderPoly
 import ProofGen.Erdos479.Main
 
 /-!
