@@ -203,6 +203,11 @@ public import ProofGen.Erdos479.Phase176PiPsiConv
 public import ProofGen.Erdos479.Phase177SharpWidth
 public import ProofGen.Erdos479.Phase178PsiRateSharp
 public import ProofGen.Erdos479.Phase179PerronRect
+public import ProofGen.Erdos479.Phase180Jensen
+public import ProofGen.Erdos479.Phase180Blaschke
+public import ProofGen.Erdos479.Phase180Xi
+public import ProofGen.Erdos479.Phase180ArgPrinciple
+public import ProofGen.Erdos479.Phase181ZeroCount
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1510,6 +1515,23 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     Literal PerronRectHyp178 not derived (δ>1/2 rectangle reaches
     Re<1/2,|Im|<2 where ζ≠0 is beyond Mathlib; Λ(X)/2 absorbed
     in the rate constant).
+185. Phase 180 Wall-1 foundations (`Phase180Jensen.lean`,
+    `Phase180Blaschke.lean`, `Phase180Xi.lean`,
+    `Phase180ArgPrinciple.lean`): Mathlib inventory (Jensen formula
+    EXISTS: `AnalyticOnNhd.circleAverage_log_norm`, zero-count
+    inequality `AnalyticOnNhd.sum_divisor_le`; Blaschke via
+    `canonicalFactor`); classical Jensen zero-list forms + Blaschke
+    machinery; entire Ξ extension analysis (literal
+    ((s(s−1))/2)Λ(s) is 0 at 0,1 and only differentiable off
+    {0,1}; corrected); Ξ(1−s)=Ξ(s); zero correspondence with ζ in
+    strip; global growth; argument principle on rectangles + zero
+    count corollary.
+186. Phase 181 Wall-1 assembly (`Phase181ZeroCount.lean`):
+    entire extension `riemannXi181=((s(s−1))/2)Λ₀(s)+1/2`, zero
+    correspondence, sphere growth; **Jensen zero-count**:
+    #zeros (mult.) in closedBall 2 R ≤ C·(2R+4)·log(2R+4) = O(RlogR)
+    via Mathlib `AnalyticOnNhd.sum_divisor_le` at radii R/2R.
+    First Wall-1 result; next: zero isolation ⟹ log-derivative.
 -/
 
 
