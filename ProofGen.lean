@@ -274,6 +274,8 @@ import ProofGen.Erdos479.Phase197LogSqZFR
 import ProofGen.Erdos479.Phase198VerticalIntegral
 import ProofGen.Erdos479.Phase199PsiRateAssembly
 import ProofGen.Erdos479.Phase199LocalCountAudit
+import ProofGen.Erdos479.Phase200SmallHeight
+import ProofGen.Erdos479.Phase200PsiRateWired
 import ProofGen.Erdos479.Main
 
 /-!
