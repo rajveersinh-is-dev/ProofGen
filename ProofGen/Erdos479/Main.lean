@@ -227,6 +227,9 @@ public import ProofGen.Erdos479.Phase188DigammaLogBound
 public import ProofGen.Erdos479.Phase186LocalUniform
 public import ProofGen.Erdos479.Phase189ZeroSum
 public import ProofGen.Erdos479.Phase189CanonicalProduct
+public import ProofGen.Erdos479.Phase190EntireLog
+public import ProofGen.Erdos479.Phase190RiemannProduct
+public import ProofGen.Erdos479.Phase190ProductLowerBound
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
