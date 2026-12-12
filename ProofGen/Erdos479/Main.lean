@@ -241,6 +241,7 @@ public import ProofGen.Erdos479.Phase193DistFactor
 public import ProofGen.Erdos479.Phase194XiAffine
 public import ProofGen.Erdos479.Phase195ZetaLogDeriv
 public import ProofGen.Erdos479.Phase196PrincipalPart
+public import ProofGen.Erdos479.Phase197LogSqZFR
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

@@ -21589,3 +21589,5 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.zeroSummand_re196
 #print axioms ProofGen.Erdos479.zeroPrincipalPartHyp182Restricted196_of182
 #print axioms ProofGen.Erdos479.exists_zeroPrincipalPartHyp182Restricted196
+#print axioms ProofGen.Erdos479.exists_neg_logDeriv_zeta_two_mul_le197
+#print axioms ProofGen.Erdos479.exists_riemannZeta_ne_zero_log_sq197
