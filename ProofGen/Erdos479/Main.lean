@@ -208,6 +208,10 @@ public import ProofGen.Erdos479.Phase180Blaschke
 public import ProofGen.Erdos479.Phase180Xi
 public import ProofGen.Erdos479.Phase180ArgPrinciple
 public import ProofGen.Erdos479.Phase181ZeroCount
+public import ProofGen.Erdos479.Phase182ZeroFn
+public import ProofGen.Erdos479.Phase182LogDerivBounds
+public import ProofGen.Erdos479.Phase182CircleLogDeriv
+public import ProofGen.Erdos479.Phase182Isolation
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1532,6 +1536,19 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     #zeros (mult.) in closedBall 2 R ≤ C·(2R+4)·log(2R+4) = O(RlogR)
     via Mathlib `AnalyticOnNhd.sum_divisor_le` at radii R/2R.
     First Wall-1 result; next: zero isolation ⟹ log-derivative.
+187. Phase 182 Wall-1 layer 2 (Phase182ZeroFn.lean,
+    Phase182LogDerivBounds.lean, Phase182CircleLogDeriv.lean,
+    Phase182Isolation.lean): exact N(T) function (order transfer
+    Xi=zeta, bound, monotone); -zeta'/zeta bounds: right half
+    ||./.|| <= 1/(sigma-1)+C proved, exact functional-equation
+    identity, digamma polynomial bound (exponent 9), left half under
+    named LeftLogDerivHyp182 (missing ||1/zeta|| lower bound
+    0<Re<=1); factored circle argument principle + count bound
+    ||(2pii)^-1 oint f'/f|| <= R*M; zero ISOLATION proved from named
+    LocalZeroCountHyp182, BC log-derivative lemma proved for
+    zero-free analytic functions, principal part assembled from
+    named regular part. Next: grade the Abel residual (miner L1)
+    and ZeroPrincipalPart-only sharp route (L5b).
 -/
 
 

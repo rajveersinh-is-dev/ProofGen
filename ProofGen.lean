@@ -237,6 +237,10 @@ import ProofGen.Erdos479.Phase180Blaschke
 import ProofGen.Erdos479.Phase180Xi
 import ProofGen.Erdos479.Phase180ArgPrinciple
 import ProofGen.Erdos479.Phase181ZeroCount
+import ProofGen.Erdos479.Phase182ZeroFn
+import ProofGen.Erdos479.Phase182LogDerivBounds
+import ProofGen.Erdos479.Phase182CircleLogDeriv
+import ProofGen.Erdos479.Phase182Isolation
 import ProofGen.Erdos479.Main
 
 /-!

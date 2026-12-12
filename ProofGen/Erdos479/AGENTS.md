@@ -5,8 +5,8 @@
 - Branch `erdos-479-phase9`; Phases 68–127 committed, roadmap `ba701ff`,
   reorg `c77bc93` (see git log for full hash chain),
   OpenCode stack (`5ba48ae`). Roadmap execution resumed (Phase 128+).
-- Verified baseline (Phase 181): `lake build` exit 0, 9320 jobs;
-  axiom audit 21060 declarations, 0 non-standard;
+- Verified baseline (Phase 182): `lake build` exit 0, 9336 jobs;
+  axiom audit 21112 declarations, 0 non-standard;
   `Statement.lean` 0-byte diff.
 - Erdős 479 **OPEN**, terminal form (Phase 141): AveragedChebotarevHypFour +
   AbcPow10 + SecondMomentHypFour (finite checks at 138 k values
@@ -37,9 +37,11 @@
   π↔ψ components (175); two-sided conversion completed (176);
   sharp width conditional + BC obstruction quantified (177);
   ψ-rate from sharp package conditional (178); ψ-rate from 3 named
-  inputs (179).
-- Next: remaining walls need direction (sharp width/logDeriv via
-  Hadamard factorization; BDH averaging; terminal hyps).
+  inputs (179); Jensen zero-count N(T)≪TlogT (180/181);
+  exact N(T), log-deriv toolkit, isolation (182).
+- Next: miner lead L1 (graded Abel deviation) and L5b
+  (ZeroPrincipalPart-only sharp route); Hadamard factorization for the
+  remaining log-derivative bound.
 - Do NOT touch unrelated untracked files
   `ProofGen/Conjecture84Rad4Ecc4Part1.lean`,
   `ProofGen/Conjecture84Rad5Ecc6.lean`, or dirty phase21/28/29/36
