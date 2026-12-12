@@ -249,6 +249,8 @@ public import ProofGen.Erdos479.Phase200SmallHeight
 public import ProofGen.Erdos479.Phase200PsiRateWired
 public import ProofGen.Erdos479.Phase201CompactStrip
 public import ProofGen.Erdos479.Phase201ZeroRepulsion
+public import ProofGen.Erdos479.Phase202FirstMoment
+public import ProofGen.Erdos479.Phase202IntervalProbe
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

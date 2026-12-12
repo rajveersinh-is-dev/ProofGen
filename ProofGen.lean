@@ -278,6 +278,8 @@ import ProofGen.Erdos479.Phase200SmallHeight
 import ProofGen.Erdos479.Phase200PsiRateWired
 import ProofGen.Erdos479.Phase201CompactStrip
 import ProofGen.Erdos479.Phase201ZeroRepulsion
+import ProofGen.Erdos479.Phase202FirstMoment
+import ProofGen.Erdos479.Phase202IntervalProbe
 import ProofGen.Erdos479.Main
 
 /-!
