@@ -218,3 +218,20 @@ the roadmap keeps those gates explicit.
 - Uniform BT: conditional (Phase 164); single-modulus mean open.
 - Terminal package (Phase 171): KMNCharRemainder169 +
   SignedEquidHypFour + AbcPow10 (+ finite side).
+
+### Wall-1 state update (2026-12-12, after Phase 184)
+PROVED: N(T) << T log T (Jensen at disc R); exact zeroCount182;
+circle argument principle (factored); BC log-derivative lemma
+(zero-free); divisor/factorization bridge zeta=(z-rho)^m h on
+isolation discs; principal part Re(zeta'/zeta) >= 1/(sigma-beta)
+- K log^2 near zeros (given isolation + left bound); right-half
+-zeta'/zeta bound; exact functional-equation identity; digamma
+polynomial bound (exponent 9).
+NAMED OPEN INPUTS: LocalZeroCountHyp184 (multiplicity-aware local
+zero count), LeftLogDerivHyp182 (||zeta'/zeta|| on 0<Re<=1 off
+zeros), digamma log asymptotics (third-slot bound).
+CORRECTED: Phase 182 LocalZeroCountHyp182 was inconsistent;
+Phase 179 PerronRect literal gap delta>1/2; Phase 167 SecondMoment
+false in good regime; Phase 134 AveragedChebotarev main term wrong.
+Next: Phase 185 sharp assembly from the three named inputs;
+digamma log attempt.
