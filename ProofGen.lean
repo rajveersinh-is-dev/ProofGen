@@ -276,6 +276,8 @@ import ProofGen.Erdos479.Phase199PsiRateAssembly
 import ProofGen.Erdos479.Phase199LocalCountAudit
 import ProofGen.Erdos479.Phase200SmallHeight
 import ProofGen.Erdos479.Phase200PsiRateWired
+import ProofGen.Erdos479.Phase201CompactStrip
+import ProofGen.Erdos479.Phase201ZeroRepulsion
 import ProofGen.Erdos479.Main
 
 /-!
