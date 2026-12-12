@@ -216,6 +216,8 @@ public import ProofGen.Erdos479.Phase183ZeroPrincipal
 public import ProofGen.Erdos479.Phase183FamilyPort
 public import ProofGen.Erdos479.Phase183HrAllIff
 public import ProofGen.Erdos479.Phase183PartialFractions
+public import ProofGen.Erdos479.Phase183APDevSmall
+public import ProofGen.Erdos479.Phase184IsolationRepair
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
