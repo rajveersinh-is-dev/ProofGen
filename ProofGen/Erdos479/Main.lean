@@ -240,6 +240,7 @@ public import ProofGen.Erdos479.Phase193OrderPolyLogSq
 public import ProofGen.Erdos479.Phase193DistFactor
 public import ProofGen.Erdos479.Phase194XiAffine
 public import ProofGen.Erdos479.Phase195ZetaLogDeriv
+public import ProofGen.Erdos479.Phase196PrincipalPart
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

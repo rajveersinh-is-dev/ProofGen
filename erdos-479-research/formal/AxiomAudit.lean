@@ -21585,3 +21585,7 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.exists_logDeriv_riemannZeta_eq195
 #print axioms ProofGen.Erdos479.summable_logDeriv_weight195
 #print axioms ProofGen.Erdos479.logDeriv_riemannZeta_eq_principal195
+#print axioms ProofGen.Erdos479.exists_norm_digamma_le_log_of_half_le_re196
+#print axioms ProofGen.Erdos479.zeroSummand_re196
+#print axioms ProofGen.Erdos479.zeroPrincipalPartHyp182Restricted196_of182
+#print axioms ProofGen.Erdos479.exists_zeroPrincipalPartHyp182Restricted196

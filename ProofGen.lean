@@ -269,6 +269,7 @@ import ProofGen.Erdos479.Phase193OrderPolyLogSq
 import ProofGen.Erdos479.Phase193DistFactor
 import ProofGen.Erdos479.Phase194XiAffine
 import ProofGen.Erdos479.Phase195ZetaLogDeriv
+import ProofGen.Erdos479.Phase196PrincipalPart
 import ProofGen.Erdos479.Main
 
 /-!
