@@ -221,6 +221,9 @@ public import ProofGen.Erdos479.Phase184IsolationRepair
 public import ProofGen.Erdos479.Phase185SharpAssembly
 public import ProofGen.Erdos479.Phase185DigammaLog
 public import ProofGen.Erdos479.Phase187SquarefreeCriterion
+public import ProofGen.Erdos479.Phase186GaussRep
+public import ProofGen.Erdos479.Phase186SeriesBound
+public import ProofGen.Erdos479.Phase188DigammaLogBound
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
@@ -1558,6 +1561,23 @@ This module collects all machine-verified theorems for Erdős Problem 479:
     zero-free analytic functions, principal part assembled from
     named regular part. Next: grade the Abel residual (miner L1)
     and ZeroPrincipalPart-only sharp route (L5b).
+188. Phases 183/184/185/187 (details in research/phase183-187/):
+    L02 HrAll iff valGcd=2^e (A); L01 family capstones on corrected
+    master (A); L5b blocked (C; third-slot bound needed); partial
+    fractions + Phase182 LocalZeroCountHyp182 INCONSISTENT
+    correction (B); L1 phi-graded APDevSmall assembly + loglog
+    obstruction (B); isolation repair with multiplicity-aware
+    LocalZeroCountHyp184 (A/B/C); sharp assembly obstructions
+    (strip cap, K'log^2) + PrincipalPartAt185 assembly (C);
+    digamma exponent 9->9/8 (B); squarefree criterion
+    n|2^n-k iff forall p|n 2^(n/p)=k mod p (A) + corrected census.
+189. Phase 186 Gauss representation (`Phase186GaussRep.lean`) and
+    series bound (`Phase186SeriesBound.lean`): digamma z =
+    -gamma + sum' (1/(n+1) - 1/(n+z)) for all z avoiding poles
+    (tier A; Euler-limit route with locally uniform convergence
+    proved), and ||gaussSeries z|| <= C log(|Im z|+2) on
+    -1<=Re<=2, |Im|>=2 with explicit C (tier A). Joint consequence:
+    digamma log bound (assembled in the next phase).
 -/
 
 
