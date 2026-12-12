@@ -21591,3 +21591,15 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.exists_zeroPrincipalPartHyp182Restricted196
 #print axioms ProofGen.Erdos479.exists_neg_logDeriv_zeta_two_mul_le197
 #print axioms ProofGen.Erdos479.exists_riemannZeta_ne_zero_log_sq197
+#print axioms ProofGen.Erdos479.continuousAt_digamma_of_re_pos
+#print axioms ProofGen.Erdos479.summable_norm_logDeriv_weight195
+#print axioms ProofGen.Erdos479.norm_logDeriv_weightSummand_le195
+#print axioms ProofGen.Erdos479.norm_logDeriv_riemannZeta_le195
+#print axioms ProofGen.Erdos479.exists_norm_digamma_le_log_half_le_re198
+#print axioms ProofGen.Erdos479.exists_norm_digamma_le_log_segment198
+#print axioms ProofGen.Erdos479.continuousOn_digamma_segment198
+#print axioms ProofGen.Erdos479.integral_norm_digamma_segment198
+#print axioms ProofGen.Erdos479.integral_one_div_add_eq_log198
+#print axioms ProofGen.Erdos479.integral_inv_norm_add_mul_I_le198
+#print axioms ProofGen.Erdos479.intervalIntegral_mono_of_nonneg198
+#print axioms ProofGen.Erdos479.exists_integral_norm_logDeriv_le198_of_zeroSum
