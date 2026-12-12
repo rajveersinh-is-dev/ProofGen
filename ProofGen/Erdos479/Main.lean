@@ -218,6 +218,8 @@ public import ProofGen.Erdos479.Phase183HrAllIff
 public import ProofGen.Erdos479.Phase183PartialFractions
 public import ProofGen.Erdos479.Phase183APDevSmall
 public import ProofGen.Erdos479.Phase184IsolationRepair
+public import ProofGen.Erdos479.Phase185SharpAssembly
+public import ProofGen.Erdos479.Phase185DigammaLog
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

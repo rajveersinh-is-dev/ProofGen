@@ -247,6 +247,8 @@ import ProofGen.Erdos479.Phase183HrAllIff
 import ProofGen.Erdos479.Phase183PartialFractions
 import ProofGen.Erdos479.Phase183APDevSmall
 import ProofGen.Erdos479.Phase184IsolationRepair
+import ProofGen.Erdos479.Phase185SharpAssembly
+import ProofGen.Erdos479.Phase185DigammaLog
 import ProofGen.Erdos479.Main
 
 /-!
