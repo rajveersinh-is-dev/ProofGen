@@ -262,6 +262,8 @@ import ProofGen.Erdos479.Phase190ProductLowerBound
 import ProofGen.Erdos479.Phase191WeightedProduct
 import ProofGen.Erdos479.Phase191CircleSelection
 import ProofGen.Erdos479.Phase191OrderPoly
+import ProofGen.Erdos479.Phase192OrderPolyLog
+import ProofGen.Erdos479.Phase192XiFactor
 import ProofGen.Erdos479.Main
 
 /-!
