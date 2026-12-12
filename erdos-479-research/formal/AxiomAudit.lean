@@ -21241,3 +21241,13 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.oddPrimeDivisors_108
 #print axioms ProofGen.Erdos479.valAt_108_three
 #print axioms ProofGen.Erdos479.valGcd_108
+#print axioms ProofGen.Erdos479.logDeriv_eq_sum_div_add_logDeriv_of_factor
+#print axioms ProofGen.Erdos479.logDeriv_eq_sum_div_add_two_pi_I_inv_mul_circleIntegral
+#print axioms ProofGen.Erdos479.norm_two_pi_I_inv_mul_circleIntegral_div_sub_le
+#print axioms ProofGen.Erdos479.re_logDeriv_ge_one_div_sub_two_mul
+#print axioms ProofGen.Erdos479.one_le_localZeroCount182
+#print axioms ProofGen.Erdos479.not_localZeroCountHyp182_of_exists_zero
+#print axioms ProofGen.Erdos479.exists_factorization_riemannZeta_of_isolation
+#print axioms ProofGen.Erdos479.norm_logDeriv_zeta_le_circle_of_left182
+#print axioms ProofGen.Erdos479.re_logDeriv_zeta_ge_principal_part_near
+#print axioms ProofGen.Erdos479.re_logDeriv_zeta_ge_principal_part_near_of_isolation
