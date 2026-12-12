@@ -5,8 +5,8 @@
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`9,264` jobs**, zero errors, zero `sorry` warnings.
-- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`20,991` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+- `lake build`: **Exit `0`**, **`9,320` jobs**, zero errors, zero `sorry` warnings.
+- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`21,060` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
 
 ## Phase 179 Key Formalized Advances
 1. **Λ Perron inversion complete**: perron_corrected179 (jump Λ(X)/2, error 200X(1+logX)²/T) via Phase173 kernel.
