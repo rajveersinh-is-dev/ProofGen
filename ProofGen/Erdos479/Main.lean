@@ -224,6 +224,7 @@ public import ProofGen.Erdos479.Phase187SquarefreeCriterion
 public import ProofGen.Erdos479.Phase186GaussRep
 public import ProofGen.Erdos479.Phase186SeriesBound
 public import ProofGen.Erdos479.Phase188DigammaLogBound
+public import ProofGen.Erdos479.Phase186LocalUniform
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

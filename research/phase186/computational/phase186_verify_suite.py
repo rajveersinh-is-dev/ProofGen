@@ -39,6 +39,7 @@ def strip_comments(src: str) -> str:
 FILES = [
     "Phase186GaussRep.lean",
     "Phase186SeriesBound.lean",
+    "Phase186LocalUniform.lean",
     "Phase188DigammaLogBound.lean",
 ]
 
