@@ -21293,3 +21293,10 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.exists_norm_digamma_le_poly185
 #print axioms ProofGen.Erdos479.exists_norm_digamma_le_poly185_of_mem
 #print axioms ProofGen.Erdos479.exists_norm_digamma_le_const_of_im_le185
+#print axioms ProofGen.Erdos479.mem_solutionSet_iff_dvd
+#print axioms ProofGen.Erdos479.squarefree_dvd_two_pow_sub_iff
+#print axioms ProofGen.Erdos479.two_prime_dvd_iff
+#print axioms ProofGen.Erdos479.even_iff_zmod_two_eq_zero
+#print axioms ProofGen.Erdos479.two_mul_odd_two_prime_dvd_iff
+#print axioms ProofGen.Erdos479.three_hundred_forty_one_mem_solutionSet_two
+#print axioms ProofGen.Erdos479.six_hundred_eighty_two_not_mem_solutionSet_two

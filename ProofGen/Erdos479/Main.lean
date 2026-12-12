@@ -220,6 +220,7 @@ public import ProofGen.Erdos479.Phase183APDevSmall
 public import ProofGen.Erdos479.Phase184IsolationRepair
 public import ProofGen.Erdos479.Phase185SharpAssembly
 public import ProofGen.Erdos479.Phase185DigammaLog
+public import ProofGen.Erdos479.Phase187SquarefreeCriterion
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
