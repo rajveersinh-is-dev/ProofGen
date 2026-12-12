@@ -237,6 +237,7 @@ public import ProofGen.Erdos479.Phase192OrderPolyLog
 public import ProofGen.Erdos479.Phase192XiFactor
 public import ProofGen.Erdos479.Phase193TailBound
 public import ProofGen.Erdos479.Phase193OrderPolyLogSq
+public import ProofGen.Erdos479.Phase193DistFactor
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

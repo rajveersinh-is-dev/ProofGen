@@ -21543,3 +21543,15 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.tsum_compl_weightDivNormSq_le
 #print axioms ProofGen.Erdos479.exists_tail_lower_bound193
 #print axioms ProofGen.Erdos479.exists_affine_of_re_le_mul_log_sq193
+#print axioms ProofGen.Erdos479.mem_middleSet193
+#print axioms ProofGen.Erdos479.tprod_middle193
+#print axioms ProofGen.Erdos479.one_le_log_add_two193
+#print axioms ProofGen.Erdos479.middleSet193_subset_zeroSet
+#print axioms ProofGen.Erdos479.middle_weight_sum_le193
+#print axioms ProofGen.Erdos479.log_epsilon_div_two_mul_ge193
+#print axioms ProofGen.Erdos479.weightBoundConst193_nonneg
+#print axioms ProofGen.Erdos479.distFactorConst193_nonneg
+#print axioms ProofGen.Erdos479.middle_dist_prod_lower193
+#print axioms ProofGen.Erdos479.exists_distFactor_lower_bound193
+#print axioms ProofGen.Erdos479.epsilon191_antitone193
+#print axioms ProofGen.Erdos479.exists_circle_distFactor_lower_bound193
