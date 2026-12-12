@@ -254,6 +254,8 @@ import ProofGen.Erdos479.Phase186GaussRep
 import ProofGen.Erdos479.Phase186SeriesBound
 import ProofGen.Erdos479.Phase188DigammaLogBound
 import ProofGen.Erdos479.Phase186LocalUniform
+import ProofGen.Erdos479.Phase189ZeroSum
+import ProofGen.Erdos479.Phase189CanonicalProduct
 import ProofGen.Erdos479.Main
 
 /-!
