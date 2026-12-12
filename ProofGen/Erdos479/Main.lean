@@ -212,6 +212,9 @@ public import ProofGen.Erdos479.Phase182ZeroFn
 public import ProofGen.Erdos479.Phase182LogDerivBounds
 public import ProofGen.Erdos479.Phase182CircleLogDeriv
 public import ProofGen.Erdos479.Phase182Isolation
+public import ProofGen.Erdos479.Phase183ZeroPrincipal
+public import ProofGen.Erdos479.Phase183FamilyPort
+public import ProofGen.Erdos479.Phase183HrAllIff
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
