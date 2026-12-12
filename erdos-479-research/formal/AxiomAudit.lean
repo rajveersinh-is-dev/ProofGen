@@ -21572,3 +21572,16 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.norm_quotient192_le_on_circle
 #print axioms ProofGen.Erdos479.exists_re_g_le_mul_log_sq194
 #print axioms ProofGen.Erdos479.exists_affine_exp_mul_riemannProductWeighted194
+#print axioms ProofGen.Erdos479.zeta_eq195
+#print axioms ProofGen.Erdos479.Gamma_div_two_ne_zero195
+#print axioms ProofGen.Erdos479.logDeriv_mul_lambda195
+#print axioms ProofGen.Erdos479.logDeriv_div_lambda195
+#print axioms ProofGen.Erdos479.logDeriv_exp_affine195
+#print axioms ProofGen.Erdos479.logDeriv_cpow_div_two195
+#print axioms ProofGen.Erdos479.logDeriv_Gamma_div_two195
+#print axioms ProofGen.Erdos479.logDeriv_sub_one195
+#print axioms ProofGen.Erdos479.logDeriv_riemannXi181_eq195
+#print axioms ProofGen.Erdos479.logDeriv_riemannZeta_eq195
+#print axioms ProofGen.Erdos479.exists_logDeriv_riemannZeta_eq195
+#print axioms ProofGen.Erdos479.summable_logDeriv_weight195
+#print axioms ProofGen.Erdos479.logDeriv_riemannZeta_eq_principal195
