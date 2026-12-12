@@ -243,6 +243,8 @@ public import ProofGen.Erdos479.Phase195ZetaLogDeriv
 public import ProofGen.Erdos479.Phase196PrincipalPart
 public import ProofGen.Erdos479.Phase197LogSqZFR
 public import ProofGen.Erdos479.Phase198VerticalIntegral
+public import ProofGen.Erdos479.Phase199PsiRateAssembly
+public import ProofGen.Erdos479.Phase199LocalCountAudit
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
