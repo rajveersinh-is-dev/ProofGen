@@ -253,6 +253,8 @@ public import ProofGen.Erdos479.Phase202FirstMoment
 public import ProofGen.Erdos479.Phase202IntervalProbe
 public import ProofGen.Erdos479.Phase203EtaLower
 public import ProofGen.Erdos479.Phase203LocalCountSharp
+public import ProofGen.Erdos479.Phase204Interval
+public import ProofGen.Erdos479.Phase204EtaNumeric
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

@@ -282,6 +282,8 @@ import ProofGen.Erdos479.Phase202FirstMoment
 import ProofGen.Erdos479.Phase202IntervalProbe
 import ProofGen.Erdos479.Phase203EtaLower
 import ProofGen.Erdos479.Phase203LocalCountSharp
+import ProofGen.Erdos479.Phase204Interval
+import ProofGen.Erdos479.Phase204EtaNumeric
 import ProofGen.Erdos479.Main
 
 /-!
