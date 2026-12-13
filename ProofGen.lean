@@ -340,6 +340,11 @@ import ProofGen.Erdos479.Phase225EqualPair
 import ProofGen.Erdos479.Phase225ThreeExact
 import ProofGen.Erdos479.Phase225TypeIIBox
 import ProofGen.Erdos479.Phase225SignedAssembly
+import ProofGen.Erdos479.Phase226KChiSq
+import ProofGen.Erdos479.Phase226FourPart
+import ProofGen.Erdos479.Phase226HeckeRate
+import ProofGen.Erdos479.Phase226Reciprocity
+import ProofGen.Erdos479.Phase226Shortcut3
 import ProofGen.Erdos479.Main
 
 /-!

@@ -311,6 +311,11 @@ public import ProofGen.Erdos479.Phase225EqualPair
 public import ProofGen.Erdos479.Phase225ThreeExact
 public import ProofGen.Erdos479.Phase225TypeIIBox
 public import ProofGen.Erdos479.Phase225SignedAssembly
+public import ProofGen.Erdos479.Phase226KChiSq
+public import ProofGen.Erdos479.Phase226FourPart
+public import ProofGen.Erdos479.Phase226HeckeRate
+public import ProofGen.Erdos479.Phase226Reciprocity
+public import ProofGen.Erdos479.Phase226Shortcut3
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
