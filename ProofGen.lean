@@ -350,6 +350,11 @@ import ProofGen.Erdos479.Phase227EqualValueK
 import ProofGen.Erdos479.Phase227FourCubic
 import ProofGen.Erdos479.Phase227CubicPsiRate
 import ProofGen.Erdos479.Phase227APDensity
+import ProofGen.Erdos479.Phase228Discover1
+import ProofGen.Erdos479.Phase228Discover2
+import ProofGen.Erdos479.Phase228Discover3
+import ProofGen.Erdos479.Phase228Discover4
+import ProofGen.Erdos479.Phase228Discover5
 import ProofGen.Erdos479.Main
 
 /-!

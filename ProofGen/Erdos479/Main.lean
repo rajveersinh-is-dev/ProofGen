@@ -321,6 +321,11 @@ public import ProofGen.Erdos479.Phase227EqualValueK
 public import ProofGen.Erdos479.Phase227FourCubic
 public import ProofGen.Erdos479.Phase227CubicPsiRate
 public import ProofGen.Erdos479.Phase227APDensity
+public import ProofGen.Erdos479.Phase228Discover1
+public import ProofGen.Erdos479.Phase228Discover2
+public import ProofGen.Erdos479.Phase228Discover3
+public import ProofGen.Erdos479.Phase228Discover4
+public import ProofGen.Erdos479.Phase228Discover5
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
