@@ -277,6 +277,7 @@ public import ProofGen.Erdos479.Phase214LogTable256
 public import ProofGen.Erdos479.Phase215KernelBoxesFine
 public import ProofGen.Erdos479.Phase216BoxesA
 public import ProofGen.Erdos479.Phase216BoxesB
+public import ProofGen.Erdos479.Phase217BoxesHighT
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
