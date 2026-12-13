@@ -306,6 +306,11 @@ public import ProofGen.Erdos479.Phase224CubicReciprocity
 public import ProofGen.Erdos479.Phase224HeckeUniform
 public import ProofGen.Erdos479.Phase224SingleDPieces
 public import ProofGen.Erdos479.Phase224Shortcut2
+public import ProofGen.Erdos479.Phase225ChiSqRepair
+public import ProofGen.Erdos479.Phase225EqualPair
+public import ProofGen.Erdos479.Phase225ThreeExact
+public import ProofGen.Erdos479.Phase225TypeIIBox
+public import ProofGen.Erdos479.Phase225SignedAssembly
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

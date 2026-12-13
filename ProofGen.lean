@@ -335,6 +335,11 @@ import ProofGen.Erdos479.Phase224CubicReciprocity
 import ProofGen.Erdos479.Phase224HeckeUniform
 import ProofGen.Erdos479.Phase224SingleDPieces
 import ProofGen.Erdos479.Phase224Shortcut2
+import ProofGen.Erdos479.Phase225ChiSqRepair
+import ProofGen.Erdos479.Phase225EqualPair
+import ProofGen.Erdos479.Phase225ThreeExact
+import ProofGen.Erdos479.Phase225TypeIIBox
+import ProofGen.Erdos479.Phase225SignedAssembly
 import ProofGen.Erdos479.Main
 
 /-!
