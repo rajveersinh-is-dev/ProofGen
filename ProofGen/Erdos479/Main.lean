@@ -297,6 +297,11 @@ public import ProofGen.Erdos479.Phase222BDH
 public import ProofGen.Erdos479.Phase222Dedekind
 public import ProofGen.Erdos479.Phase222Tranches
 public import ProofGen.Erdos479.Phase222Shortcut
+public import ProofGen.Erdos479.Phase223Orthogonality
+public import ProofGen.Erdos479.Phase223SingleD
+public import ProofGen.Erdos479.Phase223SmallTranche
+public import ProofGen.Erdos479.Phase223UniformDedekind
+public import ProofGen.Erdos479.Phase223Reciprocity
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
