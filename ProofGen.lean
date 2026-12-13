@@ -321,6 +321,11 @@ import ProofGen.Erdos479.Phase221SignedCollapse
 import ProofGen.Erdos479.Phase221DyadicCS
 import ProofGen.Erdos479.Phase221MediumL
 import ProofGen.Erdos479.Phase221GroupedSum
+import ProofGen.Erdos479.Phase222ChiSq
+import ProofGen.Erdos479.Phase222BDH
+import ProofGen.Erdos479.Phase222Dedekind
+import ProofGen.Erdos479.Phase222Tranches
+import ProofGen.Erdos479.Phase222Shortcut
 import ProofGen.Erdos479.Main
 
 /-!

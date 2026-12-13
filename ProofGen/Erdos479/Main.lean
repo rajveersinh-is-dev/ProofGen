@@ -292,6 +292,11 @@ public import ProofGen.Erdos479.Phase221SignedCollapse
 public import ProofGen.Erdos479.Phase221DyadicCS
 public import ProofGen.Erdos479.Phase221MediumL
 public import ProofGen.Erdos479.Phase221GroupedSum
+public import ProofGen.Erdos479.Phase222ChiSq
+public import ProofGen.Erdos479.Phase222BDH
+public import ProofGen.Erdos479.Phase222Dedekind
+public import ProofGen.Erdos479.Phase222Tranches
+public import ProofGen.Erdos479.Phase222Shortcut
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
