@@ -282,6 +282,11 @@ public import ProofGen.Erdos479.Phase219LogPrincipal
 public import ProofGen.Erdos479.Phase219APDevSmall
 public import ProofGen.Erdos479.Phase219SectorSplit
 public import ProofGen.Erdos479.Phase219AbcReplace
+public import ProofGen.Erdos479.Phase220Canonical
+public import ProofGen.Erdos479.Phase220SignedMaster
+public import ProofGen.Erdos479.Phase220Quadratic
+public import ProofGen.Erdos479.Phase220Cubic
+public import ProofGen.Erdos479.Phase220SmallL
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

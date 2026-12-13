@@ -311,6 +311,11 @@ import ProofGen.Erdos479.Phase219LogPrincipal
 import ProofGen.Erdos479.Phase219APDevSmall
 import ProofGen.Erdos479.Phase219SectorSplit
 import ProofGen.Erdos479.Phase219AbcReplace
+import ProofGen.Erdos479.Phase220Canonical
+import ProofGen.Erdos479.Phase220SignedMaster
+import ProofGen.Erdos479.Phase220Quadratic
+import ProofGen.Erdos479.Phase220Cubic
+import ProofGen.Erdos479.Phase220SmallL
 import ProofGen.Erdos479.Main
 
 /-!
