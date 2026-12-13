@@ -302,6 +302,10 @@ public import ProofGen.Erdos479.Phase223SingleD
 public import ProofGen.Erdos479.Phase223SmallTranche
 public import ProofGen.Erdos479.Phase223UniformDedekind
 public import ProofGen.Erdos479.Phase223Reciprocity
+public import ProofGen.Erdos479.Phase224CubicReciprocity
+public import ProofGen.Erdos479.Phase224HeckeUniform
+public import ProofGen.Erdos479.Phase224SingleDPieces
+public import ProofGen.Erdos479.Phase224Shortcut2
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

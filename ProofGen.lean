@@ -331,6 +331,10 @@ import ProofGen.Erdos479.Phase223SingleD
 import ProofGen.Erdos479.Phase223SmallTranche
 import ProofGen.Erdos479.Phase223UniformDedekind
 import ProofGen.Erdos479.Phase223Reciprocity
+import ProofGen.Erdos479.Phase224CubicReciprocity
+import ProofGen.Erdos479.Phase224HeckeUniform
+import ProofGen.Erdos479.Phase224SingleDPieces
+import ProofGen.Erdos479.Phase224Shortcut2
 import ProofGen.Erdos479.Main
 
 /-!
