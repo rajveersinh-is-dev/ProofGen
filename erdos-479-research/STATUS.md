@@ -1,12 +1,18 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 185 (`Sharp Assembly Attempt + Digamma`)**; Phases 9-184 committed on branch `erdos-479-phase9` (latest Erdős commit `7417725`). Roadmap execution ongoing (Track Z/T).
+- **Latest Phase**: **Phase 219 (`BREAKTHROUGH: unconditional sharp-width ZFR`)**; Phases 9-218 committed on branch `erdos-479-phase9` (latest Erdős commit `54ea17a`). Roadmap execution ongoing (Track Z/T).
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`9,352` jobs**, zero errors, zero `sorry` warnings.
-- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`21,192` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+- `lake build`: **Exit `0`**, **`18,868` jobs**, zero errors, zero `sorry` warnings.
+- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`22,758` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 219 Key Formalized Advances (BREAKTHROUGH)
+1. **Unconditional sharp-width zero-free region:** `exists_sharpWidth173_unconditional219 : ∃ c₂>0, SharpWidth173 c₂` — ζ(s) ≠ 0 for |Im s|≥2, Re s ≥ 1 − c₂/log(|Im s|+2). The Phase 196/197 internals were O(log) (relaxed to log² only at the end), so the principal part at K·log and the third-slot bound both close; the Phase 185 assembly then gives the region.
+2. **abc replaced:** minimal `PPowHyp219` (maxPrimeFac(4^p−k)>p shape) exactly equivalent to the needed consequence; terminal master rewired off `AbcPow10`; Bang cases k=0,±2^i,±4^a unconditional.
+3. **SectorSplitHypFour** from HrAll+DeltaBasePosFour with the ∀-PIT argument discharged (AP mod 12 proved insufficient).
+4. APDevSmall: empty primitive chars mod 2/2ℓ, BV level sum from BVChi166, grouped ψ, uniform endpoint deviation (graded hypothesis still needs an endpoint domination).
 
 ## Phase 182 Key Formalized Advances
 1. **Exact N(T)**: zeroCount182 with Ξ↔ζ order transfer, N(T)≤C(T+2)log(T+2), monotone.
