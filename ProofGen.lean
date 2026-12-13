@@ -345,6 +345,11 @@ import ProofGen.Erdos479.Phase226FourPart
 import ProofGen.Erdos479.Phase226HeckeRate
 import ProofGen.Erdos479.Phase226Reciprocity
 import ProofGen.Erdos479.Phase226Shortcut3
+import ProofGen.Erdos479.Phase227CubicReciprocity
+import ProofGen.Erdos479.Phase227EqualValueK
+import ProofGen.Erdos479.Phase227FourCubic
+import ProofGen.Erdos479.Phase227CubicPsiRate
+import ProofGen.Erdos479.Phase227APDensity
 import ProofGen.Erdos479.Main
 
 /-!

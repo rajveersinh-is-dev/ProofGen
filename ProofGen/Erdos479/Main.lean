@@ -316,6 +316,11 @@ public import ProofGen.Erdos479.Phase226FourPart
 public import ProofGen.Erdos479.Phase226HeckeRate
 public import ProofGen.Erdos479.Phase226Reciprocity
 public import ProofGen.Erdos479.Phase226Shortcut3
+public import ProofGen.Erdos479.Phase227CubicReciprocity
+public import ProofGen.Erdos479.Phase227EqualValueK
+public import ProofGen.Erdos479.Phase227FourCubic
+public import ProofGen.Erdos479.Phase227CubicPsiRate
+public import ProofGen.Erdos479.Phase227APDensity
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
