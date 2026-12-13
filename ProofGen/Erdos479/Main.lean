@@ -263,6 +263,8 @@ public import ProofGen.Erdos479.Phase207Tiling
 public import ProofGen.Erdos479.Phase207MiddlePrep
 public import ProofGen.Erdos479.Phase208MiddleTiling
 public import ProofGen.Erdos479.Phase208PairTaylor
+public import ProofGen.Erdos479.Phase209LowerMid
+public import ProofGen.Erdos479.Phase209WideT
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
