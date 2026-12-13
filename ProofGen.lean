@@ -294,6 +294,8 @@ import ProofGen.Erdos479.Phase208MiddleTiling
 import ProofGen.Erdos479.Phase208PairTaylor
 import ProofGen.Erdos479.Phase209LowerMid
 import ProofGen.Erdos479.Phase209WideT
+import ProofGen.Erdos479.Phase210ZoneBrackets
+import ProofGen.Erdos479.Phase210LargeKEnclosure
 import ProofGen.Erdos479.Main
 
 /-!

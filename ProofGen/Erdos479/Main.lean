@@ -265,6 +265,8 @@ public import ProofGen.Erdos479.Phase208MiddleTiling
 public import ProofGen.Erdos479.Phase208PairTaylor
 public import ProofGen.Erdos479.Phase209LowerMid
 public import ProofGen.Erdos479.Phase209WideT
+public import ProofGen.Erdos479.Phase210ZoneBrackets
+public import ProofGen.Erdos479.Phase210LargeKEnclosure
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
