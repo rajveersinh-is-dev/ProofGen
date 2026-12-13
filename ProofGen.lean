@@ -290,6 +290,8 @@ import ProofGen.Erdos479.Phase206LogGrid
 import ProofGen.Erdos479.Phase206EtaBox
 import ProofGen.Erdos479.Phase207Tiling
 import ProofGen.Erdos479.Phase207MiddlePrep
+import ProofGen.Erdos479.Phase208MiddleTiling
+import ProofGen.Erdos479.Phase208PairTaylor
 import ProofGen.Erdos479.Main
 
 /-!
