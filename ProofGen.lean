@@ -304,6 +304,8 @@ import ProofGen.Erdos479.Phase213KernelBoxes
 import ProofGen.Erdos479.Phase214LogTableFine
 import ProofGen.Erdos479.Phase214LogTable256
 import ProofGen.Erdos479.Phase215KernelBoxesFine
+import ProofGen.Erdos479.Phase216BoxesA
+import ProofGen.Erdos479.Phase216BoxesB
 import ProofGen.Erdos479.Main
 
 /-!
