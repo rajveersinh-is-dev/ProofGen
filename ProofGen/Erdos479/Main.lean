@@ -270,6 +270,8 @@ public import ProofGen.Erdos479.Phase210LargeKEnclosure
 public import ProofGen.Erdos479.Phase211TDependentZones
 public import ProofGen.Erdos479.Phase211ComputableLog
 public import ProofGen.Erdos479.Phase212LogTable128
+public import ProofGen.Erdos479.Phase213ZoneCancel
+public import ProofGen.Erdos479.Phase213KernelBoxes
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
