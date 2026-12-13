@@ -287,6 +287,11 @@ public import ProofGen.Erdos479.Phase220SignedMaster
 public import ProofGen.Erdos479.Phase220Quadratic
 public import ProofGen.Erdos479.Phase220Cubic
 public import ProofGen.Erdos479.Phase220SmallL
+public import ProofGen.Erdos479.Phase221DedekindRate
+public import ProofGen.Erdos479.Phase221SignedCollapse
+public import ProofGen.Erdos479.Phase221DyadicCS
+public import ProofGen.Erdos479.Phase221MediumL
+public import ProofGen.Erdos479.Phase221GroupedSum
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
