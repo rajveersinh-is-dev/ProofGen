@@ -280,6 +280,8 @@ import ProofGen.Erdos479.Phase201CompactStrip
 import ProofGen.Erdos479.Phase201ZeroRepulsion
 import ProofGen.Erdos479.Phase202FirstMoment
 import ProofGen.Erdos479.Phase202IntervalProbe
+import ProofGen.Erdos479.Phase203EtaLower
+import ProofGen.Erdos479.Phase203LocalCountSharp
 import ProofGen.Erdos479.Main
 
 /-!
