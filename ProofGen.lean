@@ -286,6 +286,8 @@ import ProofGen.Erdos479.Phase204Interval
 import ProofGen.Erdos479.Phase204EtaNumeric
 import ProofGen.Erdos479.Phase205Trig
 import ProofGen.Erdos479.Phase205LogTail
+import ProofGen.Erdos479.Phase206LogGrid
+import ProofGen.Erdos479.Phase206EtaBox
 import ProofGen.Erdos479.Main
 
 /-!

@@ -257,6 +257,8 @@ public import ProofGen.Erdos479.Phase204Interval
 public import ProofGen.Erdos479.Phase204EtaNumeric
 public import ProofGen.Erdos479.Phase205Trig
 public import ProofGen.Erdos479.Phase205LogTail
+public import ProofGen.Erdos479.Phase206LogGrid
+public import ProofGen.Erdos479.Phase206EtaBox
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
