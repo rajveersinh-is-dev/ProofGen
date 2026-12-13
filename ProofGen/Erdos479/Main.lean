@@ -267,6 +267,8 @@ public import ProofGen.Erdos479.Phase209LowerMid
 public import ProofGen.Erdos479.Phase209WideT
 public import ProofGen.Erdos479.Phase210ZoneBrackets
 public import ProofGen.Erdos479.Phase210LargeKEnclosure
+public import ProofGen.Erdos479.Phase211TDependentZones
+public import ProofGen.Erdos479.Phase211ComputableLog
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
