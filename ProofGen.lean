@@ -307,6 +307,10 @@ import ProofGen.Erdos479.Phase215KernelBoxesFine
 import ProofGen.Erdos479.Phase216BoxesA
 import ProofGen.Erdos479.Phase216BoxesB
 import ProofGen.Erdos479.Phase217BoxesHighT
+import ProofGen.Erdos479.Phase219LogPrincipal
+import ProofGen.Erdos479.Phase219APDevSmall
+import ProofGen.Erdos479.Phase219SectorSplit
+import ProofGen.Erdos479.Phase219AbcReplace
 import ProofGen.Erdos479.Main
 
 /-!

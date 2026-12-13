@@ -278,6 +278,10 @@ public import ProofGen.Erdos479.Phase215KernelBoxesFine
 public import ProofGen.Erdos479.Phase216BoxesA
 public import ProofGen.Erdos479.Phase216BoxesB
 public import ProofGen.Erdos479.Phase217BoxesHighT
+public import ProofGen.Erdos479.Phase219LogPrincipal
+public import ProofGen.Erdos479.Phase219APDevSmall
+public import ProofGen.Erdos479.Phase219SectorSplit
+public import ProofGen.Erdos479.Phase219AbcReplace
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
