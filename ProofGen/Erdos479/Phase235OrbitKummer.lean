@@ -10,8 +10,9 @@ public import Mathlib.Algebra.BigOperators.Fin
 
 The computational note `research/wave1/DISC_3_computational.md` §2.5 (Idea 1)
 observes that the *labelled* Kummer Pearson statistic `χ²` grows with `X`
-while the Pearson aggregate over the orbits of `μ_{2ℓ}` under the unit group
-`(ℤ/2ℓ)^×` stays `O(1)`: the labelled excess is a least-primitive-root
+while the *normalized* Pearson aggregate over the orbits of `μ_{2ℓ}` under the
+unit group `(ℤ/2ℓ)^×` stays `O(1)` (wave-2 computation: the unnormalized
+aggregate grows like `Θ(N)`): the labelled excess is a least-primitive-root
 labelling artifact.  This file formalises what is provable from the definitions
 alone, in the choice-free language of Phase 220/221.
 
@@ -75,7 +76,10 @@ by unit twists, so both are twist-invariant
 `χ²` *is* already a symmetric function of the class counts, hence already
 choice-free under global twists; the computational observation is that the
 *within-orbit* part of `χ²` carries the growth seen under the least-primitive-
-root labelling, while the orbit part is `O(1)`.  This file proves the
+root labelling, while the *normalized* orbit aggregate stays `O(1)` (the
+unnormalized `orbitPearson235` itself grows like `Θ(N)`; for `a = 4` the
+relevant aggregate is taken over the `μ_ℓ` orbit, since `4` being a square
+forces the order-2/order-2ℓ orbits empty).  This file proves the
 invariance and the exact floor decomposition; it does **not** prove any growth
 or boundedness statement about the orbit or within-orbit terms (that is
 `research` evidence, not proof).  Erdős 479 remains open; no infinitude is

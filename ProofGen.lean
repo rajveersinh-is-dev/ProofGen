@@ -383,6 +383,15 @@ import ProofGen.Erdos479.Phase235OrbitKummer
 import ProofGen.Erdos479.Phase235HorizontalEdge
 import ProofGen.Erdos479.Phase235LogDeriv177
 import ProofGen.Erdos479.Phase235VerticalL1
+import ProofGen.Erdos479.Phase236LogDerivDist
+import ProofGen.Erdos479.Phase236VerticalL1Assembly
+import ProofGen.Erdos479.Phase237SmallStrip
+import ProofGen.Erdos479.Phase237OrbitWithin
+import ProofGen.Erdos479.Phase237RefuteFour
+import ProofGen.Erdos479.Phase237ZKRect
+import ProofGen.Erdos479.Phase237HorizontalTierB
+import ProofGen.Erdos479.Phase237ChiVerticalL1
+import ProofGen.Erdos479.Phase237PsiRateCorrected
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 
