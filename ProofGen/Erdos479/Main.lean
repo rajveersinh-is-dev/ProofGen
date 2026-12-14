@@ -340,6 +340,10 @@ public import ProofGen.Erdos479.Phase231LogTable32
 public import ProofGen.Erdos479.Phase231CanonicalChain
 public import ProofGen.Erdos479.Phase231EtaHalf
 public import ProofGen.Erdos479.Phase231Harvest
+public import ProofGen.Erdos479.Phase232StripL
+public import ProofGen.Erdos479.Phase232XiChiHadamard
+public import ProofGen.Erdos479.Phase232BoxesFine
+public import ProofGen.Erdos479.Phase232StitchZetaOmega
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

@@ -369,6 +369,10 @@ import ProofGen.Erdos479.Phase231LogTable32
 import ProofGen.Erdos479.Phase231CanonicalChain
 import ProofGen.Erdos479.Phase231EtaHalf
 import ProofGen.Erdos479.Phase231Harvest
+import ProofGen.Erdos479.Phase232StripL
+import ProofGen.Erdos479.Phase232XiChiHadamard
+import ProofGen.Erdos479.Phase232BoxesFine
+import ProofGen.Erdos479.Phase232StitchZetaOmega
 import ProofGen.Erdos479.Main
 
 /-!
