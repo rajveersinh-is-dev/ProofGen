@@ -335,6 +335,11 @@ public import ProofGen.Erdos479.Phase230GeoConst
 public import ProofGen.Erdos479.Phase230Consolidate
 public import ProofGen.Erdos479.Phase230RelativePIT
 public import ProofGen.Erdos479.Phase230PsiKPerron
+public import ProofGen.Erdos479.Phase231LChi3Hadamard
+public import ProofGen.Erdos479.Phase231LogTable32
+public import ProofGen.Erdos479.Phase231CanonicalChain
+public import ProofGen.Erdos479.Phase231EtaHalf
+public import ProofGen.Erdos479.Phase231Harvest
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

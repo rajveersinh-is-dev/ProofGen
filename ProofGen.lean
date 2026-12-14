@@ -364,6 +364,11 @@ import ProofGen.Erdos479.Phase230GeoConst
 import ProofGen.Erdos479.Phase230Consolidate
 import ProofGen.Erdos479.Phase230RelativePIT
 import ProofGen.Erdos479.Phase230PsiKPerron
+import ProofGen.Erdos479.Phase231LChi3Hadamard
+import ProofGen.Erdos479.Phase231LogTable32
+import ProofGen.Erdos479.Phase231CanonicalChain
+import ProofGen.Erdos479.Phase231EtaHalf
+import ProofGen.Erdos479.Phase231Harvest
 import ProofGen.Erdos479.Main
 
 /-!
