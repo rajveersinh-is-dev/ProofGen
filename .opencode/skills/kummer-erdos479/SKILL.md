@@ -120,7 +120,7 @@ characterization (Phase 60), then PIT (Phase 44: deepest blocker —
 2. ζ_K continuation / PIT (now: counting estimate); abc/ω₂/HT-AD/
    intermediate-UB routes stay conditional, always named.
 
-Numbers of record (Phase 232): build 18992 jobs, 24553 audited
+Numbers of record (Phase 235): build 19014 jobs, 24754 audited
 declarations. Empirical census: 746 hits to
 NMAX≥20M (87 k), 206 witnesses through Phase 52; adjoin
 continuations are single-step only at 8/94 stop points — iteration

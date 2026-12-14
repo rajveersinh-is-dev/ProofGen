@@ -352,6 +352,9 @@ public import ProofGen.Erdos479.Phase234XiChiAffine
 public import ProofGen.Erdos479.Phase234PsiRate
 public import ProofGen.Erdos479.Phase235HadamardRest
 public import ProofGen.Erdos479.Phase235OrbitKummer
+public import ProofGen.Erdos479.Phase235HorizontalEdge
+public import ProofGen.Erdos479.Phase235LogDeriv177
+public import ProofGen.Erdos479.Phase235VerticalL1
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

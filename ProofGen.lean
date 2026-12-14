@@ -380,6 +380,9 @@ import ProofGen.Erdos479.Phase234XiChiAffine
 import ProofGen.Erdos479.Phase234PsiRate
 import ProofGen.Erdos479.Phase235HadamardRest
 import ProofGen.Erdos479.Phase235OrbitKummer
+import ProofGen.Erdos479.Phase235HorizontalEdge
+import ProofGen.Erdos479.Phase235LogDeriv177
+import ProofGen.Erdos479.Phase235VerticalL1
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 

@@ -1,12 +1,19 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 227 (`Kummer round 9`)**; Phases 9-226 committed on branch `erdos-479-phase9` (latest Erdős commit `9cb7b11`). Kummer loop ongoing.
+- **Latest Phase**: **Phase 235** (`HadamardRest` proved, orbit invariance, good-height selection, corrected vertical L¹ ingredients); Phases 9-235 committed on branch `erdos-479-phase9`. Kummer loop ongoing.
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`18,946` jobs**, zero errors, zero `sorry` warnings.
-- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`23,828` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+- `lake build`: **Exit `0`**, **`19,014` jobs**, zero errors, zero `sorry` warnings.
+- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`24,754` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 235 Key Formalized Advances
+1. **`HadamardRest231` PROVED** from the unconditional Ξχ entire-log factorization (`logDeriv_tprod_eq_tsum` + the Phase 196 nonnegativity argument); `PrincipalPartChi230` derived; `L(χ₃)` and `ζ_{ℚ(ω)}` `1/log` zero-free regions unconditional (`exists_Lchi3_zfr_log_width235`, `exists_zetaOmega_ne_zero_log_width235`).
+2. **Orbit invariance** (`Phase235OrbitKummer`): twist invariance of `χ²`, exact `‖S_j‖²` sum, raw-normalized floor cancellation, orbit Pearson statistics twist-invariant.
+3. **Good-height selection** (`Phase235HorizontalEdge`, tier C): `exists_good_height235` from `N(T) ≪ T log T`; the literal `HorizontalEdgeBound200` is refuted at any zero with `|Im| ≥ 3`, `Re ≥ 1/2` (conditional: zero existence is not formalized); `HorizontalEdgeBoundGoodHeight235` is the corrected named predicate.
+4. **Corrected vertical L¹ ingredients** (`Phase235VerticalL1`, tier B): per-zero integrals, weighted-sum comparisons, Tonelli exchange, zero-sum constants for the corrected `σ₀ ∈ [1/2,1)` form of `VerticalLogDerivBound199` (final summation + Perron assembly open).
+5. **`LogDerivBound177` ingredients** (`Phase235LogDeriv177`): polynomial upper bound on the BC strip, 3-4-1 lower bound at `1+δ`; the BC assembly and the separation discharge are NOT done (documented in the file header).
 
 ## Phase 219 Key Formalized Advances (BREAKTHROUGH)
 1. **Unconditional sharp-width zero-free region:** `exists_sharpWidth173_unconditional219 : ∃ c₂>0, SharpWidth173 c₂` — ζ(s) ≠ 0 for |Im s|≥2, Re s ≥ 1 − c₂/log(|Im s|+2). The Phase 196/197 internals were O(log) (relaxed to log² only at the end), so the principal part at K·log and the third-slot bound both close; the Phase 185 assembly then gives the region.
