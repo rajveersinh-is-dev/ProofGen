@@ -40,6 +40,7 @@ FILES = [
     "Phase232XiChiHadamard.lean",
     "Phase232BoxesFine.lean",
     "Phase232StitchZetaOmega.lean",
+    "Phase232PartialReHalf.lean",
 ]
 
 

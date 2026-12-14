@@ -346,6 +346,7 @@ public import ProofGen.Erdos479.Phase232BoxesFine
 public import ProofGen.Erdos479.Phase232StitchZetaOmega
 public import ProofGen.Erdos479.Phase233XiChiEntireLog
 public import ProofGen.Erdos479.Phase233bXiChiUncond
+public import ProofGen.Erdos479.Phase232PartialReHalf
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
