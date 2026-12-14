@@ -24784,3 +24784,16 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.exists_affine_exp_mul_weightedProduct234
 #print axioms ProofGen.Erdos479.xiChiAffineFactorization232_of_strip232
 #print axioms ProofGen.Erdos479.xiChiAffineFactorization232_proved234
+#print axioms ProofGen.Erdos479.weightedZeroCount234_nonneg
+#print axioms ProofGen.Erdos479.weightedZeroCount234_mono
+#print axioms ProofGen.Erdos479.weightedZeroCount234_le_divisorSum
+#print axioms ProofGen.Erdos479.weightedZeroCount234_le
+#print axioms ProofGen.Erdos479.weightedInvNormPartial234_nonneg
+#print axioms ProofGen.Erdos479.weightedInvNormPartial234_mono
+#print axioms ProofGen.Erdos479.weightedInvNormPartial234_pow_two_le
+#print axioms ProofGen.Erdos479.weightedInvNormPartial234_le
+#print axioms ProofGen.Erdos479.weightedNormSqWindow234_nonneg
+#print axioms ProofGen.Erdos479.sum_div_pow_two_le234
+#print axioms ProofGen.Erdos479.weightedNormSqWindow234_pow_two_le
+#print axioms ProofGen.Erdos479.summable_weightedNormSqTail234
+#print axioms ProofGen.Erdos479.weightedNormSqTail234_le

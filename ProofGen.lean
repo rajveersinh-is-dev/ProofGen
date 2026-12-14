@@ -377,6 +377,7 @@ import ProofGen.Erdos479.Phase233XiChiEntireLog
 import ProofGen.Erdos479.Phase233bXiChiUncond
 import ProofGen.Erdos479.Phase232PartialReHalf
 import ProofGen.Erdos479.Phase234XiChiAffine
+import ProofGen.Erdos479.Phase234PsiRate
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 

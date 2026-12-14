@@ -349,6 +349,7 @@ public import ProofGen.Erdos479.Phase233bXiChiUncond
 public import ProofGen.Erdos479.Phase232PartialReHalf
 public import ProofGen.Erdos479.Phase234LChi3ZFR
 public import ProofGen.Erdos479.Phase234XiChiAffine
+public import ProofGen.Erdos479.Phase234PsiRate
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
