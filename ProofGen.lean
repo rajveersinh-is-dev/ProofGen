@@ -359,6 +359,11 @@ import ProofGen.Erdos479.Phase229WeakKummer
 import ProofGen.Erdos479.Phase229DSq
 import ProofGen.Erdos479.Phase229Geo
 import ProofGen.Erdos479.Phase229OddK
+import ProofGen.Erdos479.Phase230WeakFour
+import ProofGen.Erdos479.Phase230GeoConst
+import ProofGen.Erdos479.Phase230Consolidate
+import ProofGen.Erdos479.Phase230RelativePIT
+import ProofGen.Erdos479.Phase230PsiKPerron
 import ProofGen.Erdos479.Main
 
 /-!

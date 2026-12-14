@@ -330,6 +330,11 @@ public import ProofGen.Erdos479.Phase229WeakKummer
 public import ProofGen.Erdos479.Phase229DSq
 public import ProofGen.Erdos479.Phase229Geo
 public import ProofGen.Erdos479.Phase229OddK
+public import ProofGen.Erdos479.Phase230WeakFour
+public import ProofGen.Erdos479.Phase230GeoConst
+public import ProofGen.Erdos479.Phase230Consolidate
+public import ProofGen.Erdos479.Phase230RelativePIT
+public import ProofGen.Erdos479.Phase230PsiKPerron
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
