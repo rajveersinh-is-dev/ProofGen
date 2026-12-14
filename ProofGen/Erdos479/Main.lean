@@ -326,6 +326,10 @@ public import ProofGen.Erdos479.Phase228Discover2
 public import ProofGen.Erdos479.Phase228Discover3
 public import ProofGen.Erdos479.Phase228Discover4
 public import ProofGen.Erdos479.Phase228Discover5
+public import ProofGen.Erdos479.Phase229WeakKummer
+public import ProofGen.Erdos479.Phase229DSq
+public import ProofGen.Erdos479.Phase229Geo
+public import ProofGen.Erdos479.Phase229OddK
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

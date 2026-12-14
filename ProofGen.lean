@@ -355,6 +355,10 @@ import ProofGen.Erdos479.Phase228Discover2
 import ProofGen.Erdos479.Phase228Discover3
 import ProofGen.Erdos479.Phase228Discover4
 import ProofGen.Erdos479.Phase228Discover5
+import ProofGen.Erdos479.Phase229WeakKummer
+import ProofGen.Erdos479.Phase229DSq
+import ProofGen.Erdos479.Phase229Geo
+import ProofGen.Erdos479.Phase229OddK
 import ProofGen.Erdos479.Main
 
 /-!
