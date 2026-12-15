@@ -406,6 +406,9 @@ import ProofGen.Erdos479.Phase237BVLevelSum
 import ProofGen.Erdos479.Phase237SignedOrbitDev
 import ProofGen.Erdos479.Phase237ChoiceFree
 import ProofGen.Erdos479.Phase237FourChiSqSplit
+import ProofGen.Erdos479.Phase237SignedEquid
+import ProofGen.Erdos479.Phase237LeftLogDeriv
+import ProofGen.Erdos479.Phase237RefuteFourB
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 

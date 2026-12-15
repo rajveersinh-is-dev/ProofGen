@@ -378,6 +378,9 @@ public import ProofGen.Erdos479.Phase237BVLevelSum
 public import ProofGen.Erdos479.Phase237SignedOrbitDev
 public import ProofGen.Erdos479.Phase237ChoiceFree
 public import ProofGen.Erdos479.Phase237FourChiSqSplit
+public import ProofGen.Erdos479.Phase237SignedEquid
+public import ProofGen.Erdos479.Phase237LeftLogDeriv
+public import ProofGen.Erdos479.Phase237RefuteFourB
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
