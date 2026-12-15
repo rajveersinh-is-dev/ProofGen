@@ -398,6 +398,9 @@ public import ProofGen.Erdos479.Phase237OrbitRefutePow
 public import ProofGen.Erdos479.Phase237RecipChoice
 public import ProofGen.Erdos479.Phase237OrbitCanon
 public import ProofGen.Erdos479.Phase237VerticalCommon
+public import ProofGen.Erdos479.Phase238ZetaLogDerivBC
+public import ProofGen.Erdos479.Phase238VaughanTaoForm
+public import ProofGen.Erdos479.Phase238WildConductor
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

@@ -426,6 +426,9 @@ import ProofGen.Erdos479.Phase237OrbitRefutePow
 import ProofGen.Erdos479.Phase237RecipChoice
 import ProofGen.Erdos479.Phase237OrbitCanon
 import ProofGen.Erdos479.Phase237VerticalCommon
+import ProofGen.Erdos479.Phase238ZetaLogDerivBC
+import ProofGen.Erdos479.Phase238VaughanTaoForm
+import ProofGen.Erdos479.Phase238WildConductor
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 
