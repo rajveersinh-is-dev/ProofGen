@@ -389,6 +389,8 @@ public import ProofGen.Erdos479.Phase237EffectivePNT
 public import ProofGen.Erdos479.Phase237DedekindEdgeFinal
 public import ProofGen.Erdos479.Phase237ImS1Bound
 public import ProofGen.Erdos479.Phase237RelativeChebotarev
+public import ProofGen.Erdos479.Phase237KummerCharRep
+public import ProofGen.Erdos479.Phase237CubicSymbolMatch
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

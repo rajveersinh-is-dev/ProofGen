@@ -417,6 +417,8 @@ import ProofGen.Erdos479.Phase237EffectivePNT
 import ProofGen.Erdos479.Phase237DedekindEdgeFinal
 import ProofGen.Erdos479.Phase237ImS1Bound
 import ProofGen.Erdos479.Phase237RelativeChebotarev
+import ProofGen.Erdos479.Phase237KummerCharRep
+import ProofGen.Erdos479.Phase237CubicSymbolMatch
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 
