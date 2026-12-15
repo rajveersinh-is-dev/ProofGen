@@ -402,6 +402,19 @@ public import ProofGen.Erdos479.Phase238ZetaLogDerivBC
 public import ProofGen.Erdos479.Phase238VaughanTaoForm
 public import ProofGen.Erdos479.Phase238WildConductor
 public import ProofGen.Erdos479.Phase238CompactStrip
+public import ProofGen.Erdos479.Phase239APDevSmallDirect
+public import ProofGen.Erdos479.Phase239BVTypeI
+public import ProofGen.Erdos479.Phase239K2MN
+public import ProofGen.Erdos479.Phase240K2MNSplit
+public import ProofGen.Erdos479.Phase240K2MNDegree
+public import ProofGen.Erdos479.Phase240K2MNArith
+public import ProofGen.Erdos479.Phase240K2MNDensity
+public import ProofGen.Erdos479.Phase244SigmaCore
+public import ProofGen.Erdos479.Phase246DsumPoly
+public import ProofGen.Erdos479.Phase247EtaAssembly
+public import ProofGen.Erdos479.Phase240PPowTwo
+public import ProofGen.Erdos479.Phase240SignedEquidTwo
+public import ProofGen.Erdos479.Phase240TerminalTwo
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

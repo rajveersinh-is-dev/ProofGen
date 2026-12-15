@@ -430,6 +430,19 @@ import ProofGen.Erdos479.Phase238ZetaLogDerivBC
 import ProofGen.Erdos479.Phase238VaughanTaoForm
 import ProofGen.Erdos479.Phase238WildConductor
 import ProofGen.Erdos479.Phase238CompactStrip
+import ProofGen.Erdos479.Phase239APDevSmallDirect
+import ProofGen.Erdos479.Phase239BVTypeI
+import ProofGen.Erdos479.Phase239K2MN
+import ProofGen.Erdos479.Phase240K2MNSplit
+import ProofGen.Erdos479.Phase240K2MNDegree
+import ProofGen.Erdos479.Phase240K2MNArith
+import ProofGen.Erdos479.Phase240K2MNDensity
+import ProofGen.Erdos479.Phase244SigmaCore
+import ProofGen.Erdos479.Phase246DsumPoly
+import ProofGen.Erdos479.Phase247EtaAssembly
+import ProofGen.Erdos479.Phase240PPowTwo
+import ProofGen.Erdos479.Phase240SignedEquidTwo
+import ProofGen.Erdos479.Phase240TerminalTwo
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 
