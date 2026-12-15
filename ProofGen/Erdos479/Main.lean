@@ -415,6 +415,9 @@ public import ProofGen.Erdos479.Phase247EtaAssembly
 public import ProofGen.Erdos479.Phase240PPowTwo
 public import ProofGen.Erdos479.Phase240SignedEquidTwo
 public import ProofGen.Erdos479.Phase240TerminalTwo
+public import ProofGen.Erdos479.Phase237AboveBand
+public import ProofGen.Erdos479.Phase238PsiOneRate
+public import ProofGen.Erdos479.Phase239PsiOneRectangle
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

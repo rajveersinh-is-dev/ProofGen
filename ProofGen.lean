@@ -443,6 +443,9 @@ import ProofGen.Erdos479.Phase247EtaAssembly
 import ProofGen.Erdos479.Phase240PPowTwo
 import ProofGen.Erdos479.Phase240SignedEquidTwo
 import ProofGen.Erdos479.Phase240TerminalTwo
+import ProofGen.Erdos479.Phase237AboveBand
+import ProofGen.Erdos479.Phase238PsiOneRate
+import ProofGen.Erdos479.Phase239PsiOneRectangle
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 
