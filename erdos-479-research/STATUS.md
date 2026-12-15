@@ -1,12 +1,23 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 235** (`HadamardRest` proved, orbit invariance, good-height selection, corrected vertical L¹ ingredients); Phases 9-235 committed on branch `erdos-479-phase9`. Kummer loop ongoing.
+- **Latest Phase**: **Phase 237** (wave 2: corrected vertical L¹ and χ vertical L¹ proved, `LogDerivBound177` for `|Im| ≥ 3`, `ZKRect230` at ℚ(ω) unconditional, orbit-within package, k=4 refutations); Phases 9-237 committed on branch `erdos-479-phase9`. Kummer loop ongoing.
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`19,014` jobs**, zero errors, zero `sorry` warnings.
-- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`24,754` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+- `lake build`: **Exit `0`**, **`19,042` jobs**, zero errors, zero `sorry` warnings.
+- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`25,019` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 236-237 Key Formalized Advances (wave 2)
+1. **Corrected vertical L¹ bound PROVED** (`exists_verticalLogDerivBoundCorrected236`, `Phase236VerticalL1Assembly.lean`): the Phase-199 named integral bound is ill-posed on `(1,2]`; the Perron-band form `σ₀ ∈ [1/2,1)` with separation is proved, including the Perron assembly and the zero-sum bound (`ZeroSumIntegralHyp198` discharged in the separated band).
+2. **`LogDerivBound177` for `|Im s| ≥ 3`** (`exists_logDerivBound177_largeIm`, `Phase236LogDerivDist.lean`) from the sharp width; the distance form `LogDerivBoundDist235` is proved for every separation radius.
+3. **`ZKRect230` at ℚ(ω) UNCONDITIONAL** (`exists_zKRect230_three237_uncond_zkr237`, `Phase237ZKRect.lean`): both compact-strip halves proved (L(χ₃) via Lipschitz/compactness); ζ half-line `ζ(1/2+it) ≠ 0` for `|t| ≤ 2`.
+4. **χ vertical L¹ bound PROVED** (`exists_chiVerticalLogDerivBoundCorrected237`, `Phase237ChiVerticalL1.lean`): the `L(χ₃)` analogue of (1), Tonelli exchange + zero-sum + Perron assembly.
+5. **Orbit-only Kummer terminal package** (`kummerSignedRemainder220_of_orbit`, `Phase237OrbitWithin.lean`): exact `χ² = withinOrbit + orbitWeighted` decomposition and `OrbitKLogFive237 ∧ OrbitFourLogFive237 ⇒ KummerSignedRemainder220` (strictly weaker than `FourRepChiSq225`).
+6. **The χ² cluster dies at `k = 4`** (`Phase237RefuteFour.lean`): nine named hypotheses refuted at `k=4`, and the `a = 4` half collapses to one `k`-independent proposition.
+7. **Corrected ψ-rate assembly** (`psiRate173_of_corrected237`, `Phase237PsiRateCorrected.lean`) from the proved corrected predicates; `EventuallySeparated237` remains an explicit extra input.
+8. **Small strip at an explicit `c0`** (`exists_smallStripZeroFree200_small237`, `Phase237SmallStrip.lean`) and the horizontal-edge reduction `StripLogLowerGoodHeight237 → HorizontalEdgeBoundGoodHeight235` (`Phase237HorizontalTierB.lean`, local-zero-count wall documented).
+
 
 ## Phase 235 Key Formalized Advances
 1. **`HadamardRest231` PROVED** from the unconditional Ξχ entire-log factorization (`logDeriv_tprod_eq_tsum` + the Phase 196 nonnegativity argument); `PrincipalPartChi230` derived; `L(χ₃)` and `ζ_{ℚ(ω)}` `1/log` zero-free regions unconditional (`exists_Lchi3_zfr_log_width235`, `exists_zetaOmega_ne_zero_log_width235`).

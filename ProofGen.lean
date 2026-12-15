@@ -392,6 +392,11 @@ import ProofGen.Erdos479.Phase237ZKRect
 import ProofGen.Erdos479.Phase237HorizontalTierB
 import ProofGen.Erdos479.Phase237ChiVerticalL1
 import ProofGen.Erdos479.Phase237PsiRateCorrected
+import ProofGen.Erdos479.Phase237Separated
+import ProofGen.Erdos479.Phase237FourRepL3
+import ProofGen.Erdos479.Phase237OrbitImplies
+import ProofGen.Erdos479.Phase237SmallLogDeriv
+import ProofGen.Erdos479.Phase237TwistNormalForm
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 

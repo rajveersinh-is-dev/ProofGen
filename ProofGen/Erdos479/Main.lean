@@ -364,6 +364,11 @@ public import ProofGen.Erdos479.Phase237ZKRect
 public import ProofGen.Erdos479.Phase237HorizontalTierB
 public import ProofGen.Erdos479.Phase237ChiVerticalL1
 public import ProofGen.Erdos479.Phase237PsiRateCorrected
+public import ProofGen.Erdos479.Phase237Separated
+public import ProofGen.Erdos479.Phase237FourRepL3
+public import ProofGen.Erdos479.Phase237OrbitImplies
+public import ProofGen.Erdos479.Phase237SmallLogDeriv
+public import ProofGen.Erdos479.Phase237TwistNormalForm
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
