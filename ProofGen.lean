@@ -409,6 +409,10 @@ import ProofGen.Erdos479.Phase237FourChiSqSplit
 import ProofGen.Erdos479.Phase237SignedEquid
 import ProofGen.Erdos479.Phase237LeftLogDeriv
 import ProofGen.Erdos479.Phase237RefuteFourB
+import ProofGen.Erdos479.Phase237TwistMinFour
+import ProofGen.Erdos479.Phase237DedekindZFRThree
+import ProofGen.Erdos479.Phase237DSqFourPart
+import ProofGen.Erdos479.Phase237SignedEquid2
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 

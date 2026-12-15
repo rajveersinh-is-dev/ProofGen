@@ -381,6 +381,10 @@ public import ProofGen.Erdos479.Phase237FourChiSqSplit
 public import ProofGen.Erdos479.Phase237SignedEquid
 public import ProofGen.Erdos479.Phase237LeftLogDeriv
 public import ProofGen.Erdos479.Phase237RefuteFourB
+public import ProofGen.Erdos479.Phase237TwistMinFour
+public import ProofGen.Erdos479.Phase237DedekindZFRThree
+public import ProofGen.Erdos479.Phase237DSqFourPart
+public import ProofGen.Erdos479.Phase237SignedEquid2
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
