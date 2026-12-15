@@ -25796,3 +25796,34 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.HeckeValueSquareHyp237
 #print axioms ProofGen.Erdos479.recipChoiceIdentity237_iff_heckeValueSquareHyp237
 #print axioms ProofGen.Erdos479.bridgeVchoice237_pow_eq_one_iff_odd_even
+
+#print axioms ProofGen.Erdos479.OrbitKLogFiveCanon237
+#print axioms ProofGen.Erdos479.OrbitSquareClauseCanon237
+#print axioms ProofGen.Erdos479.orbitSquareClauseCanon237
+#print axioms ProofGen.Erdos479.residueCount221_eq_zero_of_order_of_pow_three237
+#print axioms ProofGen.Erdos479.sq_div_twelve_le_orbitWeighted_of_pow_three237
+#print axioms ProofGen.Erdos479.sq_div_twelve_le_orbitWeightedCanon_four_pow237
+#print axioms ProofGen.Erdos479.not_orbitKLogFiveCanon237_four_pow237
+#print axioms ProofGen.Erdos479.powResidueVal169_eq_one_iff_powResidueValC220_eq_one237
+#print axioms ProofGen.Erdos479.powResidueVal169_pow_ell_eq_or_neg_powResidueValC220_pow_ell237
+#print axioms ProofGen.Erdos479.orbitCount235_eq_card_filter_orderOf237
+#print axioms ProofGen.Erdos479.residueCount221_congr237
+#print axioms ProofGen.Erdos479.orbitCount235_congr237
+#print axioms ProofGen.Erdos479.orbitWeighted237_congr237
+#print axioms ProofGen.Erdos479.orbitWeighted237_eq_of_forall_orderOf_eq237
+#print axioms ProofGen.Erdos479.orderOf_eq_iff_pow_three237
+#print axioms ProofGen.Erdos479.orderOf_ne_iff_pow_three_eq_neg_one237
+#print axioms ProofGen.Erdos479.orbitWeighted237_eq_of_forall_pow_three237
+#print axioms ProofGen.Erdos479.orbitWeighted237_three_eq_of_three_dvd237
+
+#print axioms ProofGen.Erdos479.VerticalLogDerivBoundSeparated237
+#print axioms ProofGen.Erdos479.VerticalLogDerivBoundSeparated237_of_VerticalLogDerivBound237
+#print axioms ProofGen.Erdos479.half_lt_of_lower237
+#print axioms ProofGen.Erdos479.exists_halfBand_verticalLogDerivBound237
+#print axioms ProofGen.Erdos479.exists_verticalLogDerivBoundSeparated237
+#print axioms ProofGen.Erdos479.stripSeparation236_of_zeroFreeRegion
+#print axioms ProofGen.Erdos479.chiStripSeparation237_of_zeroFreeRegion
+#print axioms ProofGen.Erdos479.perronBandSeparationAll237_of_zeroFreeRegion
+#print axioms ProofGen.Erdos479.exists_perronBandSeparationAll237
+#print axioms ProofGen.Erdos479.not_perronBandSeparationAll237_of_criticalZero
+#print axioms ProofGen.Erdos479.exists_verticalLogDerivBound237
