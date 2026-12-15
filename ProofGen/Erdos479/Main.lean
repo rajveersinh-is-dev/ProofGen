@@ -391,6 +391,11 @@ public import ProofGen.Erdos479.Phase237ImS1Bound
 public import ProofGen.Erdos479.Phase237RelativeChebotarev
 public import ProofGen.Erdos479.Phase237KummerCharRep
 public import ProofGen.Erdos479.Phase237CubicSymbolMatch
+public import ProofGen.Erdos479.Phase237M4ZFR
+public import ProofGen.Erdos479.Phase237RefuteFourPow
+public import ProofGen.Erdos479.Phase237EisensteinBridge
+public import ProofGen.Erdos479.Phase237OrbitRefutePow
+public import ProofGen.Erdos479.Phase237RecipChoice
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

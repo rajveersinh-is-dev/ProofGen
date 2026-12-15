@@ -419,6 +419,11 @@ import ProofGen.Erdos479.Phase237ImS1Bound
 import ProofGen.Erdos479.Phase237RelativeChebotarev
 import ProofGen.Erdos479.Phase237KummerCharRep
 import ProofGen.Erdos479.Phase237CubicSymbolMatch
+import ProofGen.Erdos479.Phase237M4ZFR
+import ProofGen.Erdos479.Phase237RefuteFourPow
+import ProofGen.Erdos479.Phase237EisensteinBridge
+import ProofGen.Erdos479.Phase237OrbitRefutePow
+import ProofGen.Erdos479.Phase237RecipChoice
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 
