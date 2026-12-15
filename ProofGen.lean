@@ -413,6 +413,10 @@ import ProofGen.Erdos479.Phase237TwistMinFour
 import ProofGen.Erdos479.Phase237DedekindZFRThree
 import ProofGen.Erdos479.Phase237DSqFourPart
 import ProofGen.Erdos479.Phase237SignedEquid2
+import ProofGen.Erdos479.Phase237EffectivePNT
+import ProofGen.Erdos479.Phase237DedekindEdgeFinal
+import ProofGen.Erdos479.Phase237ImS1Bound
+import ProofGen.Erdos479.Phase237RelativeChebotarev
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 

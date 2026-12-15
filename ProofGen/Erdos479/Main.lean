@@ -385,6 +385,10 @@ public import ProofGen.Erdos479.Phase237TwistMinFour
 public import ProofGen.Erdos479.Phase237DedekindZFRThree
 public import ProofGen.Erdos479.Phase237DSqFourPart
 public import ProofGen.Erdos479.Phase237SignedEquid2
+public import ProofGen.Erdos479.Phase237EffectivePNT
+public import ProofGen.Erdos479.Phase237DedekindEdgeFinal
+public import ProofGen.Erdos479.Phase237ImS1Bound
+public import ProofGen.Erdos479.Phase237RelativeChebotarev
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
