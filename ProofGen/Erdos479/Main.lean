@@ -373,6 +373,11 @@ public import ProofGen.Erdos479.Phase237EtaBoxes
 public import ProofGen.Erdos479.Phase237DedekindPsiRate
 public import ProofGen.Erdos479.Phase237LChi3Rate
 public import ProofGen.Erdos479.Phase237EndpointDomination
+public import ProofGen.Erdos479.Phase237EtaBand2
+public import ProofGen.Erdos479.Phase237BVLevelSum
+public import ProofGen.Erdos479.Phase237SignedOrbitDev
+public import ProofGen.Erdos479.Phase237ChoiceFree
+public import ProofGen.Erdos479.Phase237FourChiSqSplit
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
