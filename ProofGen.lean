@@ -397,6 +397,10 @@ import ProofGen.Erdos479.Phase237FourRepL3
 import ProofGen.Erdos479.Phase237OrbitImplies
 import ProofGen.Erdos479.Phase237SmallLogDeriv
 import ProofGen.Erdos479.Phase237TwistNormalForm
+import ProofGen.Erdos479.Phase237EtaBoxes
+import ProofGen.Erdos479.Phase237DedekindPsiRate
+import ProofGen.Erdos479.Phase237LChi3Rate
+import ProofGen.Erdos479.Phase237EndpointDomination
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 

@@ -369,6 +369,10 @@ public import ProofGen.Erdos479.Phase237FourRepL3
 public import ProofGen.Erdos479.Phase237OrbitImplies
 public import ProofGen.Erdos479.Phase237SmallLogDeriv
 public import ProofGen.Erdos479.Phase237TwistNormalForm
+public import ProofGen.Erdos479.Phase237EtaBoxes
+public import ProofGen.Erdos479.Phase237DedekindPsiRate
+public import ProofGen.Erdos479.Phase237LChi3Rate
+public import ProofGen.Erdos479.Phase237EndpointDomination
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
