@@ -5,8 +5,8 @@
 - Branch `erdos-479-phase9`; Phases 68–127 committed, roadmap `ba701ff`,
   reorg `c77bc93` (see git log for full hash chain),
   OpenCode stack (`5ba48ae`). Roadmap execution resumed (Phase 128+).
-- Verified baseline (Phase 237): `lake build` exit 0, 19042 jobs;
-  axiom audit 25019 declarations, 0 non-standard;
+- Verified baseline (Phase 238): `lake build` exit 0, 19112 jobs;
+  axiom audit 25739 declarations, 0 non-standard;
   `Statement.lean` 0-byte diff.
 - Erdős 479 **OPEN**, terminal form (Phase 141): AveragedChebotarevHypFour +
   AbcPow10 + SecondMomentHypFour (finite checks at 138 k values

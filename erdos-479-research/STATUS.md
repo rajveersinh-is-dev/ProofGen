@@ -1,12 +1,19 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 237** (wave 2: corrected vertical L¹ and χ vertical L¹ proved, `LogDerivBound177` for `|Im| ≥ 3`, `ZKRect230` at ℚ(ω) unconditional, orbit-within package, k=4 refutations); Phases 9-237 committed on branch `erdos-479-phase9`. Kummer loop ongoing.
+- **Latest Phase**: **Phase 238** (wave 3: full `LogDerivBound177`, Vaughan Type-II L² from the sharp sieve, general-m wild conductor bound, ψ₁ Mellin identity); Phases 9-238 committed on branch `erdos-479-phase9`. Kummer loop ongoing.
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`19,042` jobs**, zero errors, zero `sorry` warnings.
-- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`25,019` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+- `lake build`: **Exit `0`**, **`19,112` jobs**, zero errors, zero `sorry` warnings.
+- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`25,739` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+
+## Phase 238 Key Formalized Advances (wave 3, from the literature accelerators)
+1. **`LogDerivBound177` FULLY PROVED** (`exists_logDerivBound177_smallC238`): `|Im| ≥ 3` by the BC-only Song–Yao route (Phase 236) and `2 ≤ |Im| ≤ 3` by a compactness patch on the zero-free region; the `B` constant is non-explicit (documented).
+2. **Vaughan Type-II L² from the sharp large sieve alone** (`vaughanTypeII_L2_238_proved`), and the chain `TypeI + TypeII → PsiMeanSqHyp166` with explicit constants; honest shortfall: the BV range still needs Type I at target scale (Siegel–Walfisz strength) and a coefficient ℓ² bound (`boxRoute_shortfall238`).
+3. **General-m wild Kummer conductor bound L1** (`conductor_exponent_le_two_mul_valuation238`): binomial remainder estimate, Newton induction, Hasse–Arf upper numbering in the local ℚ_p model; remaining API named (`HasseArfIntegralityAtBreaks`, `UpperNumberingConductorMatch`).
+4. **ψ₁ Mellin identity proved** (`mellinIdentity238`, in `Phase238PsiOneRate`): the ψ₁ kernel route has its first milestone; the rectangle shift and boundary estimates remain named.
+
 
 ## Phase 236-237 Key Formalized Advances (wave 2)
 1. **Corrected vertical L¹ bound PROVED** (`exists_verticalLogDerivBoundCorrected236`, `Phase236VerticalL1Assembly.lean`): the Phase-199 named integral bound is ill-posed on `(1,2]`; the Perron-band form `σ₀ ∈ [1/2,1)` with separation is proved, including the Perron assembly and the zero-sum bound (`ZeroSumIntegralHyp198` discharged in the separated band).

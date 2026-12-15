@@ -429,6 +429,7 @@ import ProofGen.Erdos479.Phase237VerticalCommon
 import ProofGen.Erdos479.Phase238ZetaLogDerivBC
 import ProofGen.Erdos479.Phase238VaughanTaoForm
 import ProofGen.Erdos479.Phase238WildConductor
+import ProofGen.Erdos479.Phase238CompactStrip
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 

@@ -401,6 +401,7 @@ public import ProofGen.Erdos479.Phase237VerticalCommon
 public import ProofGen.Erdos479.Phase238ZetaLogDerivBC
 public import ProofGen.Erdos479.Phase238VaughanTaoForm
 public import ProofGen.Erdos479.Phase238WildConductor
+public import ProofGen.Erdos479.Phase238CompactStrip
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
