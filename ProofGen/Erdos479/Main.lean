@@ -418,6 +418,7 @@ public import ProofGen.Erdos479.Phase240TerminalTwo
 public import ProofGen.Erdos479.Phase237AboveBand
 public import ProofGen.Erdos479.Phase238PsiOneRate
 public import ProofGen.Erdos479.Phase239PsiOneRectangle
+public import ProofGen.Erdos479.Phase249RectangleShift
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
