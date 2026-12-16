@@ -476,6 +476,8 @@ import ProofGen.Erdos479.Phase255MainDivergesEven
 import ProofGen.Erdos479.Phase255WeightedPrimMass
 import ProofGen.Erdos479.Phase255SignedLinearL2
 import ProofGen.Erdos479.Phase255FullKummerTwo
+import ProofGen.Erdos479.Phase256ChoiceFreeMin
+import ProofGen.Erdos479.Phase256MersenneThinning
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 

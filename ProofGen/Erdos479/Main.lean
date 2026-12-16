@@ -448,6 +448,8 @@ public import ProofGen.Erdos479.Phase255MainDivergesEven
 public import ProofGen.Erdos479.Phase255WeightedPrimMass
 public import ProofGen.Erdos479.Phase255SignedLinearL2
 public import ProofGen.Erdos479.Phase255FullKummerTwo
+public import ProofGen.Erdos479.Phase256ChoiceFreeMin
+public import ProofGen.Erdos479.Phase256MersenneThinning
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
