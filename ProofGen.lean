@@ -447,6 +447,10 @@ import ProofGen.Erdos479.Phase237AboveBand
 import ProofGen.Erdos479.Phase238PsiOneRate
 import ProofGen.Erdos479.Phase239PsiOneRectangle
 import ProofGen.Erdos479.Phase249RectangleShift
+import ProofGen.Erdos479.Phase249OrbitCheap
+import ProofGen.Erdos479.Phase249SignedSquare
+import ProofGen.Erdos479.Phase249TypeIIL2
+import ProofGen.Erdos479.Phase249Mersenne
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 
