@@ -26890,3 +26890,23 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.orbitWeighted2D_nonneg
 #print axioms ProofGen.Erdos479.mem_levelRangeTwo_three
 #print axioms ProofGen.Erdos479.not_eventually_sum_levelRangeTwo_orbitWeighted2D_two_pow_le
+
+#print axioms ProofGen.Erdos479.twistClassWithinFour251
+#print axioms ProofGen.Erdos479.isLeast_twistClassWithinFour251
+#print axioms ProofGen.Erdos479.withinExcessFour251
+#print axioms ProofGen.Erdos479.withinRemainderFour237_nonneg
+#print axioms ProofGen.Erdos479.withinOrbitFour237_eq_remainder_add_excess
+#print axioms ProofGen.Erdos479.withinExcessFour251_nonneg
+#print axioms ProofGen.Erdos479.WithinExcessLogFive251
+#print axioms ProofGen.Erdos479.withinFourLogFive237_iff_withinExcess251
+#print axioms ProofGen.Erdos479.nuFour_le_omegaFour251
+#print axioms ProofGen.Erdos479.nuFour_four_pos251
+#print axioms ProofGen.Erdos479.tendsto_sum_range_filter_prime_one_div251
+#print axioms ProofGen.Erdos479.sum_range_filter_prime_eq_half_add_sumInvPrimeFour251
+#print axioms ProofGen.Erdos479.tendsto_sumInvPrimeFour_four251
+#print axioms ProofGen.Erdos479.tendsto_mainFour_four251
+#print axioms ProofGen.Erdos479.SignedFourThreshold251
+#print axioms ProofGen.Erdos479.eventually_signedFourThreshold251_iff
+#print axioms ProofGen.Erdos479.mainFour_sub_nuSumFour_le_of_threshold251
+#print axioms ProofGen.Erdos479.weakSignedFour168_four_half_of_threshold251
+#print axioms ProofGen.Erdos479.signedEquidPositive237_four_of_threshold251

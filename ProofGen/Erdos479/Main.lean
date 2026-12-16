@@ -432,6 +432,8 @@ public import ProofGen.Erdos479.Phase250Kummer2DR3
 public import ProofGen.Erdos479.Phase250TypeIIL2Collapse
 public import ProofGen.Erdos479.Phase250Base2ExcBound
 public import ProofGen.Erdos479.Phase250Orbit1D
+public import ProofGen.Erdos479.Phase251WithinMin
+public import ProofGen.Erdos479.Phase251SignedFour
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
