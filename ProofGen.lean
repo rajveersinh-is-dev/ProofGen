@@ -465,6 +465,9 @@ import ProofGen.Erdos479.Phase251SignedFour
 import ProofGen.Erdos479.Phase251GeoConstMargin
 import ProofGen.Erdos479.Phase251M4Edge
 import ProofGen.Erdos479.Phase251ChiStripLower
+import ProofGen.Erdos479.Phase252M4Factor
+import ProofGen.Erdos479.Phase252OrbitSquareCube
+import ProofGen.Erdos479.Phase252SignedThreshold
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 
