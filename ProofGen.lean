@@ -472,6 +472,8 @@ import ProofGen.Erdos479.Phase253OrbitDensityZero
 import ProofGen.Erdos479.Phase253APRecip
 import ProofGen.Erdos479.Phase254MainDivergesNeg
 import ProofGen.Erdos479.Phase254MkInstances
+import ProofGen.Erdos479.Phase255MainDivergesEven
+import ProofGen.Erdos479.Phase255WeightedPrimMass
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 

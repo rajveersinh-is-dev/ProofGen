@@ -444,6 +444,8 @@ public import ProofGen.Erdos479.Phase253OrbitDensityZero
 public import ProofGen.Erdos479.Phase253APRecip
 public import ProofGen.Erdos479.Phase254MainDivergesNeg
 public import ProofGen.Erdos479.Phase254MkInstances
+public import ProofGen.Erdos479.Phase255MainDivergesEven
+public import ProofGen.Erdos479.Phase255WeightedPrimMass
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

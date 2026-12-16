@@ -27124,3 +27124,25 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.finrank_Mk_three_eq_twelve_iff237
 #print axioms ProofGen.Erdos479.finrank_Mk_three_six254
 #print axioms ProofGen.Erdos479.finrank_Mk_three_ten254
+
+#print axioms ProofGen.Erdos479.two_dvd_orderOf_two_of_mod_eight_eq_three
+#print axioms ProofGen.Erdos479.odd_half_orderOf_two_of_mod_eight_eq_three
+#print axioms ProofGen.Erdos479.admissibleTwoPrimes_neg_two_pow_of_mod_eight_three
+#print axioms ProofGen.Erdos479.ppowSubseqTwo_neg_two_pow_of_even
+#print axioms ProofGen.Erdos479.mainDivergesTwo_neg_two_pow_of_even
+#print axioms ProofGen.Erdos479.mainDivergesTwo_two_pow
+#print axioms ProofGen.Erdos479.mainDivergesTwo_neg_two_pow
+#print axioms ProofGen.Erdos479.mainDivergesTwo_signed_two_pow
+#print axioms ProofGen.Erdos479.MainDivergesFour
+#print axioms ProofGen.Erdos479.mainDivergesFour_four_pow
+#print axioms ProofGen.Erdos479.PrimMassWeightedHyp166
+#print axioms ProofGen.Erdos479.PrimMassHyp
+#print axioms ProofGen.Erdos479.sum_Icc_inv_mul_pred_eq183
+#print axioms ProofGen.Erdos479.sum_inv_mul_pred_le_half183
+#print axioms ProofGen.Erdos479.primMeanSq166_eq_primPsiSq222_div183
+#print axioms ProofGen.Erdos479.primCharSum219_sq_le183
+#print axioms ProofGen.Erdos479.inv_mul_primT219_le_sqrt_mass183
+#print axioms ProofGen.Erdos479.primMassWeighted_of_psiMeanSq
+#print axioms ProofGen.Erdos479.bvLevelSum183_of_primMassWeighted
+#print axioms ProofGen.Erdos479.primMassWeighted_of_primMass
+#print axioms ProofGen.Erdos479.bvLevelSum183_primT219_of_psiMeanSq_sharp255
