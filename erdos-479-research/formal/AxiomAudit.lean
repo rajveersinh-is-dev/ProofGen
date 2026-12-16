@@ -26851,3 +26851,15 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.primT219_le_sqrt_apDevSq249
 #print axioms ProofGen.Erdos479.bvLevelSum183_of_apSecMoment
 #print axioms ProofGen.Erdos479.exists_bvLevelSum183_of_apSecMoment
+
+#print axioms ProofGen.Erdos479.ramificationIdx_under_fcyc2_eq_one
+#print axioms ProofGen.Erdos479.not_int_dvd_discr_K2MN_of_two_le
+#print axioms ProofGen.Erdos479.primeFactors_discr_K2MN_subset_of_two_le
+#print axioms ProofGen.Erdos479.twoC_pow_div
+#print axioms ProofGen.Erdos479.kC_pow_div
+#print axioms ProofGen.Erdos479.K2MN_le_K2MN_of_dvd
+#print axioms ProofGen.Erdos479.K2MN_le_K2MN_lcm
+#print axioms ProofGen.Erdos479.K2MN_one_one_le_two_two
+#print axioms ProofGen.Erdos479.primeFactors_discr_subset_of_le
+#print axioms ProofGen.Erdos479.primeFactors_discr_K2MN_subset
+#print axioms ProofGen.Erdos479.UniformExcBoundTwo_of_le_mul_log

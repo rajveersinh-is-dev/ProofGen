@@ -430,6 +430,7 @@ public import ProofGen.Erdos479.Phase249Base2Instances
 public import ProofGen.Erdos479.Phase249KummerTwo
 public import ProofGen.Erdos479.Phase250Kummer2DR3
 public import ProofGen.Erdos479.Phase250TypeIIL2Collapse
+public import ProofGen.Erdos479.Phase250Base2ExcBound
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
