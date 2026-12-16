@@ -434,6 +434,9 @@ public import ProofGen.Erdos479.Phase250Base2ExcBound
 public import ProofGen.Erdos479.Phase250Orbit1D
 public import ProofGen.Erdos479.Phase251WithinMin
 public import ProofGen.Erdos479.Phase251SignedFour
+public import ProofGen.Erdos479.Phase251GeoConstMargin
+public import ProofGen.Erdos479.Phase251M4Edge
+public import ProofGen.Erdos479.Phase251ChiStripLower
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
