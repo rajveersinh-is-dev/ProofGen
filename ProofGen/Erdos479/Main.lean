@@ -440,6 +440,8 @@ public import ProofGen.Erdos479.Phase251ChiStripLower
 public import ProofGen.Erdos479.Phase252M4Factor
 public import ProofGen.Erdos479.Phase252OrbitSquareCube
 public import ProofGen.Erdos479.Phase252SignedThreshold
+public import ProofGen.Erdos479.Phase253OrbitDensityZero
+public import ProofGen.Erdos479.Phase253APRecip
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

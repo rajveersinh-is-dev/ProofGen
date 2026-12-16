@@ -468,6 +468,8 @@ import ProofGen.Erdos479.Phase251ChiStripLower
 import ProofGen.Erdos479.Phase252M4Factor
 import ProofGen.Erdos479.Phase252OrbitSquareCube
 import ProofGen.Erdos479.Phase252SignedThreshold
+import ProofGen.Erdos479.Phase253OrbitDensityZero
+import ProofGen.Erdos479.Phase253APRecip
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 
