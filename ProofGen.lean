@@ -454,6 +454,8 @@ import ProofGen.Erdos479.Phase249Mersenne
 import ProofGen.Erdos479.Phase249SectorTwo
 import ProofGen.Erdos479.Phase249MasterRewire
 import ProofGen.Erdos479.Phase249EquivalentRefute
+import ProofGen.Erdos479.Phase249Base2Instances
+import ProofGen.Erdos479.Phase249KummerTwo
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 

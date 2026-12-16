@@ -426,6 +426,8 @@ public import ProofGen.Erdos479.Phase249Mersenne
 public import ProofGen.Erdos479.Phase249SectorTwo
 public import ProofGen.Erdos479.Phase249MasterRewire
 public import ProofGen.Erdos479.Phase249EquivalentRefute
+public import ProofGen.Erdos479.Phase249Base2Instances
+public import ProofGen.Erdos479.Phase249KummerTwo
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
