@@ -423,6 +423,9 @@ public import ProofGen.Erdos479.Phase249OrbitCheap
 public import ProofGen.Erdos479.Phase249SignedSquare
 public import ProofGen.Erdos479.Phase249TypeIIL2
 public import ProofGen.Erdos479.Phase249Mersenne
+public import ProofGen.Erdos479.Phase249SectorTwo
+public import ProofGen.Erdos479.Phase249MasterRewire
+public import ProofGen.Erdos479.Phase249EquivalentRefute
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
