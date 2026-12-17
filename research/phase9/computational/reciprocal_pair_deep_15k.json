@@ -1,0 +1,448 @@
+{
+  "p_max": 15000,
+  "num_odd_primes": 1753,
+  "elapsed_s": 1.21,
+  "even_anchored": [
+    {
+      "k": 6,
+      "even_anchored_pair_count": 0,
+      "max_prime_in_pairs": 0,
+      "subgroup_primes_count": 596,
+      "pairs": []
+    },
+    {
+      "k": -6,
+      "even_anchored_pair_count": 1,
+      "max_prime_in_pairs": 103,
+      "subgroup_primes_count": 606,
+      "pairs": [
+        {
+          "p": 5,
+          "q": 103,
+          "n_2pq": 1030,
+          "ord4_p": 2,
+          "ordk_p": 2,
+          "e_p": 1,
+          "gcd_ep_ord4p": 1,
+          "ord4_q": 51,
+          "ordk_q": 51,
+          "e_q": 5,
+          "p_mod_ord4q": 5,
+          "q_mod_ord4p": 1,
+          "p_minus_1_over_ord4p": 2,
+          "q_minus_1_over_ord4q": 2
+        }
+      ]
+    },
+    {
+      "k": 10,
+      "even_anchored_pair_count": 1,
+      "max_prime_in_pairs": 641,
+      "subgroup_primes_count": 601,
+      "pairs": [
+        {
+          "p": 13,
+          "q": 641,
+          "n_2pq": 16666,
+          "ord4_p": 6,
+          "ordk_p": 6,
+          "e_p": 5,
+          "gcd_ep_ord4p": 1,
+          "ord4_q": 32,
+          "ordk_q": 32,
+          "e_q": 13,
+          "p_mod_ord4q": 13,
+          "q_mod_ord4p": 5,
+          "p_minus_1_over_ord4p": 2,
+          "q_minus_1_over_ord4q": 20
+        }
+      ]
+    },
+    {
+      "k": -10,
+      "even_anchored_pair_count": 1,
+      "max_prime_in_pairs": 1171,
+      "subgroup_primes_count": 599,
+      "pairs": [
+        {
+          "p": 7,
+          "q": 1171,
+          "n_2pq": 16394,
+          "ord4_p": 3,
+          "ordk_p": 3,
+          "e_p": 1,
+          "gcd_ep_ord4p": 1,
+          "ord4_q": 585,
+          "ordk_q": 585,
+          "e_q": 7,
+          "p_mod_ord4q": 7,
+          "q_mod_ord4p": 1,
+          "p_minus_1_over_ord4p": 2,
+          "q_minus_1_over_ord4q": 2
+        }
+      ]
+    },
+    {
+      "k": 12,
+      "even_anchored_pair_count": 3,
+      "max_prime_in_pairs": 14387,
+      "subgroup_primes_count": 616,
+      "pairs": [
+        {
+          "p": 179,
+          "q": 5039,
+          "n_2pq": 1803962,
+          "ord4_p": 89,
+          "ordk_p": 89,
+          "e_p": 55,
+          "gcd_ep_ord4p": 1,
+          "ord4_q": 2519,
+          "ordk_q": 2519,
+          "e_q": 179,
+          "p_mod_ord4q": 179,
+          "q_mod_ord4p": 55,
+          "p_minus_1_over_ord4p": 2,
+          "q_minus_1_over_ord4q": 2
+        },
+        {
+          "p": 239,
+          "q": 263,
+          "n_2pq": 125714,
+          "ord4_p": 119,
+          "ordk_p": 119,
+          "e_p": 25,
+          "gcd_ep_ord4p": 1,
+          "ord4_q": 131,
+          "ordk_q": 131,
+          "e_q": 108,
+          "p_mod_ord4q": 108,
+          "q_mod_ord4p": 25,
+          "p_minus_1_over_ord4p": 2,
+          "q_minus_1_over_ord4q": 2
+        },
+        {
+          "p": 1259,
+          "q": 14387,
+          "n_2pq": 36226466,
+          "ord4_p": 629,
+          "ordk_p": 629,
+          "e_p": 549,
+          "gcd_ep_ord4p": 1,
+          "ord4_q": 7193,
+          "ordk_q": 7193,
+          "e_q": 1259,
+          "p_mod_ord4q": 1259,
+          "q_mod_ord4p": 549,
+          "p_minus_1_over_ord4p": 2,
+          "q_minus_1_over_ord4q": 2
+        }
+      ]
+    },
+    {
+      "k": -12,
+      "even_anchored_pair_count": 1,
+      "max_prime_in_pairs": 8893,
+      "subgroup_primes_count": 530,
+      "pairs": [
+        {
+          "p": 523,
+          "q": 8893,
+          "n_2pq": 9302078,
+          "ord4_p": 261,
+          "ordk_p": 261,
+          "e_p": 19,
+          "gcd_ep_ord4p": 1,
+          "ord4_q": 1482,
+          "ordk_q": 1482,
+          "e_q": 523,
+          "p_mod_ord4q": 523,
+          "q_mod_ord4p": 19,
+          "p_minus_1_over_ord4p": 2,
+          "q_minus_1_over_ord4q": 6
+        }
+      ]
+    },
+    {
+      "k": 14,
+      "even_anchored_pair_count": 1,
+      "max_prime_in_pairs": 101,
+      "subgroup_primes_count": 598,
+      "pairs": [
+        {
+          "p": 5,
+          "q": 101,
+          "n_2pq": 1010,
+          "ord4_p": 2,
+          "ordk_p": 2,
+          "e_p": 1,
+          "gcd_ep_ord4p": 1,
+          "ord4_q": 50,
+          "ordk_q": 10,
+          "e_q": 5,
+          "p_mod_ord4q": 5,
+          "q_mod_ord4p": 1,
+          "p_minus_1_over_ord4p": 2,
+          "q_minus_1_over_ord4q": 2
+        }
+      ]
+    },
+    {
+      "k": -14,
+      "even_anchored_pair_count": 1,
+      "max_prime_in_pairs": 13,
+      "subgroup_primes_count": 601,
+      "pairs": [
+        {
+          "p": 3,
+          "q": 13,
+          "n_2pq": 78,
+          "ord4_p": 1,
+          "ordk_p": 1,
+          "e_p": 0,
+          "gcd_ep_ord4p": 1,
+          "ord4_q": 6,
+          "ordk_q": 2,
+          "e_q": 3,
+          "p_mod_ord4q": 3,
+          "q_mod_ord4p": 0,
+          "p_minus_1_over_ord4p": 2,
+          "q_minus_1_over_ord4q": 2
+        }
+      ]
+    },
+    {
+      "k": 18,
+      "even_anchored_pair_count": 1,
+      "max_prime_in_pairs": 191,
+      "subgroup_primes_count": 489,
+      "pairs": [
+        {
+          "p": 137,
+          "q": 191,
+          "n_2pq": 52334,
+          "ord4_p": 34,
+          "ordk_p": 34,
+          "e_p": 21,
+          "gcd_ep_ord4p": 1,
+          "ord4_q": 95,
+          "ordk_q": 95,
+          "e_q": 42,
+          "p_mod_ord4q": 42,
+          "q_mod_ord4p": 21,
+          "p_minus_1_over_ord4p": 4,
+          "q_minus_1_over_ord4q": 2
+        }
+      ]
+    },
+    {
+      "k": 26,
+      "even_anchored_pair_count": 3,
+      "max_prime_in_pairs": 541,
+      "subgroup_primes_count": 578,
+      "pairs": [
+        {
+          "p": 23,
+          "q": 59,
+          "n_2pq": 2714,
+          "ord4_p": 11,
+          "ordk_p": 11,
+          "e_p": 4,
+          "gcd_ep_ord4p": 1,
+          "ord4_q": 29,
+          "ordk_q": 29,
+          "e_q": 23,
+          "p_mod_ord4q": 23,
+          "q_mod_ord4p": 4,
+          "p_minus_1_over_ord4p": 2,
+          "q_minus_1_over_ord4q": 2
+        },
+        {
+          "p": 337,
+          "q": 499,
+          "n_2pq": 336326,
+          "ord4_p": 21,
+          "ordk_p": 21,
+          "e_p": 16,
+          "gcd_ep_ord4p": 1,
+          "ord4_q": 83,
+          "ordk_q": 83,
+          "e_q": 5,
+          "p_mod_ord4q": 5,
+          "q_mod_ord4p": 16,
+          "p_minus_1_over_ord4p": 16,
+          "q_minus_1_over_ord4q": 6
+        },
+        {
+          "p": 337,
+          "q": 541,
+          "n_2pq": 364634,
+          "ord4_p": 21,
+          "ordk_p": 21,
+          "e_p": 16,
+          "gcd_ep_ord4p": 1,
+          "ord4_q": 270,
+          "ordk_q": 270,
+          "e_q": 67,
+          "p_mod_ord4q": 67,
+          "q_mod_ord4p": 16,
+          "p_minus_1_over_ord4p": 16,
+          "q_minus_1_over_ord4q": 2
+        }
+      ]
+    },
+    {
+      "k": -26,
+      "even_anchored_pair_count": 2,
+      "max_prime_in_pairs": 7,
+      "subgroup_primes_count": 605,
+      "pairs": [
+        {
+          "p": 3,
+          "q": 5,
+          "n_2pq": 30,
+          "ord4_p": 1,
+          "ordk_p": 1,
+          "e_p": 0,
+          "gcd_ep_ord4p": 1,
+          "ord4_q": 2,
+          "ordk_q": 2,
+          "e_q": 1,
+          "p_mod_ord4q": 1,
+          "q_mod_ord4p": 0,
+          "p_minus_1_over_ord4p": 2,
+          "q_minus_1_over_ord4q": 2
+        },
+        {
+          "p": 5,
+          "q": 7,
+          "n_2pq": 70,
+          "ord4_p": 2,
+          "ordk_p": 2,
+          "e_p": 1,
+          "gcd_ep_ord4p": 1,
+          "ord4_q": 3,
+          "ordk_q": 3,
+          "e_q": 2,
+          "p_mod_ord4q": 2,
+          "q_mod_ord4p": 1,
+          "p_minus_1_over_ord4p": 2,
+          "q_minus_1_over_ord4q": 2
+        }
+      ]
+    },
+    {
+      "k": -30,
+      "even_anchored_pair_count": 2,
+      "max_prime_in_pairs": 179,
+      "subgroup_primes_count": 603,
+      "pairs": [
+        {
+          "p": 23,
+          "q": 79,
+          "n_2pq": 3634,
+          "ord4_p": 11,
+          "ordk_p": 11,
+          "e_p": 2,
+          "gcd_ep_ord4p": 1,
+          "ord4_q": 39,
+          "ordk_q": 39,
+          "e_q": 23,
+          "p_mod_ord4q": 23,
+          "q_mod_ord4p": 2,
+          "p_minus_1_over_ord4p": 2,
+          "q_minus_1_over_ord4q": 2
+        },
+        {
+          "p": 79,
+          "q": 179,
+          "n_2pq": 28282,
+          "ord4_p": 39,
+          "ordk_p": 39,
+          "e_p": 23,
+          "gcd_ep_ord4p": 1,
+          "ord4_q": 89,
+          "ordk_q": 89,
+          "e_q": 79,
+          "p_mod_ord4q": 79,
+          "q_mod_ord4p": 23,
+          "p_minus_1_over_ord4p": 2,
+          "q_minus_1_over_ord4q": 2
+        }
+      ]
+    },
+    {
+      "k": -54,
+      "even_anchored_pair_count": 1,
+      "max_prime_in_pairs": 8219,
+      "subgroup_primes_count": 661,
+      "pairs": [
+        {
+          "p": 7,
+          "q": 8219,
+          "n_2pq": 115066,
+          "ord4_p": 3,
+          "ordk_p": 3,
+          "e_p": 2,
+          "gcd_ep_ord4p": 1,
+          "ord4_q": 4109,
+          "ordk_q": 587,
+          "e_q": 7,
+          "p_mod_ord4q": 7,
+          "q_mod_ord4p": 2,
+          "p_minus_1_over_ord4p": 2,
+          "q_minus_1_over_ord4q": 2
+        }
+      ]
+    }
+  ],
+  "gap_odd_reciprocal": [
+    {
+      "k": 3,
+      "odd_reciprocal_pair_count": 0,
+      "max_prime_in_pairs": 0,
+      "pairs": []
+    },
+    {
+      "k": 9,
+      "odd_reciprocal_pair_count": 0,
+      "max_prime_in_pairs": 0,
+      "pairs": []
+    },
+    {
+      "k": -11,
+      "odd_reciprocal_pair_count": 0,
+      "max_prime_in_pairs": 0,
+      "pairs": []
+    },
+    {
+      "k": 27,
+      "odd_reciprocal_pair_count": 0,
+      "max_prime_in_pairs": 0,
+      "pairs": []
+    },
+    {
+      "k": -29,
+      "odd_reciprocal_pair_count": 0,
+      "max_prime_in_pairs": 0,
+      "pairs": []
+    },
+    {
+      "k": 33,
+      "odd_reciprocal_pair_count": 0,
+      "max_prime_in_pairs": 0,
+      "pairs": []
+    },
+    {
+      "k": -39,
+      "odd_reciprocal_pair_count": 0,
+      "max_prime_in_pairs": 0,
+      "pairs": []
+    },
+    {
+      "k": 73,
+      "odd_reciprocal_pair_count": 0,
+      "max_prime_in_pairs": 0,
+      "pairs": []
+    }
+  ]
+}

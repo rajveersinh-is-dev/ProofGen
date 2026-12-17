@@ -1,0 +1,26 @@
+[
+  {
+    "task_id": "W3_SubQ_Referee",
+    "track": "Referee",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T12:26:49Z",
+    "duration_s": 5.73,
+    "returncode": 1,
+    "out_path": "erdos-479-research\\agent_outputs\\phase6\\wave3\\W3_SubQ_Referee.md",
+    "stdout_chars": 0,
+    "stderr_snippet": "\u001b[0m\n> build \u00b7 subq-savant-1.4-free\n\u001b[91m\u001b[1mError: \u001b[0mFree usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.",
+    "status": "ERROR"
+  },
+  {
+    "task_id": "W3_Tinsel_Referee",
+    "track": "Referee",
+    "model": "opencode/tinsel-alpha-free",
+    "started_utc": "2026-12-07T12:26:49Z",
+    "duration_s": 5.74,
+    "returncode": 1,
+    "out_path": "erdos-479-research\\agent_outputs\\phase6\\wave3\\W3_Tinsel_Referee.md",
+    "stdout_chars": 0,
+    "stderr_snippet": "\u001b[0m\n> build \u00b7 tinsel-alpha-free\n\u001b[91m\u001b[1mError: \u001b[0mFree usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.",
+    "status": "ERROR"
+  }
+]

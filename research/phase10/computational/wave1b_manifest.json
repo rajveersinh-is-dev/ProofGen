@@ -1,0 +1,74 @@
+[
+  {
+    "task_id": "w1b_progA_prime_supply_1",
+    "role": "Prime-Supply Analyst 1",
+    "programme": "Programme A",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "research/phase10/agent_outputs/wave1/w1b_progA_prime_supply_1.md",
+    "timeout": 480,
+    "prompt": "You are Prime-Supply Analyst 1 (Programme A) for Erdos Problem 479. Do NOT run lake build or read large repo files; work directly on the mathematics. Context: For fixed even k in K_remaining = Z \\ ({0,-1,1} U {+-2^i : i>=1}), P_k = {p>2 prime : p nmid k, ord_p(k) = ord_p(4) = d_p} is unconditionally infinite, and 4^{a_p} == k (mod p) for a unique 0 <= a_p < d_p. Closing a reciprocal pair (p | 4^q - k and q | 4^p - k, which gives 2*p*q in A(k)) via p in P_k requires a prime q | 4^p - k with q == a_p (mod d_p). Investigate: (1) distribution of prime factors q | 4^p - k mod d_p, (2) constraints from ord_q(4), (3) whether choosing (p, q) simultaneously or selecting q from a controlled factor of 4^p - k can force q == a_p (mod d_p). Produce a precise theorem candidate or prove the exact obstruction. Include all 8 required sections: (1) Precise research question, (2) Definitions and assumptions, (3) Mathematical argument or failed attempt, (4) Counterexamples/edge cases, (5) Sources, (6) Proposed Lean declarations/scripts, (7) Remaining gaps, (8) Confidence assessment."
+  },
+  {
+    "task_id": "w1b_progA_analytic_nt",
+    "role": "Analytic Number Theory Researcher",
+    "programme": "Programme A",
+    "model": "opencode/tinsel-alpha-free",
+    "out_path": "research/phase10/agent_outputs/wave1/w1b_progA_analytic_nt.md",
+    "timeout": 480,
+    "prompt": "You are the Analytic Number Theory Researcher (Programme A) for Erdos Problem 479. Do NOT run lake build or read large repo files; focus on rigorous analytic number theory. Context: For fixed even k in K_remaining, P_k = {p>2 prime : p nmid k, ord_p(k) = ord_p(4) = d_p} is infinite, with p <= 2^{d_p} + 1 and 4^{a_p} == k (mod p). To get a reciprocal pair (2*p*q in A(k)), we need infinitely many p in P_k admitting a prime divisor q | 4^p - k with q == a_p (mod d_p). Investigate whether sieve methods (Brun, Selberg, large sieve), character sums, Bombieri-Vinogradov, Barban-Davenport-Halberstam, or unconditional Chebotarev results can prove this (or a genuinely sufficient replacement). Do NOT invoke GRH, Artin's conjecture, or Bateman-Horn. Explicitly check every hypothesis and identify the exact analytic barrier if blocked. Include all 8 required sections."
+  },
+  {
+    "task_id": "w1b_progB_direct_even",
+    "role": "Direct-Seed Researcher (Even k)",
+    "programme": "Programme B",
+    "model": "opencode/tinsel-alpha-free",
+    "out_path": "research/phase10/agent_outputs/wave1/w1b_progB_direct_even.md",
+    "timeout": 480,
+    "prompt": "You are the Direct-Seed Researcher for even parameters (Programme B) on Erdos Problem 479. Do NOT run lake build or read large repo files. Context: A(k) = {n > 0 : n | 2^n - k}, and for k not in {-1,0,1}, A(k) is infinite iff outsideOrderIndex X(n) = lcm_{p|n odd} ord_p(2) / gcd(..., n) is unbounded on A(k). Search for a direct unconditional proof that A(k0) is infinite for at least one fixed even k0 in K_remaining (prioritize k0 = 6, 10, 12, or any even k0 in K_remaining), WITHOUT relying on reciprocal prime pairs. Investigate CRT exponent constructions, prime-adjoining, algebraic identities, and recursive constructions with explicit induction steps. Use X(n) unboundedness as diagnostic. If blocked, state the exact obstruction. Include all 8 required sections."
+  },
+  {
+    "task_id": "w1b_progB_direct_odd",
+    "role": "Direct-Seed Researcher (Odd k)",
+    "programme": "Programme B",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "research/phase10/agent_outputs/wave1/w1b_progB_direct_odd.md",
+    "timeout": 480,
+    "prompt": "You are the Direct-Seed Researcher for odd parameters (Programme B) on Erdos Problem 479. Do NOT run lake build or read large repo files. Context: A(k) = {n > 0 : n | 2^n - k}, and for k not in {-1,0,1}, A(k) is infinite iff X(n) = ord_{oddPart(n)}(k) is unbounded on A(k). Search for a direct unconditional proof that A(k0) is infinite for at least one fixed odd k0 in K_remaining (e.g. k0 in {3, 5, 9, 21, 27, -3, -29}). Investigate prime-power solutions, controlled composite solutions, CRT constructions, algebraic identities, and recursive constructions. If blocked, state the exact obstruction. Include all 8 required sections."
+  },
+  {
+    "task_id": "w1b_progC_reciprocal_net",
+    "role": "Reciprocal-Network Researcher",
+    "programme": "Programme C",
+    "model": "opencode/tinsel-alpha-free",
+    "out_path": "research/phase10/agent_outputs/wave1/w1b_progC_reciprocal_net.md",
+    "timeout": 480,
+    "prompt": "You are the Reciprocal-Network Researcher (Programme C) for Erdos Problem 479. Do NOT run lake build or read large repo files. Context: For even k != 0, distinct odd primes p, q with p | 4^q - k and q | 4^p - k satisfy 2*p*q in A(k). Note that computationally, for k=-6, the 3-cycle (5, 103, 79) with p_i | 4^{p_{i+1}} - k has 2*5*103*79 = 81370 NOT in A(-6)! Investigate and prove: (1) Exact necessary and sufficient conditions for 2^c * p_1 * ... * p_r in A(k) (directed cycles, directed graphs with anchor 2^c, unequal exponents, composite multipliers), (2) Whether a multi-prime network or DAG (e.g. hub-and-spoke or layered graph) can relax the congruence condition q == a_p (mod d_p) to a weaker condition (like a union of residue classes or cosets) without losing A(k) membership, (3) Whether unbounded X(n) is forced. Include all 8 required sections."
+  },
+  {
+    "task_id": "w1b_progE_indep_crt",
+    "role": "Independent Approach A (Elementary & CRT)",
+    "programme": "Programme E",
+    "model": "opencode/tinsel-alpha-free",
+    "out_path": "research/phase10/agent_outputs/wave1/w1b_progE_indep_crt.md",
+    "timeout": 480,
+    "prompt": "You are Independent Approach A (Elementary & CRT Constructions, Programme E) for Erdos Problem 479. Do NOT run lake build or read large repo files. Work INDEPENDENTLY of Phase 9's reciprocal-prime route. Attempt to prove a concrete theorem toward A(k) = {n > 0 : n | 2^n - k} being infinite for some k in K_remaining = Z \\ ({0,-1,1} U {+-2^i : i>=1}) using elementary number theory, CRT, or covering/congruence constructions on 2^n == k (mod n). If blocked, state the exact obstruction and whether it rules out the whole CRT method or only one implementation. Include all 8 required sections."
+  },
+  {
+    "task_id": "w1b_progE_indep_group",
+    "role": "Independent Approach B (Group-Theoretic & Algebraic)",
+    "programme": "Programme E",
+    "model": "opencode/tinsel-alpha-free",
+    "out_path": "research/phase10/agent_outputs/wave1/w1b_progE_indep_group.md",
+    "timeout": 480,
+    "prompt": "You are Independent Approach B (Group-Theoretic & Algebraic Constructions, Programme E) for Erdos Problem 479. Do NOT run lake build or read large repo files. Work INDEPENDENTLY of Phase 9's reciprocal-prime route. Attempt to prove a concrete theorem toward A(k) = {n > 0 : n | 2^n - k} being infinite for some k in K_remaining using finite group theory, multiplicative orders, norm forms, or algebraic identities. If blocked, state the exact obstruction. Include all 8 required sections."
+  },
+  {
+    "task_id": "w1b_progE_indep_dyn",
+    "role": "Independent Approach C (Dynamical & Exponential Congruences)",
+    "programme": "Programme E",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "research/phase10/agent_outputs/wave1/w1b_progE_indep_dyn.md",
+    "timeout": 480,
+    "prompt": "You are Independent Approach C (Dynamical, Recurrence & Exponential Congruences, Programme E) for Erdos Problem 479. Do NOT run lake build or read large repo files. Work INDEPENDENTLY of Phase 9's reciprocal-prime route. Attempt to prove a concrete theorem toward A(k) = {n > 0 : n | 2^n - k} being infinite for some k in K_remaining using dynamical/recurrence sequences, p-adic valuations, or exponential congruence bounds. If blocked, state the exact obstruction. Include all 8 required sections."
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "task_id": "W2_SubQ_GroupA_Seeds",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "erdos-479-research/agent_outputs/phase5/W2_SubQ_GroupA_Seeds.md",
+    "timeout": 240,
+    "prompt": "Do NOT call tools. Keep output <=40 lines, dense and rigorous, tagging claims [PROVED]/[REFUTED]/[OPEN].\nErdős 479: A(k)={n>=1 : n | 2^n - k}, K_remaining = Z \\ ({0,-1,1} ∪ {±2^i : i>=1}).\nInvestigate Group A (H_seeded_noncoprime_adjoin): ∃ P ⊆ A(k), P.Nonempty ∧ ∀ n ∈ P, ∃ Q > 1, n*Q ∈ P.\n1. Prove whether replacing a single seed by a finite seed set F ⊆ A(k) with bounded new-prime steps (<=1 new odd prime per step vs <=2 new odd primes per step) is equivalent to H_seeded or strictly weaker.\n2. Using adjoin_odd_prime_pow_boost_iff and adjoin_two_pow_boost_iff, prove the exact obstruction to iterating non-coprime boosts while keeping oddPart(n) bounded vs growing, and check whether 2-adic valuation v_2(n) can vary unboundedly or must stabilize.\n3. State and prove one sharp new theorem (either congruence-generated seeds or an exact chain obstruction) for K_remaining."
+  },
+  {
+    "task_id": "W2_SubQ_GroupA_CrossCheck",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "erdos-479-research/agent_outputs/phase5/W2_SubQ_GroupA_CrossCheck.md",
+    "timeout": 240,
+    "prompt": "Do NOT call tools. Keep output <=40 lines, dense and rigorous, tagging claims [PROVED]/[REFUTED]/[OPEN].\nCross-examine these two claims from Tinsel Alpha on Group A:\nClaim 1 (Tail v_2-restriction for k = -2^(2^a), S=2^a): In any strict divisibility chain n_0 | n_1 | ... in A(-2^S), v_2(n_i) is eventually constant B != a (B <= S), with v_2(m_i - 1) >= B+1 if B < a and v_2(m_i - 1) >= a+1 if B > a (where m_i = oddPart(n_i)). Verify every step of the proof or find a counterexample/gap!\nClaim 2 (Replacement H_alt(k) := H_seeded(k) ∨ H_fs2(k)): Reach_2(F) starts from finite nonempty F ⊆ A(k) and closes under n -> n*Q ∈ A(k) (Q>1) adding <=2 new odd primes not dividing n; H_fs2(k) says Reach_2(F) is infinite. Verify: (a) does H_fs1(k) (<=1 new odd prime) imply H_seeded(k) for k ∉ {-1,0,1}? (b) Is H_alt(k) strictly narrower than A(k).Infinite? Check edge cases!"
+  },
+  {
+    "task_id": "W2_SubQ_GroupB_MultiStageCRT",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "erdos-479-research/agent_outputs/phase5/W2_SubQ_GroupB_MultiStageCRT.md",
+    "timeout": 240,
+    "prompt": "Do NOT call tools. Keep output <=40 lines, dense and rigorous, tagging claims [PROVED]/[REFUTED]/[OPEN].\nGroup B (Multi-Stage CRT & Strengthening the Reduction):\n1. Extend two_stage_crt_repair_compat_iff to an r-stage CRT repair condition for n = n_0 * Q_1 * Q_2 * ... * Q_r ∈ A(k) (coprime odd stages): give exact necessary and sufficient congruences.\n2. Cross-examine Tinsel Alpha's proposed non-tautological replacement ExpFamAP(k): ∃ D>0, s_0, ∀ t, ∃ Q_t odd, Q_t > 2^t, Q_t | 2^(s_0+Dt)-k, and Q_t ≡ s_0+Dt (mod ord_{p^e}(2)) for all p^e | Q_t. Check: (a) does ExpFamAP(k) imply (solutionSet k).Infinite without circularity? (b) Can ExpFamAP(k) fail even if A(k) is infinite (e.g. test on k = 2, -1, 2^(2^a), -2)? (c) Propose an even cleaner non-tautological reduction if ExpFamAP fails on any solved case!"
+  },
+  {
+    "task_id": "W2_SubQ_GroupC_Subgroup",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "erdos-479-research/agent_outputs/phase5/W2_SubQ_GroupC_Subgroup.md",
+    "timeout": 240,
+    "prompt": "Do NOT call tools. Keep output <=40 lines, dense and rigorous, tagging claims [PROVED]/[REFUTED]/[OPEN].\nGroup C (Replacing Discrete Logs via Group Structure in (Z/mZ)^x):\nFor k ∈ K_remaining and n = 2^a * m ∈ A(k) (m = oddPart(n) > 1):\n1. Characterize n ∈ A(k) purely in terms of subgroups <2> and <k> in (Z/mZ)^x, index [(Z/mZ)^x : <2>], and gcd(ord_m(2), n).\n2. Does bounding the subgroup index [(Z/pZ)^x : <2>] or [(Z/pZ)^x : <k>] for all p | n yield finiteness or permit an infinite construction?\n3. Can any group-theoretic / coset condition give a new sufficient condition for infinitely many n ∈ A(k) that avoids simultaneously solving discrete logs at independent primes?"
+  },
+  {
+    "task_id": "W2_SubQ_GroupC_CrossCheck",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "erdos-479-research/agent_outputs/phase5/W2_SubQ_GroupC_CrossCheck.md",
+    "timeout": 240,
+    "prompt": "Do NOT call tools. Keep output <=40 lines, dense and rigorous, tagging claims [PROVED]/[REFUTED]/[OPEN].\nCross-examine Tinsel Alpha's Group C theorems:\n1. (FLT Divisor-Pair Adjoin): Let n ∈ A(k), and let p != q be odd primes not dividing n with p | 2^n - k and q | 2^n - k. Verify the exact equivalence: n*p*q ∈ A(k) ↔ ord_{oddPart n}(k) | p*q - 1 ∧ ord_p(k) | q - 1 ∧ ord_q(k) | p - 1. Check all edge cases (k=0, p|k, n=1, oddPart n = 1) and generalize to r distinct odd primes dividing 2^n - k!\n2. (Twisted Cyclotomic Obstruction): If 2^n ≡ ζ*k (mod p) with ζ ≠ 1 of multiplicative order D > 1 (p odd, p ∤ k) and p ≡ 1 (mod D), verify that p ∤ 2^(n*p) - k, and generalize to n*Q!"
+  },
+  {
+    "task_id": "W2_SubQ_GroupD_LiftingDichotomy",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "erdos-479-research/agent_outputs/phase5/W2_SubQ_GroupD_LiftingDichotomy.md",
+    "timeout": 240,
+    "prompt": "Do NOT call tools. Keep output <=40 lines, dense and rigorous, tagging claims [PROVED]/[REFUTED]/[OPEN].\nCross-examine and strengthen Tinsel Alpha's Group D theorems N2 & N3 (for k ∉ {-1,0,1}):\n1. Give an elementary, 100% rigorous proof (using k^(p-1) ≡ 1 (mod p^e), NOT k^(n-1) ≡ 1) that for odd prime p^e || n ∈ A(k) (e>=1), ord_{p^e}(k) = ord_p(k) and e <= v_p(k^(ord_p(k)) - 1).\n2. Define Λ(n) := lcm_{p | oddPart(n)} ord_p(2), U(n) := ord_{oddPart n}(2) / Λ(n), X(n) := Λ(n) / gcd(Λ(n), n). Verify Tinsel's dichotomy: A(k).Infinite → (X(n) unbounded on A(k)) ∨ (W_k^* := {p odd prime : p^2 | k^(ord_p(k)) - 1} is infinite and occurs in A(k)). Check every step for hidden gaps (e.g. can v_p(ord_{p^e}(2)) exceed v_p(ord_p(2)) + e - 1? No, check!)."
+  },
+  {
+    "task_id": "W2_SubQ_GroupD_MonomialTriangular",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "erdos-479-research/agent_outputs/phase5/W2_SubQ_GroupD_MonomialTriangular.md",
+    "timeout": 240,
+    "prompt": "Do NOT call tools. Keep output <=40 lines, dense and rigorous, tagging claims [PROVED]/[REFUTED]/[OPEN].\nGroup D (Reversing & Extending Monomial Obstructions):\nIn Phase 4, finite_mem_A_of_orderOf_two_dvd_mul_pow_of_omegaO_le proves finiteness of {n ∈ A(k) : omegaO n <= R ∧ ord_{oddPart n}(2) ∣ C * n^d}.\n1. Prove or refute whether omegaO n <= R can be REMOVED for d = 2 (or any d >= 2) when n ∈ A(k) (k ∈ K_remaining)! Check Tinsel's triangularity observation (for odd prime factors p_1 < ... < p_R of m, every prime l | ord_{p_i}(2) satisfies l | C or l = p_j with j < i, and if ord_{p_i}(2) | n then p_i | k - 1). Can you eliminate omegaO <= R, or isolate the exact remaining obstacle (e.g. if p_1 < p_2 < ... can grow via prime-order chains)?\n2. What if ord_{oddPart n}(2) ∣ C * n^d is relaxed to a bounded-index or averaged condition?"
+  },
+  {
+    "task_id": "W2_SubQ_GroupE_ShiftThreshold",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "erdos-479-research/agent_outputs/phase5/W2_SubQ_GroupE_ShiftThreshold.md",
+    "timeout": 240,
+    "prompt": "Do NOT call tools. Keep output <=40 lines, dense and rigorous, tagging claims [PROVED]/[REFUTED]/[OPEN].\nCross-examine Tinsel Alpha's Group E Shift-Map Threshold (Theorems 1, 2, 2'):\nWrite k = 2^s * u (u odd, |u| > 1 on K_remaining). For n > s, N = 2^n - k = 2^s * M (M = 2^(n-s) - u odd), d = n - s.\n1. Verify Theorem 1: N ∈ A(k) ↔ ord_M(2) ∣ N - n. Check edge cases (M <= 0, M = 1, N <= 0)!\n2. Verify Theorem 2 & 2': if ord_M(2) ∣ D, then M ∣ u^(D / gcd(D, d)) - 1 (wait: check if gcd(u, M) = 1 and sign of M!). Hence prove the sharp lower bound on D / gcd(D, d) as d -> ∞, and check whether ANY variable-coefficient recurrence n_{t+1} = 2^{n_t} - k (or c_t * 2^{n_t} + b_t) can escape this obstruction."
+  },
+  {
+    "task_id": "W2_SubQ_GroupE_NewFamily",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "erdos-479-research/agent_outputs/phase5/W2_SubQ_GroupE_NewFamily.md",
+    "timeout": 240,
+    "prompt": "Do NOT call tools. Keep output <=40 lines, dense and rigorous, tagging claims [PROVED]/[REFUTED]/[OPEN].\nGroup E (Search for Genuinely New Construction Families n(t) ∈ A(k)):\nThink deeply as a number theorist: beyond polynomial, geometric, monic cyclotomic, and affine-exponential families (all refuted on K_remaining), can ANY structured multi-term or nested-exponential or composite-first parameterization n(t) satisfy n(t) ∣ 2^{n(t)} - k infinitely often for some fixed k ∈ K_remaining?\nFor example, examine:\n(a) Coupled pairs (2^a * p_t * q_t) from cyclotomic/Aurifeuillean-like factorizations of b^m ± c^m when k is a special integer (e.g. k = 3, 5, 6, 10, 12, -3, -5, or k = c^r).\n(b) Composite moduli Q_t dividing 2^{M_t} - k where M_t is chosen cleanly.\nEither exhibit a concrete new infinite family with complete proof, OR prove a sharp algebraic obstruction explaining why Aurifeuillean/cyclotomic factorizations fail for all k ∈ K_remaining."
+  },
+  {
+    "task_id": "W2_SubQ_GroupF_Multiplicity",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "erdos-479-research/agent_outputs/phase5/W2_SubQ_GroupF_Multiplicity.md",
+    "timeout": 240,
+    "prompt": "Do NOT call tools. Keep output <=40 lines, dense and rigorous, tagging claims [PROVED]/[REFUTED]/[OPEN].\nGroup F (Multiplicity Lower Bounds Beyond 2/3 of Z):\n1. Give a clean proof that for ALL k ∈ Z \\ {1, 2}, |A(k) ∩ {n > 1}| >= ω((2 - k).natAbs), and hence for ALL k ≡ 1, 3 (mod 6) such that |2 - k| > 1 is NOT a prime power p^m, |A(k) ∩ {n > 1}| >= 2 unconditionally (covering density 1 of Z together with even k != 0 and k ≡ 5 mod 6!).\n2. Check Tinsel's Theorem 3 (auxiliary-prime pair p_0 * q ∈ A(k)): if k ≡ 2^a (mod p_0) (gcd(a, ord_{p_0}(2)) = 1), q != p_0 odd prime, q ≡ a (mod ord_{p_0}(2)), q | 2^{p_0} - k, then p_0 * q ∈ A(k). Verify edge cases and check whether we can push |A(k) ∩ {n > 1}| >= 2 (or >= 3) unconditionally on ANY new infinite subclass inside the prime-power gap |2 - k| = p^m (p >= 5) — e.g., using Teichmüller classes mod p^2, or 2^{p} - k modulo p_0, or Dirichlet congruences!"
+  },
+  {
+    "task_id": "W2_SubQ_GroupF_Transfer",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "erdos-479-research/agent_outputs/phase5/W2_SubQ_GroupF_Transfer.md",
+    "timeout": 240,
+    "prompt": "Do NOT call tools. Keep output <=40 lines, dense and rigorous, tagging claims [PROVED]/[REFUTED]/[OPEN].\nGroup F (New Transfer Theorems):\nBaseline has even_or_odd_power_transfer_mem_A: t ∈ A(c) → m*t ∈ A(c^m) when 2∣m → Even c and ∀ odd p∣m, p∣t ∨ (p-1∣m ∧ p∤c).\n1. Can we relax (p-1∣m ∧ p∤c) to (ord_p(c) ∣ m ∧ p∤c) or even (c^m ≡ c (mod p) ...)?Wait: test carefully! For m*t ∈ A(c^m) modulo p^e (p ∣ m), we need 2^{m*t} ≡ c^m (mod p^{e+b})! Check EXACT necessary and sufficient conditions on (c, m, t) for m*t ∈ A(c^m), and check whether any condition weaker than p-1∣m works (for example, p ∣ 2^u - 1 vs 2^{mt} ≡ 1 vs 2^t ≡ c)!\n2. Can any non-power transfer k -> k' (such as k -> k + M, or k -> 2^r - k, or c -> c^m for K_remaining) carry infinitude or multiplicity? Give exact proofs or counterexamples!"
+  },
+  {
+    "task_id": "W2_SubQ_GroupG_Lean",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "erdos-479-research/agent_outputs/phase5/W2_SubQ_GroupG_Lean.md",
+    "timeout": 240,
+    "prompt": "Do NOT call tools. Keep output <=40 lines, dense and rigorous.\nGroup G (Lean 4 v4.36.0 + Mathlib Formal Architecture):\nPropose clean, modular Lean 4 theorem signatures (no sorry in final code; here give exact Prop types and lemma chain) for:\n1. Strengthening WeakenedReductions: H_alt(k) := H_seeded_noncoprime_adjoin k ∨ H_fs2 k (or ExpFamAP k) -> (solutionSet k).Infinite, plus formalizing the non-circularity critique of H_multi_pair.\n2. Universal multiplicity: (2 - k).natAbs.primeFactors.card ≤ Set.ncard ... (or explicit Finset injection into A k ∩ {n | 1 < n}), and non-prime-power k ≡ 1, 3 (mod 6) -> ∃ n_1 != n_2 > 1 in A k.\n3. Order-power cap: ord_{p^e}(k) = ord_p(k) and p^e ∣ k^(ord_p(k)) - 1 for p^e ∣ n ∈ A k.\n4. Prime-order vs lifting dichotomy (Λ(n) / gcd(Λ(n), n) vs W_k^*).\n5. Exact NGW shift-map threshold (M ∣ u^(D/gcd(D, d)) - 1)."
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // ProofGen is a mathematics research workspace: default to the
+  // orchestrating math lead, delegate big phases to subagents, and
+  // keep context compact (compaction + bounded tool output).
+  "default_agent": "math-lead",
+  "experimental": {
+    "todo": true,
+    "subagent_depth": 2
+  },
+  "compaction": {
+    "auto": true,
+    "keep": { "tokens": 20000, "buffer": "15%" }
+  },
+  "watcher": {
+    "ignore": [".lake/**", "**/*.olean", "research/phase*/computational/*.json"]
+  },
+  "tool_output": { "max_lines": 1200, "max_bytes": 40000 },
+  "permissions": [
+    { "action": "shell", "resource": "git push *", "effect": "ask" },
+    { "action": "skill", "resource": "*", "effect": "allow" }
+  ],
+  "references": {
+    "mathlib": {
+      "path": ".lake/packages/mathlib",
+      "description": "Mathlib4 source tree. Search here before proving standard results."
+    },
+    "phase-roadmaps": {
+      "path": "research",
+      "description": "Phase audits, e.g. phase43 split theory, phase44 zeta_K audit, phase46 K_{m,n} audit."
+    }
+  },
+  "mcp": {
+    "servers": {
+      "context7": { "type": "remote", "url": "https://mcp.context7.com/mcp" }
+    }
+  },
+  "skills": ["./.opencode/skills"]
+}

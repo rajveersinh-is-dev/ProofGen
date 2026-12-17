@@ -1,0 +1,76 @@
+{
+  "probe": "phase14_coherent_search",
+  "E_max": 120,
+  "ks": [
+    -3,
+    18,
+    36,
+    5
+  ],
+  "per_k": [
+    {
+      "k": -3,
+      "E_max": 120,
+      "max_coherent_size": 1,
+      "distinct_validated_n": 1,
+      "max_n": 5,
+      "max_n_bits": 3,
+      "max_record": {
+        "E": 1,
+        "S": [
+          5
+        ]
+      },
+      "unsplit_cofactors": 2
+    },
+    {
+      "k": 18,
+      "E_max": 120,
+      "max_coherent_size": 3,
+      "distinct_validated_n": 4,
+      "max_n": 86555,
+      "max_n_bits": 17,
+      "max_record": {
+        "E": 35,
+        "S": [
+          5,
+          7,
+          2473
+        ]
+      },
+      "unsplit_cofactors": 6
+    },
+    {
+      "k": 36,
+      "E_max": 120,
+      "max_coherent_size": 2,
+      "distinct_validated_n": 2,
+      "max_n": 697,
+      "max_n_bits": 10,
+      "max_record": {
+        "E": 57,
+        "S": [
+          17,
+          41
+        ]
+      },
+      "unsplit_cofactors": 5
+    },
+    {
+      "k": 5,
+      "E_max": 120,
+      "max_coherent_size": 1,
+      "distinct_validated_n": 1,
+      "max_n": 3,
+      "max_n_bits": 2,
+      "max_record": {
+        "E": 1,
+        "S": [
+          3
+        ]
+      },
+      "unsplit_cofactors": 4
+    }
+  ],
+  "scope": "finite search only; proves nothing about infinitude"
+}

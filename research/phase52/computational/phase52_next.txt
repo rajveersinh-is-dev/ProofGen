@@ -1,0 +1,10 @@
+sieved in 4s
+k82-next: k=82 n=55619730959085420534
+  q-1 factorization complete: True, unresolved=[]
+  ord_lam=842723196349779090 L=46817955352765505
+  L > 1e8: no adjoin prime <=1e8 can exist at this stop (rigorous)
+k94-next: k=94 n=32360547675460201794930
+  q-1 factorization complete: True, unresolved=[]
+  ord_lam=5799381303845914300 L=579938130384591430
+  L > 1e8: no adjoin prime <=1e8 can exist at this stop (rigorous)
+done 4s

@@ -1,0 +1,11 @@
+sieved 5761455 primes in 4s
+138 blocks precomputed in 107s
+k=15 n=481 L=36: small_fac={13: 1, 37: 1, 859: 1, 29033: 1, 1152857: 1} qualifying_small=[] cofactor_bits=428 cofactor_prime=False cofactor_qualifies=False [107s]
+k=-62 n=462 L=5: small_fac={2: 1, 3: 3} qualifying_small=[] cofactor_bits=457 cofactor_prime=False cofactor_qualifies=False [107s]
+k=82 n=414 L=11: small_fac={2: 1, 3: 3} qualifying_small=[] cofactor_bits=409 cofactor_prime=False cofactor_qualifies=False [107s]
+k=-34 n=273 L=4: small_fac={2: 1, 3: 1, 7: 1, 13: 1} qualifying_small=[] cofactor_bits=264 cofactor_prime=False cofactor_qualifies=False [108s]
+k=-10 n=261 L=28: small_fac={2: 1, 3: 2} qualifying_small=[] cofactor_bits=257 cofactor_prime=False cofactor_qualifies=False [108s]
+k=-26 n=150 L=2: small_fac={2: 1, 3: 2} qualifying_small=[] cofactor_bits=146 cofactor_prime=False cofactor_qualifies=False [108s]
+k=22 n=42 L=1: small_fac={2: 1, 3: 1, 7: 1} qualifying_small=[] cofactor_bits=37 cofactor_prime=True cofactor_qualifies=True [108s]
+  COFACTOR PRIME ADJOIN: p=104715393121
+done 108s

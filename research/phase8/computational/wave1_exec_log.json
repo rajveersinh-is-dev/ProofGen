@@ -1,0 +1,58 @@
+[
+  {
+    "task_id": "W1_SubQ_SeedSearch_SmallK",
+    "track": "Track A (Seed Search)",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T13:05:32Z",
+    "duration_s": 4.78,
+    "returncode": 1,
+    "out_path": "research\\phase8\\agent_outputs\\wave1\\W1_SubQ_SeedSearch_SmallK.md",
+    "stdout_chars": 0,
+    "stderr_snippet": "\u001b[0m\n> build \u00b7 subq-savant-1.4-free\n\u001b[91m\u001b[1mError: \u001b[0mFree usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.",
+    "stdout_snippet": "",
+    "usage_limit_hit": true,
+    "status": "ERROR"
+  },
+  {
+    "task_id": "W1_SubQ_Carmichael_DivisorSupply",
+    "track": "Tracks D & E (Carmichael & Divisor Supply)",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T13:05:32Z",
+    "duration_s": 4.9,
+    "returncode": 1,
+    "out_path": "research\\phase8\\agent_outputs\\wave1\\W1_SubQ_Carmichael_DivisorSupply.md",
+    "stdout_chars": 0,
+    "stderr_snippet": "\u001b[0m\n> build \u00b7 subq-savant-1.4-free\n\u001b[91m\u001b[1mError: \u001b[0mFree usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.",
+    "stdout_snippet": "",
+    "usage_limit_hit": true,
+    "status": "ERROR"
+  },
+  {
+    "task_id": "W1_Tinsel_SeedSearch_Adversarial",
+    "track": "Track A (Independent Seed Search & Attack)",
+    "model": "opencode/tinsel-alpha-free",
+    "started_utc": "2026-12-07T13:05:32Z",
+    "duration_s": 4.71,
+    "returncode": 1,
+    "out_path": "research\\phase8\\agent_outputs\\wave1\\W1_Tinsel_SeedSearch_Adversarial.md",
+    "stdout_chars": 0,
+    "stderr_snippet": "\u001b[0m\n> build \u00b7 tinsel-alpha-free\n\u001b[91m\u001b[1mError: \u001b[0mFree usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.",
+    "stdout_snippet": "",
+    "usage_limit_hit": true,
+    "status": "ERROR"
+  },
+  {
+    "task_id": "W1_Tinsel_Transfer_Reciprocal_TrackF",
+    "track": "Tracks B, C & F (Transfer Graph, Reciprocal Pairs, Bypass)",
+    "model": "opencode/tinsel-alpha-free",
+    "started_utc": "2026-12-07T13:05:32Z",
+    "duration_s": 4.86,
+    "returncode": 1,
+    "out_path": "research\\phase8\\agent_outputs\\wave1\\W1_Tinsel_Transfer_Reciprocal_TrackF.md",
+    "stdout_chars": 0,
+    "stderr_snippet": "\u001b[0m\n> build \u00b7 tinsel-alpha-free\n\u001b[91m\u001b[1mError: \u001b[0mFree usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.",
+    "stdout_snippet": "",
+    "usage_limit_hit": true,
+    "status": "ERROR"
+  }
+]

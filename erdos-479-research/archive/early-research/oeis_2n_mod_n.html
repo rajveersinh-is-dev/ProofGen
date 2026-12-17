@@ -1,0 +1,482 @@
+﻿<!DOCTYPE html>
+<html class="client-nojs" lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<title>2^n mod n - OeisWiki</title>
+<script>document.documentElement.className="client-js";RLCONF={"wgBreakFrames":false,"wgSeparatorTransformTable":["",""],"wgDigitTransformTable":["",""],"wgDefaultDateFormat":"dmy","wgMonthNames":["","January","February","March","April","May","June","July","August","September","October","November","December"],"wgRequestId":"*","wgCanonicalNamespace":"","wgCanonicalSpecialPageName":false,"wgNamespaceNumber":0,"wgPageName":"2^n_mod_n","wgTitle":"2^n mod n","wgCurRevisionId":1651677,"wgRevisionId":1651677,"wgArticleId":202733,"wgIsArticle":true,"wgIsRedirect":false,"wgAction":"view","wgUserName":null,"wgUserGroups":["*"],"wgCategories":["Pages using the math template without the tex argument","2^n mod n"],"wgPageViewLanguage":"en","wgPageContentLanguage":"en","wgPageContentModel":"wikitext","wgRelevantPageName":"2^n_mod_n","wgRelevantArticleId":202733,"wgIsProbablyEditable":false,"wgRelevantPageIsProbablyEditable":false,"wgRestrictionEdit":[],"wgRestrictionMove":[],"wgCiteReferencePreviewsActive":true,"wgFlaggedRevsParams":{"tags":{"accuracy":{"levels":3}}},"wgStableRevisionId":1651677,"wgCheckUserClientHintsHeadersJsApi":["brands","architecture","bitness","fullVersionList","mobile","model","platform","platformVersion"]};
+RLSTATE={"site.styles":"ready","user.styles":"ready","user":"ready","user.options":"loading","skins.monobook.styles":"ready","ext.flaggedRevs.basic":"ready","mediawiki.codex.messagebox.styles":"ready"};RLPAGEMODULES=["site","mediawiki.page.ready","mediawiki.toc","skins.monobook.scripts","ext.checkUser.clientHints","ext.flaggedRevs.advanced"];</script>
+<script>(RLQ=window.RLQ||[]).push(function(){mw.loader.impl(function(){return["user.options@12s5i",function($,jQuery,require,module){mw.user.tokens.set({"patrolToken":"+\\","watchToken":"+\\","csrfToken":"+\\"});
+}];});});</script>
+<link rel="stylesheet" href="/w/load.php?lang=en&amp;modules=ext.flaggedRevs.basic%7Cmediawiki.codex.messagebox.styles%7Cskins.monobook.styles&amp;only=styles&amp;skin=monobook">
+<script async="" src="/w/load.php?lang=en&amp;modules=startup&amp;only=scripts&amp;raw=1&amp;skin=monobook"></script>
+<meta name="generator" content="MediaWiki 1.44.3">
+<meta name="robots" content="max-image-preview:standard">
+<meta name="format-detection" content="telephone=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, minimum-scale=0.25, maximum-scale=5.0">
+<link rel="search" type="application/opensearchdescription+xml" href="/w/rest.php/v1/search" title="OeisWiki (en)">
+<link rel="EditURI" type="application/rsd+xml" href="https://oeis.org/w/api.php?action=rsd">
+<link rel="license" href="/wiki/The_OEIS_End-User_License_Agreement">
+<link rel="alternate" type="application/atom+xml" title="OeisWiki Atom feed" href="/w/index.php?title=Special:RecentChanges&amp;feed=atom">
+</head>
+<body class="mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject page-2_n_mod_n rootpage-2_n_mod_n skin-monobook action-view skin--responsive"><a href="https://oeis.org/cdn-cgi/content?id=uiZgxYxU0ucC6Q237EHmBGkJpB7ave_unpMSP9vWrw4-1796546697.7439427-1.2.1.1-6EJPCFEerADayXlJE22MjyJJYyv5qBsYxi3je9_T5uTo9xmBLtk3Ie7vuZcGMUHC" aria-hidden="true" rel="nofollow noopener" style="display: none !important; visibility: hidden !important"></a><div id="globalWrapper">
+	<div id="column-content">
+		<div id="content" class="mw-body" role="main">
+			<a id="top"></a>
+			<div id="siteNotice"><div id="localNotice" data-nosnippet=""><div class="sitenotice" lang="en" dir="ltr"><p>This site is supported by donations to <a rel="nofollow" class="external text" href="http://oeisf.org/">The OEIS Foundation</a>.
+</p></div></div></div>
+			<div class="mw-indicators">
+			</div>
+			<h1 id="firstHeading" class="firstHeading mw-first-heading"><span class="mw-page-title-main">2^n mod n</span></h1>
+			<div id="bodyContent" class="monobook-body">
+				<div id="siteSub">From OeisWiki</div>
+				<div id="contentSub" ><div id="mw-content-subtitle"><div id="mw-fr-revision-messages"><div class="cdx-message mw-fr-message-box cdx-message--block cdx-message--notice mw-fr-basic mw-fr-stable-synced plainlinks noprint"><span class="cdx-message__icon"></span><div class="cdx-message__content">This is the latest <a href="/wiki/Help:Page_validation" title="Help:Page validation">approved</a> revision (<a rel="nofollow" class="external text" href="https://oeis.org/w/index.php?title=Special:Stableversions&amp;page=2%5En_mod_n">list all</a>), <a rel="nofollow" class="external text" href="https://oeis.org/w/index.php?title=Special:Log&amp;type=review&amp;page=2%5En_mod_n">approved</a> on <i>18 November 2022</i>.</div></div></div></div></div>
+				
+				<div id="jump-to-nav"></div><a href="#column-one" class="mw-jump-link">Jump to navigation</a><a href="#searchInput" class="mw-jump-link">Jump to search</a>
+				<!-- start content -->
+				<div id="mw-content-text" class="mw-body-content"><div class="mw-content-ltr mw-parser-output" lang="en" dir="ltr"><div id="toc" class="toc" role="navigation" aria-labelledby="mw-toc-heading"><input type="checkbox" role="button" id="toctogglecheckbox" class="toctogglecheckbox" style="display:none" /><div class="toctitle" lang="en" dir="ltr"><h2 id="mw-toc-heading">Contents</h2><span class="toctogglespan"><label class="toctogglelabel" for="toctogglecheckbox"></label></span></div>
+<ul>
+<li class="toclevel-1 tocsection-1"><a href="#2n_mod_n_and_related_sequences"><span class="tocnumber">1</span> <span class="toctext">2<sup><i>n</i></sup> mod <i>n</i> and related sequences</span></a>
+<ul>
+<li class="toclevel-2 tocsection-2"><a href="#Smallest_k_&gt;_0_such_that_2k_mod_k_=_n"><span class="tocnumber">1.1</span> <span class="toctext">Smallest <i>k</i> &gt; 0 such that 2<sup><i>k</i></sup> mod <i>k</i> = <i>n</i></span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-3"><a href="#2n_≡_c_(mod_n)_for_a_fixed_c"><span class="tocnumber">2</span> <span class="toctext">2<sup><i>n</i></sup> ≡ <i>c</i> (mod <i>n</i>) for a fixed <i>c</i></span></a>
+<ul>
+<li class="toclevel-2 tocsection-4"><a href="#List_of_sequences_and_initial_terms"><span class="tocnumber">2.1</span> <span class="toctext">List of sequences and initial terms</span></a></li>
+<li class="toclevel-2 tocsection-5"><a href="#2n_≡_1_(mod_n)"><span class="tocnumber">2.2</span> <span class="toctext">2<sup><i>n</i></sup> ≡ 1 (mod <i>n</i>)</span></a></li>
+<li class="toclevel-2 tocsection-6"><a href="#New_terms_from_existing_ones"><span class="tocnumber">2.3</span> <span class="toctext">New terms from existing ones</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-7"><a href="#See_also"><span class="tocnumber">3</span> <span class="toctext">See also</span></a></li>
+<li class="toclevel-1 tocsection-8"><a href="#External_links"><span class="tocnumber">4</span> <span class="toctext">External links</span></a></li>
+</ul>
+</div>
+
+<div class="mw-heading mw-heading2"><h2 id="2n_mod_n_and_related_sequences">2<sup><i>n</i></sup> mod <i>n</i> and related sequences</h2></div><p>
+<a href="https://oeis.org/A015910">A015910</a> &#x205f;</p><span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;">2<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">&#x200a;<i>n</i></span></span> mod <i>n</i>, <i>n</i> &#x200a;&#x200a;&#x2265;&#x200a;&#x200a; 1</td></tr></tbody></table></span></span><p>.
+</p><dl><dd>&#x205f;<span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;">{0, 0, 2, 0, 2, 4, 2, 0, 8, 4, 2, 4, 2, 4, 8, 0, 2, 10, 2, 16, 8, 4, 2, 16, 7, 4, 26, 16, 2, 4, 2, 0, 8, 4, 18, 28, 2, 4, 8, 16, 2, 22, 2, 16, 17, 4, 2, 16, 30, 24, 8, 16, 2, 28, 43, 32, 8, 4, ...}</td></tr></tbody></table></span></span></dd></dl><p>
+<a href="https://oeis.org/A015911">A015911</a> Numbers &#x205f;</p><span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;"><i>n</i>, <i>n</i> &#x200a;&#x200a;&#x2265;&#x200a;&#x200a; 1,</td></tr></tbody></table></span></span><p> such that &#x205f;</p><span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;">2<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">&#x200a;<i>n</i></span></span> mod <i>n</i></td></tr></tbody></table></span></span><p> is odd.
+</p><dl><dd>&#x205f;<span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;">{25, 45, 55, 91, 95, 99, 125, 135, 143, 153, 155, 161, 175, 187, 225, 235, 245, 247, 261, 273, 275, 279, 285, 289, 297, 319, 329, 333, 335, 355, 363, 369, 387, 391, 403, 407, ...}</td></tr></tbody></table></span></span></dd></dl>
+<div class="mw-heading mw-heading3"><h3 id="Smallest_k_&gt;_0_such_that_2k_mod_k_=_n"><span id="Smallest_k_.3E_0_such_that_2k_mod_k_.3D_n"></span>Smallest <i>k</i> &gt; 0 such that 2<sup><i>k</i></sup> mod <i>k</i> = <i>n</i></h3></div><p>
+<a href="https://oeis.org/A036236">A036236</a> Least inverse of <a href="https://oeis.org/A015910">A015910</a>: smallest integer &#x205f;</p><span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;"><i>k</i> &gt; 0</td></tr></tbody></table></span></span><p> such that &#x205f;</p><span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;">2<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">&#x200a;<i>k</i></span></span> mod <i>k</i> = <i>n</i>, <i>n</i> &#x200a;&#x200a;&#x2265;&#x200a;&#x200a; 0,</td></tr></tbody></table></span></span><p> or &#x205f;</p><span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;">0</td></tr></tbody></table></span></span><p> if no such &#x205f;</p><span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;"><i>k</i></td></tr></tbody></table></span></span><p> exists. 
+</p><dl><dd>&#x205f;<span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;">{1, 0, 3, 4700063497, 6, 19147, 10669, 25, 9, 2228071, 18, 262279, 3763, 95, 1010, 481, 20, 45, 35, 2873, 2951, 3175999, 42, 555, 50, 95921, 27, 174934013, 36, 777, 49, ...}</td></tr></tbody></table></span></span></dd></dl><p>
+We can easily prove that &#x205f;</p><span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;">2<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">&#x200a;3<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 1em;"><span style="position: relative; vertical-align: middle;">&#x200a;<i>n</i></span></span></span></span> &#x200a;&#x200a;&#x2261;&#x200a;&#x200a; 3<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">&#x200a;<i>n</i></span></span> &#x200a;&#x2212;&#x200a; 1 (mod 3<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">&#x200a;<i>n</i></span></span>)</td></tr></tbody></table></span></span><p>. So &#x205f;</p><span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;">3<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">&#x200a;<i>n</i></span></span></td></tr></tbody></table></span></span><p> is the least &#x205f;</p><span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;"><i>k</i></td></tr></tbody></table></span></span><p> with &#x205f;</p><span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;">2<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">&#x200a;<i>k</i></span></span> &#x200a;&#x200a;&#x2261;&#x200a;&#x200a; 3<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">&#x200a;<i>n</i></span></span> &#x200a;&#x2212;&#x200a; 1 (mod <i>k</i>)</td></tr></tbody></table></span></span><p>. Hence for each &#x205f;</p><span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;"><i>n</i>, <i>a</i>&#x200a;(3<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">&#x200a;<i>n</i></span></span> &#x200a;&#x2212;&#x200a; 1) = 3<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">&#x200a;<i>n</i></span></span></td></tr></tbody></table></span></span><p>. &#8212; <a href="/wiki/User:Farideh_Firoozbakht" title="User:Farideh Firoozbakht">Farideh Firoozbakht</a> (mymontain(AT)yahoo.com), Nov 14 2006
+</p><div class="mw-heading mw-heading2"><h2 id="2n_≡_c_(mod_n)_for_a_fixed_c"><span id="2n_.E2.89.A1_c_.28mod_n.29_for_a_fixed_c"></span>2<sup><i>n</i></sup> ≡ <i>c</i> (mod <i>n</i>) for a fixed <i>c</i></h2></div><p>
+Notice that the set &#x205f;</p><span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;">{&#x200a;<i>n</i> &#x2208; &#x2124;&#x200a;<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">+</span></span> | 2<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">&#x200a;<i>n</i></span></span> mod <i>n</i> = <i>c</i>&#x200a;}</td></tr></tbody></table></span></span><p> is a subset of &#x205f;</p><span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;">{&#x200a;<i>n</i> &#x2208; &#x2124;&#x200a;<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">+</span></span> | 2<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">&#x200a;<i>n</i></span></span> &#x200a;&#x200a;&#x2261;&#x200a;&#x200a; <i>c</i> (mod <i>n</i>)&#x200a;}</td></tr></tbody></table></span></span><p>. The latter is also equivalent to <i>n</i> | (2<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">&#x200a;<i>n</i></span></span> - <i>c</i>). It is therefore more convenient and comprehensive to consider solutions to the congruence (or divisibility) than to the equation with the remainder.
+</p><div class="mw-heading mw-heading3"><h3 id="List_of_sequences_and_initial_terms">List of sequences and initial terms</h3></div>
+<table class="wikitable" align="center" border="1" cellspacing="0" cellpadding="4" style="border-collapse: collapse; border: 1px solid darkgray; background: #f9f9f9; color: black; empty-cells: show; text-align: left;">
+<caption><b>&#160;</b>
+</caption>
+<tbody><tr style="background: #f2f2f2; color: black; text-align: center;">
+<th style="text-align: center;">&#x205f;<span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;"><i>c</i></td></tr></tbody></table></span></span>
+</th>
+<th style="text-align: center;">Sequences containing &#x205f;<span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;"><i>n</i></td></tr></tbody></table></span></span> such that &#x205f;<span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;">2<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">&#x200a;<i>n</i></span></span> &#x200a;&#x200a;&#x2261;&#x200a;&#x200a; <i>c</i> (mod <i>n</i>), <i>n</i> &#x200a;&#x200a;&#x2265;&#x200a;&#x200a; 1</td></tr></tbody></table></span></span>.
+</th>
+<th><a href="/wiki/A-number" class="mw-redirect" title="A-number">A-number</a>
+</th></tr>
+<tr>
+<td style="text-align: center;"><b>–11</b>
+</td>
+<td>{1, 13, 16043199041, 91118493923, 28047837698634913, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A334634">A334634</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>–10</b>
+</td>
+<td>{1, 2, 3, 9, 14, 161, 261, 5727, 12127, 16394, 20029238, 577738261, 2637324098, 45019843643, 54756012358, 142046769201, 2144325306742, 2247950127743, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A245594">A245594</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>–9</b>
+</td>
+<td>{1, 11, 121, 323, 117283, 432091, 4132384531, 15516834659, 15941429747, 98953554491, 3272831195051, 7362974489179, 26306805687881, 33869035218491, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A240942">A240942</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>–8</b>
+</td>
+<td>{1, 2, 4, 5, 6, 8, 12, 18, 24, 36, 72, 88, 198, 228, 1032, 2412, 2838, 4553, 5958, 10008, 24588, 25938, 46777, 65538, 75468, 82505, 130056, 143916, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A245319">A245319</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>–7</b>
+</td>
+<td>{1, 3, 15, 75, 6308237, 871506915, 2465425275, 2937864075, 2948967789, 83313712623, 195392257275, 11126651718075, 45237726869109, 2920008144904215, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A240941">A240941</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>–6</b>
+</td>
+<td>{1, 2, 10, 1030, 10009593662, 13957196317, 55299492770, 3764656723270, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A245728">A245728</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>–5</b>
+</td>
+<td>{1, 7, 133, 1517, 11761, 676333, 1484413, 3627557, 10289371, 1449045241, 2433687407, 12309023183, 29013950411, 11701492535299, 223598572318157, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A245318">A245318</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>–4</b>
+</td>
+<td>{1, 2, 3, 4, 20, 260, 740, 2132, 2180, 5252, 43364, 49268, 49737, 80660, 130052, 293620, 542852, 661412, 717027, 865460, 1564180, 2185220, 2192132, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A244673">A244673</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>–3</b>
+</td>
+<td>{1, 5, 917, 3223, 62911, 326329, 395819, 33504053, 4446226763, 17556128765, 141613728437, 5259417592253, 113837290408523, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A015940">A015940</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>–2</b>
+</td>
+<td>{1, 2, 6, 66, 946, 8646, 180246, 199606, 265826, 383846, 1234806, 3757426, 9880278, 14304466, 23612226, 27052806, 43091686, 63265474, 66154726, 69410706, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A006517">A006517</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>–1</b>
+</td>
+<td>{1, 3, 9, 27, 81, 171, 243, 513, 729, 1539, 2187, 3249, 4617, 6561, 9747, 13203, 13851, 19683, 29241, 39609, 41553, 59049, 61731, 87723, 97641, 118827, 124659, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A006521">A006521</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>–½</b>
+</td>
+<td>{1, 5, 65, 377, 1189, 1469, 25805, 58589, 134945, 137345, 170585, 272609, 285389, 420209, 538733, 592409, 618449, 680705, 778805, 1163065, 1520441, 1700945, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A296369">A296369</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>0</b>
+</td>
+<td>{1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072, 262144, 524288, 1048576, 2097152, 4194304, 8388608, 16777216, ...} = &#x205f;<span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;">{ 2<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">&#x200a;<i>n</i></span></span> }<span style="position: relative; vertical-align: -0.3em; line-height: 75%; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;"><i>n</i>&#x200a;&#x200a;&#x200a;&#x200a;&#x2265;&#x200a;&#x200a;0</span></span></td></tr></tbody></table></span></span>
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A000079">A000079</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>½</b>
+</td>
+<td>{1, 3, 15, 35, 119, 255, 455, 1295, 2555, 2703, 3815, 3855, 4355, 5543, 6479, 8007, 9215, 10439, 10619, 11951, 16211, 22895, 23435, 26319, 26795, 27839, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A187787">A187787</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>1</b>
+</td>
+<td>{1}
+</td>
+<td style="text-align:center;">&#160;
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>3/2</b>
+</td>
+<td>{1, 111481, 465793, 79036177, 1781269903307, 250369632905747, 708229497085909, 15673900819204067, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A296370">A296370</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>2</b>
+</td>
+<td>{1, 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A015919">A015919</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>3</b>
+</td>
+<td>{1, 4700063497, 3468371109448915, 8365386194032363, 10991007971508067, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A050259">A050259</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>4</b>
+</td>
+<td>{1, 2, 4, 6, 10, 12, 14, 22, 26, 30, 34, 38, 46, 58, 62, 74, 82, 86, 94, 106, 118, 122, 132, 134, 142, 146, 158, 166, 170, 178, 182, 194, 202, 206, 214, 218, 226, 254, 262, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A015921">A015921</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>5</b>
+</td>
+<td>{1, 3, 19147, 129505699483, 674344345281, 1643434407157, 5675297754009, 12174063716147, 162466075477787, 313255455573801, 324082741109271, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A128121">A128121</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>6</b>
+</td>
+<td>{1, 2, 10669, 6611474, 43070220513807782, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A128122">A128122</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>7</b>
+</td>
+<td>{1, 5, 25, 1727, 3830879, 33554425, 19584403931, 25086500333, 23476467919565, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A033981">A033981</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>8</b>
+</td>
+<td>{1, 2, 3, 4, 8, 9, 15, 21, 33, 39, 51, 57, 63, 69, 87, 93, 111, 123, 129, 141, 159, 177, 183, 195, 201, 213, 219, 237, 248, 249, 267, 291, 303, 309, 315, 321, 327, 339, 381, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A015922">A015922</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>9</b>
+</td>
+<td>{1, 7, 2228071, 16888457, 352978207, 1737848873, 77362855777, 567442642711, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A051447">A051447</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>10</b>
+</td>
+<td>{1, 2, 6, 18, 16666, 262134, 4048124214, 24430928839, 243293052886, 41293676570106, 3935632929857549, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A128123">A128123</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>11</b>
+</td>
+<td>{1, 3, 262279, 143823239, 382114303, 1223853491, 381541784791, 556985326431, 6236258437049, 98828020264153, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A033982">A033982</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>12</b>
+</td>
+<td>{1, 2, 4, 5, 3763, 125714, 167716, 1803962, 2895548, 4031785, 36226466, 16207566916, 103742264732, 29000474325364, 51053256144532, 219291270961199, 1611547934753332, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A128124">A128124</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>13</b>
+</td>
+<td>{1, 11, 95, 4834519, 156203641, 135466795859, 182901372149135, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A051446">A051446</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>14</b>
+</td>
+<td>{1, 2, 3, 10, 1010, 61610, 469730, 2037190, 3820821, 9227438, 21728810, 24372562, 207034456857, 1957657325241, 2002159320610, 35169368880130, 36496347203230, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A128125">A128125</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>15</b>
+</td>
+<td>{1, 13, 481, 44669, 1237231339, 1546675117, 62823773963, 284876771881, 1119485807557, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A033983">A033983</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>16</b>
+</td>
+<td>{1, 2, 4, 6, 7, 8, 12, 16, 20, 24, 28, 40, 44, 48, 52, 60, 68, 76, 80, 92, 112, 116, 120, 124, 148, 154, 164, 172, 188, 204, 208, 212, 236, 240, 244, 264, 268, 280, 284, 292, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A015924">A015924</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>17</b>
+</td>
+<td>{1, 3, 5, 9, 45, 99, 53559, 1143357, 2027985, 36806085, 1773607905, 3314574181, 1045463125509, 1226640523999, 3567404505159, 28726885591099, 39880799734039, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A124974">A124974</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>18</b>
+</td>
+<td>{1, 2, 14, 35, 77, 98, 686, 1715, 5957, 18995, 26075, 43921, 49901, 52334, 86555, 102475, 221995, 250355, 1228283, 1493597, 4260059, 6469715, 10538675, 15374219, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A128126">A128126</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>19</b>
+</td>
+<td>{1, 17, 2873, 10081, 3345113, 420048673, 449349533, 2961432773, 19723772249, 821451792317, 1207046362769, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A125000">A125000</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>2<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">&#x200a;5</span></span></b>
+</td>
+<td>{1, 2, 3, 4, 5, 8, 14, 16, 25, 32, 56, 65, 85, 145, 165, 185, 205, 221, 224, 265, 305, 365, 368, 445, 465, 485, 505, 545, 565, 685, 745, 785, 825, 865, 905, 965, 985, 1022, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A015925">A015925</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>2<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">&#x200a;6</span></span></b>
+</td>
+<td>{1, 2, 4, 6, 8, 10, 12, 16, 18, 24, 30, 31, 32, 36, 42, 48, 64, 66, 72, 78, 84, 90, 96, 102, 114, 126, 138, 144, 168, 174, 176, 186, 192, 210, 222, 234, 246, 252, 258, 282, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A015926">A015926</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>2<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">&#x200a;7</span></span></b>
+</td>
+<td>{1, 2, 3, 4, 7, 8, 15, 16, 28, 32, 49, 62, 64, 91, 112, 128, 133, 196, 217, 255, 259, 301, 427, 448, 469, 511, 527, 553, 679, 721, 763, 784, 889, 973, 992, 1015, 1057, 1099, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A015927">A015927</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>2<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">&#x200a;8</span></span></b>
+</td>
+<td>{1, 2, 4, 6, 8, 12, 14, 16, 20, 24, 32, 40, 48, 56, 60, 64, 80, 88, 96, 104, 120, 127, 128, 136, 140, 152, 160, 184, 192, 224, 232, 240, 248, 256, 260, 272, 296, 308, 320, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A015929">A015929</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>2<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">&#x200a;9</span></span></b>
+</td>
+<td>{1, 2, 3, 4, 5, 8, 9, 16, 17, 21, 27, 32, 45, 63, 64, 99, 105, 117, 124, 128, 153, 171, 189, 207, 254, 256, 261, 273, 279, 333, 369, 387, 423, 429, 477, 512, 513, 531, 549, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A015931">A015931</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>2<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">&#x200a;10</span></span></b>
+</td>
+<td>{1, 2, 4, 6, 7, 8, 10, 12, 16, 24, 28, 30, 32, 34, 48, 50, 64, 70, 73, 96, 110, 112, 128, 130, 150, 170, 190, 192, 230, 256, 290, 310, 330, 370, 384, 410, 430, 442, 448, 470, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A015932">A015932</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>2<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">&#x200a;11</span></span></b>
+</td>
+<td>{1, 2, 3, 4, 8, 11, 14, 15, 16, 31, 32, 35, 51, 56, 64, 121, 128, 146, 224, 256, 341, 451, 455, 496, 508, 512, 671, 781, 896, 1024, 1111, 1235, 1271, 1441, 1547, 1661, 1736, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A015935">A015935</a>
+</td></tr>
+<tr>
+<td style="text-align: center;"><b>2<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">&#x200a;12</span></span></b>
+</td>
+<td>{1, 2, 4, 6, 8, 12, 16, 18, 20, 22, 23, 24, 32, 36, 40, 42, 48, 60, 62, 64, 68, 72, 80, 84, 89, 96, 120, 126, 128, 132, 144, 156, 160, 168, 180, 192, 204, 228, 240, 252, 256, ...}
+</td>
+<td style="text-align:center;"><a href="https://oeis.org/A015937">A015937</a>
+</td></tr>
+</tbody></table>
+<div class="mw-heading mw-heading3"><h3 id="2n_≡_1_(mod_n)"><span id="2n_.E2.89.A1_1_.28mod_n.29"></span>2<sup><i>n</i></sup> ≡ 1 (mod <i>n</i>)</h3></div><p>&#x205f;</p><span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;">2<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">&#x200a;<i>n</i></span></span> &#x200a;&#x200a;&#x2261;&#x200a;&#x200a; 1 (mod <i>n</i>)</td></tr></tbody></table></span></span><p> has the only solution &#x205f;</p><span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;"><i>n</i> = 1</td></tr></tbody></table></span></span><p>.
+</p><dl><dt>Proof</dt></dl><p>
+Assume that there exists a solution &#x205f;</p><span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;"><i>n</i> &gt; 1</td></tr></tbody></table></span></span><p>. Consider its <a href="/wiki/Smallest_prime_divisor" class="mw-redirect" title="Smallest prime divisor">smallest prime divisor</a> &#x205f;</p><span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;"><i>p</i></td></tr></tbody></table></span></span><p>. Then &#x205f;</p><span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;">2<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">&#x200a;<i>n</i></span></span> &#x200a;&#x200a;&#x2261;&#x200a;&#x200a; 1 (mod <i>p</i>)</td></tr></tbody></table></span></span><p>, implying that the multiplicative order &#x205f;</p><span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;">ord<span style="position: relative; vertical-align: -0.3em; line-height: 75%; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;"><i>p</i></span></span>(2)</td></tr></tbody></table></span></span><p> divides &#x205f;</p><span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;"><i>n</i></td></tr></tbody></table></span></span><p>. However, since &#x205f;</p><span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;">ord<span style="position: relative; vertical-align: -0.3em; line-height: 75%; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;"><i>p</i></span></span>(2) &lt; <i>p</i></td></tr></tbody></table></span></span><p> and &#x205f;</p><span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;"><i>p</i></td></tr></tbody></table></span></span><p> is the smallest prime divisor of &#x205f;</p><span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;"><i>n</i></td></tr></tbody></table></span></span><p>, we have &#x205f;</p><span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;">ord<span style="position: relative; vertical-align: -0.3em; line-height: 75%; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;"><i>p</i></span></span>(2) = 1</td></tr></tbody></table></span></span><p>, that is, &#x205f;</p><span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;"><i>p</i></td></tr></tbody></table></span></span><p> divides &#x205f;</p><span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;">2<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">&#x200a;1</span></span> &#x200a;&#x2212;&#x200a; 1 = 1</td></tr></tbody></table></span></span><p> which is impossible. <a href="/wiki/User:Max_Alekseyev" title="User:Max Alekseyev">Max Alekseyev</a> 06:05, 29 July 2011 (UTC)
+</p><div class="mw-heading mw-heading3"><h3 id="New_terms_from_existing_ones">New terms from existing ones</h3></div>
+<dl><dt>Property</dt></dl><p>
+For any integer &#x205f;</p><span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;"><i>c</i></td></tr></tbody></table></span></span><p>, if &#x205f;</p><span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;"><i>n</i></td></tr></tbody></table></span></span><p> satisfies &#x205f;</p><span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;">2<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">&#x200a;<i>n</i></span></span> &#x200a;&#x200a;&#x2261;&#x200a;&#x200a; <i>c</i> (mod <i>n</i>)</td></tr></tbody></table></span></span><p>, then &#x205f;</p><span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;"><i>m</i> = 2<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">&#x200a;<i>k</i></span></span>(2<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">&#x200a;<i>n</i></span></span>  – 1)</td></tr></tbody></table></span></span><p> satisfies &#x205f;</p><span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;">2<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">&#x200a;<i>m</i></span></span> &#x200a;&#x200a;&#x2261;&#x200a;&#x200a; 2<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">&#x200a;2<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">&#x200a;<i>k</i></span></span>(<i>c</i>&#x200a;–1)</span></span> (mod <i>m</i>)</td></tr></tbody></table></span></span><p> for any integer &#x205f;</p><span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;"><i>k</i> &#x200a;&#x200a;&#x2265;&#x200a;&#x200a; 0</td></tr></tbody></table></span></span><p>.
+</p><dl><dd>For &#x205f;<span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;"><i>c</i> = 2</td></tr></tbody></table></span></span> and &#x205f;<span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;"><i>k</i> = 0</td></tr></tbody></table></span></span>, this implies that <a href="https://oeis.org/A015919">A015919</a> is infinite: if &#x205f;<span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;"><i>n</i></td></tr></tbody></table></span></span> is a term, then so is &#x205f;<span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;">2<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">&#x200a;<i>n</i></span></span> – 1</td></tr></tbody></table></span></span>.</dd></dl><p>
+The above statement also holds for non-integer &#x205f;</p><span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;"><i>c</i></td></tr></tbody></table></span></span><p>, provided that &#x205f;</p><span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;">2<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">&#x200a;<i>k</i></span></span>(<i>c</i>&#x200a;–1)</td></tr></tbody></table></span></span><p> is an integer and &#x205f;</p><span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;">2<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">&#x200a;<i>k</i></span></span>(<i>c</i>&#x200a;–1) &#x200a;&#x200a;&#x2265;&#x200a;&#x200a; <i>k</i></td></tr></tbody></table></span></span><p>.
+</p><dl><dd>For &#x205f;<span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;"><i>c</i> = 3/2</td></tr></tbody></table></span></span> and &#x205f;<span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;"><i>k</i> = 1</td></tr></tbody></table></span></span>, this implies that for every term &#x205f;<span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;"><i>n</i></td></tr></tbody></table></span></span> of <a href="https://oeis.org/A296104">A296104</a>, &#x205f;<span class="math, textstyle" style="display: inline-block; margin: 0 0 -0.75ex 0; padding: 0; white-space: nowrap; position: relative; vertical-align: -0.1ex; font-size: 1.15em; font-family: &#39;Computer Modern&#39;, STIXGeneral, &#39;Times New Roman&#39;;" title="vertical-align: baseline; No LaTeX code provided."><span style="display: inline-block; margin: 0; padding: 0; position: relative; vertical-align: -0.6ex;"><table style="display: inline-table; position: relative; vertical-align: baseline; margin: 0; padding: 0; border-width: 0; border-spacing: 0; background: transparent;"><tbody><tr><td style="margin: 0; padding: 0;">2<span style="position: relative; vertical-align: 1.25ex; line-height: 0.75ex; font-size: 0.75em;"><span style="position: relative; vertical-align: middle;">&#x200a;<i>n</i></span></span> – 2</td></tr></tbody></table></span></span> belongs to <a href="https://oeis.org/A015919">A015919</a>.</dd></dl>
+<p>- <a href="/wiki/User:Max_Alekseyev" title="User:Max Alekseyev">Max Alekseyev</a>, 23 September 2016, 5 December 2017
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><tt>{{<a href="/wiki/Template:Sequence_of_the_Day_for_July_6#2011" title="Template:Sequence of the Day for July 6">Sequence of the Day for July 6#2011</a>}}</tt></li>
+<li><a href="/wiki/2" title="2">2</a></li></ul>
+<p><br />
+</p>
+<div class="mw-heading mw-heading2"><h2 id="External_links">External links</h2></div>
+<ul><li>Joe K. Crump, <a rel="nofollow" class="external text" href="https://web.archive.org/web/20120104074313/http://www.immortaltheory.com/NumberTheory/2nmodn.htm">2^n mod n = c</a>.</li></ul></div>
+<div class="printfooter" data-nosnippet="">Retrieved from "<a dir="ltr" href="https://oeis.org/w/index.php?title=2%5En_mod_n&amp;oldid=1651677">https://oeis.org/w/index.php?title=2%5En_mod_n&amp;oldid=1651677</a>"</div></div>
+				<div id="catlinks" class="catlinks" data-mw="interface"><div id="mw-normal-catlinks" class="mw-normal-catlinks"><a href="/wiki/Special:Categories" title="Special:Categories">Category</a>: <ul><li><a href="/wiki/Category:2%5En_mod_n" title="Category:2^n mod n">2^n mod n</a></li></ul></div><div id="mw-hidden-catlinks" class="mw-hidden-catlinks mw-hidden-cats-hidden">Hidden category: <ul><li><a href="/wiki/Category:Pages_using_the_math_template_without_the_tex_argument" title="Category:Pages using the math template without the tex argument">Pages using the math template without the tex argument</a></li></ul></div></div>
+				<!-- end content -->
+				<div class="visualClear"></div>
+			</div>
+		</div>
+		<div class="visualClear"></div>
+	</div>
+	<div id="column-one" >
+		<h2>Navigation menu</h2>
+		<div role="navigation" class="portlet" id="p-cactions" aria-labelledby="p-cactions-label">
+			<h3 id="p-cactions-label" >Page actions</h3>
+			<div class="pBody">
+				<ul >
+				<li id="ca-nstab-main" class="selected mw-list-item"><a href="/wiki/2%5En_mod_n" title="View the content page [c]" accesskey="c">Page</a></li><li id="ca-talk" class="mw-list-item"><a href="/wiki/Talk:2%5En_mod_n" rel="discussion" title="Discussion about the content page [t]" accesskey="t">Discussion</a></li><li id="ca-view" class="selected mw-list-item"><a href="/wiki/2%5En_mod_n">Read</a></li><li id="ca-viewsource" class="mw-list-item"><a href="/w/index.php?title=2%5En_mod_n&amp;action=edit" title="This page is protected.&#10;You can view its source [e]" accesskey="e">View source</a></li><li id="ca-history" class="mw-list-item"><a href="/w/index.php?title=2%5En_mod_n&amp;action=history" title="Past revisions of this page [h]" accesskey="h">History</a></li>
+				
+				</ul>
+			</div>
+		</div>
+		
+<div role="navigation" class="portlet mw-portlet mw-portlet-cactions-mobile"
+	id="p-cactions-mobile" aria-labelledby="p-cactions-mobile-label">
+	<h3 id="p-cactions-mobile-label" >Page actions</h3>
+	<div class="pBody">
+		<ul ><li id="main-mobile" class="selected mw-list-item"><a href="/wiki/2%5En_mod_n" title="Page">Page</a></li><li id="talk-mobile" class="mw-list-item"><a href="/wiki/Talk:2%5En_mod_n" title="Discussion">Discussion</a></li><li id="ca-more" class="mw-list-item"><a href="#p-cactions">More</a></li><li id="ca-tools" class="mw-list-item"><a href="#p-tb" title="Tools">Tools</a></li></ul>
+		
+	</div>
+</div>
+
+		<div role="navigation" class="portlet" id="p-personal" aria-labelledby="p-personal-label">
+			<h3 id="p-personal-label" >Personal tools</h3>
+			<div class="pBody">
+				<ul >
+				<li id="pt-login" class="mw-list-item"><a href="/w/index.php?title=Special:UserLogin&amp;returnto=2%5En+mod+n" title="You are encouraged to log in; however, it is not mandatory [o]" accesskey="o">Log in</a></li><li id="pt-createaccount" class="mw-list-item"><a href="/wiki/Special:RequestAccount" title="You are encouraged to create an account and log in; however, it is not mandatory">Request account</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="portlet" id="p-logo" role="banner">
+			<a href="/wiki/Main_Page" class="mw-wiki-logo"></a>
+		</div>
+		<div id="sidebar">
+		
+<div role="navigation" class="portlet mw-portlet mw-portlet-navigation"
+	id="p-navigation" aria-labelledby="p-navigation-label">
+	<h3 id="p-navigation-label" >Navigation</h3>
+	<div class="pBody">
+		<ul ><li id="n-OEIS" class="mw-list-item"><a href="https://oeis.org/">OEIS</a></li><li id="n-mainpage-description" class="mw-list-item"><a href="/wiki/Main_Page" title="Visit the main page [z]" accesskey="z">Wiki Main Page</a></li><li id="n-portal" class="mw-list-item"><a href="/wiki/OeisWiki:Community_portal" title="About the project, what you can do, where to find things">Community portal</a></li><li id="n-status" class="mw-list-item"><a href="/wiki/OeisWiki:System_Status">System Status</a></li><li id="n-recentchanges" class="mw-list-item"><a href="/wiki/Special:RecentChanges" title="A list of recent changes in the wiki [r]" accesskey="r">Recent changes</a></li><li id="n-randompage" class="mw-list-item"><a href="/wiki/Special:Random" title="Load a random page [x]" accesskey="x">Random page</a></li><li id="n-help" class="mw-list-item"><a href="https://www.mediawiki.org/wiki/Special:MyLanguage/Help:Contents" title="The place to find out">Help</a></li><li id="n-specialpages" class="mw-list-item"><a href="/wiki/Special:SpecialPages">Special pages</a></li></ul>
+		
+	</div>
+</div>
+
+		<div role="search" class="portlet" id="p-search">
+			<h3 id="p-search-label" ><label for="searchInput">Search</label></h3>
+			<div class="pBody" id="searchBody">
+				<form action="/w/index.php" id="searchform"><input type="hidden" value="Special:Search" name="title"><input type="search" name="search" placeholder="Search OeisWiki" aria-label="Search OeisWiki" autocapitalize="sentences" spellcheck="false" title="Search OeisWiki [f]" accesskey="f" id="searchInput"><input type="submit" name="go" value="Go" title="Go to a page with this exact name if it exists" class="searchButton" id="searchButton"> <input type="submit" name="fulltext" value="Search" title="Search the pages for this text" class="searchButton mw-fallbackSearchButton" id="mw-searchButton"></form>
+			</div>
+		</div>
+		
+<div role="navigation" class="portlet mw-portlet mw-portlet-tb"
+	id="p-tb" aria-labelledby="p-tb-label">
+	<h3 id="p-tb-label" >Tools</h3>
+	<div class="pBody">
+		<ul ><li id="t-whatlinkshere" class="mw-list-item"><a href="/wiki/Special:WhatLinksHere/2%5En_mod_n" title="A list of all wiki pages that link here [j]" accesskey="j">What links here</a></li><li id="t-recentchangeslinked" class="mw-list-item"><a href="/wiki/Special:RecentChangesLinked/2%5En_mod_n" rel="nofollow" title="Recent changes in pages linked from this page [k]" accesskey="k">Related changes</a></li><li id="t-print" class="mw-list-item"><a href="javascript:print();" rel="alternate" title="Printable version of this page [p]" accesskey="p">Printable version</a></li><li id="t-permalink" class="mw-list-item"><a href="/w/index.php?title=2%5En_mod_n&amp;oldid=1651677" title="Permanent link to this revision of this page">Permanent link</a></li><li id="t-info" class="mw-list-item"><a href="/w/index.php?title=2%5En_mod_n&amp;action=info" title="More information about this page">Page information</a></li></ul>
+		
+	</div>
+</div>
+
+		
+		</div>
+		<a href="#sidebar" title="Jump to navigation"
+			class="menu-toggle" id="sidebar-toggle"></a>
+		<a href="#p-personal" title="user tools"
+			class="menu-toggle" id="p-personal-toggle"></a>
+		<a href="#globalWrapper" title="back to top"
+			class="menu-toggle" id="globalWrapper-toggle"></a>
+	</div>
+	<!-- end of the left (by default at least) column -->
+	<div class="visualClear"></div>
+	<div id="footer" class="mw-footer" role="contentinfo"
+		>
+		<div id="f-poweredbyico" class="footer-icons">
+			<a href="https://www.mediawiki.org/" class="cdx-button cdx-button--fake-button cdx-button--size-large cdx-button--fake-button--enabled"><picture><source media="(min-width: 500px)" srcset="/w/resources/assets/poweredby_mediawiki.svg" width="88" height="31"><img src="/w/resources/assets/mediawiki_compact.svg" alt="Powered by MediaWiki" lang="en" width="25" height="25" loading="lazy"></picture></a>
+		</div>
+		<ul id="f-list">
+			<li id="lastmod"> This page was last edited on 18 November 2022, at 07:48.</li><li id="copyright">Content is available under <a href="/wiki/The_OEIS_End-User_License_Agreement" title="The OEIS End-User License Agreement">The OEIS End-User License Agreement</a> unless otherwise noted.</li>
+			<li id="privacy"><a href="/wiki/OeisWiki:Privacy_policy">License Agreements, Terms of Use, Privacy Policy</a></li><li id="about"><a href="/wiki/OeisWiki:About">About OeisWiki</a></li><li id="disclaimers"><a href="/wiki/OeisWiki:General_disclaimer">Disclaimers</a></li>
+		</ul>
+	</div>
+</div>
+<script>(RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgBackendResponseTime":0});});</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a65a02fceb23fba1',t:'MTc5NjU0NjY5Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a65a02fceb23fba1',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"781e3e2683624a28a850394a171c1b83","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

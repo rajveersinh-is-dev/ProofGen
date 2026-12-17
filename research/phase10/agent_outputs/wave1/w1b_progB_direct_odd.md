@@ -1,0 +1,2 @@
+I'll start by checking whether this project defines the expected report template (the "8 required sections"), and by confirming what computational tools are available locally.
+The repository is clearly an Erdős-479 formalization campaign, but no literal "8 required sections" template appears in it. I'll follow the house research-report style with 8 explicit sections. First, let me do independent computational reconnaissance on the seven candidate parameters (allowed: this is not `lake build`, and I'm not reading large repo files).

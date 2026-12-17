@@ -1,0 +1,18 @@
+[
+  {
+    "task_id": "W2_SubQ_QuotaRetry_TrackB",
+    "track": "Track B",
+    "model": "opencode/subq-savant-1.4-free",
+    "timeout": 240,
+    "out_path": "erdos-479-research/agent_outputs/phase7/wave2/W2_SubQ_QuotaRetry_TrackB.md",
+    "prompt": "Do NOT call any tools or edit any files. Reply in plain markdown text only.\n\nVerify and critique: For c == 5 (mod 6) and odd m >= 1 such that every prime q | m with q != 3 satisfies q nmid c, (q-1)/2 | m, and (2c)^{(q-1)/2} == 1 (mod q), does (A c).Infinite imply (A (c^m)).Infinite? Check all edge cases."
+  },
+  {
+    "task_id": "W2_Tinsel_QuotaRetry_Referee",
+    "track": "Referee",
+    "model": "opencode/tinsel-alpha-free",
+    "timeout": 240,
+    "out_path": "erdos-479-research/agent_outputs/phase7/wave2/W2_Tinsel_QuotaRetry_Referee.md",
+    "prompt": "Do NOT call any tools or edit any files. Reply in plain markdown text only.\n\nRefereed check: Prove or refute: for odd k != 1, NAPUnbounded(k) <-> (A k).Infinite, and for k = -2, NAPUnbounded(-2) is false even though A(-2) is infinite."
+  }
+]

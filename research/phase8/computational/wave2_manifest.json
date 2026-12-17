@@ -1,0 +1,18 @@
+[
+  {
+    "task_id": "W2_SubQ_QuotaRetry_SeedProof",
+    "track": "Quota Retry (SubQ)",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "research/phase8/agent_outputs/wave2/W2_SubQ_QuotaRetry_SeedProof.md",
+    "timeout": 300,
+    "prompt": "For Erdős Problem 479, can A(k_0) = {n >= 1 : n | 2^n - k_0} be proved infinite for any single fixed k_0 in Z \\ ({0,-1,1} union {+-2^i : i>=1})? Give either a complete unconditional proof or the exact smallest unproved prime-supply lemma."
+  },
+  {
+    "task_id": "W2_Tinsel_QuotaRetry_Adversarial",
+    "track": "Quota Retry (Tinsel)",
+    "model": "opencode/tinsel-alpha-free",
+    "out_path": "research/phase8/agent_outputs/wave2/W2_Tinsel_QuotaRetry_Adversarial.md",
+    "timeout": 300,
+    "prompt": "For Erdős Problem 479, find a counterexample or exact obstruction to proving A(k_0) infinite for fixed k_0 in K_remaining via prime-adjoining, Carmichael alignment, or reciprocal prime pairs."
+  }
+]

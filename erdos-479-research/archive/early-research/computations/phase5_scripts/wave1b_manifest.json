@@ -1,0 +1,47 @@
+[
+  {
+    "task_id": "W1_Tinsel_GroupA",
+    "model": "opencode/tinsel-alpha-free",
+    "out_path": "erdos-479-research/agent_outputs/phase5/W1_Tinsel_GroupA.md",
+    "files": ["erdos-479-research/agent_outputs/phase5/SHARED_CONTEXT.md"],
+    "timeout": 420,
+    "prompt": "IMPORTANT: Do NOT call any tools. All verified definitions and empirical data are in the attached SHARED_CONTEXT.md.\n\nYou are Tinsel Alpha (Phase 5, Erdős Problem 479, Research Group A — Obstruction & Alternative Formulation Attack).\nInvestigate H_seeded_noncoprime_adjoin(k) (an infinite divisibility chain n_0 | n_1 | n_2 | ... in A(k)).\nAddress concisely and rigorously:\n1. Prove exact obstructions to divisibility chains inside A(k) on k = -2^(2^a), k = 2^(2^a), k = -1, and general k ∈ K_remaining when step multipliers Q are restricted (prime-power, fixed support, bounded ord_k).\n2. Compare H_seeded_noncoprime_adjoin vs A(k).Infinite (could A(k) be infinite as an antichain or bounded-chain-height set?).\n3. Formulate the sharpest viable replacement for H_seeded_noncoprime_adjoin (finite-seed-set / transfer-chain / bounded-step extension) and test it for counterexamples.\n4. Give complete proofs/obstructions and Lean 4 signature proposals. Tag every claim [PROVED], [CONJECTURED], [REFUTED], or [OPEN]."
+  },
+  {
+    "task_id": "W1_Tinsel_GroupD",
+    "model": "opencode/tinsel-alpha-free",
+    "out_path": "erdos-479-research/agent_outputs/phase5/W1_Tinsel_GroupD.md",
+    "files": ["erdos-479-research/agent_outputs/phase5/SHARED_CONTEXT.md"],
+    "timeout": 420,
+    "prompt": "IMPORTANT: Do NOT call any tools. All verified definitions and empirical data are in the attached SHARED_CONTEXT.md.\n\nYou are Tinsel Alpha (Phase 5, Erdős Problem 479, Research Group D — Boundary Counterexamples & New Obstructions).\n1. Construct explicit extremal examples/counterexamples showing where each Phase 4 finiteness theorem breaks down if weakened by 1 hypothesis (e.g. d >= 2 monomial bridge without omegaO <= R, or k = ±2^i boundaries).\n2. Prove genuinely stronger unconditional obstructions on A(k) for k ∈ K_remaining (e.g. polynomial/monomial/exponent-order bridges, unboundedness of lcm_{p|n} ord_p(2) / gcd, or contradictions among simultaneous necessary conditions).\n3. Produce a clean Theorem Map and Lean 4 statements. Tag every claim [PROVED], [CONJECTURED], [REFUTED], or [OPEN]."
+  },
+  {
+    "task_id": "W1_Tinsel_GroupG_Adversarial",
+    "model": "opencode/tinsel-alpha-free",
+    "out_path": "erdos-479-research/agent_outputs/phase5/W1_Tinsel_GroupG_Adversarial.md",
+    "files": ["erdos-479-research/agent_outputs/phase5/SHARED_CONTEXT.md"],
+    "timeout": 420,
+    "prompt": "IMPORTANT: Do NOT call any tools. All verified definitions and empirical data are in the attached SHARED_CONTEXT.md.\n\nYou are Tinsel Alpha (Phase 5, Erdős Problem 479, Research Group G — Adversarial Referee Audit of Phase 4).\nScrutinize every detail in SHARED_CONTEXT.md:\n1. Audit erdos_479_reduced_to_weakened and the exact logical relationships among H_seeded_noncoprime_adjoin, H_multi_pair, H_analytic_anchored, H_analytic, H_pair, and (solutionSet k).Infinite.\n2. Audit the Phase 4 multiplicity & obstruction claims (2/3 of Z, prime-power gap boundary, Capelli B'(k), bounded-index outside support, mixed LTE transfer) for any hidden assumptions, edge cases, or overstatements.\n3. Tag every claim [PROVED], [CONJECTURED], [REFUTED], or [OPEN]."
+  },
+  {
+    "task_id": "W1_SubQ_GroupA",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "erdos-479-research/agent_outputs/phase5/W1_SubQ_GroupA.md",
+    "timeout": 480,
+    "prompt": "Do NOT call tools. Erdős 479: A(k)={n>=1 : n | 2^n - k}, K_remaining = Z \\ ({0,-1,1} ∪ {±2^i : i>=1}). H_seeded_noncoprime_adjoin(k) means ∃ P ⊆ A(k), P.Nonempty ∧ ∀ n ∈ P, ∃ Q > 1, n*Q ∈ P. Known Lean theorems: adjoin_odd_prime_pow_boost_iff ((M*p^a)*p^e ∈ A(k) ↔ k^(p^e) ≡ k [MOD M] ∧ p^(a+e) ∣ k^(p-1)-1), adjoin_two_pow_boost_iff ((2^a*m)*2^e ∈ A(k) ↔ 2^(a+e) ∣ k ∧ k^(2^e) ≡ k [MOD m]), finite_mem_A_of_primeFactors_subset. Derive rigorously: (1) Can a finite set of seeds replace a single seed? (2) Sharp obstructions to bounded-support / prime-power / 2-adic divisibility chains inside A(k) on K_remaining and on -2^(2^a). (3) A new theorem or sharpest replacement for H_seeded_noncoprime_adjoin with full proof and Lean 4 signature. Keep response concise and rigorous, tagging claims [PROVED]/[REFUTED]/[OPEN]."
+  },
+  {
+    "task_id": "W1_SubQ_GroupD",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "erdos-479-research/agent_outputs/phase5/W1_SubQ_GroupD.md",
+    "timeout": 480,
+    "prompt": "Do NOT call tools. Erdős 479: A(k)={n>=1 : n | 2^n - k}, k ∈ K_remaining. Known Phase 4 obstructions: (a) finite_mem_A_of_bounded_index_outside_support (ord_p(2)/gcd(ord_p(2), Q-1) <= C), (b) finite_mem_A_of_linear_order_dvd_iff (ord_{oddPart n}(2) ∣ A*n + B), (c) finite_mem_A_of_orderOf_two_dvd_mul_pow_of_omegaO_le (omegaO n <= R ∧ ord_{oddPart n}(2) ∣ A * n^d), (d) finite_mem_A_lt_two_large_order_primes. Derive rigorously: (1) What happens if omegaO n <= R is removed from (c) for d >= 2? Give an explicit obstruction proof or counterexample outside A(k) vs inside A(k). (2) Combine multiple necessary conditions along an infinite T ⊆ A(k) to prove a new stronger lower bound on ord_{oddPart n}(2), lcm of orders, or prime support growth. (3) Provide Lean 4 theorem statements and proofs, tagging [PROVED]/[REFUTED]/[OPEN]."
+  },
+  {
+    "task_id": "W1_SubQ_GroupF",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "erdos-479-research/agent_outputs/phase5/W1_SubQ_GroupF.md",
+    "timeout": 480,
+    "prompt": "Do NOT call tools. Erdős 479: A(k)={n>=1 : n | 2^n - k}. Known: |A(k) ∩ {n>1}| >= 2 for even k ≠ 0 and k ≡ 5 (mod 6); even_or_odd_power_transfer_mem_A gives t ∈ A(c) → m*t ∈ A(c^m) when 2∣m→Even c and every odd p∣m satisfies p∣t ∨ (p-1∣m ∧ p∤c). Derive rigorously: (1) Prove |A(k) ∩ {n>1}| >= ω((2-k).natAbs) for k ≠ 1,2, and extend |A(k) ∩ {n>1}| >= 2 (or >= 3) to new subclasses of k ≡ 1,3 (mod 6) with |2-k|=p^m (p>=5). (2) Can you prove a genuinely new transfer theorem (e.g. non-power transfer k -> k', or relaxing p-1∣m)? (3) Give exact proofs, edge-case checks, and Lean 4 signatures, tagging [PROVED]/[REFUTED]/[OPEN]."
+  }
+]

@@ -1,0 +1,16 @@
+ladder validation passed (300 trials)
+primes ready in 0s
+12 cofactors prepared
+k=98 n=207 L=22 cof_bits=179 factors=['5', '547', '23', '12437', '3038145631', '28968335287404809', '6102301193748581293'] unresolved_bits=[] qualifying=[] [5s]
+k=36 n=697 L=40 cof_bits=695 factors=['17', '41', '69602376889'] unresolved_bits=[650] qualifying=[] [24s]
+k=43 n=935 L=8 cof_bits=931 factors=['11', '17'] unresolved_bits=[923] qualifying=[] [37s]
+k=94 n=930 L=2 cof_bits=921 factors=[] unresolved_bits=[921] qualifying=[] [39s]
+k=82 n=414 L=11 cof_bits=409 factors=['11', '23', '1279', '5467268583671'] unresolved_bits=[348] qualifying=[] [116s]
+k=15 n=481 L=36 cof_bits=428 factors=[] unresolved_bits=[428] qualifying=[] [146s]
+k=-62 n=462 L=5 cof_bits=457 factors=['7', '11'] unresolved_bits=[450] qualifying=[] [148s]
+k=23 n=555 L=12 cof_bits=546 factors=['1672575851', '87653459611'] unresolved_bits=[479] qualifying=[] [162s]
+k=-19 n=531 L=58 cof_bits=528 factors=['53', '59', '290107'] unresolved_bits=[499] qualifying=[] [174s]
+k=82 n=594 L=5 cof_bits=584 factors=[] unresolved_bits=[584] qualifying=[] [191s]
+k=44 n=3010 L=6 cof_bits=3008 factors=['7', '5', '43'] unresolved_bits=[2998] qualifying=[] [227s]
+k=34 n=9570 L=14 cof_bits=9528 factors=['64077552887'] unresolved_bits=[9492] qualifying=[] [717s]
+done 717s

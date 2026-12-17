@@ -1,0 +1,35 @@
+self-test ecm semiprime -> None
+9 cofactors prepared in 0s
+round 1: 180 curve tasks, elapsed 0s
+k=82 n=414: attempts=20 rem_bits=348 found=[] qualifying=[] done=False [964s]
+k=15 n=481: attempts=20 rem_bits=428 found=[] qualifying=[] done=False [964s]
+k=-62 n=462: attempts=20 rem_bits=450 found=[] qualifying=[] done=False [964s]
+k=23 n=555: attempts=20 rem_bits=479 found=[] qualifying=[] done=False [964s]
+k=-19 n=531: attempts=20 rem_bits=499 found=[] qualifying=[] done=False [964s]
+  QUALIFYING k=82 n=594 q=93635910705531011 m=55619730959085420534
+k=82 n=594: attempts=20 rem_bits=527 found=['93635910705531011'] qualifying=['93635910705531011'] done=False [964s]
+k=36 n=697: attempts=20 rem_bits=650 found=[] qualifying=[] done=False [964s]
+  QUALIFYING k=94 n=930 q=34796287823075485801 m=32360547675460201794930
+k=94 n=930: attempts=20 rem_bits=856 found=['34796287823075485801'] qualifying=['34796287823075485801'] done=False [964s]
+k=43 n=935: attempts=20 rem_bits=871 found=['6312529870044523', '6312529870044523'] qualifying=[] done=False [964s]
+round 2: 180 curve tasks, elapsed 964s
+k=82 n=414: attempts=40 rem_bits=348 found=[] qualifying=[] done=False [1891s]
+k=15 n=481: attempts=40 rem_bits=334 found=['153887110783513546507352'] qualifying=[] done=False [1891s]
+k=-62 n=462: attempts=40 rem_bits=450 found=[] qualifying=[] done=False [1891s]
+k=23 n=555: attempts=40 rem_bits=479 found=[] qualifying=[] done=False [1891s]
+k=-19 n=531: attempts=40 rem_bits=499 found=[] qualifying=[] done=False [1891s]
+k=82 n=594: attempts=40 rem_bits=527 found=['93635910705531011'] qualifying=['93635910705531011'] done=False [1891s]
+k=36 n=697: attempts=40 rem_bits=650 found=[] qualifying=[] done=False [1891s]
+k=94 n=930: attempts=40 rem_bits=856 found=['34796287823075485801'] qualifying=['34796287823075485801'] done=False [1891s]
+k=43 n=935: attempts=40 rem_bits=871 found=['6312529870044523', '6312529870044523'] qualifying=[] done=False [1891s]
+--- summary ---
+k=82 n=414 attempts=40 rem_bits=348 found_count=0 qualifying=[]
+k=15 n=481 attempts=40 rem_bits=334 found_count=1 qualifying=[]
+k=-62 n=462 attempts=40 rem_bits=450 found_count=0 qualifying=[]
+k=23 n=555 attempts=40 rem_bits=479 found_count=0 qualifying=[]
+k=-19 n=531 attempts=40 rem_bits=499 found_count=0 qualifying=[]
+k=82 n=594 attempts=40 rem_bits=527 found_count=1 qualifying=[93635910705531011]
+k=36 n=697 attempts=40 rem_bits=650 found_count=0 qualifying=[]
+k=94 n=930 attempts=40 rem_bits=856 found_count=1 qualifying=[34796287823075485801]
+k=43 n=935 attempts=40 rem_bits=871 found_count=2 qualifying=[]
+done 1891s

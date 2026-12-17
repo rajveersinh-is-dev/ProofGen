@@ -1,0 +1,37 @@
+Phase 69 -- arithmetic sanity checks (odd-product assembly)
+[EVIDENCE within stated bounds only; never proof]
+Bound: squarefree m,n with 1 <= m,n <= 500 (1 included)
+Method: pure Python trial-division primeFactors/vp/oddPart;
+        math.gcd, math.lcm, functools.reduce.
+Squarefree values in [1,500]: 306
+Ordered pairs (m,n) tested: 93636
+
+Sanity table (m, n, l, g, odd product, oddPart(l)*oddPart(g), gcd{e_i}):
+  m=6, n=15: l=30, g=3, oddProduct=45, oddPart(l)*oddPart(g)=45, S=[2, 3, 5], e={2: 15, 3: 20, 5: 12}, gcd(e)=1
+  m=2, n=2: l=2, g=2, oddProduct=1, oddPart(l)*oddPart(g)=1, S=[2], e={2: 1}, gcd(e)=1
+  m=6, n=10: l=30, g=2, oddProduct=15, oddPart(l)*oddPart(g)=15, S=[2, 3, 5], e={2: 15, 3: 20, 5: 12}, gcd(e)=1
+
+Check 1 (product identity):
+  tested pairs: 93636
+  max |lhs-rhs| discrepancy: 0
+  failures: 0
+  result: PASS
+
+Check 2 (Bezout gcd == 1):
+  tested pairs: 93636
+  l not squarefree: 0
+  s2 = v2(2l) distribution over pairs: {1: 41616, 2: 52020}
+  s2 in {1,2} for all pairs: True
+  gcd failures: 0
+  result: PASS
+
+Check 3 (prime-power exponents, odd q | 2l):
+  assertions checked (per pair, per odd q): 281958
+  failures: 0
+  result: PASS
+
+[VERIFIED within bound m,n <= 500 squarefree]
+All three checks passed on every tested pair; max Check-1 discrepancy = 0, no counterexamples.
+
+Scope note: finite census only. Passing says nothing about
+m,n beyond 500, non-squarefree m,n, or any general theorem.

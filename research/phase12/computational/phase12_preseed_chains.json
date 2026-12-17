@@ -1,0 +1,3208 @@
+{
+  "description": "Phase 12 preseed-chain search for A(k) = {n : n | 2^n - k}",
+  "criterion": "preseed_adjoin_prime_iff (Phase10StructuralAndObstructions.lean)",
+  "parameters": {
+    "k_list": [
+      -30,
+      -6,
+      10,
+      18,
+      36,
+      50,
+      -26,
+      3,
+      5,
+      7,
+      9,
+      11,
+      21,
+      25,
+      49,
+      -3,
+      -7,
+      -11
+    ],
+    "seed_max": 30,
+    "depth": 6,
+    "node_budget_per_k": 20000,
+    "M_max": 600,
+    "trial_limit": 10000000,
+    "pollard_brent_iterations": 2000000,
+    "miller_rabin_bases": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37
+    ],
+    "primes_up_to_trial_limit": 664579
+  },
+  "elapsed_seconds": 16.327,
+  "per_k": [
+    {
+      "k": -30,
+      "seeds_used": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "nodes": 31,
+      "node_budget_hit": false,
+      "num_valid_extensions": 1,
+      "chains_by_length": {
+        "1": 1
+      },
+      "incomplete_factorisations": 0,
+      "primality_decisions_above_proven_MR_bound": 0,
+      "per_seed": {
+        "1": {
+          "length": 0,
+          "primes": [],
+          "final_M": 1,
+          "validated": true
+        },
+        "2": {
+          "length": 1,
+          "primes": [
+            17
+          ],
+          "final_M": 34,
+          "validated": true
+        },
+        "3": {
+          "length": 0,
+          "primes": [],
+          "final_M": 3,
+          "validated": false
+        },
+        "4": {
+          "length": 0,
+          "primes": [],
+          "final_M": 4,
+          "validated": false
+        },
+        "5": {
+          "length": 0,
+          "primes": [],
+          "final_M": 5,
+          "validated": false
+        },
+        "6": {
+          "length": 0,
+          "primes": [],
+          "final_M": 6,
+          "validated": false
+        },
+        "7": {
+          "length": 0,
+          "primes": [],
+          "final_M": 7,
+          "validated": false
+        },
+        "8": {
+          "length": 0,
+          "primes": [],
+          "final_M": 8,
+          "validated": false
+        },
+        "9": {
+          "length": 0,
+          "primes": [],
+          "final_M": 9,
+          "validated": false
+        },
+        "10": {
+          "length": 0,
+          "primes": [],
+          "final_M": 10,
+          "validated": false
+        },
+        "11": {
+          "length": 0,
+          "primes": [],
+          "final_M": 11,
+          "validated": false
+        },
+        "12": {
+          "length": 0,
+          "primes": [],
+          "final_M": 12,
+          "validated": false
+        },
+        "13": {
+          "length": 0,
+          "primes": [],
+          "final_M": 13,
+          "validated": false
+        },
+        "14": {
+          "length": 0,
+          "primes": [],
+          "final_M": 14,
+          "validated": false
+        },
+        "15": {
+          "length": 0,
+          "primes": [],
+          "final_M": 15,
+          "validated": false
+        },
+        "16": {
+          "length": 0,
+          "primes": [],
+          "final_M": 16,
+          "validated": false
+        },
+        "17": {
+          "length": 0,
+          "primes": [],
+          "final_M": 17,
+          "validated": false
+        },
+        "18": {
+          "length": 0,
+          "primes": [],
+          "final_M": 18,
+          "validated": false
+        },
+        "19": {
+          "length": 0,
+          "primes": [],
+          "final_M": 19,
+          "validated": false
+        },
+        "20": {
+          "length": 0,
+          "primes": [],
+          "final_M": 20,
+          "validated": false
+        },
+        "21": {
+          "length": 0,
+          "primes": [],
+          "final_M": 21,
+          "validated": false
+        },
+        "22": {
+          "length": 0,
+          "primes": [],
+          "final_M": 22,
+          "validated": false
+        },
+        "23": {
+          "length": 0,
+          "primes": [],
+          "final_M": 23,
+          "validated": false
+        },
+        "24": {
+          "length": 0,
+          "primes": [],
+          "final_M": 24,
+          "validated": false
+        },
+        "25": {
+          "length": 0,
+          "primes": [],
+          "final_M": 25,
+          "validated": false
+        },
+        "26": {
+          "length": 0,
+          "primes": [],
+          "final_M": 26,
+          "validated": false
+        },
+        "27": {
+          "length": 0,
+          "primes": [],
+          "final_M": 27,
+          "validated": false
+        },
+        "28": {
+          "length": 0,
+          "primes": [],
+          "final_M": 28,
+          "validated": false
+        },
+        "29": {
+          "length": 0,
+          "primes": [],
+          "final_M": 29,
+          "validated": false
+        },
+        "30": {
+          "length": 0,
+          "primes": [],
+          "final_M": 30,
+          "validated": false
+        }
+      },
+      "longest": {
+        "length": 1,
+        "seed": 2,
+        "primes": [
+          17
+        ],
+        "final_M": 34,
+        "validated": true,
+        "last_prime_repeatable": false,
+        "repeated_prime_in_chain": false
+      }
+    },
+    {
+      "k": -6,
+      "seeds_used": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "nodes": 31,
+      "node_budget_hit": false,
+      "num_valid_extensions": 1,
+      "chains_by_length": {
+        "1": 1
+      },
+      "incomplete_factorisations": 0,
+      "primality_decisions_above_proven_MR_bound": 0,
+      "per_seed": {
+        "1": {
+          "length": 0,
+          "primes": [],
+          "final_M": 1,
+          "validated": true
+        },
+        "2": {
+          "length": 1,
+          "primes": [
+            5
+          ],
+          "final_M": 10,
+          "validated": true
+        },
+        "3": {
+          "length": 0,
+          "primes": [],
+          "final_M": 3,
+          "validated": false
+        },
+        "4": {
+          "length": 0,
+          "primes": [],
+          "final_M": 4,
+          "validated": false
+        },
+        "5": {
+          "length": 0,
+          "primes": [],
+          "final_M": 5,
+          "validated": false
+        },
+        "6": {
+          "length": 0,
+          "primes": [],
+          "final_M": 6,
+          "validated": false
+        },
+        "7": {
+          "length": 0,
+          "primes": [],
+          "final_M": 7,
+          "validated": false
+        },
+        "8": {
+          "length": 0,
+          "primes": [],
+          "final_M": 8,
+          "validated": false
+        },
+        "9": {
+          "length": 0,
+          "primes": [],
+          "final_M": 9,
+          "validated": false
+        },
+        "10": {
+          "length": 0,
+          "primes": [],
+          "final_M": 10,
+          "validated": true
+        },
+        "11": {
+          "length": 0,
+          "primes": [],
+          "final_M": 11,
+          "validated": false
+        },
+        "12": {
+          "length": 0,
+          "primes": [],
+          "final_M": 12,
+          "validated": false
+        },
+        "13": {
+          "length": 0,
+          "primes": [],
+          "final_M": 13,
+          "validated": false
+        },
+        "14": {
+          "length": 0,
+          "primes": [],
+          "final_M": 14,
+          "validated": false
+        },
+        "15": {
+          "length": 0,
+          "primes": [],
+          "final_M": 15,
+          "validated": false
+        },
+        "16": {
+          "length": 0,
+          "primes": [],
+          "final_M": 16,
+          "validated": false
+        },
+        "17": {
+          "length": 0,
+          "primes": [],
+          "final_M": 17,
+          "validated": false
+        },
+        "18": {
+          "length": 0,
+          "primes": [],
+          "final_M": 18,
+          "validated": false
+        },
+        "19": {
+          "length": 0,
+          "primes": [],
+          "final_M": 19,
+          "validated": false
+        },
+        "20": {
+          "length": 0,
+          "primes": [],
+          "final_M": 20,
+          "validated": false
+        },
+        "21": {
+          "length": 0,
+          "primes": [],
+          "final_M": 21,
+          "validated": false
+        },
+        "22": {
+          "length": 0,
+          "primes": [],
+          "final_M": 22,
+          "validated": false
+        },
+        "23": {
+          "length": 0,
+          "primes": [],
+          "final_M": 23,
+          "validated": false
+        },
+        "24": {
+          "length": 0,
+          "primes": [],
+          "final_M": 24,
+          "validated": false
+        },
+        "25": {
+          "length": 0,
+          "primes": [],
+          "final_M": 25,
+          "validated": false
+        },
+        "26": {
+          "length": 0,
+          "primes": [],
+          "final_M": 26,
+          "validated": false
+        },
+        "27": {
+          "length": 0,
+          "primes": [],
+          "final_M": 27,
+          "validated": false
+        },
+        "28": {
+          "length": 0,
+          "primes": [],
+          "final_M": 28,
+          "validated": false
+        },
+        "29": {
+          "length": 0,
+          "primes": [],
+          "final_M": 29,
+          "validated": false
+        },
+        "30": {
+          "length": 0,
+          "primes": [],
+          "final_M": 30,
+          "validated": false
+        }
+      },
+      "longest": {
+        "length": 1,
+        "seed": 2,
+        "primes": [
+          5
+        ],
+        "final_M": 10,
+        "validated": true,
+        "last_prime_repeatable": false,
+        "repeated_prime_in_chain": false
+      }
+    },
+    {
+      "k": 10,
+      "seeds_used": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "nodes": 31,
+      "node_budget_hit": false,
+      "num_valid_extensions": 1,
+      "chains_by_length": {
+        "1": 1
+      },
+      "incomplete_factorisations": 0,
+      "primality_decisions_above_proven_MR_bound": 0,
+      "per_seed": {
+        "1": {
+          "length": 0,
+          "primes": [],
+          "final_M": 1,
+          "validated": true
+        },
+        "2": {
+          "length": 1,
+          "primes": [
+            3
+          ],
+          "final_M": 6,
+          "validated": true
+        },
+        "3": {
+          "length": 0,
+          "primes": [],
+          "final_M": 3,
+          "validated": false
+        },
+        "4": {
+          "length": 0,
+          "primes": [],
+          "final_M": 4,
+          "validated": false
+        },
+        "5": {
+          "length": 0,
+          "primes": [],
+          "final_M": 5,
+          "validated": false
+        },
+        "6": {
+          "length": 0,
+          "primes": [],
+          "final_M": 6,
+          "validated": true
+        },
+        "7": {
+          "length": 0,
+          "primes": [],
+          "final_M": 7,
+          "validated": false
+        },
+        "8": {
+          "length": 0,
+          "primes": [],
+          "final_M": 8,
+          "validated": false
+        },
+        "9": {
+          "length": 0,
+          "primes": [],
+          "final_M": 9,
+          "validated": false
+        },
+        "10": {
+          "length": 0,
+          "primes": [],
+          "final_M": 10,
+          "validated": false
+        },
+        "11": {
+          "length": 0,
+          "primes": [],
+          "final_M": 11,
+          "validated": false
+        },
+        "12": {
+          "length": 0,
+          "primes": [],
+          "final_M": 12,
+          "validated": false
+        },
+        "13": {
+          "length": 0,
+          "primes": [],
+          "final_M": 13,
+          "validated": false
+        },
+        "14": {
+          "length": 0,
+          "primes": [],
+          "final_M": 14,
+          "validated": false
+        },
+        "15": {
+          "length": 0,
+          "primes": [],
+          "final_M": 15,
+          "validated": false
+        },
+        "16": {
+          "length": 0,
+          "primes": [],
+          "final_M": 16,
+          "validated": false
+        },
+        "17": {
+          "length": 0,
+          "primes": [],
+          "final_M": 17,
+          "validated": false
+        },
+        "18": {
+          "length": 0,
+          "primes": [],
+          "final_M": 18,
+          "validated": true
+        },
+        "19": {
+          "length": 0,
+          "primes": [],
+          "final_M": 19,
+          "validated": false
+        },
+        "20": {
+          "length": 0,
+          "primes": [],
+          "final_M": 20,
+          "validated": false
+        },
+        "21": {
+          "length": 0,
+          "primes": [],
+          "final_M": 21,
+          "validated": false
+        },
+        "22": {
+          "length": 0,
+          "primes": [],
+          "final_M": 22,
+          "validated": false
+        },
+        "23": {
+          "length": 0,
+          "primes": [],
+          "final_M": 23,
+          "validated": false
+        },
+        "24": {
+          "length": 0,
+          "primes": [],
+          "final_M": 24,
+          "validated": false
+        },
+        "25": {
+          "length": 0,
+          "primes": [],
+          "final_M": 25,
+          "validated": false
+        },
+        "26": {
+          "length": 0,
+          "primes": [],
+          "final_M": 26,
+          "validated": false
+        },
+        "27": {
+          "length": 0,
+          "primes": [],
+          "final_M": 27,
+          "validated": false
+        },
+        "28": {
+          "length": 0,
+          "primes": [],
+          "final_M": 28,
+          "validated": false
+        },
+        "29": {
+          "length": 0,
+          "primes": [],
+          "final_M": 29,
+          "validated": false
+        },
+        "30": {
+          "length": 0,
+          "primes": [],
+          "final_M": 30,
+          "validated": false
+        }
+      },
+      "longest": {
+        "length": 1,
+        "seed": 2,
+        "primes": [
+          3
+        ],
+        "final_M": 6,
+        "validated": true,
+        "last_prime_repeatable": false,
+        "repeated_prime_in_chain": false
+      }
+    },
+    {
+      "k": 18,
+      "seeds_used": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "nodes": 35,
+      "node_budget_hit": false,
+      "num_valid_extensions": 5,
+      "chains_by_length": {
+        "1": 5
+      },
+      "incomplete_factorisations": 0,
+      "primality_decisions_above_proven_MR_bound": 0,
+      "per_seed": {
+        "1": {
+          "length": 0,
+          "primes": [],
+          "final_M": 1,
+          "validated": true
+        },
+        "2": {
+          "length": 1,
+          "primes": [
+            7
+          ],
+          "final_M": 14,
+          "validated": true
+        },
+        "3": {
+          "length": 0,
+          "primes": [],
+          "final_M": 3,
+          "validated": false
+        },
+        "4": {
+          "length": 0,
+          "primes": [],
+          "final_M": 4,
+          "validated": false
+        },
+        "5": {
+          "length": 1,
+          "primes": [
+            7
+          ],
+          "final_M": 35,
+          "validated": true
+        },
+        "6": {
+          "length": 0,
+          "primes": [],
+          "final_M": 6,
+          "validated": false
+        },
+        "7": {
+          "length": 1,
+          "primes": [
+            5
+          ],
+          "final_M": 35,
+          "validated": true
+        },
+        "8": {
+          "length": 0,
+          "primes": [],
+          "final_M": 8,
+          "validated": false
+        },
+        "9": {
+          "length": 0,
+          "primes": [],
+          "final_M": 9,
+          "validated": false
+        },
+        "10": {
+          "length": 0,
+          "primes": [],
+          "final_M": 10,
+          "validated": false
+        },
+        "11": {
+          "length": 1,
+          "primes": [
+            7
+          ],
+          "final_M": 77,
+          "validated": true
+        },
+        "12": {
+          "length": 0,
+          "primes": [],
+          "final_M": 12,
+          "validated": false
+        },
+        "13": {
+          "length": 0,
+          "primes": [],
+          "final_M": 13,
+          "validated": false
+        },
+        "14": {
+          "length": 0,
+          "primes": [],
+          "final_M": 14,
+          "validated": true
+        },
+        "15": {
+          "length": 0,
+          "primes": [],
+          "final_M": 15,
+          "validated": false
+        },
+        "16": {
+          "length": 0,
+          "primes": [],
+          "final_M": 16,
+          "validated": false
+        },
+        "17": {
+          "length": 0,
+          "primes": [],
+          "final_M": 17,
+          "validated": false
+        },
+        "18": {
+          "length": 0,
+          "primes": [],
+          "final_M": 18,
+          "validated": false
+        },
+        "19": {
+          "length": 0,
+          "primes": [],
+          "final_M": 19,
+          "validated": false
+        },
+        "20": {
+          "length": 0,
+          "primes": [],
+          "final_M": 20,
+          "validated": false
+        },
+        "21": {
+          "length": 0,
+          "primes": [],
+          "final_M": 21,
+          "validated": false
+        },
+        "22": {
+          "length": 0,
+          "primes": [],
+          "final_M": 22,
+          "validated": false
+        },
+        "23": {
+          "length": 0,
+          "primes": [],
+          "final_M": 23,
+          "validated": false
+        },
+        "24": {
+          "length": 0,
+          "primes": [],
+          "final_M": 24,
+          "validated": false
+        },
+        "25": {
+          "length": 0,
+          "primes": [],
+          "final_M": 25,
+          "validated": false
+        },
+        "26": {
+          "length": 0,
+          "primes": [],
+          "final_M": 26,
+          "validated": false
+        },
+        "27": {
+          "length": 0,
+          "primes": [],
+          "final_M": 27,
+          "validated": false
+        },
+        "28": {
+          "length": 0,
+          "primes": [],
+          "final_M": 28,
+          "validated": false
+        },
+        "29": {
+          "length": 0,
+          "primes": [],
+          "final_M": 29,
+          "validated": false
+        },
+        "30": {
+          "length": 0,
+          "primes": [],
+          "final_M": 30,
+          "validated": false
+        }
+      },
+      "longest": {
+        "length": 1,
+        "seed": 2,
+        "primes": [
+          7
+        ],
+        "final_M": 14,
+        "validated": true,
+        "last_prime_repeatable": false,
+        "repeated_prime_in_chain": false
+      }
+    },
+    {
+      "k": 36,
+      "seeds_used": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "nodes": 32,
+      "node_budget_hit": false,
+      "num_valid_extensions": 2,
+      "chains_by_length": {
+        "1": 2
+      },
+      "incomplete_factorisations": 0,
+      "primality_decisions_above_proven_MR_bound": 0,
+      "per_seed": {
+        "1": {
+          "length": 1,
+          "primes": [
+            17
+          ],
+          "final_M": 17,
+          "validated": true
+        },
+        "2": {
+          "length": 0,
+          "primes": [],
+          "final_M": 2,
+          "validated": true
+        },
+        "3": {
+          "length": 0,
+          "primes": [],
+          "final_M": 3,
+          "validated": false
+        },
+        "4": {
+          "length": 1,
+          "primes": [
+            5
+          ],
+          "final_M": 20,
+          "validated": true
+        },
+        "5": {
+          "length": 0,
+          "primes": [],
+          "final_M": 5,
+          "validated": false
+        },
+        "6": {
+          "length": 0,
+          "primes": [],
+          "final_M": 6,
+          "validated": false
+        },
+        "7": {
+          "length": 0,
+          "primes": [],
+          "final_M": 7,
+          "validated": false
+        },
+        "8": {
+          "length": 0,
+          "primes": [],
+          "final_M": 8,
+          "validated": false
+        },
+        "9": {
+          "length": 0,
+          "primes": [],
+          "final_M": 9,
+          "validated": false
+        },
+        "10": {
+          "length": 0,
+          "primes": [],
+          "final_M": 10,
+          "validated": false
+        },
+        "11": {
+          "length": 0,
+          "primes": [],
+          "final_M": 11,
+          "validated": false
+        },
+        "12": {
+          "length": 0,
+          "primes": [],
+          "final_M": 12,
+          "validated": false
+        },
+        "13": {
+          "length": 0,
+          "primes": [],
+          "final_M": 13,
+          "validated": false
+        },
+        "14": {
+          "length": 0,
+          "primes": [],
+          "final_M": 14,
+          "validated": false
+        },
+        "15": {
+          "length": 0,
+          "primes": [],
+          "final_M": 15,
+          "validated": false
+        },
+        "16": {
+          "length": 0,
+          "primes": [],
+          "final_M": 16,
+          "validated": false
+        },
+        "17": {
+          "length": 0,
+          "primes": [],
+          "final_M": 17,
+          "validated": true
+        },
+        "18": {
+          "length": 0,
+          "primes": [],
+          "final_M": 18,
+          "validated": false
+        },
+        "19": {
+          "length": 0,
+          "primes": [],
+          "final_M": 19,
+          "validated": false
+        },
+        "20": {
+          "length": 0,
+          "primes": [],
+          "final_M": 20,
+          "validated": true
+        },
+        "21": {
+          "length": 0,
+          "primes": [],
+          "final_M": 21,
+          "validated": false
+        },
+        "22": {
+          "length": 0,
+          "primes": [],
+          "final_M": 22,
+          "validated": false
+        },
+        "23": {
+          "length": 0,
+          "primes": [],
+          "final_M": 23,
+          "validated": false
+        },
+        "24": {
+          "length": 0,
+          "primes": [],
+          "final_M": 24,
+          "validated": false
+        },
+        "25": {
+          "length": 0,
+          "primes": [],
+          "final_M": 25,
+          "validated": false
+        },
+        "26": {
+          "length": 0,
+          "primes": [],
+          "final_M": 26,
+          "validated": false
+        },
+        "27": {
+          "length": 0,
+          "primes": [],
+          "final_M": 27,
+          "validated": false
+        },
+        "28": {
+          "length": 0,
+          "primes": [],
+          "final_M": 28,
+          "validated": false
+        },
+        "29": {
+          "length": 0,
+          "primes": [],
+          "final_M": 29,
+          "validated": false
+        },
+        "30": {
+          "length": 0,
+          "primes": [],
+          "final_M": 30,
+          "validated": false
+        }
+      },
+      "longest": {
+        "length": 1,
+        "seed": 1,
+        "primes": [
+          17
+        ],
+        "final_M": 17,
+        "validated": true,
+        "last_prime_repeatable": false,
+        "repeated_prime_in_chain": false
+      }
+    },
+    {
+      "k": 50,
+      "seeds_used": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "nodes": 35,
+      "node_budget_hit": false,
+      "num_valid_extensions": 5,
+      "chains_by_length": {
+        "1": 4,
+        "2": 1
+      },
+      "incomplete_factorisations": 0,
+      "primality_decisions_above_proven_MR_bound": 0,
+      "per_seed": {
+        "1": {
+          "length": 2,
+          "primes": [
+            3,
+            7
+          ],
+          "final_M": 21,
+          "validated": true
+        },
+        "2": {
+          "length": 1,
+          "primes": [
+            23
+          ],
+          "final_M": 46,
+          "validated": true
+        },
+        "3": {
+          "length": 1,
+          "primes": [
+            7
+          ],
+          "final_M": 21,
+          "validated": true
+        },
+        "4": {
+          "length": 0,
+          "primes": [],
+          "final_M": 4,
+          "validated": false
+        },
+        "5": {
+          "length": 0,
+          "primes": [],
+          "final_M": 5,
+          "validated": false
+        },
+        "6": {
+          "length": 0,
+          "primes": [],
+          "final_M": 6,
+          "validated": false
+        },
+        "7": {
+          "length": 1,
+          "primes": [
+            3
+          ],
+          "final_M": 21,
+          "validated": true
+        },
+        "8": {
+          "length": 0,
+          "primes": [],
+          "final_M": 8,
+          "validated": false
+        },
+        "9": {
+          "length": 0,
+          "primes": [],
+          "final_M": 9,
+          "validated": false
+        },
+        "10": {
+          "length": 0,
+          "primes": [],
+          "final_M": 10,
+          "validated": false
+        },
+        "11": {
+          "length": 0,
+          "primes": [],
+          "final_M": 11,
+          "validated": false
+        },
+        "12": {
+          "length": 0,
+          "primes": [],
+          "final_M": 12,
+          "validated": false
+        },
+        "13": {
+          "length": 0,
+          "primes": [],
+          "final_M": 13,
+          "validated": false
+        },
+        "14": {
+          "length": 0,
+          "primes": [],
+          "final_M": 14,
+          "validated": false
+        },
+        "15": {
+          "length": 0,
+          "primes": [],
+          "final_M": 15,
+          "validated": false
+        },
+        "16": {
+          "length": 0,
+          "primes": [],
+          "final_M": 16,
+          "validated": false
+        },
+        "17": {
+          "length": 0,
+          "primes": [],
+          "final_M": 17,
+          "validated": false
+        },
+        "18": {
+          "length": 0,
+          "primes": [],
+          "final_M": 18,
+          "validated": false
+        },
+        "19": {
+          "length": 0,
+          "primes": [],
+          "final_M": 19,
+          "validated": false
+        },
+        "20": {
+          "length": 0,
+          "primes": [],
+          "final_M": 20,
+          "validated": false
+        },
+        "21": {
+          "length": 0,
+          "primes": [],
+          "final_M": 21,
+          "validated": true
+        },
+        "22": {
+          "length": 0,
+          "primes": [],
+          "final_M": 22,
+          "validated": false
+        },
+        "23": {
+          "length": 0,
+          "primes": [],
+          "final_M": 23,
+          "validated": false
+        },
+        "24": {
+          "length": 0,
+          "primes": [],
+          "final_M": 24,
+          "validated": false
+        },
+        "25": {
+          "length": 0,
+          "primes": [],
+          "final_M": 25,
+          "validated": false
+        },
+        "26": {
+          "length": 0,
+          "primes": [],
+          "final_M": 26,
+          "validated": false
+        },
+        "27": {
+          "length": 0,
+          "primes": [],
+          "final_M": 27,
+          "validated": false
+        },
+        "28": {
+          "length": 0,
+          "primes": [],
+          "final_M": 28,
+          "validated": false
+        },
+        "29": {
+          "length": 0,
+          "primes": [],
+          "final_M": 29,
+          "validated": false
+        },
+        "30": {
+          "length": 0,
+          "primes": [],
+          "final_M": 30,
+          "validated": false
+        }
+      },
+      "longest": {
+        "length": 2,
+        "seed": 1,
+        "primes": [
+          3,
+          7
+        ],
+        "final_M": 21,
+        "validated": true,
+        "last_prime_repeatable": false,
+        "repeated_prime_in_chain": false
+      }
+    },
+    {
+      "k": -26,
+      "seeds_used": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "nodes": 43,
+      "node_budget_hit": false,
+      "num_valid_extensions": 13,
+      "chains_by_length": {
+        "1": 10,
+        "2": 3
+      },
+      "incomplete_factorisations": 1,
+      "primality_decisions_above_proven_MR_bound": 0,
+      "per_seed": {
+        "1": {
+          "length": 1,
+          "primes": [
+            7
+          ],
+          "final_M": 7,
+          "validated": true
+        },
+        "2": {
+          "length": 2,
+          "primes": [
+            3,
+            5
+          ],
+          "final_M": 30,
+          "validated": true
+        },
+        "3": {
+          "length": 0,
+          "primes": [],
+          "final_M": 3,
+          "validated": false
+        },
+        "4": {
+          "length": 0,
+          "primes": [],
+          "final_M": 4,
+          "validated": false
+        },
+        "5": {
+          "length": 0,
+          "primes": [],
+          "final_M": 5,
+          "validated": false
+        },
+        "6": {
+          "length": 1,
+          "primes": [
+            5
+          ],
+          "final_M": 30,
+          "validated": true
+        },
+        "7": {
+          "length": 0,
+          "primes": [],
+          "final_M": 7,
+          "validated": true
+        },
+        "8": {
+          "length": 0,
+          "primes": [],
+          "final_M": 8,
+          "validated": false
+        },
+        "9": {
+          "length": 0,
+          "primes": [],
+          "final_M": 9,
+          "validated": false
+        },
+        "10": {
+          "length": 1,
+          "primes": [
+            3
+          ],
+          "final_M": 30,
+          "validated": true
+        },
+        "11": {
+          "length": 1,
+          "primes": [
+            17
+          ],
+          "final_M": 187,
+          "validated": true
+        },
+        "12": {
+          "length": 0,
+          "primes": [],
+          "final_M": 12,
+          "validated": false
+        },
+        "13": {
+          "length": 0,
+          "primes": [],
+          "final_M": 13,
+          "validated": false
+        },
+        "14": {
+          "length": 1,
+          "primes": [
+            5
+          ],
+          "final_M": 70,
+          "validated": true
+        },
+        "15": {
+          "length": 0,
+          "primes": [],
+          "final_M": 15,
+          "validated": false
+        },
+        "16": {
+          "length": 0,
+          "primes": [],
+          "final_M": 16,
+          "validated": false
+        },
+        "17": {
+          "length": 1,
+          "primes": [
+            11
+          ],
+          "final_M": 187,
+          "validated": true
+        },
+        "18": {
+          "length": 1,
+          "primes": [
+            5
+          ],
+          "final_M": 90,
+          "validated": true
+        },
+        "19": {
+          "length": 0,
+          "primes": [],
+          "final_M": 19,
+          "validated": false
+        },
+        "20": {
+          "length": 0,
+          "primes": [],
+          "final_M": 20,
+          "validated": false
+        },
+        "21": {
+          "length": 0,
+          "primes": [],
+          "final_M": 21,
+          "validated": false
+        },
+        "22": {
+          "length": 0,
+          "primes": [],
+          "final_M": 22,
+          "validated": false
+        },
+        "23": {
+          "length": 0,
+          "primes": [],
+          "final_M": 23,
+          "validated": false
+        },
+        "24": {
+          "length": 0,
+          "primes": [],
+          "final_M": 24,
+          "validated": false
+        },
+        "25": {
+          "length": 0,
+          "primes": [],
+          "final_M": 25,
+          "validated": false
+        },
+        "26": {
+          "length": 0,
+          "primes": [],
+          "final_M": 26,
+          "validated": false
+        },
+        "27": {
+          "length": 0,
+          "primes": [],
+          "final_M": 27,
+          "validated": false
+        },
+        "28": {
+          "length": 0,
+          "primes": [],
+          "final_M": 28,
+          "validated": false
+        },
+        "29": {
+          "length": 0,
+          "primes": [],
+          "final_M": 29,
+          "validated": false
+        },
+        "30": {
+          "length": 0,
+          "primes": [],
+          "final_M": 30,
+          "validated": true
+        }
+      },
+      "longest": {
+        "length": 2,
+        "seed": 2,
+        "primes": [
+          3,
+          5
+        ],
+        "final_M": 30,
+        "validated": true,
+        "last_prime_repeatable": false,
+        "repeated_prime_in_chain": false
+      }
+    },
+    {
+      "k": 3,
+      "seeds_used": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29
+      ],
+      "nodes": 15,
+      "node_budget_hit": false,
+      "num_valid_extensions": 0,
+      "chains_by_length": {},
+      "incomplete_factorisations": 0,
+      "primality_decisions_above_proven_MR_bound": 0,
+      "per_seed": {
+        "1": {
+          "length": 0,
+          "primes": [],
+          "final_M": 1,
+          "validated": true
+        },
+        "3": {
+          "length": 0,
+          "primes": [],
+          "final_M": 3,
+          "validated": false
+        },
+        "5": {
+          "length": 0,
+          "primes": [],
+          "final_M": 5,
+          "validated": false
+        },
+        "7": {
+          "length": 0,
+          "primes": [],
+          "final_M": 7,
+          "validated": false
+        },
+        "9": {
+          "length": 0,
+          "primes": [],
+          "final_M": 9,
+          "validated": false
+        },
+        "11": {
+          "length": 0,
+          "primes": [],
+          "final_M": 11,
+          "validated": false
+        },
+        "13": {
+          "length": 0,
+          "primes": [],
+          "final_M": 13,
+          "validated": false
+        },
+        "15": {
+          "length": 0,
+          "primes": [],
+          "final_M": 15,
+          "validated": false
+        },
+        "17": {
+          "length": 0,
+          "primes": [],
+          "final_M": 17,
+          "validated": false
+        },
+        "19": {
+          "length": 0,
+          "primes": [],
+          "final_M": 19,
+          "validated": false
+        },
+        "21": {
+          "length": 0,
+          "primes": [],
+          "final_M": 21,
+          "validated": false
+        },
+        "23": {
+          "length": 0,
+          "primes": [],
+          "final_M": 23,
+          "validated": false
+        },
+        "25": {
+          "length": 0,
+          "primes": [],
+          "final_M": 25,
+          "validated": false
+        },
+        "27": {
+          "length": 0,
+          "primes": [],
+          "final_M": 27,
+          "validated": false
+        },
+        "29": {
+          "length": 0,
+          "primes": [],
+          "final_M": 29,
+          "validated": false
+        }
+      },
+      "longest": null
+    },
+    {
+      "k": 5,
+      "seeds_used": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29
+      ],
+      "nodes": 16,
+      "node_budget_hit": false,
+      "num_valid_extensions": 1,
+      "chains_by_length": {
+        "1": 1
+      },
+      "incomplete_factorisations": 0,
+      "primality_decisions_above_proven_MR_bound": 0,
+      "per_seed": {
+        "1": {
+          "length": 1,
+          "primes": [
+            3
+          ],
+          "final_M": 3,
+          "validated": true
+        },
+        "3": {
+          "length": 0,
+          "primes": [],
+          "final_M": 3,
+          "validated": true
+        },
+        "5": {
+          "length": 0,
+          "primes": [],
+          "final_M": 5,
+          "validated": false
+        },
+        "7": {
+          "length": 0,
+          "primes": [],
+          "final_M": 7,
+          "validated": false
+        },
+        "9": {
+          "length": 0,
+          "primes": [],
+          "final_M": 9,
+          "validated": false
+        },
+        "11": {
+          "length": 0,
+          "primes": [],
+          "final_M": 11,
+          "validated": false
+        },
+        "13": {
+          "length": 0,
+          "primes": [],
+          "final_M": 13,
+          "validated": false
+        },
+        "15": {
+          "length": 0,
+          "primes": [],
+          "final_M": 15,
+          "validated": false
+        },
+        "17": {
+          "length": 0,
+          "primes": [],
+          "final_M": 17,
+          "validated": false
+        },
+        "19": {
+          "length": 0,
+          "primes": [],
+          "final_M": 19,
+          "validated": false
+        },
+        "21": {
+          "length": 0,
+          "primes": [],
+          "final_M": 21,
+          "validated": false
+        },
+        "23": {
+          "length": 0,
+          "primes": [],
+          "final_M": 23,
+          "validated": false
+        },
+        "25": {
+          "length": 0,
+          "primes": [],
+          "final_M": 25,
+          "validated": false
+        },
+        "27": {
+          "length": 0,
+          "primes": [],
+          "final_M": 27,
+          "validated": false
+        },
+        "29": {
+          "length": 0,
+          "primes": [],
+          "final_M": 29,
+          "validated": false
+        }
+      },
+      "longest": {
+        "length": 1,
+        "seed": 1,
+        "primes": [
+          3
+        ],
+        "final_M": 3,
+        "validated": true,
+        "last_prime_repeatable": false,
+        "repeated_prime_in_chain": false
+      }
+    },
+    {
+      "k": 7,
+      "seeds_used": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29
+      ],
+      "nodes": 16,
+      "node_budget_hit": false,
+      "num_valid_extensions": 1,
+      "chains_by_length": {
+        "1": 1
+      },
+      "incomplete_factorisations": 0,
+      "primality_decisions_above_proven_MR_bound": 0,
+      "per_seed": {
+        "1": {
+          "length": 1,
+          "primes": [
+            5
+          ],
+          "final_M": 5,
+          "validated": true
+        },
+        "3": {
+          "length": 0,
+          "primes": [],
+          "final_M": 3,
+          "validated": false
+        },
+        "5": {
+          "length": 0,
+          "primes": [],
+          "final_M": 5,
+          "validated": true
+        },
+        "7": {
+          "length": 0,
+          "primes": [],
+          "final_M": 7,
+          "validated": false
+        },
+        "9": {
+          "length": 0,
+          "primes": [],
+          "final_M": 9,
+          "validated": false
+        },
+        "11": {
+          "length": 0,
+          "primes": [],
+          "final_M": 11,
+          "validated": false
+        },
+        "13": {
+          "length": 0,
+          "primes": [],
+          "final_M": 13,
+          "validated": false
+        },
+        "15": {
+          "length": 0,
+          "primes": [],
+          "final_M": 15,
+          "validated": false
+        },
+        "17": {
+          "length": 0,
+          "primes": [],
+          "final_M": 17,
+          "validated": false
+        },
+        "19": {
+          "length": 0,
+          "primes": [],
+          "final_M": 19,
+          "validated": false
+        },
+        "21": {
+          "length": 0,
+          "primes": [],
+          "final_M": 21,
+          "validated": false
+        },
+        "23": {
+          "length": 0,
+          "primes": [],
+          "final_M": 23,
+          "validated": false
+        },
+        "25": {
+          "length": 0,
+          "primes": [],
+          "final_M": 25,
+          "validated": true
+        },
+        "27": {
+          "length": 0,
+          "primes": [],
+          "final_M": 27,
+          "validated": false
+        },
+        "29": {
+          "length": 0,
+          "primes": [],
+          "final_M": 29,
+          "validated": false
+        }
+      },
+      "longest": {
+        "length": 1,
+        "seed": 1,
+        "primes": [
+          5
+        ],
+        "final_M": 5,
+        "validated": true,
+        "last_prime_repeatable": false,
+        "repeated_prime_in_chain": false
+      }
+    },
+    {
+      "k": 9,
+      "seeds_used": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29
+      ],
+      "nodes": 16,
+      "node_budget_hit": false,
+      "num_valid_extensions": 1,
+      "chains_by_length": {
+        "1": 1
+      },
+      "incomplete_factorisations": 0,
+      "primality_decisions_above_proven_MR_bound": 0,
+      "per_seed": {
+        "1": {
+          "length": 1,
+          "primes": [
+            7
+          ],
+          "final_M": 7,
+          "validated": true
+        },
+        "3": {
+          "length": 0,
+          "primes": [],
+          "final_M": 3,
+          "validated": false
+        },
+        "5": {
+          "length": 0,
+          "primes": [],
+          "final_M": 5,
+          "validated": false
+        },
+        "7": {
+          "length": 0,
+          "primes": [],
+          "final_M": 7,
+          "validated": true
+        },
+        "9": {
+          "length": 0,
+          "primes": [],
+          "final_M": 9,
+          "validated": false
+        },
+        "11": {
+          "length": 0,
+          "primes": [],
+          "final_M": 11,
+          "validated": false
+        },
+        "13": {
+          "length": 0,
+          "primes": [],
+          "final_M": 13,
+          "validated": false
+        },
+        "15": {
+          "length": 0,
+          "primes": [],
+          "final_M": 15,
+          "validated": false
+        },
+        "17": {
+          "length": 0,
+          "primes": [],
+          "final_M": 17,
+          "validated": false
+        },
+        "19": {
+          "length": 0,
+          "primes": [],
+          "final_M": 19,
+          "validated": false
+        },
+        "21": {
+          "length": 0,
+          "primes": [],
+          "final_M": 21,
+          "validated": false
+        },
+        "23": {
+          "length": 0,
+          "primes": [],
+          "final_M": 23,
+          "validated": false
+        },
+        "25": {
+          "length": 0,
+          "primes": [],
+          "final_M": 25,
+          "validated": false
+        },
+        "27": {
+          "length": 0,
+          "primes": [],
+          "final_M": 27,
+          "validated": false
+        },
+        "29": {
+          "length": 0,
+          "primes": [],
+          "final_M": 29,
+          "validated": false
+        }
+      },
+      "longest": {
+        "length": 1,
+        "seed": 1,
+        "primes": [
+          7
+        ],
+        "final_M": 7,
+        "validated": true,
+        "last_prime_repeatable": false,
+        "repeated_prime_in_chain": false
+      }
+    },
+    {
+      "k": 11,
+      "seeds_used": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29
+      ],
+      "nodes": 16,
+      "node_budget_hit": false,
+      "num_valid_extensions": 1,
+      "chains_by_length": {
+        "1": 1
+      },
+      "incomplete_factorisations": 0,
+      "primality_decisions_above_proven_MR_bound": 0,
+      "per_seed": {
+        "1": {
+          "length": 1,
+          "primes": [
+            3
+          ],
+          "final_M": 3,
+          "validated": true
+        },
+        "3": {
+          "length": 0,
+          "primes": [],
+          "final_M": 3,
+          "validated": true
+        },
+        "5": {
+          "length": 0,
+          "primes": [],
+          "final_M": 5,
+          "validated": false
+        },
+        "7": {
+          "length": 0,
+          "primes": [],
+          "final_M": 7,
+          "validated": false
+        },
+        "9": {
+          "length": 0,
+          "primes": [],
+          "final_M": 9,
+          "validated": false
+        },
+        "11": {
+          "length": 0,
+          "primes": [],
+          "final_M": 11,
+          "validated": false
+        },
+        "13": {
+          "length": 0,
+          "primes": [],
+          "final_M": 13,
+          "validated": false
+        },
+        "15": {
+          "length": 0,
+          "primes": [],
+          "final_M": 15,
+          "validated": false
+        },
+        "17": {
+          "length": 0,
+          "primes": [],
+          "final_M": 17,
+          "validated": false
+        },
+        "19": {
+          "length": 0,
+          "primes": [],
+          "final_M": 19,
+          "validated": false
+        },
+        "21": {
+          "length": 0,
+          "primes": [],
+          "final_M": 21,
+          "validated": false
+        },
+        "23": {
+          "length": 0,
+          "primes": [],
+          "final_M": 23,
+          "validated": false
+        },
+        "25": {
+          "length": 0,
+          "primes": [],
+          "final_M": 25,
+          "validated": false
+        },
+        "27": {
+          "length": 0,
+          "primes": [],
+          "final_M": 27,
+          "validated": false
+        },
+        "29": {
+          "length": 0,
+          "primes": [],
+          "final_M": 29,
+          "validated": false
+        }
+      },
+      "longest": {
+        "length": 1,
+        "seed": 1,
+        "primes": [
+          3
+        ],
+        "final_M": 3,
+        "validated": true,
+        "last_prime_repeatable": false,
+        "repeated_prime_in_chain": false
+      }
+    },
+    {
+      "k": 21,
+      "seeds_used": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29
+      ],
+      "nodes": 16,
+      "node_budget_hit": false,
+      "num_valid_extensions": 1,
+      "chains_by_length": {
+        "1": 1
+      },
+      "incomplete_factorisations": 0,
+      "primality_decisions_above_proven_MR_bound": 0,
+      "per_seed": {
+        "1": {
+          "length": 1,
+          "primes": [
+            19
+          ],
+          "final_M": 19,
+          "validated": true
+        },
+        "3": {
+          "length": 0,
+          "primes": [],
+          "final_M": 3,
+          "validated": false
+        },
+        "5": {
+          "length": 0,
+          "primes": [],
+          "final_M": 5,
+          "validated": false
+        },
+        "7": {
+          "length": 0,
+          "primes": [],
+          "final_M": 7,
+          "validated": false
+        },
+        "9": {
+          "length": 0,
+          "primes": [],
+          "final_M": 9,
+          "validated": false
+        },
+        "11": {
+          "length": 0,
+          "primes": [],
+          "final_M": 11,
+          "validated": false
+        },
+        "13": {
+          "length": 0,
+          "primes": [],
+          "final_M": 13,
+          "validated": false
+        },
+        "15": {
+          "length": 0,
+          "primes": [],
+          "final_M": 15,
+          "validated": false
+        },
+        "17": {
+          "length": 0,
+          "primes": [],
+          "final_M": 17,
+          "validated": false
+        },
+        "19": {
+          "length": 0,
+          "primes": [],
+          "final_M": 19,
+          "validated": true
+        },
+        "21": {
+          "length": 0,
+          "primes": [],
+          "final_M": 21,
+          "validated": false
+        },
+        "23": {
+          "length": 0,
+          "primes": [],
+          "final_M": 23,
+          "validated": false
+        },
+        "25": {
+          "length": 0,
+          "primes": [],
+          "final_M": 25,
+          "validated": false
+        },
+        "27": {
+          "length": 0,
+          "primes": [],
+          "final_M": 27,
+          "validated": false
+        },
+        "29": {
+          "length": 0,
+          "primes": [],
+          "final_M": 29,
+          "validated": false
+        }
+      },
+      "longest": {
+        "length": 1,
+        "seed": 1,
+        "primes": [
+          19
+        ],
+        "final_M": 19,
+        "validated": true,
+        "last_prime_repeatable": false,
+        "repeated_prime_in_chain": false
+      }
+    },
+    {
+      "k": 25,
+      "seeds_used": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29
+      ],
+      "nodes": 16,
+      "node_budget_hit": false,
+      "num_valid_extensions": 1,
+      "chains_by_length": {
+        "1": 1
+      },
+      "incomplete_factorisations": 0,
+      "primality_decisions_above_proven_MR_bound": 0,
+      "per_seed": {
+        "1": {
+          "length": 1,
+          "primes": [
+            23
+          ],
+          "final_M": 23,
+          "validated": true
+        },
+        "3": {
+          "length": 0,
+          "primes": [],
+          "final_M": 3,
+          "validated": false
+        },
+        "5": {
+          "length": 0,
+          "primes": [],
+          "final_M": 5,
+          "validated": false
+        },
+        "7": {
+          "length": 0,
+          "primes": [],
+          "final_M": 7,
+          "validated": false
+        },
+        "9": {
+          "length": 0,
+          "primes": [],
+          "final_M": 9,
+          "validated": false
+        },
+        "11": {
+          "length": 0,
+          "primes": [],
+          "final_M": 11,
+          "validated": false
+        },
+        "13": {
+          "length": 0,
+          "primes": [],
+          "final_M": 13,
+          "validated": false
+        },
+        "15": {
+          "length": 0,
+          "primes": [],
+          "final_M": 15,
+          "validated": false
+        },
+        "17": {
+          "length": 0,
+          "primes": [],
+          "final_M": 17,
+          "validated": false
+        },
+        "19": {
+          "length": 0,
+          "primes": [],
+          "final_M": 19,
+          "validated": false
+        },
+        "21": {
+          "length": 0,
+          "primes": [],
+          "final_M": 21,
+          "validated": false
+        },
+        "23": {
+          "length": 0,
+          "primes": [],
+          "final_M": 23,
+          "validated": true
+        },
+        "25": {
+          "length": 0,
+          "primes": [],
+          "final_M": 25,
+          "validated": false
+        },
+        "27": {
+          "length": 0,
+          "primes": [],
+          "final_M": 27,
+          "validated": false
+        },
+        "29": {
+          "length": 0,
+          "primes": [],
+          "final_M": 29,
+          "validated": false
+        }
+      },
+      "longest": {
+        "length": 1,
+        "seed": 1,
+        "primes": [
+          23
+        ],
+        "final_M": 23,
+        "validated": true,
+        "last_prime_repeatable": false,
+        "repeated_prime_in_chain": false
+      }
+    },
+    {
+      "k": 49,
+      "seeds_used": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29
+      ],
+      "nodes": 16,
+      "node_budget_hit": false,
+      "num_valid_extensions": 1,
+      "chains_by_length": {
+        "1": 1
+      },
+      "incomplete_factorisations": 0,
+      "primality_decisions_above_proven_MR_bound": 0,
+      "per_seed": {
+        "1": {
+          "length": 1,
+          "primes": [
+            47
+          ],
+          "final_M": 47,
+          "validated": true
+        },
+        "3": {
+          "length": 0,
+          "primes": [],
+          "final_M": 3,
+          "validated": false
+        },
+        "5": {
+          "length": 0,
+          "primes": [],
+          "final_M": 5,
+          "validated": false
+        },
+        "7": {
+          "length": 0,
+          "primes": [],
+          "final_M": 7,
+          "validated": false
+        },
+        "9": {
+          "length": 0,
+          "primes": [],
+          "final_M": 9,
+          "validated": false
+        },
+        "11": {
+          "length": 0,
+          "primes": [],
+          "final_M": 11,
+          "validated": false
+        },
+        "13": {
+          "length": 0,
+          "primes": [],
+          "final_M": 13,
+          "validated": false
+        },
+        "15": {
+          "length": 0,
+          "primes": [],
+          "final_M": 15,
+          "validated": false
+        },
+        "17": {
+          "length": 0,
+          "primes": [],
+          "final_M": 17,
+          "validated": false
+        },
+        "19": {
+          "length": 0,
+          "primes": [],
+          "final_M": 19,
+          "validated": false
+        },
+        "21": {
+          "length": 0,
+          "primes": [],
+          "final_M": 21,
+          "validated": false
+        },
+        "23": {
+          "length": 0,
+          "primes": [],
+          "final_M": 23,
+          "validated": false
+        },
+        "25": {
+          "length": 0,
+          "primes": [],
+          "final_M": 25,
+          "validated": false
+        },
+        "27": {
+          "length": 0,
+          "primes": [],
+          "final_M": 27,
+          "validated": false
+        },
+        "29": {
+          "length": 0,
+          "primes": [],
+          "final_M": 29,
+          "validated": false
+        }
+      },
+      "longest": {
+        "length": 1,
+        "seed": 1,
+        "primes": [
+          47
+        ],
+        "final_M": 47,
+        "validated": true,
+        "last_prime_repeatable": false,
+        "repeated_prime_in_chain": false
+      }
+    },
+    {
+      "k": -3,
+      "seeds_used": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29
+      ],
+      "nodes": 16,
+      "node_budget_hit": false,
+      "num_valid_extensions": 1,
+      "chains_by_length": {
+        "1": 1
+      },
+      "incomplete_factorisations": 0,
+      "primality_decisions_above_proven_MR_bound": 0,
+      "per_seed": {
+        "1": {
+          "length": 1,
+          "primes": [
+            5
+          ],
+          "final_M": 5,
+          "validated": true
+        },
+        "3": {
+          "length": 0,
+          "primes": [],
+          "final_M": 3,
+          "validated": false
+        },
+        "5": {
+          "length": 0,
+          "primes": [],
+          "final_M": 5,
+          "validated": true
+        },
+        "7": {
+          "length": 0,
+          "primes": [],
+          "final_M": 7,
+          "validated": false
+        },
+        "9": {
+          "length": 0,
+          "primes": [],
+          "final_M": 9,
+          "validated": false
+        },
+        "11": {
+          "length": 0,
+          "primes": [],
+          "final_M": 11,
+          "validated": false
+        },
+        "13": {
+          "length": 0,
+          "primes": [],
+          "final_M": 13,
+          "validated": false
+        },
+        "15": {
+          "length": 0,
+          "primes": [],
+          "final_M": 15,
+          "validated": false
+        },
+        "17": {
+          "length": 0,
+          "primes": [],
+          "final_M": 17,
+          "validated": false
+        },
+        "19": {
+          "length": 0,
+          "primes": [],
+          "final_M": 19,
+          "validated": false
+        },
+        "21": {
+          "length": 0,
+          "primes": [],
+          "final_M": 21,
+          "validated": false
+        },
+        "23": {
+          "length": 0,
+          "primes": [],
+          "final_M": 23,
+          "validated": false
+        },
+        "25": {
+          "length": 0,
+          "primes": [],
+          "final_M": 25,
+          "validated": false
+        },
+        "27": {
+          "length": 0,
+          "primes": [],
+          "final_M": 27,
+          "validated": false
+        },
+        "29": {
+          "length": 0,
+          "primes": [],
+          "final_M": 29,
+          "validated": false
+        }
+      },
+      "longest": {
+        "length": 1,
+        "seed": 1,
+        "primes": [
+          5
+        ],
+        "final_M": 5,
+        "validated": true,
+        "last_prime_repeatable": false,
+        "repeated_prime_in_chain": false
+      }
+    },
+    {
+      "k": -7,
+      "seeds_used": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29
+      ],
+      "nodes": 20,
+      "node_budget_hit": false,
+      "num_valid_extensions": 5,
+      "chains_by_length": {
+        "1": 4,
+        "2": 1
+      },
+      "incomplete_factorisations": 0,
+      "primality_decisions_above_proven_MR_bound": 0,
+      "per_seed": {
+        "1": {
+          "length": 2,
+          "primes": [
+            3,
+            5
+          ],
+          "final_M": 15,
+          "validated": true
+        },
+        "3": {
+          "length": 1,
+          "primes": [
+            5
+          ],
+          "final_M": 15,
+          "validated": true
+        },
+        "5": {
+          "length": 1,
+          "primes": [
+            3
+          ],
+          "final_M": 15,
+          "validated": true
+        },
+        "7": {
+          "length": 0,
+          "primes": [],
+          "final_M": 7,
+          "validated": false
+        },
+        "9": {
+          "length": 0,
+          "primes": [],
+          "final_M": 9,
+          "validated": false
+        },
+        "11": {
+          "length": 0,
+          "primes": [],
+          "final_M": 11,
+          "validated": false
+        },
+        "13": {
+          "length": 0,
+          "primes": [],
+          "final_M": 13,
+          "validated": false
+        },
+        "15": {
+          "length": 0,
+          "primes": [],
+          "final_M": 15,
+          "validated": true
+        },
+        "17": {
+          "length": 0,
+          "primes": [],
+          "final_M": 17,
+          "validated": false
+        },
+        "19": {
+          "length": 0,
+          "primes": [],
+          "final_M": 19,
+          "validated": false
+        },
+        "21": {
+          "length": 0,
+          "primes": [],
+          "final_M": 21,
+          "validated": false
+        },
+        "23": {
+          "length": 0,
+          "primes": [],
+          "final_M": 23,
+          "validated": false
+        },
+        "25": {
+          "length": 1,
+          "primes": [
+            3
+          ],
+          "final_M": 75,
+          "validated": true
+        },
+        "27": {
+          "length": 0,
+          "primes": [],
+          "final_M": 27,
+          "validated": false
+        },
+        "29": {
+          "length": 0,
+          "primes": [],
+          "final_M": 29,
+          "validated": false
+        }
+      },
+      "longest": {
+        "length": 2,
+        "seed": 1,
+        "primes": [
+          3,
+          5
+        ],
+        "final_M": 15,
+        "validated": true,
+        "last_prime_repeatable": false,
+        "repeated_prime_in_chain": false
+      }
+    },
+    {
+      "k": -11,
+      "seeds_used": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29
+      ],
+      "nodes": 16,
+      "node_budget_hit": false,
+      "num_valid_extensions": 1,
+      "chains_by_length": {
+        "1": 1
+      },
+      "incomplete_factorisations": 0,
+      "primality_decisions_above_proven_MR_bound": 0,
+      "per_seed": {
+        "1": {
+          "length": 1,
+          "primes": [
+            13
+          ],
+          "final_M": 13,
+          "validated": true
+        },
+        "3": {
+          "length": 0,
+          "primes": [],
+          "final_M": 3,
+          "validated": false
+        },
+        "5": {
+          "length": 0,
+          "primes": [],
+          "final_M": 5,
+          "validated": false
+        },
+        "7": {
+          "length": 0,
+          "primes": [],
+          "final_M": 7,
+          "validated": false
+        },
+        "9": {
+          "length": 0,
+          "primes": [],
+          "final_M": 9,
+          "validated": false
+        },
+        "11": {
+          "length": 0,
+          "primes": [],
+          "final_M": 11,
+          "validated": false
+        },
+        "13": {
+          "length": 0,
+          "primes": [],
+          "final_M": 13,
+          "validated": true
+        },
+        "15": {
+          "length": 0,
+          "primes": [],
+          "final_M": 15,
+          "validated": false
+        },
+        "17": {
+          "length": 0,
+          "primes": [],
+          "final_M": 17,
+          "validated": false
+        },
+        "19": {
+          "length": 0,
+          "primes": [],
+          "final_M": 19,
+          "validated": false
+        },
+        "21": {
+          "length": 0,
+          "primes": [],
+          "final_M": 21,
+          "validated": false
+        },
+        "23": {
+          "length": 0,
+          "primes": [],
+          "final_M": 23,
+          "validated": false
+        },
+        "25": {
+          "length": 0,
+          "primes": [],
+          "final_M": 25,
+          "validated": false
+        },
+        "27": {
+          "length": 0,
+          "primes": [],
+          "final_M": 27,
+          "validated": false
+        },
+        "29": {
+          "length": 0,
+          "primes": [],
+          "final_M": 29,
+          "validated": false
+        }
+      },
+      "longest": {
+        "length": 1,
+        "seed": 1,
+        "primes": [
+          13
+        ],
+        "final_M": 13,
+        "validated": true,
+        "last_prime_repeatable": false,
+        "repeated_prime_in_chain": false
+      }
+    }
+  ]
+}

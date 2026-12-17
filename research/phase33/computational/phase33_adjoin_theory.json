@@ -1,0 +1,5945 @@
+{
+  "description": "Phase33 S2 adjoinability theory audit computations",
+  "parameters": {
+    "ks_primary": [
+      36,
+      6,
+      -3,
+      27,
+      -1,
+      -2,
+      2,
+      4,
+      8,
+      -8,
+      3,
+      10,
+      0,
+      1
+    ],
+    "N_ENUM": 100000,
+    "N_ADJOIN": 150,
+    "trial_big": 20000,
+    "rho_iters": 40000,
+    "mr_bases": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37
+    ],
+    "mr_proven_bound": 3317044064679887385961981
+  },
+  "membership_counts_le_ENUM": {
+    "36": 10,
+    "6": 3,
+    "-3": 5,
+    "27": 2,
+    "-1": 25,
+    "-2": 6,
+    "2": 9671,
+    "4": 5256,
+    "8": 3696,
+    "-8": 26,
+    "3": 1,
+    "10": 5,
+    "0": 17,
+    "1": 1
+  },
+  "D_statistics_solutions_le_5000": {
+    "36": {
+      "count_le_5000": 8,
+      "D_median": 4.5,
+      "D_max": 195,
+      "frac_D_le_10": 0.625,
+      "frac_D_le_100": 0.875
+    },
+    "6": {
+      "count_le_5000": 2,
+      "D_median": 1.0,
+      "D_max": 1,
+      "frac_D_le_10": 1.0,
+      "frac_D_le_100": 1.0
+    },
+    "-3": {
+      "count_le_5000": 4,
+      "D_median": 197.0,
+      "D_max": 1460,
+      "frac_D_le_10": 0.5,
+      "frac_D_le_100": 0.5
+    },
+    "27": {
+      "count_le_5000": 2,
+      "D_median": 2.5,
+      "D_max": 4,
+      "frac_D_le_10": 1.0,
+      "frac_D_le_100": 1.0
+    },
+    "-1": {
+      "count_le_5000": 13,
+      "D_median": 2,
+      "D_max": 2,
+      "frac_D_le_10": 1.0,
+      "frac_D_le_100": 1.0
+    },
+    "-2": {
+      "count_le_5000": 5,
+      "D_median": 1,
+      "D_max": 35,
+      "frac_D_le_10": 0.8,
+      "frac_D_le_100": 1.0
+    },
+    "2": {
+      "count_le_5000": 686,
+      "D_median": 803.5,
+      "D_max": 4986,
+      "frac_D_le_10": 0.016,
+      "frac_D_le_100": 0.1414
+    },
+    "4": {
+      "count_le_5000": 395,
+      "D_median": 243,
+      "D_max": 1238,
+      "frac_D_le_10": 0.0684,
+      "frac_D_le_100": 0.319
+    },
+    "8": {
+      "count_le_5000": 292,
+      "D_median": 198.0,
+      "D_max": 1636,
+      "frac_D_le_10": 0.1062,
+      "frac_D_le_100": 0.3767
+    },
+    "-8": {
+      "count_le_5000": 18,
+      "D_median": 1.0,
+      "D_max": 364,
+      "frac_D_le_10": 0.8333,
+      "frac_D_le_100": 0.9444
+    },
+    "3": {
+      "count_le_5000": 1,
+      "D_median": 1,
+      "D_max": 1,
+      "frac_D_le_10": 1.0,
+      "frac_D_le_100": 1.0
+    },
+    "10": {
+      "count_le_5000": 4,
+      "D_median": 1.0,
+      "D_max": 1,
+      "frac_D_le_10": 1.0,
+      "frac_D_le_100": 1.0
+    }
+  },
+  "census_summary": {
+    "36": {
+      "n_Ak_le_NADJOIN": 5,
+      "counts_by_type": {
+        "adjoinable": 4,
+        "support_closed_dead": 1
+      },
+      "smallest_dead": {
+        "n": 2,
+        "type": "support_closed_dead",
+        "D": 1
+      },
+      "dead_ns": [
+        2
+      ]
+    },
+    "6": {
+      "n_Ak_le_NADJOIN": 2,
+      "counts_by_type": {
+        "adjoinable": 1,
+        "support_closed_dead": 1
+      },
+      "smallest_dead": {
+        "n": 2,
+        "type": "support_closed_dead",
+        "D": 1
+      },
+      "dead_ns": [
+        2
+      ]
+    },
+    "-3": {
+      "n_Ak_le_NADJOIN": 2,
+      "counts_by_type": {
+        "adjoinable": 1,
+        "order_blocked_dead": 1
+      },
+      "smallest_dead": {
+        "n": 5,
+        "type": "order_blocked_dead",
+        "D": 4
+      },
+      "dead_ns": [
+        5
+      ]
+    },
+    "27": {
+      "n_Ak_le_NADJOIN": 2,
+      "counts_by_type": {
+        "adjoinable": 1,
+        "support_closed_dead": 1
+      },
+      "smallest_dead": {
+        "n": 5,
+        "type": "support_closed_dead",
+        "D": 4
+      },
+      "dead_ns": [
+        5
+      ]
+    },
+    "-1": {
+      "n_Ak_le_NADJOIN": 5,
+      "counts_by_type": {
+        "adjoinable": 4,
+        "support_closed_dead": 1
+      },
+      "smallest_dead": {
+        "n": 3,
+        "type": "support_closed_dead",
+        "D": 2
+      },
+      "dead_ns": [
+        3
+      ]
+    },
+    "-2": {
+      "n_Ak_le_NADJOIN": 4,
+      "counts_by_type": {
+        "adjoinable": 4
+      },
+      "smallest_dead": null,
+      "dead_ns": []
+    },
+    "2": {
+      "n_Ak_le_NADJOIN": 36,
+      "counts_by_type": {
+        "zero_value": 1,
+        "support_closed_dead": 1,
+        "order_blocked_dead": 4,
+        "adjoinable": 29,
+        "unknown_incomplete_factorisation": 1
+      },
+      "smallest_dead": {
+        "n": 2,
+        "type": "support_closed_dead",
+        "D": 1
+      },
+      "dead_ns": [
+        2,
+        3,
+        5,
+        7,
+        13
+      ]
+    },
+    "4": {
+      "n_Ak_le_NADJOIN": 26,
+      "counts_by_type": {
+        "adjoinable": 25,
+        "zero_value": 1
+      },
+      "smallest_dead": null,
+      "dead_ns": []
+    },
+    "8": {
+      "n_Ak_le_NADJOIN": 20,
+      "counts_by_type": {
+        "adjoinable": 17,
+        "support_closed_dead": 2,
+        "zero_value": 1
+      },
+      "smallest_dead": {
+        "n": 2,
+        "type": "support_closed_dead",
+        "D": 1
+      },
+      "dead_ns": [
+        2,
+        4
+      ]
+    },
+    "-8": {
+      "n_Ak_le_NADJOIN": 12,
+      "counts_by_type": {
+        "adjoinable": 10,
+        "order_blocked_dead": 1,
+        "support_closed_dead": 1
+      },
+      "smallest_dead": {
+        "n": 5,
+        "type": "order_blocked_dead",
+        "D": 4
+      },
+      "dead_ns": [
+        5,
+        6
+      ]
+    },
+    "3": {
+      "n_Ak_le_NADJOIN": 1,
+      "counts_by_type": {
+        "abs_value_one": 1
+      },
+      "smallest_dead": {
+        "n": 1,
+        "type": "abs_value_one",
+        "D": 1
+      },
+      "dead_ns": [
+        1
+      ]
+    },
+    "10": {
+      "n_Ak_le_NADJOIN": 4,
+      "counts_by_type": {
+        "adjoinable": 3,
+        "support_closed_dead": 1
+      },
+      "smallest_dead": {
+        "n": 6,
+        "type": "support_closed_dead",
+        "D": 1
+      },
+      "dead_ns": [
+        6
+      ]
+    },
+    "0": {
+      "n_Ak_le_NADJOIN": 8,
+      "counts_by_type": {
+        "adjoinable": 1,
+        "support_closed_dead": 7
+      },
+      "smallest_dead": {
+        "n": 2,
+        "type": "support_closed_dead",
+        "D": 1
+      },
+      "dead_ns": [
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128
+      ]
+    },
+    "1": {
+      "n_Ak_le_NADJOIN": 1,
+      "counts_by_type": {
+        "abs_value_one": 1
+      },
+      "smallest_dead": {
+        "n": 1,
+        "type": "abs_value_one",
+        "D": 1
+      },
+      "dead_ns": [
+        1
+      ]
+    }
+  },
+  "census_records": {
+    "36": [
+      {
+        "k": 36,
+        "n": 1,
+        "oddPart": 1,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 1,
+        "value_digits": 2,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          17
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          2,
+          17
+        ],
+        "nested_qualifying_primes": [
+          2,
+          17
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          2,
+          17
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 36,
+        "n": 2,
+        "oddPart": 1,
+        "v2n": 1,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 1,
+        "value_digits": 2,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [],
+        "nested_qualifying_primes": [],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [],
+        "type": "support_closed_dead",
+        "adjoinable": false
+      },
+      {
+        "k": 36,
+        "n": 4,
+        "oddPart": 1,
+        "v2n": 2,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 1,
+        "value_digits": 2,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          5
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          5
+        ],
+        "nested_qualifying_primes": [
+          5
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          5
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 36,
+        "n": 17,
+        "oddPart": 17,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 8,
+        "ord2_mod_oddPart": 8,
+        "value_digits": 6,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          17,
+          41,
+          47
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          41
+        ],
+        "nested_qualifying_primes": [],
+        "exact_only_qualifying": [
+          {
+            "p": 41,
+            "ord_p_2": 20
+          }
+        ],
+        "new_prime_divisors": [
+          2,
+          41,
+          47
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 36,
+        "n": 20,
+        "oddPart": 5,
+        "v2n": 2,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 4,
+        "value_digits": 7,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          5,
+          103,
+          509
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          103,
+          509
+        ],
+        "nested_qualifying_primes": [
+          509
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 103,
+            "ord_p_2": 51
+          }
+        ],
+        "new_prime_divisors": [
+          103,
+          509
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      }
+    ],
+    "6": [
+      {
+        "k": 6,
+        "n": 1,
+        "oddPart": 1,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 1,
+        "value_digits": 1,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          2
+        ],
+        "nested_qualifying_primes": [
+          2
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          2
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 6,
+        "n": 2,
+        "oddPart": 1,
+        "v2n": 1,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 1,
+        "value_digits": 1,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [],
+        "nested_qualifying_primes": [],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [],
+        "type": "support_closed_dead",
+        "adjoinable": false
+      }
+    ],
+    "-3": [
+      {
+        "k": -3,
+        "n": 1,
+        "oddPart": 1,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 1,
+        "value_digits": 1,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          5
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          5
+        ],
+        "nested_qualifying_primes": [
+          5
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          5
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": -3,
+        "n": 5,
+        "oddPart": 5,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 4,
+        "ord2_mod_oddPart": 4,
+        "value_digits": 2,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          5,
+          7
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [],
+        "nested_qualifying_primes": [],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          7
+        ],
+        "type": "order_blocked_dead",
+        "adjoinable": false
+      }
+    ],
+    "27": [
+      {
+        "k": 27,
+        "n": 1,
+        "oddPart": 1,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 1,
+        "value_digits": 2,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          5
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          5
+        ],
+        "nested_qualifying_primes": [
+          5
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          5
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 27,
+        "n": 5,
+        "oddPart": 5,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 4,
+        "ord2_mod_oddPart": 4,
+        "value_digits": 1,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          5
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [],
+        "nested_qualifying_primes": [],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [],
+        "type": "support_closed_dead",
+        "adjoinable": false
+      }
+    ],
+    "-1": [
+      {
+        "k": -1,
+        "n": 1,
+        "oddPart": 1,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 1,
+        "value_digits": 1,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          3
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          3
+        ],
+        "nested_qualifying_primes": [
+          3
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          3
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": -1,
+        "n": 3,
+        "oddPart": 3,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 2,
+        "ord2_mod_oddPart": 2,
+        "value_digits": 1,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          3
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [],
+        "nested_qualifying_primes": [],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [],
+        "type": "support_closed_dead",
+        "adjoinable": false
+      },
+      {
+        "k": -1,
+        "n": 9,
+        "oddPart": 9,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 2,
+        "ord2_mod_oddPart": 6,
+        "value_digits": 3,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          3,
+          19
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          19
+        ],
+        "nested_qualifying_primes": [
+          19
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          19
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": -1,
+        "n": 27,
+        "oddPart": 27,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 2,
+        "ord2_mod_oddPart": 18,
+        "value_digits": 9,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          3,
+          19,
+          87211
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          19,
+          87211
+        ],
+        "nested_qualifying_primes": [
+          19,
+          87211
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          19,
+          87211
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": -1,
+        "n": 81,
+        "oddPart": 81,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 2,
+        "ord2_mod_oddPart": 54,
+        "value_digits": 25,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          3,
+          19,
+          163,
+          87211,
+          135433,
+          272010961
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          19,
+          163,
+          87211,
+          135433,
+          272010961
+        ],
+        "nested_qualifying_primes": [
+          163,
+          87211,
+          135433,
+          272010961
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 19,
+            "ord_p_2": 18
+          }
+        ],
+        "new_prime_divisors": [
+          19,
+          163,
+          87211,
+          135433,
+          272010961
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      }
+    ],
+    "-2": [
+      {
+        "k": -2,
+        "n": 1,
+        "oddPart": 1,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 1,
+        "value_digits": 1,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          2
+        ],
+        "nested_qualifying_primes": [
+          2
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          2
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": -2,
+        "n": 2,
+        "oddPart": 1,
+        "v2n": 1,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 1,
+        "value_digits": 1,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          3
+        ],
+        "nested_qualifying_primes": [
+          3
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          3
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": -2,
+        "n": 6,
+        "oddPart": 3,
+        "v2n": 1,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 2,
+        "value_digits": 2,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          11
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          11
+        ],
+        "nested_qualifying_primes": [
+          11
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          11
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": -2,
+        "n": 66,
+        "oddPart": 33,
+        "v2n": 1,
+        "D_orderOf_k_mod_oddPart": 5,
+        "ord2_mod_oddPart": 10,
+        "value_digits": 20,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          11,
+          131,
+          2731,
+          409891,
+          7623851
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          131,
+          2731,
+          409891,
+          7623851
+        ],
+        "nested_qualifying_primes": [
+          131,
+          409891,
+          7623851
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 2731,
+            "ord_p_2": 26
+          }
+        ],
+        "new_prime_divisors": [
+          131,
+          2731,
+          409891,
+          7623851
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      }
+    ],
+    "2": [
+      {
+        "k": 2,
+        "n": 1,
+        "oddPart": 1,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 1,
+        "value_digits": 1,
+        "type": "zero_value",
+        "adjoinable": true
+      },
+      {
+        "k": 2,
+        "n": 2,
+        "oddPart": 1,
+        "v2n": 1,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 1,
+        "value_digits": 1,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [],
+        "nested_qualifying_primes": [],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [],
+        "type": "support_closed_dead",
+        "adjoinable": false
+      },
+      {
+        "k": 2,
+        "n": 3,
+        "oddPart": 3,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 2,
+        "ord2_mod_oddPart": 2,
+        "value_digits": 1,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [],
+        "nested_qualifying_primes": [],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          2
+        ],
+        "type": "order_blocked_dead",
+        "adjoinable": false
+      },
+      {
+        "k": 2,
+        "n": 5,
+        "oddPart": 5,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 4,
+        "ord2_mod_oddPart": 4,
+        "value_digits": 2,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [],
+        "nested_qualifying_primes": [],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          2,
+          3
+        ],
+        "type": "order_blocked_dead",
+        "adjoinable": false
+      },
+      {
+        "k": 2,
+        "n": 7,
+        "oddPart": 7,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 3,
+        "ord2_mod_oddPart": 3,
+        "value_digits": 3,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          7
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [],
+        "nested_qualifying_primes": [],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          2,
+          3
+        ],
+        "type": "order_blocked_dead",
+        "adjoinable": false
+      },
+      {
+        "k": 2,
+        "n": 11,
+        "oddPart": 11,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 10,
+        "ord2_mod_oddPart": 10,
+        "value_digits": 4,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          11,
+          31
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          31
+        ],
+        "nested_qualifying_primes": [],
+        "exact_only_qualifying": [
+          {
+            "p": 31,
+            "ord_p_2": 5
+          }
+        ],
+        "new_prime_divisors": [
+          2,
+          3,
+          31
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 2,
+        "n": 13,
+        "oddPart": 13,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 12,
+        "ord2_mod_oddPart": 12,
+        "value_digits": 4,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          7,
+          13
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [],
+        "nested_qualifying_primes": [],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          2,
+          3,
+          5,
+          7
+        ],
+        "type": "order_blocked_dead",
+        "adjoinable": false
+      },
+      {
+        "k": 2,
+        "n": 17,
+        "oddPart": 17,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 8,
+        "ord2_mod_oddPart": 8,
+        "value_digits": 6,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          17,
+          257
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          257
+        ],
+        "nested_qualifying_primes": [
+          257
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          2,
+          3,
+          5,
+          257
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 2,
+        "n": 19,
+        "oddPart": 19,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 18,
+        "ord2_mod_oddPart": 18,
+        "value_digits": 6,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          7,
+          19,
+          73
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          73
+        ],
+        "nested_qualifying_primes": [],
+        "exact_only_qualifying": [
+          {
+            "p": 73,
+            "ord_p_2": 9
+          }
+        ],
+        "new_prime_divisors": [
+          2,
+          3,
+          7,
+          73
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 2,
+        "n": 23,
+        "oddPart": 23,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 11,
+        "ord2_mod_oddPart": 11,
+        "value_digits": 7,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          23,
+          89,
+          683
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          89,
+          683
+        ],
+        "nested_qualifying_primes": [
+          89,
+          683
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          2,
+          3,
+          89,
+          683
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 2,
+        "n": 29,
+        "oddPart": 29,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 28,
+        "ord2_mod_oddPart": 28,
+        "value_digits": 9,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          29,
+          43,
+          113,
+          127
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          113
+        ],
+        "nested_qualifying_primes": [
+          113
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          2,
+          3,
+          5,
+          43,
+          113,
+          127
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 2,
+        "n": 31,
+        "oddPart": 31,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 5,
+        "ord2_mod_oddPart": 5,
+        "value_digits": 10,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          7,
+          11,
+          31,
+          151,
+          331
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          11,
+          151,
+          331
+        ],
+        "nested_qualifying_primes": [
+          11,
+          151,
+          331
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          2,
+          3,
+          7,
+          11,
+          151,
+          331
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 2,
+        "n": 37,
+        "oddPart": 37,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 36,
+        "ord2_mod_oddPart": 36,
+        "value_digits": 12,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          7,
+          13,
+          19,
+          37,
+          73,
+          109
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          73,
+          109
+        ],
+        "nested_qualifying_primes": [
+          109
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 73,
+            "ord_p_2": 9
+          }
+        ],
+        "new_prime_divisors": [
+          2,
+          3,
+          5,
+          7,
+          13,
+          19,
+          73,
+          109
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 2,
+        "n": 41,
+        "oddPart": 41,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 20,
+        "ord2_mod_oddPart": 20,
+        "value_digits": 13,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          11,
+          17,
+          31,
+          41,
+          61681
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          61681
+        ],
+        "nested_qualifying_primes": [
+          61681
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          2,
+          3,
+          5,
+          11,
+          17,
+          31,
+          61681
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 2,
+        "n": 43,
+        "oddPart": 43,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 14,
+        "ord2_mod_oddPart": 14,
+        "value_digits": 13,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          7,
+          43,
+          127,
+          337,
+          5419
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          127,
+          337,
+          5419
+        ],
+        "nested_qualifying_primes": [
+          5419
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 127,
+            "ord_p_2": 7
+          },
+          {
+            "p": 337,
+            "ord_p_2": 21
+          }
+        ],
+        "new_prime_divisors": [
+          2,
+          3,
+          7,
+          127,
+          337,
+          5419
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 2,
+        "n": 47,
+        "oddPart": 47,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 23,
+        "ord2_mod_oddPart": 23,
+        "value_digits": 15,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          47,
+          178481,
+          2796203
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          178481,
+          2796203
+        ],
+        "nested_qualifying_primes": [
+          178481,
+          2796203
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          2,
+          3,
+          178481,
+          2796203
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 2,
+        "n": 53,
+        "oddPart": 53,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 52,
+        "ord2_mod_oddPart": 52,
+        "value_digits": 16,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          53,
+          157,
+          1613,
+          2731,
+          8191
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          157,
+          1613
+        ],
+        "nested_qualifying_primes": [
+          157,
+          1613
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          2,
+          3,
+          5,
+          157,
+          1613,
+          2731,
+          8191
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 2,
+        "n": 59,
+        "oddPart": 59,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 58,
+        "ord2_mod_oddPart": 58,
+        "value_digits": 18,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          59,
+          233,
+          1103,
+          2089,
+          3033169
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          233,
+          1103,
+          2089,
+          3033169
+        ],
+        "nested_qualifying_primes": [
+          3033169
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 233,
+            "ord_p_2": 29
+          },
+          {
+            "p": 1103,
+            "ord_p_2": 29
+          },
+          {
+            "p": 2089,
+            "ord_p_2": 29
+          }
+        ],
+        "new_prime_divisors": [
+          2,
+          3,
+          233,
+          1103,
+          2089,
+          3033169
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 2,
+        "n": 61,
+        "oddPart": 61,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 60,
+        "ord2_mod_oddPart": 60,
+        "value_digits": 19,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          31,
+          41,
+          61,
+          151,
+          331,
+          1321
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          1321
+        ],
+        "nested_qualifying_primes": [
+          1321
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          31,
+          41,
+          151,
+          331,
+          1321
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 2,
+        "n": 67,
+        "oddPart": 67,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 66,
+        "ord2_mod_oddPart": 66,
+        "value_digits": 21,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          7,
+          23,
+          67,
+          89,
+          683,
+          20857,
+          599479
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          20857,
+          599479
+        ],
+        "nested_qualifying_primes": [
+          20857
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 599479,
+            "ord_p_2": 33
+          }
+        ],
+        "new_prime_divisors": [
+          2,
+          3,
+          7,
+          23,
+          89,
+          683,
+          20857,
+          599479
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 2,
+        "n": 71,
+        "oddPart": 71,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 35,
+        "ord2_mod_oddPart": 35,
+        "value_digits": 22,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          11,
+          31,
+          43,
+          71,
+          127,
+          281,
+          86171,
+          122921
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          281,
+          86171,
+          122921
+        ],
+        "nested_qualifying_primes": [
+          281,
+          86171,
+          122921
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          2,
+          3,
+          11,
+          31,
+          43,
+          127,
+          281,
+          86171,
+          122921
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 2,
+        "n": 73,
+        "oddPart": 73,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 9,
+        "ord2_mod_oddPart": 9,
+        "value_digits": 22,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          7,
+          13,
+          17,
+          19,
+          37,
+          73,
+          109,
+          241,
+          433,
+          38737
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          19,
+          37,
+          109,
+          433,
+          38737
+        ],
+        "nested_qualifying_primes": [
+          19,
+          37,
+          109,
+          433,
+          38737
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          2,
+          3,
+          5,
+          7,
+          13,
+          17,
+          19,
+          37,
+          109,
+          241,
+          433,
+          38737
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 2,
+        "n": 79,
+        "oddPart": 79,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 39,
+        "ord2_mod_oddPart": 39,
+        "value_digits": 24,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          7,
+          79,
+          2731,
+          8191,
+          121369,
+          22366891
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          2731,
+          8191,
+          121369,
+          22366891
+        ],
+        "nested_qualifying_primes": [
+          121369,
+          22366891
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 2731,
+            "ord_p_2": 26
+          },
+          {
+            "p": 8191,
+            "ord_p_2": 13
+          }
+        ],
+        "new_prime_divisors": [
+          2,
+          3,
+          7,
+          2731,
+          8191,
+          121369,
+          22366891
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 2,
+        "n": 83,
+        "oddPart": 83,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 82,
+        "ord2_mod_oddPart": 82,
+        "value_digits": 25,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          83,
+          13367,
+          164511353,
+          8831418697
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          13367,
+          164511353,
+          8831418697
+        ],
+        "nested_qualifying_primes": [
+          8831418697
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 13367,
+            "ord_p_2": 41
+          },
+          {
+            "p": 164511353,
+            "ord_p_2": 41
+          }
+        ],
+        "new_prime_divisors": [
+          2,
+          3,
+          13367,
+          164511353,
+          8831418697
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 2,
+        "n": 89,
+        "oddPart": 89,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 11,
+        "ord2_mod_oddPart": 11,
+        "value_digits": 27,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          17,
+          23,
+          89,
+          353,
+          397,
+          683,
+          2113,
+          2931542417
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          23,
+          353,
+          397,
+          683,
+          2113,
+          2931542417
+        ],
+        "nested_qualifying_primes": [
+          23,
+          353,
+          397,
+          683,
+          2113,
+          2931542417
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          2,
+          3,
+          5,
+          17,
+          23,
+          353,
+          397,
+          683,
+          2113,
+          2931542417
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 2,
+        "n": 97,
+        "oddPart": 97,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 48,
+        "ord2_mod_oddPart": 48,
+        "value_digits": 30,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          7,
+          13,
+          17,
+          97,
+          193,
+          241,
+          257,
+          673,
+          65537,
+          22253377
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          193,
+          241,
+          673,
+          22253377
+        ],
+        "nested_qualifying_primes": [
+          193,
+          673,
+          22253377
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 241,
+            "ord_p_2": 24
+          }
+        ],
+        "new_prime_divisors": [
+          2,
+          3,
+          5,
+          7,
+          13,
+          17,
+          193,
+          241,
+          257,
+          673,
+          65537,
+          22253377
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 2,
+        "n": 101,
+        "oddPart": 101,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 100,
+        "ord2_mod_oddPart": 100,
+        "value_digits": 31,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          11,
+          31,
+          41,
+          101,
+          251,
+          601,
+          1801,
+          4051,
+          8101,
+          268501
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          601,
+          1801,
+          8101,
+          268501
+        ],
+        "nested_qualifying_primes": [
+          8101,
+          268501
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 601,
+            "ord_p_2": 25
+          },
+          {
+            "p": 1801,
+            "ord_p_2": 25
+          }
+        ],
+        "new_prime_divisors": [
+          2,
+          3,
+          5,
+          11,
+          31,
+          41,
+          251,
+          601,
+          1801,
+          4051,
+          8101,
+          268501
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 2,
+        "n": 103,
+        "oddPart": 103,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 51,
+        "ord2_mod_oddPart": 51,
+        "value_digits": 32,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          7,
+          103,
+          307,
+          2143,
+          2857,
+          6529,
+          11119,
+          43691,
+          131071
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          307,
+          2143,
+          2857,
+          6529,
+          11119,
+          131071
+        ],
+        "nested_qualifying_primes": [
+          307,
+          2143,
+          2857,
+          6529,
+          11119
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 131071,
+            "ord_p_2": 17
+          }
+        ],
+        "new_prime_divisors": [
+          2,
+          3,
+          7,
+          307,
+          2143,
+          2857,
+          6529,
+          11119,
+          43691,
+          131071
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 2,
+        "n": 107,
+        "oddPart": 107,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 106,
+        "ord2_mod_oddPart": 106,
+        "value_digits": 33,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          107,
+          6361,
+          69431,
+          20394401,
+          28059810762433
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          6361,
+          69431,
+          20394401,
+          28059810762433
+        ],
+        "nested_qualifying_primes": [
+          28059810762433
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 6361,
+            "ord_p_2": 53
+          },
+          {
+            "p": 69431,
+            "ord_p_2": 53
+          },
+          {
+            "p": 20394401,
+            "ord_p_2": 53
+          }
+        ],
+        "new_prime_divisors": [
+          2,
+          3,
+          6361,
+          69431,
+          20394401,
+          28059810762433
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 2,
+        "n": 109,
+        "oddPart": 109,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 36,
+        "ord2_mod_oddPart": 36,
+        "value_digits": 33,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          7,
+          13,
+          19,
+          37,
+          73,
+          109,
+          87211,
+          246241,
+          262657,
+          279073
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          37,
+          73,
+          246241,
+          262657,
+          279073
+        ],
+        "nested_qualifying_primes": [
+          37,
+          246241,
+          279073
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 73,
+            "ord_p_2": 9
+          },
+          {
+            "p": 262657,
+            "ord_p_2": 27
+          }
+        ],
+        "new_prime_divisors": [
+          2,
+          3,
+          5,
+          7,
+          13,
+          19,
+          37,
+          73,
+          87211,
+          246241,
+          262657,
+          279073
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 2,
+        "n": 113,
+        "oddPart": 113,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 28,
+        "ord2_mod_oddPart": 28,
+        "value_digits": 35,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          17,
+          29,
+          43,
+          113,
+          127,
+          257,
+          5153,
+          15790321,
+          54410972897
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          29,
+          5153,
+          15790321,
+          54410972897
+        ],
+        "nested_qualifying_primes": [
+          29,
+          5153,
+          15790321,
+          54410972897
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          2,
+          3,
+          5,
+          17,
+          29,
+          43,
+          127,
+          257,
+          5153,
+          15790321,
+          54410972897
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 2,
+        "n": 127,
+        "oddPart": 127,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 7,
+        "ord2_mod_oddPart": 7,
+        "value_digits": 39,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          7,
+          19,
+          43,
+          73,
+          127,
+          337,
+          5419,
+          92737,
+          649657,
+          77158673929
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          43,
+          337,
+          5419,
+          92737,
+          649657,
+          77158673929
+        ],
+        "nested_qualifying_primes": [
+          43,
+          337,
+          5419,
+          92737,
+          649657,
+          77158673929
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          2,
+          3,
+          7,
+          19,
+          43,
+          73,
+          337,
+          5419,
+          92737,
+          649657,
+          77158673929
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 2,
+        "n": 131,
+        "oddPart": 131,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 130,
+        "ord2_mod_oddPart": 130,
+        "value_digits": 40,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          11,
+          31,
+          131,
+          2731,
+          8191,
+          409891,
+          7623851,
+          145295143558111
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          2731,
+          8191,
+          409891,
+          7623851,
+          145295143558111
+        ],
+        "nested_qualifying_primes": [
+          409891,
+          7623851
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 2731,
+            "ord_p_2": 26
+          },
+          {
+            "p": 8191,
+            "ord_p_2": 13
+          },
+          {
+            "p": 145295143558111,
+            "ord_p_2": 65
+          }
+        ],
+        "new_prime_divisors": [
+          2,
+          3,
+          11,
+          31,
+          2731,
+          8191,
+          409891,
+          7623851,
+          145295143558111
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 2,
+        "n": 137,
+        "oddPart": 137,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 68,
+        "ord2_mod_oddPart": 68,
+        "value_digits": 42,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          17,
+          137,
+          953,
+          26317,
+          43691,
+          131071,
+          354689,
+          2879347902817
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          953,
+          26317,
+          354689,
+          2879347902817
+        ],
+        "nested_qualifying_primes": [
+          953,
+          26317,
+          354689,
+          2879347902817
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          2,
+          3,
+          5,
+          17,
+          953,
+          26317,
+          43691,
+          131071,
+          354689,
+          2879347902817
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 2,
+        "n": 139,
+        "oddPart": 139,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 138,
+        "ord2_mod_oddPart": 138,
+        "value_digits": 42,
+        "factorisation_complete": false,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [
+          25
+        ],
+        "prime_divisors_found": [
+          2,
+          3,
+          7,
+          47,
+          139,
+          178481,
+          2796203
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [],
+        "nested_qualifying_primes": [],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          2,
+          3,
+          7,
+          47,
+          178481,
+          2796203
+        ],
+        "type": "unknown_incomplete_factorisation",
+        "adjoinable": null
+      },
+      {
+        "k": 2,
+        "n": 149,
+        "oddPart": 149,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 148,
+        "ord2_mod_oddPart": 148,
+        "value_digits": 45,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          149,
+          223,
+          593,
+          1777,
+          25781083,
+          184481113,
+          231769777,
+          616318177
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          593,
+          1777,
+          184481113,
+          231769777,
+          616318177
+        ],
+        "nested_qualifying_primes": [
+          593,
+          184481113,
+          231769777
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 1777,
+            "ord_p_2": 74
+          },
+          {
+            "p": 616318177,
+            "ord_p_2": 37
+          }
+        ],
+        "new_prime_divisors": [
+          2,
+          3,
+          5,
+          223,
+          593,
+          1777,
+          25781083,
+          184481113,
+          231769777,
+          616318177
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      }
+    ],
+    "4": [
+      {
+        "k": 4,
+        "n": 1,
+        "oddPart": 1,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 1,
+        "value_digits": 1,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          2
+        ],
+        "nested_qualifying_primes": [
+          2
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          2
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 4,
+        "n": 2,
+        "oddPart": 1,
+        "v2n": 1,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 1,
+        "value_digits": 1,
+        "type": "zero_value",
+        "adjoinable": true
+      },
+      {
+        "k": 4,
+        "n": 4,
+        "oddPart": 1,
+        "v2n": 2,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 1,
+        "value_digits": 2,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          3
+        ],
+        "nested_qualifying_primes": [
+          3
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          3
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 4,
+        "n": 6,
+        "oddPart": 3,
+        "v2n": 1,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 2,
+        "value_digits": 2,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          5
+        ],
+        "nested_qualifying_primes": [
+          5
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          5
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 4,
+        "n": 10,
+        "oddPart": 5,
+        "v2n": 1,
+        "D_orderOf_k_mod_oddPart": 2,
+        "ord2_mod_oddPart": 4,
+        "value_digits": 4,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          17
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          3,
+          17
+        ],
+        "nested_qualifying_primes": [
+          17
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 3,
+            "ord_p_2": 2
+          }
+        ],
+        "new_prime_divisors": [
+          3,
+          17
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 4,
+        "n": 12,
+        "oddPart": 3,
+        "v2n": 2,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 2,
+        "value_digits": 4,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          11,
+          31
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          11,
+          31
+        ],
+        "nested_qualifying_primes": [
+          11
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 31,
+            "ord_p_2": 5
+          }
+        ],
+        "new_prime_divisors": [
+          11,
+          31
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 4,
+        "n": 14,
+        "oddPart": 7,
+        "v2n": 1,
+        "D_orderOf_k_mod_oddPart": 3,
+        "ord2_mod_oddPart": 3,
+        "value_digits": 5,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          7,
+          13
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          13
+        ],
+        "nested_qualifying_primes": [
+          13
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          3,
+          5,
+          13
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 4,
+        "n": 22,
+        "oddPart": 11,
+        "v2n": 1,
+        "D_orderOf_k_mod_oddPart": 5,
+        "ord2_mod_oddPart": 10,
+        "value_digits": 7,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          11,
+          31,
+          41
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          31,
+          41
+        ],
+        "nested_qualifying_primes": [
+          41
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 31,
+            "ord_p_2": 5
+          }
+        ],
+        "new_prime_divisors": [
+          3,
+          5,
+          31,
+          41
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 4,
+        "n": 26,
+        "oddPart": 13,
+        "v2n": 1,
+        "D_orderOf_k_mod_oddPart": 6,
+        "ord2_mod_oddPart": 12,
+        "value_digits": 8,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          7,
+          13,
+          17,
+          241
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          7,
+          241
+        ],
+        "nested_qualifying_primes": [
+          241
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 7,
+            "ord_p_2": 3
+          }
+        ],
+        "new_prime_divisors": [
+          3,
+          5,
+          7,
+          17,
+          241
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 4,
+        "n": 30,
+        "oddPart": 15,
+        "v2n": 1,
+        "D_orderOf_k_mod_oddPart": 2,
+        "ord2_mod_oddPart": 4,
+        "value_digits": 10,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          29,
+          43,
+          113,
+          127
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          29,
+          43,
+          113,
+          127
+        ],
+        "nested_qualifying_primes": [
+          29,
+          113
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 43,
+            "ord_p_2": 14
+          },
+          {
+            "p": 127,
+            "ord_p_2": 7
+          }
+        ],
+        "new_prime_divisors": [
+          29,
+          43,
+          113,
+          127
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 4,
+        "n": 34,
+        "oddPart": 17,
+        "v2n": 1,
+        "D_orderOf_k_mod_oddPart": 4,
+        "ord2_mod_oddPart": 8,
+        "value_digits": 11,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          17,
+          257,
+          65537
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          5,
+          257,
+          65537
+        ],
+        "nested_qualifying_primes": [
+          257,
+          65537
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 5,
+            "ord_p_2": 4
+          }
+        ],
+        "new_prime_divisors": [
+          3,
+          5,
+          257,
+          65537
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 4,
+        "n": 38,
+        "oddPart": 19,
+        "v2n": 1,
+        "D_orderOf_k_mod_oddPart": 9,
+        "ord2_mod_oddPart": 18,
+        "value_digits": 12,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          7,
+          13,
+          19,
+          37,
+          73,
+          109
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          37,
+          73,
+          109
+        ],
+        "nested_qualifying_primes": [
+          37,
+          109
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 73,
+            "ord_p_2": 9
+          }
+        ],
+        "new_prime_divisors": [
+          3,
+          5,
+          7,
+          13,
+          37,
+          73,
+          109
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 4,
+        "n": 46,
+        "oddPart": 23,
+        "v2n": 1,
+        "D_orderOf_k_mod_oddPart": 11,
+        "ord2_mod_oddPart": 11,
+        "value_digits": 14,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          23,
+          89,
+          397,
+          683,
+          2113
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          89,
+          397,
+          683,
+          2113
+        ],
+        "nested_qualifying_primes": [
+          89,
+          397,
+          683,
+          2113
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          3,
+          5,
+          89,
+          397,
+          683,
+          2113
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 4,
+        "n": 58,
+        "oddPart": 29,
+        "v2n": 1,
+        "D_orderOf_k_mod_oddPart": 14,
+        "ord2_mod_oddPart": 28,
+        "value_digits": 18,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          17,
+          29,
+          43,
+          113,
+          127,
+          15790321
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          43,
+          113,
+          127,
+          15790321
+        ],
+        "nested_qualifying_primes": [
+          113,
+          15790321
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 43,
+            "ord_p_2": 14
+          },
+          {
+            "p": 127,
+            "ord_p_2": 7
+          }
+        ],
+        "new_prime_divisors": [
+          3,
+          5,
+          17,
+          43,
+          113,
+          127,
+          15790321
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 4,
+        "n": 62,
+        "oddPart": 31,
+        "v2n": 1,
+        "D_orderOf_k_mod_oddPart": 5,
+        "ord2_mod_oddPart": 5,
+        "value_digits": 19,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          31,
+          41,
+          61,
+          151,
+          331,
+          1321
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          11,
+          41,
+          61,
+          151,
+          331,
+          1321
+        ],
+        "nested_qualifying_primes": [
+          11,
+          41,
+          61,
+          151,
+          331,
+          1321
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          3,
+          5,
+          7,
+          11,
+          13,
+          41,
+          61,
+          151,
+          331,
+          1321
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 4,
+        "n": 74,
+        "oddPart": 37,
+        "v2n": 1,
+        "D_orderOf_k_mod_oddPart": 18,
+        "ord2_mod_oddPart": 36,
+        "value_digits": 23,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          7,
+          13,
+          17,
+          19,
+          37,
+          73,
+          109,
+          241,
+          433,
+          38737
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          19,
+          73,
+          109,
+          433,
+          38737
+        ],
+        "nested_qualifying_primes": [
+          109,
+          433,
+          38737
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 19,
+            "ord_p_2": 18
+          },
+          {
+            "p": 73,
+            "ord_p_2": 9
+          }
+        ],
+        "new_prime_divisors": [
+          3,
+          5,
+          7,
+          13,
+          17,
+          19,
+          73,
+          109,
+          241,
+          433,
+          38737
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 4,
+        "n": 82,
+        "oddPart": 41,
+        "v2n": 1,
+        "D_orderOf_k_mod_oddPart": 10,
+        "ord2_mod_oddPart": 20,
+        "value_digits": 25,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          11,
+          17,
+          31,
+          41,
+          257,
+          61681,
+          4278255361
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          11,
+          31,
+          61681,
+          4278255361
+        ],
+        "nested_qualifying_primes": [
+          61681,
+          4278255361
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 11,
+            "ord_p_2": 10
+          },
+          {
+            "p": 31,
+            "ord_p_2": 5
+          }
+        ],
+        "new_prime_divisors": [
+          3,
+          5,
+          11,
+          17,
+          31,
+          257,
+          61681,
+          4278255361
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 4,
+        "n": 86,
+        "oddPart": 43,
+        "v2n": 1,
+        "D_orderOf_k_mod_oddPart": 7,
+        "ord2_mod_oddPart": 14,
+        "value_digits": 26,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          7,
+          13,
+          29,
+          43,
+          113,
+          127,
+          337,
+          1429,
+          5419,
+          14449
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          29,
+          113,
+          127,
+          337,
+          1429,
+          5419,
+          14449
+        ],
+        "nested_qualifying_primes": [
+          29,
+          113,
+          1429,
+          5419,
+          14449
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 127,
+            "ord_p_2": 7
+          },
+          {
+            "p": 337,
+            "ord_p_2": 21
+          }
+        ],
+        "new_prime_divisors": [
+          3,
+          5,
+          7,
+          13,
+          29,
+          113,
+          127,
+          337,
+          1429,
+          5419,
+          14449
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 4,
+        "n": 94,
+        "oddPart": 47,
+        "v2n": 1,
+        "D_orderOf_k_mod_oddPart": 23,
+        "ord2_mod_oddPart": 23,
+        "value_digits": 29,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          47,
+          277,
+          1013,
+          1657,
+          30269,
+          178481,
+          2796203
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          277,
+          1013,
+          1657,
+          30269,
+          178481,
+          2796203
+        ],
+        "nested_qualifying_primes": [
+          277,
+          1013,
+          1657,
+          30269,
+          178481,
+          2796203
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          3,
+          5,
+          277,
+          1013,
+          1657,
+          30269,
+          178481,
+          2796203
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 4,
+        "n": 106,
+        "oddPart": 53,
+        "v2n": 1,
+        "D_orderOf_k_mod_oddPart": 26,
+        "ord2_mod_oddPart": 52,
+        "value_digits": 32,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          17,
+          53,
+          157,
+          1613,
+          2731,
+          8191,
+          858001,
+          308761441
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          157,
+          1613,
+          2731,
+          8191,
+          858001,
+          308761441
+        ],
+        "nested_qualifying_primes": [
+          157,
+          1613,
+          858001,
+          308761441
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 2731,
+            "ord_p_2": 26
+          },
+          {
+            "p": 8191,
+            "ord_p_2": 13
+          }
+        ],
+        "new_prime_divisors": [
+          3,
+          5,
+          17,
+          157,
+          1613,
+          2731,
+          8191,
+          858001,
+          308761441
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 4,
+        "n": 118,
+        "oddPart": 59,
+        "v2n": 1,
+        "D_orderOf_k_mod_oddPart": 29,
+        "ord2_mod_oddPart": 58,
+        "value_digits": 36,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          59,
+          233,
+          1103,
+          2089,
+          3033169,
+          107367629,
+          536903681
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          233,
+          1103,
+          2089,
+          3033169,
+          107367629,
+          536903681
+        ],
+        "nested_qualifying_primes": [
+          3033169,
+          107367629,
+          536903681
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 233,
+            "ord_p_2": 29
+          },
+          {
+            "p": 1103,
+            "ord_p_2": 29
+          },
+          {
+            "p": 2089,
+            "ord_p_2": 29
+          }
+        ],
+        "new_prime_divisors": [
+          3,
+          5,
+          233,
+          1103,
+          2089,
+          3033169,
+          107367629,
+          536903681
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 4,
+        "n": 122,
+        "oddPart": 61,
+        "v2n": 1,
+        "D_orderOf_k_mod_oddPart": 30,
+        "ord2_mod_oddPart": 60,
+        "value_digits": 37,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          31,
+          41,
+          61,
+          151,
+          241,
+          331,
+          1321,
+          61681,
+          4562284561
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          31,
+          151,
+          241,
+          331,
+          1321,
+          61681,
+          4562284561
+        ],
+        "nested_qualifying_primes": [
+          1321,
+          4562284561
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 31,
+            "ord_p_2": 5
+          },
+          {
+            "p": 151,
+            "ord_p_2": 15
+          },
+          {
+            "p": 241,
+            "ord_p_2": 24
+          },
+          {
+            "p": 331,
+            "ord_p_2": 30
+          },
+          {
+            "p": 61681,
+            "ord_p_2": 40
+          }
+        ],
+        "new_prime_divisors": [
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          31,
+          41,
+          151,
+          241,
+          331,
+          1321,
+          61681,
+          4562284561
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 4,
+        "n": 132,
+        "oddPart": 33,
+        "v2n": 2,
+        "D_orderOf_k_mod_oddPart": 5,
+        "ord2_mod_oddPart": 10,
+        "value_digits": 40,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          11,
+          31,
+          131,
+          2731,
+          8191,
+          409891,
+          7623851,
+          145295143558111
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          31,
+          131,
+          2731,
+          8191,
+          409891,
+          7623851,
+          145295143558111
+        ],
+        "nested_qualifying_primes": [
+          131,
+          409891,
+          7623851
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 31,
+            "ord_p_2": 5
+          },
+          {
+            "p": 2731,
+            "ord_p_2": 26
+          },
+          {
+            "p": 8191,
+            "ord_p_2": 13
+          },
+          {
+            "p": 145295143558111,
+            "ord_p_2": 65
+          }
+        ],
+        "new_prime_divisors": [
+          31,
+          131,
+          2731,
+          8191,
+          409891,
+          7623851,
+          145295143558111
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 4,
+        "n": 134,
+        "oddPart": 67,
+        "v2n": 1,
+        "D_orderOf_k_mod_oddPart": 33,
+        "ord2_mod_oddPart": 66,
+        "value_digits": 41,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          7,
+          13,
+          23,
+          67,
+          89,
+          397,
+          683,
+          2113,
+          20857,
+          312709,
+          599479,
+          4327489
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          397,
+          2113,
+          20857,
+          312709,
+          599479,
+          4327489
+        ],
+        "nested_qualifying_primes": [
+          20857,
+          312709,
+          4327489
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 397,
+            "ord_p_2": 44
+          },
+          {
+            "p": 2113,
+            "ord_p_2": 44
+          },
+          {
+            "p": 599479,
+            "ord_p_2": 33
+          }
+        ],
+        "new_prime_divisors": [
+          3,
+          5,
+          7,
+          13,
+          23,
+          89,
+          397,
+          683,
+          2113,
+          20857,
+          312709,
+          599479,
+          4327489
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 4,
+        "n": 142,
+        "oddPart": 71,
+        "v2n": 1,
+        "D_orderOf_k_mod_oddPart": 35,
+        "ord2_mod_oddPart": 35,
+        "value_digits": 43,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          11,
+          29,
+          31,
+          41,
+          43,
+          71,
+          113,
+          127,
+          281,
+          86171,
+          122921,
+          7416361,
+          47392381
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          281,
+          86171,
+          122921,
+          7416361,
+          47392381
+        ],
+        "nested_qualifying_primes": [
+          281,
+          86171,
+          122921,
+          7416361,
+          47392381
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          3,
+          5,
+          11,
+          29,
+          31,
+          41,
+          43,
+          113,
+          127,
+          281,
+          86171,
+          122921,
+          7416361,
+          47392381
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 4,
+        "n": 146,
+        "oddPart": 73,
+        "v2n": 1,
+        "D_orderOf_k_mod_oddPart": 9,
+        "ord2_mod_oddPart": 9,
+        "value_digits": 44,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          7,
+          13,
+          17,
+          19,
+          37,
+          73,
+          97,
+          109,
+          241,
+          257,
+          433,
+          577,
+          673,
+          38737,
+          487824887233
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          19,
+          37,
+          109,
+          433,
+          577,
+          38737,
+          487824887233
+        ],
+        "nested_qualifying_primes": [
+          19,
+          37,
+          109,
+          433,
+          577,
+          38737,
+          487824887233
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          3,
+          5,
+          7,
+          13,
+          17,
+          19,
+          37,
+          97,
+          109,
+          241,
+          257,
+          433,
+          577,
+          673,
+          38737,
+          487824887233
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      }
+    ],
+    "8": [
+      {
+        "k": 8,
+        "n": 1,
+        "oddPart": 1,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 1,
+        "value_digits": 1,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          2,
+          3
+        ],
+        "nested_qualifying_primes": [
+          2,
+          3
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          2,
+          3
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 8,
+        "n": 2,
+        "oddPart": 1,
+        "v2n": 1,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 1,
+        "value_digits": 1,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [],
+        "nested_qualifying_primes": [],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [],
+        "type": "support_closed_dead",
+        "adjoinable": false
+      },
+      {
+        "k": 8,
+        "n": 3,
+        "oddPart": 3,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 2,
+        "ord2_mod_oddPart": 2,
+        "value_digits": 1,
+        "type": "zero_value",
+        "adjoinable": true
+      },
+      {
+        "k": 8,
+        "n": 4,
+        "oddPart": 1,
+        "v2n": 2,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 1,
+        "value_digits": 1,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [],
+        "nested_qualifying_primes": [],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [],
+        "type": "support_closed_dead",
+        "adjoinable": false
+      },
+      {
+        "k": 8,
+        "n": 8,
+        "oddPart": 1,
+        "v2n": 3,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 1,
+        "value_digits": 3,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          31
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          31
+        ],
+        "nested_qualifying_primes": [
+          31
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          31
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 8,
+        "n": 9,
+        "oddPart": 9,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 2,
+        "ord2_mod_oddPart": 6,
+        "value_digits": 3,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          7
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          7
+        ],
+        "nested_qualifying_primes": [],
+        "exact_only_qualifying": [
+          {
+            "p": 7,
+            "ord_p_2": 3
+          }
+        ],
+        "new_prime_divisors": [
+          2,
+          7
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 8,
+        "n": 15,
+        "oddPart": 15,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 4,
+        "ord2_mod_oddPart": 4,
+        "value_digits": 5,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          7,
+          13
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          13
+        ],
+        "nested_qualifying_primes": [
+          13
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          2,
+          7,
+          13
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 8,
+        "n": 21,
+        "oddPart": 21,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 2,
+        "ord2_mod_oddPart": 6,
+        "value_digits": 7,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          7,
+          19,
+          73
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          19,
+          73
+        ],
+        "nested_qualifying_primes": [
+          19
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 73,
+            "ord_p_2": 9
+          }
+        ],
+        "new_prime_divisors": [
+          2,
+          19,
+          73
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 8,
+        "n": 33,
+        "oddPart": 33,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 10,
+        "ord2_mod_oddPart": 10,
+        "value_digits": 10,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          7,
+          11,
+          31,
+          151,
+          331
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          31,
+          151,
+          331
+        ],
+        "nested_qualifying_primes": [
+          331
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 31,
+            "ord_p_2": 5
+          },
+          {
+            "p": 151,
+            "ord_p_2": 15
+          }
+        ],
+        "new_prime_divisors": [
+          2,
+          7,
+          31,
+          151,
+          331
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 8,
+        "n": 39,
+        "oddPart": 39,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 4,
+        "ord2_mod_oddPart": 12,
+        "value_digits": 12,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          7,
+          13,
+          19,
+          37,
+          73,
+          109
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          5,
+          37,
+          73,
+          109
+        ],
+        "nested_qualifying_primes": [
+          37,
+          109
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 5,
+            "ord_p_2": 4
+          },
+          {
+            "p": 73,
+            "ord_p_2": 9
+          }
+        ],
+        "new_prime_divisors": [
+          2,
+          5,
+          7,
+          19,
+          37,
+          73,
+          109
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 8,
+        "n": 51,
+        "oddPart": 51,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 8,
+        "ord2_mod_oddPart": 8,
+        "value_digits": 16,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          7,
+          13,
+          17,
+          97,
+          241,
+          257,
+          673
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          97,
+          241,
+          257,
+          673
+        ],
+        "nested_qualifying_primes": [
+          97,
+          241,
+          257,
+          673
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          2,
+          5,
+          7,
+          13,
+          97,
+          241,
+          257,
+          673
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 8,
+        "n": 57,
+        "oddPart": 57,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 6,
+        "ord2_mod_oddPart": 18,
+        "value_digits": 18,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          7,
+          19,
+          73,
+          87211,
+          262657
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          7,
+          73,
+          87211,
+          262657
+        ],
+        "nested_qualifying_primes": [
+          87211
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 7,
+            "ord_p_2": 3
+          },
+          {
+            "p": 73,
+            "ord_p_2": 9
+          },
+          {
+            "p": 262657,
+            "ord_p_2": 27
+          }
+        ],
+        "new_prime_divisors": [
+          2,
+          7,
+          73,
+          87211,
+          262657
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 8,
+        "n": 63,
+        "oddPart": 63,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 2,
+        "ord2_mod_oddPart": 6,
+        "value_digits": 19,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          31,
+          41,
+          61,
+          151,
+          331,
+          1321
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          5,
+          11,
+          13,
+          31,
+          41,
+          61,
+          151,
+          331,
+          1321
+        ],
+        "nested_qualifying_primes": [
+          13,
+          61,
+          331,
+          1321
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 5,
+            "ord_p_2": 4
+          },
+          {
+            "p": 11,
+            "ord_p_2": 10
+          },
+          {
+            "p": 31,
+            "ord_p_2": 5
+          },
+          {
+            "p": 41,
+            "ord_p_2": 20
+          },
+          {
+            "p": 151,
+            "ord_p_2": 15
+          }
+        ],
+        "new_prime_divisors": [
+          2,
+          5,
+          11,
+          13,
+          31,
+          41,
+          61,
+          151,
+          331,
+          1321
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 8,
+        "n": 69,
+        "oddPart": 69,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 22,
+        "ord2_mod_oddPart": 22,
+        "value_digits": 21,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          7,
+          23,
+          67,
+          89,
+          683,
+          20857,
+          599479
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          67,
+          89,
+          683,
+          20857,
+          599479
+        ],
+        "nested_qualifying_primes": [
+          67,
+          683,
+          20857
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 89,
+            "ord_p_2": 11
+          },
+          {
+            "p": 599479,
+            "ord_p_2": 33
+          }
+        ],
+        "new_prime_divisors": [
+          2,
+          7,
+          67,
+          89,
+          683,
+          20857,
+          599479
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 8,
+        "n": 87,
+        "oddPart": 87,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 28,
+        "ord2_mod_oddPart": 28,
+        "value_digits": 27,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          7,
+          13,
+          29,
+          43,
+          113,
+          127,
+          337,
+          1429,
+          5419,
+          14449
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          113,
+          337,
+          1429,
+          14449
+        ],
+        "nested_qualifying_primes": [
+          113,
+          1429,
+          14449
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 337,
+            "ord_p_2": 21
+          }
+        ],
+        "new_prime_divisors": [
+          2,
+          5,
+          7,
+          13,
+          43,
+          113,
+          127,
+          337,
+          1429,
+          5419,
+          14449
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 8,
+        "n": 93,
+        "oddPart": 93,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 10,
+        "ord2_mod_oddPart": 10,
+        "value_digits": 28,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          7,
+          11,
+          19,
+          31,
+          73,
+          151,
+          331,
+          631,
+          23311,
+          18837001
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          11,
+          151,
+          331,
+          631,
+          23311,
+          18837001
+        ],
+        "nested_qualifying_primes": [
+          11,
+          331,
+          18837001
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 151,
+            "ord_p_2": 15
+          },
+          {
+            "p": 631,
+            "ord_p_2": 45
+          },
+          {
+            "p": 23311,
+            "ord_p_2": 45
+          }
+        ],
+        "new_prime_divisors": [
+          2,
+          7,
+          11,
+          19,
+          73,
+          151,
+          331,
+          631,
+          23311,
+          18837001
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 8,
+        "n": 111,
+        "oddPart": 111,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 12,
+        "ord2_mod_oddPart": 36,
+        "value_digits": 34,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          7,
+          13,
+          19,
+          37,
+          73,
+          109,
+          87211,
+          246241,
+          262657,
+          279073
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          13,
+          73,
+          109,
+          246241,
+          262657,
+          279073
+        ],
+        "nested_qualifying_primes": [
+          109,
+          246241,
+          279073
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 13,
+            "ord_p_2": 12
+          },
+          {
+            "p": 73,
+            "ord_p_2": 9
+          },
+          {
+            "p": 262657,
+            "ord_p_2": 27
+          }
+        ],
+        "new_prime_divisors": [
+          2,
+          5,
+          7,
+          13,
+          19,
+          73,
+          109,
+          87211,
+          246241,
+          262657,
+          279073
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 8,
+        "n": 123,
+        "oddPart": 123,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 20,
+        "ord2_mod_oddPart": 20,
+        "value_digits": 38,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          31,
+          41,
+          61,
+          151,
+          241,
+          331,
+          1321,
+          61681,
+          4562284561
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          61,
+          241,
+          1321,
+          61681,
+          4562284561
+        ],
+        "nested_qualifying_primes": [
+          61,
+          1321,
+          61681,
+          4562284561
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 241,
+            "ord_p_2": 24
+          }
+        ],
+        "new_prime_divisors": [
+          2,
+          5,
+          7,
+          11,
+          13,
+          17,
+          31,
+          61,
+          151,
+          241,
+          331,
+          1321,
+          61681,
+          4562284561
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 8,
+        "n": 129,
+        "oddPart": 129,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 14,
+        "ord2_mod_oddPart": 14,
+        "value_digits": 39,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          7,
+          19,
+          43,
+          73,
+          127,
+          337,
+          5419,
+          92737,
+          649657,
+          77158673929
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          127,
+          337,
+          5419,
+          92737,
+          649657,
+          77158673929
+        ],
+        "nested_qualifying_primes": [
+          5419,
+          77158673929
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 127,
+            "ord_p_2": 7
+          },
+          {
+            "p": 337,
+            "ord_p_2": 21
+          },
+          {
+            "p": 92737,
+            "ord_p_2": 63
+          },
+          {
+            "p": 649657,
+            "ord_p_2": 63
+          }
+        ],
+        "new_prime_divisors": [
+          2,
+          7,
+          19,
+          73,
+          127,
+          337,
+          5419,
+          92737,
+          649657,
+          77158673929
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 8,
+        "n": 141,
+        "oddPart": 141,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 46,
+        "ord2_mod_oddPart": 46,
+        "value_digits": 43,
+        "factorisation_complete": false,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [
+          25
+        ],
+        "prime_divisors_found": [
+          2,
+          3,
+          7,
+          47,
+          139,
+          178481,
+          2796203
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          139,
+          178481,
+          2796203
+        ],
+        "nested_qualifying_primes": [
+          139,
+          2796203
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 178481,
+            "ord_p_2": 23
+          }
+        ],
+        "new_prime_divisors": [
+          2,
+          7,
+          139,
+          178481,
+          2796203
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      }
+    ],
+    "-8": [
+      {
+        "k": -8,
+        "n": 1,
+        "oddPart": 1,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 1,
+        "value_digits": 2,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          5
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          2,
+          5
+        ],
+        "nested_qualifying_primes": [
+          2,
+          5
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          2,
+          5
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": -8,
+        "n": 2,
+        "oddPart": 1,
+        "v2n": 1,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 1,
+        "value_digits": 2,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          3
+        ],
+        "nested_qualifying_primes": [
+          3
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          3
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": -8,
+        "n": 4,
+        "oddPart": 1,
+        "v2n": 2,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 1,
+        "value_digits": 2,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          3
+        ],
+        "nested_qualifying_primes": [
+          3
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          3
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": -8,
+        "n": 5,
+        "oddPart": 5,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 4,
+        "ord2_mod_oddPart": 4,
+        "value_digits": 2,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          5
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [],
+        "nested_qualifying_primes": [],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          2
+        ],
+        "type": "order_blocked_dead",
+        "adjoinable": false
+      },
+      {
+        "k": -8,
+        "n": 6,
+        "oddPart": 3,
+        "v2n": 1,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 2,
+        "value_digits": 2,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [],
+        "nested_qualifying_primes": [],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [],
+        "type": "support_closed_dead",
+        "adjoinable": false
+      },
+      {
+        "k": -8,
+        "n": 8,
+        "oddPart": 1,
+        "v2n": 3,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 1,
+        "value_digits": 3,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          11
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          3,
+          11
+        ],
+        "nested_qualifying_primes": [
+          3,
+          11
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          3,
+          11
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": -8,
+        "n": 12,
+        "oddPart": 3,
+        "v2n": 2,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 2,
+        "value_digits": 4,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          19
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          19
+        ],
+        "nested_qualifying_primes": [
+          19
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          19
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": -8,
+        "n": 18,
+        "oddPart": 9,
+        "v2n": 1,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 6,
+        "value_digits": 6,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          11,
+          331
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          11,
+          331
+        ],
+        "nested_qualifying_primes": [
+          331
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 11,
+            "ord_p_2": 10
+          }
+        ],
+        "new_prime_divisors": [
+          11,
+          331
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": -8,
+        "n": 24,
+        "oddPart": 3,
+        "v2n": 3,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 2,
+        "value_digits": 8,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          43,
+          5419
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          43,
+          5419
+        ],
+        "nested_qualifying_primes": [
+          43,
+          5419
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          43,
+          5419
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": -8,
+        "n": 36,
+        "oddPart": 9,
+        "v2n": 2,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 6,
+        "value_digits": 11,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          67,
+          683,
+          20857
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          67,
+          683,
+          20857
+        ],
+        "nested_qualifying_primes": [
+          67,
+          20857
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 683,
+            "ord_p_2": 22
+          }
+        ],
+        "new_prime_divisors": [
+          67,
+          683,
+          20857
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": -8,
+        "n": 72,
+        "oddPart": 9,
+        "v2n": 3,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 6,
+        "value_digits": 22,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          139,
+          2796203,
+          168749965921
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          139,
+          2796203,
+          168749965921
+        ],
+        "nested_qualifying_primes": [
+          139,
+          168749965921
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 2796203,
+            "ord_p_2": 46
+          }
+        ],
+        "new_prime_divisors": [
+          139,
+          2796203,
+          168749965921
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": -8,
+        "n": 88,
+        "oddPart": 11,
+        "v2n": 3,
+        "D_orderOf_k_mod_oddPart": 5,
+        "ord2_mod_oddPart": 10,
+        "value_digits": 27,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          11,
+          43691,
+          26831423036065352611
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          43691,
+          26831423036065352611
+        ],
+        "nested_qualifying_primes": [
+          26831423036065352611
+        ],
+        "exact_only_qualifying": [
+          {
+            "p": 43691,
+            "ord_p_2": 34
+          }
+        ],
+        "new_prime_divisors": [
+          3,
+          43691,
+          26831423036065352611
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      }
+    ],
+    "3": [
+      {
+        "k": 3,
+        "n": 1,
+        "oddPart": 1,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 1,
+        "value_digits": 1,
+        "type": "abs_value_one",
+        "adjoinable": false
+      }
+    ],
+    "10": [
+      {
+        "k": 10,
+        "n": 1,
+        "oddPart": 1,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 1,
+        "value_digits": 1,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          2
+        ],
+        "nested_qualifying_primes": [
+          2
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          2
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 10,
+        "n": 2,
+        "oddPart": 1,
+        "v2n": 1,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 1,
+        "value_digits": 1,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          3
+        ],
+        "nested_qualifying_primes": [
+          3
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          3
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 10,
+        "n": 6,
+        "oddPart": 3,
+        "v2n": 1,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 2,
+        "value_digits": 2,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [],
+        "nested_qualifying_primes": [],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [],
+        "type": "support_closed_dead",
+        "adjoinable": false
+      },
+      {
+        "k": 10,
+        "n": 18,
+        "oddPart": 9,
+        "v2n": 1,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 6,
+        "value_digits": 6,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2,
+          3,
+          14563
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          14563
+        ],
+        "nested_qualifying_primes": [],
+        "exact_only_qualifying": [
+          {
+            "p": 14563,
+            "ord_p_2": 1618
+          }
+        ],
+        "new_prime_divisors": [
+          14563
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      }
+    ],
+    "0": [
+      {
+        "k": 0,
+        "n": 1,
+        "oddPart": 1,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 1,
+        "value_digits": 1,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [
+          2
+        ],
+        "nested_qualifying_primes": [
+          2
+        ],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [
+          2
+        ],
+        "type": "adjoinable",
+        "adjoinable": true
+      },
+      {
+        "k": 0,
+        "n": 2,
+        "oddPart": 1,
+        "v2n": 1,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 1,
+        "value_digits": 1,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [],
+        "nested_qualifying_primes": [],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [],
+        "type": "support_closed_dead",
+        "adjoinable": false
+      },
+      {
+        "k": 0,
+        "n": 4,
+        "oddPart": 1,
+        "v2n": 2,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 1,
+        "value_digits": 2,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [],
+        "nested_qualifying_primes": [],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [],
+        "type": "support_closed_dead",
+        "adjoinable": false
+      },
+      {
+        "k": 0,
+        "n": 8,
+        "oddPart": 1,
+        "v2n": 3,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 1,
+        "value_digits": 3,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [],
+        "nested_qualifying_primes": [],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [],
+        "type": "support_closed_dead",
+        "adjoinable": false
+      },
+      {
+        "k": 0,
+        "n": 16,
+        "oddPart": 1,
+        "v2n": 4,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 1,
+        "value_digits": 5,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [],
+        "nested_qualifying_primes": [],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [],
+        "type": "support_closed_dead",
+        "adjoinable": false
+      },
+      {
+        "k": 0,
+        "n": 32,
+        "oddPart": 1,
+        "v2n": 5,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 1,
+        "value_digits": 10,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [],
+        "nested_qualifying_primes": [],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [],
+        "type": "support_closed_dead",
+        "adjoinable": false
+      },
+      {
+        "k": 0,
+        "n": 64,
+        "oddPart": 1,
+        "v2n": 6,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 1,
+        "value_digits": 20,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [],
+        "nested_qualifying_primes": [],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [],
+        "type": "support_closed_dead",
+        "adjoinable": false
+      },
+      {
+        "k": 0,
+        "n": 128,
+        "oddPart": 1,
+        "v2n": 7,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 1,
+        "value_digits": 39,
+        "factorisation_complete": true,
+        "primality_above_proven_mr_bound": false,
+        "residual_digits": [],
+        "prime_divisors_found": [
+          2
+        ],
+        "equiv_mismatches": [],
+        "qualifying_primes": [],
+        "nested_qualifying_primes": [],
+        "exact_only_qualifying": [],
+        "new_prime_divisors": [],
+        "type": "support_closed_dead",
+        "adjoinable": false
+      }
+    ],
+    "1": [
+      {
+        "k": 1,
+        "n": 1,
+        "oddPart": 1,
+        "v2n": 0,
+        "D_orderOf_k_mod_oddPart": 1,
+        "ord2_mod_oddPart": 1,
+        "value_digits": 1,
+        "type": "abs_value_one",
+        "adjoinable": false
+      }
+    ]
+  },
+  "equiv_mismatch_total_in_census": 0,
+  "nested_gap_examples_exact_but_not_nested": [
+    {
+      "k": 36,
+      "n": 17,
+      "D": 8,
+      "ord2_oddPart": 8,
+      "exact_only": [
+        {
+          "p": 41,
+          "ord_p_2": 20
+        }
+      ]
+    },
+    {
+      "k": 2,
+      "n": 11,
+      "D": 10,
+      "ord2_oddPart": 10,
+      "exact_only": [
+        {
+          "p": 31,
+          "ord_p_2": 5
+        }
+      ]
+    },
+    {
+      "k": 2,
+      "n": 19,
+      "D": 18,
+      "ord2_oddPart": 18,
+      "exact_only": [
+        {
+          "p": 73,
+          "ord_p_2": 9
+        }
+      ]
+    },
+    {
+      "k": 8,
+      "n": 9,
+      "D": 2,
+      "ord2_oddPart": 6,
+      "exact_only": [
+        {
+          "p": 7,
+          "ord_p_2": 3
+        }
+      ]
+    },
+    {
+      "k": 10,
+      "n": 18,
+      "D": 1,
+      "ord2_oddPart": 6,
+      "exact_only": [
+        {
+          "p": 14563,
+          "ord_p_2": 1618
+        }
+      ]
+    }
+  ],
+  "zsigmondy_unexpected_dead": [],
+  "crt_prime_power_brute": {
+    "total_triples": 50000,
+    "mismatch_count": 0,
+    "mismatches_sample": []
+  },
+  "certified_witnesses": [
+    {
+      "k": 36,
+      "n": 1738,
+      "member_Ak": true,
+      "oddPart": 869,
+      "v2n": 1,
+      "oddPart_factorisation": {
+        "11": 1,
+        "79": 1
+      },
+      "D_orderOf_k_mod_oddPart": 195,
+      "ord2_mod_oddPart": 390
+    },
+    {
+      "k": 36,
+      "n": 21338,
+      "member_Ak": true,
+      "oddPart": 10669,
+      "v2n": 1,
+      "oddPart_factorisation": {
+        "47": 1,
+        "227": 1
+      },
+      "D_orderOf_k_mod_oddPart": 2599,
+      "ord2_mod_oddPart": 5198
+    },
+    {
+      "k": 6,
+      "n": 6611474,
+      "member_Ak": true,
+      "oddPart": 3305737,
+      "v2n": 1,
+      "oddPart_factorisation": {
+        "211": 1,
+        "15667": 1
+      },
+      "D_orderOf_k_mod_oddPart": 39165,
+      "ord2_mod_oddPart": 78330
+    },
+    {
+      "k": 6,
+      "n": 10669,
+      "member_Ak": true,
+      "oddPart": 10669,
+      "v2n": 0,
+      "oddPart_factorisation": {
+        "47": 1,
+        "227": 1
+      },
+      "D_orderOf_k_mod_oddPart": 5198,
+      "ord2_mod_oddPart": 5198
+    },
+    {
+      "k": -3,
+      "n": 5,
+      "member_Ak": true,
+      "oddPart": 5,
+      "v2n": 0,
+      "oddPart_factorisation": {
+        "5": 1
+      },
+      "D_orderOf_k_mod_oddPart": 4,
+      "ord2_mod_oddPart": 4
+    },
+    {
+      "k": -3,
+      "n": 917,
+      "member_Ak": true,
+      "oddPart": 917,
+      "v2n": 0,
+      "oddPart_factorisation": {
+        "7": 1,
+        "131": 1
+      },
+      "D_orderOf_k_mod_oddPart": 390,
+      "ord2_mod_oddPart": 390
+    },
+    {
+      "k": -3,
+      "n": 3223,
+      "member_Ak": true,
+      "oddPart": 3223,
+      "v2n": 0,
+      "oddPart_factorisation": {
+        "11": 1,
+        "293": 1
+      },
+      "D_orderOf_k_mod_oddPart": 1460,
+      "ord2_mod_oddPart": 1460
+    },
+    {
+      "k": -3,
+      "n": 62911,
+      "member_Ak": true,
+      "oddPart": 62911,
+      "v2n": 0,
+      "oddPart_factorisation": {
+        "53": 1,
+        "1187": 1
+      },
+      "D_orderOf_k_mod_oddPart": 30836,
+      "ord2_mod_oddPart": 30836
+    },
+    {
+      "k": -3,
+      "n": 326329,
+      "member_Ak": true,
+      "oddPart": 326329,
+      "v2n": 0,
+      "oddPart_factorisation": {
+        "59": 1,
+        "5531": 1
+      },
+      "D_orderOf_k_mod_oddPart": 22910,
+      "ord2_mod_oddPart": 22910
+    },
+    {
+      "k": -3,
+      "n": 395819,
+      "member_Ak": true,
+      "oddPart": 395819,
+      "v2n": 0,
+      "oddPart_factorisation": {
+        "101": 1,
+        "3919": 1
+      },
+      "D_orderOf_k_mod_oddPart": 195900,
+      "ord2_mod_oddPart": 195900
+    },
+    {
+      "k": 27,
+      "n": 5,
+      "member_Ak": true,
+      "oddPart": 5,
+      "v2n": 0,
+      "oddPart_factorisation": {
+        "5": 1
+      },
+      "D_orderOf_k_mod_oddPart": 4,
+      "ord2_mod_oddPart": 4
+    },
+    {
+      "k": 27,
+      "n": 174934013,
+      "member_Ak": true,
+      "oddPart": 174934013,
+      "v2n": 0,
+      "oddPart_factorisation": {
+        "11213": 1,
+        "15601": 1
+      },
+      "D_orderOf_k_mod_oddPart": 7287800,
+      "ord2_mod_oddPart": 7287800
+    },
+    {
+      "k": 2,
+      "n": 3,
+      "member_Ak": true,
+      "oddPart": 3,
+      "v2n": 0,
+      "oddPart_factorisation": {
+        "3": 1
+      },
+      "D_orderOf_k_mod_oddPart": 2,
+      "ord2_mod_oddPart": 2
+    },
+    {
+      "k": 2,
+      "n": 5,
+      "member_Ak": true,
+      "oddPart": 5,
+      "v2n": 0,
+      "oddPart_factorisation": {
+        "5": 1
+      },
+      "D_orderOf_k_mod_oddPart": 4,
+      "ord2_mod_oddPart": 4
+    },
+    {
+      "k": 2,
+      "n": 7,
+      "member_Ak": true,
+      "oddPart": 7,
+      "v2n": 0,
+      "oddPart_factorisation": {
+        "7": 1
+      },
+      "D_orderOf_k_mod_oddPart": 3,
+      "ord2_mod_oddPart": 3
+    },
+    {
+      "k": 2,
+      "n": 11,
+      "member_Ak": true,
+      "oddPart": 11,
+      "v2n": 0,
+      "oddPart_factorisation": {
+        "11": 1
+      },
+      "D_orderOf_k_mod_oddPart": 10,
+      "ord2_mod_oddPart": 10
+    },
+    {
+      "k": 2,
+      "n": 13,
+      "member_Ak": true,
+      "oddPart": 13,
+      "v2n": 0,
+      "oddPart_factorisation": {
+        "13": 1
+      },
+      "D_orderOf_k_mod_oddPart": 12,
+      "ord2_mod_oddPart": 12
+    },
+    {
+      "k": -1,
+      "n": 3,
+      "member_Ak": true,
+      "oddPart": 3,
+      "v2n": 0,
+      "oddPart_factorisation": {
+        "3": 1
+      },
+      "D_orderOf_k_mod_oddPart": 2,
+      "ord2_mod_oddPart": 2
+    },
+    {
+      "k": -1,
+      "n": 1,
+      "member_Ak": true,
+      "oddPart": 1,
+      "v2n": 0,
+      "oddPart_factorisation": {},
+      "D_orderOf_k_mod_oddPart": 1,
+      "ord2_mod_oddPart": 1
+    }
+  ],
+  "elapsed_seconds": 1.53
+}

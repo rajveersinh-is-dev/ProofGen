@@ -1,0 +1,15 @@
+{
+  "odd_order_transfer_checks": 34,
+  "odd_order_forces_mod6_5_checks": 99,
+  "three_base_obstruction_checked_up_to": 20000,
+  "even_order_forces_even_m_checks": 620,
+  "gap_prime_transfer_iff_checks": 661,
+  "preseed_cofactor_checks": 97,
+  "outside_order_lcm_checks": 25,
+  "dead_end_examples_checked": 6,
+  "reciprocal_smaller_prime_order_checks": 1326,
+  "odd_exp_iff_checks": 1444,
+  "even_legendre_k_checks": 64,
+  "padic_teichmuller_checks": 71,
+  "gap_21_witnesses_verified": 2
+}

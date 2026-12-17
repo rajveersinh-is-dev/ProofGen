@@ -25,3 +25,10 @@ This project is dedicated to **proving and verifying theorems**. Correctness and
 - **Modular decomposition**: Break complex proofs into small, reusable, well-named helper lemmas with explicit mathematical statements.
 - **Maintainable tactics**: Prefer structured `calc`, `have`, `obtain`, `rcases`, and `simp only [...]` over fragile non-terminal `simp` or opaque one-line tactic chains. Use `decide` rather than `native_decide` when kernel verification is required.
 - **Documentation**: Document the mathematical meaning of key definitions, invariants, and non-obvious proof strategies. Preserve existing comments and docstrings unrelated to your edits.
+
+## Toolchain Rules (added 2026-12-13)
+
+- **Rust-First CLI:** Always use `rg` instead of `grep`, `fd` instead of `find`, `sd` instead of `sed`, `eza --tree --level=2` for repo layouts, `bat --style=plain` for reading files, and `jaq`/`xan` for JSON/CSV logs.
+- **Python & Math Execution:** Always use `uv run --with <pkgs>` instead of `pip`/`venv`, and format/lint scripts with `ruff check --fix`. Default to exact arithmetic (`sympy`, `fractions.Fraction`, `z3-solver`) over floating-point approximations when checking inequalities, lemmas, or counterexamples; use `mpmath` only for explicit arbitrary-precision sanity checks.
+- **LaTeX Hygiene:** Prefer `tectonic` (or `latexmk -pdf -interaction=nonstopmode -halt-on-error`) and suppress verbose logs unless an error occurs, parsing failures with `rg -n \"Error|Undefined\" *.log`.
+- **Proof Discipline:** Verify non-trivial algebraic manipulations, quantifier bounds, and edge cases with a concise, deterministic `uv` script before finalizing a proof step. Suppress progress bars and verbose traces; print only pass/fail assertions or explicit counterexamples.

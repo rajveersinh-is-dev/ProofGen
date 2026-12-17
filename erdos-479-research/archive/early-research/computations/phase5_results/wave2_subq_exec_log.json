@@ -1,0 +1,134 @@
+[
+  {
+    "task_id": "W2_SubQ_GroupA_Seeds",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T09:46:27Z",
+    "duration_s": 240.03,
+    "returncode": -1,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W2_SubQ_GroupA_Seeds.md",
+    "stdout_chars": 0,
+    "stderr_snippet": "Timeout after 240s",
+    "status": "TIMEOUT"
+  },
+  {
+    "task_id": "W2_SubQ_GroupA_CrossCheck",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T09:46:27Z",
+    "duration_s": 240.07,
+    "returncode": -1,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W2_SubQ_GroupA_CrossCheck.md",
+    "stdout_chars": 0,
+    "stderr_snippet": "Timeout after 240s",
+    "status": "TIMEOUT"
+  },
+  {
+    "task_id": "W2_SubQ_GroupB_MultiStageCRT",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T09:46:27Z",
+    "duration_s": 240.03,
+    "returncode": -1,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W2_SubQ_GroupB_MultiStageCRT.md",
+    "stdout_chars": 0,
+    "stderr_snippet": "Timeout after 240s",
+    "status": "TIMEOUT"
+  },
+  {
+    "task_id": "W2_SubQ_GroupC_Subgroup",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T09:46:27Z",
+    "duration_s": 240.03,
+    "returncode": -1,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W2_SubQ_GroupC_Subgroup.md",
+    "stdout_chars": 0,
+    "stderr_snippet": "Timeout after 240s",
+    "status": "TIMEOUT"
+  },
+  {
+    "task_id": "W2_SubQ_GroupC_CrossCheck",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T09:46:27Z",
+    "duration_s": 240.03,
+    "returncode": -1,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W2_SubQ_GroupC_CrossCheck.md",
+    "stdout_chars": 0,
+    "stderr_snippet": "Timeout after 240s",
+    "status": "TIMEOUT"
+  },
+  {
+    "task_id": "W2_SubQ_GroupD_LiftingDichotomy",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T09:46:27Z",
+    "duration_s": 212.49,
+    "returncode": 0,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W2_SubQ_GroupD_LiftingDichotomy.md",
+    "stdout_chars": 3448,
+    "stderr_snippet": "\u001b[0m\n> build \u00b7 subq-savant-1.4-free",
+    "status": "OK"
+  },
+  {
+    "task_id": "W2_SubQ_GroupD_MonomialTriangular",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T09:49:59Z",
+    "duration_s": 193.99,
+    "returncode": 0,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W2_SubQ_GroupD_MonomialTriangular.md",
+    "stdout_chars": 3668,
+    "stderr_snippet": "\u001b[0m\n> build \u00b7 subq-savant-1.4-free",
+    "status": "OK"
+  },
+  {
+    "task_id": "W2_SubQ_GroupE_ShiftThreshold",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T09:50:27Z",
+    "duration_s": 240.05,
+    "returncode": -1,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W2_SubQ_GroupE_ShiftThreshold.md",
+    "stdout_chars": 0,
+    "stderr_snippet": "Timeout after 240s",
+    "status": "TIMEOUT"
+  },
+  {
+    "task_id": "W2_SubQ_GroupE_NewFamily",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T09:50:27Z",
+    "duration_s": 240.05,
+    "returncode": -1,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W2_SubQ_GroupE_NewFamily.md",
+    "stdout_chars": 0,
+    "stderr_snippet": "Timeout after 240s",
+    "status": "TIMEOUT"
+  },
+  {
+    "task_id": "W2_SubQ_GroupF_Multiplicity",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T09:50:27Z",
+    "duration_s": 240.05,
+    "returncode": -1,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W2_SubQ_GroupF_Multiplicity.md",
+    "stdout_chars": 0,
+    "stderr_snippet": "Timeout after 240s",
+    "status": "TIMEOUT"
+  },
+  {
+    "task_id": "W2_SubQ_GroupF_Transfer",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T09:50:27Z",
+    "duration_s": 179.61,
+    "returncode": 0,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W2_SubQ_GroupF_Transfer.md",
+    "stdout_chars": 4053,
+    "stderr_snippet": "\u001b[0m\n> build \u00b7 subq-savant-1.4-free",
+    "status": "OK"
+  },
+  {
+    "task_id": "W2_SubQ_GroupG_Lean",
+    "model": "opencode/subq-savant-1.4-free",
+    "started_utc": "2026-12-07T09:50:27Z",
+    "duration_s": 240.06,
+    "returncode": -1,
+    "out_path": "erdos-479-research\\agent_outputs\\phase5\\W2_SubQ_GroupG_Lean.md",
+    "stdout_chars": 0,
+    "stderr_snippet": "Timeout after 240s",
+    "status": "TIMEOUT"
+  }
+]

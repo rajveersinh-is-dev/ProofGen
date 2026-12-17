@@ -1,0 +1,115 @@
+[
+  {
+    "task_id": "W2_SubQ_TrackA_ExactOrd",
+    "track": "Track A (A1, A4)",
+    "model": "opencode/subq-savant-1.4-free",
+    "timeout": 320,
+    "cwd": ".",
+    "out_path": "erdos-479-research/agent_outputs/phase6/wave2/W2_SubQ_TrackA_ExactOrd.md",
+    "prompt": "Do NOT call tools. Keep output <=28 lines, dense and rigorous, tagging claims [PROVED]/[REFUTED]/[OPEN].\nErdos 479: A(k) = {n > 0 : n | 2^n - k}. For n in A(k), M = oddPart(n), Lambda(n) = lcm_{p|M} ord_p(2), X(n) = Lambda(n)/gcd(Lambda(n),n).\nKnown Phase 5: ord_{p^e}(k) = ord_p(k) for odd p^e | n in A(k).\nSingle task: (1) Prove rigorously that ord_M(k) = X(n) EXACTLY for all n in A(k) (checking M=1 too), and (M : Z) | k^{X(n)} - 1.\n(2) Deduce that for k not in {-1,0,1} and any B, {n in A(k) : X(n) <= B} is FINITE (and show k=0, k=-1 are counterexamples if k not in {-1,0,1} is dropped).\n(3) Check 487 in W_{10}^* (where W_k^* = {p odd prime : p !| k, p^2 | k^{ord_p(k)}-1}): verify ord_{487}(2) vs ord_{487}(10) and whether 487 | 2^n - 10 has any solution."
+  },
+  {
+    "task_id": "W2_SubQ_TrackB_GapFamilies",
+    "track": "Track B (B2)",
+    "model": "opencode/subq-savant-1.4-free",
+    "timeout": 320,
+    "cwd": ".",
+    "out_path": "erdos-479-research/agent_outputs/phase6/wave2/W2_SubQ_TrackB_GapFamilies.md",
+    "prompt": "Do NOT call tools. Keep output <=28 lines, dense and rigorous, tagging claims [PROVED]/[REFUTED]/[OPEN].\nErdos 479: A(k) = {n > 0 : n | 2^n - k}.\nSingle task: (1) Prove for odd prime p and e >= 1: p^e in A(k) <-> (p^e : Z) | 2^{p^{e-1}} - k.\n(2) Prove exact generalized pair criterion for k = 2 + sigma * p^E (sigma in {1,-1}, p != q odd primes, E >= 1): p*q in A(k) <-> ord_p(2) | p*q - 1 and p^E ≡ sigma*(2^p - 2) (mod q).\n(3) Verify explicitly the three k ≡ 1 (mod 6) gap families: 85 in A(2 - 5^{12+16t}), 365 in A(2 + 5^{15+72t}), and 133 in A(2 - 7^{1+3t}) (including t=0,1 parity mod 6)."
+  },
+  {
+    "task_id": "W2_SubQ_TrackB_TransferSign",
+    "track": "Track B (B4 Cross-Exam)",
+    "model": "opencode/subq-savant-1.4-free",
+    "timeout": 320,
+    "cwd": ".",
+    "out_path": "erdos-479-research/agent_outputs/phase6/wave2/W2_SubQ_TrackB_TransferSign.md",
+    "prompt": "Do NOT call tools. Keep output <=28 lines, dense and rigorous, tagging claims [PROVED]/[REFUTED]/[OPEN].\nErdos 479: Cross-examine two new power-transfer theorems:\n1. Tinsel's Minus-Target Transfer: For c != 0, t in A(c), m >= 1, prove or refute:\n   m*t in A(-c^m) <-> (exists s, t = 2^s) and (2 | m -> Even c) and forall odd prime p | m, p !| c and ord_p(2^t * c^{-1}) / gcd(ord_p(2^t * c^{-1}), m) = 2.\n   Check ALL edge cases carefully: t = 1 (s = 0), m even with c = 2, v_p(t) >= 1, and p^e || m (LTE lifting!).\n2. Prove: For ANY odd c with c ≡ 2 (mod 3) (i.e. c % 6 = 5) and ANY r >= 1, EVERY t in A(c) satisfies 3^r * t in A(c^{3^r}) (hence A(c).Infinite -> A(c^{3^r}).Infinite unconditionally!)."
+  },
+  {
+    "task_id": "W2_SubQ_CrossExam_TrackB_Density3",
+    "track": "Track B (B3 Cross-Exam)",
+    "model": "opencode/subq-savant-1.4-free",
+    "timeout": 320,
+    "cwd": ".",
+    "out_path": "erdos-479-research/agent_outputs/phase6/wave2/W2_SubQ_CrossExam_TrackB_Density3.md",
+    "prompt": "Do NOT call tools. Keep output <=28 lines, dense and rigorous, tagging claims [PROVED]/[REFUTED]/[OPEN].\nErdos 479: Cross-examine Tinsel's >= 3 solutions > 1 claims:\n1. If k != 1, 2 and omega(|k-2|) >= r, prove there are at least r distinct primes > 1 in A(k) (giving >= 3 on the density-1 set omega(|k-2|) >= 3).\n2. Audit Tinsel's omega(|k-2|) = 2 claim for even k and k ≡ 5 (mod 6):\n   - Even k with omega(|k-2|) = 2: if odd r | 4-k then 2r in A(k); what if |4-k| = 2^s (s >= 2)? Wait: could 2r equal p or q, or could 4 = 2? Check ALL edge cases (e.g. k = 4, 6, 0, -4, etc.)!\n   - k ≡ 5 (mod 6) with omega(|k-2|) = 2: 3 | 2-k and p | 2-k (p > 3); from 8-k, either odd r != 3 divides 8-k (3r in A(k)) or 9 | 8-k (9 in A(k)). Check whether 3r or 9 can ever equal 3 or p, or if |8-k| in {1, 3} can happen with omega(|k-2|)=2!"
+  },
+  {
+    "task_id": "W2_SubQ_CrossExam_TrackC_Height",
+    "track": "Track C (Cross-Exam)",
+    "model": "opencode/subq-savant-1.4-free",
+    "timeout": 320,
+    "cwd": ".",
+    "out_path": "erdos-479-research/agent_outputs/phase6/wave2/W2_SubQ_CrossExam_TrackC_Height.md",
+    "prompt": "Do NOT call tools. Keep output <=28 lines, dense and rigorous, tagging claims [PROVED]/[REFUTED]/[OPEN].\nErdos 479: Audit Tinsel Alpha's Track C excess-height theorem:\nLet k not in {-1,0,1}, C >= 1, H >= 1. Define ExcessEdge C n q p := q.Prime ∧ p.Prime ∧ q | n ∧ p | n ∧ v_q(C) + v_q(n) < v_q(ord_p(2)). Say ExcessChainBound C n H holds if every Chain' of ExcessEdge inside oddPart(n) has length <= H.\nAudit carefully: (1) What if q = 2 in ExcessEdge? Wait: if q = 2, 2 | n, can v_2(ord_p(2)) > v_2(C) + v_2(n) happen and make height infinite or break q < p? Check whether ExcessEdge should restrict q to odd primes (`Odd q` or `q | oddPart n`)!\n(2) With q | oddPart n and p | oddPart n, verify rigorously whether `{n in A(k) : ord_{oddPart n}(2) | C * n^2 and ExcessChainBound C n H}.Finite` holds for EVERY H >= 1 and EVERY d >= 2 (does the proof actually extend to arbitrary d >= 2!)."
+  },
+  {
+    "task_id": "W2_SubQ_TrackF_Cyclotomic",
+    "track": "Track F (Cyclotomic & Groups)",
+    "model": "opencode/subq-savant-1.4-free",
+    "timeout": 320,
+    "cwd": ".",
+    "out_path": "erdos-479-research/agent_outputs/phase6/wave2/W2_SubQ_TrackF_Cyclotomic.md",
+    "prompt": "Do NOT call tools. Keep output <=28 lines, dense and rigorous, tagging claims [PROVED]/[REFUTED]/[OPEN].\nIndependent Approach (Track F — Cyclotomic Factorization & Finite Groups, WITHOUT Phase 5 reductions) for A(k) = {n > 0 : n | 2^n - k}.\n1. For fixed k not in {-1,0,1} and n = 2^a * m (m odd), analyze the cyclotomic / Kummer factorization of 2^n - k = 2^{a} (2^{n-a} - u) or Phi_d(2) factors dividing 2^n - k.\n2. Prove an exact group-theoretic or cyclotomic theorem on divisors of 2^n - k or on A(k) (e.g., classifying primitive divisors, or bounding the index [(Z/mZ)^x : <2>] or cyclotomic coset obstructions).\n3. Search for counterexamples to naive cyclotomic lifting, state the precise obstruction if infinitude cannot be closed unconditionally, and propose a Lean 4 theorem."
+  },
+  {
+    "task_id": "W2_Tinsel_TrackD_Alignment",
+    "track": "Track D (Alignment & Cross-Exam)",
+    "model": "opencode/tinsel-alpha-free",
+    "timeout": 240,
+    "cwd": ".",
+    "files": ["erdos-479-research/agent_outputs/phase6/SHARED_CONTEXT.md"],
+    "out_path": "erdos-479-research/agent_outputs/phase6/wave2/W2_Tinsel_TrackD_Alignment.md",
+    "prompt": "IMPORTANT: Do NOT call any tools. All verified definitions are in SHARED_CONTEXT.md. Output concise pure mathematical analysis, tagging every claim [PROVED]/[CONJECTURED]/[REFUTED]/[OPEN].\nTrack D (Exponent Alignment & Cross-Examination of SubQ's NAP/R(k)):\n1. Analyze `ExpFamAP k`: why fixed-D arithmetic progressions fail on solved cases like `k = -1` (where `3^r in A(-1)` has exponential step, NOT AP!) and check whether `ExpFamAP` holds on `k = 2`, `-2`, or `2^(2^s)`.\n2. Audit SubQ's non-AP criteria: `NAP(k)` (`∃ infinite S, ∀ s ∈ S, ∃ odd Q, Q | 2^s-k ∧ Q ≡ s (mod ord_Q(2))`) and Recurrence Criterion `R(k)` (`s_{t+1} = s_t + ord_{Q_t}(2)`, `Q_{t+1} = Q_t * q_{t+1}` with `q_{t+1} | 2^{s_{t+1}} - k`, `q_{t+1} ≡ 1 (mod ord_{Q_t}(2))`, `Q_t ≡ s_{t+1} (mod ord_{q_{t+1}}(2))`). Verify all congruences and check SubQ's primitive-p obstruction (`ord_p(2) = s` forces `s | Q`).\n3. Can any weaker recurrence or generalized AP alignment be proved unconditionally for any subclass of K_remaining, or is every such construction blocked by Linnik-Chebotarev / simultaneous discrete-log coupling? Propose Lean 4 statements."
+  },
+  {
+    "task_id": "W2_Tinsel_CrossExam_SubQ_LTE",
+    "track": "Track F (Cross-Exam LTE)",
+    "model": "opencode/tinsel-alpha-free",
+    "timeout": 240,
+    "cwd": ".",
+    "files": ["erdos-479-research/agent_outputs/phase6/SHARED_CONTEXT.md"],
+    "out_path": "erdos-479-research/agent_outputs/phase6/wave2/W2_Tinsel_CrossExam_SubQ_LTE.md",
+    "prompt": "IMPORTANT: Do NOT call any tools. Output concise pure mathematical analysis, tagging every claim [PROVED]/[CONJECTURED]/[REFUTED]/[OPEN].\nCross-Examine SubQ Savant's Track F p-adic/LTE claims:\nClaim 1 (`padicVal_A`): Let n in A(k), p odd prime, p | n. Set h = ord_p(2), e = ord_p(k), alpha = v_p(2^h - 1), beta = v_p(k^e - 1). SubQ claims:\n  e | h, h/e | n, v_p(n) <= beta, and v_p(2^n - k) >= min(alpha + v_p(n), beta) with equality unless alpha + v_p(n) = beta.\nAudit EVERY step: check k = 1, k = -1 (where k^e - 1 = 0 so beta = 0 in padicValNat! Watch out for `k^e - 1 = 0`!!), check S = sum A^{mi} k^{e-1-i} ≡ e k^{e-1} (mod p) when p | e (note e | p-1 so p !| e!), and check sharp attainment.\nClaim 2 (SubQ's parity exclusion): If p is an odd prime with p | k - 1 (k odd, e.g. k = 1 - 2^a p^b) and ord_p(2) is even, then p !| n for ALL n in A(k).\nVerify Claim 2 completely and generalize it to ALL odd k and odd primes p with 2 !| ord_p(k) vs 2 | ord_p(2)/ord_p(k)! State exact Lean 4 theorems fixing any k=±1 edge cases."
+  },
+  {
+    "task_id": "W2_Tinsel_TrackF_Cyclotomic",
+    "track": "Track F (Cyclotomic & Groups)",
+    "model": "opencode/tinsel-alpha-free",
+    "timeout": 240,
+    "cwd": ".",
+    "files": ["erdos-479-research/agent_outputs/phase6/SHARED_CONTEXT.md"],
+    "out_path": "erdos-479-research/agent_outputs/phase6/wave2/W2_Tinsel_TrackF_Cyclotomic.md",
+    "prompt": "IMPORTANT: Do NOT call any tools. Output concise pure mathematical analysis, tagging every claim [PROVED]/[CONJECTURED]/[REFUTED]/[OPEN].\nIndependent Approach (Track F — Perspectives 1, 2, 4: Elementary NT, Finite Groups & Cyclotomic Factorization, WITHOUT Phase 5 reductions) for A(k) = {n > 0 : n | 2^n - k}.\n1. Investigate cyclotomic / subgroup-coset factorizations of 2^n - k and exact structural theorems on <(2 : ZMod M)> when M in A(k).\n2. Prove an unconditional theorem (or sharp classification/obstruction) using cyclotomic polynomials, Zsigmondy primitive divisors, or coset structure in (Z/nZ)^x.\n3. Search for counterexamples to any candidate cyclotomic lifting rule, pinpoint the exact obstruction, and propose Lean 4 statements."
+  },
+  {
+    "task_id": "W2_SubQ_TrackF_CRT_Comb",
+    "track": "Track F (CRT & Combinatorial)",
+    "model": "opencode/subq-savant-1.4-free",
+    "timeout": 320,
+    "cwd": ".",
+    "out_path": "erdos-479-research/agent_outputs/phase6/wave2/W2_SubQ_TrackF_CRT_Comb.md",
+    "prompt": "Do NOT call tools. Keep output <=28 lines, dense and rigorous, tagging claims [PROVED]/[REFUTED]/[OPEN].\nIndependent Approach (Track F — Perspectives 5 & 7: CRT/Congruence Constructions & Combinatorial NT, WITHOUT Phase 5 reductions) for A(k) = {n > 0 : n | 2^n - k}.\n1. Explore subset-product / Carmichael-like CRT constructions (compare Erdős-Pomerance / AGP) adapted to 2^n ≡ k (mod n): given a pool of primes p_1,...,p_r with p_i | 2^{L} - k or 2^{a_i} ≡ k (mod p_i), what exact group-theoretic / zero-sum / subgroup-subset-product condition in prod Z/ord_{p_i}(2)Z yields n = prod_{i in S} p_i in A(k)?\n2. Prove an exact criterion or impossibility/obstruction (why inhomogeneous coset targets a_i obstruct pure zero-sum Davenport-constant arguments unless a_i = 0 or aligned).\n3. Propose a Lean 4 theorem."
+  },
+  {
+    "task_id": "W2_Tinsel_TrackF_CRT_Comb",
+    "track": "Track F (CRT & Combinatorial)",
+    "model": "opencode/tinsel-alpha-free",
+    "timeout": 240,
+    "cwd": ".",
+    "files": ["erdos-479-research/agent_outputs/phase6/SHARED_CONTEXT.md"],
+    "out_path": "erdos-479-research/agent_outputs/phase6/wave2/W2_Tinsel_TrackF_CRT_Comb.md",
+    "prompt": "IMPORTANT: Do NOT call any tools. Output concise pure mathematical analysis, tagging every claim [PROVED]/[CONJECTURED]/[REFUTED]/[OPEN].\nIndependent Approach (Track F — Perspectives 5 & 7: CRT/Congruence Constructions & Combinatorial NT, WITHOUT Phase 5 reductions) for A(k) = {n > 0 : n | 2^n - k}.\n1. Analyze combinatorial subset-product / covering-system / CRT constructions for n in A(k): when can primes {p_i} with 2^{a_i} ≡ k (mod p_i) combine into squarefree products n = prod_{i in I} p_i in A(k)?\n2. Compare homogeneous Carmichael (n ≡ 1 mod (p_i - 1)) vs inhomogeneous A(k) (n ≡ a_i mod ord_{p_i}(2)): prove an exact sufficiency theorem for finite pools / covering constraints, and pinpoint the combinatorial obstruction (e.g., Erdős covering-system / Olson-Davenport obstruction when orders share small primes with incompatible residues).\n3. Propose Lean 4 statements."
+  },
+  {
+    "task_id": "W2_Tinsel_TrackF_LeanArch",
+    "track": "Track F (Lean Architecture)",
+    "model": "opencode/tinsel-alpha-free",
+    "timeout": 240,
+    "cwd": ".",
+    "files": ["erdos-479-research/agent_outputs/phase6/SHARED_CONTEXT.md"],
+    "out_path": "erdos-479-research/agent_outputs/phase6/wave2/W2_Tinsel_TrackF_LeanArch.md",
+    "prompt": "IMPORTANT: Do NOT call any tools. Output concise Lean 4 + Mathlib v4.36.0 architecture design.\nPerspective 10 (Lean Proof Architecture for Phase 6):\nDesign the clean, modular Lean 4 module layout extending `ProofGen/Erdos479/` without modifying `Statement.lean` or duplicating Phase 5 helpers.\nCover:\n1. Module 21 (`Phase6LiftingDichotomy.lean`): `lcm_div_gcd_eq`, `orderOf_k_mod_oddPart_eq_outsideOrderIndex`, `oddPart_dvd_k_pow_outsideOrderIndex_sub_one`, `finite_mem_A_of_outsideOrderIndex_le`, `infinite_A_iff_unbounded_outsideOrderIndex`, `ord_487_two/ten`, `not_dvd_of_nonresidue`.\n2. Module 22 (`Phase6PrimePowerGap.lean`): exact gap characterization (`|2-k| = p^e ∧ p ≥ 5`), `card_A_gt_one_ge_omega_two_sub`, `omega_two_sub_eq_two_exists_three` (even / mod 6 = 5), generalized `crt_prime_pair_gap_family_signed`, `85 ∈ A(2-5^m)`, `365 ∈ A(2+5^m)`, `133 ∈ A(2-7^m)`, `p^e ∈ A k ↔ p^e ∣ 2^(p^(e-1)) - k`, `exact_neg_power_transfer_mem_A_iff`, `pow_three_pow_transfer_of_mod_six_eq_five`.\n3. Module 23 (`Phase6MonomialAndAlignment.lean`): `padicVal_A` (fixing `k = ±1`!), `odd_prime_not_dvd_mem_A_of_even_ord_two`, `ExcessEdge` / `ExcessChainBound` finiteness for `d ≥ 2`, `GoodPrimeStep` / `mem_A_mul_prime_iff`, `NAP` / `RecurrenceAlign`.\nCheck Mathlib v4.36.0 naming pitfalls (`padicValNat`, `Nat.Prime.factorization`, `ZMod`, `orderOf`)."
+  }
+]

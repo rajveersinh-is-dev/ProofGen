@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "checks": {
+    "network_and_cycle_checks": 8,
+    "composite_sharp_checks": 9,
+    "order_identity_checks": 499,
+    "preseed_adjoin_checks": 3169,
+    "quantitative_bound_checks": 277,
+    "cross_criterion_and_witness_checks": 1463
+  },
+  "total_checks": 5425
+}

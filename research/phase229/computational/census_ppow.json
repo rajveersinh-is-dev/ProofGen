@@ -1,0 +1,5512 @@
+{
+ "summary": {
+  "pmax": 5000,
+  "k_range": [
+   -90,
+   90
+  ],
+  "validation": {
+   "brute_order_checks": 352,
+   "sympy_checks": 1551,
+   "sympy_mismatches": []
+  },
+  "exact": {
+   "n_k_all_pass": 157,
+   "n_k_with_fail": 24,
+   "n_fail_total": 26,
+   "max_fail_p": 7,
+   "n_fail_p_gt_50": 0,
+   "n_fail_p_gt_100": 0,
+   "fail_p_histogram_small": {
+    "3": 22,
+    "5": 3,
+    "7": 1
+   }
+  },
+  "approx": {
+   "n_k_all_pass": 150,
+   "n_k_with_fail": 31,
+   "n_fail_total": 34,
+   "max_fail_p": 7,
+   "n_fail_p_gt_50": 0,
+   "n_fail_p_gt_100": 0,
+   "fail_p_histogram_small": {
+    "3": 29,
+    "5": 4,
+    "7": 1
+   }
+  },
+  "exact_all_pass_ks": [
+   -90,
+   -89,
+   -88,
+   -87,
+   -86,
+   -85,
+   -84,
+   -83,
+   -82,
+   -81,
+   -79,
+   -78,
+   -77,
+   -76,
+   -75,
+   -74,
+   -73,
+   -72,
+   -71,
+   -70,
+   -69,
+   -68,
+   -67,
+   -66,
+   -65,
+   -64,
+   -63,
+   -62,
+   -61,
+   -60,
+   -59,
+   -58,
+   -57,
+   -55,
+   -54,
+   -53,
+   -52,
+   -51,
+   -50,
+   -49,
+   -48,
+   -47,
+   -46,
+   -45,
+   -43,
+   -42,
+   -41,
+   -40,
+   -39,
+   -38,
+   -37,
+   -36,
+   -35,
+   -34,
+   -33,
+   -31,
+   -30,
+   -29,
+   -28,
+   -27,
+   -26,
+   -25,
+   -24,
+   -23,
+   -22,
+   -21,
+   -20,
+   -19,
+   -18,
+   -16,
+   -15,
+   -14,
+   -13,
+   -12,
+   -11,
+   -10,
+   -9,
+   -7,
+   -6,
+   -5,
+   -4,
+   -3,
+   -2,
+   -1,
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   11,
+   12,
+   13,
+   14,
+   15,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   25,
+   26,
+   27,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   38,
+   39,
+   41,
+   42,
+   43,
+   44,
+   45,
+   47,
+   48,
+   49,
+   50,
+   51,
+   53,
+   54,
+   56,
+   57,
+   59,
+   60,
+   62,
+   63,
+   65,
+   66,
+   68,
+   69,
+   71,
+   72,
+   74,
+   75,
+   77,
+   78,
+   79,
+   80,
+   81,
+   83,
+   84,
+   85,
+   86,
+   87,
+   89,
+   90
+  ],
+  "approx_all_pass_ks": [
+   -90,
+   -89,
+   -88,
+   -87,
+   -86,
+   -85,
+   -84,
+   -83,
+   -82,
+   -81,
+   -79,
+   -78,
+   -77,
+   -76,
+   -75,
+   -74,
+   -73,
+   -72,
+   -71,
+   -70,
+   -69,
+   -68,
+   -67,
+   -66,
+   -65,
+   -63,
+   -62,
+   -61,
+   -60,
+   -59,
+   -58,
+   -57,
+   -55,
+   -54,
+   -53,
+   -52,
+   -51,
+   -50,
+   -49,
+   -48,
+   -47,
+   -46,
+   -45,
+   -43,
+   -42,
+   -41,
+   -40,
+   -39,
+   -38,
+   -37,
+   -36,
+   -35,
+   -34,
+   -33,
+   -31,
+   -30,
+   -29,
+   -28,
+   -27,
+   -26,
+   -25,
+   -24,
+   -23,
+   -22,
+   -21,
+   -20,
+   -19,
+   -18,
+   -16,
+   -15,
+   -14,
+   -13,
+   -12,
+   -11,
+   -10,
+   -9,
+   -7,
+   -6,
+   -5,
+   -4,
+   -3,
+   -2,
+   -1,
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   11,
+   12,
+   13,
+   14,
+   15,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   25,
+   26,
+   27,
+   29,
+   30,
+   31,
+   33,
+   34,
+   35,
+   36,
+   38,
+   39,
+   41,
+   42,
+   43,
+   44,
+   45,
+   47,
+   48,
+   49,
+   50,
+   51,
+   53,
+   54,
+   57,
+   59,
+   60,
+   63,
+   66,
+   69,
+   71,
+   72,
+   74,
+   75,
+   77,
+   78,
+   79,
+   81,
+   83,
+   84,
+   85,
+   86,
+   87,
+   89,
+   90
+  ],
+  "exact_fail_ks": [
+   [
+    -80,
+    3,
+    3,
+    2
+   ],
+   [
+    -56,
+    5,
+    5,
+    1
+   ],
+   [
+    -44,
+    3,
+    3,
+    1
+   ],
+   [
+    -32,
+    3,
+    3,
+    1
+   ],
+   [
+    -17,
+    3,
+    3,
+    1
+   ],
+   [
+    -8,
+    3,
+    3,
+    1
+   ],
+   [
+    10,
+    3,
+    3,
+    1
+   ],
+   [
+    16,
+    3,
+    3,
+    1
+   ],
+   [
+    24,
+    5,
+    5,
+    1
+   ],
+   [
+    28,
+    3,
+    3,
+    1
+   ],
+   [
+    37,
+    3,
+    3,
+    1
+   ],
+   [
+    40,
+    3,
+    3,
+    1
+   ],
+   [
+    46,
+    3,
+    3,
+    1
+   ],
+   [
+    52,
+    3,
+    3,
+    1
+   ],
+   [
+    55,
+    3,
+    3,
+    1
+   ],
+   [
+    58,
+    3,
+    3,
+    1
+   ],
+   [
+    61,
+    3,
+    3,
+    1
+   ],
+   [
+    64,
+    3,
+    0,
+    2
+   ],
+   [
+    67,
+    3,
+    3,
+    1
+   ],
+   [
+    70,
+    3,
+    3,
+    1
+   ],
+   [
+    73,
+    3,
+    3,
+    1
+   ],
+   [
+    76,
+    3,
+    3,
+    1
+   ],
+   [
+    82,
+    3,
+    3,
+    1
+   ],
+   [
+    88,
+    3,
+    3,
+    1
+   ]
+  ],
+  "approx_fail_ks": [
+   [
+    -80,
+    3,
+    3,
+    2
+   ],
+   [
+    -64,
+    3,
+    2,
+    1
+   ],
+   [
+    -56,
+    5,
+    5,
+    1
+   ],
+   [
+    -44,
+    3,
+    3,
+    1
+   ],
+   [
+    -32,
+    3,
+    3,
+    1
+   ],
+   [
+    -17,
+    3,
+    3,
+    1
+   ],
+   [
+    -8,
+    3,
+    3,
+    1
+   ],
+   [
+    10,
+    3,
+    3,
+    1
+   ],
+   [
+    16,
+    3,
+    3,
+    1
+   ],
+   [
+    24,
+    5,
+    5,
+    1
+   ],
+   [
+    28,
+    3,
+    3,
+    1
+   ],
+   [
+    32,
+    3,
+    2,
+    1
+   ],
+   [
+    37,
+    3,
+    3,
+    1
+   ],
+   [
+    40,
+    3,
+    3,
+    1
+   ],
+   [
+    46,
+    3,
+    3,
+    1
+   ],
+   [
+    52,
+    3,
+    3,
+    2
+   ],
+   [
+    55,
+    3,
+    3,
+    1
+   ],
+   [
+    56,
+    3,
+    2,
+    1
+   ],
+   [
+    58,
+    3,
+    3,
+    1
+   ],
+   [
+    61,
+    3,
+    3,
+    1
+   ],
+   [
+    62,
+    3,
+    2,
+    1
+   ],
+   [
+    64,
+    3,
+    0,
+    2
+   ],
+   [
+    65,
+    3,
+    0,
+    1
+   ],
+   [
+    67,
+    3,
+    3,
+    1
+   ],
+   [
+    68,
+    3,
+    2,
+    1
+   ],
+   [
+    70,
+    3,
+    3,
+    1
+   ],
+   [
+    73,
+    3,
+    3,
+    1
+   ],
+   [
+    76,
+    3,
+    3,
+    1
+   ],
+   [
+    80,
+    3,
+    2,
+    1
+   ],
+   [
+    82,
+    3,
+    3,
+    1
+   ],
+   [
+    88,
+    3,
+    3,
+    1
+   ]
+  ]
+ },
+ "per_k": [
+  {
+   "k": -90,
+   "known_family": "",
+   "exact": {
+    "tested": 163,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -89,
+   "known_family": "",
+   "exact": {
+    "tested": 157,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -88,
+   "known_family": "",
+   "exact": {
+    "tested": 143,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -87,
+   "known_family": "",
+   "exact": {
+    "tested": 141,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -86,
+   "known_family": "",
+   "exact": {
+    "tested": 124,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -85,
+   "known_family": "",
+   "exact": {
+    "tested": 149,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -84,
+   "known_family": "",
+   "exact": {
+    "tested": 160,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -83,
+   "known_family": "",
+   "exact": {
+    "tested": 141,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -82,
+   "known_family": "",
+   "exact": {
+    "tested": 156,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -81,
+   "known_family": "",
+   "exact": {
+    "tested": 168,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -80,
+   "known_family": "",
+   "exact": {
+    "tested": 150,
+    "n_fail": 2,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3,
+     7
+    ],
+    "zero_ps": [],
+    "max_fail_p": 7,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 2,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3,
+     7
+    ],
+    "zero_ps": [],
+    "max_fail_p": 7,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -79,
+   "known_family": "",
+   "exact": {
+    "tested": 153,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -78,
+   "known_family": "",
+   "exact": {
+    "tested": 149,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -77,
+   "known_family": "",
+   "exact": {
+    "tested": 124,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -76,
+   "known_family": "",
+   "exact": {
+    "tested": 155,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -75,
+   "known_family": "",
+   "exact": {
+    "tested": 106,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -74,
+   "known_family": "",
+   "exact": {
+    "tested": 139,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -73,
+   "known_family": "",
+   "exact": {
+    "tested": 151,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -72,
+   "known_family": "",
+   "exact": {
+    "tested": 125,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -71,
+   "known_family": "",
+   "exact": {
+    "tested": 151,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -70,
+   "known_family": "",
+   "exact": {
+    "tested": 150,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -69,
+   "known_family": "",
+   "exact": {
+    "tested": 152,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -68,
+   "known_family": "",
+   "exact": {
+    "tested": 140,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -67,
+   "known_family": "",
+   "exact": {
+    "tested": 160,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -66,
+   "known_family": "",
+   "exact": {
+    "tested": 129,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -65,
+   "known_family": "",
+   "exact": {
+    "tested": 137,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -64,
+   "known_family": "\u00b12^i (Phase219 unconditional)",
+   "exact": {
+    "tested": 33,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 668,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 2,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -63,
+   "known_family": "",
+   "exact": {
+    "tested": 127,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -62,
+   "known_family": "",
+   "exact": {
+    "tested": 161,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -61,
+   "known_family": "",
+   "exact": {
+    "tested": 145,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -60,
+   "known_family": "",
+   "exact": {
+    "tested": 147,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -59,
+   "known_family": "",
+   "exact": {
+    "tested": 138,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -58,
+   "known_family": "",
+   "exact": {
+    "tested": 143,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -57,
+   "known_family": "",
+   "exact": {
+    "tested": 168,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -56,
+   "known_family": "",
+   "exact": {
+    "tested": 145,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 5,
+    "first_fail_Pplus": 5,
+    "fail_ps": [
+     5
+    ],
+    "zero_ps": [],
+    "max_fail_p": 5,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 5,
+    "first_fail_Pplus": 5,
+    "fail_ps": [
+     5
+    ],
+    "zero_ps": [],
+    "max_fail_p": 5,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -55,
+   "known_family": "",
+   "exact": {
+    "tested": 148,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -54,
+   "known_family": "",
+   "exact": {
+    "tested": 179,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -53,
+   "known_family": "",
+   "exact": {
+    "tested": 149,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -52,
+   "known_family": "",
+   "exact": {
+    "tested": 144,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -51,
+   "known_family": "",
+   "exact": {
+    "tested": 150,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -50,
+   "known_family": "",
+   "exact": {
+    "tested": 122,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -49,
+   "known_family": "",
+   "exact": {
+    "tested": 81,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -48,
+   "known_family": "",
+   "exact": {
+    "tested": 110,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -47,
+   "known_family": "",
+   "exact": {
+    "tested": 144,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -46,
+   "known_family": "",
+   "exact": {
+    "tested": 141,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -45,
+   "known_family": "",
+   "exact": {
+    "tested": 144,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -44,
+   "known_family": "",
+   "exact": {
+    "tested": 145,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -43,
+   "known_family": "",
+   "exact": {
+    "tested": 158,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -42,
+   "known_family": "",
+   "exact": {
+    "tested": 153,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -41,
+   "known_family": "",
+   "exact": {
+    "tested": 137,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -40,
+   "known_family": "",
+   "exact": {
+    "tested": 149,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -39,
+   "known_family": "",
+   "exact": {
+    "tested": 149,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -38,
+   "known_family": "",
+   "exact": {
+    "tested": 148,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -37,
+   "known_family": "",
+   "exact": {
+    "tested": 140,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -36,
+   "known_family": "",
+   "exact": {
+    "tested": 82,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -35,
+   "known_family": "",
+   "exact": {
+    "tested": 139,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -34,
+   "known_family": "",
+   "exact": {
+    "tested": 147,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -33,
+   "known_family": "",
+   "exact": {
+    "tested": 139,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -32,
+   "known_family": "\u00b12^i (Phase219 unconditional)",
+   "exact": {
+    "tested": 156,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 668,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -31,
+   "known_family": "",
+   "exact": {
+    "tested": 158,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -30,
+   "known_family": "",
+   "exact": {
+    "tested": 142,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -29,
+   "known_family": "",
+   "exact": {
+    "tested": 156,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -28,
+   "known_family": "",
+   "exact": {
+    "tested": 138,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -27,
+   "known_family": "",
+   "exact": {
+    "tested": 50,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -26,
+   "known_family": "",
+   "exact": {
+    "tested": 134,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -25,
+   "known_family": "",
+   "exact": {
+    "tested": 71,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -24,
+   "known_family": "",
+   "exact": {
+    "tested": 153,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -23,
+   "known_family": "",
+   "exact": {
+    "tested": 142,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -22,
+   "known_family": "",
+   "exact": {
+    "tested": 147,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -21,
+   "known_family": "",
+   "exact": {
+    "tested": 151,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -20,
+   "known_family": "",
+   "exact": {
+    "tested": 142,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -19,
+   "known_family": "",
+   "exact": {
+    "tested": 135,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -18,
+   "known_family": "",
+   "exact": {
+    "tested": 125,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -17,
+   "known_family": "",
+   "exact": {
+    "tested": 148,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -16,
+   "known_family": "\u00b12^i (Phase219 unconditional)",
+   "exact": {
+    "tested": 221,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 668,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -15,
+   "known_family": "",
+   "exact": {
+    "tested": 144,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -14,
+   "known_family": "",
+   "exact": {
+    "tested": 138,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -13,
+   "known_family": "",
+   "exact": {
+    "tested": 148,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -12,
+   "known_family": "",
+   "exact": {
+    "tested": 103,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -11,
+   "known_family": "",
+   "exact": {
+    "tested": 146,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -10,
+   "known_family": "",
+   "exact": {
+    "tested": 147,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -9,
+   "known_family": "",
+   "exact": {
+    "tested": 48,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -8,
+   "known_family": "\u00b12^i (Phase219 unconditional)",
+   "exact": {
+    "tested": 122,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 668,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -7,
+   "known_family": "",
+   "exact": {
+    "tested": 136,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -6,
+   "known_family": "",
+   "exact": {
+    "tested": 146,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -5,
+   "known_family": "",
+   "exact": {
+    "tested": 146,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -4,
+   "known_family": "\u00b12^i (Phase219 unconditional)",
+   "exact": {
+    "tested": 56,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 668,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -3,
+   "known_family": "",
+   "exact": {
+    "tested": 102,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -2,
+   "known_family": "\u00b12^i (Phase219 unconditional)",
+   "exact": {
+    "tested": 194,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 668,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": -1,
+   "known_family": "\u00b12^i (Phase219 unconditional)",
+   "exact": {
+    "tested": 1,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 668,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 0,
+   "known_family": "0 (vacuous: no admissible p)",
+   "exact": {
+    "tested": 0,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 0,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 1,
+   "known_family": "\u00b12^i (Phase219 unconditional)",
+   "exact": {
+    "tested": 1,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 668,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 2,
+   "known_family": "\u00b12^i (Phase219 unconditional)",
+   "exact": {
+    "tested": 197,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 668,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 3,
+   "known_family": "",
+   "exact": {
+    "tested": 161,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 4,
+   "known_family": "\u00b12^i (Phase219 unconditional)",
+   "exact": {
+    "tested": 668,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 668,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 5,
+   "known_family": "",
+   "exact": {
+    "tested": 140,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 6,
+   "known_family": "",
+   "exact": {
+    "tested": 153,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 7,
+   "known_family": "",
+   "exact": {
+    "tested": 151,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 8,
+   "known_family": "\u00b12^i (Phase219 unconditional)",
+   "exact": {
+    "tested": 123,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 668,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 9,
+   "known_family": "",
+   "exact": {
+    "tested": 302,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 10,
+   "known_family": "",
+   "exact": {
+    "tested": 150,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 11,
+   "known_family": "",
+   "exact": {
+    "tested": 150,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 12,
+   "known_family": "",
+   "exact": {
+    "tested": 161,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 13,
+   "known_family": "",
+   "exact": {
+    "tested": 136,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 14,
+   "known_family": "",
+   "exact": {
+    "tested": 146,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 15,
+   "known_family": "",
+   "exact": {
+    "tested": 147,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 16,
+   "known_family": "\u00b12^i (Phase219 unconditional)",
+   "exact": {
+    "tested": 391,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 668,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 17,
+   "known_family": "",
+   "exact": {
+    "tested": 130,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 18,
+   "known_family": "",
+   "exact": {
+    "tested": 132,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 19,
+   "known_family": "",
+   "exact": {
+    "tested": 144,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 20,
+   "known_family": "",
+   "exact": {
+    "tested": 128,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 21,
+   "known_family": "",
+   "exact": {
+    "tested": 139,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 22,
+   "known_family": "",
+   "exact": {
+    "tested": 142,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 23,
+   "known_family": "",
+   "exact": {
+    "tested": 146,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 24,
+   "known_family": "",
+   "exact": {
+    "tested": 141,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 5,
+    "first_fail_Pplus": 5,
+    "fail_ps": [
+     5
+    ],
+    "zero_ps": [],
+    "max_fail_p": 5,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 5,
+    "first_fail_Pplus": 5,
+    "fail_ps": [
+     5
+    ],
+    "zero_ps": [],
+    "max_fail_p": 5,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 25,
+   "known_family": "",
+   "exact": {
+    "tested": 304,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 26,
+   "known_family": "",
+   "exact": {
+    "tested": 165,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 27,
+   "known_family": "",
+   "exact": {
+    "tested": 147,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 28,
+   "known_family": "",
+   "exact": {
+    "tested": 154,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 29,
+   "known_family": "",
+   "exact": {
+    "tested": 133,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 30,
+   "known_family": "",
+   "exact": {
+    "tested": 139,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 31,
+   "known_family": "",
+   "exact": {
+    "tested": 139,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 32,
+   "known_family": "\u00b12^i (Phase219 unconditional)",
+   "exact": {
+    "tested": 152,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 668,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 2,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 33,
+   "known_family": "",
+   "exact": {
+    "tested": 149,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 34,
+   "known_family": "",
+   "exact": {
+    "tested": 143,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 35,
+   "known_family": "",
+   "exact": {
+    "tested": 148,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 36,
+   "known_family": "",
+   "exact": {
+    "tested": 270,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 37,
+   "known_family": "",
+   "exact": {
+    "tested": 144,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 38,
+   "known_family": "",
+   "exact": {
+    "tested": 143,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 39,
+   "known_family": "",
+   "exact": {
+    "tested": 135,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 40,
+   "known_family": "",
+   "exact": {
+    "tested": 142,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 41,
+   "known_family": "",
+   "exact": {
+    "tested": 146,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 42,
+   "known_family": "",
+   "exact": {
+    "tested": 148,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 43,
+   "known_family": "",
+   "exact": {
+    "tested": 134,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 44,
+   "known_family": "",
+   "exact": {
+    "tested": 148,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 45,
+   "known_family": "",
+   "exact": {
+    "tested": 137,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 46,
+   "known_family": "",
+   "exact": {
+    "tested": 150,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 47,
+   "known_family": "",
+   "exact": {
+    "tested": 142,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 48,
+   "known_family": "",
+   "exact": {
+    "tested": 159,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 49,
+   "known_family": "",
+   "exact": {
+    "tested": 280,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 50,
+   "known_family": "",
+   "exact": {
+    "tested": 135,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 51,
+   "known_family": "",
+   "exact": {
+    "tested": 156,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 52,
+   "known_family": "",
+   "exact": {
+    "tested": 148,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 2,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3,
+     5
+    ],
+    "zero_ps": [],
+    "max_fail_p": 5,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 53,
+   "known_family": "",
+   "exact": {
+    "tested": 148,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 54,
+   "known_family": "",
+   "exact": {
+    "tested": 179,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 55,
+   "known_family": "",
+   "exact": {
+    "tested": 134,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 56,
+   "known_family": "",
+   "exact": {
+    "tested": 136,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 2,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 57,
+   "known_family": "",
+   "exact": {
+    "tested": 146,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 58,
+   "known_family": "",
+   "exact": {
+    "tested": 150,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 59,
+   "known_family": "",
+   "exact": {
+    "tested": 148,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 60,
+   "known_family": "",
+   "exact": {
+    "tested": 151,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 61,
+   "known_family": "",
+   "exact": {
+    "tested": 141,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 62,
+   "known_family": "",
+   "exact": {
+    "tested": 144,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 2,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 63,
+   "known_family": "",
+   "exact": {
+    "tested": 153,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 64,
+   "known_family": "\u00b12^i (Phase219 unconditional)",
+   "exact": {
+    "tested": 415,
+    "n_fail": 2,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 0,
+    "fail_ps": [
+     3,
+     5
+    ],
+    "zero_ps": [
+     3
+    ],
+    "max_fail_p": 5,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 668,
+    "n_fail": 2,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 0,
+    "fail_ps": [
+     3,
+     5
+    ],
+    "zero_ps": [
+     3
+    ],
+    "max_fail_p": 5,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 65,
+   "known_family": "",
+   "exact": {
+    "tested": 137,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 0,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 66,
+   "known_family": "",
+   "exact": {
+    "tested": 145,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 67,
+   "known_family": "",
+   "exact": {
+    "tested": 134,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 68,
+   "known_family": "",
+   "exact": {
+    "tested": 150,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 2,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 69,
+   "known_family": "",
+   "exact": {
+    "tested": 145,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 70,
+   "known_family": "",
+   "exact": {
+    "tested": 142,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 71,
+   "known_family": "",
+   "exact": {
+    "tested": 151,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 72,
+   "known_family": "",
+   "exact": {
+    "tested": 129,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 73,
+   "known_family": "",
+   "exact": {
+    "tested": 147,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 74,
+   "known_family": "",
+   "exact": {
+    "tested": 152,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 75,
+   "known_family": "",
+   "exact": {
+    "tested": 165,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 76,
+   "known_family": "",
+   "exact": {
+    "tested": 147,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 77,
+   "known_family": "",
+   "exact": {
+    "tested": 158,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 78,
+   "known_family": "",
+   "exact": {
+    "tested": 150,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 79,
+   "known_family": "",
+   "exact": {
+    "tested": 136,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 80,
+   "known_family": "",
+   "exact": {
+    "tested": 139,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 2,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 81,
+   "known_family": "",
+   "exact": {
+    "tested": 258,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 82,
+   "known_family": "",
+   "exact": {
+    "tested": 142,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 83,
+   "known_family": "",
+   "exact": {
+    "tested": 135,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 84,
+   "known_family": "",
+   "exact": {
+    "tested": 144,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 85,
+   "known_family": "",
+   "exact": {
+    "tested": 137,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 86,
+   "known_family": "",
+   "exact": {
+    "tested": 146,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 87,
+   "known_family": "",
+   "exact": {
+    "tested": 135,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 88,
+   "known_family": "",
+   "exact": {
+    "tested": 154,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 1,
+    "all_pass": false,
+    "first_fail_p": 3,
+    "first_fail_Pplus": 3,
+    "fail_ps": [
+     3
+    ],
+    "zero_ps": [],
+    "max_fail_p": 3,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 89,
+   "known_family": "",
+   "exact": {
+    "tested": 131,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 667,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  },
+  {
+   "k": 90,
+   "known_family": "",
+   "exact": {
+    "tested": 143,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   },
+   "approx": {
+    "tested": 666,
+    "n_fail": 0,
+    "all_pass": true,
+    "first_fail_p": null,
+    "first_fail_Pplus": null,
+    "fail_ps": [],
+    "zero_ps": [],
+    "max_fail_p": null,
+    "fails_over_50": 0
+   }
+  }
+ ]
+}

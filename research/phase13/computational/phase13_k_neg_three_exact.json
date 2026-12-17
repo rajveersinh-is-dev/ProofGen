@@ -1,0 +1,563 @@
+{
+  "k": -3,
+  "p_max": 130,
+  "order_cap": 1000000,
+  "summary": {
+    "p_max": 130,
+    "k": -3,
+    "primes_done": 29,
+    "admissible": 11,
+    "unsplit_cases": 0,
+    "total_representations": 10,
+    "total_sharp_true": 6,
+    "total_validated": 6,
+    "max_validated_n_bits": 19,
+    "inconsistencies": 0
+  },
+  "stats": [
+    {
+      "p": 5,
+      "N_bits": 6,
+      "d": 4,
+      "a": 1,
+      "factors": {
+        "5": 1,
+        "7": 1
+      },
+      "unsplit": [],
+      "admissible": true,
+      "num_divisors": 4,
+      "representations": 2,
+      "sharp_true": 1,
+      "sharp_false": 0,
+      "sharp_unknown": 1,
+      "validated": [
+        "1"
+      ]
+    },
+    {
+      "p": 7,
+      "N_bits": 8,
+      "d": 3,
+      "a": 2,
+      "factors": {
+        "131": 1
+      },
+      "unsplit": [],
+      "admissible": true,
+      "num_divisors": 2,
+      "representations": 1,
+      "sharp_true": 1,
+      "sharp_false": 0,
+      "sharp_unknown": 0,
+      "validated": [
+        "131"
+      ]
+    },
+    {
+      "p": 11,
+      "N_bits": 12,
+      "d": 10,
+      "a": 3,
+      "factors": {
+        "7": 1,
+        "293": 1
+      },
+      "unsplit": [],
+      "admissible": true,
+      "num_divisors": 4,
+      "representations": 1,
+      "sharp_true": 1,
+      "sharp_false": 0,
+      "sharp_unknown": 0,
+      "validated": [
+        "293"
+      ]
+    },
+    {
+      "p": 13,
+      "N_bits": 14,
+      "d": 12,
+      "a": 10,
+      "factors": {
+        "5": 1,
+        "11": 1,
+        "149": 1
+      },
+      "unsplit": [],
+      "admissible": false
+    },
+    {
+      "p": 17,
+      "N_bits": 18,
+      "d": 8,
+      "a": null,
+      "factors": {
+        "5": 2,
+        "7": 2,
+        "107": 1
+      },
+      "unsplit": [],
+      "admissible": false
+    },
+    {
+      "p": 19,
+      "N_bits": 20,
+      "d": 18,
+      "a": 4,
+      "factors": {
+        "29": 1,
+        "101": 1,
+        "179": 1
+      },
+      "unsplit": [],
+      "admissible": false
+    },
+    {
+      "p": 23,
+      "N_bits": 24,
+      "d": 11,
+      "a": null,
+      "factors": {
+        "7": 1,
+        "11": 1,
+        "108943": 1
+      },
+      "unsplit": [],
+      "admissible": false
+    },
+    {
+      "p": 29,
+      "N_bits": 30,
+      "d": 28,
+      "a": 19,
+      "factors": {
+        "5": 1,
+        "7": 1,
+        "1901": 1,
+        "8069": 1
+      },
+      "unsplit": [],
+      "admissible": true,
+      "num_divisors": 16,
+      "representations": 0,
+      "sharp_true": 0,
+      "sharp_false": 0,
+      "sharp_unknown": 0,
+      "validated": []
+    },
+    {
+      "p": 31,
+      "N_bits": 32,
+      "d": 5,
+      "a": null,
+      "factors": {
+        "83": 1,
+        "1277": 1,
+        "20261": 1
+      },
+      "unsplit": [],
+      "admissible": false
+    },
+    {
+      "p": 37,
+      "N_bits": 38,
+      "d": 36,
+      "a": 8,
+      "factors": {
+        "5": 2,
+        "35573": 1,
+        "154543": 1
+      },
+      "unsplit": [],
+      "admissible": false
+    },
+    {
+      "p": 41,
+      "N_bits": 42,
+      "d": 20,
+      "a": null,
+      "factors": {
+        "5": 1,
+        "7": 1,
+        "62829235873": 1
+      },
+      "unsplit": [],
+      "admissible": false
+    },
+    {
+      "p": 43,
+      "N_bits": 44,
+      "d": 14,
+      "a": null,
+      "factors": {
+        "11": 1,
+        "53": 1,
+        "97": 1,
+        "155542661": 1
+      },
+      "unsplit": [],
+      "admissible": false
+    },
+    {
+      "p": 47,
+      "N_bits": 48,
+      "d": 23,
+      "a": null,
+      "factors": {
+        "7": 1,
+        "29": 1,
+        "693288119977": 1
+      },
+      "unsplit": [],
+      "admissible": false
+    },
+    {
+      "p": 53,
+      "N_bits": 54,
+      "d": 52,
+      "a": 43,
+      "factors": {
+        "5": 1,
+        "7": 1,
+        "11": 1,
+        "1187": 1,
+        "19709623201": 1
+      },
+      "unsplit": [],
+      "admissible": true,
+      "num_divisors": 32,
+      "representations": 3,
+      "sharp_true": 1,
+      "sharp_false": 1,
+      "sharp_unknown": 1,
+      "validated": [
+        "1187"
+      ]
+    },
+    {
+      "p": 59,
+      "N_bits": 60,
+      "d": 58,
+      "a": 21,
+      "factors": {
+        "7": 2,
+        "5531": 1,
+        "93251": 1,
+        "22809539": 1
+      },
+      "unsplit": [],
+      "admissible": true,
+      "num_divisors": 24,
+      "representations": 2,
+      "sharp_true": 1,
+      "sharp_false": 1,
+      "sharp_unknown": 0,
+      "validated": [
+        "5531"
+      ]
+    },
+    {
+      "p": 61,
+      "N_bits": 62,
+      "d": 60,
+      "a": 36,
+      "factors": {
+        "5": 1,
+        "461168601842738791": 1
+      },
+      "unsplit": [],
+      "admissible": false
+    },
+    {
+      "p": 67,
+      "N_bits": 68,
+      "d": 66,
+      "a": 6,
+      "factors": {
+        "147573952589676412931": 1
+      },
+      "unsplit": [],
+      "admissible": false
+    },
+    {
+      "p": 71,
+      "N_bits": 72,
+      "d": 35,
+      "a": null,
+      "factors": {
+        "7": 1,
+        "1714488917": 1,
+        "196741949329": 1
+      },
+      "unsplit": [],
+      "admissible": false
+    },
+    {
+      "p": 73,
+      "N_bits": 74,
+      "d": 9,
+      "a": null,
+      "factors": {
+        "5": 1,
+        "11": 1,
+        "171722417558896189589": 1
+      },
+      "unsplit": [],
+      "admissible": false
+    },
+    {
+      "p": 79,
+      "N_bits": 80,
+      "d": 39,
+      "a": 10,
+      "factors": {
+        "59": 1,
+        "701": 1,
+        "55134031": 1,
+        "265081782179": 1
+      },
+      "unsplit": [],
+      "admissible": true,
+      "num_divisors": 16,
+      "representations": 0,
+      "sharp_true": 0,
+      "sharp_false": 0,
+      "sharp_unknown": 0,
+      "validated": []
+    },
+    {
+      "p": 83,
+      "N_bits": 84,
+      "d": 82,
+      "a": 31,
+      "factors": {
+        "7": 1,
+        "11": 1,
+        "197": 1,
+        "69439": 1,
+        "9181829646439421": 1
+      },
+      "unsplit": [],
+      "admissible": true,
+      "num_divisors": 32,
+      "representations": 0,
+      "sharp_true": 0,
+      "sharp_false": 0,
+      "sharp_unknown": 0,
+      "validated": []
+    },
+    {
+      "p": 89,
+      "N_bits": 90,
+      "d": 11,
+      "a": null,
+      "factors": {
+        "5": 1,
+        "7": 1,
+        "11411": 1,
+        "296131229": 1,
+        "5233517194231": 1
+      },
+      "unsplit": [],
+      "admissible": false
+    },
+    {
+      "p": 97,
+      "N_bits": 98,
+      "d": 48,
+      "a": 43,
+      "factors": {
+        "5": 2,
+        "443": 1,
+        "487": 1,
+        "1451": 1,
+        "9917839": 1,
+        "2041514255723": 1
+      },
+      "unsplit": [],
+      "admissible": true,
+      "num_divisors": 96,
+      "representations": 0,
+      "sharp_true": 0,
+      "sharp_false": 0,
+      "sharp_unknown": 0,
+      "validated": []
+    },
+    {
+      "p": 101,
+      "N_bits": 102,
+      "d": 100,
+      "a": 19,
+      "factors": {
+        "5": 1,
+        "7": 2,
+        "727": 1,
+        "3919": 1,
+        "3632066599369138141423": 1
+      },
+      "unsplit": [],
+      "admissible": true,
+      "num_divisors": 48,
+      "representations": 1,
+      "sharp_true": 1,
+      "sharp_false": 0,
+      "sharp_unknown": 0,
+      "validated": [
+        "3919"
+      ]
+    },
+    {
+      "p": 103,
+      "N_bits": 104,
+      "d": 51,
+      "a": 9,
+      "factors": {
+        "11": 1,
+        "29": 1,
+        "3203": 1,
+        "392812373": 1,
+        "25267179912419651": 1
+      },
+      "unsplit": [],
+      "admissible": false
+    },
+    {
+      "p": 107,
+      "N_bits": 108,
+      "d": 106,
+      "a": 17,
+      "factors": {
+        "7": 1,
+        "473531": 1,
+        "48951170440557478479030943": 1
+      },
+      "unsplit": [],
+      "admissible": true,
+      "num_divisors": 8,
+      "representations": 0,
+      "sharp_true": 0,
+      "sharp_false": 0,
+      "sharp_unknown": 0,
+      "validated": []
+    },
+    {
+      "p": 109,
+      "N_bits": 110,
+      "d": 36,
+      "a": null,
+      "factors": {
+        "5": 1,
+        "1201": 1,
+        "28976429": 1,
+        "3730024228806121761107": 1
+      },
+      "unsplit": [],
+      "admissible": false
+    },
+    {
+      "p": 113,
+      "N_bits": 114,
+      "d": 28,
+      "a": null,
+      "factors": {
+        "5": 1,
+        "7": 1,
+        "11": 1,
+        "83": 1,
+        "173": 1,
+        "409": 1,
+        "941": 1,
+        "716415251": 1,
+        "6812818688267": 1
+      },
+      "unsplit": [],
+      "admissible": false
+    },
+    {
+      "p": 127,
+      "N_bits": 128,
+      "d": 7,
+      "a": null,
+      "factors": {
+        "79": 1,
+        "60824497": 1,
+        "35408198551781170063534027037": 1
+      },
+      "unsplit": [],
+      "admissible": false
+    }
+  ],
+  "records": [
+    {
+      "p": 5,
+      "M": "1",
+      "M_bits": 1,
+      "sharp": true,
+      "exact_membership": true
+    },
+    {
+      "p": 5,
+      "M": "5",
+      "M_bits": 3,
+      "sharp": null,
+      "exact_membership": false
+    },
+    {
+      "p": 7,
+      "M": "131",
+      "M_bits": 8,
+      "sharp": true,
+      "exact_membership": true
+    },
+    {
+      "p": 11,
+      "M": "293",
+      "M_bits": 9,
+      "sharp": true,
+      "exact_membership": true
+    },
+    {
+      "p": 53,
+      "M": "1187",
+      "M_bits": 11,
+      "sharp": true,
+      "exact_membership": true
+    },
+    {
+      "p": 53,
+      "M": "137967362407",
+      "M_bits": 38,
+      "sharp": null,
+      "exact_membership": false
+    },
+    {
+      "p": 53,
+      "M": "116976613697935",
+      "M_bits": 47,
+      "sharp": false,
+      "exact_membership": false
+    },
+    {
+      "p": 59,
+      "M": "5531",
+      "M_bits": 13,
+      "sharp": true,
+      "exact_membership": true
+    },
+    {
+      "p": 59,
+      "M": "25272792769",
+      "M_bits": 35,
+      "sharp": false,
+      "exact_membership": false
+    },
+    {
+      "p": 101,
+      "M": "3919",
+      "M_bits": 12,
+      "sharp": true,
+      "exact_membership": true
+    }
+  ]
+}

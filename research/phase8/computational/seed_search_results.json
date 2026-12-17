@@ -1,0 +1,8063 @@
+{
+  "n_max": 500000,
+  "k_max": 60,
+  "num_candidates": 113,
+  "top_25_candidates": [
+    {
+      "k": -26,
+      "nontrivial_witnesses_le_nmax": 24,
+      "smallest_witnesses": [
+        2,
+        6,
+        7,
+        10,
+        18,
+        30,
+        50,
+        54,
+        70,
+        90,
+        150,
+        187,
+        270,
+        450,
+        1003
+      ],
+      "max_outside_order_index": 2662,
+      "distinct_outside_order_indices": 13,
+      "distinct_odd_primes_observed": 14,
+      "sample_odd_primes": [
+        3,
+        5,
+        7,
+        11,
+        17,
+        37,
+        47,
+        59,
+        71,
+        223,
+        239,
+        971
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 2,
+          "factors": {
+            "2": 1
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 6,
+          "factors": {
+            "2": 1,
+            "3": 1
+          },
+          "odd_part": 3,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 1
+          }
+        },
+        {
+          "n": 7,
+          "factors": {
+            "7": 1
+          },
+          "odd_part": 7,
+          "omega_odd": 1,
+          "lambda": 3,
+          "outside_order_index": 3,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "7": 3
+          },
+          "ordk_primes": {
+            "7": 3
+          }
+        },
+        {
+          "n": 10,
+          "factors": {
+            "2": 1,
+            "5": 1
+          },
+          "odd_part": 5,
+          "omega_odd": 1,
+          "lambda": 4,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "5": 4
+          },
+          "ordk_primes": {
+            "5": 2
+          }
+        },
+        {
+          "n": 18,
+          "factors": {
+            "2": 1,
+            "3": 2
+          },
+          "odd_part": 9,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 1,
+          "lifting_excess": 3,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 1
+          }
+        },
+        {
+          "n": 30,
+          "factors": {
+            "2": 1,
+            "3": 1,
+            "5": 1
+          },
+          "odd_part": 15,
+          "omega_odd": 2,
+          "lambda": 4,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2,
+            "5": 4
+          },
+          "ordk_primes": {
+            "3": 1,
+            "5": 2
+          }
+        },
+        {
+          "n": 50,
+          "factors": {
+            "2": 1,
+            "5": 2
+          },
+          "odd_part": 25,
+          "omega_odd": 1,
+          "lambda": 4,
+          "outside_order_index": 2,
+          "lifting_excess": 5,
+          "ord2_primes": {
+            "5": 4
+          },
+          "ordk_primes": {
+            "5": 2
+          }
+        },
+        {
+          "n": 54,
+          "factors": {
+            "2": 1,
+            "3": 3
+          },
+          "odd_part": 27,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 1,
+          "lifting_excess": 9,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 1
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 4,
+        "even": true,
+        "two_sub_k_factors": {
+          "2": 2,
+          "7": 1
+        },
+        "applicable_transfers": [
+          "even_base_2pow_and_order_transfer (reaches k^(2^r) and k^m when ord_p(2), ord_p(k) | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 200.76
+    },
+    {
+      "k": 18,
+      "nontrivial_witnesses_le_nmax": 17,
+      "smallest_witnesses": [
+        2,
+        14,
+        35,
+        77,
+        98,
+        686,
+        1715,
+        5957,
+        18995,
+        26075,
+        43921,
+        49901,
+        52334,
+        86555,
+        102475
+      ],
+      "max_outside_order_index": 24702,
+      "distinct_outside_order_indices": 14,
+      "distinct_odd_primes_observed": 18,
+      "sample_odd_primes": [
+        5,
+        7,
+        11,
+        23,
+        29,
+        37,
+        131,
+        137,
+        139,
+        149,
+        167,
+        191
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 2,
+          "factors": {
+            "2": 1
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 14,
+          "factors": {
+            "2": 1,
+            "7": 1
+          },
+          "odd_part": 7,
+          "omega_odd": 1,
+          "lambda": 3,
+          "outside_order_index": 3,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "7": 3
+          },
+          "ordk_primes": {
+            "7": 3
+          }
+        },
+        {
+          "n": 35,
+          "factors": {
+            "5": 1,
+            "7": 1
+          },
+          "odd_part": 35,
+          "omega_odd": 2,
+          "lambda": 12,
+          "outside_order_index": 12,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "5": 4,
+            "7": 3
+          },
+          "ordk_primes": {
+            "5": 4,
+            "7": 3
+          }
+        },
+        {
+          "n": 77,
+          "factors": {
+            "7": 1,
+            "11": 1
+          },
+          "odd_part": 77,
+          "omega_odd": 2,
+          "lambda": 30,
+          "outside_order_index": 30,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "7": 3,
+            "11": 10
+          },
+          "ordk_primes": {
+            "7": 3,
+            "11": 10
+          }
+        },
+        {
+          "n": 98,
+          "factors": {
+            "2": 1,
+            "7": 2
+          },
+          "odd_part": 49,
+          "omega_odd": 1,
+          "lambda": 3,
+          "outside_order_index": 3,
+          "lifting_excess": 7,
+          "ord2_primes": {
+            "7": 3
+          },
+          "ordk_primes": {
+            "7": 3
+          }
+        },
+        {
+          "n": 686,
+          "factors": {
+            "2": 1,
+            "7": 3
+          },
+          "odd_part": 343,
+          "omega_odd": 1,
+          "lambda": 3,
+          "outside_order_index": 3,
+          "lifting_excess": 49,
+          "ord2_primes": {
+            "7": 3
+          },
+          "ordk_primes": {
+            "7": 3
+          }
+        },
+        {
+          "n": 1715,
+          "factors": {
+            "5": 1,
+            "7": 3
+          },
+          "odd_part": 1715,
+          "omega_odd": 2,
+          "lambda": 12,
+          "outside_order_index": 12,
+          "lifting_excess": 49,
+          "ord2_primes": {
+            "5": 4,
+            "7": 3
+          },
+          "ordk_primes": {
+            "5": 4,
+            "7": 3
+          }
+        },
+        {
+          "n": 5957,
+          "factors": {
+            "7": 1,
+            "23": 1,
+            "37": 1
+          },
+          "odd_part": 5957,
+          "omega_odd": 3,
+          "lambda": 396,
+          "outside_order_index": 396,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "7": 3,
+            "23": 11,
+            "37": 36
+          },
+          "ordk_primes": {
+            "7": 3,
+            "23": 11,
+            "37": 36
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 0,
+        "even": true,
+        "two_sub_k_factors": {
+          "2": 4
+        },
+        "applicable_transfers": [
+          "even_base_2pow_and_order_transfer (reaches k^(2^r) and k^m when ord_p(2), ord_p(k) | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 197.18
+    },
+    {
+      "k": -54,
+      "nontrivial_witnesses_le_nmax": 15,
+      "smallest_witnesses": [
+        2,
+        7,
+        58,
+        91,
+        247,
+        403,
+        1273,
+        28483,
+        29149,
+        34813,
+        115066,
+        115567,
+        199633,
+        277609,
+        452317
+      ],
+      "max_outside_order_index": 19116,
+      "distinct_outside_order_indices": 14,
+      "distinct_odd_primes_observed": 17,
+      "sample_odd_primes": [
+        7,
+        13,
+        19,
+        29,
+        31,
+        43,
+        67,
+        79,
+        103,
+        157,
+        163,
+        283
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 2,
+          "factors": {
+            "2": 1
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 7,
+          "factors": {
+            "7": 1
+          },
+          "odd_part": 7,
+          "omega_odd": 1,
+          "lambda": 3,
+          "outside_order_index": 3,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "7": 3
+          },
+          "ordk_primes": {
+            "7": 3
+          }
+        },
+        {
+          "n": 58,
+          "factors": {
+            "2": 1,
+            "29": 1
+          },
+          "odd_part": 29,
+          "omega_odd": 1,
+          "lambda": 28,
+          "outside_order_index": 14,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "29": 28
+          },
+          "ordk_primes": {
+            "29": 14
+          }
+        },
+        {
+          "n": 91,
+          "factors": {
+            "7": 1,
+            "13": 1
+          },
+          "odd_part": 91,
+          "omega_odd": 2,
+          "lambda": 12,
+          "outside_order_index": 12,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "7": 3,
+            "13": 12
+          },
+          "ordk_primes": {
+            "7": 3,
+            "13": 12
+          }
+        },
+        {
+          "n": 247,
+          "factors": {
+            "13": 1,
+            "19": 1
+          },
+          "odd_part": 247,
+          "omega_odd": 2,
+          "lambda": 36,
+          "outside_order_index": 36,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "13": 12,
+            "19": 18
+          },
+          "ordk_primes": {
+            "13": 12,
+            "19": 18
+          }
+        },
+        {
+          "n": 403,
+          "factors": {
+            "13": 1,
+            "31": 1
+          },
+          "odd_part": 403,
+          "omega_odd": 2,
+          "lambda": 60,
+          "outside_order_index": 60,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "13": 12,
+            "31": 5
+          },
+          "ordk_primes": {
+            "13": 12,
+            "31": 5
+          }
+        },
+        {
+          "n": 1273,
+          "factors": {
+            "19": 1,
+            "67": 1
+          },
+          "odd_part": 1273,
+          "omega_odd": 2,
+          "lambda": 198,
+          "outside_order_index": 198,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "19": 18,
+            "67": 66
+          },
+          "ordk_primes": {
+            "19": 18,
+            "67": 66
+          }
+        },
+        {
+          "n": 28483,
+          "factors": {
+            "7": 1,
+            "13": 1,
+            "313": 1
+          },
+          "odd_part": 28483,
+          "omega_odd": 3,
+          "lambda": 156,
+          "outside_order_index": 12,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "7": 3,
+            "13": 12,
+            "313": 156
+          },
+          "ordk_primes": {
+            "7": 3,
+            "13": 12,
+            "313": 12
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 0,
+        "even": true,
+        "two_sub_k_factors": {
+          "2": 3,
+          "7": 1
+        },
+        "applicable_transfers": [
+          "even_base_2pow_and_order_transfer (reaches k^(2^r) and k^m when ord_p(2), ord_p(k) | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 188.95
+    },
+    {
+      "k": -56,
+      "nontrivial_witnesses_le_nmax": 18,
+      "smallest_witnesses": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        24,
+        29,
+        30,
+        104,
+        2076,
+        4316,
+        8216,
+        10579,
+        13064
+      ],
+      "max_outside_order_index": 5180,
+      "distinct_outside_order_indices": 11,
+      "distinct_odd_primes_observed": 13,
+      "sample_odd_primes": [
+        3,
+        5,
+        13,
+        23,
+        29,
+        71,
+        79,
+        83,
+        149,
+        173,
+        401,
+        2267
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 2,
+          "factors": {
+            "2": 1
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 4,
+          "factors": {
+            "2": 2
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 6,
+          "factors": {
+            "2": 1,
+            "3": 1
+          },
+          "odd_part": 3,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 1
+          }
+        },
+        {
+          "n": 8,
+          "factors": {
+            "2": 3
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 10,
+          "factors": {
+            "2": 1,
+            "5": 1
+          },
+          "odd_part": 5,
+          "omega_odd": 1,
+          "lambda": 4,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "5": 4
+          },
+          "ordk_primes": {
+            "5": 2
+          }
+        },
+        {
+          "n": 12,
+          "factors": {
+            "2": 2,
+            "3": 1
+          },
+          "odd_part": 3,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 1
+          }
+        },
+        {
+          "n": 24,
+          "factors": {
+            "2": 3,
+            "3": 1
+          },
+          "odd_part": 3,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 1
+          }
+        },
+        {
+          "n": 29,
+          "factors": {
+            "29": 1
+          },
+          "odd_part": 29,
+          "omega_odd": 1,
+          "lambda": 28,
+          "outside_order_index": 28,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "29": 28
+          },
+          "ordk_primes": {
+            "29": 28
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 4,
+        "even": true,
+        "two_sub_k_factors": {
+          "2": 1,
+          "29": 1
+        },
+        "applicable_transfers": [
+          "even_base_2pow_and_order_transfer (reaches k^(2^r) and k^m when ord_p(2), ord_p(k) | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 173.18
+    },
+    {
+      "k": -24,
+      "nontrivial_witnesses_le_nmax": 19,
+      "smallest_witnesses": [
+        2,
+        4,
+        8,
+        13,
+        14,
+        20,
+        40,
+        56,
+        100,
+        140,
+        200,
+        1400,
+        2140,
+        23240,
+        35800
+      ],
+      "max_outside_order_index": 543,
+      "distinct_outside_order_indices": 10,
+      "distinct_odd_primes_observed": 10,
+      "sample_odd_primes": [
+        5,
+        7,
+        13,
+        83,
+        107,
+        179,
+        443,
+        487,
+        1087,
+        1451
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 2,
+          "factors": {
+            "2": 1
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 4,
+          "factors": {
+            "2": 2
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 8,
+          "factors": {
+            "2": 3
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 13,
+          "factors": {
+            "13": 1
+          },
+          "odd_part": 13,
+          "omega_odd": 1,
+          "lambda": 12,
+          "outside_order_index": 12,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "13": 12
+          },
+          "ordk_primes": {
+            "13": 12
+          }
+        },
+        {
+          "n": 14,
+          "factors": {
+            "2": 1,
+            "7": 1
+          },
+          "odd_part": 7,
+          "omega_odd": 1,
+          "lambda": 3,
+          "outside_order_index": 3,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "7": 3
+          },
+          "ordk_primes": {
+            "7": 3
+          }
+        },
+        {
+          "n": 20,
+          "factors": {
+            "2": 2,
+            "5": 1
+          },
+          "odd_part": 5,
+          "omega_odd": 1,
+          "lambda": 4,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "5": 4
+          },
+          "ordk_primes": {
+            "5": 1
+          }
+        },
+        {
+          "n": 40,
+          "factors": {
+            "2": 3,
+            "5": 1
+          },
+          "odd_part": 5,
+          "omega_odd": 1,
+          "lambda": 4,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "5": 4
+          },
+          "ordk_primes": {
+            "5": 1
+          }
+        },
+        {
+          "n": 56,
+          "factors": {
+            "2": 3,
+            "7": 1
+          },
+          "odd_part": 7,
+          "omega_odd": 1,
+          "lambda": 3,
+          "outside_order_index": 3,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "7": 3
+          },
+          "ordk_primes": {
+            "7": 3
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 0,
+        "even": true,
+        "two_sub_k_factors": {
+          "2": 1,
+          "13": 1
+        },
+        "applicable_transfers": [
+          "even_base_2pow_and_order_transfer (reaches k^(2^r) and k^m when ord_p(2), ord_p(k) | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 160.17
+    },
+    {
+      "k": -52,
+      "nontrivial_witnesses_le_nmax": 14,
+      "smallest_witnesses": [
+        2,
+        3,
+        4,
+        14,
+        15,
+        35,
+        68,
+        308,
+        476,
+        748,
+        7348,
+        10724,
+        46906,
+        100028
+      ],
+      "max_outside_order_index": 1909,
+      "distinct_outside_order_indices": 12,
+      "distinct_odd_primes_observed": 10,
+      "sample_odd_primes": [
+        3,
+        5,
+        7,
+        11,
+        17,
+        47,
+        167,
+        383,
+        499,
+        1471
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 2,
+          "factors": {
+            "2": 1
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 3,
+          "factors": {
+            "3": 1
+          },
+          "odd_part": 3,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 2
+          }
+        },
+        {
+          "n": 4,
+          "factors": {
+            "2": 2
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 14,
+          "factors": {
+            "2": 1,
+            "7": 1
+          },
+          "odd_part": 7,
+          "omega_odd": 1,
+          "lambda": 3,
+          "outside_order_index": 3,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "7": 3
+          },
+          "ordk_primes": {
+            "7": 3
+          }
+        },
+        {
+          "n": 15,
+          "factors": {
+            "3": 1,
+            "5": 1
+          },
+          "odd_part": 15,
+          "omega_odd": 2,
+          "lambda": 4,
+          "outside_order_index": 4,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2,
+            "5": 4
+          },
+          "ordk_primes": {
+            "3": 2,
+            "5": 4
+          }
+        },
+        {
+          "n": 35,
+          "factors": {
+            "5": 1,
+            "7": 1
+          },
+          "odd_part": 35,
+          "omega_odd": 2,
+          "lambda": 12,
+          "outside_order_index": 12,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "5": 4,
+            "7": 3
+          },
+          "ordk_primes": {
+            "5": 4,
+            "7": 3
+          }
+        },
+        {
+          "n": 68,
+          "factors": {
+            "2": 2,
+            "17": 1
+          },
+          "odd_part": 17,
+          "omega_odd": 1,
+          "lambda": 8,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "17": 8
+          },
+          "ordk_primes": {
+            "17": 2
+          }
+        },
+        {
+          "n": 308,
+          "factors": {
+            "2": 2,
+            "7": 1,
+            "11": 1
+          },
+          "odd_part": 77,
+          "omega_odd": 2,
+          "lambda": 30,
+          "outside_order_index": 15,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "7": 3,
+            "11": 10
+          },
+          "ordk_primes": {
+            "7": 3,
+            "11": 5
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 2,
+        "even": true,
+        "two_sub_k_factors": {
+          "2": 1,
+          "3": 3
+        },
+        "applicable_transfers": [
+          "even_base_2pow_and_order_transfer (reaches k^(2^r) and k^m when ord_p(2), ord_p(k) | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 158.8
+    },
+    {
+      "k": 34,
+      "nontrivial_witnesses_le_nmax": 13,
+      "smallest_witnesses": [
+        2,
+        6,
+        10,
+        30,
+        110,
+        330,
+        1410,
+        3210,
+        9570,
+        19410,
+        126390,
+        150281,
+        299454
+      ],
+      "max_outside_order_index": 73986,
+      "distinct_outside_order_indices": 9,
+      "distinct_odd_primes_observed": 11,
+      "sample_odd_primes": [
+        3,
+        5,
+        11,
+        29,
+        47,
+        67,
+        107,
+        383,
+        647,
+        1721,
+        2243
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 2,
+          "factors": {
+            "2": 1
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 6,
+          "factors": {
+            "2": 1,
+            "3": 1
+          },
+          "odd_part": 3,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 1
+          }
+        },
+        {
+          "n": 10,
+          "factors": {
+            "2": 1,
+            "5": 1
+          },
+          "odd_part": 5,
+          "omega_odd": 1,
+          "lambda": 4,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "5": 4
+          },
+          "ordk_primes": {
+            "5": 2
+          }
+        },
+        {
+          "n": 30,
+          "factors": {
+            "2": 1,
+            "3": 1,
+            "5": 1
+          },
+          "odd_part": 15,
+          "omega_odd": 2,
+          "lambda": 4,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2,
+            "5": 4
+          },
+          "ordk_primes": {
+            "3": 1,
+            "5": 2
+          }
+        },
+        {
+          "n": 110,
+          "factors": {
+            "2": 1,
+            "5": 1,
+            "11": 1
+          },
+          "odd_part": 55,
+          "omega_odd": 2,
+          "lambda": 20,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "5": 4,
+            "11": 10
+          },
+          "ordk_primes": {
+            "5": 2,
+            "11": 1
+          }
+        },
+        {
+          "n": 330,
+          "factors": {
+            "2": 1,
+            "3": 1,
+            "5": 1,
+            "11": 1
+          },
+          "odd_part": 165,
+          "omega_odd": 3,
+          "lambda": 20,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2,
+            "5": 4,
+            "11": 10
+          },
+          "ordk_primes": {
+            "3": 1,
+            "5": 2,
+            "11": 1
+          }
+        },
+        {
+          "n": 1410,
+          "factors": {
+            "2": 1,
+            "3": 1,
+            "5": 1,
+            "47": 1
+          },
+          "odd_part": 705,
+          "omega_odd": 3,
+          "lambda": 92,
+          "outside_order_index": 46,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2,
+            "5": 4,
+            "47": 23
+          },
+          "ordk_primes": {
+            "3": 1,
+            "5": 2,
+            "47": 23
+          }
+        },
+        {
+          "n": 3210,
+          "factors": {
+            "2": 1,
+            "3": 1,
+            "5": 1,
+            "107": 1
+          },
+          "odd_part": 1605,
+          "omega_odd": 3,
+          "lambda": 212,
+          "outside_order_index": 106,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2,
+            "5": 4,
+            "107": 106
+          },
+          "ordk_primes": {
+            "3": 1,
+            "5": 2,
+            "107": 53
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 4,
+        "even": true,
+        "two_sub_k_factors": {
+          "2": 5
+        },
+        "applicable_transfers": [
+          "even_base_2pow_and_order_transfer (reaches k^(2^r) and k^m when ord_p(2), ord_p(k) | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 152.85
+    },
+    {
+      "k": 60,
+      "nontrivial_witnesses_le_nmax": 12,
+      "smallest_witnesses": [
+        2,
+        4,
+        14,
+        29,
+        44,
+        119,
+        841,
+        25546,
+        30001,
+        79543,
+        109508,
+        480452
+      ],
+      "max_outside_order_index": 25737,
+      "distinct_outside_order_indices": 10,
+      "distinct_odd_primes_observed": 11,
+      "sample_odd_primes": [
+        7,
+        11,
+        17,
+        19,
+        29,
+        53,
+        241,
+        1579,
+        3911,
+        4679,
+        17159
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 2,
+          "factors": {
+            "2": 1
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 4,
+          "factors": {
+            "2": 2
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 14,
+          "factors": {
+            "2": 1,
+            "7": 1
+          },
+          "odd_part": 7,
+          "omega_odd": 1,
+          "lambda": 3,
+          "outside_order_index": 3,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "7": 3
+          },
+          "ordk_primes": {
+            "7": 3
+          }
+        },
+        {
+          "n": 29,
+          "factors": {
+            "29": 1
+          },
+          "odd_part": 29,
+          "omega_odd": 1,
+          "lambda": 28,
+          "outside_order_index": 28,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "29": 28
+          },
+          "ordk_primes": {
+            "29": 28
+          }
+        },
+        {
+          "n": 44,
+          "factors": {
+            "2": 2,
+            "11": 1
+          },
+          "odd_part": 11,
+          "omega_odd": 1,
+          "lambda": 10,
+          "outside_order_index": 5,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "11": 10
+          },
+          "ordk_primes": {
+            "11": 5
+          }
+        },
+        {
+          "n": 119,
+          "factors": {
+            "7": 1,
+            "17": 1
+          },
+          "odd_part": 119,
+          "omega_odd": 2,
+          "lambda": 24,
+          "outside_order_index": 24,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "7": 3,
+            "17": 8
+          },
+          "ordk_primes": {
+            "7": 3,
+            "17": 8
+          }
+        },
+        {
+          "n": 841,
+          "factors": {
+            "29": 2
+          },
+          "odd_part": 841,
+          "omega_odd": 1,
+          "lambda": 28,
+          "outside_order_index": 28,
+          "lifting_excess": 29,
+          "ord2_primes": {
+            "29": 28
+          },
+          "ordk_primes": {
+            "29": 28
+          }
+        },
+        {
+          "n": 25546,
+          "factors": {
+            "2": 1,
+            "53": 1,
+            "241": 1
+          },
+          "odd_part": 12773,
+          "omega_odd": 2,
+          "lambda": 312,
+          "outside_order_index": 156,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "53": 52,
+            "241": 24
+          },
+          "ordk_primes": {
+            "53": 26,
+            "241": 12
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 0,
+        "even": true,
+        "two_sub_k_factors": {
+          "2": 1,
+          "29": 1
+        },
+        "applicable_transfers": [
+          "even_base_2pow_and_order_transfer (reaches k^(2^r) and k^m when ord_p(2), ord_p(k) | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 151.8
+    },
+    {
+      "k": -44,
+      "nontrivial_witnesses_le_nmax": 17,
+      "smallest_witnesses": [
+        2,
+        4,
+        6,
+        12,
+        18,
+        20,
+        23,
+        36,
+        60,
+        180,
+        276,
+        6298,
+        8460,
+        37860,
+        130068
+      ],
+      "max_outside_order_index": 4369,
+      "distinct_outside_order_indices": 8,
+      "distinct_odd_primes_observed": 9,
+      "sample_odd_primes": [
+        3,
+        5,
+        23,
+        47,
+        67,
+        631,
+        3613,
+        7283,
+        17477
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 2,
+          "factors": {
+            "2": 1
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 4,
+          "factors": {
+            "2": 2
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 6,
+          "factors": {
+            "2": 1,
+            "3": 1
+          },
+          "odd_part": 3,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 1
+          }
+        },
+        {
+          "n": 12,
+          "factors": {
+            "2": 2,
+            "3": 1
+          },
+          "odd_part": 3,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 1
+          }
+        },
+        {
+          "n": 18,
+          "factors": {
+            "2": 1,
+            "3": 2
+          },
+          "odd_part": 9,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 1,
+          "lifting_excess": 3,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 1
+          }
+        },
+        {
+          "n": 20,
+          "factors": {
+            "2": 2,
+            "5": 1
+          },
+          "odd_part": 5,
+          "omega_odd": 1,
+          "lambda": 4,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "5": 4
+          },
+          "ordk_primes": {
+            "5": 1
+          }
+        },
+        {
+          "n": 23,
+          "factors": {
+            "23": 1
+          },
+          "odd_part": 23,
+          "omega_odd": 1,
+          "lambda": 11,
+          "outside_order_index": 11,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "23": 11
+          },
+          "ordk_primes": {
+            "23": 11
+          }
+        },
+        {
+          "n": 36,
+          "factors": {
+            "2": 2,
+            "3": 2
+          },
+          "odd_part": 9,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 1,
+          "lifting_excess": 3,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 1
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 4,
+        "even": true,
+        "two_sub_k_factors": {
+          "2": 1,
+          "23": 1
+        },
+        "applicable_transfers": [
+          "even_base_2pow_and_order_transfer (reaches k^(2^r) and k^m when ord_p(2), ord_p(k) | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 148.69
+    },
+    {
+      "k": 44,
+      "nontrivial_witnesses_le_nmax": 15,
+      "smallest_witnesses": [
+        2,
+        3,
+        4,
+        7,
+        9,
+        10,
+        28,
+        70,
+        117,
+        1204,
+        3010,
+        34281,
+        57993,
+        113890,
+        275716
+      ],
+      "max_outside_order_index": 2972,
+      "distinct_outside_order_indices": 9,
+      "distinct_odd_primes_observed": 9,
+      "sample_odd_primes": [
+        3,
+        5,
+        7,
+        13,
+        43,
+        229,
+        293,
+        1487,
+        1627
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 2,
+          "factors": {
+            "2": 1
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 3,
+          "factors": {
+            "3": 1
+          },
+          "odd_part": 3,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 2
+          }
+        },
+        {
+          "n": 4,
+          "factors": {
+            "2": 2
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 7,
+          "factors": {
+            "7": 1
+          },
+          "odd_part": 7,
+          "omega_odd": 1,
+          "lambda": 3,
+          "outside_order_index": 3,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "7": 3
+          },
+          "ordk_primes": {
+            "7": 3
+          }
+        },
+        {
+          "n": 9,
+          "factors": {
+            "3": 2
+          },
+          "odd_part": 9,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 2,
+          "lifting_excess": 3,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 2
+          }
+        },
+        {
+          "n": 10,
+          "factors": {
+            "2": 1,
+            "5": 1
+          },
+          "odd_part": 5,
+          "omega_odd": 1,
+          "lambda": 4,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "5": 4
+          },
+          "ordk_primes": {
+            "5": 2
+          }
+        },
+        {
+          "n": 28,
+          "factors": {
+            "2": 2,
+            "7": 1
+          },
+          "odd_part": 7,
+          "omega_odd": 1,
+          "lambda": 3,
+          "outside_order_index": 3,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "7": 3
+          },
+          "ordk_primes": {
+            "7": 3
+          }
+        },
+        {
+          "n": 70,
+          "factors": {
+            "2": 1,
+            "5": 1,
+            "7": 1
+          },
+          "odd_part": 35,
+          "omega_odd": 2,
+          "lambda": 12,
+          "outside_order_index": 6,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "5": 4,
+            "7": 3
+          },
+          "ordk_primes": {
+            "5": 2,
+            "7": 3
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 2,
+        "even": true,
+        "two_sub_k_factors": {
+          "2": 1,
+          "3": 1,
+          "7": 1
+        },
+        "applicable_transfers": [
+          "even_base_2pow_and_order_transfer (reaches k^(2^r) and k^m when ord_p(2), ord_p(k) | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 146.58
+    },
+    {
+      "k": 53,
+      "nontrivial_witnesses_le_nmax": 13,
+      "smallest_witnesses": [
+        3,
+        9,
+        15,
+        17,
+        27,
+        35,
+        135,
+        153,
+        15255,
+        17557,
+        32249,
+        167355,
+        298215
+      ],
+      "max_outside_order_index": 7436,
+      "distinct_outside_order_indices": 9,
+      "distinct_odd_primes_observed": 10,
+      "sample_odd_primes": [
+        3,
+        5,
+        7,
+        17,
+        47,
+        97,
+        113,
+        181,
+        271,
+        3719
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 3,
+          "factors": {
+            "3": 1
+          },
+          "odd_part": 3,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 2
+          }
+        },
+        {
+          "n": 9,
+          "factors": {
+            "3": 2
+          },
+          "odd_part": 9,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 2,
+          "lifting_excess": 3,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 2
+          }
+        },
+        {
+          "n": 15,
+          "factors": {
+            "3": 1,
+            "5": 1
+          },
+          "odd_part": 15,
+          "omega_odd": 2,
+          "lambda": 4,
+          "outside_order_index": 4,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2,
+            "5": 4
+          },
+          "ordk_primes": {
+            "3": 2,
+            "5": 4
+          }
+        },
+        {
+          "n": 17,
+          "factors": {
+            "17": 1
+          },
+          "odd_part": 17,
+          "omega_odd": 1,
+          "lambda": 8,
+          "outside_order_index": 8,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "17": 8
+          },
+          "ordk_primes": {
+            "17": 8
+          }
+        },
+        {
+          "n": 27,
+          "factors": {
+            "3": 3
+          },
+          "odd_part": 27,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 2,
+          "lifting_excess": 9,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 2
+          }
+        },
+        {
+          "n": 35,
+          "factors": {
+            "5": 1,
+            "7": 1
+          },
+          "odd_part": 35,
+          "omega_odd": 2,
+          "lambda": 12,
+          "outside_order_index": 12,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "5": 4,
+            "7": 3
+          },
+          "ordk_primes": {
+            "5": 4,
+            "7": 3
+          }
+        },
+        {
+          "n": 135,
+          "factors": {
+            "3": 3,
+            "5": 1
+          },
+          "odd_part": 135,
+          "omega_odd": 2,
+          "lambda": 4,
+          "outside_order_index": 4,
+          "lifting_excess": 9,
+          "ord2_primes": {
+            "3": 2,
+            "5": 4
+          },
+          "ordk_primes": {
+            "3": 2,
+            "5": 4
+          }
+        },
+        {
+          "n": 153,
+          "factors": {
+            "3": 2,
+            "17": 1
+          },
+          "odd_part": 153,
+          "omega_odd": 2,
+          "lambda": 8,
+          "outside_order_index": 8,
+          "lifting_excess": 3,
+          "ord2_primes": {
+            "3": 2,
+            "17": 8
+          },
+          "ordk_primes": {
+            "3": 2,
+            "17": 8
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 5,
+        "even": false,
+        "two_sub_k_factors": {
+          "3": 1,
+          "17": 1
+        },
+        "applicable_transfers": [
+          "mod_six_eq_5_quad_chain (reaches k^(3^r * prod q_i^a_i) for (2k/q)=+1, (q-1)/2 | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 144.72
+    },
+    {
+      "k": -38,
+      "nontrivial_witnesses_le_nmax": 12,
+      "smallest_witnesses": [
+        2,
+        5,
+        6,
+        14,
+        102,
+        581,
+        1639,
+        1734,
+        4046,
+        8126,
+        34646,
+        133246
+      ],
+      "max_outside_order_index": 7836,
+      "distinct_outside_order_indices": 9,
+      "distinct_odd_primes_observed": 10,
+      "sample_odd_primes": [
+        3,
+        5,
+        7,
+        11,
+        17,
+        83,
+        149,
+        239,
+        1019,
+        3919
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 2,
+          "factors": {
+            "2": 1
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 5,
+          "factors": {
+            "5": 1
+          },
+          "odd_part": 5,
+          "omega_odd": 1,
+          "lambda": 4,
+          "outside_order_index": 4,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "5": 4
+          },
+          "ordk_primes": {
+            "5": 4
+          }
+        },
+        {
+          "n": 6,
+          "factors": {
+            "2": 1,
+            "3": 1
+          },
+          "odd_part": 3,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 1
+          }
+        },
+        {
+          "n": 14,
+          "factors": {
+            "2": 1,
+            "7": 1
+          },
+          "odd_part": 7,
+          "omega_odd": 1,
+          "lambda": 3,
+          "outside_order_index": 3,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "7": 3
+          },
+          "ordk_primes": {
+            "7": 3
+          }
+        },
+        {
+          "n": 102,
+          "factors": {
+            "2": 1,
+            "3": 1,
+            "17": 1
+          },
+          "odd_part": 51,
+          "omega_odd": 2,
+          "lambda": 8,
+          "outside_order_index": 4,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2,
+            "17": 8
+          },
+          "ordk_primes": {
+            "3": 1,
+            "17": 4
+          }
+        },
+        {
+          "n": 581,
+          "factors": {
+            "7": 1,
+            "83": 1
+          },
+          "odd_part": 581,
+          "omega_odd": 2,
+          "lambda": 246,
+          "outside_order_index": 246,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "7": 3,
+            "83": 82
+          },
+          "ordk_primes": {
+            "7": 3,
+            "83": 82
+          }
+        },
+        {
+          "n": 1639,
+          "factors": {
+            "11": 1,
+            "149": 1
+          },
+          "odd_part": 1639,
+          "omega_odd": 2,
+          "lambda": 740,
+          "outside_order_index": 740,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "11": 10,
+            "149": 148
+          },
+          "ordk_primes": {
+            "11": 10,
+            "149": 148
+          }
+        },
+        {
+          "n": 1734,
+          "factors": {
+            "2": 1,
+            "3": 1,
+            "17": 2
+          },
+          "odd_part": 867,
+          "omega_odd": 2,
+          "lambda": 8,
+          "outside_order_index": 4,
+          "lifting_excess": 17,
+          "ord2_primes": {
+            "3": 2,
+            "17": 8
+          },
+          "ordk_primes": {
+            "3": 1,
+            "17": 4
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 4,
+        "even": true,
+        "two_sub_k_factors": {
+          "2": 3,
+          "5": 1
+        },
+        "applicable_transfers": [
+          "even_base_2pow_and_order_transfer (reaches k^(2^r) and k^m when ord_p(2), ord_p(k) | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 141.87
+    },
+    {
+      "k": -19,
+      "nontrivial_witnesses_le_nmax": 12,
+      "smallest_witnesses": [
+        3,
+        7,
+        9,
+        49,
+        299,
+        343,
+        531,
+        629,
+        10339,
+        20077,
+        22057,
+        63847
+      ],
+      "max_outside_order_index": 2244,
+      "distinct_outside_order_indices": 9,
+      "distinct_odd_primes_observed": 11,
+      "sample_odd_primes": [
+        3,
+        7,
+        13,
+        17,
+        23,
+        37,
+        59,
+        137,
+        211,
+        1181,
+        1303
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 3,
+          "factors": {
+            "3": 1
+          },
+          "odd_part": 3,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 2
+          }
+        },
+        {
+          "n": 7,
+          "factors": {
+            "7": 1
+          },
+          "odd_part": 7,
+          "omega_odd": 1,
+          "lambda": 3,
+          "outside_order_index": 3,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "7": 3
+          },
+          "ordk_primes": {
+            "7": 3
+          }
+        },
+        {
+          "n": 9,
+          "factors": {
+            "3": 2
+          },
+          "odd_part": 9,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 2,
+          "lifting_excess": 3,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 2
+          }
+        },
+        {
+          "n": 49,
+          "factors": {
+            "7": 2
+          },
+          "odd_part": 49,
+          "omega_odd": 1,
+          "lambda": 3,
+          "outside_order_index": 3,
+          "lifting_excess": 7,
+          "ord2_primes": {
+            "7": 3
+          },
+          "ordk_primes": {
+            "7": 3
+          }
+        },
+        {
+          "n": 299,
+          "factors": {
+            "13": 1,
+            "23": 1
+          },
+          "odd_part": 299,
+          "omega_odd": 2,
+          "lambda": 132,
+          "outside_order_index": 132,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "13": 12,
+            "23": 11
+          },
+          "ordk_primes": {
+            "13": 12,
+            "23": 11
+          }
+        },
+        {
+          "n": 343,
+          "factors": {
+            "7": 3
+          },
+          "odd_part": 343,
+          "omega_odd": 1,
+          "lambda": 3,
+          "outside_order_index": 3,
+          "lifting_excess": 49,
+          "ord2_primes": {
+            "7": 3
+          },
+          "ordk_primes": {
+            "7": 3
+          }
+        },
+        {
+          "n": 531,
+          "factors": {
+            "3": 2,
+            "59": 1
+          },
+          "odd_part": 531,
+          "omega_odd": 2,
+          "lambda": 58,
+          "outside_order_index": 58,
+          "lifting_excess": 3,
+          "ord2_primes": {
+            "3": 2,
+            "59": 58
+          },
+          "ordk_primes": {
+            "3": 2,
+            "59": 58
+          }
+        },
+        {
+          "n": 629,
+          "factors": {
+            "17": 1,
+            "37": 1
+          },
+          "odd_part": 629,
+          "omega_odd": 2,
+          "lambda": 72,
+          "outside_order_index": 72,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "17": 8,
+            "37": 36
+          },
+          "ordk_primes": {
+            "17": 8,
+            "37": 36
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 5,
+        "even": false,
+        "two_sub_k_factors": {
+          "3": 1,
+          "7": 1
+        },
+        "applicable_transfers": [
+          "mod_six_eq_5_quad_chain (reaches k^(3^r * prod q_i^a_i) for (2k/q)=+1, (q-1)/2 | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 139.76
+    },
+    {
+      "k": 48,
+      "nontrivial_witnesses_le_nmax": 13,
+      "smallest_witnesses": [
+        2,
+        4,
+        8,
+        16,
+        22,
+        23,
+        104,
+        572,
+        4324,
+        8684,
+        8878,
+        12428,
+        65488
+      ],
+      "max_outside_order_index": 1023,
+      "distinct_outside_order_indices": 9,
+      "distinct_odd_primes_observed": 8,
+      "sample_odd_primes": [
+        11,
+        13,
+        23,
+        47,
+        167,
+        193,
+        239,
+        4093
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 2,
+          "factors": {
+            "2": 1
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 4,
+          "factors": {
+            "2": 2
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 8,
+          "factors": {
+            "2": 3
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 16,
+          "factors": {
+            "2": 4
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 22,
+          "factors": {
+            "2": 1,
+            "11": 1
+          },
+          "odd_part": 11,
+          "omega_odd": 1,
+          "lambda": 10,
+          "outside_order_index": 5,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "11": 10
+          },
+          "ordk_primes": {
+            "11": 5
+          }
+        },
+        {
+          "n": 23,
+          "factors": {
+            "23": 1
+          },
+          "odd_part": 23,
+          "omega_odd": 1,
+          "lambda": 11,
+          "outside_order_index": 11,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "23": 11
+          },
+          "ordk_primes": {
+            "23": 11
+          }
+        },
+        {
+          "n": 104,
+          "factors": {
+            "2": 3,
+            "13": 1
+          },
+          "odd_part": 13,
+          "omega_odd": 1,
+          "lambda": 12,
+          "outside_order_index": 3,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "13": 12
+          },
+          "ordk_primes": {
+            "13": 3
+          }
+        },
+        {
+          "n": 572,
+          "factors": {
+            "2": 2,
+            "11": 1,
+            "13": 1
+          },
+          "odd_part": 143,
+          "omega_odd": 2,
+          "lambda": 60,
+          "outside_order_index": 15,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "11": 10,
+            "13": 12
+          },
+          "ordk_primes": {
+            "11": 5,
+            "13": 3
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 0,
+        "even": true,
+        "two_sub_k_factors": {
+          "2": 1,
+          "23": 1
+        },
+        "applicable_transfers": [
+          "even_base_2pow_and_order_transfer (reaches k^(2^r) and k^m when ord_p(2), ord_p(k) | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 136.0
+    },
+    {
+      "k": -37,
+      "nontrivial_witnesses_le_nmax": 10,
+      "smallest_witnesses": [
+        3,
+        9,
+        13,
+        15,
+        115,
+        549,
+        4635,
+        22095,
+        33255,
+        162315
+      ],
+      "max_outside_order_index": 2404,
+      "distinct_outside_order_indices": 9,
+      "distinct_odd_primes_observed": 9,
+      "sample_odd_primes": [
+        3,
+        5,
+        13,
+        23,
+        61,
+        103,
+        491,
+        739,
+        3607
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 3,
+          "factors": {
+            "3": 1
+          },
+          "odd_part": 3,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 2
+          }
+        },
+        {
+          "n": 9,
+          "factors": {
+            "3": 2
+          },
+          "odd_part": 9,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 2,
+          "lifting_excess": 3,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 2
+          }
+        },
+        {
+          "n": 13,
+          "factors": {
+            "13": 1
+          },
+          "odd_part": 13,
+          "omega_odd": 1,
+          "lambda": 12,
+          "outside_order_index": 12,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "13": 12
+          },
+          "ordk_primes": {
+            "13": 12
+          }
+        },
+        {
+          "n": 15,
+          "factors": {
+            "3": 1,
+            "5": 1
+          },
+          "odd_part": 15,
+          "omega_odd": 2,
+          "lambda": 4,
+          "outside_order_index": 4,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2,
+            "5": 4
+          },
+          "ordk_primes": {
+            "3": 2,
+            "5": 4
+          }
+        },
+        {
+          "n": 115,
+          "factors": {
+            "5": 1,
+            "23": 1
+          },
+          "odd_part": 115,
+          "omega_odd": 2,
+          "lambda": 44,
+          "outside_order_index": 44,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "5": 4,
+            "23": 11
+          },
+          "ordk_primes": {
+            "5": 4,
+            "23": 11
+          }
+        },
+        {
+          "n": 549,
+          "factors": {
+            "3": 2,
+            "61": 1
+          },
+          "odd_part": 549,
+          "omega_odd": 2,
+          "lambda": 60,
+          "outside_order_index": 20,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2,
+            "61": 60
+          },
+          "ordk_primes": {
+            "3": 2,
+            "61": 20
+          }
+        },
+        {
+          "n": 4635,
+          "factors": {
+            "3": 2,
+            "5": 1,
+            "103": 1
+          },
+          "odd_part": 4635,
+          "omega_odd": 3,
+          "lambda": 204,
+          "outside_order_index": 68,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2,
+            "5": 4,
+            "103": 51
+          },
+          "ordk_primes": {
+            "3": 2,
+            "5": 4,
+            "103": 17
+          }
+        },
+        {
+          "n": 22095,
+          "factors": {
+            "3": 2,
+            "5": 1,
+            "491": 1
+          },
+          "odd_part": 22095,
+          "omega_odd": 3,
+          "lambda": 980,
+          "outside_order_index": 196,
+          "lifting_excess": 3,
+          "ord2_primes": {
+            "3": 2,
+            "5": 4,
+            "491": 490
+          },
+          "ordk_primes": {
+            "3": 2,
+            "5": 4,
+            "491": 98
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 5,
+        "even": false,
+        "two_sub_k_factors": {
+          "3": 1,
+          "13": 1
+        },
+        "applicable_transfers": [
+          "mod_six_eq_5_quad_chain (reaches k^(3^r * prod q_i^a_i) for (2k/q)=+1, (q-1)/2 | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 130.96
+    },
+    {
+      "k": -46,
+      "nontrivial_witnesses_le_nmax": 10,
+      "smallest_witnesses": [
+        2,
+        3,
+        9,
+        10,
+        279,
+        1070,
+        4154,
+        12386,
+        17849,
+        50189
+      ],
+      "max_outside_order_index": 8090,
+      "distinct_outside_order_indices": 8,
+      "distinct_odd_primes_observed": 10,
+      "sample_odd_primes": [
+        3,
+        5,
+        11,
+        13,
+        31,
+        67,
+        107,
+        563,
+        1373,
+        1619
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 2,
+          "factors": {
+            "2": 1
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 3,
+          "factors": {
+            "3": 1
+          },
+          "odd_part": 3,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 2
+          }
+        },
+        {
+          "n": 9,
+          "factors": {
+            "3": 2
+          },
+          "odd_part": 9,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 2,
+          "lifting_excess": 3,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 2
+          }
+        },
+        {
+          "n": 10,
+          "factors": {
+            "2": 1,
+            "5": 1
+          },
+          "odd_part": 5,
+          "omega_odd": 1,
+          "lambda": 4,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "5": 4
+          },
+          "ordk_primes": {
+            "5": 2
+          }
+        },
+        {
+          "n": 279,
+          "factors": {
+            "3": 2,
+            "31": 1
+          },
+          "odd_part": 279,
+          "omega_odd": 2,
+          "lambda": 10,
+          "outside_order_index": 10,
+          "lifting_excess": 3,
+          "ord2_primes": {
+            "3": 2,
+            "31": 5
+          },
+          "ordk_primes": {
+            "3": 2,
+            "31": 5
+          }
+        },
+        {
+          "n": 1070,
+          "factors": {
+            "2": 1,
+            "5": 1,
+            "107": 1
+          },
+          "odd_part": 535,
+          "omega_odd": 2,
+          "lambda": 212,
+          "outside_order_index": 106,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "5": 4,
+            "107": 106
+          },
+          "ordk_primes": {
+            "5": 2,
+            "107": 53
+          }
+        },
+        {
+          "n": 4154,
+          "factors": {
+            "2": 1,
+            "31": 1,
+            "67": 1
+          },
+          "odd_part": 2077,
+          "omega_odd": 2,
+          "lambda": 330,
+          "outside_order_index": 165,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "31": 5,
+            "67": 66
+          },
+          "ordk_primes": {
+            "31": 5,
+            "67": 33
+          }
+        },
+        {
+          "n": 12386,
+          "factors": {
+            "2": 1,
+            "11": 1,
+            "563": 1
+          },
+          "odd_part": 6193,
+          "omega_odd": 2,
+          "lambda": 2810,
+          "outside_order_index": 1405,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "11": 10,
+            "563": 562
+          },
+          "ordk_primes": {
+            "11": 5,
+            "563": 281
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 2,
+        "even": true,
+        "two_sub_k_factors": {
+          "2": 4,
+          "3": 1
+        },
+        "applicable_transfers": [
+          "even_base_2pow_and_order_transfer (reaches k^(2^r) and k^m when ord_p(2), ord_p(k) | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 130.96
+    },
+    {
+      "k": -55,
+      "nontrivial_witnesses_le_nmax": 12,
+      "smallest_witnesses": [
+        3,
+        9,
+        19,
+        21,
+        27,
+        63,
+        189,
+        1431,
+        39879,
+        107919,
+        174781,
+        361773
+      ],
+      "max_outside_order_index": 9198,
+      "distinct_outside_order_indices": 7,
+      "distinct_odd_primes_observed": 8,
+      "sample_odd_primes": [
+        3,
+        7,
+        19,
+        53,
+        211,
+        571,
+        9199,
+        13399
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 3,
+          "factors": {
+            "3": 1
+          },
+          "odd_part": 3,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 2
+          }
+        },
+        {
+          "n": 9,
+          "factors": {
+            "3": 2
+          },
+          "odd_part": 9,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 2,
+          "lifting_excess": 3,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 2
+          }
+        },
+        {
+          "n": 19,
+          "factors": {
+            "19": 1
+          },
+          "odd_part": 19,
+          "omega_odd": 1,
+          "lambda": 18,
+          "outside_order_index": 18,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "19": 18
+          },
+          "ordk_primes": {
+            "19": 18
+          }
+        },
+        {
+          "n": 21,
+          "factors": {
+            "3": 1,
+            "7": 1
+          },
+          "odd_part": 21,
+          "omega_odd": 2,
+          "lambda": 6,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2,
+            "7": 3
+          },
+          "ordk_primes": {
+            "3": 2,
+            "7": 1
+          }
+        },
+        {
+          "n": 27,
+          "factors": {
+            "3": 3
+          },
+          "odd_part": 27,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 2,
+          "lifting_excess": 9,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 2
+          }
+        },
+        {
+          "n": 63,
+          "factors": {
+            "3": 2,
+            "7": 1
+          },
+          "odd_part": 63,
+          "omega_odd": 2,
+          "lambda": 6,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2,
+            "7": 3
+          },
+          "ordk_primes": {
+            "3": 2,
+            "7": 1
+          }
+        },
+        {
+          "n": 189,
+          "factors": {
+            "3": 3,
+            "7": 1
+          },
+          "odd_part": 189,
+          "omega_odd": 2,
+          "lambda": 6,
+          "outside_order_index": 2,
+          "lifting_excess": 3,
+          "ord2_primes": {
+            "3": 2,
+            "7": 3
+          },
+          "ordk_primes": {
+            "3": 2,
+            "7": 1
+          }
+        },
+        {
+          "n": 1431,
+          "factors": {
+            "3": 3,
+            "53": 1
+          },
+          "odd_part": 1431,
+          "omega_odd": 2,
+          "lambda": 52,
+          "outside_order_index": 52,
+          "lifting_excess": 9,
+          "ord2_primes": {
+            "3": 2,
+            "53": 52
+          },
+          "ordk_primes": {
+            "3": 2,
+            "53": 52
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 5,
+        "even": false,
+        "two_sub_k_factors": {
+          "3": 1,
+          "19": 1
+        },
+        "applicable_transfers": [
+          "mod_six_eq_5_quad_chain (reaches k^(3^r * prod q_i^a_i) for (2k/q)=+1, (q-1)/2 | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 129.33
+    },
+    {
+      "k": 56,
+      "nontrivial_witnesses_le_nmax": 13,
+      "smallest_witnesses": [
+        2,
+        3,
+        4,
+        8,
+        20,
+        26,
+        40,
+        220,
+        440,
+        1742,
+        47660,
+        49060,
+        250406
+      ],
+      "max_outside_order_index": 3210,
+      "distinct_outside_order_indices": 7,
+      "distinct_odd_primes_observed": 8,
+      "sample_odd_primes": [
+        3,
+        5,
+        11,
+        13,
+        67,
+        223,
+        2383,
+        9631
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 2,
+          "factors": {
+            "2": 1
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 3,
+          "factors": {
+            "3": 1
+          },
+          "odd_part": 3,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 2
+          }
+        },
+        {
+          "n": 4,
+          "factors": {
+            "2": 2
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 8,
+          "factors": {
+            "2": 3
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 20,
+          "factors": {
+            "2": 2,
+            "5": 1
+          },
+          "odd_part": 5,
+          "omega_odd": 1,
+          "lambda": 4,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "5": 4
+          },
+          "ordk_primes": {
+            "5": 1
+          }
+        },
+        {
+          "n": 26,
+          "factors": {
+            "2": 1,
+            "13": 1
+          },
+          "odd_part": 13,
+          "omega_odd": 1,
+          "lambda": 12,
+          "outside_order_index": 6,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "13": 12
+          },
+          "ordk_primes": {
+            "13": 6
+          }
+        },
+        {
+          "n": 40,
+          "factors": {
+            "2": 3,
+            "5": 1
+          },
+          "odd_part": 5,
+          "omega_odd": 1,
+          "lambda": 4,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "5": 4
+          },
+          "ordk_primes": {
+            "5": 1
+          }
+        },
+        {
+          "n": 220,
+          "factors": {
+            "2": 2,
+            "5": 1,
+            "11": 1
+          },
+          "odd_part": 55,
+          "omega_odd": 2,
+          "lambda": 20,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "5": 4,
+            "11": 10
+          },
+          "ordk_primes": {
+            "5": 1,
+            "11": 1
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 2,
+        "even": true,
+        "two_sub_k_factors": {
+          "2": 1,
+          "3": 3
+        },
+        "applicable_transfers": [
+          "even_base_2pow_and_order_transfer (reaches k^(2^r) and k^m when ord_p(2), ord_p(k) | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 129.3
+    },
+    {
+      "k": 46,
+      "nontrivial_witnesses_le_nmax": 10,
+      "smallest_witnesses": [
+        2,
+        6,
+        11,
+        14,
+        18,
+        287,
+        38586,
+        202842,
+        262098,
+        476567
+      ],
+      "max_outside_order_index": 3640,
+      "distinct_outside_order_indices": 8,
+      "distinct_odd_primes_observed": 10,
+      "sample_odd_primes": [
+        3,
+        7,
+        11,
+        13,
+        41,
+        59,
+        109,
+        191,
+        5237,
+        14561
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 2,
+          "factors": {
+            "2": 1
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 6,
+          "factors": {
+            "2": 1,
+            "3": 1
+          },
+          "odd_part": 3,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 1
+          }
+        },
+        {
+          "n": 11,
+          "factors": {
+            "11": 1
+          },
+          "odd_part": 11,
+          "omega_odd": 1,
+          "lambda": 10,
+          "outside_order_index": 10,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "11": 10
+          },
+          "ordk_primes": {
+            "11": 10
+          }
+        },
+        {
+          "n": 14,
+          "factors": {
+            "2": 1,
+            "7": 1
+          },
+          "odd_part": 7,
+          "omega_odd": 1,
+          "lambda": 3,
+          "outside_order_index": 3,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "7": 3
+          },
+          "ordk_primes": {
+            "7": 3
+          }
+        },
+        {
+          "n": 18,
+          "factors": {
+            "2": 1,
+            "3": 2
+          },
+          "odd_part": 9,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 1,
+          "lifting_excess": 3,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 1
+          }
+        },
+        {
+          "n": 287,
+          "factors": {
+            "7": 1,
+            "41": 1
+          },
+          "odd_part": 287,
+          "omega_odd": 2,
+          "lambda": 60,
+          "outside_order_index": 60,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "7": 3,
+            "41": 20
+          },
+          "ordk_primes": {
+            "7": 3,
+            "41": 20
+          }
+        },
+        {
+          "n": 38586,
+          "factors": {
+            "2": 1,
+            "3": 1,
+            "59": 1,
+            "109": 1
+          },
+          "odd_part": 19293,
+          "omega_odd": 3,
+          "lambda": 1044,
+          "outside_order_index": 174,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2,
+            "59": 58,
+            "109": 36
+          },
+          "ordk_primes": {
+            "3": 1,
+            "59": 29,
+            "109": 6
+          }
+        },
+        {
+          "n": 202842,
+          "factors": {
+            "2": 1,
+            "3": 2,
+            "59": 1,
+            "191": 1
+          },
+          "odd_part": 101421,
+          "omega_odd": 3,
+          "lambda": 5510,
+          "outside_order_index": 2755,
+          "lifting_excess": 3,
+          "ord2_primes": {
+            "3": 2,
+            "59": 58,
+            "191": 95
+          },
+          "ordk_primes": {
+            "3": 1,
+            "59": 29,
+            "191": 95
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 4,
+        "even": true,
+        "two_sub_k_factors": {
+          "2": 2,
+          "11": 1
+        },
+        "applicable_transfers": [
+          "even_base_2pow_and_order_transfer (reaches k^(2^r) and k^m when ord_p(2), ord_p(k) | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 128.66
+    },
+    {
+      "k": -48,
+      "nontrivial_witnesses_le_nmax": 11,
+      "smallest_witnesses": [
+        2,
+        4,
+        5,
+        8,
+        16,
+        26,
+        152,
+        494,
+        17594,
+        65584,
+        441506
+      ],
+      "max_outside_order_index": 8490,
+      "distinct_outside_order_indices": 8,
+      "distinct_odd_primes_observed": 6,
+      "sample_odd_primes": [
+        5,
+        13,
+        19,
+        463,
+        4099,
+        16981
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 2,
+          "factors": {
+            "2": 1
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 4,
+          "factors": {
+            "2": 2
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 5,
+          "factors": {
+            "5": 1
+          },
+          "odd_part": 5,
+          "omega_odd": 1,
+          "lambda": 4,
+          "outside_order_index": 4,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "5": 4
+          },
+          "ordk_primes": {
+            "5": 4
+          }
+        },
+        {
+          "n": 8,
+          "factors": {
+            "2": 3
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 16,
+          "factors": {
+            "2": 4
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 26,
+          "factors": {
+            "2": 1,
+            "13": 1
+          },
+          "odd_part": 13,
+          "omega_odd": 1,
+          "lambda": 12,
+          "outside_order_index": 6,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "13": 12
+          },
+          "ordk_primes": {
+            "13": 6
+          }
+        },
+        {
+          "n": 152,
+          "factors": {
+            "2": 3,
+            "19": 1
+          },
+          "odd_part": 19,
+          "omega_odd": 1,
+          "lambda": 18,
+          "outside_order_index": 9,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "19": 18
+          },
+          "ordk_primes": {
+            "19": 9
+          }
+        },
+        {
+          "n": 494,
+          "factors": {
+            "2": 1,
+            "13": 1,
+            "19": 1
+          },
+          "odd_part": 247,
+          "omega_odd": 2,
+          "lambda": 36,
+          "outside_order_index": 18,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "13": 12,
+            "19": 18
+          },
+          "ordk_primes": {
+            "13": 6,
+            "19": 9
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 0,
+        "even": true,
+        "two_sub_k_factors": {
+          "2": 1,
+          "5": 2
+        },
+        "applicable_transfers": [
+          "even_base_2pow_and_order_transfer (reaches k^(2^r) and k^m when ord_p(2), ord_p(k) | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 128.1
+    },
+    {
+      "k": 28,
+      "nontrivial_witnesses_le_nmax": 15,
+      "smallest_witnesses": [
+        2,
+        4,
+        6,
+        12,
+        13,
+        18,
+        36,
+        54,
+        108,
+        1356,
+        2041,
+        14562,
+        24084,
+        38286,
+        48492
+      ],
+      "max_outside_order_index": 202,
+      "distinct_outside_order_indices": 7,
+      "distinct_odd_primes_observed": 8,
+      "sample_odd_primes": [
+        3,
+        13,
+        113,
+        157,
+        223,
+        449,
+        709,
+        809
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 2,
+          "factors": {
+            "2": 1
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 4,
+          "factors": {
+            "2": 2
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 6,
+          "factors": {
+            "2": 1,
+            "3": 1
+          },
+          "odd_part": 3,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 1
+          }
+        },
+        {
+          "n": 12,
+          "factors": {
+            "2": 2,
+            "3": 1
+          },
+          "odd_part": 3,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 1
+          }
+        },
+        {
+          "n": 13,
+          "factors": {
+            "13": 1
+          },
+          "odd_part": 13,
+          "omega_odd": 1,
+          "lambda": 12,
+          "outside_order_index": 12,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "13": 12
+          },
+          "ordk_primes": {
+            "13": 12
+          }
+        },
+        {
+          "n": 18,
+          "factors": {
+            "2": 1,
+            "3": 2
+          },
+          "odd_part": 9,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 1,
+          "lifting_excess": 3,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 1
+          }
+        },
+        {
+          "n": 36,
+          "factors": {
+            "2": 2,
+            "3": 2
+          },
+          "odd_part": 9,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 1,
+          "lifting_excess": 3,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 1
+          }
+        },
+        {
+          "n": 54,
+          "factors": {
+            "2": 1,
+            "3": 3
+          },
+          "odd_part": 27,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 1,
+          "lifting_excess": 9,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 1
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 4,
+        "even": true,
+        "two_sub_k_factors": {
+          "2": 1,
+          "13": 1
+        },
+        "applicable_transfers": [
+          "even_base_2pow_and_order_transfer (reaches k^(2^r) and k^m when ord_p(2), ord_p(k) | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 127.33
+    },
+    {
+      "k": -40,
+      "nontrivial_witnesses_le_nmax": 12,
+      "smallest_witnesses": [
+        2,
+        3,
+        4,
+        7,
+        8,
+        22,
+        28,
+        242,
+        296,
+        532,
+        2242,
+        265672
+      ],
+      "max_outside_order_index": 7545,
+      "distinct_outside_order_indices": 7,
+      "distinct_odd_primes_observed": 7,
+      "sample_odd_primes": [
+        3,
+        7,
+        11,
+        19,
+        37,
+        59,
+        3019
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 2,
+          "factors": {
+            "2": 1
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 3,
+          "factors": {
+            "3": 1
+          },
+          "odd_part": 3,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 2
+          }
+        },
+        {
+          "n": 4,
+          "factors": {
+            "2": 2
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 7,
+          "factors": {
+            "7": 1
+          },
+          "odd_part": 7,
+          "omega_odd": 1,
+          "lambda": 3,
+          "outside_order_index": 3,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "7": 3
+          },
+          "ordk_primes": {
+            "7": 3
+          }
+        },
+        {
+          "n": 8,
+          "factors": {
+            "2": 3
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 22,
+          "factors": {
+            "2": 1,
+            "11": 1
+          },
+          "odd_part": 11,
+          "omega_odd": 1,
+          "lambda": 10,
+          "outside_order_index": 5,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "11": 10
+          },
+          "ordk_primes": {
+            "11": 5
+          }
+        },
+        {
+          "n": 28,
+          "factors": {
+            "2": 2,
+            "7": 1
+          },
+          "odd_part": 7,
+          "omega_odd": 1,
+          "lambda": 3,
+          "outside_order_index": 3,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "7": 3
+          },
+          "ordk_primes": {
+            "7": 3
+          }
+        },
+        {
+          "n": 242,
+          "factors": {
+            "2": 1,
+            "11": 2
+          },
+          "odd_part": 121,
+          "omega_odd": 1,
+          "lambda": 10,
+          "outside_order_index": 5,
+          "lifting_excess": 11,
+          "ord2_primes": {
+            "11": 10
+          },
+          "ordk_primes": {
+            "11": 5
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 2,
+        "even": true,
+        "two_sub_k_factors": {
+          "2": 1,
+          "3": 1,
+          "7": 1
+        },
+        "applicable_transfers": [
+          "even_base_2pow_and_order_transfer (reaches k^(2^r) and k^m when ord_p(2), ord_p(k) | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 127.26
+    },
+    {
+      "k": 26,
+      "nontrivial_witnesses_le_nmax": 10,
+      "smallest_witnesses": [
+        2,
+        3,
+        9,
+        22,
+        27,
+        2714,
+        17861,
+        24099,
+        336326,
+        364634
+      ],
+      "max_outside_order_index": 1890,
+      "distinct_outside_order_indices": 8,
+      "distinct_odd_primes_observed": 10,
+      "sample_odd_primes": [
+        3,
+        11,
+        23,
+        29,
+        53,
+        59,
+        277,
+        337,
+        499,
+        541
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 2,
+          "factors": {
+            "2": 1
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 3,
+          "factors": {
+            "3": 1
+          },
+          "odd_part": 3,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 2
+          }
+        },
+        {
+          "n": 9,
+          "factors": {
+            "3": 2
+          },
+          "odd_part": 9,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 2,
+          "lifting_excess": 3,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 2
+          }
+        },
+        {
+          "n": 22,
+          "factors": {
+            "2": 1,
+            "11": 1
+          },
+          "odd_part": 11,
+          "omega_odd": 1,
+          "lambda": 10,
+          "outside_order_index": 5,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "11": 10
+          },
+          "ordk_primes": {
+            "11": 5
+          }
+        },
+        {
+          "n": 27,
+          "factors": {
+            "3": 3
+          },
+          "odd_part": 27,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 2,
+          "lifting_excess": 9,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 2
+          }
+        },
+        {
+          "n": 2714,
+          "factors": {
+            "2": 1,
+            "23": 1,
+            "59": 1
+          },
+          "odd_part": 1357,
+          "omega_odd": 2,
+          "lambda": 638,
+          "outside_order_index": 319,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "23": 11,
+            "59": 58
+          },
+          "ordk_primes": {
+            "23": 11,
+            "59": 29
+          }
+        },
+        {
+          "n": 17861,
+          "factors": {
+            "53": 1,
+            "337": 1
+          },
+          "odd_part": 17861,
+          "omega_odd": 2,
+          "lambda": 1092,
+          "outside_order_index": 1092,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "53": 52,
+            "337": 21
+          },
+          "ordk_primes": {
+            "53": 52,
+            "337": 21
+          }
+        },
+        {
+          "n": 24099,
+          "factors": {
+            "3": 1,
+            "29": 1,
+            "277": 1
+          },
+          "odd_part": 24099,
+          "omega_odd": 3,
+          "lambda": 644,
+          "outside_order_index": 644,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2,
+            "29": 28,
+            "277": 92
+          },
+          "ordk_primes": {
+            "3": 2,
+            "29": 28,
+            "277": 92
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 2,
+        "even": true,
+        "two_sub_k_factors": {
+          "2": 3,
+          "3": 1
+        },
+        "applicable_transfers": [
+          "even_base_2pow_and_order_transfer (reaches k^(2^r) and k^m when ord_p(2), ord_p(k) | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 126.77
+    },
+    {
+      "k": 125,
+      "nontrivial_witnesses_le_nmax": 12,
+      "smallest_witnesses": [
+        3,
+        9,
+        39,
+        41,
+        387,
+        387,
+        29991,
+        29991,
+        57441,
+        57441,
+        106431,
+        106431
+      ],
+      "max_outside_order_index": 4660,
+      "distinct_outside_order_indices": 7,
+      "distinct_odd_primes_observed": 7,
+      "sample_odd_primes": [
+        3,
+        13,
+        41,
+        43,
+        467,
+        769,
+        2729
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 3,
+          "factors": {
+            "3": 1
+          },
+          "odd_part": 3,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 2
+          }
+        },
+        {
+          "n": 9,
+          "factors": {
+            "3": 2
+          },
+          "odd_part": 9,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 2,
+          "lifting_excess": 3,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 2
+          }
+        },
+        {
+          "n": 39,
+          "factors": {
+            "3": 1,
+            "13": 1
+          },
+          "odd_part": 39,
+          "omega_odd": 2,
+          "lambda": 12,
+          "outside_order_index": 4,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2,
+            "13": 12
+          },
+          "ordk_primes": {
+            "3": 2,
+            "13": 4
+          }
+        },
+        {
+          "n": 41,
+          "factors": {
+            "41": 1
+          },
+          "odd_part": 41,
+          "omega_odd": 1,
+          "lambda": 20,
+          "outside_order_index": 20,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "41": 20
+          },
+          "ordk_primes": {
+            "41": 20
+          }
+        },
+        {
+          "n": 387,
+          "factors": {
+            "3": 2,
+            "43": 1
+          },
+          "odd_part": 387,
+          "omega_odd": 2,
+          "lambda": 14,
+          "outside_order_index": 14,
+          "lifting_excess": 3,
+          "ord2_primes": {
+            "3": 2,
+            "43": 14
+          },
+          "ordk_primes": {
+            "3": 2,
+            "43": 14
+          }
+        },
+        {
+          "n": 387,
+          "factors": {
+            "3": 2,
+            "43": 1
+          },
+          "odd_part": 387,
+          "omega_odd": 2,
+          "lambda": 14,
+          "outside_order_index": 14,
+          "lifting_excess": 3,
+          "ord2_primes": {
+            "3": 2,
+            "43": 14
+          },
+          "ordk_primes": {
+            "3": 2,
+            "43": 14
+          }
+        },
+        {
+          "n": 29991,
+          "factors": {
+            "3": 1,
+            "13": 1,
+            "769": 1
+          },
+          "odd_part": 29991,
+          "omega_odd": 3,
+          "lambda": 384,
+          "outside_order_index": 128,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2,
+            "13": 12,
+            "769": 384
+          },
+          "ordk_primes": {
+            "3": 2,
+            "13": 4,
+            "769": 128
+          }
+        },
+        {
+          "n": 29991,
+          "factors": {
+            "3": 1,
+            "13": 1,
+            "769": 1
+          },
+          "odd_part": 29991,
+          "omega_odd": 3,
+          "lambda": 384,
+          "outside_order_index": 128,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2,
+            "13": 12,
+            "769": 384
+          },
+          "ordk_primes": {
+            "3": 2,
+            "13": 4,
+            "769": 128
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 5,
+        "even": false,
+        "two_sub_k_factors": {
+          "3": 1,
+          "41": 1
+        },
+        "applicable_transfers": [
+          "mod_six_eq_5_quad_chain (reaches k^(3^r * prod q_i^a_i) for (2k/q)=+1, (q-1)/2 | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 125.87
+    },
+    {
+      "k": 50,
+      "nontrivial_witnesses_le_nmax": 10,
+      "smallest_witnesses": [
+        2,
+        3,
+        21,
+        46,
+        147,
+        1311,
+        4047,
+        4389,
+        7791,
+        21399
+      ],
+      "max_outside_order_index": 1018,
+      "distinct_outside_order_indices": 8,
+      "distinct_odd_primes_observed": 8,
+      "sample_odd_primes": [
+        3,
+        7,
+        11,
+        19,
+        23,
+        53,
+        71,
+        1019
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 2,
+          "factors": {
+            "2": 1
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 3,
+          "factors": {
+            "3": 1
+          },
+          "odd_part": 3,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 2
+          }
+        },
+        {
+          "n": 21,
+          "factors": {
+            "3": 1,
+            "7": 1
+          },
+          "odd_part": 21,
+          "omega_odd": 2,
+          "lambda": 6,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2,
+            "7": 3
+          },
+          "ordk_primes": {
+            "3": 2,
+            "7": 1
+          }
+        },
+        {
+          "n": 46,
+          "factors": {
+            "2": 1,
+            "23": 1
+          },
+          "odd_part": 23,
+          "omega_odd": 1,
+          "lambda": 11,
+          "outside_order_index": 11,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "23": 11
+          },
+          "ordk_primes": {
+            "23": 11
+          }
+        },
+        {
+          "n": 147,
+          "factors": {
+            "3": 1,
+            "7": 2
+          },
+          "odd_part": 147,
+          "omega_odd": 2,
+          "lambda": 6,
+          "outside_order_index": 2,
+          "lifting_excess": 7,
+          "ord2_primes": {
+            "3": 2,
+            "7": 3
+          },
+          "ordk_primes": {
+            "3": 2,
+            "7": 1
+          }
+        },
+        {
+          "n": 1311,
+          "factors": {
+            "3": 1,
+            "19": 1,
+            "23": 1
+          },
+          "odd_part": 1311,
+          "omega_odd": 3,
+          "lambda": 198,
+          "outside_order_index": 66,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2,
+            "19": 18,
+            "23": 11
+          },
+          "ordk_primes": {
+            "3": 2,
+            "19": 6,
+            "23": 11
+          }
+        },
+        {
+          "n": 4047,
+          "factors": {
+            "3": 1,
+            "19": 1,
+            "71": 1
+          },
+          "odd_part": 4047,
+          "omega_odd": 3,
+          "lambda": 630,
+          "outside_order_index": 210,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2,
+            "19": 18,
+            "71": 35
+          },
+          "ordk_primes": {
+            "3": 2,
+            "19": 6,
+            "71": 35
+          }
+        },
+        {
+          "n": 4389,
+          "factors": {
+            "3": 1,
+            "7": 1,
+            "11": 1,
+            "19": 1
+          },
+          "odd_part": 4389,
+          "omega_odd": 4,
+          "lambda": 90,
+          "outside_order_index": 30,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2,
+            "7": 3,
+            "11": 10,
+            "19": 18
+          },
+          "ordk_primes": {
+            "3": 2,
+            "7": 1,
+            "11": 10,
+            "19": 6
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 2,
+        "even": true,
+        "two_sub_k_factors": {
+          "2": 4,
+          "3": 1
+        },
+        "applicable_transfers": [
+          "even_base_2pow_and_order_transfer (reaches k^(2^r) and k^m when ord_p(2), ord_p(k) | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 121.99
+    }
+  ],
+  "fewest_witnesses_candidates": [
+    {
+      "k": 3,
+      "nontrivial_witnesses_le_nmax": 0,
+      "smallest_witnesses": [],
+      "max_outside_order_index": 0,
+      "distinct_outside_order_indices": 0,
+      "distinct_odd_primes_observed": 0,
+      "sample_odd_primes": [],
+      "sample_witness_analysis": [],
+      "transfer_profile": {
+        "k_mod_6": 3,
+        "even": false,
+        "two_sub_k_factors": {},
+        "applicable_transfers": [
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))",
+          "gap_coprime_six (all n in A(k) have gcd(n,6)=1)"
+        ]
+      },
+      "heuristic_score": 5.0
+    },
+    {
+      "k": 9,
+      "nontrivial_witnesses_le_nmax": 1,
+      "smallest_witnesses": [
+        7
+      ],
+      "max_outside_order_index": 3,
+      "distinct_outside_order_indices": 1,
+      "distinct_odd_primes_observed": 1,
+      "sample_odd_primes": [
+        7
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 7,
+          "factors": {
+            "7": 1
+          },
+          "odd_part": 7,
+          "omega_odd": 1,
+          "lambda": 3,
+          "outside_order_index": 3,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "7": 3
+          },
+          "ordk_primes": {
+            "7": 3
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 3,
+        "even": false,
+        "two_sub_k_factors": {
+          "7": 1
+        },
+        "applicable_transfers": [
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))",
+          "gap_coprime_six (all n in A(k) have gcd(n,6)=1)"
+        ]
+      },
+      "heuristic_score": 8.5
+    },
+    {
+      "k": -11,
+      "nontrivial_witnesses_le_nmax": 1,
+      "smallest_witnesses": [
+        13
+      ],
+      "max_outside_order_index": 12,
+      "distinct_outside_order_indices": 1,
+      "distinct_odd_primes_observed": 1,
+      "sample_odd_primes": [
+        13
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 13,
+          "factors": {
+            "13": 1
+          },
+          "odd_part": 13,
+          "omega_odd": 1,
+          "lambda": 12,
+          "outside_order_index": 12,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "13": 12
+          },
+          "ordk_primes": {
+            "13": 12
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 1,
+        "even": false,
+        "two_sub_k_factors": {
+          "13": 1
+        },
+        "applicable_transfers": [
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))",
+          "gap_coprime_six (all n in A(k) have gcd(n,6)=1)"
+        ]
+      },
+      "heuristic_score": 11.9
+    },
+    {
+      "k": 21,
+      "nontrivial_witnesses_le_nmax": 1,
+      "smallest_witnesses": [
+        19
+      ],
+      "max_outside_order_index": 18,
+      "distinct_outside_order_indices": 1,
+      "distinct_odd_primes_observed": 1,
+      "sample_odd_primes": [
+        19
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 19,
+          "factors": {
+            "19": 1
+          },
+          "odd_part": 19,
+          "omega_odd": 1,
+          "lambda": 18,
+          "outside_order_index": 18,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "19": 18
+          },
+          "ordk_primes": {
+            "19": 18
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 3,
+        "even": false,
+        "two_sub_k_factors": {
+          "19": 1
+        },
+        "applicable_transfers": [
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))",
+          "gap_coprime_six (all n in A(k) have gcd(n,6)=1)"
+        ]
+      },
+      "heuristic_score": 13.0
+    },
+    {
+      "k": -21,
+      "nontrivial_witnesses_le_nmax": 1,
+      "smallest_witnesses": [
+        23
+      ],
+      "max_outside_order_index": 11,
+      "distinct_outside_order_indices": 1,
+      "distinct_odd_primes_observed": 1,
+      "sample_odd_primes": [
+        23
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 23,
+          "factors": {
+            "23": 1
+          },
+          "odd_part": 23,
+          "omega_odd": 1,
+          "lambda": 11,
+          "outside_order_index": 11,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "23": 11
+          },
+          "ordk_primes": {
+            "23": 11
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 3,
+        "even": false,
+        "two_sub_k_factors": {
+          "23": 1
+        },
+        "applicable_transfers": [
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))",
+          "gap_coprime_six (all n in A(k) have gcd(n,6)=1)"
+        ]
+      },
+      "heuristic_score": 11.67
+    },
+    {
+      "k": 27,
+      "nontrivial_witnesses_le_nmax": 1,
+      "smallest_witnesses": [
+        5
+      ],
+      "max_outside_order_index": 4,
+      "distinct_outside_order_indices": 1,
+      "distinct_odd_primes_observed": 1,
+      "sample_odd_primes": [
+        5
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 5,
+          "factors": {
+            "5": 1
+          },
+          "odd_part": 5,
+          "omega_odd": 1,
+          "lambda": 4,
+          "outside_order_index": 4,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "5": 4
+          },
+          "ordk_primes": {
+            "5": 4
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 3,
+        "even": false,
+        "two_sub_k_factors": {
+          "5": 2
+        },
+        "applicable_transfers": [
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))",
+          "gap_coprime_six (all n in A(k) have gcd(n,6)=1)"
+        ]
+      },
+      "heuristic_score": 9.14
+    },
+    {
+      "k": -29,
+      "nontrivial_witnesses_le_nmax": 1,
+      "smallest_witnesses": [
+        31
+      ],
+      "max_outside_order_index": 5,
+      "distinct_outside_order_indices": 1,
+      "distinct_odd_primes_observed": 1,
+      "sample_odd_primes": [
+        31
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 31,
+          "factors": {
+            "31": 1
+          },
+          "odd_part": 31,
+          "omega_odd": 1,
+          "lambda": 5,
+          "outside_order_index": 5,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "31": 5
+          },
+          "ordk_primes": {
+            "31": 5
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 1,
+        "even": false,
+        "two_sub_k_factors": {
+          "31": 1
+        },
+        "applicable_transfers": [
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))",
+          "gap_coprime_six (all n in A(k) have gcd(n,6)=1)"
+        ]
+      },
+      "heuristic_score": 9.67
+    },
+    {
+      "k": 33,
+      "nontrivial_witnesses_le_nmax": 1,
+      "smallest_witnesses": [
+        31
+      ],
+      "max_outside_order_index": 5,
+      "distinct_outside_order_indices": 1,
+      "distinct_odd_primes_observed": 1,
+      "sample_odd_primes": [
+        31
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 31,
+          "factors": {
+            "31": 1
+          },
+          "odd_part": 31,
+          "omega_odd": 1,
+          "lambda": 5,
+          "outside_order_index": 5,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "31": 5
+          },
+          "ordk_primes": {
+            "31": 5
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 3,
+        "even": false,
+        "two_sub_k_factors": {
+          "31": 1
+        },
+        "applicable_transfers": [
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))",
+          "gap_coprime_six (all n in A(k) have gcd(n,6)=1)"
+        ]
+      },
+      "heuristic_score": 9.67
+    },
+    {
+      "k": -39,
+      "nontrivial_witnesses_le_nmax": 1,
+      "smallest_witnesses": [
+        41
+      ],
+      "max_outside_order_index": 20,
+      "distinct_outside_order_indices": 1,
+      "distinct_odd_primes_observed": 1,
+      "sample_odd_primes": [
+        41
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 41,
+          "factors": {
+            "41": 1
+          },
+          "odd_part": 41,
+          "omega_odd": 1,
+          "lambda": 20,
+          "outside_order_index": 20,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "41": 20
+          },
+          "ordk_primes": {
+            "41": 20
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 3,
+        "even": false,
+        "two_sub_k_factors": {
+          "41": 1
+        },
+        "applicable_transfers": [
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))",
+          "gap_coprime_six (all n in A(k) have gcd(n,6)=1)"
+        ]
+      },
+      "heuristic_score": 13.28
+    },
+    {
+      "k": 5,
+      "nontrivial_witnesses_le_nmax": 2,
+      "smallest_witnesses": [
+        3,
+        19147
+      ],
+      "max_outside_order_index": 4660,
+      "distinct_outside_order_indices": 2,
+      "distinct_odd_primes_observed": 3,
+      "sample_odd_primes": [
+        3,
+        41,
+        467
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 3,
+          "factors": {
+            "3": 1
+          },
+          "odd_part": 3,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 2
+          }
+        },
+        {
+          "n": 19147,
+          "factors": {
+            "41": 1,
+            "467": 1
+          },
+          "odd_part": 19147,
+          "omega_odd": 2,
+          "lambda": 4660,
+          "outside_order_index": 4660,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "41": 20,
+            "467": 466
+          },
+          "ordk_primes": {
+            "41": 20,
+            "467": 466
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 5,
+        "even": false,
+        "two_sub_k_factors": {
+          "3": 1
+        },
+        "applicable_transfers": [
+          "mod_six_eq_5_quad_chain (reaches k^(3^r * prod q_i^a_i) for (2k/q)=+1, (q-1)/2 | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 64.87
+    },
+    {
+      "k": 6,
+      "nontrivial_witnesses_le_nmax": 2,
+      "smallest_witnesses": [
+        2,
+        10669
+      ],
+      "max_outside_order_index": 5198,
+      "distinct_outside_order_indices": 2,
+      "distinct_odd_primes_observed": 2,
+      "sample_odd_primes": [
+        47,
+        227
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 2,
+          "factors": {
+            "2": 1
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 10669,
+          "factors": {
+            "47": 1,
+            "227": 1
+          },
+          "odd_part": 10669,
+          "omega_odd": 2,
+          "lambda": 5198,
+          "outside_order_index": 5198,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "47": 23,
+            "227": 226
+          },
+          "ordk_primes": {
+            "47": 23,
+            "227": 226
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 0,
+        "even": true,
+        "two_sub_k_factors": {
+          "2": 2
+        },
+        "applicable_transfers": [
+          "even_base_2pow_and_order_transfer (reaches k^(2^r) and k^m when ord_p(2), ord_p(k) | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 63.69
+    },
+    {
+      "k": 11,
+      "nontrivial_witnesses_le_nmax": 2,
+      "smallest_witnesses": [
+        3,
+        262279
+      ],
+      "max_outside_order_index": 32648,
+      "distinct_outside_order_indices": 2,
+      "distinct_odd_primes_observed": 3,
+      "sample_odd_primes": [
+        3,
+        353,
+        743
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 3,
+          "factors": {
+            "3": 1
+          },
+          "odd_part": 3,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 2
+          }
+        },
+        {
+          "n": 262279,
+          "factors": {
+            "353": 1,
+            "743": 1
+          },
+          "odd_part": 262279,
+          "omega_odd": 2,
+          "lambda": 32648,
+          "outside_order_index": 32648,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "353": 88,
+            "743": 371
+          },
+          "ordk_primes": {
+            "353": 88,
+            "743": 371
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 5,
+        "even": false,
+        "two_sub_k_factors": {
+          "3": 2
+        },
+        "applicable_transfers": [
+          "mod_six_eq_5_quad_chain (reaches k^(3^r * prod q_i^a_i) for (2k/q)=+1, (q-1)/2 | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 70.49
+    },
+    {
+      "k": 13,
+      "nontrivial_witnesses_le_nmax": 2,
+      "smallest_witnesses": [
+        11,
+        95
+      ],
+      "max_outside_order_index": 36,
+      "distinct_outside_order_indices": 2,
+      "distinct_odd_primes_observed": 3,
+      "sample_odd_primes": [
+        5,
+        11,
+        19
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 11,
+          "factors": {
+            "11": 1
+          },
+          "odd_part": 11,
+          "omega_odd": 1,
+          "lambda": 10,
+          "outside_order_index": 10,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "11": 10
+          },
+          "ordk_primes": {
+            "11": 10
+          }
+        },
+        {
+          "n": 95,
+          "factors": {
+            "5": 1,
+            "19": 1
+          },
+          "odd_part": 95,
+          "omega_odd": 2,
+          "lambda": 36,
+          "outside_order_index": 36,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "5": 4,
+            "19": 18
+          },
+          "ordk_primes": {
+            "5": 4,
+            "19": 18
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 1,
+        "even": false,
+        "two_sub_k_factors": {
+          "11": 1
+        },
+        "applicable_transfers": [
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))",
+          "gap_coprime_six (all n in A(k) have gcd(n,6)=1)"
+        ]
+      },
+      "heuristic_score": 25.92
+    },
+    {
+      "k": -15,
+      "nontrivial_witnesses_le_nmax": 2,
+      "smallest_witnesses": [
+        17,
+        3679
+      ],
+      "max_outside_order_index": 564,
+      "distinct_outside_order_indices": 2,
+      "distinct_odd_primes_observed": 3,
+      "sample_odd_primes": [
+        13,
+        17,
+        283
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 17,
+          "factors": {
+            "17": 1
+          },
+          "odd_part": 17,
+          "omega_odd": 1,
+          "lambda": 8,
+          "outside_order_index": 8,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "17": 8
+          },
+          "ordk_primes": {
+            "17": 8
+          }
+        },
+        {
+          "n": 3679,
+          "factors": {
+            "13": 1,
+            "283": 1
+          },
+          "odd_part": 3679,
+          "omega_odd": 2,
+          "lambda": 564,
+          "outside_order_index": 564,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "13": 12,
+            "283": 94
+          },
+          "ordk_primes": {
+            "13": 12,
+            "283": 94
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 3,
+        "even": false,
+        "two_sub_k_factors": {
+          "17": 1
+        },
+        "applicable_transfers": [
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))",
+          "gap_coprime_six (all n in A(k) have gcd(n,6)=1)"
+        ]
+      },
+      "heuristic_score": 33.78
+    },
+    {
+      "k": -25,
+      "nontrivial_witnesses_le_nmax": 2,
+      "smallest_witnesses": [
+        3,
+        33
+      ],
+      "max_outside_order_index": 10,
+      "distinct_outside_order_indices": 2,
+      "distinct_odd_primes_observed": 2,
+      "sample_odd_primes": [
+        3,
+        11
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 3,
+          "factors": {
+            "3": 1
+          },
+          "odd_part": 3,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 2
+          }
+        },
+        {
+          "n": 33,
+          "factors": {
+            "3": 1,
+            "11": 1
+          },
+          "odd_part": 33,
+          "omega_odd": 2,
+          "lambda": 10,
+          "outside_order_index": 10,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2,
+            "11": 10
+          },
+          "ordk_primes": {
+            "3": 2,
+            "11": 10
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 5,
+        "even": false,
+        "two_sub_k_factors": {
+          "3": 3
+        },
+        "applicable_transfers": [
+          "mod_six_eq_5_quad_chain (reaches k^(3^r * prod q_i^a_i) for (2k/q)=+1, (q-1)/2 | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 45.92
+    },
+    {
+      "k": 25,
+      "nontrivial_witnesses_le_nmax": 2,
+      "smallest_witnesses": [
+        23,
+        95921
+      ],
+      "max_outside_order_index": 480,
+      "distinct_outside_order_indices": 2,
+      "distinct_odd_primes_observed": 4,
+      "sample_odd_primes": [
+        7,
+        23,
+        71,
+        193
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 23,
+          "factors": {
+            "23": 1
+          },
+          "odd_part": 23,
+          "omega_odd": 1,
+          "lambda": 11,
+          "outside_order_index": 11,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "23": 11
+          },
+          "ordk_primes": {
+            "23": 11
+          }
+        },
+        {
+          "n": 95921,
+          "factors": {
+            "7": 1,
+            "71": 1,
+            "193": 1
+          },
+          "odd_part": 95921,
+          "omega_odd": 3,
+          "lambda": 3360,
+          "outside_order_index": 480,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "7": 3,
+            "71": 35,
+            "193": 96
+          },
+          "ordk_primes": {
+            "7": 3,
+            "71": 5,
+            "193": 96
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 1,
+        "even": false,
+        "two_sub_k_factors": {
+          "23": 1
+        },
+        "applicable_transfers": [
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))",
+          "gap_coprime_six (all n in A(k) have gcd(n,6)=1)"
+        ]
+      },
+      "heuristic_score": 34.82
+    },
+    {
+      "k": 31,
+      "nontrivial_witnesses_le_nmax": 2,
+      "smallest_witnesses": [
+        29,
+        140039
+      ],
+      "max_outside_order_index": 23140,
+      "distinct_outside_order_indices": 2,
+      "distinct_odd_primes_observed": 3,
+      "sample_odd_primes": [
+        29,
+        131,
+        1069
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 29,
+          "factors": {
+            "29": 1
+          },
+          "odd_part": 29,
+          "omega_odd": 1,
+          "lambda": 28,
+          "outside_order_index": 28,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "29": 28
+          },
+          "ordk_primes": {
+            "29": 28
+          }
+        },
+        {
+          "n": 140039,
+          "factors": {
+            "131": 1,
+            "1069": 1
+          },
+          "odd_part": 140039,
+          "omega_odd": 2,
+          "lambda": 23140,
+          "outside_order_index": 23140,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "131": 130,
+            "1069": 356
+          },
+          "ordk_primes": {
+            "131": 130,
+            "1069": 356
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 1,
+        "even": false,
+        "two_sub_k_factors": {
+          "29": 1
+        },
+        "applicable_transfers": [
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))",
+          "gap_coprime_six (all n in A(k) have gcd(n,6)=1)"
+        ]
+      },
+      "heuristic_score": 44.5
+    },
+    {
+      "k": -35,
+      "nontrivial_witnesses_le_nmax": 2,
+      "smallest_witnesses": [
+        37,
+        126103
+      ],
+      "max_outside_order_index": 19908,
+      "distinct_outside_order_indices": 2,
+      "distinct_odd_primes_observed": 3,
+      "sample_odd_primes": [
+        19,
+        37,
+        6637
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 37,
+          "factors": {
+            "37": 1
+          },
+          "odd_part": 37,
+          "omega_odd": 1,
+          "lambda": 36,
+          "outside_order_index": 36,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "37": 36
+          },
+          "ordk_primes": {
+            "37": 36
+          }
+        },
+        {
+          "n": 126103,
+          "factors": {
+            "19": 1,
+            "6637": 1
+          },
+          "odd_part": 126103,
+          "omega_odd": 2,
+          "lambda": 19908,
+          "outside_order_index": 19908,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "19": 18,
+            "6637": 6636
+          },
+          "ordk_primes": {
+            "19": 18,
+            "6637": 6636
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 1,
+        "even": false,
+        "two_sub_k_factors": {
+          "37": 1
+        },
+        "applicable_transfers": [
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))",
+          "gap_coprime_six (all n in A(k) have gcd(n,6)=1)"
+        ]
+      },
+      "heuristic_score": 44.06
+    },
+    {
+      "k": -41,
+      "nontrivial_witnesses_le_nmax": 2,
+      "smallest_witnesses": [
+        43,
+        440947
+      ],
+      "max_outside_order_index": 50244,
+      "distinct_outside_order_indices": 2,
+      "distinct_odd_primes_observed": 4,
+      "sample_odd_primes": [
+        13,
+        43,
+        107,
+        317
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 43,
+          "factors": {
+            "43": 1
+          },
+          "odd_part": 43,
+          "omega_odd": 1,
+          "lambda": 14,
+          "outside_order_index": 14,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "43": 14
+          },
+          "ordk_primes": {
+            "43": 14
+          }
+        },
+        {
+          "n": 440947,
+          "factors": {
+            "13": 1,
+            "107": 1,
+            "317": 1
+          },
+          "odd_part": 440947,
+          "omega_odd": 3,
+          "lambda": 50244,
+          "outside_order_index": 50244,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "13": 12,
+            "107": 106,
+            "317": 316
+          },
+          "ordk_primes": {
+            "13": 12,
+            "107": 106,
+            "317": 316
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 1,
+        "even": false,
+        "two_sub_k_factors": {
+          "43": 1
+        },
+        "applicable_transfers": [
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))",
+          "gap_coprime_six (all n in A(k) have gcd(n,6)=1)"
+        ]
+      },
+      "heuristic_score": 48.23
+    },
+    {
+      "k": 45,
+      "nontrivial_witnesses_le_nmax": 2,
+      "smallest_witnesses": [
+        43,
+        345119
+      ],
+      "max_outside_order_index": 171972,
+      "distinct_outside_order_indices": 2,
+      "distinct_odd_primes_observed": 3,
+      "sample_odd_primes": [
+        43,
+        563,
+        613
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 43,
+          "factors": {
+            "43": 1
+          },
+          "odd_part": 43,
+          "omega_odd": 1,
+          "lambda": 14,
+          "outside_order_index": 14,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "43": 14
+          },
+          "ordk_primes": {
+            "43": 14
+          }
+        },
+        {
+          "n": 345119,
+          "factors": {
+            "563": 1,
+            "613": 1
+          },
+          "odd_part": 345119,
+          "omega_odd": 2,
+          "lambda": 171972,
+          "outside_order_index": 171972,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "563": 562,
+            "613": 612
+          },
+          "ordk_primes": {
+            "563": 562,
+            "613": 612
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 3,
+        "even": false,
+        "two_sub_k_factors": {
+          "43": 1
+        },
+        "applicable_transfers": [
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))",
+          "gap_coprime_six (all n in A(k) have gcd(n,6)=1)"
+        ]
+      },
+      "heuristic_score": 50.28
+    }
+  ],
+  "small_abs_candidates": [
+    {
+      "k": -10,
+      "nontrivial_witnesses_le_nmax": 9,
+      "smallest_witnesses": [
+        2,
+        3,
+        9,
+        14,
+        161,
+        261,
+        5727,
+        12127,
+        16394
+      ],
+      "max_outside_order_index": 1980,
+      "distinct_outside_order_indices": 8,
+      "distinct_odd_primes_observed": 8,
+      "sample_odd_primes": [
+        3,
+        7,
+        23,
+        29,
+        67,
+        83,
+        181,
+        1171
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 2,
+          "factors": {
+            "2": 1
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 3,
+          "factors": {
+            "3": 1
+          },
+          "odd_part": 3,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 2
+          }
+        },
+        {
+          "n": 9,
+          "factors": {
+            "3": 2
+          },
+          "odd_part": 9,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 2,
+          "lifting_excess": 3,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 2
+          }
+        },
+        {
+          "n": 14,
+          "factors": {
+            "2": 1,
+            "7": 1
+          },
+          "odd_part": 7,
+          "omega_odd": 1,
+          "lambda": 3,
+          "outside_order_index": 3,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "7": 3
+          },
+          "ordk_primes": {
+            "7": 3
+          }
+        },
+        {
+          "n": 161,
+          "factors": {
+            "7": 1,
+            "23": 1
+          },
+          "odd_part": 161,
+          "omega_odd": 2,
+          "lambda": 33,
+          "outside_order_index": 33,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "7": 3,
+            "23": 11
+          },
+          "ordk_primes": {
+            "7": 3,
+            "23": 11
+          }
+        },
+        {
+          "n": 261,
+          "factors": {
+            "3": 2,
+            "29": 1
+          },
+          "odd_part": 261,
+          "omega_odd": 2,
+          "lambda": 28,
+          "outside_order_index": 28,
+          "lifting_excess": 3,
+          "ord2_primes": {
+            "3": 2,
+            "29": 28
+          },
+          "ordk_primes": {
+            "3": 2,
+            "29": 28
+          }
+        },
+        {
+          "n": 5727,
+          "factors": {
+            "3": 1,
+            "23": 1,
+            "83": 1
+          },
+          "odd_part": 5727,
+          "omega_odd": 3,
+          "lambda": 902,
+          "outside_order_index": 902,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2,
+            "23": 11,
+            "83": 82
+          },
+          "ordk_primes": {
+            "3": 2,
+            "23": 11,
+            "83": 82
+          }
+        },
+        {
+          "n": 12127,
+          "factors": {
+            "67": 1,
+            "181": 1
+          },
+          "odd_part": 12127,
+          "omega_odd": 2,
+          "lambda": 1980,
+          "outside_order_index": 1980,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "67": 66,
+            "181": 180
+          },
+          "ordk_primes": {
+            "67": 66,
+            "181": 180
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 2,
+        "even": true,
+        "two_sub_k_factors": {
+          "2": 2,
+          "3": 1
+        },
+        "applicable_transfers": [
+          "even_base_2pow_and_order_transfer (reaches k^(2^r) and k^m when ord_p(2), ord_p(k) | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 120.9
+    },
+    {
+      "k": 12,
+      "nontrivial_witnesses_le_nmax": 6,
+      "smallest_witnesses": [
+        2,
+        4,
+        5,
+        3763,
+        125714,
+        167716
+      ],
+      "max_outside_order_index": 15589,
+      "distinct_outside_order_indices": 5,
+      "distinct_odd_primes_observed": 7,
+      "sample_odd_primes": [
+        5,
+        23,
+        53,
+        71,
+        239,
+        263,
+        1823
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 2,
+          "factors": {
+            "2": 1
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 4,
+          "factors": {
+            "2": 2
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 5,
+          "factors": {
+            "5": 1
+          },
+          "odd_part": 5,
+          "omega_odd": 1,
+          "lambda": 4,
+          "outside_order_index": 4,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "5": 4
+          },
+          "ordk_primes": {
+            "5": 4
+          }
+        },
+        {
+          "n": 3763,
+          "factors": {
+            "53": 1,
+            "71": 1
+          },
+          "odd_part": 3763,
+          "omega_odd": 2,
+          "lambda": 1820,
+          "outside_order_index": 1820,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "53": 52,
+            "71": 35
+          },
+          "ordk_primes": {
+            "53": 52,
+            "71": 35
+          }
+        },
+        {
+          "n": 125714,
+          "factors": {
+            "2": 1,
+            "239": 1,
+            "263": 1
+          },
+          "odd_part": 62857,
+          "omega_odd": 2,
+          "lambda": 15589,
+          "outside_order_index": 15589,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "239": 119,
+            "263": 131
+          },
+          "ordk_primes": {
+            "239": 119,
+            "263": 131
+          }
+        },
+        {
+          "n": 167716,
+          "factors": {
+            "2": 2,
+            "23": 1,
+            "1823": 1
+          },
+          "odd_part": 41929,
+          "omega_odd": 2,
+          "lambda": 10021,
+          "outside_order_index": 10021,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "23": 11,
+            "1823": 911
+          },
+          "ordk_primes": {
+            "23": 11,
+            "1823": 911
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 0,
+        "even": true,
+        "two_sub_k_factors": {
+          "2": 1,
+          "5": 1
+        },
+        "applicable_transfers": [
+          "even_base_2pow_and_order_transfer (reaches k^(2^r) and k^m when ord_p(2), ord_p(k) | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 101.36
+    },
+    {
+      "k": 14,
+      "nontrivial_witnesses_le_nmax": 6,
+      "smallest_witnesses": [
+        2,
+        3,
+        10,
+        1010,
+        61610,
+        469730
+      ],
+      "max_outside_order_index": 7738,
+      "distinct_outside_order_indices": 5,
+      "distinct_odd_primes_observed": 6,
+      "sample_odd_primes": [
+        3,
+        5,
+        61,
+        101,
+        107,
+        439
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 2,
+          "factors": {
+            "2": 1
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 3,
+          "factors": {
+            "3": 1
+          },
+          "odd_part": 3,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 2
+          }
+        },
+        {
+          "n": 10,
+          "factors": {
+            "2": 1,
+            "5": 1
+          },
+          "odd_part": 5,
+          "omega_odd": 1,
+          "lambda": 4,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "5": 4
+          },
+          "ordk_primes": {
+            "5": 2
+          }
+        },
+        {
+          "n": 1010,
+          "factors": {
+            "2": 1,
+            "5": 1,
+            "101": 1
+          },
+          "odd_part": 505,
+          "omega_odd": 2,
+          "lambda": 100,
+          "outside_order_index": 10,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "5": 4,
+            "101": 100
+          },
+          "ordk_primes": {
+            "5": 2,
+            "101": 10
+          }
+        },
+        {
+          "n": 61610,
+          "factors": {
+            "2": 1,
+            "5": 1,
+            "61": 1,
+            "101": 1
+          },
+          "odd_part": 30805,
+          "omega_odd": 3,
+          "lambda": 300,
+          "outside_order_index": 30,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "5": 4,
+            "61": 60,
+            "101": 100
+          },
+          "ordk_primes": {
+            "5": 2,
+            "61": 6,
+            "101": 10
+          }
+        },
+        {
+          "n": 469730,
+          "factors": {
+            "2": 1,
+            "5": 1,
+            "107": 1,
+            "439": 1
+          },
+          "odd_part": 234865,
+          "omega_odd": 3,
+          "lambda": 15476,
+          "outside_order_index": 7738,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "5": 4,
+            "107": 106,
+            "439": 73
+          },
+          "ordk_primes": {
+            "5": 2,
+            "107": 53,
+            "439": 73
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 2,
+        "even": true,
+        "two_sub_k_factors": {
+          "2": 2,
+          "3": 1
+        },
+        "applicable_transfers": [
+          "even_base_2pow_and_order_transfer (reaches k^(2^r) and k^m when ord_p(2), ord_p(k) | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 97.84
+    },
+    {
+      "k": -3,
+      "nontrivial_witnesses_le_nmax": 6,
+      "smallest_witnesses": [
+        5,
+        917,
+        3223,
+        62911,
+        326329,
+        395819
+      ],
+      "max_outside_order_index": 195900,
+      "distinct_outside_order_indices": 6,
+      "distinct_odd_primes_observed": 11,
+      "sample_odd_primes": [
+        5,
+        7,
+        11,
+        53,
+        59,
+        101,
+        131,
+        293,
+        1187,
+        3919,
+        5531
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 5,
+          "factors": {
+            "5": 1
+          },
+          "odd_part": 5,
+          "omega_odd": 1,
+          "lambda": 4,
+          "outside_order_index": 4,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "5": 4
+          },
+          "ordk_primes": {
+            "5": 4
+          }
+        },
+        {
+          "n": 917,
+          "factors": {
+            "7": 1,
+            "131": 1
+          },
+          "odd_part": 917,
+          "omega_odd": 2,
+          "lambda": 390,
+          "outside_order_index": 390,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "7": 3,
+            "131": 130
+          },
+          "ordk_primes": {
+            "7": 3,
+            "131": 130
+          }
+        },
+        {
+          "n": 3223,
+          "factors": {
+            "11": 1,
+            "293": 1
+          },
+          "odd_part": 3223,
+          "omega_odd": 2,
+          "lambda": 1460,
+          "outside_order_index": 1460,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "11": 10,
+            "293": 292
+          },
+          "ordk_primes": {
+            "11": 10,
+            "293": 292
+          }
+        },
+        {
+          "n": 62911,
+          "factors": {
+            "53": 1,
+            "1187": 1
+          },
+          "odd_part": 62911,
+          "omega_odd": 2,
+          "lambda": 30836,
+          "outside_order_index": 30836,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "53": 52,
+            "1187": 1186
+          },
+          "ordk_primes": {
+            "53": 52,
+            "1187": 1186
+          }
+        },
+        {
+          "n": 326329,
+          "factors": {
+            "59": 1,
+            "5531": 1
+          },
+          "odd_part": 326329,
+          "omega_odd": 2,
+          "lambda": 22910,
+          "outside_order_index": 22910,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "59": 58,
+            "5531": 790
+          },
+          "ordk_primes": {
+            "59": 58,
+            "5531": 790
+          }
+        },
+        {
+          "n": 395819,
+          "factors": {
+            "101": 1,
+            "3919": 1
+          },
+          "odd_part": 395819,
+          "omega_odd": 2,
+          "lambda": 195900,
+          "outside_order_index": 195900,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "101": 100,
+            "3919": 1959
+          },
+          "ordk_primes": {
+            "101": 100,
+            "3919": 1959
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 3,
+        "even": false,
+        "two_sub_k_factors": {
+          "5": 1
+        },
+        "applicable_transfers": [
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))",
+          "gap_coprime_six (all n in A(k) have gcd(n,6)=1)"
+        ]
+      },
+      "heuristic_score": 94.66
+    },
+    {
+      "k": -13,
+      "nontrivial_witnesses_le_nmax": 6,
+      "smallest_witnesses": [
+        3,
+        5,
+        21,
+        105,
+        3345,
+        419433
+      ],
+      "max_outside_order_index": 19972,
+      "distinct_outside_order_indices": 4,
+      "distinct_odd_primes_observed": 5,
+      "sample_odd_primes": [
+        3,
+        5,
+        7,
+        223,
+        19973
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 3,
+          "factors": {
+            "3": 1
+          },
+          "odd_part": 3,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 2
+          }
+        },
+        {
+          "n": 5,
+          "factors": {
+            "5": 1
+          },
+          "odd_part": 5,
+          "omega_odd": 1,
+          "lambda": 4,
+          "outside_order_index": 4,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "5": 4
+          },
+          "ordk_primes": {
+            "5": 4
+          }
+        },
+        {
+          "n": 21,
+          "factors": {
+            "3": 1,
+            "7": 1
+          },
+          "odd_part": 21,
+          "omega_odd": 2,
+          "lambda": 6,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2,
+            "7": 3
+          },
+          "ordk_primes": {
+            "3": 2,
+            "7": 1
+          }
+        },
+        {
+          "n": 105,
+          "factors": {
+            "3": 1,
+            "5": 1,
+            "7": 1
+          },
+          "odd_part": 105,
+          "omega_odd": 3,
+          "lambda": 12,
+          "outside_order_index": 4,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2,
+            "5": 4,
+            "7": 3
+          },
+          "ordk_primes": {
+            "3": 2,
+            "5": 4,
+            "7": 1
+          }
+        },
+        {
+          "n": 3345,
+          "factors": {
+            "3": 1,
+            "5": 1,
+            "223": 1
+          },
+          "odd_part": 3345,
+          "omega_odd": 3,
+          "lambda": 148,
+          "outside_order_index": 148,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2,
+            "5": 4,
+            "223": 37
+          },
+          "ordk_primes": {
+            "3": 2,
+            "5": 4,
+            "223": 37
+          }
+        },
+        {
+          "n": 419433,
+          "factors": {
+            "3": 1,
+            "7": 1,
+            "19973": 1
+          },
+          "odd_part": 419433,
+          "omega_odd": 3,
+          "lambda": 59916,
+          "outside_order_index": 19972,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2,
+            "7": 3,
+            "19973": 19972
+          },
+          "ordk_primes": {
+            "3": 2,
+            "7": 1,
+            "19973": 19972
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 5,
+        "even": false,
+        "two_sub_k_factors": {
+          "3": 1,
+          "5": 1
+        },
+        "applicable_transfers": [
+          "mod_six_eq_5_quad_chain (reaches k^(3^r * prod q_i^a_i) for (2k/q)=+1, (q-1)/2 | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 94.07
+    },
+    {
+      "k": -12,
+      "nontrivial_witnesses_le_nmax": 6,
+      "smallest_witnesses": [
+        2,
+        4,
+        7,
+        28,
+        55,
+        78295
+      ],
+      "max_outside_order_index": 6708,
+      "distinct_outside_order_indices": 4,
+      "distinct_odd_primes_observed": 4,
+      "sample_odd_primes": [
+        5,
+        7,
+        11,
+        2237
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 2,
+          "factors": {
+            "2": 1
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 4,
+          "factors": {
+            "2": 2
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 7,
+          "factors": {
+            "7": 1
+          },
+          "odd_part": 7,
+          "omega_odd": 1,
+          "lambda": 3,
+          "outside_order_index": 3,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "7": 3
+          },
+          "ordk_primes": {
+            "7": 3
+          }
+        },
+        {
+          "n": 28,
+          "factors": {
+            "2": 2,
+            "7": 1
+          },
+          "odd_part": 7,
+          "omega_odd": 1,
+          "lambda": 3,
+          "outside_order_index": 3,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "7": 3
+          },
+          "ordk_primes": {
+            "7": 3
+          }
+        },
+        {
+          "n": 55,
+          "factors": {
+            "5": 1,
+            "11": 1
+          },
+          "odd_part": 55,
+          "omega_odd": 2,
+          "lambda": 20,
+          "outside_order_index": 4,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "5": 4,
+            "11": 10
+          },
+          "ordk_primes": {
+            "5": 4,
+            "11": 2
+          }
+        },
+        {
+          "n": 78295,
+          "factors": {
+            "5": 1,
+            "7": 1,
+            "2237": 1
+          },
+          "odd_part": 78295,
+          "omega_odd": 3,
+          "lambda": 6708,
+          "outside_order_index": 6708,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "5": 4,
+            "7": 3,
+            "2237": 2236
+          },
+          "ordk_primes": {
+            "5": 4,
+            "7": 3,
+            "2237": 2236
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 0,
+        "even": true,
+        "two_sub_k_factors": {
+          "2": 1,
+          "7": 1
+        },
+        "applicable_transfers": [
+          "even_base_2pow_and_order_transfer (reaches k^(2^r) and k^m when ord_p(2), ord_p(k) | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 89.42
+    },
+    {
+      "k": 10,
+      "nontrivial_witnesses_le_nmax": 5,
+      "smallest_witnesses": [
+        2,
+        6,
+        18,
+        16666,
+        262134
+      ],
+      "max_outside_order_index": 809,
+      "distinct_outside_order_indices": 3,
+      "distinct_odd_primes_observed": 4,
+      "sample_odd_primes": [
+        3,
+        13,
+        641,
+        14563
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 2,
+          "factors": {
+            "2": 1
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 6,
+          "factors": {
+            "2": 1,
+            "3": 1
+          },
+          "odd_part": 3,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 1
+          }
+        },
+        {
+          "n": 18,
+          "factors": {
+            "2": 1,
+            "3": 2
+          },
+          "odd_part": 9,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 1,
+          "lifting_excess": 3,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 1
+          }
+        },
+        {
+          "n": 16666,
+          "factors": {
+            "2": 1,
+            "13": 1,
+            "641": 1
+          },
+          "odd_part": 8333,
+          "omega_odd": 2,
+          "lambda": 192,
+          "outside_order_index": 96,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "13": 12,
+            "641": 64
+          },
+          "ordk_primes": {
+            "13": 6,
+            "641": 32
+          }
+        },
+        {
+          "n": 262134,
+          "factors": {
+            "2": 1,
+            "3": 2,
+            "14563": 1
+          },
+          "odd_part": 131067,
+          "omega_odd": 2,
+          "lambda": 1618,
+          "outside_order_index": 809,
+          "lifting_excess": 3,
+          "ord2_primes": {
+            "3": 2,
+            "14563": 1618
+          },
+          "ordk_primes": {
+            "3": 1,
+            "14563": 809
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 4,
+        "even": true,
+        "two_sub_k_factors": {
+          "2": 3
+        },
+        "applicable_transfers": [
+          "even_base_2pow_and_order_transfer (reaches k^(2^r) and k^m when ord_p(2), ord_p(k) | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 75.32
+    },
+    {
+      "k": 11,
+      "nontrivial_witnesses_le_nmax": 2,
+      "smallest_witnesses": [
+        3,
+        262279
+      ],
+      "max_outside_order_index": 32648,
+      "distinct_outside_order_indices": 2,
+      "distinct_odd_primes_observed": 3,
+      "sample_odd_primes": [
+        3,
+        353,
+        743
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 3,
+          "factors": {
+            "3": 1
+          },
+          "odd_part": 3,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 2
+          }
+        },
+        {
+          "n": 262279,
+          "factors": {
+            "353": 1,
+            "743": 1
+          },
+          "odd_part": 262279,
+          "omega_odd": 2,
+          "lambda": 32648,
+          "outside_order_index": 32648,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "353": 88,
+            "743": 371
+          },
+          "ordk_primes": {
+            "353": 88,
+            "743": 371
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 5,
+        "even": false,
+        "two_sub_k_factors": {
+          "3": 2
+        },
+        "applicable_transfers": [
+          "mod_six_eq_5_quad_chain (reaches k^(3^r * prod q_i^a_i) for (2k/q)=+1, (q-1)/2 | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 70.49
+    },
+    {
+      "k": -9,
+      "nontrivial_witnesses_le_nmax": 5,
+      "smallest_witnesses": [
+        11,
+        121,
+        323,
+        117283,
+        432091
+      ],
+      "max_outside_order_index": 27592,
+      "distinct_outside_order_indices": 4,
+      "distinct_odd_primes_observed": 5,
+      "sample_odd_primes": [
+        11,
+        17,
+        19,
+        3571,
+        6899
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 11,
+          "factors": {
+            "11": 1
+          },
+          "odd_part": 11,
+          "omega_odd": 1,
+          "lambda": 10,
+          "outside_order_index": 10,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "11": 10
+          },
+          "ordk_primes": {
+            "11": 10
+          }
+        },
+        {
+          "n": 121,
+          "factors": {
+            "11": 2
+          },
+          "odd_part": 121,
+          "omega_odd": 1,
+          "lambda": 10,
+          "outside_order_index": 10,
+          "lifting_excess": 11,
+          "ord2_primes": {
+            "11": 10
+          },
+          "ordk_primes": {
+            "11": 10
+          }
+        },
+        {
+          "n": 323,
+          "factors": {
+            "17": 1,
+            "19": 1
+          },
+          "odd_part": 323,
+          "omega_odd": 2,
+          "lambda": 72,
+          "outside_order_index": 72,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "17": 8,
+            "19": 18
+          },
+          "ordk_primes": {
+            "17": 8,
+            "19": 18
+          }
+        },
+        {
+          "n": 117283,
+          "factors": {
+            "17": 1,
+            "6899": 1
+          },
+          "odd_part": 117283,
+          "omega_odd": 2,
+          "lambda": 27592,
+          "outside_order_index": 27592,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "17": 8,
+            "6899": 6898
+          },
+          "ordk_primes": {
+            "17": 8,
+            "6899": 6898
+          }
+        },
+        {
+          "n": 432091,
+          "factors": {
+            "11": 2,
+            "3571": 1
+          },
+          "odd_part": 432091,
+          "omega_odd": 2,
+          "lambda": 3570,
+          "outside_order_index": 3570,
+          "lifting_excess": 11,
+          "ord2_primes": {
+            "11": 10,
+            "3571": 3570
+          },
+          "ordk_primes": {
+            "11": 10,
+            "3571": 3570
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 3,
+        "even": false,
+        "two_sub_k_factors": {
+          "11": 1
+        },
+        "applicable_transfers": [
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))",
+          "gap_coprime_six (all n in A(k) have gcd(n,6)=1)"
+        ]
+      },
+      "heuristic_score": 67.0
+    },
+    {
+      "k": 5,
+      "nontrivial_witnesses_le_nmax": 2,
+      "smallest_witnesses": [
+        3,
+        19147
+      ],
+      "max_outside_order_index": 4660,
+      "distinct_outside_order_indices": 2,
+      "distinct_odd_primes_observed": 3,
+      "sample_odd_primes": [
+        3,
+        41,
+        467
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 3,
+          "factors": {
+            "3": 1
+          },
+          "odd_part": 3,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 2
+          }
+        },
+        {
+          "n": 19147,
+          "factors": {
+            "41": 1,
+            "467": 1
+          },
+          "odd_part": 19147,
+          "omega_odd": 2,
+          "lambda": 4660,
+          "outside_order_index": 4660,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "41": 20,
+            "467": 466
+          },
+          "ordk_primes": {
+            "41": 20,
+            "467": 466
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 5,
+        "even": false,
+        "two_sub_k_factors": {
+          "3": 1
+        },
+        "applicable_transfers": [
+          "mod_six_eq_5_quad_chain (reaches k^(3^r * prod q_i^a_i) for (2k/q)=+1, (q-1)/2 | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 64.87
+    },
+    {
+      "k": 6,
+      "nontrivial_witnesses_le_nmax": 2,
+      "smallest_witnesses": [
+        2,
+        10669
+      ],
+      "max_outside_order_index": 5198,
+      "distinct_outside_order_indices": 2,
+      "distinct_odd_primes_observed": 2,
+      "sample_odd_primes": [
+        47,
+        227
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 2,
+          "factors": {
+            "2": 1
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 10669,
+          "factors": {
+            "47": 1,
+            "227": 1
+          },
+          "odd_part": 10669,
+          "omega_odd": 2,
+          "lambda": 5198,
+          "outside_order_index": 5198,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "47": 23,
+            "227": 226
+          },
+          "ordk_primes": {
+            "47": 23,
+            "227": 226
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 0,
+        "even": true,
+        "two_sub_k_factors": {
+          "2": 2
+        },
+        "applicable_transfers": [
+          "even_base_2pow_and_order_transfer (reaches k^(2^r) and k^m when ord_p(2), ord_p(k) | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 63.69
+    },
+    {
+      "k": -6,
+      "nontrivial_witnesses_le_nmax": 3,
+      "smallest_witnesses": [
+        2,
+        10,
+        1030
+      ],
+      "max_outside_order_index": 102,
+      "distinct_outside_order_indices": 3,
+      "distinct_odd_primes_observed": 2,
+      "sample_odd_primes": [
+        5,
+        103
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 2,
+          "factors": {
+            "2": 1
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 10,
+          "factors": {
+            "2": 1,
+            "5": 1
+          },
+          "odd_part": 5,
+          "omega_odd": 1,
+          "lambda": 4,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "5": 4
+          },
+          "ordk_primes": {
+            "5": 2
+          }
+        },
+        {
+          "n": 1030,
+          "factors": {
+            "2": 1,
+            "5": 1,
+            "103": 1
+          },
+          "odd_part": 515,
+          "omega_odd": 2,
+          "lambda": 204,
+          "outside_order_index": 102,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "5": 4,
+            "103": 51
+          },
+          "ordk_primes": {
+            "5": 2,
+            "103": 51
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 0,
+        "even": true,
+        "two_sub_k_factors": {
+          "2": 3
+        },
+        "applicable_transfers": [
+          "even_base_2pow_and_order_transfer (reaches k^(2^r) and k^m when ord_p(2), ord_p(k) | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 60.37
+    },
+    {
+      "k": -5,
+      "nontrivial_witnesses_le_nmax": 4,
+      "smallest_witnesses": [
+        7,
+        133,
+        1517,
+        11761
+      ],
+      "max_outside_order_index": 1854,
+      "distinct_outside_order_indices": 4,
+      "distinct_odd_primes_observed": 5,
+      "sample_odd_primes": [
+        7,
+        19,
+        37,
+        41,
+        619
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 7,
+          "factors": {
+            "7": 1
+          },
+          "odd_part": 7,
+          "omega_odd": 1,
+          "lambda": 3,
+          "outside_order_index": 3,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "7": 3
+          },
+          "ordk_primes": {
+            "7": 3
+          }
+        },
+        {
+          "n": 133,
+          "factors": {
+            "7": 1,
+            "19": 1
+          },
+          "odd_part": 133,
+          "omega_odd": 2,
+          "lambda": 18,
+          "outside_order_index": 18,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "7": 3,
+            "19": 18
+          },
+          "ordk_primes": {
+            "7": 3,
+            "19": 18
+          }
+        },
+        {
+          "n": 1517,
+          "factors": {
+            "37": 1,
+            "41": 1
+          },
+          "odd_part": 1517,
+          "omega_odd": 2,
+          "lambda": 180,
+          "outside_order_index": 180,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "37": 36,
+            "41": 20
+          },
+          "ordk_primes": {
+            "37": 36,
+            "41": 20
+          }
+        },
+        {
+          "n": 11761,
+          "factors": {
+            "19": 1,
+            "619": 1
+          },
+          "odd_part": 11761,
+          "omega_odd": 2,
+          "lambda": 1854,
+          "outside_order_index": 1854,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "19": 18,
+            "619": 618
+          },
+          "ordk_primes": {
+            "19": 18,
+            "619": 618
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 1,
+        "even": false,
+        "two_sub_k_factors": {
+          "7": 1
+        },
+        "applicable_transfers": [
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))",
+          "gap_coprime_six (all n in A(k) have gcd(n,6)=1)"
+        ]
+      },
+      "heuristic_score": 56.21
+    },
+    {
+      "k": -7,
+      "nontrivial_witnesses_le_nmax": 3,
+      "smallest_witnesses": [
+        3,
+        15,
+        75
+      ],
+      "max_outside_order_index": 4,
+      "distinct_outside_order_indices": 2,
+      "distinct_odd_primes_observed": 2,
+      "sample_odd_primes": [
+        3,
+        5
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 3,
+          "factors": {
+            "3": 1
+          },
+          "odd_part": 3,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 2
+          }
+        },
+        {
+          "n": 15,
+          "factors": {
+            "3": 1,
+            "5": 1
+          },
+          "odd_part": 15,
+          "omega_odd": 2,
+          "lambda": 4,
+          "outside_order_index": 4,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2,
+            "5": 4
+          },
+          "ordk_primes": {
+            "3": 2,
+            "5": 4
+          }
+        },
+        {
+          "n": 75,
+          "factors": {
+            "3": 1,
+            "5": 2
+          },
+          "odd_part": 75,
+          "omega_odd": 2,
+          "lambda": 4,
+          "outside_order_index": 4,
+          "lifting_excess": 5,
+          "ord2_primes": {
+            "3": 2,
+            "5": 4
+          },
+          "ordk_primes": {
+            "3": 2,
+            "5": 4
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 5,
+        "even": false,
+        "two_sub_k_factors": {
+          "3": 2
+        },
+        "applicable_transfers": [
+          "mod_six_eq_5_quad_chain (reaches k^(3^r * prod q_i^a_i) for (2k/q)=+1, (q-1)/2 | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 46.64
+    },
+    {
+      "k": -14,
+      "nontrivial_witnesses_le_nmax": 3,
+      "smallest_witnesses": [
+        2,
+        6,
+        78
+      ],
+      "max_outside_order_index": 2,
+      "distinct_outside_order_indices": 2,
+      "distinct_odd_primes_observed": 2,
+      "sample_odd_primes": [
+        3,
+        13
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 2,
+          "factors": {
+            "2": 1
+          },
+          "odd_part": 1,
+          "omega_odd": 0,
+          "lambda": 1,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {},
+          "ordk_primes": {}
+        },
+        {
+          "n": 6,
+          "factors": {
+            "2": 1,
+            "3": 1
+          },
+          "odd_part": 3,
+          "omega_odd": 1,
+          "lambda": 2,
+          "outside_order_index": 1,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2
+          },
+          "ordk_primes": {
+            "3": 1
+          }
+        },
+        {
+          "n": 78,
+          "factors": {
+            "2": 1,
+            "3": 1,
+            "13": 1
+          },
+          "odd_part": 39,
+          "omega_odd": 2,
+          "lambda": 12,
+          "outside_order_index": 2,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "3": 2,
+            "13": 12
+          },
+          "ordk_primes": {
+            "3": 1,
+            "13": 2
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 4,
+        "even": true,
+        "two_sub_k_factors": {
+          "2": 4
+        },
+        "applicable_transfers": [
+          "even_base_2pow_and_order_transfer (reaches k^(2^r) and k^m when ord_p(2), ord_p(k) | m)",
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))"
+        ]
+      },
+      "heuristic_score": 45.17
+    },
+    {
+      "k": 15,
+      "nontrivial_witnesses_le_nmax": 3,
+      "smallest_witnesses": [
+        13,
+        481,
+        44669
+      ],
+      "max_outside_order_index": 846,
+      "distinct_outside_order_indices": 3,
+      "distinct_odd_primes_observed": 4,
+      "sample_odd_primes": [
+        13,
+        19,
+        37,
+        2351
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 13,
+          "factors": {
+            "13": 1
+          },
+          "odd_part": 13,
+          "omega_odd": 1,
+          "lambda": 12,
+          "outside_order_index": 12,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "13": 12
+          },
+          "ordk_primes": {
+            "13": 12
+          }
+        },
+        {
+          "n": 481,
+          "factors": {
+            "13": 1,
+            "37": 1
+          },
+          "odd_part": 481,
+          "omega_odd": 2,
+          "lambda": 36,
+          "outside_order_index": 36,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "13": 12,
+            "37": 36
+          },
+          "ordk_primes": {
+            "13": 12,
+            "37": 36
+          }
+        },
+        {
+          "n": 44669,
+          "factors": {
+            "19": 1,
+            "2351": 1
+          },
+          "odd_part": 44669,
+          "omega_odd": 2,
+          "lambda": 846,
+          "outside_order_index": 846,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "19": 18,
+            "2351": 47
+          },
+          "ordk_primes": {
+            "19": 18,
+            "2351": 47
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 3,
+        "even": false,
+        "two_sub_k_factors": {
+          "13": 1
+        },
+        "applicable_transfers": [
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))",
+          "gap_coprime_six (all n in A(k) have gcd(n,6)=1)"
+        ]
+      },
+      "heuristic_score": 44.45
+    },
+    {
+      "k": 7,
+      "nontrivial_witnesses_le_nmax": 3,
+      "smallest_witnesses": [
+        5,
+        25,
+        1727
+      ],
+      "max_outside_order_index": 260,
+      "distinct_outside_order_indices": 2,
+      "distinct_odd_primes_observed": 3,
+      "sample_odd_primes": [
+        5,
+        11,
+        157
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 5,
+          "factors": {
+            "5": 1
+          },
+          "odd_part": 5,
+          "omega_odd": 1,
+          "lambda": 4,
+          "outside_order_index": 4,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "5": 4
+          },
+          "ordk_primes": {
+            "5": 4
+          }
+        },
+        {
+          "n": 25,
+          "factors": {
+            "5": 2
+          },
+          "odd_part": 25,
+          "omega_odd": 1,
+          "lambda": 4,
+          "outside_order_index": 4,
+          "lifting_excess": 5,
+          "ord2_primes": {
+            "5": 4
+          },
+          "ordk_primes": {
+            "5": 4
+          }
+        },
+        {
+          "n": 1727,
+          "factors": {
+            "11": 1,
+            "157": 1
+          },
+          "odd_part": 1727,
+          "omega_odd": 2,
+          "lambda": 260,
+          "outside_order_index": 260,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "11": 10,
+            "157": 52
+          },
+          "ordk_primes": {
+            "11": 10,
+            "157": 52
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 1,
+        "even": false,
+        "two_sub_k_factors": {
+          "5": 1
+        },
+        "applicable_transfers": [
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))",
+          "gap_coprime_six (all n in A(k) have gcd(n,6)=1)"
+        ]
+      },
+      "heuristic_score": 34.56
+    },
+    {
+      "k": -15,
+      "nontrivial_witnesses_le_nmax": 2,
+      "smallest_witnesses": [
+        17,
+        3679
+      ],
+      "max_outside_order_index": 564,
+      "distinct_outside_order_indices": 2,
+      "distinct_odd_primes_observed": 3,
+      "sample_odd_primes": [
+        13,
+        17,
+        283
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 17,
+          "factors": {
+            "17": 1
+          },
+          "odd_part": 17,
+          "omega_odd": 1,
+          "lambda": 8,
+          "outside_order_index": 8,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "17": 8
+          },
+          "ordk_primes": {
+            "17": 8
+          }
+        },
+        {
+          "n": 3679,
+          "factors": {
+            "13": 1,
+            "283": 1
+          },
+          "odd_part": 3679,
+          "omega_odd": 2,
+          "lambda": 564,
+          "outside_order_index": 564,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "13": 12,
+            "283": 94
+          },
+          "ordk_primes": {
+            "13": 12,
+            "283": 94
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 3,
+        "even": false,
+        "two_sub_k_factors": {
+          "17": 1
+        },
+        "applicable_transfers": [
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))",
+          "gap_coprime_six (all n in A(k) have gcd(n,6)=1)"
+        ]
+      },
+      "heuristic_score": 33.78
+    },
+    {
+      "k": 13,
+      "nontrivial_witnesses_le_nmax": 2,
+      "smallest_witnesses": [
+        11,
+        95
+      ],
+      "max_outside_order_index": 36,
+      "distinct_outside_order_indices": 2,
+      "distinct_odd_primes_observed": 3,
+      "sample_odd_primes": [
+        5,
+        11,
+        19
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 11,
+          "factors": {
+            "11": 1
+          },
+          "odd_part": 11,
+          "omega_odd": 1,
+          "lambda": 10,
+          "outside_order_index": 10,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "11": 10
+          },
+          "ordk_primes": {
+            "11": 10
+          }
+        },
+        {
+          "n": 95,
+          "factors": {
+            "5": 1,
+            "19": 1
+          },
+          "odd_part": 95,
+          "omega_odd": 2,
+          "lambda": 36,
+          "outside_order_index": 36,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "5": 4,
+            "19": 18
+          },
+          "ordk_primes": {
+            "5": 4,
+            "19": 18
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 1,
+        "even": false,
+        "two_sub_k_factors": {
+          "11": 1
+        },
+        "applicable_transfers": [
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))",
+          "gap_coprime_six (all n in A(k) have gcd(n,6)=1)"
+        ]
+      },
+      "heuristic_score": 25.92
+    },
+    {
+      "k": -11,
+      "nontrivial_witnesses_le_nmax": 1,
+      "smallest_witnesses": [
+        13
+      ],
+      "max_outside_order_index": 12,
+      "distinct_outside_order_indices": 1,
+      "distinct_odd_primes_observed": 1,
+      "sample_odd_primes": [
+        13
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 13,
+          "factors": {
+            "13": 1
+          },
+          "odd_part": 13,
+          "omega_odd": 1,
+          "lambda": 12,
+          "outside_order_index": 12,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "13": 12
+          },
+          "ordk_primes": {
+            "13": 12
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 1,
+        "even": false,
+        "two_sub_k_factors": {
+          "13": 1
+        },
+        "applicable_transfers": [
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))",
+          "gap_coprime_six (all n in A(k) have gcd(n,6)=1)"
+        ]
+      },
+      "heuristic_score": 11.9
+    },
+    {
+      "k": 9,
+      "nontrivial_witnesses_le_nmax": 1,
+      "smallest_witnesses": [
+        7
+      ],
+      "max_outside_order_index": 3,
+      "distinct_outside_order_indices": 1,
+      "distinct_odd_primes_observed": 1,
+      "sample_odd_primes": [
+        7
+      ],
+      "sample_witness_analysis": [
+        {
+          "n": 7,
+          "factors": {
+            "7": 1
+          },
+          "odd_part": 7,
+          "omega_odd": 1,
+          "lambda": 3,
+          "outside_order_index": 3,
+          "lifting_excess": 1,
+          "ord2_primes": {
+            "7": 3
+          },
+          "ordk_primes": {
+            "7": 3
+          }
+        }
+      ],
+      "transfer_profile": {
+        "k_mod_6": 3,
+        "even": false,
+        "two_sub_k_factors": {
+          "7": 1
+        },
+        "applicable_transfers": [
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))",
+          "gap_coprime_six (all n in A(k) have gcd(n,6)=1)"
+        ]
+      },
+      "heuristic_score": 8.5
+    },
+    {
+      "k": 3,
+      "nontrivial_witnesses_le_nmax": 0,
+      "smallest_witnesses": [],
+      "max_outside_order_index": 0,
+      "distinct_outside_order_indices": 0,
+      "distinct_odd_primes_observed": 0,
+      "sample_odd_primes": [],
+      "sample_witness_analysis": [],
+      "transfer_profile": {
+        "k_mod_6": 3,
+        "even": false,
+        "two_sub_k_factors": {},
+        "applicable_transfers": [
+          "odd_prime_LTE_transfer (conditional on p | t in A(k), reaches k^(p^r))",
+          "gap_coprime_six (all n in A(k) have gcd(n,6)=1)"
+        ]
+      },
+      "heuristic_score": 5.0
+    }
+  ]
+}

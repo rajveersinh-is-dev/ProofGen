@@ -1,0 +1,35 @@
+[
+  {
+    "task_id": "W1_SubQ_SeedSearch_SmallK",
+    "track": "Track A (Seed Search)",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "research/phase8/agent_outputs/wave1/W1_SubQ_SeedSearch_SmallK.md",
+    "timeout": 420,
+    "prompt": "You are SubQ Savant working on Phase 8 of Erdős Problem 479: prove (A(k_0)).Infinite for AT LEAST ONE fixed parameter k_0 in K_remaining = Z \\ ({0,-1,1} union {+-2^i : i>=1}), where A(k) = {n >= 1 : n | 2^n - k}. Independently evaluate candidate seeds k in {3,-3,5,-5,6,-6,7,-7,9,-9,10,-10,12,-12,13,-13,...} and any special structured k_0 in K_remaining. Attempt a rigorous recursive or constructive proof of infinitely many distinct n in A(k_0) using prime-adjoining, composite-adjoining, multiplicative-order synchronization, CRT exponent alignment, or non-coprime lifting. State exact hypotheses, check for circularity against odd_k_NAPUnbounded_iff_infinite, and identify the exact minimal gap if a step needs an unproved prime-existence lemma."
+  },
+  {
+    "task_id": "W1_SubQ_Carmichael_DivisorSupply",
+    "track": "Tracks D & E (Carmichael & Divisor Supply)",
+    "model": "opencode/subq-savant-1.4-free",
+    "out_path": "research/phase8/agent_outputs/wave1/W1_SubQ_Carmichael_DivisorSupply.md",
+    "timeout": 420,
+    "prompt": "You are SubQ Savant working on Phase 8 of Erdős Problem 479. Investigate two routes to an unconditional infinite seed k_0 in K_remaining: (1) Carmichael-order alignment (n odd, n | 2^s - k_0, and ord_{p^e}(2) | |n - s| for all odd p^e | n), and (2) Direct prime/composite divisor supply (extending n in A(k_0) to n' = n*p or n*Q in A(k_0)). Derive exact sufficiency conditions and attempt a concrete infinite construction for a fixed k_0. Do not assume unproved Artin/Dirichlet/Zsigmondy residue equidistribution without flagging it explicitly."
+  },
+  {
+    "task_id": "W1_Tinsel_SeedSearch_Adversarial",
+    "track": "Track A (Independent Seed Search & Attack)",
+    "model": "opencode/tinsel-alpha-free",
+    "out_path": "research/phase8/agent_outputs/wave1/W1_Tinsel_SeedSearch_Adversarial.md",
+    "timeout": 420,
+    "prompt": "You are Tinsel Alpha working independently on Phase 8 of Erdős Problem 479. Goal: find the easiest candidate seed k_0 in K_remaining = Z \\ ({0,-1,1} union {+-2^i : i>=1}) for proving A(k_0) = {n>=1 : n | 2^n - k_0} infinite, OR identify the sharpest structural obstruction blocking fixed-k constructions. Evaluate small candidates (3,-3,5,-5,6,-6,7,-7,10,-10,12,-12,etc.) and adversarialize standard prime-adjoining / CRT / Carmichael / outside-order-index templates by constructing explicit failure modes or counterexamples."
+  },
+  {
+    "task_id": "W1_Tinsel_Transfer_Reciprocal_TrackF",
+    "track": "Tracks B, C & F (Transfer Graph, Reciprocal Pairs, Bypass)",
+    "model": "opencode/tinsel-alpha-free",
+    "out_path": "research/phase8/agent_outputs/wave1/W1_Tinsel_Transfer_Reciprocal_TrackF.md",
+    "timeout": 420,
+    "prompt": "You are Tinsel Alpha working independently on Phase 8 of Erdős Problem 479. (1) Map the conditional power-transfer graph on K_remaining (distinguishing c === 5 mod 6 quadratic-chain transfers, even-base order transfers, unconditional odd-prime LTE steps, and the negative-power impossibility t -> m*t into -(c^m)). (2) Test whether reciprocal-prime pairs (q | 2^p - k, p | 2^q - k) with ((2k/p)) = ((2k/q)) = 1 can be generated constructively for any fixed k_0. (3) Propose at least two routes completely outside the outsideOrderIndex framework (e.g. LTE valuations, cyclotomic factorization, covering congruences, dynamical recurrences) and test each for counterexamples."
+  }
+]
+

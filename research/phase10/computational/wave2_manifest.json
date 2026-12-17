@@ -1,0 +1,47 @@
+[
+  {
+    "task_id": "w2_referee_leads1_2",
+    "role": "Adversarial Referee (Leads 1 & 2)",
+    "programme": "Programme F",
+    "model": "opencode/tinsel-alpha-free",
+    "out_path": "research/phase10/agent_outputs/wave2/w2_referee_leads1_2.md",
+    "timeout": 420,
+    "prompt": "You are an Adversarial Mathematical Referee (Cycle 2, Programme F) for ProofGen Erdos Problem 479. Do NOT run lake build. Attack these two Cycle 1 theorem candidates from w1b_progC_reciprocal_net.md and w1_progA_prime_supply_2.md (read those two files in research/phase10/agent_outputs/wave1/): (1) Squarefree Network Theorem 1: for even k != 0, c >= 1, distinct odd primes p_1,...,p_r, n = 2^c * prod p_i in A(k) iff c <= v_2(k) and for each i, p_i nmid k, k in <4> mod p_i, and 2^{c-1} * prod_{j!=i} p_j == a_{p_i} (mod d_{p_i}); plus Neutral-Rest Cycle Criterion and Unbounded X(n) Theorem 3. (2) Sharp Composite Partner Theorem C: for even k, odd prime p, odd M > 1 with gcd(p,M)=1, p | 4^M - k, M | 4^p - k: 2*p*M in A(k) iff forall maximal prime power s || M, ord_s(4) | p*(M-1); plus Dominant-Factor Obstruction. Hunt for counterexamples, edge-case failures (c=1, r=1, p_i=3 so d_{p_i}=1, k=0, M prime power), hidden assumptions, or circularity. Return a rigorous referee verdict (PASS / CONDITIONAL / FAIL) with all 8 required sections."
+  },
+  {
+    "task_id": "w2_referee_leads3_4_5",
+    "role": "Adversarial Referee (Leads 3, 4 & 5)",
+    "programme": "Programme F",
+    "model": "opencode/tinsel-alpha-free",
+    "out_path": "research/phase10/agent_outputs/wave2/w2_referee_leads3_4_5.md",
+    "timeout": 420,
+    "prompt": "You are an Adversarial Mathematical Referee (Cycle 2, Programme F) for ProofGen Erdos Problem 479. Do NOT run lake build. Attack these three Cycle 1 candidates from w1_progD_structural.md, w1_progA_algebraic_nt.md, and w1b_progE_indep_group.md (read their relevant sections in research/phase10/agent_outputs/wave1/): (1) Unconditional order identity ord_{oddPart M}(2^M) = X(M) for M >= 1 and exact e=1 preseed-adjoining iff: M*p in A(k) iff 2^{v_2(M)} | k and p | 2^M - k and (2^M)^p == k (mod oddPart M) (for p nmid 2M). Also check n <= |k|(|k|^{X(n)} + 1) for n in A(k), k not in {-1,0,1}. (2) Lemma U: for k in K_remaining and A >= 0, {p in P_k : min(a_p, d_p - a_p) <= A} is finite. (3) Odd squarefree cross-criterion: n in A(k) iff forall p | n, 2^{n/p} == k (mod p), and k=125 witnesses 3, 39, 29991 in A(125). Hunt for counterexamples, edge cases (M=1, M=2^a, k=-1,0,1, p=3, k=2^i), or hidden hypotheses. Return a rigorous referee verdict with all 8 required sections."
+  },
+  {
+    "task_id": "w2_deepen_odd_direct",
+    "role": "Direct-Seed Researcher (Odd k Retry)",
+    "programme": "Programme B",
+    "model": "opencode/tinsel-alpha-free",
+    "out_path": "research/phase10/agent_outputs/wave2/w2_deepen_odd_direct.md",
+    "timeout": 420,
+    "prompt": "You are the Direct-Seed Researcher for odd parameters (Programme B, Cycle 2) on Erdos Problem 479. Do NOT run lake build or read large repo files. Search for a direct unconditional proof that A(k0) = {n > 0 : n | 2^n - k0} is infinite for at least one fixed odd k0 in K_remaining (e.g., k0 in {3, 5, 9, 21, 27, 125, -3, -29} or any odd k0 in K_remaining). Use the odd squarefree cross-criterion (n in A(k0) iff forall p|n, 2^{n/p} == k0 mod p) and unbounded X(n) as diagnostic. Investigate prime-power solutions, controlled composite solutions, CRT constructions, algebraic identities, and recursive constructions. If blocked, prove the exact obstruction. Include all 8 required sections."
+  },
+  {
+    "task_id": "w2_deepen_compensation",
+    "role": "Product-Compensation & Simultaneous Selection Analyst",
+    "programme": "Programme C",
+    "model": "opencode/tinsel-alpha-free",
+    "out_path": "research/phase10/agent_outputs/wave2/w2_deepen_compensation.md",
+    "timeout": 420,
+    "prompt": "You are the Product-Compensation & Simultaneous Selection Analyst (Cycle 2, Programmes A/C) for Erdos Problem 479. Do NOT run lake build. Context: w1b_progC_reciprocal_net.md discovered that for r >= 3 odd primes, 2^c * prod p_i in A(k) does NOT require pairwise reciprocal edges (e.g. k=-8, 2*3*11*43 = 2838 in A(-8) works by product compensation 3*43 == 4 mod 5 and 3*11 == 5 mod 7). Investigate whether product compensation (choosing r >= 3 primes simultaneously, or using a small fixed cofactor C like C=2*3=6 or C=2*5=10, or subset-product / Davenport-type arguments over prime divisors of 4^M - k) can break the prime-supply bottleneck for some fixed even k0 in K_remaining (e.g. k0 = 6, 10, 12, -6, -8). Produce a concrete theorem or prove the exact obstruction. Include all 8 required sections."
+  },
+  {
+    "task_id": "w2_literature_researcher",
+    "role": "Literature & Novelty Researcher",
+    "programme": "Novelty Audit",
+    "model": "opencode/tinsel-alpha-free",
+    "out_path": "research/phase10/agent_outputs/wave2/w2_literature_researcher.md",
+    "timeout": 420,
+    "prompt": "You are the Literature & Novelty Researcher (Cycle 2) for ProofGen Erdos Problem 479. Do NOT run lake build. Compare our Phase 9 and Phase 10 Cycle 1 results against known mathematical literature on Erdos Problem 479 (Graham's conjecture / 2^n == k (mod n)): (1) Known solved families (k=0,-1, +-2^i; Alekseyev's results, Ngai-Lam-Wong, Novak, Kiss-Phong, Pomerance, Sun, etc.), (2) Phase 9's admissibleFourPrimes_infinite, four_pow_sub_dvd_iff_discreteLog, prime_le_two_pow_orderOf_four_add_one, (3) Phase 10 Cycle 1 Leads 1-5 (Squarefree Network Theorem 1, Sharp Composite Partner Theorem C, Unconditional Preseed Order Identity & e=1 Adjoining iff, Lemma U discrete-log endpoint escape, Odd squarefree cross-criterion). Do NOT invent references, theorem numbers, or publication details; clearly distinguish 'not found in searched/known literature' from 'proved new', and classify each result (1-8 per Section 8). Include all 8 required sections."
+  }
+]
