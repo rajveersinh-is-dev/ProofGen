@@ -469,6 +469,7 @@ public import ProofGen.Erdos479.Phase261APLevelDev
 public import ProofGen.Erdos479.Phase262InteractionBridge
 public import ProofGen.Erdos479.Phase262AxisLow
 public import ProofGen.Erdos479.Phase262QuarticOne
+public import ProofGen.Erdos479.Phase263KummerCharRep
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
