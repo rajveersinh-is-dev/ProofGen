@@ -27,8 +27,10 @@ and hence `2 * rad(G) / δ(G) ≤ largestInducedTreeSize G`.
   `d + 1 ≥ 8` vertices.
 
 The remaining hard cases combine `ecc(v) ∈ {4, 5}` with `d ∈ {5, 6}` (when `d ≥ 7` the
-diameter subcase above already applies); they are the open core of the `δ = 1` case of
-Conjecture 84.  No unproved claim about them is made in this file.
+diameter subcase above already applies).  They are now closed in
+`Conjecture84Rad4Ecc4.lean` (`ecc(v) = 4`) and `Conjecture84Rad4Ecc5.lean`
+(`ecc(v) = 5`), which together complete the `rad = 4`, `δ = 1` case.  This file itself
+only proves the reductions above and makes no unproved claim about them.
 -/
 
 set_option linter.unusedSectionVars false

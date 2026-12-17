@@ -78,7 +78,7 @@ function addVertex(adj, neighbours) {
 }
 
 function main() {
-  let total = 0, allTreeGe10 = 0, counterexamples = [];
+  let total = 0, d4Nonempty = 0, allTreeGe10 = 0, counterexamples = [];
   const d4ByN = {};
   for (let mask = 0; mask < (1 << 9); mask++) {
     if (!(mask & (1 << 4))) continue;
@@ -88,10 +88,12 @@ function main() {
     const mx = maxTreeSize(adj, 12);
     if (mx !== 9) continue; // residual
     const met = metrics(adj);
+    if (met.rad > 4) continue; // documented filter: only rad <= 4 residual sets
     const distv = bfsDist(adj, 10); // distances from v
     const D4 = []; for (let s = 0; s < 12; s++) if (distv[s] === 4) D4.push(s);
     d4ByN[N.join(',')] = D4;
     total++;
+    if (D4.length) d4Nonempty++;
     // try every nonempty S subseteq D4 as w's neighbours
     let anyTreeLe9 = false;
     for (let sm = 1; sm < (1 << D4.length); sm++) {
@@ -111,7 +113,8 @@ function main() {
       console.log('N={'+N.join(',')+'}: D4={'+D4.join(',')+'} SOME single-w extension keeps tree<=9');
     }
   }
-  console.log('Residual sets with D4 nonempty checked:', total);
+  console.log('Residual sets checked (rad<=4):', total);
+  console.log('Residual sets with D4 nonempty:', d4Nonempty);
   console.log('Counterexamples (single w, tree<=9, rad=5):', counterexamples.length);
   for (const c of counterexamples) console.log('  N={'+c.N.join(',')+'} S={'+c.S.join(',')+'} tree=', c.tree, 'rad=', c.rad, 'ecc(v)=', c.eccv);
   // Summarize D4 sizes

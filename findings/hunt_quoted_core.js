@@ -11,13 +11,13 @@
  *
  * Methods: structured constructions + tabu search + simulated annealing.
  *
- * tree(G) operationalization (the task text supplied in this conversation does
- * not define tree(G)): tree(G) := m-n+1 for a connected graph, i.e. the
- * cyclomatic number / minimum number of edges whose deletion yields a tree.
- * Graphs with tree(G) >= 2*rad(G) are heavily penalized and are excluded from
- * the "core" records below.  Every reported graph includes its full adjacency
- * list plus m and m-n+1, so the run can be rechecked under any other intended
- * definition of tree(G).
+ * tree(G) is computed exactly as largestInducedTreeSize(G): the maximum number
+ * of vertices of an induced subgraph that is a tree.  The cyclomatic number
+ * m-n+1 is tracked separately as a diagnostic only (`cyclo`); it is NOT the
+ * same quantity as tree(G) and is never used as a substitute for it.  A graph
+ * is kept in the "core" records only when tree(G) < 2*rad(G) has been proved
+ * by an exhausted exact search.  Default n-max is a safe exact cap; raise it
+ * with --n-max (32-bit masks are safe to n=30).
  *
  * This script does not read agent1_search_report.md or problems.yaml.
  */
@@ -25,17 +25,44 @@ const fs = require('fs');
 const path = require('path');
 
 const START = Date.now();
-const OUT_PATH = process.argv[2] && !process.argv[2].startsWith('--')
-  ? path.resolve(process.argv[2])
-  : path.join(__dirname, 'tinsel_quoted_hunt.md');
 
-let PER_N_BUDGET = 120000;
-for (const a of process.argv.slice(2)) {
-  const mm = a.match(/^--budget=(\d+)$/);
-  if (mm) PER_N_BUDGET = parseInt(mm[1], 10);
+// ---------------------------------------------------------------- CLI
+const ARGS = process.argv.slice(2);
+function argValue(name) {
+  for (let i = 0; i < ARGS.length; i++) {
+    const a = ARGS[i];
+    if (a === name) return ARGS[i + 1];
+    if (a.startsWith(name + '=')) return a.slice(name.length + 1);
+  }
+  return null;
 }
-const N_MIN = 9, N_MAX = 26;
-const SEED = 0x84C0FFEE;
+function hasFlag(name) { return ARGS.includes(name); }
+function parseSeedArg(s) {
+  if (s === null || s === undefined) return null;
+  s = String(s).trim();
+  if (/^0x[0-9a-f]+$/i.test(s)) return parseInt(s, 16) >>> 0;
+  if (/^[0-9a-f]+$/i.test(s) && /[a-f]/i.test(s)) return parseInt(s, 16) >>> 0;
+  return (parseInt(s, 10) >>> 0);
+}
+
+const SELF_TEST = hasFlag('--self-test');
+if (hasFlag('--help')) {
+  console.log('usage: node hunt_quoted_core.js [--seed <hex|int>] [--max-evals <n>] [--budget-ms <ms>] [--n-max <n>] [--out <path>] [--self-test]');
+  process.exit(0);
+}
+let SEED = 0x84C0FFEE;
+{ const s = argValue('--seed'); if (s !== null) SEED = parseSeedArg(s); }
+let PER_N_BUDGET = 120000;
+{ const v = argValue('--max-evals'); if (v !== null) PER_N_BUDGET = Math.max(1, parseInt(v, 10) || PER_N_BUDGET); }
+const BUDGET_MS = (() => { const v = argValue('--budget-ms'); return v === null ? Infinity : Math.max(1, parseInt(v, 10) || 0); })();
+const SEARCH_DEADLINE = Number.isFinite(BUDGET_MS) ? START + BUDGET_MS : Infinity;
+const N_MIN = 9;
+const DEFAULT_N_MAX = 18; // safe exact cap: exact induced-tree search stays cheap here
+let N_MAX = DEFAULT_N_MAX;
+{ const v = argValue('--n-max'); if (v !== null) N_MAX = Math.min(30, Math.max(N_MIN, parseInt(v, 10) || DEFAULT_N_MAX)); }
+// No report is written unless --out <path> is given explicitly.
+let OUT_PATH = null;
+{ const v = argValue('--out'); if (v !== null) OUT_PATH = path.resolve(v); }
 
 // ---------------------------------------------------------------- RNG
 function mulberry32(seed) {
@@ -79,6 +106,159 @@ function edgesFromMasks(n, masks) {
   return edges;
 }
 function edgesKey(edges) { return edges.map(e => e[0] + '-' + e[1]).join(','); }
+
+// ---------------------------------------------------------------- exact largest induced tree
+// tree(G) = largestInducedTreeSize(G) = max |S| such that G[S] is connected and
+// acyclic.  This is NOT the cyclomatic number cyclo = m-n+1 (kept separately as
+// a diagnostic).  The decision search below is the standard complete
+// include/exclude DFS over connected induced trees: a candidate has exactly one
+// neighbour in the current tree S, and a vertex with >=2 neighbours in S can
+// never be added (it would close a cycle).
+const EXACT_NODE_BUDGET = 150000;
+const EXACT_WALL_MS = 40;
+const EXACT_CALL_CAP_PER_N = 80;
+const exactCallsByN = new Map();
+let exactTreeCalls = 0, exactTreeNodes = 0, exactTreeInconclusive = 0;
+
+function greedyInducedTreeLB(masks, n, seed) {
+  const r = mulberry32(seed >>> 0);
+  const deg = masks.map(popcnt);
+  let best = 0, bestMask = 0;
+  for (let t = 0; t < 24; t++) {
+    let start;
+    if (t === 0) { start = 0; for (let i = 1; i < n; i++) if (deg[i] > deg[start]) start = i; }
+    else if (t === 1) { start = 0; for (let i = 1; i < n; i++) if (deg[i] < deg[start]) start = i; }
+    else start = randInt(r, n);
+    let S = 1 << start, size = 1;
+    for (;;) {
+      const cands = [];
+      for (let v = 0; v < n; v++) if (!((S >> v) & 1) && popcnt(masks[v] & S) === 1) cands.push(v);
+      if (!cands.length) break;
+      let chosen;
+      if (t >= 2) chosen = cands[randInt(r, cands.length)];
+      else {
+        chosen = cands[0]; let bs = -1;
+        for (const v of cands) { const s = popcnt(masks[v] & ~S); if (s > bs) { bs = s; chosen = v; } }
+      }
+      S |= (1 << chosen); size++;
+    }
+    if (size > best) { best = size; bestMask = S; }
+  }
+  return { best, bestMask };
+}
+
+function findInducedTree32(masks, n, K, nodeBudget, deadlineMs) {
+  const adjList = [];
+  for (let u = 0; u < n; u++) {
+    const lst = []; let mm = masks[u];
+    while (mm) { const lsb = mm & -mm; lst.push(31 - Math.clz32(lsb)); mm ^= lsb; }
+    adjList.push(lst);
+  }
+  const deg = masks.map(popcnt);
+  const allMask = (1 << n) - 1;
+  const rootOrder = [...Array(n).keys()].sort((a, b) => (deg[b] - deg[a]) || (a - b));
+  let nodes = 0, aborted = false, witness = 0;
+  function dfs(S, X, size) {
+    if (aborted) return false;
+    nodes++;
+    if (nodes > nodeBudget) { aborted = true; return false; }
+    if ((nodes & 16383) === 0 && Date.now() > deadlineMs) { aborted = true; return false; }
+    if (size >= K) { witness = S; return true; }
+    let forb = 0;
+    const cands = [];
+    for (let v = 0; v < n; v++) {
+      const bv = 1 << v;
+      if ((S & bv) || (X & bv)) continue;
+      const c = popcnt(masks[v] & S);
+      if (c >= 2) forb |= bv;
+      else if (c === 1) cands.push(v);
+    }
+    if (!cands.length) return false;
+    const allowed = allMask & ~X & ~forb;
+    if (popcnt(allowed) < K) return false;
+    // Component of allowed vertices containing S: any completion lies inside it.
+    let comp = S, frontier = S;
+    while (frontier) {
+      let next = 0, f = frontier;
+      while (f) {
+        const lsb = f & -f; const v = 31 - Math.clz32(lsb); f ^= lsb;
+        const nbrs = adjList[v];
+        for (let i = 0; i < nbrs.length; i++) { const b = 1 << nbrs[i]; if ((allowed & b) && !(comp & b)) next |= b; }
+      }
+      comp |= next; frontier = next;
+    }
+    if (popcnt(comp) < K) return false;
+    let chosen = cands[0], bestScore = null;
+    for (const v of cands) {
+      const ext = popcnt(masks[v] & allowed & ~(S | (1 << v)));
+      const score = ext * 100 - deg[v];
+      if (bestScore === null || score < bestScore) { bestScore = score; chosen = v; }
+    }
+    if (dfs(S | (1 << chosen), X, size + 1)) return true;
+    if (aborted) return false;
+    return dfs(S, X | (1 << chosen), size);
+  }
+  let excludedBefore = 0;
+  for (let ri = 0; ri < n; ri++) {
+    if (n - ri < K) break;
+    const s = rootOrder[ri];
+    if (dfs(1 << s, excludedBefore, 1)) return { status: 'found', witnessMask: witness, nodes };
+    if (aborted) return { status: 'budget', witnessMask: 0, nodes };
+    excludedBefore |= (1 << s);
+  }
+  return { status: 'none', witnessMask: 0, nodes };
+}
+
+// Decides whether tree(G) < K.  belowK = true (proved; tree is exact),
+// false (an induced K-tree exists), or null (budget exhausted; inconclusive).
+function exactTreeBelowK(masks, n, K, opts) {
+  opts = opts || {};
+  const nodeBudget = opts.nodeBudget || EXACT_NODE_BUDGET;
+  const deadlineMs = opts.deadlineMs || Infinity;
+  const calls = exactCallsByN.get(n) || 0;
+  if (!opts.ignoreCap && calls >= EXACT_CALL_CAP_PER_N) {
+    return { tree: null, belowK: null, exact: false, nodes: 0, capped: true };
+  }
+  if (!opts.ignoreCap) exactCallsByN.set(n, calls + 1);
+  exactTreeCalls++;
+  const lb = greedyInducedTreeLB(masks, n, opts.seed || 1);
+  let best = lb.best;
+  if (best >= K) return { tree: best, belowK: false, exact: false, nodes: 0 };
+  let nodes = 0;
+  for (let size = best + 1; size <= K; size++) {
+    if (nodes >= nodeBudget || Date.now() > deadlineMs) {
+      exactTreeInconclusive++;
+      return { tree: best, belowK: null, exact: false, nodes };
+    }
+    const res = findInducedTree32(masks, n, size, nodeBudget - nodes, deadlineMs);
+    nodes += res.nodes;
+    if (res.status === 'found') { best = size; continue; }
+    if (res.status === 'none') { exactTreeNodes += nodes; return { tree: best, belowK: true, exact: true, nodes }; }
+    exactTreeInconclusive++;
+    return { tree: best, belowK: null, exact: false, nodes };
+  }
+  exactTreeNodes += nodes;
+  return { tree: best, belowK: false, exact: false, nodes };
+}
+
+function bruteLargestInducedTree(masks, n) {
+  let best = 0;
+  for (let mask = 1; mask < (1 << n); mask++) {
+    const k = popcnt(mask);
+    if (k <= best) continue;
+    let edgeSum = 0;
+    for (let v = 0; v < n; v++) if (mask & (1 << v)) edgeSum += popcnt(masks[v] & mask);
+    if (edgeSum !== 2 * (k - 1)) continue;
+    let comp = mask & -mask, frontier = comp;
+    while (frontier) {
+      let next = 0, f = frontier;
+      while (f) { const lsb = f & -f; const v = 31 - Math.clz32(lsb); f ^= lsb; next |= masks[v]; }
+      frontier = next & mask & ~comp; comp |= frontier;
+    }
+    if (comp === mask) best = k;
+  }
+  return best;
+}
 
 // ---------------------------------------------------------------- evaluation
 let totalEvals = 0, structuredEvals = 0;
@@ -137,7 +317,8 @@ function evaluate(masks, n) {
     const comps = countComponents(masks, n, allMask);
     return {
       connected: false, components: comps, m, degrees, delta,
-      ecc: bfs.ecc, rad: Infinity, diam: -1, cyclo: m - n + comps,
+      ecc: bfs.ecc, rad: Infinity, diam: -1, cyclo: m - n + comps, cyclomaticNumber: m - n + comps,
+      tree: null, treeBelow2rad: null, treeExact: false, treeNodes: 0, treeCapped: false,
       leafNeighbors: [], LnMax: 9999, leafViolCount: 0,
       diamUpperSlack: -999, leafSlack: 999, slackSum: 9999,
       core: false, nearMissDiam: false, score: 600 + (comps - 1) * 60 + Math.max(0, n - m) * 2,
@@ -160,17 +341,28 @@ function evaluate(masks, n) {
     if (ecc[v] > leafBound) leafViolCount++;
   }
   if (!leafNeighbors.length) LnMax = -999;
-  const cyclo = m - n + 1;
+  const cyclo = m - n + 1; // diagnostic only: cyclomatic number, NOT tree(G)
+  const cyclomaticNumber = cyclo;
   const diamUpperSlack = (2 * rad - 2) - diam;
   const leafSlack = leafNeighbors.length ? (leafBound - LnMax) : 999;
-  const core = m >= n && delta === 1 && rad >= 4 && diam >= rad + 1 &&
-    diam <= 2 * rad - 2 && leafNeighbors.length > 0 && LnMax <= leafBound && cyclo < 2 * rad;
+  const baseConds = m >= n && delta === 1 && rad >= 4 && diam >= rad + 1 &&
+    leafNeighbors.length > 0 && LnMax <= leafBound;
+  let tree = null, treeBelow2rad = null, treeExact = false, treeNodes = 0, treeCapped = false;
+  if (baseConds) {
+    const tr = exactTreeBelowK(masks, n, 2 * rad, {
+      nodeBudget: EXACT_NODE_BUDGET, deadlineMs: Date.now() + EXACT_WALL_MS,
+      seed: (Math.imul(n + 1, 2654435761) ^ Math.imul(m + 1, 40503)) >>> 0,
+    });
+    tree = tr.tree; treeBelow2rad = tr.belowK; treeExact = tr.exact;
+    treeNodes = tr.nodes; treeCapped = !!tr.capped;
+  }
+  const core = baseConds && diam <= 2 * rad - 2 && treeBelow2rad === true;
   // Satisfies every listed condition except the diam upper bound (outside the
   // quoted core) -- tracked separately, never counted as a core graph.
-  const nearMissDiam = m >= n && delta === 1 && rad >= 4 && diam >= rad + 1 &&
-    diam > 2 * rad - 2 && leafNeighbors.length > 0 && LnMax <= leafBound && cyclo < 2 * rad;
+  const nearMissDiam = baseConds && diam > 2 * rad - 2 && treeBelow2rad === true;
   const ev = {
-    connected: true, components: 1, m, degrees, delta, ecc, rad, diam, cyclo,
+    connected: true, components: 1, m, degrees, delta, ecc, rad, diam, cyclo, cyclomaticNumber,
+    tree, treeBelow2rad, treeExact, treeNodes, treeCapped,
     leaves, leafNeighbors, LnMax, leafViolCount, diamUpperSlack, leafSlack,
     slackSum: (leafNeighbors.length ? diamUpperSlack + leafSlack : 9999),
     core, nearMissDiam, score: 0,
@@ -191,10 +383,11 @@ function computeScore(ev, n, m) {
   else if (ev.LnMax > 2 * ev.rad - 3) {
     p += (ev.LnMax - (2 * ev.rad - 3)) * 22 + ev.leafViolCount * 4; // HEAVY leaf-neighbor penalty
   }
-  if (ev.cyclo >= 2 * ev.rad) p += (ev.cyclo - 2 * ev.rad + 1) * 14; // HEAVY tree(G) penalty
+  if (ev.treeBelow2rad === true) p += (2 * ev.rad - ev.tree) * 14; // HEAVY real tree(G) penalty
+  else if (ev.treeBelow2rad === null && ev.cyclo >= 2 * ev.rad) p += (ev.cyclo - 2 * ev.rad + 1) * 14; // shaping fallback only
   if (ev.diamUpperSlack > 0) p += ev.diamUpperSlack * 1.15;          // shaping: tight diam
   if (ev.leafSlack > 0 && ev.leafSlack < 900) p += ev.leafSlack * 0.9; // shaping: tight leaf nbr
-  p += ev.cyclo * 0.18;
+  p += ev.cyclo * 0.18; // mild diagnostic shaping; cyclo is not the objective
   p -= Math.min(ev.rad, 12) * 0.05;
   return p;
 }
@@ -209,7 +402,8 @@ const nearMissCount = { n: 0 };
 function makeRecord(n, masks, ev, source) {
   return {
     n, masks: masks.slice(), edges: edgesFromMasks(n, masks), source,
-    m: ev.m, rad: ev.rad, diam: ev.diam, delta: ev.delta, cyclo: ev.cyclo,
+    m: ev.m, rad: ev.rad, diam: ev.diam, delta: ev.delta, cyclo: ev.cyclo, cyclomaticNumber: ev.cyclo,
+    tree: ev.tree, treeBelow2rad: ev.treeBelow2rad, treeExact: ev.treeExact,
     LnMax: ev.LnMax, leafNeighbors: ev.leafNeighbors.slice(), ecc: ev.ecc.slice(),
     diamUpperSlack: ev.diamUpperSlack, leafSlack: ev.leafSlack, slackSum: ev.slackSum,
     score: ev.score, components: ev.components,
@@ -232,7 +426,8 @@ function isBetterCore(ev, masks, n, existing) {
   if (ev.leafSlack !== existing.leafSlack) return ev.leafSlack < existing.leafSlack;
   if (ev.rad !== existing.rad) return ev.rad > existing.rad;
   if (ev.diam !== existing.diam) return ev.diam > existing.diam;
-  if (ev.cyclo !== existing.cyclo) return ev.cyclo < existing.cyclo;
+  if (ev.tree !== null && existing.tree !== null && ev.tree !== existing.tree) return ev.tree < existing.tree;
+  if (ev.cyclo !== existing.cyclo) return ev.cyclo < existing.cyclo; // diagnostic tie-break only
   if (ev.m !== existing.m) return ev.m < existing.m;
   return edgesKey(edgesFromMasks(n, masks)) < edgesKey(existing.edges);
 }
@@ -292,6 +487,7 @@ function makeBuilder() {
 }
 function evalStructured(n, edges, family) {
   if (n < N_MIN || n > N_MAX) return;
+  if (Date.now() > SEARCH_DEADLINE) return;
   structuredEvals++;
   const st = famStat(family); st.evaluated++;
   const masks = masksFromEdges(n, edges);
@@ -577,7 +773,7 @@ function saRun(startMasks, n, iters, source) {
 function searchForN(n) {
   const startEvals = totalEvals;
   let round = 0;
-  while (totalEvals - startEvals < PER_N_BUDGET) {
+  while (totalEvals - startEvals < PER_N_BUDGET && Date.now() < SEARCH_DEADLINE) {
     const coreRec = bestCoreByN.get(n);
     const scoreRec = bestScoreByN.get(n);
     const mode = round % 5;
@@ -631,7 +827,11 @@ function exactVerify(n, edges) {
   }
   const leafNeighbors = [...new Set(leafEntries.map(e => e.neighbor))].sort((a, b) => a - b);
   const LnMax = leafNeighbors.length ? Math.max(...leafNeighbors.map(v => ecc[v])) : null;
-  const cyclo = m - n + 1; // cyclomatic number for connected graphs (all reported core graphs are connected)
+  const cyclo = m - n + 1; // cyclomatic number for connected graphs (diagnostic only)
+  const treeRes = connected
+    ? exactTreeBelowK(masksFromEdges(n, cleanEdges), n, 2 * rad,
+        { nodeBudget: 2000000, deadlineMs: Date.now() + 5000, seed: 0x5EED, ignoreCap: true })
+    : { tree: null, belowK: null, exact: false, nodes: 0 };
   const cond = {
     connected,
     nonTree: connected && m >= n,
@@ -640,12 +840,14 @@ function exactVerify(n, edges) {
     diamLower: diam >= rad + 1,
     diamUpper: diam <= 2 * rad - 2,
     leafCond: leafNeighbors.length > 0 && LnMax <= 2 * rad - 3,
-    cycloLT2rad: cyclo < 2 * rad,
+    treeLT2rad: treeRes.belowK === true,
   };
   const core = Object.values(cond).every(Boolean);
   return {
     n, edges: cleanEdges, adj, m, degrees, ecc, rad, diam, delta, leaves, leafEntries,
-    leafNeighbors, LnMax, cyclo, centers: ecc.map((e, i) => e === rad ? i : -1).filter(i => i >= 0),
+    leafNeighbors, LnMax, cyclo, cyclomaticNumber: cyclo,
+    largestInducedTree: treeRes.tree, treeBelow2rad: treeRes.belowK, treeExact: treeRes.exact,
+    centers: ecc.map((e, i) => e === rad ? i : -1).filter(i => i >= 0),
     peripheral: ecc.map((e, i) => e === diam ? i : -1).filter(i => i >= 0),
     diamUpperSlack: (2 * rad - 2) - diam,
     leafSlack: leafNeighbors.length ? (2 * rad - 3) - LnMax : null,
@@ -655,6 +857,46 @@ function exactVerify(n, edges) {
 function adjString(det) {
   return det.adj.map((nb, i) => i + ':[' + nb.join(',') + ']').join(' ');
 }
+
+// ---------------------------------------------------------------- self-test
+function runSelfTest() {
+  const problems = [];
+  // C5: cyclomatic number 1, but largest induced tree is 4 (P4). They must not be equated.
+  {
+    const n = 5;
+    const masks = masksFromEdges(n, [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0]]);
+    const cyclo = 5 - n + 1;
+    const tr = exactTreeBelowK(masks, n, n, { nodeBudget: 1000000, deadlineMs: Date.now() + 5000, seed: 7, ignoreCap: true });
+    if (cyclo !== 1) problems.push('C5 cyclo expected 1, got ' + cyclo);
+    if (!(tr.belowK === true && tr.tree === 4)) problems.push('C5 exact tree expected 4, got ' + JSON.stringify(tr));
+    if (tr.tree === cyclo) problems.push('tree(G) was equated with cyclo');
+  }
+  // Brute-force cross-check on seeded random small graphs.
+  let cases = 0;
+  {
+    const r = mulberry32(0xC0FFEE);
+    for (let t = 0; t < 40; t++) {
+      const n = 4 + (t % 5); // 4..8
+      const p = [0.2, 0.35, 0.5, 0.7][t % 4];
+      const masks = new Array(n).fill(0);
+      for (let u = 0; u < n; u++) for (let v = u + 1; v < n; v++) if (r() < p) { masks[u] |= (1 << v); masks[v] |= (1 << u); }
+      const want = bruteLargestInducedTree(masks, n);
+      const got = exactTreeBelowK(masks, n, n, { nodeBudget: 1000000, deadlineMs: Date.now() + 5000, seed: t + 1, ignoreCap: true });
+      if (!(got.tree === want && got.belowK === (want < n))) {
+        problems.push('random t=' + t + ' n=' + n + ': exact=' + JSON.stringify(got) + ' brute=' + want);
+        break;
+      }
+      cases++;
+    }
+  }
+  if (problems.length) {
+    console.error('[self-test] FAIL hunt_quoted_core: ' + problems.join(' | '));
+    return 1;
+  }
+  console.log('[self-test] PASS hunt_quoted_core: exactTree(C5)=4 != cyclo=1; brute-force cross-checks OK (' + cases + ' graphs)');
+  return 0;
+}
+if (SELF_TEST) process.exit(runSelfTest());
 
 // ---------------------------------------------------------------- main search
 console.log('[hunt] structured constructions ...');
@@ -667,7 +909,7 @@ familyCirculantLeaves();
 console.log('[hunt] structured done: evals=' + totalEvals + ' structuredEvals=' + structuredEvals +
   ' elapsed=' + ((Date.now() - START) / 1000).toFixed(2) + 's');
 
-for (let n = N_MIN; n <= N_MAX; n++) {
+for (let n = N_MIN; n <= N_MAX && Date.now() < SEARCH_DEADLINE; n++) {
   const before = totalEvals;
   searchForN(n);
   const rec = bestCoreByN.get(n);
@@ -692,7 +934,7 @@ for (let n = N_MIN; n <= N_MAX; n++) {
 const slack0N = foundN.filter(n => verifiedByN.get(n).diamUpperSlack + verifiedByN.get(n).leafSlack === 0);
 const runtimeSec = ((Date.now() - START) / 1000).toFixed(2);
 
-lines.push('# WOWII Conjecture 84 — quoted-core hunt (n=9..26)');
+lines.push('# WOWII Conjecture 84 — quoted-core hunt (n=' + N_MIN + '..' + N_MAX + ')');
 lines.push('');
 lines.push('Fast Node.js tabu-search + simulated-annealing + structured-construction hunt over ' +
   '**exactly the quoted open core** below. Script: `hunt_quoted_core.js`. ' +
@@ -707,11 +949,11 @@ lines.push('- **rad(G)+1 <= diam(G) <= 2*rad(G)-2**;');
 lines.push('- **every leaf neighbor v has ecc(v) <= 2*rad(G)-3**');
 lines.push('  (leaf neighbor = unique neighbor of a degree-1 vertex).');
 lines.push('');
-lines.push('`tree(G)` is not defined in the task text available here, so it is operationalized as the ' +
-  '**cyclomatic number m-n+1** (minimum edges to delete to obtain a tree). Any graph with ' +
-  '`tree(G) >= 2*rad(G)` (under this definition) was heavily penalized and excluded from core records. ' +
-  'Every graph below is given by its full edge/adjacency list together with m and m-n+1, so a different ' +
-  'intended definition of `tree(G)` can be recomputed directly from the exact graphs.');
+lines.push('`tree(G)` is computed exactly as `largestInducedTreeSize(G)` (maximum order of an induced ' +
+  'subtree) with a complete include/exclude search; a graph is recorded as core only when that search ' +
+  'exhausted and proved `tree(G) < 2*rad(G)`. The cyclomatic number `cyclo = m-n+1` is reported ' +
+  'separately as a diagnostic and is **not** identified with `tree(G)`. Budget-exhausted exact checks ' +
+  'are never counted as core.');
 lines.push('');
 lines.push('## Search method');
 lines.push('');
@@ -724,19 +966,22 @@ lines.push('- **Simulated annealing**: geometric temperature 3.0 -> 0.06 over ea
 lines.push('- Restarts per n from the best core graph, best-scoring graph, perturbed copies, and fresh ' +
   'random connected sparse graphs.');
 lines.push('- **Score** heavily penalizes disconnectedness, being a tree, delta != 1, rad < 4, ' +
-  'diam outside [rad+1, 2rad-2], any leaf-neighbor ecc(v) > 2rad-3, and cyclomatic tree(G) >= 2rad; ' +
+  'diam outside [rad+1, 2rad-2], any leaf-neighbor ecc(v) > 2rad-3, and a proved tree(G) < 2rad; ' +
   'small shaping terms then reward tight diam (=2rad-2) and tight leaf-neighbor ecc (=2rad-3).');
-lines.push('- Search budget: ' + PER_N_BUDGET + ' evaluations per n (n=9..26), deterministic RNG seed ' +
-  '0x' + SEED.toString(16) + '.');
+lines.push('- Search budget: ' + PER_N_BUDGET + ' evaluations per n (n=' + N_MIN + '..' + N_MAX + '), deterministic RNG seed ' +
+  '0x' + SEED.toString(16) + (Number.isFinite(BUDGET_MS) ? ', wall-clock budget ' + BUDGET_MS + ' ms' : '') + '.');
+lines.push('- Exact induced-tree search: ' + EXACT_NODE_BUDGET + ' nodes / ' + EXACT_WALL_MS + ' ms per candidate graph, at most ' +
+  EXACT_CALL_CAP_PER_N + ' exact calls per n (budget-exhausted checks are inconclusive, never core). ' +
+  'This run made ' + exactTreeCalls + ' exact calls (' + exactTreeNodes + ' nodes, ' + exactTreeInconclusive + ' inconclusive).');
 lines.push('- Every "core" claim below was rechecked with an independent plain-BFS verifier ' +
-  '(`exactVerify`) on the printed adjacency list.');
+  '(`exactVerify`) on the printed adjacency list, including a fresh exact induced-tree search.');
 lines.push('');
 lines.push('## Headline result');
 lines.push('');
 if (foundN.length) {
-  lines.push('- **Quoted-core graphs found for ' + foundN.length + ' of 18 values of n**: n = ' + foundN.join(', ') + '.');
+  lines.push('- **Quoted-core graphs found for ' + foundN.length + ' of ' + (N_MAX - N_MIN + 1) + ' values of n**: n = ' + foundN.join(', ') + '.');
 } else {
-  lines.push('- **No quoted-core graph found** for any n in 9..26 (see closest graphs below).');
+  lines.push('- **No quoted-core graph found** for any n in ' + N_MIN + '..' + N_MAX + ' (see closest graphs below).');
 }
 if (missingN.length) lines.push('- No core graph found for n = ' + missingN.join(', ') + ' (closest graph shown for those n).');
 lines.push('- Perfectly tight graphs (slack sum = (2rad-2-diam) + (2rad-3-LnMax) = 0, i.e. ' +
@@ -755,31 +1000,34 @@ lines.push('A graph in the quoted core satisfies the diam upper bound by definit
 lines.push('');
 lines.push('## Tightest core graph per n (exactly verified)');
 lines.push('');
-lines.push('| n | found in core | rad | diam | 2rad-2 | diam slack | max leaf-nbr ecc | 2rad-3 | leaf slack | slack sum | delta | m | tree(G)=m-n+1 | source |');
-lines.push('|---|---|---|---|---|---|---|---|---|---|---|---|---|---|');
+lines.push('| n | found in core | rad | diam | 2rad-2 | diam slack | max leaf-nbr ecc | 2rad-3 | leaf slack | slack sum | delta | m | tree(G) exact | cyclo=m-n+1 | source |');
+lines.push('|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|');
 for (let n = N_MIN; n <= N_MAX; n++) {
   const det = verifiedByN.get(n);
   const rec = bestCoreByN.get(n);
   if (det && rec) {
     lines.push('| ' + n + ' | yes | ' + det.rad + ' | ' + det.diam + ' | ' + (2 * det.rad - 2) + ' | ' + det.diamUpperSlack +
       ' | ' + det.LnMax + ' | ' + (2 * det.rad - 3) + ' | ' + det.leafSlack + ' | ' + (det.diamUpperSlack + det.leafSlack) +
-      ' | ' + det.delta + ' | ' + det.m + ' | ' + det.cyclo + ' | ' + rec.source + ' |');
+      ' | ' + det.delta + ' | ' + det.m + ' | ' + det.largestInducedTree + ' | ' + det.cyclo + ' | ' + rec.source + ' |');
   } else {
     const bs = bestScoreByN.get(n);
     lines.push('| ' + n + ' | **no** | ' + (bs ? bs.rad : '?') + ' | ' + (bs ? bs.diam : '?') + ' | | | ' +
-      (bs ? bs.LnMax : '?') + ' | | | | ' + (bs ? bs.delta : '?') + ' | ' + (bs ? bs.m : '?') + ' | ' + (bs ? bs.cyclo : '?') +
-      ' | closest only: ' + (bs ? bs.source : '?') + ' |');
+      (bs ? bs.LnMax : '?') + ' | | | | ' + (bs ? bs.delta : '?') + ' | ' + (bs ? bs.m : '?') + ' | ' +
+      (bs && bs.tree !== null ? bs.tree : (bs && bs.treeBelow2rad === null ? 'unknown' : '?')) + ' | ' +
+      (bs ? bs.cyclo : '?') + ' | closest only: ' + (bs ? bs.source : '?') + ' |');
   }
 }
 lines.push('');
 lines.push('Ranking within a given n: minimize slack sum, then minimize leaf slack, then maximize rad, ' +
-  'maximize diam, minimize cyclomatic number, minimize m, then lexicographic edge list.');
+  'maximize diam, minimize the exact induced-tree size, minimize m, then lexicographic edge list. ' +
+  'The cyclomatic number is used only as a final diagnostic tie-break.');
 lines.push('');
 
 function pushGraphSection(heading, rec, det, label) {
   lines.push(heading);
   lines.push('');
-  lines.push('- ' + label + ': n=' + det.n + ', m=' + det.m + ', tree(G)=m-n+1=' + det.cyclo + ', delta=' + det.delta +
+  lines.push('- ' + label + ': n=' + det.n + ', m=' + det.m + ', tree(G) exact=' + det.largestInducedTree +
+    ' (below 2rad: ' + det.treeBelow2rad + '), cyclo=m-n+1=' + det.cyclo + ', delta=' + det.delta +
     ', rad=' + det.rad + ', diam=' + det.diam + ', centers=' + det.centers.join(',') +
     ', peripheral vertices=' + det.peripheral.join(',') + '.');
   lines.push('- Eccentricities (vertex order 0..' + (det.n - 1) + '): [' + det.ecc.join(', ') + ']');
@@ -791,7 +1039,8 @@ function pushGraphSection(heading, rec, det, label) {
   lines.push('- Source: ' + rec.source + '. Independently BFS-verified core: **' + det.core + '** ' +
     '(connected=' + det.cond.connected + ', non-tree=' + det.cond.nonTree + ', delta=1: ' + det.cond.delta1 +
     ', rad>=4: ' + det.cond.radGE4 + ', diam lower: ' + det.cond.diamLower + ', diam upper: ' + det.cond.diamUpper +
-    ', leaf-neighbor bound: ' + det.cond.leafCond + ', tree(G)<2rad: ' + det.cond.cycloLT2rad + ').');
+    ', leaf-neighbor bound: ' + det.cond.leafCond + ', tree(G)<2rad: ' + det.cond.treeLT2rad +
+    ' (cyclo=' + det.cyclo + ' is diagnostic only)).');
   lines.push('');
 }
 
@@ -825,7 +1074,7 @@ lines.push('');
 if (bestNearMiss) {
   const det = exactVerify(bestNearMiss.n, bestNearMiss.edges);
   lines.push('Encountered ' + nearMissCount.n + ' evaluation(s) satisfying connectivity, non-tree, delta=1, ' +
-    'rad>=4, diam>=rad+1, every leaf-neighbor ecc <= 2rad-3 and cyclomatic tree(G) < 2rad, but with ' +
+    'rad>=4, diam>=rad+1, every leaf-neighbor ecc <= 2rad-3 and exact tree(G) < 2rad, but with ' +
     'diam > 2rad-2. Best such graph (smallest diam excess, then largest rad):');
   lines.push('');
   pushGraphSection('### Near-miss (NOT in quoted core): n=' + det.n, bestNearMiss, det,
@@ -839,14 +1088,23 @@ if (bestNearMiss) {
 lines.push('## Reproduction');
 lines.push('');
 lines.push('```bash');
-lines.push('node hunt_quoted_core.js   # writes tinsel_quoted_hunt.md next to the script');
+lines.push('node hunt_quoted_core.js                      # search only, writes no report');
+lines.push('node hunt_quoted_core.js --out findings/tinsel_quoted_hunt.md');
+lines.push('node hunt_quoted_core.js --seed 0x84c0ffee --max-evals 120000 --n-max 18');
+lines.push('node hunt_quoted_core.js --budget-ms 60000 --self-test');
 lines.push('```');
 lines.push('');
 lines.push('Deterministic seed 0x' + SEED.toString(16) + '; per-n budget ' + PER_N_BUDGET + ' evaluations; ' +
+  (Number.isFinite(BUDGET_MS) ? 'wall-clock budget ' + BUDGET_MS + ' ms; ' : '') +
   'total evaluations ' + totalEvals + '; runtime ' + runtimeSec + ' s.');
 lines.push('');
 
-fs.writeFileSync(OUT_PATH, lines.join('\n'), 'utf8');
-console.log('[hunt] wrote ' + OUT_PATH);
+if (OUT_PATH) {
+  fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });
+  fs.writeFileSync(OUT_PATH, lines.join('\n'), 'utf8');
+  console.log('[hunt] wrote ' + OUT_PATH);
+} else {
+  console.log('[hunt] no report written (pass --out <path> to write one)');
+}
 console.log('[hunt] totalEvals=' + totalEvals + ' structured=' + structuredEvals +
   ' coreN=[' + foundN.join(',') + '] slack0N=[' + slack0N.join(',') + '] elapsed=' + runtimeSec + 's');

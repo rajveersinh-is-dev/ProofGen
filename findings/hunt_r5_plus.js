@@ -21,19 +21,26 @@
  * A node/wall budget makes the search inconclusive (never a false "none").
  */
 const fs = require('fs');
+const path = require('path');
 
-const OUT_DEFAULT = 'C:/Users/davea/.gemini/antigravity/brain/2c1a6e4e-49f1-41c8-bde9-bd299dc1fd4e/scratch/tinsel_r5_hunt.md';
 const START_MS = Date.now();
 
 const args = process.argv.slice(2);
 let BUDGET_MS = 120000;
-let OUT_PATH = OUT_DEFAULT;
+let OUT_PATH = null; // nothing is written unless --write or --out <path> is given
 let SEED = 1234567;
-for (const a of args) {
+let SELF_TEST = false;
+for (let i = 0; i < args.length; i++) {
+  const a = args[i];
   if (a.startsWith('--budget-ms=')) BUDGET_MS = parseInt(a.slice('--budget-ms='.length), 10) || BUDGET_MS;
-  else if (a.startsWith('--out=')) OUT_PATH = a.slice('--out='.length);
+  else if (a === '--out') OUT_PATH = path.resolve(args[++i] || '');
+  else if (a.startsWith('--out=')) OUT_PATH = path.resolve(a.slice('--out='.length));
+  else if (a === '--write') OUT_PATH = path.join(__dirname, 'tinsel_r5_hunt.md');
   else if (a.startsWith('--seed=')) SEED = parseInt(a.slice('--seed='.length), 10) || SEED;
+  else if (a === '--self-test') SELF_TEST = true;
+  else if (a === '--help') { console.log('usage: node hunt_r5_plus.js [--budget-ms=<ms>] [--seed=<n>] [--write] [--out <path>] [--self-test]'); process.exit(0); }
 }
+if (OUT_PATH === '') { console.error('--out needs a path'); process.exit(2); }
 
 // ---------------- utilities ----------------
 const POP8 = new Uint8Array(256);
@@ -1023,8 +1030,8 @@ function buildReport() {
   lines.push('# WOWII Conjecture 84 — r>=5 open-core counterexample hunt (tinsel_r5_hunt)');
   lines.push('');
   lines.push('- Run finished (UTC): ' + new Date().toISOString());
-  lines.push('- Script: `C:/Users/davea/.gemini/antigravity/brain/2c1a6e4e-49f1-41c8-bde9-bd299dc1fd4e/scratch/hunt_r5_plus.js`');
-  lines.push('- Output: `C:/Users/davea/.gemini/antigravity/brain/2c1a6e4e-49f1-41c8-bde9-bd299dc1fd4e/scratch/tinsel_r5_hunt.md`');
+  lines.push('- Script: `findings/hunt_r5_plus.js`');
+  lines.push('- Output: ' + (OUT_PATH ? '`' + OUT_PATH.replace(/\\/g, '/') + '`' : 'not written (pass --write or --out <path>)'));
   lines.push('- Command: `node ' + process.argv.slice(1).map(s => s.replace(/\\/g, '/')).join(' ') + '`');
   lines.push('- Node: ' + process.version + '; seed=' + SEED + '; budget-ms=' + BUDGET_MS + '; actual runtime-ms=' + runtimeMs);
   lines.push('');
@@ -1166,9 +1173,18 @@ function buildReport() {
 }
 
 // ---------------- run ----------------
+if (SELF_TEST) {
+  const st = runSelfTest();
+  console.log('[self-test] ' + (st.mismatches.length ? 'FAIL' : 'PASS') + ' hunt_r5_plus: ' + st.cases + ' DFS-vs-brute cases, mismatches=' + st.mismatches.length);
+  for (const mm of st.mismatches.slice(0, 5)) console.error('  ' + mm);
+  process.exit(st.mismatches.length ? 1 : 0);
+}
 main();
 const report = buildReport();
-fs.writeFileSync(OUT_PATH, report, 'utf8');
+if (OUT_PATH) {
+  fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });
+  fs.writeFileSync(OUT_PATH, report, 'utf8');
+}
 const finalCounts = statusCounts(records);
 console.log('runtime_ms=' + (Date.now() - START_MS));
 console.log('structured raw=' + counters.structured.raw + ' uniquePlanned=' + counters.structured.uniquePlanned + ' processed=' + counters.structured.processedUnique + ' cutOff=' + counters.structured.cutOff);
@@ -1176,4 +1192,4 @@ console.log('random attempted=' + counters.random.attempted);
 console.log('sa proposals=' + counters.sa.proposals + ' accepted=' + counters.sa.accepted + ' restarts=' + counters.sa.restarts + ' coreSeenDistinct=' + counters.sa.coreSeen.size);
 console.log('core records=' + records.length + ' byStatus=' + JSON.stringify(finalCounts));
 console.log('counterexample=' + (foundCounterexample ? (foundCounterexample.record.status + ' n=' + foundCounterexample.record.n + ' rad=' + foundCounterexample.record.mt.rad + ' exactL=' + foundCounterexample.record.exactL) : 'none'));
-console.log('wrote=' + OUT_PATH);
+console.log(OUT_PATH ? 'wrote=' + OUT_PATH : 'wrote=nothing (pass --write or --out <path>)');

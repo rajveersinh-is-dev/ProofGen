@@ -57,13 +57,14 @@ const POP8 = new Uint8Array(256);
 for (let i = 1; i < 256; i++) POP8[i] = POP8[i >> 1] + (i & 1);
 function bit(v) { return 1n << BigInt(v); }
 function allMaskN(n) { return (1n << BigInt(n)) - 1n; }
-function bitIndex(lsb) { return Math.log2(Number(lsb)) | 0; } // exact for lsb <= 2^33
+function bitIndex(lsb) { return Math.log2(Number(lsb)) | 0; } // exact for powers of two well beyond 2^40
 function popcount(b) {
-  b = b & ((1n << 64n) - 1n);
-  const lo = Number(b & 0xffffffffn);
-  const hi = Number(b >> 32n);
-  return POP8[lo & 255] + POP8[(lo >>> 8) & 255] + POP8[(lo >>> 16) & 255] + POP8[(lo >>> 24) & 255]
-       + POP8[hi & 255];
+  b &= (1n << 64n) - 1n;
+  // Full 64-bit count: walk all eight bytes (the old version only read the
+  // lowest byte of the high half, so bits 40..63 were silently dropped).
+  let c = 0;
+  while (b) { c += POP8[Number(b & 255n)]; b >>= 8n; }
+  return c;
 }
 function masksFromEdges(n, edges) {
   const masks = new Array(n).fill(0n);
@@ -924,6 +925,37 @@ function runSelfTest() {
   return SELFTEST;
 }
 
+// ================= quick self-test (fast, non-mutating) =================
+function popcountReference(b) {
+  b &= (1n << 64n) - 1n;
+  let c = 0;
+  while (b) { c += Number(b & 1n); b >>= 1n; }
+  return c;
+}
+function runQuickSelfTest() {
+  let bad = 0;
+  const checks = [
+    ['popcount(1n<<40n)', popcount(1n << 40n), 1],
+    ['popcount((1n<<40n)|1n)', popcount((1n << 40n) | 1n), 2],
+    ['popcount((1n<<63n)|(1n<<39n)|1n)', popcount((1n << 63n) | (1n << 39n) | 1n), 3],
+    ['popcount(allMaskN(64))', popcount(allMaskN(64)), 64],
+  ];
+  for (const [name, got, want] of checks) {
+    if (got !== want) { console.error('[self-test] FAIL ' + name + '=' + got + ' expected ' + want); bad++; }
+    else console.log('[self-test] OK ' + name + '=' + got);
+  }
+  const rng = mulberry32(0x5EED);
+  for (let t = 0; t < 500; t++) {
+    let v = 0n;
+    for (let k = 0; k < 4; k++) v = (v << 16n) | BigInt((rng() * 65536) | 0);
+    v &= allMaskN(64);
+    const a = popcount(v), b = popcountReference(v);
+    if (a !== b) { console.error('[self-test] FAIL random bigint ' + v + ': popcount=' + a + ' reference=' + b); bad++; break; }
+  }
+  if (!bad) console.log('[self-test] PASS hunt_r5_deep: 64-bit BigInt popcount covers all bits 0..63');
+  return bad ? 1 : 0;
+}
+
 // ================= main search =================
 function main() {
   const args = process.argv.slice(2);
@@ -935,6 +967,7 @@ function main() {
     else if (a.startsWith('--out=')) OUT_PATH = a.slice('--out='.length);
     else if (a.startsWith('--seed=')) SEED = parseInt(a.slice('--seed='.length), 10) || SEED;
   }
+  if (args.includes('--self-test')) return { selfTest: runQuickSelfTest(), OUT_PATH, BUDGET_MS, SEED, args };
   runSelfTest();
   const rng = mulberry32(SEED);
 
@@ -1185,6 +1218,7 @@ function buildReport(ctx) {
 
 // ================= entry =================
 const ctx = main();
+if (ctx.selfTest !== undefined) process.exit(ctx.selfTest);
 const report = buildReport(ctx);
 console.log('=== hunt_r5_deep.js : WOWII Conjecture 84 deep open-core hunt ===');
 console.log('Target: connected, delta=1, rad in {5,6,7}, diam in {rad+1, rad+2}, leaf-neighbour ecc <= 2rad-3, n in 12..34.');

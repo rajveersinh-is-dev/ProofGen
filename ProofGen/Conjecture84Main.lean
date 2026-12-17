@@ -13,6 +13,7 @@ public import ProofGen.Conjecture84CoreHelpers
 public import ProofGen.Conjecture84Trees
 public import ProofGen.Conjecture84DiamBound
 public import ProofGen.Conjecture84General
+public import ProofGen.Conjecture84CutVertex
 
 /-!
 # Written on the Wall II — Conjecture 84: Unified Verified Regimes
@@ -22,12 +23,14 @@ Combines all machine-verified proofs for WOWII Conjecture 84:
 2. `conjecture84_case_radius_le_one` (`(radius G).toNat ≤ 1`)
 3. `conjecture84_rad2_minDeg1` (`G.minDegree = 1` and `(radius G).toNat = 2`)
 4. `conjecture84_rad3_minDeg1` (`G.minDegree = 1` and `(radius G).toNat = 3`)
-5. `conjecture84_rad4_minDeg1` (`G.minDegree = 1` and `(radius G).toNat = 4`, full `ecc(v) ≥ 6`, `= 5`, `= 4` proof)
+5. `conjecture84_rad4_minDeg1` (`G.minDegree = 1`, `(radius G).toNat = 4`, all `ecc(v)` cases)
 6. `conjecture84_of_two_rad_sub_one_le_diam` (`2 * (radius G).toNat - 1 ≤ G.diam`)
 7. `conjecture84_isTree` (`G.IsTree`)
 8. `two_mul_rad_le_tree_of_leaf_ecc` (leaf `u` with neighbor `v` and `2 * rad - 2 ≤ ecc(v)`)
-9. `conjecture84_rad_ge_four_of_ecc_eq_two_mul_rad_sub_three` (`rad ≥ 4`, `δ(G) = 1`, `ecc(v) = 2 * rad - 3`)
-10. `rad_le_diam_sub_one_of_rad_ge_two` (`δ(G) = 1`, `rad ≥ 2` ⇒ `rad + 1 ≤ diam`)
+9. `conjecture84_rad_ge_four_of_ecc_eq_two_mul_rad_sub_three` (`ecc(v) = 2 * rad - 3`)
+
+`conjecture84` exposes the unconditional proof (`conjecture84_unconditional` from
+`ProofGen.Conjecture84CutVertex`).
 -/
 
 @[expose] public section
@@ -36,6 +39,7 @@ namespace ProofGen.Conjecture84
 
 open SimpleGraph
 
+set_option linter.unusedDecidableInType false in
 /-- Unified machine-verified theorem for WOWII Conjecture 84 across all
 verified regimes (`δ(G) ≥ 2`, `rad(G) ≤ 4`, `2 * rad(G) - 1 ≤ diam(G)`, `G.IsTree`,
 and `2 * rad(G) - 3 ≤ ecc(v)`). -/
@@ -98,5 +102,14 @@ theorem conjecture84_verified_regimes
           rw [hmin1]
           norm_num
           linarith
+
+/-- **WOWII Conjecture 84, proved unconditionally.** For every finite simple
+connected graph `G` on a nontrivial vertex type with `0 < δ(G)`,
+`2 * rad(G) / δ(G) ≤ tree(G)`. This is `conjecture84_unconditional` from
+`ProofGen.Conjecture84CutVertex`, which combines Gebendorfer's Cut-Vertex
+Theorem (`wowii84-lean`, Apache-2.0) with the locally proved Erdős–Saks–Sós
+bound. The conditional regime theorem `conjecture84_verified_regimes` remains
+available as a separate, finer-grained result. -/
+theorem conjecture84 : Conjecture84Statement := conjecture84_unconditional
 
 end ProofGen.Conjecture84

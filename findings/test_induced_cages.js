@@ -19,11 +19,24 @@
  */
 
 const fs = require('fs');
+const path = require('path');
 
-const OUT =
-  'C:/Users/davea/.gemini/antigravity/brain/2c1a6e4e-49f1-41c8-bde9-bd299dc1fd4e/scratch/tinsel_induced_cages.md';
+// By default nothing is written: pass --write (local findings report) or
+// --out <path>.  --self-test runs a fast non-mutating validation instead.
+const ARGS = process.argv.slice(2);
+let OUT = null;
+let SELF_TEST = false;
+for (let i = 0; i < ARGS.length; i++) {
+  const a = ARGS[i];
+  if (a === '--self-test') SELF_TEST = true;
+  else if (a === '--write') OUT = path.join(__dirname, 'tinsel_induced_cages.md');
+  else if (a === '--out') OUT = path.resolve(ARGS[++i] || '');
+  else if (a.startsWith('--out=')) OUT = path.resolve(a.slice('--out='.length));
+  else if (a === '--help') { console.log('usage: node test_induced_cages.js [--write] [--out <path>] [--self-test]'); process.exit(0); }
+  else { console.error('unknown argument: ' + a); process.exit(2); }
+}
 
-const NODE_LIMIT = 2000000;
+let NODE_LIMIT = 2000000;
 const EXACT_NODE_LIMIT = 3000000;
 const RANDOM_SAMPLES = 3; // per feasible (n,d)
 
@@ -505,6 +518,37 @@ function runCase(label, baseGraph) {
   return row;
 }
 
+function runSelfTest() {
+  let failures = 0;
+  const tc = tutteCoxeter();
+  const tmet = metrics(tc);
+  const gi = girth(tc);
+  if (!(tc.n === 30 && tc.m === 45 && gi === 8 && tmet.connected && tmet.degrees.every((d) => d === 3))) {
+    console.error('[self-test] FAIL Tutte-Coxeter: n=' + tc.n + ' m=' + tc.m + ' girth=' + gi);
+    failures++;
+  } else {
+    console.log('[self-test] OK Tutte-Coxeter n=30 m=45 girth=8 3-regular');
+  }
+  const saved = NODE_LIMIT;
+  NODE_LIMIT = 300000;
+  try {
+    for (const [label, base] of [['C8', cycleGraph(8)], ['C10', cycleGraph(10)], ['Q4', hypercube(4)]]) {
+      const row = runCase(label + '+leaf', base);
+      if (!row.verdict.startsWith('PASS')) {
+        console.error('[self-test] FAIL ' + label + '+leaf verdict=' + row.verdict);
+        failures++;
+      } else {
+        console.log('[self-test] OK ' + label + '+leaf verdict=' + row.verdict + ' tree=' + row.treeSizeResult);
+      }
+    }
+  } finally {
+    NODE_LIMIT = saved;
+  }
+  if (failures) { console.error('[self-test] FAIL test_induced_cages (' + failures + ' failures)'); return 1; }
+  console.log('[self-test] PASS test_induced_cages');
+  return 0;
+}
+
 function main() {
   const rows = [];
 
@@ -618,9 +662,15 @@ function main() {
   L.push('All graphs above are connected with delta=1 by construction (base connected, one pendant leaf added).');
   L.push('');
 
-  fs.writeFileSync(OUT, L.join('\n'), 'utf8');
-  console.log(`\nWrote ${OUT} (${rows.length} rows)`);
+  if (OUT) {
+    fs.mkdirSync(path.dirname(OUT), { recursive: true });
+    fs.writeFileSync(OUT, L.join('\n'), 'utf8');
+    console.log(`\nWrote ${OUT} (${rows.length} rows)`);
+  } else {
+    console.log('\nReport not written (pass --write or --out <path>).');
+  }
   console.log(`In-scope: ${inScopeRows.length}, PASS=${passes.length}, FAIL=${fails.length}, PASS*=${passStars.length}, FAIL*=${failStars.length}, UNKNOWN=${unknowns.length}`);
 }
 
+if (SELF_TEST) process.exit(runSelfTest());
 main();

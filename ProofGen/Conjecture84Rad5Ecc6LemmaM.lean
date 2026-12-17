@@ -1,19 +1,28 @@
 module
 
-public import ProofGen.Conjecture84Ecc2rMinus4Core
+public import ProofGen.Conjecture84Cases
 public import Mathlib.Tactic
 
 /-!
-# WOWII Conjecture 84, `rad = 5, δ = 1, ecc(v) = 6` — Middle-of-$P_9$ Lemma (Lemma M + Seg)
+# WOWII Conjecture 84, `rad = 5`, `δ = 1`, `ecc(v) = 6` — Lemma-Seg bridge
 
-Formalizes the `r = 5` Generalized Lemma M + Lemma Seg:
-Given an induced path `P = x₀ x₁ … x₈` on 9 vertices and a vertex `s` with `5 ≤ G.dist (x 4) s`,
-assuming `largestInducedTreeSize G < 10`, one of the four explicit surviving configurations
-`(S_E1)`, `(S_E2a)`, `(S_E2b)`, `(S_E3)` must hold:
-- `(S_E1)`: `L = 1` (`j = 2`), `N(t) ∩ P = {0, 1, 7, 8}`
-- `(S_E2a)`: `L = 2` (`j = 3`), `N(t) ∩ P = {1, 2, 6, 7}`
-- `(S_E2b)`: `L = 2` (`j = 3`), `N(t) ∩ P = {0, 1, 2, 6, 7, 8}`
-- `(S_E3)`: `L = 3` (`j = 4`), `N(t) ∩ P = {0, 1, 2, 3, 5, 6, 7, 8}`
+This file proves the `r = 5` Lemma-Seg bridge `ten_le_of_seg_pairs9`: given an induced
+path `P = x₀ x₁ … x₈` on 9 vertices, a path `y` on `L + 2` vertices (`L : Fin 4`) that is
+disjoint from `P` and has no edge from its positive-index vertices into `P`, and a valid
+neighbour mask for `y 0` on `P` (`isValidN9`), there is an induced tree on at least
+10 vertices, i.e. `10 ≤ largestInducedTreeSize G`.
+
+The supporting machinery is:
+- `ten_le_of_induced_tree_fin10`: transfers `H.IsTree` from a concrete
+  `H : SimpleGraph (Fin 10)` along an injective adjacency-preserving map;
+- `fin10Tree`/`fin10Tree_isTree`: the family of trees on `Fin 10` used by the check;
+- `IsInducedP9`: an induced path on 9 vertices, with `IsInducedP9.dist_le` and
+  `IsInducedP9.isTree`;
+- a finite `decide` check (`seg_tree_decide_all9`): for every `Fin 512` neighbour mask
+  and every `L : Fin 4`, the candidate analysis finds a valid 10-vertex tree.
+
+The four-configuration Lemma M disjunction is not proved here; this file only covers
+the Lemma-Seg bridge.
 -/
 
 set_option linter.unusedSectionVars false
