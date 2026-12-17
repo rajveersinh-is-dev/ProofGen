@@ -478,6 +478,9 @@ import ProofGen.Erdos479.Phase255SignedLinearL2
 import ProofGen.Erdos479.Phase255FullKummerTwo
 import ProofGen.Erdos479.Phase256ChoiceFreeMin
 import ProofGen.Erdos479.Phase256MersenneThinning
+import ProofGen.Erdos479.Phase257MainDivergesFourPos
+import ProofGen.Erdos479.Phase257BadSetBudget
+import ProofGen.Erdos479.Phase257Orbit3DOF
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 

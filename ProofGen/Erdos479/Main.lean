@@ -450,6 +450,9 @@ public import ProofGen.Erdos479.Phase255SignedLinearL2
 public import ProofGen.Erdos479.Phase255FullKummerTwo
 public import ProofGen.Erdos479.Phase256ChoiceFreeMin
 public import ProofGen.Erdos479.Phase256MersenneThinning
+public import ProofGen.Erdos479.Phase257MainDivergesFourPos
+public import ProofGen.Erdos479.Phase257BadSetBudget
+public import ProofGen.Erdos479.Phase257Orbit3DOF
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
