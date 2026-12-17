@@ -499,6 +499,9 @@ import ProofGen.Erdos479.Phase262AxisLow
 import ProofGen.Erdos479.Phase262QuarticOne
 import ProofGen.Erdos479.Phase263KummerCharRep
 import ProofGen.Erdos479.Phase263K2MNFour16
+import ProofGen.Erdos479.Phase264Base2Capstone
+import ProofGen.Erdos479.Phase264AxisRight
+import ProofGen.Erdos479.Phase264QuarticDensity
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 
