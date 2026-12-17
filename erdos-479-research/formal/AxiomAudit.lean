@@ -27466,3 +27466,20 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.apLevelDevTwo_of_smallRange
 #print axioms ProofGen.Erdos479.apLevelDevTwo_iff_smallRange
 #print axioms ProofGen.Erdos479.fullKummerRemainderTwo_three_of_orbit_apLevel
+
+#print axioms ProofGen.Erdos479.InteractionSecondMomentTwo
+#print axioms ProofGen.Erdos479.interactionRemainderTwo_of_secondMoment262
+#print axioms ProofGen.Erdos479.interactionSecondMomentTwo_of_orbitLogFive262
+#print axioms ProofGen.Erdos479.interactionRemainderTwo_of_orbitTwoLogFive262
+#print axioms ProofGen.Erdos479.AxisLowOrbitLogFive
+#print axioms ProofGen.Erdos479.sq_sub_mean_le_orbitWeighted237_two262
+#print axioms ProofGen.Erdos479.axisLowOrbitLogFive_of_orbitPair262
+#print axioms ProofGen.Erdos479.AxisAroundAPMean
+#print axioms ProofGen.Erdos479.axisRemainderTwo_of_axisAroundAPMean262
+#print axioms ProofGen.Erdos479.axisRemainderTwo_iff_axisAroundAPMean262
+#print axioms ProofGen.Erdos479.axisRemainderTwoWeighted_of_axisAroundAPMean262
+#print axioms ProofGen.Erdos479.AxisLowOrbitToAPMean
+#print axioms ProofGen.Erdos479.axisRemainderTwo_of_axisLowOrbit_cond262
+#print axioms ProofGen.Erdos479.not_quarticAPAt_of_even262
+#print axioms ProofGen.Erdos479.not_dvd_sub_one_of_modEq_neg_one262
+#print axioms ProofGen.Erdos479.admissibleFourPrimes_neg_two_pow_of_two_mod_four_of_modEq_negOne262

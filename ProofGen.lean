@@ -494,6 +494,9 @@ import ProofGen.Erdos479.Phase260TypeIISieve
 import ProofGen.Erdos479.Phase261SignedCharIdentity
 import ProofGen.Erdos479.Phase261OrbitTwoWeighted
 import ProofGen.Erdos479.Phase261APLevelDev
+import ProofGen.Erdos479.Phase262InteractionBridge
+import ProofGen.Erdos479.Phase262AxisLow
+import ProofGen.Erdos479.Phase262QuarticOne
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 

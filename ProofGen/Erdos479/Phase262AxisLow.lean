@@ -1,0 +1,368 @@
+module
+
+public import ProofGen.Erdos479.Phase255FullKummerTwo
+public import ProofGen.Erdos479.Phase258Base2FirstMoment
+public import ProofGen.Erdos479.Phase261OrbitTwoWeighted
+public import ProofGen.Erdos479.Phase237SignedOrbitDev
+public import ProofGen.Erdos479.Phase259AnovaTwoWay
+
+/-!
+# Erdős Problem 479: Phase 262 — the low-orbit axis interface
+
+Implementation of `research/wave18/RES_AXIS.md` Move 1 (the low-orbit axis
+interface) and the AP-mean half of Move 2.
+
+## What this file does
+
+* `AxisLowOrbitLogFive` (target 1): the named input of the memo §3.1 — the
+  `d ∈ {1,2}` orbit squares at the `(log X)^5` scale, without any `ℓ`-weight.
+* `sq_sub_mean_le_orbitWeighted237_two262`: the `d = 2` summand of the
+  `a = k` orbit aggregate is `(O₂ − N/(2ℓ))² ≤ orbitWeighted237` (`φ(2) = 1`).
+* `axisLowOrbitLogFive_of_orbitPair262` (target 3): the in-tree orbit pair
+  `OrbitOnePairLogFive237 ∧ OrbitKLogFive237` implies `AxisLowOrbitLogFive`.
+* `AxisAroundAPMean` (memo §4.1): the unweighted axis deviations around the
+  AP mean.
+* `axisRemainderTwo_of_axisAroundAPMean262`: `HrAll k` + `AxisAroundAPMean k`
+  + `APLevelDevTwo k` imply `AxisRemainderTwo k` (the AP-centre conversion;
+  memo §2.3 / §4.2).
+
+## What is NOT reached here
+
+The second half of memo Move 1 (`AxisLowOrbitLogFive k → AxisAroundAPMean k`)
+is **not** proved.  It needs the per-level class identities of memo §2.1
+relating the axis level counts to the Phase 237 orbit counts.  See the
+"Documentation of the unreached step" section at the end of this file.
+
+Erdős 479 remains **OPEN**: all inputs named here are open hypotheses.
+-/
+
+@[expose] public section
+
+namespace ProofGen.Erdos479
+
+open Classical
+
+/-! ## 1. The named input (memo §3.1) -/
+
+/-- **Low-order orbit pair at the `(log X)^5` scale** (memo §3.1; open, named):
+the `d ∈ {1,2}` squares of the `a = 4` and `a = k` orbit aggregates, summed
+over the level range without any `ℓ`-weight.  The first two squares are the
+`d = 1` pair `orbitOnePair237`; the third is the `d = 2` orbit of the `a = k`
+family over `μ_{2ℓ}`. -/
+def AxisLowOrbitLogFive (k : ℤ) : Prop :=
+  ∃ C : ℝ, 0 < C ∧ ∃ X₀ : ℕ, ∀ X ≥ X₀,
+    (∑ ℓ ∈ levelRangeTwo X,
+      (orbitOnePair237 X ℓ k +
+        (orbitCount235 powResidueVal169 X ℓ k (Ek' ℓ k) 2 -
+          ((apFinset169 X ℓ (Ek' ℓ k)).card : ℝ) / (2 * (ℓ : ℝ))) ^ 2)) ≤
+      C * (X : ℝ) * Real.sqrt (X : ℝ) / (Real.log (X : ℝ)) ^ 5
+
+/-! ## 2. The `d = 2` summand of the `a = k` orbit aggregate -/
+
+/-- **The `d = 2` summand is at most the orbit aggregate** (`φ(2) = 1`):
+`(O₂ − N/(2ℓ))² ≤ orbitWeighted237` by `Finset.single_le_sum` at `d = 2`
+(`2 ∈ (2ℓ).divisors` for `ℓ ≥ 1`). -/
+theorem sq_sub_mean_le_orbitWeighted237_two262 {X ℓ : ℕ} (hℓp : ℓ.Prime) {k : ℤ} :
+    (orbitCount235 powResidueVal169 X ℓ k (Ek' ℓ k) 2 -
+        ((apFinset169 X ℓ (Ek' ℓ k)).card : ℝ) / (2 * (ℓ : ℝ))) ^ 2 ≤
+      orbitWeighted237 powResidueVal169 X ℓ k (Ek' ℓ k) := by
+  have hm : 2 * ℓ ≠ 0 := Nat.mul_ne_zero (by norm_num) hℓp.pos.ne'
+  have hmem : 2 ∈ (2 * ℓ).divisors := Nat.mem_divisors.mpr ⟨dvd_mul_right 2 ℓ, hm⟩
+  have hsingle := Finset.single_le_sum
+    (f := fun d => (1 / (Nat.totient d : ℝ)) *
+      (orbitCount235 powResidueVal169 X ℓ k (Ek' ℓ k) d -
+        (Nat.totient d : ℝ) * ((apFinset169 X ℓ (Ek' ℓ k)).card : ℝ) /
+          (2 * (ℓ : ℝ))) ^ 2)
+    (fun d _ => mul_nonneg (by positivity) (sq_nonneg _)) hmem
+  rw [Nat.totient_two] at hsingle
+  simpa only [orbitWeighted237, Nat.cast_one, one_div, inv_one, one_mul] using hsingle
+
+/-! ## 3. The in-tree orbit pair implies the low-orbit interface -/
+
+/-- **Target 3** (memo §3.2): `OrbitOnePairLogFive237 k` (the two `d = 1`
+squares) together with `OrbitKLogFive237 k` (the full `a = k` aggregate)
+implies `AxisLowOrbitLogFive k`, since the `d = 2` square is a summand of the
+aggregate. -/
+theorem axisLowOrbitLogFive_of_orbitPair262 {k : ℤ}
+    (h1 : OrbitOnePairLogFive237 k) (h2 : OrbitKLogFive237 k) :
+    AxisLowOrbitLogFive k := by
+  obtain ⟨C1, hC1, X1, hb1⟩ := h1
+  obtain ⟨C2, hC2, X2, hb2⟩ := h2
+  refine ⟨C1 + C2, by linarith, max X1 X2, fun X hX => ?_⟩
+  have hX1 : X1 ≤ X := le_trans (le_max_left _ _) hX
+  have hX2 : X2 ≤ X := le_trans (le_max_right _ _) hX
+  have hb1X := hb1 X hX1
+  have hb2X := hb2 X hX2
+  have hsum : (∑ ℓ ∈ levelRangeTwo X,
+      (orbitOnePair237 X ℓ k +
+        (orbitCount235 powResidueVal169 X ℓ k (Ek' ℓ k) 2 -
+          ((apFinset169 X ℓ (Ek' ℓ k)).card : ℝ) / (2 * (ℓ : ℝ))) ^ 2)) =
+      (∑ ℓ ∈ levelRange169 X, orbitOnePair237 X ℓ k) +
+      ∑ ℓ ∈ levelRange169 X,
+        (orbitCount235 powResidueVal169 X ℓ k (Ek' ℓ k) 2 -
+          ((apFinset169 X ℓ (Ek' ℓ k)).card : ℝ) / (2 * (ℓ : ℝ))) ^ 2 := by
+    rw [show levelRangeTwo X = levelRange169 X from rfl,
+      ← Finset.sum_add_distrib]
+  have hd2 : (∑ ℓ ∈ levelRange169 X,
+        (orbitCount235 powResidueVal169 X ℓ k (Ek' ℓ k) 2 -
+          ((apFinset169 X ℓ (Ek' ℓ k)).card : ℝ) / (2 * (ℓ : ℝ))) ^ 2) ≤
+      ∑ ℓ ∈ levelRange169 X, orbitWeighted237 powResidueVal169 X ℓ k (Ek' ℓ k) := by
+    apply Finset.sum_le_sum
+    intro ℓ hℓ
+    exact sq_sub_mean_le_orbitWeighted237_two262 (mem_levelRange169.mp hℓ).2.2.1
+  rw [hsum]
+  calc (∑ ℓ ∈ levelRange169 X, orbitOnePair237 X ℓ k) +
+        ∑ ℓ ∈ levelRange169 X,
+          (orbitCount235 powResidueVal169 X ℓ k (Ek' ℓ k) 2 -
+            ((apFinset169 X ℓ (Ek' ℓ k)).card : ℝ) / (2 * (ℓ : ℝ))) ^ 2
+      ≤ C1 * (X : ℝ) * Real.sqrt (X : ℝ) / (Real.log (X : ℝ)) ^ 5 +
+          C2 * (X : ℝ) * Real.sqrt (X : ℝ) / (Real.log (X : ℝ)) ^ 5 :=
+        add_le_add hb1X (le_trans hd2 hb2X)
+    _ = (C1 + C2) * (X : ℝ) * Real.sqrt (X : ℝ) / (Real.log (X : ℝ)) ^ 5 := by
+        ring
+
+/-! ## 4. The unweighted axis around the AP mean (memo §4.1) -/
+
+/-- **Unweighted axis deviations around the AP mean** `N/ℓ` (memo §4.1; open,
+named): `∑_ℓ (|u_ℓ| + |v_ℓ|) = O(X/log²X)`. -/
+def AxisAroundAPMean (k : ℤ) : Prop :=
+  ∃ C : ℝ, 0 < C ∧ ∃ X₀ : ℕ, ∀ X ≥ X₀,
+    (∑ ℓ ∈ levelRangeTwo X,
+      (|axisDevTwoLeft k X ℓ| + |axisDevTwoRight k X ℓ|)) ≤
+      C * (X : ℝ) / (Real.log (X : ℝ)) ^ 2
+
+/-- **The AP-mean axis plus the AP discrepancy imply the axis remainder**
+(memo §2.3/§4.2, first direction): under `HrAll k` the two axis degrees are
+`ℓ(ℓ−1)`, so per level
+`|L − π/F| ≤ |L − N/ℓ| + |N/ℓ − π/F|`, and the second summand is the
+axis centre gap controlled by `APCentreSum_of_APLevelDevTwo`. -/
+theorem axisRemainderTwo_of_axisAroundAPMean262 {k : ℤ} (hHr : HrAll k)
+    (hAx : AxisAroundAPMean k) (hAP : APLevelDevTwo k) : AxisRemainderTwo k := by
+  obtain ⟨CAx, hCAx, XAx, hAxb⟩ := hAx
+  obtain ⟨Cap, hCap, Xap, hGapb⟩ := APCentreSum_of_APLevelDevTwo hHr hAP
+  refine ⟨CAx + Cap, by linarith, max XAx Xap, fun X hX => ?_⟩
+  have hXAx : XAx ≤ X := le_trans (le_max_left _ _) hX
+  have hXap : Xap ≤ X := le_trans (le_max_right _ _) hX
+  have hAxX := hAxb X hXAx
+  have hGX := hGapb X hXap
+  -- Per level: triangle inequality around the AP mean.
+  have hterm : ∀ ℓ ∈ levelRangeTwo X,
+      (|(levelCountTwo k X ℓ 1 : ℝ) -
+          (Nat.primeCounting X : ℝ) / (Module.finrank ℚ (K2MN ℓ 1 k) : ℝ)| +
+       |(levelCountTwo k X 1 ℓ : ℝ) -
+          (Nat.primeCounting X : ℝ) / (Module.finrank ℚ (K2MN 1 ℓ k) : ℝ)|) ≤
+      (|axisDevTwoLeft k X ℓ| + |axisDevTwoRight k X ℓ|) +
+      (|((apFinsetTwo X ℓ k).card : ℝ) / (ℓ : ℝ) ^ 2 -
+            (Nat.primeCounting X : ℝ) / (Module.finrank ℚ (K2MN ℓ ℓ k) : ℝ)| +
+         |((apFinsetTwo X ℓ k).card : ℝ) / (ℓ : ℝ) -
+            (Nat.primeCounting X : ℝ) / (Module.finrank ℚ (K2MN ℓ 1 k) : ℝ)| +
+         |((apFinsetTwo X ℓ k).card : ℝ) / (ℓ : ℝ) -
+            (Nat.primeCounting X : ℝ) / (Module.finrank ℚ (K2MN 1 ℓ k) : ℝ)|) := by
+    intro ℓ _
+    have hu : |(levelCountTwo k X ℓ 1 : ℝ) -
+          (Nat.primeCounting X : ℝ) / (Module.finrank ℚ (K2MN ℓ 1 k) : ℝ)| ≤
+        |axisDevTwoLeft k X ℓ| +
+        |((apFinsetTwo X ℓ k).card : ℝ) / (ℓ : ℝ) -
+          (Nat.primeCounting X : ℝ) / (Module.finrank ℚ (K2MN ℓ 1 k) : ℝ)| :=
+      abs_sub_le _ _ _
+    have hv : |(levelCountTwo k X 1 ℓ : ℝ) -
+          (Nat.primeCounting X : ℝ) / (Module.finrank ℚ (K2MN 1 ℓ k) : ℝ)| ≤
+        |axisDevTwoRight k X ℓ| +
+        |((apFinsetTwo X ℓ k).card : ℝ) / (ℓ : ℝ) -
+          (Nat.primeCounting X : ℝ) / (Module.finrank ℚ (K2MN 1 ℓ k) : ℝ)| :=
+      abs_sub_le _ _ _
+    have hdiag : 0 ≤ |((apFinsetTwo X ℓ k).card : ℝ) / (ℓ : ℝ) ^ 2 -
+        (Nat.primeCounting X : ℝ) / (Module.finrank ℚ (K2MN ℓ ℓ k) : ℝ)| :=
+      abs_nonneg _
+    linarith
+  have hsplit : (∑ ℓ ∈ levelRangeTwo X,
+      (|(levelCountTwo k X ℓ 1 : ℝ) -
+          (Nat.primeCounting X : ℝ) / (Module.finrank ℚ (K2MN ℓ 1 k) : ℝ)| +
+       |(levelCountTwo k X 1 ℓ : ℝ) -
+          (Nat.primeCounting X : ℝ) / (Module.finrank ℚ (K2MN 1 ℓ k) : ℝ)|)) ≤
+      (∑ ℓ ∈ levelRangeTwo X,
+        (|axisDevTwoLeft k X ℓ| + |axisDevTwoRight k X ℓ|)) +
+      (∑ ℓ ∈ levelRangeTwo X,
+        (|((apFinsetTwo X ℓ k).card : ℝ) / (ℓ : ℝ) ^ 2 -
+              (Nat.primeCounting X : ℝ) / (Module.finrank ℚ (K2MN ℓ ℓ k) : ℝ)| +
+           |((apFinsetTwo X ℓ k).card : ℝ) / (ℓ : ℝ) -
+              (Nat.primeCounting X : ℝ) / (Module.finrank ℚ (K2MN ℓ 1 k) : ℝ)| +
+           |((apFinsetTwo X ℓ k).card : ℝ) / (ℓ : ℝ) -
+              (Nat.primeCounting X : ℝ) / (Module.finrank ℚ (K2MN 1 ℓ k) : ℝ)|)) := by
+    rw [← Finset.sum_add_distrib]
+    exact Finset.sum_le_sum hterm
+  calc (∑ ℓ ∈ levelRangeTwo X,
+        (|(levelCountTwo k X ℓ 1 : ℝ) -
+            (Nat.primeCounting X : ℝ) / (Module.finrank ℚ (K2MN ℓ 1 k) : ℝ)| +
+         |(levelCountTwo k X 1 ℓ : ℝ) -
+            (Nat.primeCounting X : ℝ) / (Module.finrank ℚ (K2MN 1 ℓ k) : ℝ)|))
+      ≤ (∑ ℓ ∈ levelRangeTwo X,
+          (|axisDevTwoLeft k X ℓ| + |axisDevTwoRight k X ℓ|)) +
+        (∑ ℓ ∈ levelRangeTwo X,
+          (|((apFinsetTwo X ℓ k).card : ℝ) / (ℓ : ℝ) ^ 2 -
+                (Nat.primeCounting X : ℝ) / (Module.finrank ℚ (K2MN ℓ ℓ k) : ℝ)| +
+             |((apFinsetTwo X ℓ k).card : ℝ) / (ℓ : ℝ) -
+                (Nat.primeCounting X : ℝ) / (Module.finrank ℚ (K2MN ℓ 1 k) : ℝ)| +
+             |((apFinsetTwo X ℓ k).card : ℝ) / (ℓ : ℝ) -
+                (Nat.primeCounting X : ℝ) / (Module.finrank ℚ (K2MN 1 ℓ k) : ℝ)|)) :=
+        hsplit
+    _ ≤ CAx * (X : ℝ) / (Real.log (X : ℝ)) ^ 2 +
+          Cap * (X : ℝ) / (Real.log (X : ℝ)) ^ 2 :=
+        add_le_add hAxX hGX
+    _ = (CAx + Cap) * (X : ℝ) / (Real.log (X : ℝ)) ^ 2 := by ring
+
+/-- **The equivalence modulo the AP input** (memo §4.2, both directions):
+under `HrAll k` and `APLevelDevTwo k`, the axis remainder around the
+Chebotarev mean is equivalent to the unweighted axis-around-AP-mean sum. -/
+theorem axisRemainderTwo_iff_axisAroundAPMean262 {k : ℤ} (hHr : HrAll k)
+    (hAP : APLevelDevTwo k) : AxisRemainderTwo k ↔ AxisAroundAPMean k := by
+  constructor
+  · intro hAx
+    obtain ⟨CAx, hCAx, XAx, hAxb⟩ := hAx
+    obtain ⟨Cap, hCap, Xap, hGapb⟩ := APCentreSum_of_APLevelDevTwo hHr hAP
+    refine ⟨CAx + Cap, by linarith, max XAx Xap, fun X hX => ?_⟩
+    have hXAx : XAx ≤ X := le_trans (le_max_left _ _) hX
+    have hXap : Xap ≤ X := le_trans (le_max_right _ _) hX
+    have hAxX := hAxb X hXAx
+    have hGX := hGapb X hXap
+    -- Per level: triangle inequality around the Chebotarev centre.
+    have hterm : ∀ ℓ ∈ levelRangeTwo X,
+        (|axisDevTwoLeft k X ℓ| + |axisDevTwoRight k X ℓ|) ≤
+        (|(levelCountTwo k X ℓ 1 : ℝ) -
+            (Nat.primeCounting X : ℝ) / (Module.finrank ℚ (K2MN ℓ 1 k) : ℝ)| +
+         |(levelCountTwo k X 1 ℓ : ℝ) -
+            (Nat.primeCounting X : ℝ) / (Module.finrank ℚ (K2MN 1 ℓ k) : ℝ)|) +
+        (|((apFinsetTwo X ℓ k).card : ℝ) / (ℓ : ℝ) ^ 2 -
+              (Nat.primeCounting X : ℝ) / (Module.finrank ℚ (K2MN ℓ ℓ k) : ℝ)| +
+           |((apFinsetTwo X ℓ k).card : ℝ) / (ℓ : ℝ) -
+              (Nat.primeCounting X : ℝ) / (Module.finrank ℚ (K2MN ℓ 1 k) : ℝ)| +
+           |((apFinsetTwo X ℓ k).card : ℝ) / (ℓ : ℝ) -
+              (Nat.primeCounting X : ℝ) / (Module.finrank ℚ (K2MN 1 ℓ k) : ℝ)|) := by
+      intro ℓ _
+      have hu := abs_sub_le (levelCountTwo k X ℓ 1 : ℝ)
+        ((Nat.primeCounting X : ℝ) / (Module.finrank ℚ (K2MN ℓ 1 k) : ℝ))
+        (((apFinsetTwo X ℓ k).card : ℝ) / (ℓ : ℝ))
+      rw [abs_sub_comm ((Nat.primeCounting X : ℝ) / (Module.finrank ℚ (K2MN ℓ 1 k) : ℝ))
+        (((apFinsetTwo X ℓ k).card : ℝ) / (ℓ : ℝ))] at hu
+      have hv := abs_sub_le (levelCountTwo k X 1 ℓ : ℝ)
+        ((Nat.primeCounting X : ℝ) / (Module.finrank ℚ (K2MN 1 ℓ k) : ℝ))
+        (((apFinsetTwo X ℓ k).card : ℝ) / (ℓ : ℝ))
+      rw [abs_sub_comm ((Nat.primeCounting X : ℝ) / (Module.finrank ℚ (K2MN 1 ℓ k) : ℝ))
+        (((apFinsetTwo X ℓ k).card : ℝ) / (ℓ : ℝ))] at hv
+      have hdiag : 0 ≤ |((apFinsetTwo X ℓ k).card : ℝ) / (ℓ : ℝ) ^ 2 -
+          (Nat.primeCounting X : ℝ) / (Module.finrank ℚ (K2MN ℓ ℓ k) : ℝ)| :=
+        abs_nonneg _
+      unfold axisDevTwoLeft axisDevTwoRight
+      linarith
+    have hsplit : (∑ ℓ ∈ levelRangeTwo X,
+        (|axisDevTwoLeft k X ℓ| + |axisDevTwoRight k X ℓ|)) ≤
+        (∑ ℓ ∈ levelRangeTwo X,
+          (|(levelCountTwo k X ℓ 1 : ℝ) -
+              (Nat.primeCounting X : ℝ) / (Module.finrank ℚ (K2MN ℓ 1 k) : ℝ)| +
+           |(levelCountTwo k X 1 ℓ : ℝ) -
+              (Nat.primeCounting X : ℝ) / (Module.finrank ℚ (K2MN 1 ℓ k) : ℝ)|)) +
+        (∑ ℓ ∈ levelRangeTwo X,
+          (|((apFinsetTwo X ℓ k).card : ℝ) / (ℓ : ℝ) ^ 2 -
+                (Nat.primeCounting X : ℝ) / (Module.finrank ℚ (K2MN ℓ ℓ k) : ℝ)| +
+             |((apFinsetTwo X ℓ k).card : ℝ) / (ℓ : ℝ) -
+                (Nat.primeCounting X : ℝ) / (Module.finrank ℚ (K2MN ℓ 1 k) : ℝ)| +
+             |((apFinsetTwo X ℓ k).card : ℝ) / (ℓ : ℝ) -
+                (Nat.primeCounting X : ℝ) / (Module.finrank ℚ (K2MN 1 ℓ k) : ℝ)|)) := by
+      rw [← Finset.sum_add_distrib]
+      exact Finset.sum_le_sum hterm
+    calc (∑ ℓ ∈ levelRangeTwo X,
+          (|axisDevTwoLeft k X ℓ| + |axisDevTwoRight k X ℓ|))
+        ≤ _ := hsplit
+      _ ≤ CAx * (X : ℝ) / (Real.log (X : ℝ)) ^ 2 +
+            Cap * (X : ℝ) / (Real.log (X : ℝ)) ^ 2 := add_le_add hAxX hGX
+      _ = (CAx + Cap) * (X : ℝ) / (Real.log (X : ℝ)) ^ 2 := by ring
+  · intro hAx
+    exact axisRemainderTwo_of_axisAroundAPMean262 hHr hAx hAP
+
+/-- **The unweighted-around-AP axis implies the `1/ℓ`-weighted axis**
+(memo §4.2): on the level range `1/ℓ ≤ 1`. -/
+theorem axisRemainderTwoWeighted_of_axisAroundAPMean262 {k : ℤ}
+    (h : AxisAroundAPMean k) : AxisRemainderTwoWeighted k := by
+  obtain ⟨C, hC, X₀, hb⟩ := h
+  refine ⟨C, hC, X₀, fun X hX => ?_⟩
+  have hbX := hb X hX
+  calc (∑ ℓ ∈ levelRangeTwo X,
+        (1 / (ℓ : ℝ)) *
+          (|axisDevTwoLeft k X ℓ| + |axisDevTwoRight k X ℓ|))
+      ≤ ∑ ℓ ∈ levelRangeTwo X,
+          (|axisDevTwoLeft k X ℓ| + |axisDevTwoRight k X ℓ|) := by
+        apply Finset.sum_le_sum
+        intro ℓ hℓ
+        have hℓ3 : 3 ≤ ℓ := (mem_levelRangeTwo.mp hℓ).1
+        have hℓ0 : (0 : ℝ) < (ℓ : ℝ) := by exact_mod_cast (by omega : 0 < ℓ)
+        have hinv : (1 / (ℓ : ℝ)) ≤ 1 := by
+          rw [div_le_one hℓ0]
+          exact_mod_cast (by omega : (1 : ℕ) ≤ ℓ)
+        have hnn : (0 : ℝ) ≤
+            |axisDevTwoLeft k X ℓ| + |axisDevTwoRight k X ℓ| := by positivity
+        calc (1 / (ℓ : ℝ)) *
+              (|axisDevTwoLeft k X ℓ| + |axisDevTwoRight k X ℓ|)
+            ≤ 1 * (|axisDevTwoLeft k X ℓ| + |axisDevTwoRight k X ℓ|) :=
+              mul_le_mul_of_nonneg_right hinv hnn
+          _ = _ := one_mul _
+    _ ≤ C * (X : ℝ) / (Real.log (X : ℝ)) ^ 2 := hbX
+
+/-! ## 5. The one remaining step of Move 1, named -/
+
+/-- **The remaining step** of memo Move 1, named as an open input: the
+low-orbit squares control the unweighted axis-around-AP-mean sum.  This is
+exactly the gap documented in section 6; it is not proved here. -/
+def AxisLowOrbitToAPMean (k : ℤ) : Prop :=
+  AxisLowOrbitLogFive k → AxisAroundAPMean k
+
+/-- **Conditional form of target 2:** every ingredient except the named step
+`AxisLowOrbitToAPMean` is proved in this file. -/
+theorem axisRemainderTwo_of_axisLowOrbit_cond262 {k : ℤ} (hHr : HrAll k)
+    (hStep : AxisLowOrbitToAPMean k) (h : AxisLowOrbitLogFive k)
+    (hAP : APLevelDevTwo k) : AxisRemainderTwo k :=
+  axisRemainderTwo_of_axisAroundAPMean262 hHr (hStep h) hAP
+
+/-! ## 6. Documentation of the unreached step
+
+The remaining half of memo Move 1 is
+
+`AxisLowOrbitLogFive k → AxisAroundAPMean k` (named `AxisLowOrbitToAPMean`).
+
+The memo's proof plan (RES_AXIS §3.3) factors it through three per-level class
+identities (RES_AXIS §2.1):
+
+* `apFinsetTwo X ℓ k = apFinset169 X ℓ (Ek' ℓ k)`;
+* `levelCountTwo k X ℓ 1 = orbitCountFour237 X ℓ k 1` (left axis);
+* `levelCountTwo k X 1 ℓ = O₁^{(k)} + O₂^{(k)}` (right axis).
+
+Both orbit identities are blocked by the opaque `Classical.choose` defining the
+Kummer values:
+
+1. **The left identity is false as an equality.**  `O₁^{(4)}` counts the
+   primes of `apFinset169 X ℓ ∅` with `4^{(p-1)/(2ℓ)} = 1`
+   (`residueCount221_powResidueVal169_one_four237`,
+   `apFinset169_E4'_eq_empty169`), while `levelCountTwo k X ℓ 1` additionally
+   removes the primes dividing `k` (`Ek'`).  Witness: `k = 31`, `ℓ = 3`,
+   `p = 31`, `X ≥ 31`.  `p = 31` lies in `apFinset169 X 3 ∅` (`6 ∣ 30`) and is
+   `4`-split (`4^5 = 1024 ≡ 1 mod 31`), and `31 ∉ E4'` because otherwise
+   `apFinset169 X 3 ∅ ≠ apFinset169 X 3 (E4')`, contradicting the proved
+   `apFinset169_E4'_eq_empty169`; but `31 ∣ 2·31`, so `31 ∉ apFinsetTwo X 3 31`.
+   The correct statement carries the correction
+   `δ_ℓ = #(apFinset169 X ℓ ∅) − #(apFinset169 X ℓ (Ek' ℓ k))` (summed bound
+   `sum_card_apFinset169_diff_le169`), giving
+   `|u_ℓ| ≤ |O₁^{(4)} − N₄/ℓ| + 2δ_ℓ`.
+2. **The right identity is not derivable from the specs.**  `powResidueVal169`
+   is an opaque choice whose spec (`powResidueVal169_spec`) only fixes the
+   `1`-fibre and `z^(2ℓ) = 1`; the exact character representation is the
+   named open `KummerCharRep237` (`Phase237KummerCharRep.lean`), and
+   `exists_spec_ne_kummerChar237` shows the spec allows several values.  The
+   equivalence `z² = 1 ↔ w = 1` (`z = powResidueVal169`, `w =
+   powResidueValTwo`) is true for the actual choices but needs their hidden
+   internal structure, which the tree deliberately treats as opaque (the only
+   in-tree relation is the `1`-fibre agreement
+   `powResidueVal169_eq_one_iff_powResidueValC220_eq_one237`).
+
+Nothing in this file assumes either identity; `AxisLowOrbitToAPMean` records
+the gap. -/
+
+end ProofGen.Erdos479

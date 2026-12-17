@@ -466,6 +466,9 @@ public import ProofGen.Erdos479.Phase260TypeIISieve
 public import ProofGen.Erdos479.Phase261SignedCharIdentity
 public import ProofGen.Erdos479.Phase261OrbitTwoWeighted
 public import ProofGen.Erdos479.Phase261APLevelDev
+public import ProofGen.Erdos479.Phase262InteractionBridge
+public import ProofGen.Erdos479.Phase262AxisLow
+public import ProofGen.Erdos479.Phase262QuarticOne
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

@@ -12,7 +12,7 @@ Target: `APLevelDevTwo 3` (`Phase255FullKummerTwo.lean:67`), the second
 remaining input of `FullKummerRemainderTwo 3` (the first is
 `OrbitTwoLogFiveWeighted 3`).
 
-## What is proved here (all unconditional, kernel-checked)
+## What is proved here (kernel-checked)
 
 * `apLevelDevTwo_three`: the exact statement of `APLevelDevTwo` at `k = 3`.
 * `apFinsetTwo_three_three_eq_two`, `apFinsetTwo_three_three_eq_apMod6`: the
