@@ -491,6 +491,9 @@ import ProofGen.Erdos479.Phase259AnovaTwoWay
 import ProofGen.Erdos479.Phase260Base2Covariance
 import ProofGen.Erdos479.Phase260KummerDictionary
 import ProofGen.Erdos479.Phase260TypeIISieve
+import ProofGen.Erdos479.Phase261SignedCharIdentity
+import ProofGen.Erdos479.Phase261OrbitTwoWeighted
+import ProofGen.Erdos479.Phase261APLevelDev
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 

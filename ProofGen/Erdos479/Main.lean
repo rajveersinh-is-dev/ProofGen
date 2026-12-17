@@ -463,6 +463,9 @@ public import ProofGen.Erdos479.Phase259AnovaTwoWay
 public import ProofGen.Erdos479.Phase260Base2Covariance
 public import ProofGen.Erdos479.Phase260KummerDictionary
 public import ProofGen.Erdos479.Phase260TypeIISieve
+public import ProofGen.Erdos479.Phase261SignedCharIdentity
+public import ProofGen.Erdos479.Phase261OrbitTwoWeighted
+public import ProofGen.Erdos479.Phase261APLevelDev
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
