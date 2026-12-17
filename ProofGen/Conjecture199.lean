@@ -482,8 +482,8 @@ theorem hamPath_of_alpha_le_two (G : SimpleGraph α) [Nontrivial α] (hconn : G.
         omega
     · exact halpha hab_ne haz'_ne hbz'_ne hab ha_ne_z' hb_ne_z'
 
-/-- **WOWII Conjecture 199 for `tree(G) ≤ 3`**:
-every connected finite nontrivial graph with `largestInducedTreeSize G ≤ 3` has a Hamiltonian path. -/
+/-- **WOWII Conjecture 199 for `tree(G) ≤ 3`**: every connected finite nontrivial graph
+with `largestInducedTreeSize G ≤ 3` has a Hamiltonian path. -/
 theorem conjecture199_of_tree_le_three (G : SimpleGraph α) [Nontrivial α]
     (hconn : G.Connected) (ht : largestInducedTreeSize G ≤ 3) :
     ∃ a b : α, ∃ p : G.Walk a b, p.IsHamiltonian :=

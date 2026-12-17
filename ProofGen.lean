@@ -24,6 +24,7 @@ import ProofGen.Conjecture84Trees
 import ProofGen.Conjecture84DiamBound
 import ProofGen.Conjecture84General
 import ProofGen.Conjecture84TreeBound
+import ProofGen.Conjecture84CutVertex
 import ProofGen.Conjecture84Main
 
 -- ## WOWII Conjecture 199 (tree(G) - 2 <= kappa(G) -> Hamiltonian path)
@@ -35,5 +36,6 @@ import ProofGen.Conjecture199
 Root import barrel for all machine-verified theorems in `ProofGen`.
 Each problem lives under its own namespace/module group (e.g., `ProofGen/Conjecture84*`
 or `ProofGen/<Problem>/...`) and is imported here so `lake build` verifies the
-entire repository with zero `sorry`s and standard axioms only.
+`ProofGen` library modules with zero `sorry`s; standalone verification suites in
+`Tests/` and `findings/` are run separately.
 -/

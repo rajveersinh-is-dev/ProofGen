@@ -13,7 +13,7 @@ permissions: {}
 #   leanprover/lean-action          v1        -> ba3fdfe5c4476c925da13bf11a005ddb47e47aee (v1.7.1)
 #   actions/setup-node              v4        -> 49933ea5288caeca8642d1e84afbd3f7d6820020 (v4.4.0)
 #   leanprover-community/docgen-action v1 branch -> 56dff2bb89f3e9b8c1b6d5c8410362c19de2d904
-#     (upstream publishes no v1 tag; the only tag observed was v4.18804.0)
+#     (upstream publishes no tags on docgen-action; pinned to the v1 branch commit)
 
 jobs:
   build:
@@ -38,12 +38,12 @@ jobs:
         run: |
           set -euo pipefail
           pattern='\b(sorry|admit|native_decide|unsafe)\b'
-          if matches=$(grep -RInE --include='*.lean' "$pattern" ProofGen/); then
+          if matches=$(grep -RInE --include='*.lean' "$pattern" ProofGen/ Tests/); then
             echo "$matches"
-            echo "::error::Forbidden proof escape (sorry/admit/native_decide/unsafe) found in ProofGen/"
+            echo "::error::Forbidden proof escape (sorry/admit/native_decide/unsafe) found in ProofGen/ or Tests/"
             exit 1
           fi
-          echo "No forbidden proof escapes found in ProofGen/."
+          echo "No forbidden proof escapes found in ProofGen/ or Tests/."
 
       - name: Run kernel axiom audit
         run: lake env lean Tests/AxiomAudit.lean
@@ -78,6 +78,13 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+
+      - name: Set up Lean toolchain and build library cache
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          build: true
+          test: false
+          lint: false
 
       - name: Build and deploy documentation
         uses: leanprover-community/docgen-action@56dff2bb89f3e9b8c1b6d5c8410362c19de2d904 # v1 branch

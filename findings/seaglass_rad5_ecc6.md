@@ -5,7 +5,7 @@
 > - `verify_final.py` and `s1.py` are **not in this repository** (they lived in a temporary directory), so the 918 / 902 / 16 / 0 counts in §0 cannot be reproduced from the repo alone.
 > - The arm JavaScript **omits `j = 1`** from the attachment scan, so the computational search was not exhaustive over the stated attachment sets.
 > - **Route B is prose, not a checkable construction:** §7.1 describes an ordered `isTree_insert_leaf` chain but never exhibits the final 10-vertex set, so the proof gap flagged in §9 remains open.
-> - The `r = 4` slice is Lean-verified (`eight_le_of_rad4_ecc4`); no Lean theorem for `r = 5` is committed. The historical log is preserved unchanged below.
+> - The `r = 4` slice is Lean-verified (`eight_le_of_rad4_ecc4`); for `r = 5`, `Conjecture84Rad5Ecc6LemmaM.lean` proves the conditional `ten_le_of_seg_pairs9` bridge, while no unconditional `r = 5, ecc = 6` elimination lemma is committed (Conjecture 84 is instead closed unconditionally via `Conjecture84CutVertex.lean`). The historical log is preserved unchanged below.
 
 **Question.** For `G` finite, simple, connected, `δ(G) = 1`, `rad(G) = 5`, and a leaf `u`
 with `N(u) = {v}`, `ecc(v) = 6`, is `tree(G) ≥ 10` **completely proved**? The previous

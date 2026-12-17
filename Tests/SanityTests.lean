@@ -586,6 +586,47 @@ example : (2 * (2 : ℕ∞) - 1) ≤
     ProofGen.Conjecture84.two_mul_rad_sub_one_le_largestInducedTreeSize (pathGraph 4)
       (SimpleGraph.connected_pathGraph_add_one 3)
 
+/-! ## Unconditional Conjecture 84 and the cut-vertex theorem -/
+
+/-- In `P4`, vertex `1` is a cut vertex: `0` and `2` lie in different components
+of `P4.induce {1}ᶜ` (`0` is isolated there). -/
+lemma not_connected_pathGraph_four_induce_compl_one :
+    ¬ ((pathGraph 4).induce (({1} : Set (Fin 4))ᶜ)).Connected := by
+  let a : ↥(({1} : Set (Fin 4))ᶜ) := ⟨0, by simp⟩
+  let b : ↥(({1} : Set (Fin 4))ᶜ) := ⟨2, by simp⟩
+  apply not_connected_of_isolated (a := a) (b := b) (by decide)
+  intro x hx
+  have hx' : (pathGraph 4).Adj 0 x.1 := hx
+  have hx1 : x.1 ≠ 1 := by
+    have h := x.2
+    simp only [Set.mem_compl_iff, Set.mem_singleton_iff] at h
+    exact h
+  simp [SimpleGraph.pathGraph_adj] at hx'
+  exact hx1 (Fin.ext hx'.symm)
+
+/-- Gebendorfer's cut-vertex theorem applies to `P4` at the cut vertex `1`:
+`2 * rad(P4) = 4 ≤ tree(P4) = 4`. -/
+theorem application_p4_cut_vertex :
+    2 * (ProofGen.Conjecture84.radius (pathGraph 4)).toNat ≤
+      ProofGen.Conjecture84.largestInducedTreeSize (pathGraph 4) :=
+  ProofGen.Conjecture84.two_mul_rad_le_largestInducedTreeSize_of_cut_vertex (pathGraph 4)
+    (SimpleGraph.connected_pathGraph_add_one 3)
+    ⟨1, not_connected_pathGraph_four_induce_compl_one⟩
+
+/-- The unconditional theorem `conjecture84` applies to `P4`. -/
+example : 2 * ((ProofGen.Conjecture84.radius (pathGraph 4)).toNat : ℝ) /
+    ((pathGraph 4).minDegree : ℝ) ≤
+    (ProofGen.Conjecture84.largestInducedTreeSize (pathGraph 4) : ℝ) :=
+  ProofGen.Conjecture84.conjecture84 (pathGraph 4)
+    (SimpleGraph.connected_pathGraph_add_one 3) (by decide)
+
+/-- The unconditional theorem `conjecture84` applies to `K4`. -/
+example : 2 * ((ProofGen.Conjecture84.radius (⊤ : SimpleGraph (Fin 4))).toNat : ℝ) /
+    ((⊤ : SimpleGraph (Fin 4)).minDegree : ℝ) ≤
+    (ProofGen.Conjecture84.largestInducedTreeSize (⊤ : SimpleGraph (Fin 4)) : ℝ) :=
+  ProofGen.Conjecture84.conjecture84 (⊤ : SimpleGraph (Fin 4))
+    SimpleGraph.connected_top (by simp)
+
 /-! ## `vertexConnectivity` agrees with the upstream definition -/
 
 /-- `K1`. -/

@@ -13,6 +13,7 @@ public import ProofGen.Conjecture84CoreHelpers
 public import ProofGen.Conjecture84Trees
 public import ProofGen.Conjecture84DiamBound
 public import ProofGen.Conjecture84General
+public import ProofGen.Conjecture84CutVertex
 
 /-!
 # Written on the Wall II — Conjecture 84: Unified Verified Regimes
@@ -27,7 +28,9 @@ Combines all machine-verified proofs for WOWII Conjecture 84:
 7. `conjecture84_isTree` (`G.IsTree`)
 8. `two_mul_rad_le_tree_of_leaf_ecc` (leaf `u` with neighbor `v` and `2 * rad - 2 ≤ ecc(v)`)
 9. `conjecture84_rad_ge_four_of_ecc_eq_two_mul_rad_sub_three` (`ecc(v) = 2 * rad - 3`)
-10. `rad_le_diam_sub_one_of_rad_ge_two` (`G.minDegree = 1`, `2 ≤ rad` ⇒ `rad + 1 ≤ diam`)
+
+`conjecture84` exposes the unconditional proof (`conjecture84_unconditional` from
+`ProofGen.Conjecture84CutVertex`).
 -/
 
 @[expose] public section
@@ -99,5 +102,14 @@ theorem conjecture84_verified_regimes
           rw [hmin1]
           norm_num
           linarith
+
+/-- **WOWII Conjecture 84, proved unconditionally.** For every finite simple
+connected graph `G` on a nontrivial vertex type with `0 < δ(G)`,
+`2 * rad(G) / δ(G) ≤ tree(G)`. This is `conjecture84_unconditional` from
+`ProofGen.Conjecture84CutVertex`, which combines Gebendorfer's Cut-Vertex
+Theorem (`wowii84-lean`, Apache-2.0) with the locally proved Erdős–Saks–Sós
+bound. The conditional regime theorem `conjecture84_verified_regimes` remains
+available as a separate, finer-grained result. -/
+theorem conjecture84 : Conjecture84Statement := conjecture84_unconditional
 
 end ProofGen.Conjecture84
