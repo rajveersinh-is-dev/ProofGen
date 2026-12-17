@@ -453,6 +453,7 @@ public import ProofGen.Erdos479.Phase256MersenneThinning
 public import ProofGen.Erdos479.Phase257MainDivergesFourPos
 public import ProofGen.Erdos479.Phase257BadSetBudget
 public import ProofGen.Erdos479.Phase257Orbit3DOF
+public import ProofGen.Erdos479.Phase258MainDivergesFourNeg
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

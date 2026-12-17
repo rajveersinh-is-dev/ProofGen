@@ -481,6 +481,7 @@ import ProofGen.Erdos479.Phase256MersenneThinning
 import ProofGen.Erdos479.Phase257MainDivergesFourPos
 import ProofGen.Erdos479.Phase257BadSetBudget
 import ProofGen.Erdos479.Phase257Orbit3DOF
+import ProofGen.Erdos479.Phase258MainDivergesFourNeg
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 

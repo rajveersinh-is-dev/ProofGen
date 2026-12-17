@@ -27263,3 +27263,14 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.sq_axisDevTwoLeft_le_pred_257
 #print axioms ProofGen.Erdos479.sq_axisDevTwoRight_le_pred_257
 #print axioms ProofGen.Erdos479.sq_interactionResTwo_le_257
+
+#print axioms ProofGen.Erdos479.tendsto_sum_filter_of_subset
+#print axioms ProofGen.Erdos479.admRecipDivergesFour_of_class
+#print axioms ProofGen.Erdos479.mod_left_of_mod_mul
+#print axioms ProofGen.Erdos479.mod_right_of_mod_mul
+#print axioms ProofGen.Erdos479.admissibleFourPrimes_neg_two_pow_of_odd_of_modEq
+#print axioms ProofGen.Erdos479.admRecipDivergesFour_neg_two_pow_of_odd
+#print axioms ProofGen.Erdos479.mainDivergesFour_neg_two_pow_of_odd
+#print axioms ProofGen.Erdos479.admissibleFourPrimes_neg_two_pow_of_four_dvd_of_modEq
+#print axioms ProofGen.Erdos479.admRecipDivergesFour_neg_two_pow_of_four_dvd
+#print axioms ProofGen.Erdos479.mainDivergesFour_neg_two_pow_of_four_dvd
