@@ -488,6 +488,9 @@ import ProofGen.Erdos479.Phase259SignedGoodSlack
 import ProofGen.Erdos479.Phase259MainDivergesFourQuartic
 import ProofGen.Erdos479.Phase258Base2FirstMoment
 import ProofGen.Erdos479.Phase259AnovaTwoWay
+import ProofGen.Erdos479.Phase260Base2Covariance
+import ProofGen.Erdos479.Phase260KummerDictionary
+import ProofGen.Erdos479.Phase260TypeIISieve
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 

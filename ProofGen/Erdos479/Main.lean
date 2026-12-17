@@ -460,6 +460,9 @@ public import ProofGen.Erdos479.Phase259SignedGoodSlack
 public import ProofGen.Erdos479.Phase259MainDivergesFourQuartic
 public import ProofGen.Erdos479.Phase258Base2FirstMoment
 public import ProofGen.Erdos479.Phase259AnovaTwoWay
+public import ProofGen.Erdos479.Phase260Base2Covariance
+public import ProofGen.Erdos479.Phase260KummerDictionary
+public import ProofGen.Erdos479.Phase260TypeIISieve
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
