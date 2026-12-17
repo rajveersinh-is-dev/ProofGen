@@ -482,6 +482,9 @@ import ProofGen.Erdos479.Phase257MainDivergesFourPos
 import ProofGen.Erdos479.Phase257BadSetBudget
 import ProofGen.Erdos479.Phase257Orbit3DOF
 import ProofGen.Erdos479.Phase258MainDivergesFourNeg
+import ProofGen.Erdos479.Phase259TypeIRemoval
+import ProofGen.Erdos479.Phase259OrbitLittleO
+import ProofGen.Erdos479.Phase259SignedGoodSlack
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 

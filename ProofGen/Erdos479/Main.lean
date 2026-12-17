@@ -454,6 +454,9 @@ public import ProofGen.Erdos479.Phase257MainDivergesFourPos
 public import ProofGen.Erdos479.Phase257BadSetBudget
 public import ProofGen.Erdos479.Phase257Orbit3DOF
 public import ProofGen.Erdos479.Phase258MainDivergesFourNeg
+public import ProofGen.Erdos479.Phase259TypeIRemoval
+public import ProofGen.Erdos479.Phase259OrbitLittleO
+public import ProofGen.Erdos479.Phase259SignedGoodSlack
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
