@@ -28073,6 +28073,11 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.Erdos479.psiMeanSq166_two_of_typeII
 #print axioms ProofGen.Erdos479.primMeanSq166_le_sum_inv_totient_ne_one
 
+-- Phase 315 (wave K: machine-checked no-go certificate for the sieve route to Type-II).
+#print axioms ProofGen.Erdos479.sum_sq_vaughanTypeII_one_one_ge260_eventually
+#print axioms ProofGen.Erdos479.boxRoute_shortfall238_two
+#print axioms ProofGen.Erdos479.boxRoute_shortfall238_two_bv
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].

@@ -506,3 +506,4 @@ Scout/skip slots: Phases 87, 91, and 94 are scout-only (no independent record); 
 - **Phase 312** ([`PHASE312_FINAL_REPORT.md`](../research/phase312/PHASE312_FINAL_REPORT.md)) — `SectorSplitHypFour` at `k = 33..41`
 - **Phase 313** ([`PHASE313_FINAL_REPORT.md`](../research/phase313/PHASE313_FINAL_REPORT.md)) — `SectorSplitHypFour` at `k = 43..65`
 - **Phase 314** ([`PHASE314_FINAL_REPORT.md`](../research/phase314/PHASE314_FINAL_REPORT.md)) — primitive mass reduces to Type-II
+- **Phase 315** ([`PHASE315_FINAL_REPORT.md`](../research/phase315/PHASE315_FINAL_REPORT.md)) — large-sieve no-go certificate for Type-II
