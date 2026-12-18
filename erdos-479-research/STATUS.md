@@ -1,12 +1,12 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 238** (wave 3: full `LogDerivBound177`, Vaughan Type-II L² from the sharp sieve, general-m wild conductor bound, ψ₁ Mellin identity); Phases 9-238 committed on branch `erdos-479-phase9`. Kummer loop ongoing.
-- **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
+- **Latest Phase**: **Phase 266** (mainDivergesFour (−2^i) for all i ≥ 1, quartic core inclusion–exclusion); Phases 9-266 committed on branch `erdos-479-phase9`. Erdős loop ongoing.
+- **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (no new fixed $k$ solved unconditionally).
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`19,112` jobs**, zero errors, zero `sorry` warnings.
-- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`25,739` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+- `lake build`: **Exit `0`**, **`19,264` jobs** (single-threaded), zero errors, zero `sorry` warnings.
+- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`27,633` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
 
 ## Phase 238 Key Formalized Advances (wave 3, from the literature accelerators)
 1. **`LogDerivBound177` FULLY PROVED** (`exists_logDerivBound177_smallC238`): `|Im| ≥ 3` by the BC-only Song–Yao route (Phase 236) and `2 ≤ |Im| ≤ 3` by a compactness patch on the zero-free region; the `B` constant is non-explicit (documented).
