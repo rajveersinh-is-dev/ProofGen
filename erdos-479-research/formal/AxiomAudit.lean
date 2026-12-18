@@ -28048,6 +28048,14 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.Erdos479.sectorSplitHypFour_five
 #print axioms ProofGen.Erdos479.sectorSplitHypFour_seventeen
 
+-- Phase 311 (wave K: further odd-k instances and the k = 72 cutoff extension).
+#print axioms ProofGen.Erdos479.sectorSplitHypFour_nineteen
+#print axioms ProofGen.Erdos479.sectorSplitHypFour_twentyone
+#print axioms ProofGen.Erdos479.sectorSplitHypFour_twentythree
+#print axioms ProofGen.Erdos479.sectorSplitHypFour_twentynine
+#print axioms ProofGen.Erdos479.sectorSplitHypFour_thirtyone
+#print axioms ProofGen.Erdos479.sectorSplitHypFour_seventytwo
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].

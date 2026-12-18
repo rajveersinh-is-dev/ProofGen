@@ -522,6 +522,7 @@ public import ProofGen.Erdos479.Phase307SignedObstructions
 public import ProofGen.Erdos479.Phase308BadSetCensus
 public import ProofGen.Erdos479.Phase309DeltaMoreK
 public import ProofGen.Erdos479.Phase310KummerPaired
+public import ProofGen.Erdos479.Phase311DeltaOddBatch
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

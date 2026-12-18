@@ -395,6 +395,7 @@ ProofGen/
 - Phase 308 ([Phase308BadSetCensus.lean](./ProofGen/Erdos479/Phase308BadSetCensus.lean)): exact census `badSetFour257 73 = {3,5,13,17,31,43,73}` [record](./research/phase308/PHASE308_FINAL_REPORT.md)
 - Phase 309 ([Phase309DeltaMoreK.lean](./ProofGen/Erdos479/Phase309DeltaMoreK.lean)): `SectorSplitHypFour` at `k = 5, 17` via square descent (`HrAll 72` too; `DeltaBasePosFour 72` obstructed) [record](./research/phase309/PHASE309_FINAL_REPORT.md)
 - Phase 310 ([Phase310KummerPaired.lean](./ProofGen/Erdos479/Phase310KummerPaired.lean)): real paired half-range form of the `a = 4` Kummer sum (factor 4, `ℓ ≥ 3`) [record](./research/phase310/PHASE310_FINAL_REPORT.md)
+- Phase 311 ([Phase311DeltaOddBatch.lean](./ProofGen/Erdos479/Phase311DeltaOddBatch.lean)): `SectorSplitHypFour` at `k = 19, 21, 23, 29, 31, 72` (the 72 cutoff obstruction closed) [record](./research/phase311/PHASE311_FINAL_REPORT.md)
 
 - Independent Programme E ([ProgrammeE.lean](./ProofGen/Erdos479/ProgrammeE.lean)): Teichmüller stabilization in `ZMod (p^E)`, fixed-prime power finiteness except `(p, k) = (3, -1)` (`finite_prime_pow_mem_A_of_not_novak`), and prime cyclotomic/Mersenne norm finiteness except `k = 2` (`finite_mersenne_prime_mem_A_of_ne_two`, `mersenne_prime_mem_A_two`).
 - [Main.lean](./ProofGen/Erdos479/Main.lean): Top-level unified entrypoints.
