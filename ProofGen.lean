@@ -540,6 +540,7 @@ import ProofGen.Erdos479.Phase295BoundedLevelSplit
 import ProofGen.Erdos479.Phase296SectorSplitUncond
 import ProofGen.Erdos479.Phase297SplitDensityUncond
 import ProofGen.Erdos479.Phase298SectorSplitGeneral
+import ProofGen.Erdos479.Phase299DeltaMulSq
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 

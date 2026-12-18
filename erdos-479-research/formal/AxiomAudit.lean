@@ -27993,6 +27993,12 @@ import ProofGen.Conjecture199.Conjecture199
 -- Phase 298 (wave I: sector split for all k with HrAll + DeltaBasePosFour).
 #print axioms ProofGen.Erdos479.sectorSplitHypFour_of_hrAll_deltaBasePosFour_uncond
 
+-- Phase 299 (wave I: honest refutation of square descent; fourth-power descent proved).
+#print axioms ProofGen.Erdos479.hrAll_mul_sq_iff_counterexample
+#print axioms ProofGen.Erdos479.hrAll_mul_sq_iff_of_no_odd_dvd
+#print axioms ProofGen.Erdos479.quarticArith_not_sq_invariant
+#print axioms ProofGen.Erdos479.deltaBasePosFour_of_mul_pow_four
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].
