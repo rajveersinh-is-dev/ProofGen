@@ -1,7 +1,7 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` — the `∀ᵉ`-binder infinitude statement over `solutionSet k`; by `solutionSet_eq_A` this is infinitude of `{n > 0 : n ∣ 2^n - k}` for `k ≠ 1` (see `Statement.lean`).
-- **Latest Phase**: **Phase 296** (`Phase296SectorSplitUncond.lean`: sector-split facts at `k = 6, 10` made unconditional via PIT), completing wave H. Wave G was Phases 289–291; wave F Phases 286–288. Waves A–E (Phases 273–285) are `3bf7c8e`/`51e6016`/`fbc030e`/`d812da0`/`0980d4a`; 286 `f295bf2`; 287–288 `70c73fd`; 289 `7e5a293`; 290 `702ae60`; 291 `ba8278e`; 292–293 `e58d1bd`; 294 `c82faaf`; 295 `31167a7`. Erdős loop ongoing. *(Header refreshed 2026-12-18.)*
+- **Latest Phase**: **Phase 297** (`Phase297SplitDensityUncond.lean`: split-prime density unconditional for Galois `K`), wave I. Wave H was Phases 292–296; wave G Phases 289–291; wave F Phases 286–288. Waves A–E (Phases 273–285) are `3bf7c8e`/`51e6016`/`fbc030e`/`d812da0`/`0980d4a`; 286 `f295bf2`; 287–288 `70c73fd`; 289 `7e5a293`; 290 `702ae60`; 291 `ba8278e`; 292–293 `e58d1bd`; 294 `c82faaf`; 295 `31167a7`; 296 `5817f15`. Erdős loop ongoing. *(Header refreshed 2026-12-18.)*
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (no new fixed $k$ solved unconditionally).
 
 ## Phases 183–271 (condensed index)
@@ -121,10 +121,11 @@ Added 2026-12-18 (hygiene pass): per-phase detail for 183–271 lives in `resear
 - Phase 294 (`Phase294ClassNumberBound.lean`): explicit class-number bound `h_K ≤ (4^d·√|disc K|)²·2^d` via `idealSummatory K B ≤ B²·‖ζ_K(2)‖` and `ζ_K(2) ≤ 2^d`; closes the `ζ_K(2)` gap at `Phase223:56` but does not bound the regulator or the tube constant. Record: `research/phase294/`.
 - Phase 295 (`Phase295BoundedLevelSplit.lean`): on any fixed bounded level range `ℓ ≤ L`, both split counts are `≤ C·X/(ℓ² log X) + 1` (`uniformSplitPlusOne_bounded_level`); this is the only provable special case of the uniform split wall, which over `ℓ ≤ √X·log X` remains OPEN. Record: `research/phase295/`.
 - Phase 296 (`Phase296SectorSplitUncond.lean`): `sectorSplitHypFour_six_uncond : SectorSplitHypFour 6` and `sectorSplitHypFour_ten_uncond : SectorSplitHypFour 10`, obtained by discharging the `∀`-PIT hypothesis of the Phase 76 capstones with `primeIdealTheoremHyp_all220`. Record: `research/phase296/`.
+- Phase 297 (`Phase297SplitDensityUncond.lean`): `tendsto_split_density_uncond`, split-prime density `#split(K,X)/π(X) → 1/[K:ℚ]` unconditional for Galois `K` by discharging PIT in `Phase45Isolation.lean:836`. Record: `research/phase297/`.
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`19,328` jobs** (single-threaded), zero errors, zero `sorry` warnings. *(Refreshed 2026-12-18 after Phase 296.)*
-- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`27,771` audited declarations** (incl. Conjecture 84/199 headline theorems), foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms. Env-wide check `Tests/AxiomAudit.lean` separately audits 28,588 `ProofGen` theorems.
+- `lake build`: **Exit `0`**, **`19,330` jobs** (single-threaded), zero errors, zero `sorry` warnings. *(Refreshed 2026-12-18 after Phase 297.)*
+- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`27,772` audited declarations** (incl. Conjecture 84/199 headline theorems), foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms. Env-wide check `Tests/AxiomAudit.lean` separately audits 28,588 `ProofGen` theorems.
 
 ## Phase 238 Key Formalized Advances (wave 3, from the literature accelerators)
 1. **`LogDerivBound177` FULLY PROVED** (`exists_logDerivBound177_smallC238`): `|Im| ≥ 3` by the BC-only Song–Yao route (Phase 236) and `2 ≤ |Im| ≤ 3` by a compactness patch on the zero-free region; the `B` constant is non-explicit (documented).
