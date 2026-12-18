@@ -506,6 +506,10 @@ import ProofGen.Erdos479.Phase265QuarticFive
 import ProofGen.Erdos479.Phase265WithinMax
 import ProofGen.Erdos479.Phase265PiPsiSharp
 import ProofGen.Erdos479.Phase266QuarticCore
+import ProofGen.Erdos479.Phase267UniformSplit
+import ProofGen.Erdos479.Phase267RightCanon
+import ProofGen.Erdos479.Phase267SignedTail
+import ProofGen.Erdos479.Phase268MersenneRestrict
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 
