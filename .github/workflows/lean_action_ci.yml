@@ -19,6 +19,8 @@ jobs:
   build:
     name: Build, verify and test
     runs-on: ubuntu-latest
+    env:
+      LEAN_NUM_THREADS: 1
     permissions:
       contents: read
     steps:
@@ -33,17 +35,27 @@ jobs:
         with:
           axiom-audit: true
 
-      - name: Scan for forbidden proof escapes
+      - name: Scan for forbidden proof escapes (code only, comments stripped)
         shell: bash
         run: |
           set -euo pipefail
           pattern='\b(sorry|admit|native_decide|unsafe)\b'
-          if matches=$(grep -RInE --include='*.lean' "$pattern" ProofGen/ Tests/); then
-            echo "$matches"
-            echo "::error::Forbidden proof escape (sorry/admit/native_decide/unsafe) found in ProofGen/ or Tests/"
+          fail=0
+          while IFS= read -r -d '' f; do
+            # Strip nested block comments and line comments before scanning,
+            # so docstring mentions like "No `sorry` is used" cannot fail CI.
+            # The kernel axiom audit above remains the authoritative check.
+            if out=$(perl -0777 -ne '1 while s{/\-(?:(?!/\-|\-/).)*\-/}{}gs; s{--[^\n]*}{}g; print' "$f" | grep -nE "$pattern"); then
+              echo "== $f"
+              echo "$out"
+              fail=1
+            fi
+          done < <(find ProofGen Tests -name '*.lean' -print0)
+          if [ "$fail" -eq 1 ]; then
+            echo "::error::Forbidden proof escape (sorry/admit/native_decide/unsafe) found in CODE (comments excluded)"
             exit 1
           fi
-          echo "No forbidden proof escapes found in ProofGen/ or Tests/."
+          echo "No forbidden proof escapes found in code (comments excluded)."
 
       - name: Run kernel axiom audit
         run: lake env lean Tests/AxiomAudit.lean
@@ -63,6 +75,8 @@ jobs:
     name: Generate and deploy documentation
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    env:
+      LEAN_NUM_THREADS: 1
     permissions:
       contents: read
       pages: write
