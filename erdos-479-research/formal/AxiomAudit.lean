@@ -28069,6 +28069,10 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.Erdos479.sectorSplitHypFour_sixtythree
 #print axioms ProofGen.Erdos479.sectorSplitHypFour_sixtyfive
 
+-- Phase 314 (wave K: primitive mass reduces to the Type-II Vaughan piece).
+#print axioms ProofGen.Erdos479.psiMeanSq166_two_of_typeII
+#print axioms ProofGen.Erdos479.primMeanSq166_le_sum_inv_totient_ne_one
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].
