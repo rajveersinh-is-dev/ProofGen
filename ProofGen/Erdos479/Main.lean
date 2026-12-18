@@ -477,6 +477,7 @@ public import ProofGen.Erdos479.Phase264QuarticDensity
 public import ProofGen.Erdos479.Phase265QuarticFive
 public import ProofGen.Erdos479.Phase265WithinMax
 public import ProofGen.Erdos479.Phase265PiPsiSharp
+public import ProofGen.Erdos479.Phase266QuarticCore
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
