@@ -386,6 +386,7 @@ ProofGen/
 - Phase 299 ([Phase299DeltaMulSq.lean](./ProofGen/Erdos479/Phase299DeltaMulSq.lean)): square descent refuted, fourth-power descent proved (`deltaBasePosFour_of_mul_pow_four`) [record](./research/phase299/PHASE299_FINAL_REPORT.md)
 - Phase 300 ([Phase300ClassCountSecondMoment.lean](./ProofGen/Erdos479/Phase300ClassCountSecondMoment.lean)): second-moment defect bound implies signed positivity; in-tree defect bound certified insufficient [record](./research/phase300/PHASE300_FINAL_REPORT.md)
 - Phase 301 ([Phase301DeltaDescents.lean](./ProofGen/Erdos479/Phase301DeltaDescents.lean)): `DeltaBasePosFour` and `SectorSplitHypFour` at odd `k = 3, 7, 9, 11, 13, 15` by fourth-power descent [record](./research/phase301/PHASE301_FINAL_REPORT.md)
+- Phase 302 ([Phase302ExceptionEmpty.lean](./ProofGen/Erdos479/Phase302ExceptionEmpty.lean)): the `E4'`/`Ek'` exception terms of `PerLevelKummerDevFour` are empty on the full range (`not_splitCompletely_M4_two/ell`) [record](./research/phase302/PHASE302_FINAL_REPORT.md)
 
 - Independent Programme E ([ProgrammeE.lean](./ProofGen/Erdos479/ProgrammeE.lean)): Teichmüller stabilization in `ZMod (p^E)`, fixed-prime power finiteness except `(p, k) = (3, -1)` (`finite_prime_pow_mem_A_of_not_novak`), and prime cyclotomic/Mersenne norm finiteness except `k = 2` (`finite_mersenne_prime_mem_A_of_ne_two`, `mersenne_prime_mem_A_two`).
 - [Main.lean](./ProofGen/Erdos479/Main.lean): Top-level unified entrypoints.

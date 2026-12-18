@@ -28013,6 +28013,12 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.Erdos479.sectorSplitHypFour_thirteen
 #print axioms ProofGen.Erdos479.sectorSplitHypFour_fifteen
 
+-- Phase 302 (wave I: exception conjuncts empty on the full range).
+#print axioms ProofGen.Erdos479.card_splitPrimesLe_inter_E4'_eq_zero
+#print axioms ProofGen.Erdos479.card_splitPrimesLe_inter_Ek'_eq_zero_of_maxPrimeFac_lt
+#print axioms ProofGen.Erdos479.not_splitCompletely_M4_two
+#print axioms ProofGen.Erdos479.not_splitCompletely_M4_ell
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].
