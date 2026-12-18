@@ -469,6 +469,22 @@ public import ProofGen.Erdos479.Phase261APLevelDev
 public import ProofGen.Erdos479.Phase262InteractionBridge
 public import ProofGen.Erdos479.Phase262AxisLow
 public import ProofGen.Erdos479.Phase262QuarticOne
+public import ProofGen.Erdos479.Phase263KummerCharRep
+public import ProofGen.Erdos479.Phase263K2MNFour16
+public import ProofGen.Erdos479.Phase264Base2Capstone
+public import ProofGen.Erdos479.Phase264AxisRight
+public import ProofGen.Erdos479.Phase264QuarticDensity
+public import ProofGen.Erdos479.Phase265QuarticFive
+public import ProofGen.Erdos479.Phase265WithinMax
+public import ProofGen.Erdos479.Phase265PiPsiSharp
+public import ProofGen.Erdos479.Phase266QuarticCore
+public import ProofGen.Erdos479.Phase267UniformSplit
+public import ProofGen.Erdos479.Phase267RightCanon
+public import ProofGen.Erdos479.Phase267SignedTail
+public import ProofGen.Erdos479.Phase268MersenneRestrict
+public import ProofGen.Erdos479.Phase269MersenneTwoBang
+public import ProofGen.Erdos479.Phase270APSecMoment
+public import ProofGen.Erdos479.Phase271PsiRateGeneral
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

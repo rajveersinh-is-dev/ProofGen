@@ -2,15 +2,21 @@
 
 ## Current verified state
 
-- Branch `erdos-479-phase9`; Phases 68–127 committed, roadmap `ba701ff`,
-  reorg `c77bc93` (see git log for full hash chain),
-  OpenCode stack (`5ba48ae`). Roadmap execution resumed (Phase 128+).
-- Verified baseline (Phase 238): `lake build` exit 0, 19112 jobs;
-  axiom audit 25739 declarations, 0 non-standard;
-  `Statement.lean` 0-byte diff.
-- Erdős 479 **OPEN**, terminal form (Phase 141): AveragedChebotarevHypFour +
-  AbcPow10 + SecondMomentHypFour (finite checks at 138 k values
-  + parametric families k=2·3^e, k=2^s·3).
+- Branch `erdos-479-phase9`; Phases 68–271 committed (see git log).
+  Roadmap execution is complete through Phase 271; per-phase records in
+  `research/phase<N>/` (236–271 are retrospective records created
+  2026-12-18 — see `research/README.md`).
+- Verified baseline (2026-12-18 hygiene pass, on top of Phase 270-271
+  `cce1405`): `lake build` exit 0, 19282 jobs, 0 `sorry` warnings;
+  formal axiom audit 27722 declarations, 0 non-standard (env-wide
+  `Tests/AxiomAudit.lean`: 28588 theorems); `Statement.lean` 0-byte diff.
+  (Re-run the full gate after any edit; numbers here are the last recorded
+  baseline, not a substitute.)
+- Erdős 479 **OPEN**. The Phase 141 terminal form
+  (AveragedChebotarevHypFour + AbcPow10 + SecondMomentHypFour; finite checks
+  at 138 k values + parametric families k=2·3^e, k=2^s·3) has since been
+  corrected/obstructed at Phases 166–171 — use the current conditional
+  packages named in `erdos-479-research/STATUS.md`, not the Phase 141 form.
   Split char (128), tail (129), Parseval (131a), sharp sieve
   (133), averaged implication (134), Vaughan+mean (135),
   Type-II subrange (136) + central identity (148) + Mertens
@@ -39,12 +45,12 @@
   ψ-rate from sharp package conditional (178); ψ-rate from 3 named
   inputs (179); Jensen zero-count N(T)≪TlogT (180/181);
   exact N(T), log-deriv toolkit, isolation (182).
-- Next: miner lead L1 (graded Abel deviation) and L5b
-  (ZeroPrincipalPart-only sharp route); Hadamard factorization for the
-  remaining log-derivative bound.
-- Do NOT touch unrelated untracked files
-  `ProofGen/Conjecture84Rad4Ecc4Part1.lean`,
-  `ProofGen/Conjecture84Rad5Ecc6.lean`, or dirty phase21/28/29/36
+- Next: see `erdos-479-research/STATUS.md` (current open inputs and routes);
+  this snapshot no longer tracks the live "next step".
+- Do NOT touch unrelated untracked files, e.g.
+  `ProofGen/Conjecture84Rad5Ecc6.lean` (user-owned WIP),
+  `ProofGen/Erdos479/Phase272ConductorRegroup.lean` (untracked WIP),
+  untracked `research/wave*/` contents, or dirty phase21/28/29/36
   research files. Large regenerable JSONs (>1MB) stay uncommitted.
 
 ## Roadmap pointers (read before proving)

@@ -2,33 +2,33 @@
 import ProofGen.Basic
 
 -- ## WOWII Conjecture 84 (tree(G) >= 2 * rad(G) / delta(G))
-import ProofGen.Conjecture84
-import ProofGen.Conjecture84Lemmas
-import ProofGen.Conjecture84Cases
-import ProofGen.Conjecture84Rad2
-import ProofGen.Conjecture84Rad3
-import ProofGen.Conjecture84Rad4
-import ProofGen.Conjecture84Rad4Ecc5
-import ProofGen.Conjecture84Ecc2rMinus3
-import ProofGen.Conjecture84Ecc2rMinus4Core
-import ProofGen.Conjecture84Rad5Ecc6LemmaM
-import ProofGen.Conjecture84Rad4Ecc4Core
-import ProofGen.Conjecture84Rad4Ecc4LemmaM
-import ProofGen.Conjecture84Rad4Ecc4CaseA3
-import ProofGen.Conjecture84Rad4Ecc4CaseA1
-import ProofGen.Conjecture84Rad4Ecc4CaseBranchBad
-import ProofGen.Conjecture84Rad4Ecc4CaseBranch
-import ProofGen.Conjecture84Rad4Ecc4
-import ProofGen.Conjecture84CoreHelpers
-import ProofGen.Conjecture84Trees
-import ProofGen.Conjecture84DiamBound
-import ProofGen.Conjecture84General
-import ProofGen.Conjecture84TreeBound
-import ProofGen.Conjecture84CutVertex
-import ProofGen.Conjecture84Main
+import ProofGen.Conjecture84.Conjecture84
+import ProofGen.Conjecture84.Conjecture84Lemmas
+import ProofGen.Conjecture84.Conjecture84Cases
+import ProofGen.Conjecture84.Conjecture84Rad2
+import ProofGen.Conjecture84.Conjecture84Rad3
+import ProofGen.Conjecture84.Conjecture84Rad4
+import ProofGen.Conjecture84.Conjecture84Rad4Ecc5
+import ProofGen.Conjecture84.Conjecture84Ecc2rMinus3
+import ProofGen.Conjecture84.Conjecture84Ecc2rMinus4Core
+import ProofGen.Conjecture84.Conjecture84Rad5Ecc6LemmaM
+import ProofGen.Conjecture84.Conjecture84Rad4Ecc4Core
+import ProofGen.Conjecture84.Conjecture84Rad4Ecc4LemmaM
+import ProofGen.Conjecture84.Conjecture84Rad4Ecc4CaseA3
+import ProofGen.Conjecture84.Conjecture84Rad4Ecc4CaseA1
+import ProofGen.Conjecture84.Conjecture84Rad4Ecc4CaseBranchBad
+import ProofGen.Conjecture84.Conjecture84Rad4Ecc4CaseBranch
+import ProofGen.Conjecture84.Conjecture84Rad4Ecc4
+import ProofGen.Conjecture84.Conjecture84CoreHelpers
+import ProofGen.Conjecture84.Conjecture84Trees
+import ProofGen.Conjecture84.Conjecture84DiamBound
+import ProofGen.Conjecture84.Conjecture84General
+import ProofGen.Conjecture84.Conjecture84TreeBound
+import ProofGen.Conjecture84.Conjecture84CutVertex
+import ProofGen.Conjecture84.Conjecture84Main
 
 -- ## WOWII Conjecture 199 (tree(G) - 2 <= kappa(G) -> Hamiltonian path)
-import ProofGen.Conjecture199
+import ProofGen.Conjecture199.Conjecture199
 
 -- ## Erdős Problem 479 (infinitude of {n >= 1 : 2^n == k (mod n)})
 import ProofGen.Erdos479.Statement
@@ -499,6 +499,22 @@ import ProofGen.Erdos479.Phase261APLevelDev
 import ProofGen.Erdos479.Phase262InteractionBridge
 import ProofGen.Erdos479.Phase262AxisLow
 import ProofGen.Erdos479.Phase262QuarticOne
+import ProofGen.Erdos479.Phase263KummerCharRep
+import ProofGen.Erdos479.Phase263K2MNFour16
+import ProofGen.Erdos479.Phase264Base2Capstone
+import ProofGen.Erdos479.Phase264AxisRight
+import ProofGen.Erdos479.Phase264QuarticDensity
+import ProofGen.Erdos479.Phase265QuarticFive
+import ProofGen.Erdos479.Phase265WithinMax
+import ProofGen.Erdos479.Phase265PiPsiSharp
+import ProofGen.Erdos479.Phase266QuarticCore
+import ProofGen.Erdos479.Phase267UniformSplit
+import ProofGen.Erdos479.Phase267RightCanon
+import ProofGen.Erdos479.Phase267SignedTail
+import ProofGen.Erdos479.Phase268MersenneRestrict
+import ProofGen.Erdos479.Phase269MersenneTwoBang
+import ProofGen.Erdos479.Phase270APSecMoment
+import ProofGen.Erdos479.Phase271PsiRateGeneral
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 
@@ -508,6 +524,5 @@ import ProofGen.Erdos479.Main
 Root import barrel for all machine-verified theorems in `ProofGen`.
 Each problem lives under its own namespace/module group (e.g., `ProofGen/Conjecture84*`
 or `ProofGen/<Problem>/...`) and is imported here so `lake build` verifies the
-`ProofGen` library modules with zero `sorry`s; standalone verification suites in
-`Tests/` and `findings/` are run separately.
+entire repository with zero `sorry`s and standard axioms only.
 -/

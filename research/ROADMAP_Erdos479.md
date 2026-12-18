@@ -1,5 +1,13 @@
 # Roadmap — Erdős 479: next phases with decision gates
 
+> **SUPERSEDED (banner added 2026-12-18).** This roadmap is the historical plan
+> written at post-Phase 127 (`c77bc93`). Phases 128–271 were executed under it
+> with divergences in numbering and content (several planned walls were proved
+> unconditional, corrected, or refuted along the way — see the phase records).
+> For the current state use [`../erdos-479-research/STATUS.md`](../erdos-479-research/STATUS.md)
+> (latest: Phase 271, Erdős 479 still OPEN) and the per-phase records in this
+> directory. The text below is preserved unchanged as the planning record.
+
 **State at planning time (HEAD `c77bc93`, post-Phase 127 consolidation):**
 degree formula proved (all m,n); ideal counting ⇒ PIT proved;
 weakened master reduction proved: finite checks (`HrAll`,

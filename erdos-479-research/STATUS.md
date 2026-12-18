@@ -1,12 +1,106 @@
 # ProofGen — Erdős Problem 479 Status
 
-- **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` (`∀ k : ℤ, k ≠ 1 → (solutionSet k).Infinite`, where `solutionSet k = {n > 0 : n ∣ 2^n - k}`).
-- **Latest Phase**: **Phase 238** (wave 3: full `LogDerivBound177`, Vaughan Type-II L² from the sharp sieve, general-m wild conductor bound, ψ₁ Mellin identity); Phases 9-238 committed on branch `erdos-479-phase9`. Kummer loop ongoing.
-- **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (Phases 11–22: no G1–G4 milestone, no new fixed $k$ solved).
+- **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` — the `∀ᵉ`-binder infinitude statement over `solutionSet k`; by `solutionSet_eq_A` this is infinitude of `{n > 0 : n ∣ 2^n - k}` for `k ≠ 1` (see `Statement.lean`).
+- **Latest Phase**: **Phase 271** (`psiRate_general_proved271`: ψ-rate `O(X/(log X)^B)` unconditional for every `B`); Phases 9-271 committed on branch `erdos-479-phase9`. Erdős loop ongoing. *(Header refreshed 2026-12-18; previously stated Phase 266.)*
+- **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (no new fixed $k$ solved unconditionally).
+
+## Phases 183–271 (condensed index)
+
+Added 2026-12-18 (hygiene pass): per-phase detail for 183–271 lives in `research/phase<N>/` records and the root README module list; the dedicated `## Phase N` sections above cover up to Phase 238 for the waves programme. Titles below are taken from the phase commit subjects.
+
+- Phase 183 (`Phase183APDevSmall.lean`, `Phase183FamilyPort.lean`, `Phase183HrAllIff.lean` …): indexes: baseline after Phase 183/184 (9348 jobs, 21175 declarations) Record: `research/phase183/`.
+- Phase 184 (`Phase184IsolationRepair.lean`): roadmap: Wall-1 state update after Phase 184 Record: `research/phase184/`.
+- Phase 185 (`Phase185DigammaLog.lean`, `Phase185SharpAssembly.lean`): sharp assembly attempt + digamma (tier C + B) Record: `research/phase185/`.
+- Phase 186 (`Phase186GaussRep.lean`, `Phase186LocalUniform.lean`, `Phase186SeriesBound.lean`): digamma log bound proved (Stirling foundation) Record: `research/phase186/`.
+- Phase 187 (`Phase187SquarefreeCriterion.lean`): squarefree criterion (tier A) + corrected census Record: `research/phase187/`.
+- Phase 188 (`Phase188DigammaLogBound.lean`):  Record: `research/phase188/`.
+- Phase 189 (`Phase189CanonicalProduct.lean`, `Phase189ZeroSum.lean`): Hadamard foundations (zero-sum + canonical product) Record: `research/phase189/`.
+- Phase 190 (`Phase190EntireLog.lean`, `Phase190ProductLowerBound.lean`, `Phase190RiemannProduct.lean`): Hadamard chain (entire log, Riemann product, lower bound) Record: `research/phase190/`.
+- Phase 191 (`Phase191CircleSelection.lean`, `Phase191OrderPoly.lean`, `Phase191WeightedProduct.lean`): Hadamard chain (weighted product, circle selection, order) Record: `research/phase191/`.
+- Phase 192 (`Phase192OrderPolyLog.lean`, `Phase192XiFactor.lean`): Xi = exp(g) * weighted product + R log R order theorem Record: `research/phase192/`.
+- Phase 193 (`Phase193DistFactor.lean`, `Phase193OrderPolyLogSq.lean`, `Phase193TailBound.lean`): sharp tail bound + R log^2 R order theorem Record: `research/phase193/`.
+- Phase 194 (`Phase194XiAffine.lean`): Hadamard factorization of Xi (tier A) Record: `research/phase194/`.
+- Phase 195 (`Phase195ZetaLogDeriv.lean`): partial fractions for zeta'/zeta (tier A) Record: `research/phase195/`.
+- Phase 196 (`Phase196PrincipalPart.lean`): principal part with log^2, restricted (tier A) Record: `research/phase196/`.
+- Phase 197 (`Phase197LogSqZFR.lean`): (log)^2-width zero-free region (tier A unconditional) Record: `research/phase197/`.
+- Phase 198 (`Phase198VerticalIntegral.lean`): vertical integral components (tier C + named gap) Record: `research/phase198/`.
+- Phase 199 (`Phase199LocalCountAudit.lean`, `Phase199PsiRateAssembly.lean`): psi-rate assembly (tier B) + local-count audit (obstruction) Record: `research/phase199/`.
+- Phase 200 (`Phase200PsiRateWired.lean`, `Phase200SmallHeight.lean`): small-height ZFR + psi-rate wiring (tier A + B) Record: `research/phase200/`.
+- Phase 201 (`Phase201CompactStrip.lean`, `Phase201ZeroRepulsion.lean`): compact strip + zero repulsion attempts (tier C each) Record: `research/phase201/`.
+- Phase 202 (`Phase202FirstMoment.lean`, `Phase202IntervalProbe.lean`): first moment + interval probe (tier A + B) Record: `research/phase202/`.
+- Phase 203 (`Phase203EtaLower.lean`, `Phase203LocalCountSharp.lean`): eta lower reduction + sharpened local count (tier C + A) Record: `research/phase203/`.
+- Phase 204 (`Phase204EtaNumeric.lean`, `Phase204Interval.lean`): interval arithmetic foundation + real eta bounds (tier A) Record: `research/phase204/`.
+- Phase 205 (`Phase205LogTail.lean`, `Phase205Trig.lean`): trig intervals + log/tail bounds (tier A) Record: `research/phase205/`.
+- Phase 206 (`Phase206EtaBox.lean`, `Phase206LogGrid.lean`): log grid to 1024 + first certified eta box (tier A + B) Record: `research/phase206/`.
+- Phase 207 (`Phase207MiddlePrep.lean`, `Phase207Tiling.lean`): right-rectangle eta bound + middle box (tier A + A) Record: `research/phase207/`.
+- Phase 208 (`Phase208MiddleTiling.lean`, `Phase208PairTaylor.lean`): middle tiling + correlated pairs (tier A + A) Record: `research/phase208/`.
+- Phase 209 (`Phase209LowerMid.lean`, `Phase209WideT.lean`): lower-middle + wider-t eta bounds (tier A + B) Record: `research/phase209/`.
+- Phase 210 (`Phase210LargeKEnclosure.lean`, `Phase210ZoneBrackets.lean`): zone brackets in t in [1/2,2] + large-K boxes (tier B + B) Record: `research/phase210/`.
+- Phase 211 (`Phase211ComputableLog.lean`, `Phase211TDependentZones.lean`): t-dependent zones + computable log table (tier B+C / A) Record: `research/phase211/`.
+- Phase 212 (`Phase212LogTable128.lean`): computable log table to 128 (tier A) Record: `research/phase212/`.
+- Phase 213 (`Phase213KernelBoxes.lean`, `Phase213ZoneCancel.lean`): zone cancellation + K=64 kernel boxes (tier A + B) Record: `research/phase213/`.
+- Phase 214 (`Phase214LogTable256.lean`, `Phase214LogTableFine.lean`): fine log table 128 + coarse 256 (tier A + A) Record: `research/phase214/`.
+- Phase 215 (`Phase215KernelBoxesFine.lean`): fine-table kernel boxes (tier B, 3 positive) Record: `research/phase215/`.
+- Phase 216 (`Phase216BoxesA.lean`, `Phase216BoxesB.lean`): more kernel boxes (tier A + C) Record: `research/phase216/`.
+- Phase 217 (`Phase217BoxesHighT.lean`): finer high-t boxes (tier A) Record: `research/phase217/`.
+- Phase 218 (`Phase218BoxesC.lean`, `Phase218BoxesD.lean`): Phase 249 (wave 7): base-2 Kummer orbit 2D decomposition, sector/PPow instances; commit the imported Phase218 box modules Record: `research/phase218/`.
+- Phase 219 (`Phase219APDevSmall.lean`, `Phase219AbcReplace.lean`, `Phase219LogPrincipal.lean` …): BREAKTHROUGH - unconditional sharp-width zero-free region Record: `research/phase219/`.
+- Phase 220 (`Phase220Canonical.lean`, `Phase220Cubic.lean`, `Phase220Quadratic.lean` …): Kummer round 2 (canonical signed remainder, tier A + B) Record: `research/phase220/`.
+- Phase 221 (`Phase221DedekindRate.lean`, `Phase221DyadicCS.lean`, `Phase221GroupedSum.lean` …): Kummer round 3 (named-input reduction, tier A + B) Record: `research/phase221/`.
+- Phase 222 (`Phase222BDH.lean`, `Phase222ChiSq.lean`, `Phase222Dedekind.lean` …): Kummer round 4 (named-input attacks, tier A + B) Record: `research/phase222/`.
+- Phase 223 (`Phase223Orthogonality.lean`, `Phase223Reciprocity.lean`, `Phase223SingleD.lean` …): Kummer round 5 (direct named-input attacks, tier A + B) Record: `research/phase223/`.
+- Phase 224 (`Phase224CubicReciprocity.lean`, `Phase224HeckeUniform.lean`, `Phase224Shortcut2.lean` …): Kummer round 6 (reciprocity, Hecke uniformity, single-d, truth gate) Record: `research/phase224/`.
+- Phase 225 (`Phase225ChiSqRepair.lean`, `Phase225EqualPair.lean`, `Phase225SignedAssembly.lean` …): Kummer round 7 (repaired chi^2, exact l=3, Type-II boxes, signed master) Record: `research/phase225/`.
+- Phase 226 (`Phase226FourPart.lean`, `Phase226HeckeRate.lean`, `Phase226KChiSq.lean` …): Kummer round 8 (chi^2 reductions, Hecke audit, Eisenstein domain) Record: `research/phase226/`.
+- Phase 227 (`Phase227APDensity.lean`, `Phase227CubicPsiRate.lean`, `Phase227CubicReciprocity.lean` …): Kummer round 9 (reciprocity progress, exact reductions) Record: `research/phase227/`.
+- Phase 228 (`Phase228Discover1.lean`, `Phase228Discover2.lean`, `Phase228Discover3.lean` …): Kummer round 10 discovery hunt (weaker targets proved sufficient) Record: `research/phase228/`.
+- Phase 229 (`Phase229DSq.lean`, `Phase229Geo.lean`, `Phase229OddK.lean` …): Kummer round 11 (weak targets, odd-k base-2, PPow census) Record: `research/phase229/`.
+- Phase 230 (`Phase230Consolidate.lean`, `Phase230GeoConst.lean`, `Phase230PsiKPerron.lean` …): Kummer round 12 (consolidation, weak a=4, geo threshold, Dedekind Perron, relative PIT) Record: `research/phase230/`.
+- Phase 231 (`Phase231CanonicalChain.lean`, `Phase231EtaHalf.lean`, `Phase231Harvest.lean` …): Kummer round 13 (canonical chain, harvest, L(chi3) Hadamard, finer log table, eta on the line) Record: `research/phase231/`.
+- Phase 232 (`Phase232BoxesFine.lean`, `Phase232PartialReHalf.lean`, `Phase232StitchZetaOmega.lean` …): Phase 232 (cont): PartialReHalf proved, eta >= 1/10 on the critical line Record: `research/phase232/`.
+- Phase 233 (`Phase233XiChiEntireLog.lean`, `Phase233bXiChiUncond.lean`): Xi-chi entire-log factorization, unconditional Record: `research/phase233/`.
+- Phase 234 (`Phase234LChi3ZFR.lean`, `Phase234PsiRate.lean`, `Phase234XiChiAffine.lean`): Xi-chi affine factorization proved; L(chi3) and zeta_Q(omega) 1/log ZFR stitched Record: `research/phase234/`.
+- Phase 235 (`Phase235HadamardRest.lean`, `Phase235HorizontalEdge.lean`, `Phase235LogDeriv177.lean` …): Phase 235 (cont): integrate HorizontalEdge, VerticalL1, LogDeriv177 Record: `research/phase235/`.
+- Phase 236 (`Phase236LogDerivDist.lean`, `Phase236VerticalL1Assembly.lean`): Phase 236-237 (wave 2): corrected vertical L1, LogDerivBound177 largeIm, chi vertical L1, ZKRect at Q(omega) unconditional, orbit-within package, k=4 refutations Record: `research/phase236/`.
+- Phase 237 (`Phase237AboveBand.lean`, `Phase237BVLevelSum.lean`, `Phase237ChiVerticalL1.lean` …): Phase 237-239 (wave 4b): above-band L1, psi1 general-c Mellin identity, psiRate173 from RectangleShift238 alone Record: `research/phase237/`.
+- Phase 238 (`Phase238CompactStrip.lean`, `Phase238PsiOneRate.lean`, `Phase238VaughanTaoForm.lean` …): Phase 237-239 (wave 4b): above-band L1, psi1 general-c Mellin identity, psiRate173 from RectangleShift238 alone Record: `research/phase238/`.
+- Phase 239 (`Phase239APDevSmallDirect.lean`, `Phase239BVTypeI.lean`, `Phase239K2MN.lean` …): Phase 237-239 (wave 4b): above-band L1, psi1 general-c Mellin identity, psiRate173 from RectangleShift238 alone Record: `research/phase239/`.
+- Phase 240 (`Phase240K2MNArith.lean`, `Phase240K2MNDegree.lean`, `Phase240K2MNDensity.lean` …): Phase 239-247 (wave 4): APDevSmall direct assembly, odd-k tower complete (K2MN split/degree/arith/density/terminal), Dsum bound, eta full frontier, L(chi3) rate inputs Record: `research/phase240/`.
+- Phase 241: numbering skip (documented, `research/phase241/PHASE241_NOTE.md`).
+- Phase 242: numbering skip (documented, `research/phase242/PHASE242_NOTE.md`).
+- Phase 243: numbering skip (documented, `research/phase243/PHASE243_NOTE.md`).
+- Phase 244 (`Phase244SigmaCore.lean`): Phase 239-247 (wave 4): APDevSmall direct assembly, odd-k tower complete (K2MN split/degree/arith/density/terminal), Dsum bound, eta full frontier, L(chi3) rate inputs Record: `research/phase244/`.
+- Phase 245: numbering skip (documented, `research/phase245/PHASE245_NOTE.md`).
+- Phase 246 (`Phase246DsumPoly.lean`): Phase 239-247 (wave 4): APDevSmall direct assembly, odd-k tower complete (K2MN split/degree/arith/density/terminal), Dsum bound, eta full frontier, L(chi3) rate inputs Record: `research/phase246/`.
+- Phase 247 (`Phase247EtaAssembly.lean`): Phase 239-247 (wave 4): APDevSmall direct assembly, odd-k tower complete (K2MN split/degree/arith/density/terminal), Dsum bound, eta full frontier, L(chi3) rate inputs Record: `research/phase247/`.
+- Phase 248: numbering skip (documented, `research/phase248/PHASE248_NOTE.md`).
+- Phase 249 (`Phase249Base2Instances.lean`, `Phase249EquivalentRefute.lean`, `Phase249KummerTwo.lean` …): psiRate173 UNCONDITIONAL - zero-free rectangle shift identity proved Record: `research/phase249/`.
+- Phase 250 (`Phase250Base2ExcBound.lean`, `Phase250Kummer2DR3.lean`, `Phase250Orbit1D.lean` …): exact 2-D Kummer expansion (R3), Type II collapse to psi mean square + BV from AP second moment / max majority Record: `research/phase250/`.
+- Phase 251 (`Phase251ChiStripLower.lean`, `Phase251GeoConstMargin.lean`, `Phase251M4Edge.lean` …): within-part twist minimum + exact excess form; k=4 signed reduction to one threshold (Bang half and main divergence unconditional) Record: `research/phase251/`.
+- Phase 252 (`Phase252M4Factor.lean`, `Phase252OrbitSquareCube.lean`, `Phase252SignedThreshold.lean`): OrbitK refuted at ALL squares and cubes; M4 factor L1 assembly; signed k=4 finite check exact to p<=73 + size-bound no-go Record: `research/phase252/`.
+- Phase 253 (`Phase253APRecip.lean`, `Phase253OrbitDensityZero.lean`): MainDivergesTwo (2^i) for ALL odd i (AP reciprocal divergence + CRT supply); Mk-degree refutations and exact l=3 within excess Record: `research/phase253/`.
+- Phase 254 (`Phase254MainDivergesNeg.lean`, `Phase254MkInstances.lean`): [Mk 3 k] = 12 exact classification (iff sqfInt not in {1,-3} and not a cube) + k=6,10 instances; MainDivergesTwo ((-2)^i) for all i Record: `research/phase254/`.
+- Phase 255 (`Phase255FullKummerTwo.lean`, `Phase255MainDivergesEven.lean`, `Phase255SignedLinearL2.lean` …): MainDivergesTwo (+-2^i) for ALL i via the p=3 mod 8 engine; MainDivergesFour (4^j); weighted primitive mass sharpens BV by sqrt 2 Record: `research/phase255/`.
+- Phase 256 (`Phase256ChoiceFreeMin.lean`, `Phase256MersenneThinning.lean`): choice-free twist-pair minimum equivalent to the CF orbit pair; Mersenne residual mod-8/16/32 thinning with exact NO-GO and cyclotomic failure shape Record: `research/phase256/`.
+- Phase 257 (`Phase257BadSetBudget.lean`, `Phase257MainDivergesFourPos.lean`, `Phase257Orbit3DOF.lean`): MainDivergesFour (2^i) for all i; signed bad-set-only budget with exact slack forms; exact 3-DOF orbit identity Record: `research/phase257/`.
+- Phase 258 (`Phase258Base2FirstMoment.lean`, `Phase258MainDivergesFourNeg.lean`): MainDivergesFour (-2^i) for odd i and for 4 | i Record: `research/phase258/`.
+- Phase 259 (`Phase259AnovaTwoWay.lean`, `Phase259MainDivergesFourQuartic.lean`, `Phase259OrbitLittleO.lean` …): Type-I removal unconditional (TypeIILevelSum <=> BVLevelSum); orbit epsilon-form at exponent 3 implies Geo228; signed slack-floor package Record: `research/phase259/`.
+- Phase 260 (`Phase260Base2Covariance.lean`, `Phase260KummerDictionary.lean`, `Phase260TypeIISieve.lean`): base-2 covariance identity, Kummer/mu_l dictionary + sign-layer audit, sharpened Type-II sieve Record: `research/phase260/`.
+- Phase 261 (`Phase261APLevelDev.lean`, `Phase261OrbitTwoWeighted.lean`, `Phase261SignedCharIdentity.lean`): signed character identity (exact wall form), orbit 3-DOF aggregate decomposition at k=3, AP-level deviation reduced exactly to the SW-range residual Record: `research/phase261/`.
+- Phase 262 (`Phase262AxisLow.lean`, `Phase262InteractionBridge.lean`, `Phase262QuarticOne.lean`): interaction second-moment bridge (OrbitTwoLogFiveWeighted => InteractionRemainderTwo), axis AP-centre equivalence, quartic even-M NO-GO + a=-1 admissibility Record: `research/phase262/`.
+- Phase 263 (`Phase263K2MNFour16.lean`, `Phase263KummerCharRep.lean`): KummerCharRep is NOT spec-derivable (partial exact cases proved); repaired base-2/169 axis dictionary with bounded delta correction Record: `research/phase263/`.
+- Phase 264 (`Phase264AxisRight.lean`, `Phase264Base2Capstone.lean`, `Phase264QuarticDensity.lean`): base-2 capstone chain packaged, canonical axis identity, quartic density at M=1 and M=3 (QuarticAPAt 3, MainDivergesFour -4/-64) Record: `research/phase264/`.
+- Phase 265 (`Phase265PiPsiSharp.lean`, `Phase265QuarticFive.lean`, `Phase265WithinMax.lean`): within twist maximum IsGreatest + collision identity + max NO-GO; quartic M=5 (MainDivergesFour -1024); corrected sharp Li-main-term conversion Record: `research/phase265/`.
+- Phase 266 (`Phase266QuarticCore.lean`): MainDivergesFour (-2^i) for ALL i >= 1 (quartic core inclusion-exclusion, theta-density prod(1-1/(l-1))/16) Record: `research/phase266/`.
+- Phase 267 (`Phase267RightCanon.lean`, `Phase267SignedTail.lean`, `Phase267UniformSplit.lean`): Phase 267-268: three-species split reduction, canonical orbit discrepancy, signed dyadic density chain, Mersenne restriction to m = 4 mod 8 Record: `research/phase267/`.
+- Phase 268 (`Phase268MersenneRestrict.lean`): Phase 267-268: three-species split reduction, canonical orbit discrepancy, signed dyadic density chain, Mersenne restriction to m = 4 mod 8 Record: `research/phase268/`.
+- Phase 269 (`Phase269MersenneTwoBang.lean`): imports back on the new layout; Mersenne two-Bang AP structure and mod-16 order dichotomy Record: `research/phase269/`.
+- Phase 270 (`Phase270APSecMoment.lean`): Phase 270-271: exact AP Parseval split; psi-rate O(X/log^B X) UNCONDITIONAL for every B Record: `research/phase270/`.
+- Phase 271 (`Phase271PsiRateGeneral.lean`): Phase 270-271: exact AP Parseval split; psi-rate O(X/log^B X) UNCONDITIONAL for every B Record: `research/phase271/`.
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`19,112` jobs**, zero errors, zero `sorry` warnings.
-- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`25,739` audited declarations**, foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms.
+- `lake build`: **Exit `0`**, **`19,282` jobs** (single-threaded), zero errors, zero `sorry` warnings. *(Refreshed 2026-12-18 hygiene pass; previously 19,264 at Phase 266.)*
+- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`27,722` audited declarations** (incl. Conjecture 84/199 headline theorems), foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms. Env-wide check `Tests/AxiomAudit.lean` separately audits 28,588 `ProofGen` theorems.
 
 ## Phase 238 Key Formalized Advances (wave 3, from the literature accelerators)
 1. **`LogDerivBound177` FULLY PROVED** (`exists_logDerivBound177_smallC238`): `|Im| ≥ 3` by the BC-only Song–Yao route (Phase 236) and `2 ≤ |Im| ≤ 3` by a compactness patch on the zero-free region; the `B` constant is non-explicit (documented).
@@ -912,3 +1006,4 @@
 - [PHASE10_NOVELTY_AUDIT.md](../research/phase10/PHASE10_NOVELTY_AUDIT.md)
 - [PHASE10_REFEREE_REVIEWS.md](../research/phase10/PHASE10_REFEREE_REVIEWS.md)
 - [PHASE10_UNRESOLVED_OBLIGATIONS.md](../research/phase10/PHASE10_UNRESOLVED_OBLIGATIONS.md)
+- *(This Key Reports list is the Phase-10-era index and is retained for provenance. The complete, current index for all phases 1–271 is [`../reports/README.md`](../reports/README.md); per-phase records are under `../research/phase<N>/`.)*

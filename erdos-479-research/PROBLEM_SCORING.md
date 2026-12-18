@@ -1,5 +1,14 @@
 # Open Problem Discovery & Scoring
 
+> **Update 2026-12-18 (repository hygiene pass): Rank 1, WOWII Conjecture 84, is
+> RESOLVED — proved unconditionally in this repository** as
+> `ProofGen.Conjecture84.conjecture84 : Conjecture84Statement`
+> ([Conjecture84Main.lean](../ProofGen/Conjecture84/Conjecture84Main.lean)),
+> depending only on `[propext, Classical.choice, Quot.sound]`. The scoring below
+> is the historical record from problem-selection time (when all 10 were open);
+> Conjecture 199 (Rank 2) remains partially open (κ ≥ 2 / tree ≥ 4 regimes).
+> Erdős 479, tracked separately in this directory, remains OPEN.
+
 All 10 problems below were sourced from live open-problem catalogs ([google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures) and [erdosproblems.com](https://www.erdosproblems.com)) and verified to have `@[category research open]` status.
 
 ## Scoring Rubric (1–10 per criterion, max 40)
@@ -12,7 +21,7 @@ All 10 problems below were sourced from live open-problem catalogs ([google-deep
 
 | Rank | Problem | Domain | Formal. | Comp. | Proof | Honest Chance | Total (/40) |
 |---:|---|---|---:|---:|---:|---:|---:|
-| 1 | **WOWII Conjecture 84** (`tree(G) ≥ 2·rad(G)/δ(G)`) | Graph Theory | 9 | 9 | 8 | 9 | **35** |
+| 1 | **WOWII Conjecture 84** (`tree(G) ≥ 2·rad(G)/δ(G)`) — **RESOLVED: proved unconditionally in this repo (2026)** | Graph Theory | 9 | 9 | 8 | 9 | **35** |
 | 2 | **WOWII Conjecture 199** (`tree(G) - 2 ≤ κ(G) ⇒ Hamiltonian path`) | Graph Theory | 9 | 8 | 6 | 7 | **30** |
 | 3 | **WOWII Conjecture 133** (`path(G) ≥ rad(G) + l(G)^cC4(G)`) | Graph Theory | 8 | 8 | 6 | 7 | **29** |
 | 4 | **WOWII Conjecture 189** (`max distEven(v) ≤ 1 + σ(G) ⇒ Hamiltonian path`) | Graph Theory | 8 | 8 | 5 | 6 | **27** |
@@ -23,7 +32,7 @@ All 10 problems below were sourced from live open-problem catalogs ([google-deep
 | 9 | **Erdős Problem #61** (Erdős–Hajnal Conjecture) | Extremal Graph Theory | 7 | 2 | 1 | 1 | **11** |
 | 10 | **Erdős Problem #165** (Asymptotic formula for $R(3, k)$) | Ramsey Theory | 6 | 2 | 1 | 1 | **10** |
 
-## Selected Problem: WOWII Conjecture 84
+## Selected Problem: WOWII Conjecture 84 (now resolved — see banner above)
 
 **Statement** ([WrittenOnTheWallII/GraphConjecture84.lean](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture84.lean)):
 > For every finite simple connected graph $G$ with minimum degree $\delta(G) > 0$,

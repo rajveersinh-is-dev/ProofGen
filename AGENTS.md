@@ -26,6 +26,16 @@ This project is dedicated to **proving and verifying theorems**. Correctness and
 - **Maintainable tactics**: Prefer structured `calc`, `have`, `obtain`, `rcases`, and `simp only [...]` over fragile non-terminal `simp` or opaque one-line tactic chains. Use `decide` rather than `native_decide` when kernel verification is required.
 - **Documentation**: Document the mathematical meaning of key definitions, invariants, and non-obvious proof strategies. Preserve existing comments and docstrings unrelated to your edits.
 
+## Classification conventions (added 2026-12-14)
+
+Every discovery and every problem in ProofGen reports is labelled:
+
+- **Discovery class 1-5:** class 1 = honestly worthy of its own paper;
+  class 5 = minor consequence/glue. Intermediate classes between.
+- **Problem difficulty 1-5:** 1 = easiest, 5 = most difficult.
+
+Use the labels in phase reports, subagent briefs, and summaries.
+
 ## Toolchain Rules (added 2026-12-13)
 
 - **Rust-First CLI:** Always use `rg` instead of `grep`, `fd` instead of `find`, `sd` instead of `sed`, `eza --tree --level=2` for repo layouts, `bat --style=plain` for reading files, and `jaq`/`xan` for JSON/CSV logs.
