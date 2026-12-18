@@ -27960,6 +27960,12 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.Erdos479.sum_principal_sq_div_totient_le
 #print axioms ProofGen.Erdos479.sum_principal_sq_div_totient_le_unconditional
 
+-- Phase 291 (wave G: exception conjuncts of PerLevelKummerDevFour on the BV range).
+#print axioms ProofGen.Erdos479.one_le_scale291
+#print axioms ProofGen.Erdos479.card_splitPrimesLe_inter_E4'_le
+#print axioms ProofGen.Erdos479.card_splitPrimesLe_inter_Ek'_le
+#print axioms ProofGen.Erdos479.perLevelKummer_half_bounded
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].
