@@ -504,3 +504,4 @@ Scout/skip slots: Phases 87, 91, and 94 are scout-only (no independent record); 
 - **Phase 310** ([`PHASE310_FINAL_REPORT.md`](../research/phase310/PHASE310_FINAL_REPORT.md)) — real paired Kummer form (factor 4)
 - **Phase 311** ([`PHASE311_FINAL_REPORT.md`](../research/phase311/PHASE311_FINAL_REPORT.md)) — more `SectorSplitHypFour` instances; `k = 72` cutoff closed
 - **Phase 312** ([`PHASE312_FINAL_REPORT.md`](../research/phase312/PHASE312_FINAL_REPORT.md)) — `SectorSplitHypFour` at `k = 33..41`
+- **Phase 313** ([`PHASE313_FINAL_REPORT.md`](../research/phase313/PHASE313_FINAL_REPORT.md)) — `SectorSplitHypFour` at `k = 43..65`

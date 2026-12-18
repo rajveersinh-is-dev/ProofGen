@@ -524,6 +524,7 @@ public import ProofGen.Erdos479.Phase309DeltaMoreK
 public import ProofGen.Erdos479.Phase310KummerPaired
 public import ProofGen.Erdos479.Phase311DeltaOddBatch
 public import ProofGen.Erdos479.Phase312DeltaOddBatchThree
+public import ProofGen.Erdos479.Phase313DeltaOddBatchFour
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
