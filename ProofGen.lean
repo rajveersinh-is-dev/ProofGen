@@ -557,6 +557,7 @@ import ProofGen.Erdos479.Phase312DeltaOddBatchThree
 import ProofGen.Erdos479.Phase313DeltaOddBatchFour
 import ProofGen.Erdos479.Phase314PsiMeanTypeII
 import ProofGen.Erdos479.Phase315TypeIINoGo
+import ProofGen.Erdos479.Phase316TypeIIHyperbola
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 

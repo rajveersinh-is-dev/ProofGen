@@ -28078,6 +28078,11 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.Erdos479.boxRoute_shortfall238_two
 #print axioms ProofGen.Erdos479.boxRoute_shortfall238_two_bv
 
+-- Phase 316 (wave K: hyperbola split and the two-piece Type-II reduction).
+#print axioms ProofGen.Erdos479.psiChiOf_mul_zetaR_eq_hyperbola224
+#print axioms ProofGen.Erdos479.vaughanTypeII_eq_hyperbola224
+#print axioms ProofGen.Erdos479.typeIIPieceL2Hyp238_of_hyperbolaHalf
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].

@@ -527,6 +527,7 @@ public import ProofGen.Erdos479.Phase312DeltaOddBatchThree
 public import ProofGen.Erdos479.Phase313DeltaOddBatchFour
 public import ProofGen.Erdos479.Phase314PsiMeanTypeII
 public import ProofGen.Erdos479.Phase315TypeIINoGo
+public import ProofGen.Erdos479.Phase316TypeIIHyperbola
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

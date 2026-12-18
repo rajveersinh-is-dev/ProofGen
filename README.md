@@ -400,6 +400,7 @@ ProofGen/
 - Phase 313 ([Phase313DeltaOddBatchFour.lean](./ProofGen/Erdos479/Phase313DeltaOddBatchFour.lean)): `SectorSplitHypFour` at `k = 43, 45, 47, 51, 53, 55, 57, 59, 61, 63, 65` [record](./research/phase313/PHASE313_FINAL_REPORT.md)
 - Phase 314 ([Phase314PsiMeanTypeII.lean](./ProofGen/Erdos479/Phase314PsiMeanTypeII.lean)): `PsiMeanSqHyp166` reduces to the Type-II Vaughan piece alone (`psiMeanSq166_two_of_typeII`) [record](./research/phase314/PHASE314_FINAL_REPORT.md)
 - Phase 315 ([Phase315TypeIINoGo.lean](./ProofGen/Erdos479/Phase315TypeIINoGo.lean)): machine-checked no-go certificate for the large-sieve route to Type-II (`Q·log⁶X ≤ K/8`) [record](./research/phase315/PHASE315_FINAL_REPORT.md)
+- Phase 316 ([Phase316TypeIIHyperbola.lean](./ProofGen/Erdos479/Phase316TypeIIHyperbola.lean)): hyperbola split of the Type-II piece and the two-halves ⇒ `4H` reduction [record](./research/phase316/PHASE316_FINAL_REPORT.md)
 
 - Independent Programme E ([ProgrammeE.lean](./ProofGen/Erdos479/ProgrammeE.lean)): Teichmüller stabilization in `ZMod (p^E)`, fixed-prime power finiteness except `(p, k) = (3, -1)` (`finite_prime_pow_mem_A_of_not_novak`), and prime cyclotomic/Mersenne norm finiteness except `k = 2` (`finite_mersenne_prime_mem_A_of_ne_two`, `mersenne_prime_mem_A_two`).
 - [Main.lean](./ProofGen/Erdos479/Main.lean): Top-level unified entrypoints.
