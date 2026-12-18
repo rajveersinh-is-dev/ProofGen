@@ -1,7 +1,7 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` — the `∀ᵉ`-binder infinitude statement over `solutionSet k`; by `solutionSet_eq_A` this is infinitude of `{n > 0 : n ∣ 2^n - k}` for `k ≠ 1` (see `Statement.lean`).
-- **Latest Phase**: **Phase 297** (`Phase297SplitDensityUncond.lean`: split-prime density unconditional for Galois `K`), wave I. Wave H was Phases 292–296; wave G Phases 289–291; wave F Phases 286–288. Waves A–E (Phases 273–285) are `3bf7c8e`/`51e6016`/`fbc030e`/`d812da0`/`0980d4a`; 286 `f295bf2`; 287–288 `70c73fd`; 289 `7e5a293`; 290 `702ae60`; 291 `ba8278e`; 292–293 `e58d1bd`; 294 `c82faaf`; 295 `31167a7`; 296 `5817f15`. Erdős loop ongoing. *(Header refreshed 2026-12-18.)*
+- **Latest Phase**: **Phase 298** (`Phase298SectorSplitGeneral.lean`: `SectorSplitHypFour k` for all k with `HrAll`+`DeltaBasePosFour`), wave I. Wave H was Phases 292–296; wave G Phases 289–291; wave F Phases 286–288. Waves A–E (Phases 273–285) are `3bf7c8e`/`51e6016`/`fbc030e`/`d812da0`/`0980d4a`; 286 `f295bf2`; 287–288 `70c73fd`; 289 `7e5a293`; 290 `702ae60`; 291 `ba8278e`; 292–293 `e58d1bd`; 294 `c82faaf`; 295 `31167a7`; 296 `5817f15`; 297 `8d37229`. Erdős loop ongoing. *(Header refreshed 2026-12-18.)*
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (no new fixed $k$ solved unconditionally).
 
 ## Phases 183–271 (condensed index)
@@ -122,10 +122,12 @@ Added 2026-12-18 (hygiene pass): per-phase detail for 183–271 lives in `resear
 - Phase 295 (`Phase295BoundedLevelSplit.lean`): on any fixed bounded level range `ℓ ≤ L`, both split counts are `≤ C·X/(ℓ² log X) + 1` (`uniformSplitPlusOne_bounded_level`); this is the only provable special case of the uniform split wall, which over `ℓ ≤ √X·log X` remains OPEN. Record: `research/phase295/`.
 - Phase 296 (`Phase296SectorSplitUncond.lean`): `sectorSplitHypFour_six_uncond : SectorSplitHypFour 6` and `sectorSplitHypFour_ten_uncond : SectorSplitHypFour 10`, obtained by discharging the `∀`-PIT hypothesis of the Phase 76 capstones with `primeIdealTheoremHyp_all220`. Record: `research/phase296/`.
 - Phase 297 (`Phase297SplitDensityUncond.lean`): `tendsto_split_density_uncond`, split-prime density `#split(K,X)/π(X) → 1/[K:ℚ]` unconditional for Galois `K` by discharging PIT in `Phase45Isolation.lean:836`. Record: `research/phase297/`.
+- Phase 298 (`Phase298SectorSplitGeneral.lean`): `sectorSplitHypFour_of_hrAll_deltaBasePosFour_uncond`, `SectorSplitHypFour k` for every `k` with `HrAll k` and `DeltaBasePosFour k` (generalizing Phase 296 from k = 6, 10). Record: `research/phase298/`.
+- Scout NO-GOs (wave I, no artifact): `AvgOmega267`/`BadSetPointwise257` wall (class-number/ζ_K results do not connect; c = 1 is a wall, c < 1 only a possible Parseval reduction); split Brun–Titchmarsh extension (in-tree modulus only 2ℓ, no `φ(m) ≳ ℓ²` bridge; even `SelbergAPUpper227` is a factor ≈ ℓ too weak); elementary reading of `SignedEquidHypFour` refuted (exact balance fails at k = 4, p = 7, χ² = 1/4); `APSecMomentHyp` normalization matches `V(X,Q)` at `Q = √X/log³X`, so the full variance is in-range BDH and the primitive mass `PsiMeanSqHyp166` is the BV-strength wall.
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`19,330` jobs** (single-threaded), zero errors, zero `sorry` warnings. *(Refreshed 2026-12-18 after Phase 297.)*
-- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`27,772` audited declarations** (incl. Conjecture 84/199 headline theorems), foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms. Env-wide check `Tests/AxiomAudit.lean` separately audits 28,588 `ProofGen` theorems.
+- `lake build`: **Exit `0`**, **`19,332` jobs** (single-threaded), zero errors, zero `sorry` warnings. *(Refreshed 2026-12-18 after Phase 298.)*
+- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`27,773` audited declarations** (incl. Conjecture 84/199 headline theorems), foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms. Env-wide check `Tests/AxiomAudit.lean` separately audits 28,588 `ProofGen` theorems.
 
 ## Phase 238 Key Formalized Advances (wave 3, from the literature accelerators)
 1. **`LogDerivBound177` FULLY PROVED** (`exists_logDerivBound177_smallC238`): `|Im| ≥ 3` by the BC-only Song–Yao route (Phase 236) and `2 ≤ |Im| ≤ 3` by a compactness patch on the zero-free region; the `B` constant is non-explicit (documented).

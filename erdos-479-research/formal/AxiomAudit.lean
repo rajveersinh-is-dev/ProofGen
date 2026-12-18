@@ -27990,6 +27990,9 @@ import ProofGen.Conjecture199.Conjecture199
 -- Phase 297 (wave I: split density made unconditional via PIT for Galois K).
 #print axioms ProofGen.Erdos479.tendsto_split_density_uncond
 
+-- Phase 298 (wave I: sector split for all k with HrAll + DeltaBasePosFour).
+#print axioms ProofGen.Erdos479.sectorSplitHypFour_of_hrAll_deltaBasePosFour_uncond
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].

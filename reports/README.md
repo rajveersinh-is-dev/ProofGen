@@ -489,3 +489,4 @@ Scout/skip slots: Phases 87, 91, and 94 are scout-only (no independent record); 
 - **Phase 295** ([`PHASE295_FINAL_REPORT.md`](../research/phase295/PHASE295_FINAL_REPORT.md)) — bounded-level range of the uniform split bound
 - **Phase 296** ([`PHASE296_FINAL_REPORT.md`](../research/phase296/PHASE296_FINAL_REPORT.md)) — sector-split facts at `k = 6, 10` made unconditional
 - **Phase 297** ([`PHASE297_FINAL_REPORT.md`](../research/phase297/PHASE297_FINAL_REPORT.md)) — split-prime density unconditional for Galois `K`
+- **Phase 298** ([`PHASE298_FINAL_REPORT.md`](../research/phase298/PHASE298_FINAL_REPORT.md)) — sector split for all `k` with `HrAll`+`DeltaBasePosFour`
