@@ -28034,6 +28034,13 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.Erdos479.splitPrimesLe_Mk_four_eq_M4
 #print axioms ProofGen.Erdos479.mem_splitPrimesLe_Mk_iff_ratio_of_mem_M4
 
+-- Phase 308 (wave J: exact bad-set census at 73).
+#print axioms ProofGen.Erdos479.badSetFour257_seventyThree
+
+-- Phase 307 (wave J: signed-wall obstruction lemmas).
+#print axioms ProofGen.Erdos479.totient_ordFour_le_half
+#print axioms ProofGen.Erdos479.charSecondMomentTermFour_four_seven_ne_zero
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].

@@ -518,6 +518,8 @@ public import ProofGen.Erdos479.Phase303KMNConverse
 public import ProofGen.Erdos479.Phase304MkM4Split
 public import ProofGen.Erdos479.Phase305PairAnchor
 public import ProofGen.Erdos479.Phase306ExpFamAudit
+public import ProofGen.Erdos479.Phase307SignedObstructions
+public import ProofGen.Erdos479.Phase308BadSetCensus
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
