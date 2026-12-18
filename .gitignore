@@ -1,6 +1,7 @@
 /.lake
 *.tmp
 *.bak
+lean_out.txt
 findings/_*.out
 findings/_*.txt
 __pycache__/

@@ -44,13 +44,14 @@
  * complete graphs), each with leaves / tails / corona attachments.
  *
  * Deterministic (seeded mulberry32). BigInt bitmasks (n up to 64, used to 34).
- * Writes findings/nemotron_r5_deep_hunt.md. No external dependencies.
+ * Writes findings/conjecture84/nemotron_r5_deep_hunt.md. No external dependencies.
  *
  * HONESTY: finding no counterexample is NOT a proof. tree(G) is NP-hard;
  * computed exactly only for sampled graphs within budgets.
  */
 
 const fs = require('fs');
+const path = require('path');
 
 // ================= bit helpers (BigInt bitmasks, safe to n=64) =================
 const POP8 = new Uint8Array(256);
@@ -960,7 +961,7 @@ function runQuickSelfTest() {
 function main() {
   const args = process.argv.slice(2);
   let BUDGET_MS = 180000;
-  let OUT_PATH = 'findings/nemotron_r5_deep_hunt.md';
+  let OUT_PATH = path.join(__dirname, 'nemotron_r5_deep_hunt.md');
   let SEED = 1234567;
   for (const a of args) {
     if (a.startsWith('--budget-ms=')) BUDGET_MS = parseInt(a.slice('--budget-ms='.length), 10) || BUDGET_MS;
@@ -1041,9 +1042,9 @@ function buildReport(ctx) {
   lines.push('# WOWII Conjecture 84 — deep open-core counterexample hunt (hunt_r5_deep)');
   lines.push('');
   lines.push('- Run finished (UTC): ' + new Date().toISOString());
-  lines.push('- Script: `findings/hunt_r5_deep.js`');
-  lines.push('- Output: `findings/nemotron_r5_deep_hunt.md`');
-  lines.push('- Command: `node findings/hunt_r5_deep.js --budget-ms=' + BUDGET_MS + ' --seed=' + SEED + '`');
+  lines.push('- Script: `findings/conjecture84/hunt_r5_deep.js`');
+  lines.push('- Output: `findings/conjecture84/nemotron_r5_deep_hunt.md`');
+  lines.push('- Command: `node findings/conjecture84/hunt_r5_deep.js --budget-ms=' + BUDGET_MS + ' --seed=' + SEED + '`');
   lines.push('- Node: ' + process.version + '; seed=' + SEED + '; budget-ms=' + BUDGET_MS + '; actual runtime-ms=' + runtimeMs);
   lines.push('');
   lines.push('## Target');

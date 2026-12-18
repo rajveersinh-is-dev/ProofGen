@@ -10,21 +10,32 @@ $$\forall k \in \mathbb{Z},\quad k \neq 1 \implies A(k) \text{ is infinite.}$$
 
 Reference formalization: `https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/479.lean`
 
+## Current State (2026-12-18)
+
+Erdős 479 remains **OPEN**. The Lean programme is at Phase 271
+(`ProofGen/Erdos479/Phase271PsiRateGeneral.lean`); all infinitude results for
+general `k` are conditional on named open hypotheses. Live status:
+[`STATUS.md`](./STATUS.md). Per-phase records: [`../research/`](../research/README.md)
+(phases 1–271). Master report index: [`../reports/README.md`](../reports/README.md).
+Note: this repository is multi-problem — WOWII Conjecture 84 is proved
+unconditionally and Conjecture 199 partially; see the root
+[`README.md`](../README.md) problem index. This directory is the Erdős 479
+programme home only.
+
 ## Workspace Structure
 
-- `STATUS.md`: Live status dashboard updated every research cycle.
-- `research/literature_review.md`: Verified primary-source literature & novelty audit.
-- `research/claim_ledger.md`: Formal status ledger for every mathematical claim.
-- `research/mathematical_strategy.md`: Active proof architecture and bottlenecks.
-- `research/research_log.md`: Chronological cycle log.
-- `research/open_questions.md`: Active open subproblems and obstructions.
-- `research/approaches/`: Phase 1 track derivations (`prime_adjoining.md`, `recursive_constructions.md`, `local_arithmetic.md`, `alternative_approaches.md`).
-- `research/phase2/`: Phase 2 deep-research reports (`bounded_prime_support.md`, `two_prime_support.md`, `multi_prime_growth.md`, `generalized_recurrences.md`, `independent_constructions.md`, `research_hypotheses.md`, `failed_approaches.md`).
-- `research/proofs/`: Rigorous informal proofs (`informal_proofs.md`, `dependency_graph.md`).
-- `research/computations/`: Deterministic Python scripts (`scripts/`, `phase2_scripts/`), outputs (`results/`, `phase2_results/`), and verification notes (`verification.md`).
-- `research/reviews/`: Independent adversarial & referee reports (`adversarial_reviews.md`, `independent_referee.md`, `phase2_adversarial_review.md`, `phase2_independent_referee.md`).
-- `formal/`: Lean 4 verification notes and isolated formalization checks (verified modules also live in `../ProofGen/Erdos479/`).
-- `reports/`: Milestone and final reports.
+- `STATUS.md`: Live status dashboard / phase log (Erdős 479 programme).
+- `formal/AxiomAudit.lean`: `#print axioms` registry for the Erdős 479 modules
+  (plus the Conjecture 84/199 headline theorems).
+- `archive/early-research/`: Original autonomous-research workspace, archived
+  at the Phase 10 consolidation — `literature_review.md`, `claim_ledger.md`,
+  `mathematical_strategy.md`, `open_questions.md`, `approaches/`, `phase2/`,
+  `proofs/`, `computations/`, `reviews/`, plus source PDFs/HTML. Historical
+  record; paths inside it predate the archive move.
+- `archive/reports-legacy/`: Legacy Phase 1–9 report trees.
+- `agent_outputs/`: Early agent analysis notes (historical).
+- Verified Lean modules: `../ProofGen/Erdos479/`; per-phase written records:
+  `../research/phase<N>/`; exploratory notes/scripts: `../findings/erdos479/`.
 
 ## Reproducing Lean 4 Verification
 

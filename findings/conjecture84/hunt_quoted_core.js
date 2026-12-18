@@ -1089,7 +1089,7 @@ lines.push('## Reproduction');
 lines.push('');
 lines.push('```bash');
 lines.push('node hunt_quoted_core.js                      # search only, writes no report');
-lines.push('node hunt_quoted_core.js --out findings/tinsel_quoted_hunt.md');
+lines.push('node hunt_quoted_core.js --out findings/conjecture84/tinsel_quoted_hunt.md');
 lines.push('node hunt_quoted_core.js --seed 0x84c0ffee --max-evals 120000 --n-max 18');
 lines.push('node hunt_quoted_core.js --budget-ms 60000 --self-test');
 lines.push('```');

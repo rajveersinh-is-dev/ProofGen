@@ -1030,7 +1030,7 @@ function buildReport() {
   lines.push('# WOWII Conjecture 84 — r>=5 open-core counterexample hunt (tinsel_r5_hunt)');
   lines.push('');
   lines.push('- Run finished (UTC): ' + new Date().toISOString());
-  lines.push('- Script: `findings/hunt_r5_plus.js`');
+  lines.push('- Script: `findings/conjecture84/hunt_r5_plus.js`');
   lines.push('- Output: ' + (OUT_PATH ? '`' + OUT_PATH.replace(/\\/g, '/') + '`' : 'not written (pass --write or --out <path>)'));
   lines.push('- Command: `node ' + process.argv.slice(1).map(s => s.replace(/\\/g, '/')).join(' ') + '`');
   lines.push('- Node: ' + process.version + '; seed=' + SEED + '; budget-ms=' + BUDGET_MS + '; actual runtime-ms=' + runtimeMs);
