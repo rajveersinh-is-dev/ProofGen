@@ -376,6 +376,8 @@ ProofGen/
 - Phase 289 ([Phase289SignedEquidInstances.lean](./ProofGen/Erdos479/Phase289SignedEquidInstances.lean)): the only known instances of `SignedEquidHypFour` (`k = 0, 1, −1`) [record](./research/phase289/PHASE289_FINAL_REPORT.md)
 - Phase 290 ([Phase290APSecMomentDiagonal.lean](./ProofGen/Erdos479/Phase290APSecMomentDiagonal.lean)): principal-character diagonal of the AP second moment bounded unconditionally (`sum_principal_sq_div_totient_le_unconditional`) [record](./research/phase290/PHASE290_FINAL_REPORT.md)
 - Phase 291 ([Phase291PerLevelException.lean](./ProofGen/Erdos479/Phase291PerLevelException.lean)): exception conjuncts of `PerLevelKummerDevFour` on the BV range and bounded-range Kummer [record](./research/phase291/PHASE291_FINAL_REPORT.md)
+- Phase 292 ([Phase292DedekindZetaCompare.lean](./ProofGen/Erdos479/Phase292DedekindZetaCompare.lean)): `‖ζ_K(σ)‖ ≤ ζ(σ)^d` and `ζ_K(2) ≤ 2^{d_K}` (the `Phase223` missing input); `ZetaKContinuationHyp`/`ZetaKNonvanishingHyp` for all K [record](./research/phase292/PHASE292_FINAL_REPORT.md)
+- Phase 293 ([Phase293OrderWitnessThirteen.lean](./ProofGen/Erdos479/Phase293OrderWitnessThirteen.lean)): the order-witness inequality fails at `p = 13` [record](./research/phase293/PHASE293_FINAL_REPORT.md)
 
 - Independent Programme E ([ProgrammeE.lean](./ProofGen/Erdos479/ProgrammeE.lean)): Teichmüller stabilization in `ZMod (p^E)`, fixed-prime power finiteness except `(p, k) = (3, -1)` (`finite_prime_pow_mem_A_of_not_novak`), and prime cyclotomic/Mersenne norm finiteness except `k = 2` (`finite_mersenne_prime_mem_A_of_ne_two`, `mersenne_prime_mem_A_two`).
 - [Main.lean](./ProofGen/Erdos479/Main.lean): Top-level unified entrypoints.

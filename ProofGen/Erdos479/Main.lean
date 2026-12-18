@@ -503,6 +503,8 @@ public import ProofGen.Erdos479.Phase288MersenneDischarge
 public import ProofGen.Erdos479.Phase289SignedEquidInstances
 public import ProofGen.Erdos479.Phase290APSecMomentDiagonal
 public import ProofGen.Erdos479.Phase291PerLevelException
+public import ProofGen.Erdos479.Phase292DedekindZetaCompare
+public import ProofGen.Erdos479.Phase293OrderWitnessThirteen
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

@@ -1,7 +1,7 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` — the `∀ᵉ`-binder infinitude statement over `solutionSet k`; by `solutionSet_eq_A` this is infinitude of `{n > 0 : n ∣ 2^n - k}` for `k ≠ 1` (see `Statement.lean`).
-- **Latest Phase**: **Phase 291** (`Phase291PerLevelException.lean`), completing wave G with Phase 289 (`Phase289SignedEquidInstances.lean`) and Phase 290 (`Phase290APSecMomentDiagonal.lean`). Wave F was Phases 286–288 (Mersenne barrier proved, consumers discharged, `DedekindNZ223` refuted at `k = 1`). Waves A–E (Phases 273–285) are committed as `3bf7c8e`/`51e6016`/`fbc030e`/`d812da0`/`0980d4a`; Phase 286 as `f295bf2`; Phases 287–288 as `70c73fd`; Phase 289 as `7e5a293`; Phase 290 as `702ae60`. Erdős loop ongoing. *(Header refreshed 2026-12-18.)*
+- **Latest Phase**: **Phase 293** (`Phase293OrderWitnessThirteen.lean`), completing wave H with Phase 292 (`Phase292DedekindZetaCompare.lean`: `ζ_K ≤ ζ^d`, `ζ_K(2) ≤ 2^{d_K}`, continuation/nonvanishing for all K). Wave G was Phases 289–291; wave F Phases 286–288. Waves A–E (Phases 273–285) are committed as `3bf7c8e`/`51e6016`/`fbc030e`/`d812da0`/`0980d4a`; Phase 286 `f295bf2`; 287–288 `70c73fd`; 289 `7e5a293`; 290 `702ae60`; 291 `ba8278e`. Erdős loop ongoing. *(Header refreshed 2026-12-18.)*
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (no new fixed $k$ solved unconditionally).
 
 ## Phases 183–271 (condensed index)
@@ -116,10 +116,12 @@ Added 2026-12-18 (hygiene pass): per-phase detail for 183–271 lives in `resear
 - Phase 289 (`Phase289SignedEquidInstances.lean`): the only known instances of the sharp signed-equidistribution wall, `SignedEquidHypFour 0`, `1`, `-1` (from the Phase 237 weak instances). Record: `research/phase289/`.
 - Phase 290 (`Phase290APSecMomentDiagonal.lean`): the principal-character (diagonal) part of the AP second moment is bounded unconditionally at `X²/log⁴X` (`sum_principal_sq_div_totient_le_unconditional`), plus `∑_{q≤Q} 1/φ(q) ≤ (1+log Q)²`. The primitive mass remains the BDH wall. Record: `research/phase290/`.
 - Phase 291 (`Phase291PerLevelException.lean`): two exception conjuncts of `PerLevelKummerDevFour` bounded on the BV range (`card_splitPrimesLe_inter_E4'_le`, `card_splitPrimesLe_inter_Ek'_le`) and the bounded-range signed Kummer lemma (`perLevelKummer_half_bounded`); the AP conjuncts (`APDevSmallHyp172`, conditional on `APSecMomentHyp`) and the unbounded Kummer remainder remain open. Record: `research/phase291/`.
+- Phase 292 (`Phase292DedekindZetaCompare.lean`): `‖ζ_K(σ)‖ ≤ ζ(σ)^d` for `1 < σ` and `ζ_K(2) ≤ 2^{d_K}` (the comparison flagged at `Phase223UniformDedekind.lean:56`), plus `ZetaKContinuationHyp K`/`ZetaKNonvanishingHyp K` for every number field. Record: `research/phase292/`. Note `PrimeIdealTheoremHyp K` was already unconditional (`primeIdealTheoremHyp_all220`, `Phase220SmallL.lean:151`); the remaining K-side wall is uniform-in-`ℓ` split control.
+- Phase 293 (`Phase293OrderWitnessThirteen.lean`): `¬ (φ(ordFour 13) : ℝ) ≤ orderWitnessCountFour 13`, a single-prime failure of the order-witness inequality (not a refutation of the eventual `OrderWitnessSupplyFour255`, which if true would refute `SignedFourTail252`). Record: `research/phase293/`.
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`19,318` jobs** (single-threaded), zero errors, zero `sorry` warnings. *(Refreshed 2026-12-18 after Phase 291.)*
-- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`27,760` audited declarations** (incl. Conjecture 84/199 headline theorems), foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms. Env-wide check `Tests/AxiomAudit.lean` separately audits 28,588 `ProofGen` theorems.
+- `lake build`: **Exit `0`**, **`19,322` jobs** (single-threaded), zero errors, zero `sorry` warnings. *(Refreshed 2026-12-18 after Phases 292-293.)*
+- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`27,765` audited declarations** (incl. Conjecture 84/199 headline theorems), foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms. Env-wide check `Tests/AxiomAudit.lean` separately audits 28,588 `ProofGen` theorems.
 
 ## Phase 238 Key Formalized Advances (wave 3, from the literature accelerators)
 1. **`LogDerivBound177` FULLY PROVED** (`exists_logDerivBound177_smallC238`): `|Im| ≥ 3` by the BC-only Song–Yao route (Phase 236) and `2 ≤ |Im| ≤ 3` by a compactness patch on the zero-free region; the `B` constant is non-explicit (documented).

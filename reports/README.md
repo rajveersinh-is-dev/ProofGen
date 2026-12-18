@@ -483,3 +483,5 @@ Scout/skip slots: Phases 87, 91, and 94 are scout-only (no independent record); 
 - **Phase 289** ([`PHASE289_FINAL_REPORT.md`](../research/phase289/PHASE289_FINAL_REPORT.md)) — `SignedEquidHypFour` instances `k = 0, 1, −1`
 - **Phase 290** ([`PHASE290_FINAL_REPORT.md`](../research/phase290/PHASE290_FINAL_REPORT.md)) — unconditional principal-character diagonal of the AP second moment
 - **Phase 291** ([`PHASE291_FINAL_REPORT.md`](../research/phase291/PHASE291_FINAL_REPORT.md)) — exception conjuncts of the per-level Kummer deviation
+- **Phase 292** ([`PHASE292_FINAL_REPORT.md`](../research/phase292/PHASE292_FINAL_REPORT.md)) — `ζ_K` dominated by a power of `ζ`, `ζ_K(2) ≤ 2^d`
+- **Phase 293** ([`PHASE293_FINAL_REPORT.md`](../research/phase293/PHASE293_FINAL_REPORT.md)) — order-witness inequality fails at `p = 13`

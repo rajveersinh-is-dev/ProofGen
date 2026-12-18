@@ -27966,6 +27966,15 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.Erdos479.card_splitPrimesLe_inter_Ek'_le
 #print axioms ProofGen.Erdos479.perLevelKummer_half_bounded
 
+-- Phase 293 (wave H: order-witness inequality fails at p = 13).
+#print axioms ProofGen.Erdos479.not_orderWitness_thirteen
+
+-- Phase 292 (wave H: Dedekind zeta dominated by the Riemann zeta power).
+#print axioms ProofGen.Erdos479.norm_dedekindZeta_le_riemannZeta_pow
+#print axioms ProofGen.Erdos479.norm_dedekindZeta_two_le_two_pow
+#print axioms ProofGen.Erdos479.zetaKContinuationHyp_all
+#print axioms ProofGen.Erdos479.zetaKNonvanishingHyp_all
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].
