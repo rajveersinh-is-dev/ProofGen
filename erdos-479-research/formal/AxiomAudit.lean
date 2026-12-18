@@ -27881,3 +27881,11 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.exists_le_three_pow_div
 #print axioms ProofGen.Erdos479.exists_pow_le_three_pow_div
 #print axioms ProofGen.Erdos479.mul_pow_lt_cycloBNatAbs_two_of_mod_eight_four
+
+#print axioms ProofGen.Erdos479.prime_mod_eight_of_orderOf_eq_sub_one
+#print axioms ProofGen.Erdos479.prime_and_orders_of_residual_failure_mod_eight_four
+#print axioms ProofGen.Erdos479.three_primes_ap_of_residual_failure_mod_eight_four
+#print axioms ProofGen.Erdos479.gen_half_and_order_of_residual_failure_mod_sixteen_four
+#print axioms ProofGen.Erdos479.orders_of_residual_failure_mod_sixteen_twelve
+#print axioms ProofGen.Erdos479.MersenneResidualAP
+#print axioms ProofGen.Erdos479.mersenneMaxPrimeFacHyp_iff_restrictedAP269

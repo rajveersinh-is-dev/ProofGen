@@ -1,6 +1,6 @@
 import ProofGen
-import ProofGen.Conjecture84TreeBound
-import ProofGen.Conjecture199
+import ProofGen.Conjecture84.Conjecture84TreeBound
+import ProofGen.Conjecture199.Conjecture199
 
 set_option linter.unusedSectionVars false
 set_option linter.style.haveILetI false
