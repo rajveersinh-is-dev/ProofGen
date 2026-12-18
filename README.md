@@ -363,6 +363,8 @@ ProofGen/
 - Phase 276 ([Phase276SmallOrderCount.lean](./ProofGen/Erdos479/Phase276SmallOrderCount.lean)): small-order count `# {p ≤ X : φ(ord_p 4) ≤ Y} ≤ 6Y³` (M3.1) [record](./research/phase276/PHASE276_FINAL_REPORT.md)
 - Phase 277 ([Phase277OrderCertificates.lean](./ProofGen/Erdos479/Phase277OrderCertificates.lean)): per-class primitive-prime certificates: an order-`e` hit from the absence of small candidates, and the Bang class `e = p−1` certified [record](./research/phase277/PHASE277_FINAL_REPORT.md)
 - Phase 278 ([Phase278ClassCountBudget.lean](./ProofGen/Erdos479/Phase278ClassCountBudget.lean)): exact class-count form of the pointwise signed budget (M5.1–M5.3) [record](./research/phase278/PHASE278_FINAL_REPORT.md)
+- Phase 279 ([Phase279BadSetDensity.lean](./ProofGen/Erdos479/Phase279BadSetDensity.lean)): bad-set density bound from `AvgOmega267` and the 6Y³ small-order count (M3.2) [record](./research/phase279/PHASE279_FINAL_REPORT.md)
+- Phase 280 ([Phase280CertificateCount.lean](./ProofGen/Erdos479/Phase280CertificateCount.lean)): certificate sets inject into order witnesses (M4.2) [record](./research/phase280/PHASE280_FINAL_REPORT.md)
 
 - Independent Programme E ([ProgrammeE.lean](./ProofGen/Erdos479/ProgrammeE.lean)): Teichmüller stabilization in `ZMod (p^E)`, fixed-prime power finiteness except `(p, k) = (3, -1)` (`finite_prime_pow_mem_A_of_not_novak`), and prime cyclotomic/Mersenne norm finiteness except `k = 2` (`finite_mersenne_prime_mem_A_of_ne_two`, `mersenne_prime_mem_A_two`).
 - [Main.lean](./ProofGen/Erdos479/Main.lean): Top-level unified entrypoints.

@@ -470,3 +470,5 @@ Scout/skip slots: Phases 87, 91, and 94 are scout-only (no independent record); 
 - **Phase 276** ([`PHASE276_FINAL_REPORT.md`](../research/phase276/PHASE276_FINAL_REPORT.md)) — small-order count M3.1
 - **Phase 277** ([`PHASE277_FINAL_REPORT.md`](../research/phase277/PHASE277_FINAL_REPORT.md)) — per-class order certificates M4.1/M4.3
 - **Phase 278** ([`PHASE278_FINAL_REPORT.md`](../research/phase278/PHASE278_FINAL_REPORT.md)) — class-count form of the pointwise budget M5.1–M5.3
+- **Phase 279** ([`PHASE279_FINAL_REPORT.md`](../research/phase279/PHASE279_FINAL_REPORT.md)) — bad-set density from `AvgOmega` (M3.2)
+- **Phase 280** ([`PHASE280_FINAL_REPORT.md`](../research/phase280/PHASE280_FINAL_REPORT.md)) — certificate lower bound for order witnesses (M4.2)

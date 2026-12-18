@@ -27922,6 +27922,10 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.Erdos479.badSetPointwise_one_iff_classCount
 #print axioms ProofGen.Erdos479.mainTerm_le_nuFour_of_classCount
 
+-- Phases 279-280 (wave C: bad-set density from AvgOmega; certificate lower bound).
+#print axioms ProofGen.Erdos479.card_badSet_le_of_avgOmega267
+#print axioms ProofGen.Erdos479.orderWitnessCountFour_ge_of_certificates
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].

@@ -1,7 +1,7 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` — the `∀ᵉ`-binder infinitude statement over `solutionSet k`; by `solutionSet_eq_A` this is infinitude of `{n > 0 : n ∣ 2^n - k}` for `k ≠ 1` (see `Statement.lean`).
-- **Latest Phase**: **Phase 278** (`Phase278ClassCountBudget.lean`: exact class-count form of the pointwise budget M5.1–M5.3), completing wave B with Phase 276 (`Phase276SmallOrderCount.lean`: M3.1 small-order count) and Phase 277 (`Phase277OrderCertificates.lean`: M4.1/M4.3 order certificates). Wave A (Phases 273-275) is committed as `3bf7c8e`. Erdős loop ongoing. *(Header refreshed 2026-12-18.)*
+- **Latest Phase**: **Phase 280** (`Phase280CertificateCount.lean`: certificate sets inject into order witnesses, M4.2), completing wave C with Phase 279 (`Phase279BadSetDensity.lean`: M3.2 bad-set density from `AvgOmega267`). Waves A-B (Phases 273-278) are committed as `3bf7c8e`/`51e6016`. Erdős loop ongoing. *(Header refreshed 2026-12-18.)*
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (no new fixed $k$ solved unconditionally).
 
 ## Phases 183–271 (condensed index)
@@ -103,10 +103,12 @@ Added 2026-12-18 (hygiene pass): per-phase detail for 183–271 lives in `resear
 - Phase 276 (`Phase276SmallOrderCount.lean`): small-order count M3.1 `# {p ≤ X admissible : φ(ord_p 4) ≤ Y} ≤ 6Y³`. Record: `research/phase276/`.
 - Phase 277 (`Phase277OrderCertificates.lean`): per-class primitive-prime certificates M4.1/M4.3 (`exists_hit_of_no_small_candidate`, `exists_hit_at_pred_with_order`), exact statements. Record: `research/phase277/`.
 - Phase 278 (`Phase278ClassCountBudget.lean`): exact class-count form of the pointwise budget M5.1–M5.3 (`phi_mul_nu_sub_omega_eq_sum_classCount`, `badSetPointwise_one_iff_classCount`, `mainTerm_le_nuFour_of_classCount`). Record: `research/phase278/`.
+- Phase 279 (`Phase279BadSetDensity.lean`): bad-set density M3.2 from `AvgOmega267` × M3.1, with the memo's `∀ Y` corrected to `1 ≤ Y`. Record: `research/phase279/`.
+- Phase 280 (`Phase280CertificateCount.lean`): certificate sets inject into order witnesses M4.2 (`orderWitnessCountFour_ge_of_certificates`). Record: `research/phase280/`.
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`19,294` jobs** (single-threaded), zero errors, zero `sorry` warnings. *(Refreshed 2026-12-18 after Phases 276-278.)*
-- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`27,736` audited declarations** (incl. Conjecture 84/199 headline theorems), foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms. Env-wide check `Tests/AxiomAudit.lean` separately audits 28,588 `ProofGen` theorems.
+- `lake build`: **Exit `0`**, **`19,298` jobs** (single-threaded), zero errors, zero `sorry` warnings. *(Refreshed 2026-12-18 after Phases 279-280.)*
+- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`27,738` audited declarations** (incl. Conjecture 84/199 headline theorems), foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms. Env-wide check `Tests/AxiomAudit.lean` separately audits 28,588 `ProofGen` theorems.
 
 ## Phase 238 Key Formalized Advances (wave 3, from the literature accelerators)
 1. **`LogDerivBound177` FULLY PROVED** (`exists_logDerivBound177_smallC238`): `|Im| ≥ 3` by the BC-only Song–Yao route (Phase 236) and `2 ≤ |Im| ≤ 3` by a compactness patch on the zero-free region; the `B` constant is non-explicit (documented).

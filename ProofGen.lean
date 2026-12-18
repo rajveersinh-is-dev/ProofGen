@@ -521,6 +521,8 @@ import ProofGen.Erdos479.Phase275TwoAdicSplit
 import ProofGen.Erdos479.Phase276SmallOrderCount
 import ProofGen.Erdos479.Phase277OrderCertificates
 import ProofGen.Erdos479.Phase278ClassCountBudget
+import ProofGen.Erdos479.Phase279BadSetDensity
+import ProofGen.Erdos479.Phase280CertificateCount
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 

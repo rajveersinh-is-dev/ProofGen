@@ -491,6 +491,8 @@ public import ProofGen.Erdos479.Phase275TwoAdicSplit
 public import ProofGen.Erdos479.Phase276SmallOrderCount
 public import ProofGen.Erdos479.Phase277OrderCertificates
 public import ProofGen.Erdos479.Phase278ClassCountBudget
+public import ProofGen.Erdos479.Phase279BadSetDensity
+public import ProofGen.Erdos479.Phase280CertificateCount
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
