@@ -28092,6 +28092,10 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.Erdos479.sectorSplitHypFour_twohundredeighteen
 #print axioms ProofGen.Erdos479.sectorSplitHypFour_twohundredsixtysix
 
+-- Phase 319 (wave K: the square-blocked values 25 and 49).
+#print axioms ProofGen.Erdos479.sectorSplitHypFour_twentyfive
+#print axioms ProofGen.Erdos479.sectorSplitHypFour_fortynine
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].
