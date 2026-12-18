@@ -144,7 +144,7 @@ Added 2026-12-18 (hygiene pass): per-phase detail for 183–271 lives in `resear
 
 ## Verification Snapshot (Latest Run)
 - `lake build`: **Exit `0`**, **`19,362` jobs** (single-threaded), zero errors, zero `sorry` warnings. *(Refreshed 2026-12-18 after Phase 313.)*
-- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`27,819` audited declarations** (incl. Conjecture 84/199 headline theorems), foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms. Env-wide check `Tests/AxiomAudit.lean` separately audits 28,588 `ProofGen` theorems.
+- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`27,819` audited declarations** (incl. Conjecture 84/199 headline theorems), foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms. Env-wide check `lake env lean Tests/AxiomAudit.lean`: **Exit `0`**, "axiom audit passed: 28921 ProofGen theorems use only [propext, Classical.choice, Quot.sound]" (re-run 2026-12-18 after Phase 313).
 
 ## Phase 238 Key Formalized Advances (wave 3, from the literature accelerators)
 1. **`LogDerivBound177` FULLY PROVED** (`exists_logDerivBound177_smallC238`): `|Im| ≥ 3` by the BC-only Song–Yao route (Phase 236) and `2 ≤ |Im| ≤ 3` by a compactness patch on the zero-free region; the `B` constant is non-explicit (documented).
