@@ -27975,6 +27975,11 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.Erdos479.zetaKContinuationHyp_all
 #print axioms ProofGen.Erdos479.zetaKNonvanishingHyp_all
 
+-- Phase 294 (wave H: explicit class-number bound from zeta_K(2) <= 2^d).
+#print axioms ProofGen.Erdos479.natCard_absNorm_le_eq_idealSummatory223
+#print axioms ProofGen.Erdos479.idealSummatory_le_sq_mul_zeta_two223
+#print axioms ProofGen.Erdos479.classNumber_le_zeta_two_pow223
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].

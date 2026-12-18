@@ -535,6 +535,7 @@ import ProofGen.Erdos479.Phase290APSecMomentDiagonal
 import ProofGen.Erdos479.Phase291PerLevelException
 import ProofGen.Erdos479.Phase292DedekindZetaCompare
 import ProofGen.Erdos479.Phase293OrderWitnessThirteen
+import ProofGen.Erdos479.Phase294ClassNumberBound
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 

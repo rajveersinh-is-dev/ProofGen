@@ -505,6 +505,7 @@ public import ProofGen.Erdos479.Phase290APSecMomentDiagonal
 public import ProofGen.Erdos479.Phase291PerLevelException
 public import ProofGen.Erdos479.Phase292DedekindZetaCompare
 public import ProofGen.Erdos479.Phase293OrderWitnessThirteen
+public import ProofGen.Erdos479.Phase294ClassNumberBound
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
