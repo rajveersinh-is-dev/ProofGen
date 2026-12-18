@@ -28083,6 +28083,10 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.Erdos479.vaughanTypeII_eq_hyperbola224
 #print axioms ProofGen.Erdos479.typeIIPieceL2Hyp238_of_hyperbolaHalf
 
+-- Phase 317 (wave K: even gaps 80 and 86).
+#print axioms ProofGen.Erdos479.sectorSplitHypFour_eighty
+#print axioms ProofGen.Erdos479.sectorSplitHypFour_eightysix
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].
