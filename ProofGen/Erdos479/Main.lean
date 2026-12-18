@@ -483,6 +483,8 @@ public import ProofGen.Erdos479.Phase267RightCanon
 public import ProofGen.Erdos479.Phase267SignedTail
 public import ProofGen.Erdos479.Phase268MersenneRestrict
 public import ProofGen.Erdos479.Phase269MersenneTwoBang
+public import ProofGen.Erdos479.Phase270APSecMoment
+public import ProofGen.Erdos479.Phase271PsiRateGeneral
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

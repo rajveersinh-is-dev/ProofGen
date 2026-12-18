@@ -513,6 +513,8 @@ import ProofGen.Erdos479.Phase267RightCanon
 import ProofGen.Erdos479.Phase267SignedTail
 import ProofGen.Erdos479.Phase268MersenneRestrict
 import ProofGen.Erdos479.Phase269MersenneTwoBang
+import ProofGen.Erdos479.Phase270APSecMoment
+import ProofGen.Erdos479.Phase271PsiRateGeneral
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 

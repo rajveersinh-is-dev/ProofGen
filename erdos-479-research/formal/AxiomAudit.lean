@@ -27889,3 +27889,15 @@ import ProofGen.Erdos479.Main
 #print axioms ProofGen.Erdos479.orders_of_residual_failure_mod_sixteen_twelve
 #print axioms ProofGen.Erdos479.MersenneResidualAP
 #print axioms ProofGen.Erdos479.mersenneMaxPrimeFacHyp_iff_restrictedAP269
+
+#print axioms ProofGen.Erdos479.psiChi_eq_sum_psiAP_general270
+#print axioms ProofGen.Erdos479.psiChi_one_eq_sum_psiAP_general270
+#print axioms ProofGen.Erdos479.sum_psiChi_norm_sq_eq_general270
+#print axioms ProofGen.Erdos479.apSecMoment_level_split270
+#print axioms ProofGen.Erdos479.apSecMoment_eq_primMass_add_principal270
+#print axioms ProofGen.Erdos479.psiRateGeneral271
+#print axioms ProofGen.Erdos479.psiRateGeneral271_two
+#print axioms ProofGen.Erdos479.psiRate_general271
+#print axioms ProofGen.Erdos479.psiRate_of_psiOneRate_general271
+#print axioms ProofGen.Erdos479.psiRate_general_proved271
+#print axioms ProofGen.Erdos479.psiRate173_proved271
