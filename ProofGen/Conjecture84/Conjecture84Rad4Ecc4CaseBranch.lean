@@ -1,6 +1,6 @@
 module
 
-public import ProofGen.Conjecture84Rad4Ecc4CaseBranchBad
+public import ProofGen.Conjecture84.Conjecture84Rad4Ecc4CaseBranchBad
 public import Mathlib.Tactic
 
 /-!

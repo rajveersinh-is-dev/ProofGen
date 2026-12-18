@@ -1,7 +1,7 @@
 module
 
-public import ProofGen.Conjecture84Rad4
-public import ProofGen.Conjecture84DiamBound
+public import ProofGen.Conjecture84.Conjecture84Rad4
+public import ProofGen.Conjecture84.Conjecture84DiamBound
 public import Mathlib.Combinatorics.SimpleGraph.Walk.Chord
 public import Mathlib.Data.Nat.Dist
 public import Mathlib.Order.Interval.Finset.Nat

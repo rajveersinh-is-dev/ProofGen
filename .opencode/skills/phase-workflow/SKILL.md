@@ -17,6 +17,15 @@ description: Use for every ProofGen phase. One big verifiable change per phase, 
 
 ## 2. Delegate in parallel (preserve lead context)
 
+- **Machine resource policy (desktop):** at most **3 concurrent
+  Lean-building subagents** (`lean-prover`); discovery/scout/explore
+  agents build nothing and may run up to 5 at once. Before each wave
+  kill stale `lean`/`lake` processes (`Get-Process lean,lake |
+  Stop-Process -Force`); never run two full `lake build`s at once
+  (subagents do single-file `lake env lean` checks, the lead runs the
+  full build only as the final gate after the wave settles); prefer
+  `LEAN_NUM_THREADS=1` and `BelowNormal` process priority when the
+  user is working on the same machine.
 - `lean-prover`: owns ONE assigned Phase*.lean file, exact target
   statement, mathematical plan, known pitfalls. No wiring/commits.
 - `mathlib-scout` (read-only): exact Mathlib lemma names/signatures

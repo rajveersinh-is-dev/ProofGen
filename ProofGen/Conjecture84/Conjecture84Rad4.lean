@@ -1,7 +1,7 @@
 module
 
-public import ProofGen.Conjecture84Rad3
-public import ProofGen.Conjecture84Trees
+public import ProofGen.Conjecture84.Conjecture84Rad3
+public import ProofGen.Conjecture84.Conjecture84Trees
 public import Mathlib.Combinatorics.SimpleGraph.Diam
 public import Mathlib.Tactic
 

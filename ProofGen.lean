@@ -2,31 +2,31 @@
 import ProofGen.Basic
 
 -- ## WOWII Conjecture 84 (tree(G) >= 2 * rad(G) / delta(G))
-import ProofGen.Conjecture84
-import ProofGen.Conjecture84Lemmas
-import ProofGen.Conjecture84Cases
-import ProofGen.Conjecture84Rad2
-import ProofGen.Conjecture84Rad3
-import ProofGen.Conjecture84Rad4
-import ProofGen.Conjecture84Rad4Ecc5
-import ProofGen.Conjecture84Ecc2rMinus3
-import ProofGen.Conjecture84Ecc2rMinus4Core
-import ProofGen.Conjecture84Rad5Ecc6LemmaM
-import ProofGen.Conjecture84Rad4Ecc4Core
-import ProofGen.Conjecture84Rad4Ecc4LemmaM
-import ProofGen.Conjecture84Rad4Ecc4CaseA3
-import ProofGen.Conjecture84Rad4Ecc4CaseA1
-import ProofGen.Conjecture84Rad4Ecc4CaseBranchBad
-import ProofGen.Conjecture84Rad4Ecc4CaseBranch
-import ProofGen.Conjecture84Rad4Ecc4
-import ProofGen.Conjecture84CoreHelpers
-import ProofGen.Conjecture84Trees
-import ProofGen.Conjecture84DiamBound
-import ProofGen.Conjecture84General
-import ProofGen.Conjecture84Main
+import ProofGen.Conjecture84.Conjecture84
+import ProofGen.Conjecture84.Conjecture84Lemmas
+import ProofGen.Conjecture84.Conjecture84Cases
+import ProofGen.Conjecture84.Conjecture84Rad2
+import ProofGen.Conjecture84.Conjecture84Rad3
+import ProofGen.Conjecture84.Conjecture84Rad4
+import ProofGen.Conjecture84.Conjecture84Rad4Ecc5
+import ProofGen.Conjecture84.Conjecture84Ecc2rMinus3
+import ProofGen.Conjecture84.Conjecture84Ecc2rMinus4Core
+import ProofGen.Conjecture84.Conjecture84Rad5Ecc6LemmaM
+import ProofGen.Conjecture84.Conjecture84Rad4Ecc4Core
+import ProofGen.Conjecture84.Conjecture84Rad4Ecc4LemmaM
+import ProofGen.Conjecture84.Conjecture84Rad4Ecc4CaseA3
+import ProofGen.Conjecture84.Conjecture84Rad4Ecc4CaseA1
+import ProofGen.Conjecture84.Conjecture84Rad4Ecc4CaseBranchBad
+import ProofGen.Conjecture84.Conjecture84Rad4Ecc4CaseBranch
+import ProofGen.Conjecture84.Conjecture84Rad4Ecc4
+import ProofGen.Conjecture84.Conjecture84CoreHelpers
+import ProofGen.Conjecture84.Conjecture84Trees
+import ProofGen.Conjecture84.Conjecture84DiamBound
+import ProofGen.Conjecture84.Conjecture84General
+import ProofGen.Conjecture84.Conjecture84Main
 
 -- ## WOWII Conjecture 199 (tree(G) - 2 <= kappa(G) -> Hamiltonian path)
-import ProofGen.Conjecture199
+import ProofGen.Conjecture199.Conjecture199
 
 -- ## Erdős Problem 479 (infinitude of {n >= 1 : 2^n == k (mod n)})
 import ProofGen.Erdos479.Statement

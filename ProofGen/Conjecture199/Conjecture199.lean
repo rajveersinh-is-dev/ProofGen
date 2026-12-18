@@ -1,6 +1,6 @@
 module
 
-public import ProofGen.Conjecture84Rad4Ecc4Core
+public import ProofGen.Conjecture84.Conjecture84Rad4Ecc4Core
 public import Mathlib.Combinatorics.SimpleGraph.Hamiltonian
 public import Mathlib.Combinatorics.SimpleGraph.Metric
 

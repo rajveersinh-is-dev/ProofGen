@@ -1,6 +1,6 @@
 module
 
-public import ProofGen.Conjecture84
+public import ProofGen.Conjecture84.Conjecture84
 public import Mathlib.Combinatorics.SimpleGraph.Hasse
 public import Mathlib.Tactic
 

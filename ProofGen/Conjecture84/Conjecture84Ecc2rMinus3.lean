@@ -1,7 +1,7 @@
 module
 
-public import ProofGen.Conjecture84Rad4Ecc5
-public import ProofGen.Conjecture84General
+public import ProofGen.Conjecture84.Conjecture84Rad4Ecc5
+public import ProofGen.Conjecture84.Conjecture84General
 public import Mathlib.Data.Nat.Dist
 public import Mathlib.Order.Interval.Finset.Nat
 public import Mathlib.Tactic

@@ -1,18 +1,18 @@
 module
 
-public import ProofGen.Conjecture84
-public import ProofGen.Conjecture84Lemmas
-public import ProofGen.Conjecture84Cases
-public import ProofGen.Conjecture84Rad2
-public import ProofGen.Conjecture84Rad3
-public import ProofGen.Conjecture84Rad4
-public import ProofGen.Conjecture84Rad4Ecc5
-public import ProofGen.Conjecture84Ecc2rMinus3
-public import ProofGen.Conjecture84Rad4Ecc4
-public import ProofGen.Conjecture84CoreHelpers
-public import ProofGen.Conjecture84Trees
-public import ProofGen.Conjecture84DiamBound
-public import ProofGen.Conjecture84General
+public import ProofGen.Conjecture84.Conjecture84
+public import ProofGen.Conjecture84.Conjecture84Lemmas
+public import ProofGen.Conjecture84.Conjecture84Cases
+public import ProofGen.Conjecture84.Conjecture84Rad2
+public import ProofGen.Conjecture84.Conjecture84Rad3
+public import ProofGen.Conjecture84.Conjecture84Rad4
+public import ProofGen.Conjecture84.Conjecture84Rad4Ecc5
+public import ProofGen.Conjecture84.Conjecture84Ecc2rMinus3
+public import ProofGen.Conjecture84.Conjecture84Rad4Ecc4
+public import ProofGen.Conjecture84.Conjecture84CoreHelpers
+public import ProofGen.Conjecture84.Conjecture84Trees
+public import ProofGen.Conjecture84.Conjecture84DiamBound
+public import ProofGen.Conjecture84.Conjecture84General
 
 /-!
 # Written on the Wall II — Conjecture 84: Unified Verified Regimes

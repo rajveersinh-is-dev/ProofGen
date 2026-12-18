@@ -1,7 +1,7 @@
 module
 
-public import ProofGen.Conjecture84Trees
-public import ProofGen.Conjecture84Rad3
+public import ProofGen.Conjecture84.Conjecture84Trees
+public import ProofGen.Conjecture84.Conjecture84Rad3
 
 /-!
 # Written on the Wall II — Conjecture 84, general radius bounds

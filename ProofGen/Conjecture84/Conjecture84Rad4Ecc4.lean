@@ -1,10 +1,10 @@
 module
 
-public import ProofGen.Conjecture84Rad4
-public import ProofGen.Conjecture84Rad4Ecc5
-public import ProofGen.Conjecture84Rad4Ecc4CaseA3
-public import ProofGen.Conjecture84Rad4Ecc4CaseA1
-public import ProofGen.Conjecture84Rad4Ecc4CaseBranch
+public import ProofGen.Conjecture84.Conjecture84Rad4
+public import ProofGen.Conjecture84.Conjecture84Rad4Ecc5
+public import ProofGen.Conjecture84.Conjecture84Rad4Ecc4CaseA3
+public import ProofGen.Conjecture84.Conjecture84Rad4Ecc4CaseA1
+public import ProofGen.Conjecture84.Conjecture84Rad4Ecc4CaseBranch
 
 /-!
 # WOWII Conjecture 84: Complete Proof of `rad(G) = 4, δ(G) = 1`

@@ -1,8 +1,8 @@
 module
 
-public import ProofGen.Conjecture84
-public import ProofGen.Conjecture84Lemmas
-public import ProofGen.Conjecture84Cases
+public import ProofGen.Conjecture84.Conjecture84
+public import ProofGen.Conjecture84.Conjecture84Lemmas
+public import ProofGen.Conjecture84.Conjecture84Cases
 public import Mathlib.Tactic
 
 /-!
