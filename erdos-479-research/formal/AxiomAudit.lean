@@ -27955,6 +27955,11 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.Erdos479.signedEquidHypFour_one
 #print axioms ProofGen.Erdos479.signedEquidHypFour_negOne
 
+-- Phase 290 (wave G: principal-character diagonal of the AP second moment, unconditional).
+#print axioms ProofGen.Erdos479.sum_inv_totient_le290
+#print axioms ProofGen.Erdos479.sum_principal_sq_div_totient_le
+#print axioms ProofGen.Erdos479.sum_principal_sq_div_totient_le_unconditional
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].

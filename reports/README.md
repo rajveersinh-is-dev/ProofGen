@@ -481,3 +481,4 @@ Scout/skip slots: Phases 87, 91, and 94 are scout-only (no independent record); 
 - **Phase 287** ([`PHASE287_FINAL_REPORT.md`](../research/phase287/PHASE287_FINAL_REPORT.md)) — `DedekindNZ223`/`SmallTranche221` refuted at `k = 1`
 - **Phase 288** ([`PHASE288_FINAL_REPORT.md`](../research/phase288/PHASE288_FINAL_REPORT.md)) — Mersenne consumers discharged
 - **Phase 289** ([`PHASE289_FINAL_REPORT.md`](../research/phase289/PHASE289_FINAL_REPORT.md)) — `SignedEquidHypFour` instances `k = 0, 1, −1`
+- **Phase 290** ([`PHASE290_FINAL_REPORT.md`](../research/phase290/PHASE290_FINAL_REPORT.md)) — unconditional principal-character diagonal of the AP second moment

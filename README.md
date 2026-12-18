@@ -374,6 +374,7 @@ ProofGen/
 - Phase 287 ([Phase287DedekindNZRefuted.lean](./ProofGen/Erdos479/Phase287DedekindNZRefuted.lean)): `DedekindNZ223` and `SmallTranche221` refuted at `k = 1` [record](./research/phase287/PHASE287_FINAL_REPORT.md)
 - Phase 288 ([Phase288MersenneDischarge.lean](./ProofGen/Erdos479/Phase288MersenneDischarge.lean)): Mersenne consumers discharged unconditionally (`MersenneAdmHyp`, `PPowHypTwo (2^i)`, `PPowHypTwoTwoPowOdd`) [record](./research/phase288/PHASE288_FINAL_REPORT.md)
 - Phase 289 ([Phase289SignedEquidInstances.lean](./ProofGen/Erdos479/Phase289SignedEquidInstances.lean)): the only known instances of `SignedEquidHypFour` (`k = 0, 1, −1`) [record](./research/phase289/PHASE289_FINAL_REPORT.md)
+- Phase 290 ([Phase290APSecMomentDiagonal.lean](./ProofGen/Erdos479/Phase290APSecMomentDiagonal.lean)): principal-character diagonal of the AP second moment bounded unconditionally (`sum_principal_sq_div_totient_le_unconditional`) [record](./research/phase290/PHASE290_FINAL_REPORT.md)
 
 - Independent Programme E ([ProgrammeE.lean](./ProofGen/Erdos479/ProgrammeE.lean)): Teichmüller stabilization in `ZMod (p^E)`, fixed-prime power finiteness except `(p, k) = (3, -1)` (`finite_prime_pow_mem_A_of_not_novak`), and prime cyclotomic/Mersenne norm finiteness except `k = 2` (`finite_mersenne_prime_mem_A_of_ne_two`, `mersenne_prime_mem_A_two`).
 - [Main.lean](./ProofGen/Erdos479/Main.lean): Top-level unified entrypoints.
