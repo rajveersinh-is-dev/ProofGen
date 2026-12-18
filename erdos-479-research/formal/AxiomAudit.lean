@@ -28056,6 +28056,13 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.Erdos479.sectorSplitHypFour_thirtyone
 #print axioms ProofGen.Erdos479.sectorSplitHypFour_seventytwo
 
+-- Phase 312 (wave K: odd-k batch three).
+#print axioms ProofGen.Erdos479.sectorSplitHypFour_thirtythree
+#print axioms ProofGen.Erdos479.sectorSplitHypFour_thirtyfive
+#print axioms ProofGen.Erdos479.sectorSplitHypFour_thirtyseven
+#print axioms ProofGen.Erdos479.sectorSplitHypFour_thirtynine
+#print axioms ProofGen.Erdos479.sectorSplitHypFour_fortyone
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].

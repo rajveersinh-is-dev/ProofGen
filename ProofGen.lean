@@ -553,6 +553,7 @@ import ProofGen.Erdos479.Phase308BadSetCensus
 import ProofGen.Erdos479.Phase309DeltaMoreK
 import ProofGen.Erdos479.Phase310KummerPaired
 import ProofGen.Erdos479.Phase311DeltaOddBatch
+import ProofGen.Erdos479.Phase312DeltaOddBatchThree
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 
