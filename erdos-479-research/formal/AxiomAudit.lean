@@ -28004,6 +28004,15 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.Erdos479.max265_bound_lt_required
 #print axioms ProofGen.Erdos479.max265_bound_lt_required_needs_hc1
 
+-- Phase 301 (wave I: fourth-power descents give SectorSplitHypFour at new odd k).
+#print axioms ProofGen.Erdos479.deltaBasePosFour_three
+#print axioms ProofGen.Erdos479.sectorSplitHypFour_three
+#print axioms ProofGen.Erdos479.sectorSplitHypFour_seven
+#print axioms ProofGen.Erdos479.sectorSplitHypFour_nine
+#print axioms ProofGen.Erdos479.sectorSplitHypFour_eleven
+#print axioms ProofGen.Erdos479.sectorSplitHypFour_thirteen
+#print axioms ProofGen.Erdos479.sectorSplitHypFour_fifteen
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].

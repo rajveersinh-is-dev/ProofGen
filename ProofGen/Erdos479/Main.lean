@@ -512,6 +512,7 @@ public import ProofGen.Erdos479.Phase297SplitDensityUncond
 public import ProofGen.Erdos479.Phase298SectorSplitGeneral
 public import ProofGen.Erdos479.Phase299DeltaMulSq
 public import ProofGen.Erdos479.Phase300ClassCountSecondMoment
+public import ProofGen.Erdos479.Phase301DeltaDescents
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
