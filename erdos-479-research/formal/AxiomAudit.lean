@@ -27983,6 +27983,10 @@ import ProofGen.Conjecture199.Conjecture199
 -- Phase 295 (wave H: bounded-level range of the uniform split bound).
 #print axioms ProofGen.Erdos479.uniformSplitPlusOne_bounded_level
 
+-- Phase 296 (wave H: sector-split capstones at k = 6, 10 made unconditional via PIT).
+#print axioms ProofGen.Erdos479.sectorSplitHypFour_six_uncond
+#print axioms ProofGen.Erdos479.sectorSplitHypFour_ten_uncond
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].
