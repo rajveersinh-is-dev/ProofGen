@@ -491,3 +491,4 @@ Scout/skip slots: Phases 87, 91, and 94 are scout-only (no independent record); 
 - **Phase 297** ([`PHASE297_FINAL_REPORT.md`](../research/phase297/PHASE297_FINAL_REPORT.md)) — split-prime density unconditional for Galois `K`
 - **Phase 298** ([`PHASE298_FINAL_REPORT.md`](../research/phase298/PHASE298_FINAL_REPORT.md)) — sector split for all `k` with `HrAll`+`DeltaBasePosFour`
 - **Phase 299** ([`PHASE299_FINAL_REPORT.md`](../research/phase299/PHASE299_FINAL_REPORT.md)) — square descent refuted, fourth-power descent proved
+- **Phase 300** ([`PHASE300_FINAL_REPORT.md`](../research/phase300/PHASE300_FINAL_REPORT.md)) — second-moment defect bound ⇒ signed positivity; in-tree bound insufficient

@@ -384,6 +384,7 @@ ProofGen/
 - Phase 297 ([Phase297SplitDensityUncond.lean](./ProofGen/Erdos479/Phase297SplitDensityUncond.lean)): split-prime density unconditional for Galois `K` via PIT [record](./research/phase297/PHASE297_FINAL_REPORT.md)
 - Phase 298 ([Phase298SectorSplitGeneral.lean](./ProofGen/Erdos479/Phase298SectorSplitGeneral.lean)): `SectorSplitHypFour k` for all `k` with `HrAll`+`DeltaBasePosFour` [record](./research/phase298/PHASE298_FINAL_REPORT.md)
 - Phase 299 ([Phase299DeltaMulSq.lean](./ProofGen/Erdos479/Phase299DeltaMulSq.lean)): square descent refuted, fourth-power descent proved (`deltaBasePosFour_of_mul_pow_four`) [record](./research/phase299/PHASE299_FINAL_REPORT.md)
+- Phase 300 ([Phase300ClassCountSecondMoment.lean](./ProofGen/Erdos479/Phase300ClassCountSecondMoment.lean)): second-moment defect bound implies signed positivity; in-tree defect bound certified insufficient [record](./research/phase300/PHASE300_FINAL_REPORT.md)
 
 - Independent Programme E ([ProgrammeE.lean](./ProofGen/Erdos479/ProgrammeE.lean)): Teichmüller stabilization in `ZMod (p^E)`, fixed-prime power finiteness except `(p, k) = (3, -1)` (`finite_prime_pow_mem_A_of_not_novak`), and prime cyclotomic/Mersenne norm finiteness except `k = 2` (`finite_mersenne_prime_mem_A_of_ne_two`, `mersenne_prime_mem_A_two`).
 - [Main.lean](./ProofGen/Erdos479/Main.lean): Top-level unified entrypoints.

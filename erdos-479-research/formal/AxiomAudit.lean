@@ -27999,6 +27999,11 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.Erdos479.quarticArith_not_sq_invariant
 #print axioms ProofGen.Erdos479.deltaBasePosFour_of_mul_pow_four
 
+-- Phase 300 (wave I: second-moment defect bound implies signed positivity, and the in-tree bound cannot meet it).
+#print axioms ProofGen.Erdos479.nuFour_ge_of_classCount_secondMoment
+#print axioms ProofGen.Erdos479.max265_bound_lt_required
+#print axioms ProofGen.Erdos479.max265_bound_lt_required_needs_hc1
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].
