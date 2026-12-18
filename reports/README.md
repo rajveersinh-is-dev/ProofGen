@@ -464,3 +464,6 @@ Scout/skip slots: Phases 87, 91, and 94 are scout-only (no independent record); 
 - **Phase 269** ([`PHASE269_FINAL_REPORT.md`](../research/phase269/PHASE269_FINAL_REPORT.md)) — Phase 269 — Final Report (retrospective record)
 - **Phase 270** ([`PHASE270_FINAL_REPORT.md`](../research/phase270/PHASE270_FINAL_REPORT.md)) — Phase 270 — Final Report (retrospective record)
 - **Phase 271** ([`PHASE271_FINAL_REPORT.md`](../research/phase271/PHASE271_FINAL_REPORT.md)) — Phase 271 — Final Report (retrospective record)
+- **Phase 273** ([`PHASE273_FINAL_REPORT.md`](../research/phase273/PHASE273_FINAL_REPORT.md)) — Mersenne V4: Wieferich endpoint on the surviving class
+- **Phase 274** ([`PHASE274_FINAL_REPORT.md`](../research/phase274/PHASE274_FINAL_REPORT.md)) — ℓ-part Kummer order-lattice core (M1.2 proved; M1.1/M1.3/M1.4 corrected after refutation)
+- **Phase 275** ([`PHASE275_FINAL_REPORT.md`](../research/phase275/PHASE275_FINAL_REPORT.md)) — two-adic split (M2.1/M2.2 proved; M2.3–M2.5 refuted)

@@ -27904,6 +27904,16 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.Erdos479.psiRate_general_proved271
 #print axioms ProofGen.Erdos479.psiRate173_proved271
 
+-- Phases 273-275 (wave A: Mersenne V4; order-lattice M1 core; two-adic M2 split).
+#print axioms ProofGen.Erdos479.factorization_gt_of_residual_failure_mod_eight_four
+#print axioms ProofGen.Erdos479.wieferichTwo_of_residual_failure_mod_eight_four
+#print axioms ProofGen.Erdos479.kummerIndicatorTwo_four_eq_two
+#print axioms ProofGen.Erdos479.prime_dvd_orderOf_iff_pow_div_ne_one_of_not_sq
+#print axioms ProofGen.Erdos479.prime_dvd_orderOf_iff_kummerIndicator_eq_neg_one_of_not_sq
+#print axioms ProofGen.Erdos479.card_filter_dvd_orderOf_eq_of_not_sq
+#print axioms ProofGen.Erdos479.orderOf_two_dvd_two_mul_pred
+#print axioms ProofGen.Erdos479.twoPowPart_orderOf_four_eq_of_dvd_two_pow_add_one
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].

@@ -1,7 +1,7 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` — the `∀ᵉ`-binder infinitude statement over `solutionSet k`; by `solutionSet_eq_A` this is infinitude of `{n > 0 : n ∣ 2^n - k}` for `k ≠ 1` (see `Statement.lean`).
-- **Latest Phase**: **Phase 271** (`psiRate_general_proved271`: ψ-rate `O(X/(log X)^B)` unconditional for every `B`); Phases 9-271 committed on branch `erdos-479-phase9`. Erdős loop ongoing. *(Header refreshed 2026-12-18; previously stated Phase 266.)*
+- **Latest Phase**: **Phase 275** (`Phase275TwoAdicSplit.lean`: two-adic split M2.1/M2.2 proved, M2.3–M2.5 refuted as stated); Phases 273-275 in wave A alongside Phase 273 (`Phase273MersenneWieferich.lean`: Mersenne V4 Wieferich endpoint) and Phase 274 (`Phase274KummerOrderDescent.lean`: ℓ-part order-lattice core). Phases 9-271 committed on branch `erdos-479-phase9`. Erdős loop ongoing. *(Header refreshed 2026-12-18.)*
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (no new fixed $k$ solved unconditionally).
 
 ## Phases 183–271 (condensed index)
@@ -97,10 +97,13 @@ Added 2026-12-18 (hygiene pass): per-phase detail for 183–271 lives in `resear
 - Phase 269 (`Phase269MersenneTwoBang.lean`): imports back on the new layout; Mersenne two-Bang AP structure and mod-16 order dichotomy Record: `research/phase269/`.
 - Phase 270 (`Phase270APSecMoment.lean`): Phase 270-271: exact AP Parseval split; psi-rate O(X/log^B X) UNCONDITIONAL for every B Record: `research/phase270/`.
 - Phase 271 (`Phase271PsiRateGeneral.lean`): Phase 270-271: exact AP Parseval split; psi-rate O(X/log^B X) UNCONDITIONAL for every B Record: `research/phase271/`.
+- Phase 273 (`Phase273MersenneWieferich.lean`): Mersenne V4: on the surviving class `m ≡ 4 (mod 8)` a barrier failure forces `m+1` to be a base-2 Wieferich prime of unbounded order (`WieferichTwo`). Record: `research/phase273/`.
+- Phase 274 (`Phase274KummerOrderDescent.lean`): ℓ-part Kummer order-lattice core. M1.2 proved; M1.1/M1.3/M1.4 are FALSE as stated (counterexamples in the module header) and are proved here under their exact missing hypotheses (`¬ ℓ² ∣ p−1`, `¬ ℓ² ∣ q−1`). Record: `research/phase274/`.
+- Phase 275 (`Phase275TwoAdicSplit.lean`): two-adic split. M2.1 (`ord_q(2) ∣ 2(p−1)`) and M2.2 (2-part of `ord_q(4)` on the `+` side equals that of `p−1`) proved; M2.3–M2.5 refuted as stated. Record: `research/phase275/`.
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`19,282` jobs** (single-threaded), zero errors, zero `sorry` warnings. *(Refreshed 2026-12-18 hygiene pass; previously 19,264 at Phase 266.)*
-- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`27,722` audited declarations** (incl. Conjecture 84/199 headline theorems), foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms. Env-wide check `Tests/AxiomAudit.lean` separately audits 28,588 `ProofGen` theorems.
+- `lake build`: **Exit `0`**, **`19,288` jobs** (single-threaded), zero errors, zero `sorry` warnings. *(Refreshed 2026-12-18 after Phases 273-275.)*
+- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`27,730` audited declarations** (incl. Conjecture 84/199 headline theorems), foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms. Env-wide check `Tests/AxiomAudit.lean` separately audits 28,588 `ProofGen` theorems.
 
 ## Phase 238 Key Formalized Advances (wave 3, from the literature accelerators)
 1. **`LogDerivBound177` FULLY PROVED** (`exists_logDerivBound177_smallC238`): `|Im| ≥ 3` by the BC-only Song–Yao route (Phase 236) and `2 ≤ |Im| ≤ 3` by a compactness patch on the zero-free region; the `B` constant is non-explicit (documented).

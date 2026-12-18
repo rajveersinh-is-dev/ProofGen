@@ -357,6 +357,9 @@ ProofGen/
 - Phase 269 ([Phase269MersenneTwoBang.lean](./ProofGen/Erdos479/Phase269MersenneTwoBang.lean)): imports back on the new layout; Mersenne two-Bang AP structure and mod-16 order dichotomy [record](./research/phase269/PHASE269_FINAL_REPORT.md)
 - Phase 270 ([Phase270APSecMoment.lean](./ProofGen/Erdos479/Phase270APSecMoment.lean)): Phase 270-271: exact AP Parseval split; psi-rate O(X/log^B X) UNCONDITIONAL for every B [record](./research/phase270/PHASE270_FINAL_REPORT.md)
 - Phase 271 ([Phase271PsiRateGeneral.lean](./ProofGen/Erdos479/Phase271PsiRateGeneral.lean)): Phase 270-271: exact AP Parseval split; psi-rate O(X/log^B X) UNCONDITIONAL for every B [record](./research/phase271/PHASE271_FINAL_REPORT.md)
+- Phase 273 ([Phase273MersenneWieferich.lean](./ProofGen/Erdos479/Phase273MersenneWieferich.lean)): Mersenne V4: failure on `m ≡ 4 (mod 8)` forces `m+1` to be a base-2 Wieferich prime of unbounded order [record](./research/phase273/PHASE273_FINAL_REPORT.md)
+- Phase 274 ([Phase274KummerOrderDescent.lean](./ProofGen/Erdos479/Phase274KummerOrderDescent.lean)): ℓ-part Kummer order-lattice core; M1.2 proved, M1.1/M1.3/M1.4 refuted as stated and corrected forms proved [record](./research/phase274/PHASE274_FINAL_REPORT.md)
+- Phase 275 ([Phase275TwoAdicSplit.lean](./ProofGen/Erdos479/Phase275TwoAdicSplit.lean)): two-adic split M2.1/M2.2 proved; M2.3–M2.5 refuted as stated [record](./research/phase275/PHASE275_FINAL_REPORT.md)
 
 - Independent Programme E ([ProgrammeE.lean](./ProofGen/Erdos479/ProgrammeE.lean)): Teichmüller stabilization in `ZMod (p^E)`, fixed-prime power finiteness except `(p, k) = (3, -1)` (`finite_prime_pow_mem_A_of_not_novak`), and prime cyclotomic/Mersenne norm finiteness except `k = 2` (`finite_mersenne_prime_mem_A_of_ne_two`, `mersenne_prime_mem_A_two`).
 - [Main.lean](./ProofGen/Erdos479/Main.lean): Top-level unified entrypoints.
