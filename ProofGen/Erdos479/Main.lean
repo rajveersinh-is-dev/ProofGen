@@ -500,6 +500,7 @@ public import ProofGen.Erdos479.Phase284OrbitHRefuted
 public import ProofGen.Erdos479.Phase285KummerTailXLog
 public import ProofGen.Erdos479.Phase286MersenneMargin
 public import ProofGen.Erdos479.Phase288MersenneDischarge
+public import ProofGen.Erdos479.Phase289SignedEquidInstances
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

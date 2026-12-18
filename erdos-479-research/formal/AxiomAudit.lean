@@ -27950,6 +27950,11 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.Erdos479.PPowHypTwo_two_pow_proved
 #print axioms ProofGen.Erdos479.PPowHypTwoTwoPowOdd_proved
 
+-- Phase 289 (wave G: the only known instances of the sharp signed-equid wall).
+#print axioms ProofGen.Erdos479.signedEquidHypFour_zero
+#print axioms ProofGen.Erdos479.signedEquidHypFour_one
+#print axioms ProofGen.Erdos479.signedEquidHypFour_negOne
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].
