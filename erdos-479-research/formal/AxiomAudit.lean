@@ -28019,6 +28019,10 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.Erdos479.not_splitCompletely_M4_two
 #print axioms ProofGen.Erdos479.not_splitCompletely_M4_ell
 
+-- Phase 303 (wave I: KMN remainder splits exactly; refuted at k = 4^a).
+#print axioms ProofGen.Erdos479.kmnCharRemainder169_implies_apDev_kummer172
+#print axioms ProofGen.Erdos479.not_KMNCharRemainder169_four_pow
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].

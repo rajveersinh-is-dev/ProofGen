@@ -494,3 +494,4 @@ Scout/skip slots: Phases 87, 91, and 94 are scout-only (no independent record); 
 - **Phase 300** ([`PHASE300_FINAL_REPORT.md`](../research/phase300/PHASE300_FINAL_REPORT.md)) — second-moment defect bound ⇒ signed positivity; in-tree bound insufficient
 - **Phase 301** ([`PHASE301_FINAL_REPORT.md`](../research/phase301/PHASE301_FINAL_REPORT.md)) — `DeltaBasePosFour`/`SectorSplitHypFour` at odd `k = 3..15`
 - **Phase 302** ([`PHASE302_FINAL_REPORT.md`](../research/phase302/PHASE302_FINAL_REPORT.md)) — `E4'`/`Ek'` exception terms empty on the full range
+- **Phase 303** ([`PHASE303_FINAL_REPORT.md`](../research/phase303/PHASE303_FINAL_REPORT.md)) — KMN remainder splits exactly; refuted at `k = 4^a`
