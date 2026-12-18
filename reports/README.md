@@ -472,3 +472,5 @@ Scout/skip slots: Phases 87, 91, and 94 are scout-only (no independent record); 
 - **Phase 278** ([`PHASE278_FINAL_REPORT.md`](../research/phase278/PHASE278_FINAL_REPORT.md)) — class-count form of the pointwise budget M5.1–M5.3
 - **Phase 279** ([`PHASE279_FINAL_REPORT.md`](../research/phase279/PHASE279_FINAL_REPORT.md)) — bad-set density from `AvgOmega` (M3.2)
 - **Phase 280** ([`PHASE280_FINAL_REPORT.md`](../research/phase280/PHASE280_FINAL_REPORT.md)) — certificate lower bound for order witnesses (M4.2)
+- **Phase 281** ([`PHASE281_FINAL_REPORT.md`](../research/phase281/PHASE281_FINAL_REPORT.md)) — per-level uniform-split bridge (`PerLevelKummerDevFour`)
+- **Phase 282** ([`PHASE282_FINAL_REPORT.md`](../research/phase282/PHASE282_FINAL_REPORT.md)) — per-level strategy NO-GOs

@@ -493,6 +493,8 @@ public import ProofGen.Erdos479.Phase277OrderCertificates
 public import ProofGen.Erdos479.Phase278ClassCountBudget
 public import ProofGen.Erdos479.Phase279BadSetDensity
 public import ProofGen.Erdos479.Phase280CertificateCount
+public import ProofGen.Erdos479.Phase281UniformSplitBridge
+public import ProofGen.Erdos479.Phase282PerLevelNotSufficient
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

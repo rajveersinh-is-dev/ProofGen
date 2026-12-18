@@ -523,6 +523,8 @@ import ProofGen.Erdos479.Phase277OrderCertificates
 import ProofGen.Erdos479.Phase278ClassCountBudget
 import ProofGen.Erdos479.Phase279BadSetDensity
 import ProofGen.Erdos479.Phase280CertificateCount
+import ProofGen.Erdos479.Phase281UniformSplitBridge
+import ProofGen.Erdos479.Phase282PerLevelNotSufficient
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 

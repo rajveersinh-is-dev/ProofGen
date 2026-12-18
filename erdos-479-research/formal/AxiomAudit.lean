@@ -27926,6 +27926,11 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.Erdos479.card_badSet_le_of_avgOmega267
 #print axioms ProofGen.Erdos479.orderWitnessCountFour_ge_of_certificates
 
+-- Phases 281-282 (wave D: per-level uniform-split bridge; per-level strategy NO-GOs).
+#print axioms ProofGen.Erdos479.uniformSplitPlusOne_of_perLevelKummerDevFour
+#print axioms ProofGen.Erdos479.card_splitPrimesLe_M4_le_sq_not_suffices
+#print axioms ProofGen.Erdos479.apFinset169_card_le_not_suffices
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].

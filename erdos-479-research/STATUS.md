@@ -1,7 +1,7 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` — the `∀ᵉ`-binder infinitude statement over `solutionSet k`; by `solutionSet_eq_A` this is infinitude of `{n > 0 : n ∣ 2^n - k}` for `k ≠ 1` (see `Statement.lean`).
-- **Latest Phase**: **Phase 280** (`Phase280CertificateCount.lean`: certificate sets inject into order witnesses, M4.2), completing wave C with Phase 279 (`Phase279BadSetDensity.lean`: M3.2 bad-set density from `AvgOmega267`). Waves A-B (Phases 273-278) are committed as `3bf7c8e`/`51e6016`. Erdős loop ongoing. *(Header refreshed 2026-12-18.)*
+- **Latest Phase**: **Phase 282** (`Phase282PerLevelNotSufficient.lean`: NO-GOs on the crude per-level strategies), completing wave D with Phase 281 (`Phase281UniformSplitBridge.lean`: per-level uniform-split bridge `PerLevelKummerDevFour`). Waves A-C (Phases 273-280) are committed as `3bf7c8e`/`51e6016`/`fbc030e`. Erdős loop ongoing. *(Header refreshed 2026-12-18.)*
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (no new fixed $k$ solved unconditionally).
 
 ## Phases 183–271 (condensed index)
@@ -105,10 +105,12 @@ Added 2026-12-18 (hygiene pass): per-phase detail for 183–271 lives in `resear
 - Phase 278 (`Phase278ClassCountBudget.lean`): exact class-count form of the pointwise budget M5.1–M5.3 (`phi_mul_nu_sub_omega_eq_sum_classCount`, `badSetPointwise_one_iff_classCount`, `mainTerm_le_nuFour_of_classCount`). Record: `research/phase278/`.
 - Phase 279 (`Phase279BadSetDensity.lean`): bad-set density M3.2 from `AvgOmega267` × M3.1, with the memo's `∀ Y` corrected to `1 ≤ Y`. Record: `research/phase279/`.
 - Phase 280 (`Phase280CertificateCount.lean`): certificate sets inject into order witnesses M4.2 (`orderWitnessCountFour_ge_of_certificates`). Record: `research/phase280/`.
+- Phase 281 (`Phase281UniformSplitBridge.lean`): the uniform split target is canonically the per-level character remainder `PerLevelKummerDevFour`; proved `uniformSplitPlusOne_of_perLevelKummerDevFour`. Record: `research/phase281/`.
+- Phase 282 (`Phase282PerLevelNotSufficient.lean`): NO-GOs showing the crude per-level split-count and AP-count bounds cannot reach the Phase 124 target. Record: `research/phase282/`.
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`19,298` jobs** (single-threaded), zero errors, zero `sorry` warnings. *(Refreshed 2026-12-18 after Phases 279-280.)*
-- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`27,738` audited declarations** (incl. Conjecture 84/199 headline theorems), foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms. Env-wide check `Tests/AxiomAudit.lean` separately audits 28,588 `ProofGen` theorems.
+- `lake build`: **Exit `0`**, **`19,302` jobs** (single-threaded), zero errors, zero `sorry` warnings. *(Refreshed 2026-12-18 after Phases 281-282.)*
+- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`27,741` audited declarations** (incl. Conjecture 84/199 headline theorems), foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms. Env-wide check `Tests/AxiomAudit.lean` separately audits 28,588 `ProofGen` theorems.
 
 ## Phase 238 Key Formalized Advances (wave 3, from the literature accelerators)
 1. **`LogDerivBound177` FULLY PROVED** (`exists_logDerivBound177_smallC238`): `|Im| ≥ 3` by the BC-only Song–Yao route (Phase 236) and `2 ≤ |Im| ≤ 3` by a compactness patch on the zero-free region; the `B` constant is non-explicit (documented).

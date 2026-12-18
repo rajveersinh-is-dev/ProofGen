@@ -365,6 +365,8 @@ ProofGen/
 - Phase 278 ([Phase278ClassCountBudget.lean](./ProofGen/Erdos479/Phase278ClassCountBudget.lean)): exact class-count form of the pointwise signed budget (M5.1–M5.3) [record](./research/phase278/PHASE278_FINAL_REPORT.md)
 - Phase 279 ([Phase279BadSetDensity.lean](./ProofGen/Erdos479/Phase279BadSetDensity.lean)): bad-set density bound from `AvgOmega267` and the 6Y³ small-order count (M3.2) [record](./research/phase279/PHASE279_FINAL_REPORT.md)
 - Phase 280 ([Phase280CertificateCount.lean](./ProofGen/Erdos479/Phase280CertificateCount.lean)): certificate sets inject into order witnesses (M4.2) [record](./research/phase280/PHASE280_FINAL_REPORT.md)
+- Phase 281 ([Phase281UniformSplitBridge.lean](./ProofGen/Erdos479/Phase281UniformSplitBridge.lean)): uniform split target canonicalised as `PerLevelKummerDevFour`; bridge to `UniformSplitPlusOneHypFour` [record](./research/phase281/PHASE281_FINAL_REPORT.md)
+- Phase 282 ([Phase282PerLevelNotSufficient.lean](./ProofGen/Erdos479/Phase282PerLevelNotSufficient.lean)): NO-GOs retiring the crude per-level split/AP strategies [record](./research/phase282/PHASE282_FINAL_REPORT.md)
 
 - Independent Programme E ([ProgrammeE.lean](./ProofGen/Erdos479/ProgrammeE.lean)): Teichmüller stabilization in `ZMod (p^E)`, fixed-prime power finiteness except `(p, k) = (3, -1)` (`finite_prime_pow_mem_A_of_not_novak`), and prime cyclotomic/Mersenne norm finiteness except `k = 2` (`finite_mersenne_prime_mem_A_of_ne_two`, `mersenne_prime_mem_A_two`).
 - [Main.lean](./ProofGen/Erdos479/Main.lean): Top-level unified entrypoints.
