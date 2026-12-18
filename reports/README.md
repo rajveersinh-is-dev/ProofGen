@@ -477,3 +477,4 @@ Scout/skip slots: Phases 87, 91, and 94 are scout-only (no independent record); 
 - **Phase 283** ([`PHASE283_FINAL_REPORT.md`](../research/phase283/PHASE283_FINAL_REPORT.md)) — `APSecMomentHyp` ⇒ `APDevSmallHyp172` composition
 - **Phase 284** ([`PHASE284_FINAL_REPORT.md`](../research/phase284/PHASE284_FINAL_REPORT.md)) — `OrbitHRemainderTwo` refuted at `k = 2^a`
 - **Phase 285** ([`PHASE285_FINAL_REPORT.md`](../research/phase285/PHASE285_FINAL_REPORT.md)) — Kummer tail at `X/log X`
+- **Phase 286** ([`PHASE286_FINAL_REPORT.md`](../research/phase286/PHASE286_FINAL_REPORT.md)) — `MersenneMaxPrimeFacHyp` proved

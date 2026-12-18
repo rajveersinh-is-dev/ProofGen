@@ -370,6 +370,7 @@ ProofGen/
 - Phase 283 ([Phase283APDevSmallCompose.lean](./ProofGen/Erdos479/Phase283APDevSmallCompose.lean)): `APSecMomentHyp` ⇒ `APDevSmallHyp172` composition [record](./research/phase283/PHASE283_FINAL_REPORT.md)
 - Phase 284 ([Phase284OrbitHRefuted.lean](./ProofGen/Erdos479/Phase284OrbitHRefuted.lean)): the ℓ²-centre `OrbitHRemainderTwo` is refuted at `k = 2^a` [record](./research/phase284/PHASE284_FINAL_REPORT.md)
 - Phase 285 ([Phase285KummerTailXLog.lean](./ProofGen/Erdos479/Phase285KummerTailXLog.lean)): first unconditional Kummer tail at `X/log X`; small-tranche trivial scale [record](./research/phase285/PHASE285_FINAL_REPORT.md)
+- Phase 286 ([Phase286MersenneMargin.lean](./ProofGen/Erdos479/Phase286MersenneMargin.lean)): **`MersenneMaxPrimeFacHyp` proved** via the AP margin `m/2+1 ≤ i` on the `m ≡ 4 (mod 8)` residual class [record](./research/phase286/PHASE286_FINAL_REPORT.md)
 
 - Independent Programme E ([ProgrammeE.lean](./ProofGen/Erdos479/ProgrammeE.lean)): Teichmüller stabilization in `ZMod (p^E)`, fixed-prime power finiteness except `(p, k) = (3, -1)` (`finite_prime_pow_mem_A_of_not_novak`), and prime cyclotomic/Mersenne norm finiteness except `k = 2` (`finite_mersenne_prime_mem_A_of_ne_two`, `mersenne_prime_mem_A_two`).
 - [Main.lean](./ProofGen/Erdos479/Main.lean): Top-level unified entrypoints.

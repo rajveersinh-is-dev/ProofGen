@@ -1,7 +1,7 @@
 # ProofGen — Erdős Problem 479 Status
 
 - **Conjecture**: `ProofGen.Erdos479.Erdos479Statement` — the `∀ᵉ`-binder infinitude statement over `solutionSet k`; by `solutionSet_eq_A` this is infinitude of `{n > 0 : n ∣ 2^n - k}` for `k ≠ 1` (see `Statement.lean`).
-- **Latest Phase**: **Phase 285** (`Phase285KummerTailXLog.lean`: first unconditional Kummer tail at `X/log X`), completing wave E with Phase 283 (`Phase283APDevSmallCompose.lean`: `APSecMomentHyp` ⇒ `APDevSmallHyp172`) and Phase 284 (`Phase284OrbitHRefuted.lean`: `OrbitHRemainderTwo` refuted at `k = 2^a`). Waves A–D (Phases 273–282) are committed as `3bf7c8e`/`51e6016`/`fbc030e`/`d812da0`. Erdős loop ongoing. *(Header refreshed 2026-12-18.)*
+- **Latest Phase**: **Phase 286** (`Phase286MersenneMargin.lean`: `MersenneMaxPrimeFacHyp` proved via the AP margin), completing wave F with the Phase 285 Kummer tail (`Phase285KummerTailXLog.lean`). Waves A–E (Phases 273–285) are committed as `3bf7c8e`/`51e6016`/`fbc030e`/`d812da0`/`0980d4a`. Erdős loop ongoing. *(Header refreshed 2026-12-18.)*
 - **Conjecture Verdict**: **OPEN on $K_{\mathrm{remaining}} = \mathbb Z \setminus (\{0, -1, 1\} \cup \{\pm 2^i : i \ge 1\})$** (no new fixed $k$ solved unconditionally).
 
 ## Phases 183–271 (condensed index)
@@ -110,10 +110,11 @@ Added 2026-12-18 (hygiene pass): per-phase detail for 183–271 lives in `resear
 - Phase 283 (`Phase283APDevSmallCompose.lean`): `APSecMomentHyp` ⇒ `APDevSmallHyp172` composition (`apDevSmallHyp172_of_apSecMoment`), removing `BVLevelSum183` from the consumer signature. Record: `research/phase283/`.
 - Phase 284 (`Phase284OrbitHRefuted.lean`): the ℓ²-centre `OrbitHRemainderTwo` is formally refuted at `k = 2^a` (`not_orbitHRemainderTwo_two_pow`); the H-centred object is absent from the tree. Record: `research/phase284/`.
 - Phase 285 (`Phase285KummerTailXLog.lean`): first unconditional Kummer tail bound at `X/log X` (`sum_kummerDev_tail_le_X_log220`, C = 8) and the small-tranche trivial scale. Record: `research/phase285/`.
+- Phase 286 (`Phase286MersenneMargin.lean`): **`MersenneMaxPrimeFacHyp` proved** (`mersenneMaxPrimeFacHyp_proved`): on the `m ≡ 4 (mod 8)` residual class the AP prime `3m/2+1` forces the margin `m/2+1 ≤ i` under failure, contradicting `m ≥ 2i+2`. Record: `research/phase286/`. This input is no longer open; Erdős 479 remains OPEN via the analytic PIT/abc-type inputs.
 
 ## Verification Snapshot (Latest Run)
-- `lake build`: **Exit `0`**, **`19,308` jobs** (single-threaded), zero errors, zero `sorry` warnings. *(Refreshed 2026-12-18 after Phases 283-285.)*
-- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`27,745` audited declarations** (incl. Conjecture 84/199 headline theorems), foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms. Env-wide check `Tests/AxiomAudit.lean` separately audits 28,588 `ProofGen` theorems.
+- `lake build`: **Exit `0`**, **`19,310` jobs** (single-threaded), zero errors, zero `sorry` warnings. *(Refreshed 2026-12-18 after Phase 286.)*
+- `lake env lean erdos-479-research/formal/AxiomAudit.lean`: **Exit `0`**, **`27,747` audited declarations** (incl. Conjecture 84/199 headline theorems), foundational axioms only (`[propext, Classical.choice, Quot.sound]`), zero non-standard axioms. Env-wide check `Tests/AxiomAudit.lean` separately audits 28,588 `ProofGen` theorems.
 
 ## Phase 238 Key Formalized Advances (wave 3, from the literature accelerators)
 1. **`LogDerivBound177` FULLY PROVED** (`exists_logDerivBound177_smallC238`): `|Im| ≥ 3` by the BC-only Song–Yao route (Phase 236) and `2 ≤ |Im| ≤ 3` by a compactness patch on the zero-free region; the `B` constant is non-explicit (documented).

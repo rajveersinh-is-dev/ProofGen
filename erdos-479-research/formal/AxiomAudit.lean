@@ -27941,6 +27941,10 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.Erdos479.sum_kummerDev_tail_le_X_log220
 #print axioms ProofGen.Erdos479.sum_kummerDev_small_le_trivial220
 
+-- Phase 286 (wave F: AP margin closes MersenneMaxPrimeFacHyp).
+#print axioms ProofGen.Erdos479.half_add_one_le_of_residual_failure_mod_eight_four
+#print axioms ProofGen.Erdos479.mersenneMaxPrimeFacHyp_proved
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].

@@ -498,6 +498,7 @@ public import ProofGen.Erdos479.Phase282PerLevelNotSufficient
 public import ProofGen.Erdos479.Phase283APDevSmallCompose
 public import ProofGen.Erdos479.Phase284OrbitHRefuted
 public import ProofGen.Erdos479.Phase285KummerTailXLog
+public import ProofGen.Erdos479.Phase286MersenneMargin
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
