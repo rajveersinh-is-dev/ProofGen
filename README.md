@@ -388,6 +388,9 @@ ProofGen/
 - Phase 301 ([Phase301DeltaDescents.lean](./ProofGen/Erdos479/Phase301DeltaDescents.lean)): `DeltaBasePosFour` and `SectorSplitHypFour` at odd `k = 3, 7, 9, 11, 13, 15` by fourth-power descent [record](./research/phase301/PHASE301_FINAL_REPORT.md)
 - Phase 302 ([Phase302ExceptionEmpty.lean](./ProofGen/Erdos479/Phase302ExceptionEmpty.lean)): the `E4'`/`Ek'` exception terms of `PerLevelKummerDevFour` are empty on the full range (`not_splitCompletely_M4_two/ell`) [record](./research/phase302/PHASE302_FINAL_REPORT.md)
 - Phase 303 ([Phase303KMNConverse.lean](./ProofGen/Erdos479/Phase303KMNConverse.lean)): `KMNCharRemainder169` splits exactly into the AP and Kummer remainders, and is refuted at `k = 4^a` [record](./research/phase303/PHASE303_FINAL_REPORT.md)
+- Phase 304 ([Phase304MkM4Split.lean](./ProofGen/Erdos479/Phase304MkM4Split.lean)): `Mk`/`M4` split sets agree at `k = 4` outside the exceptions; ratio criterion [record](./research/phase304/PHASE304_FINAL_REPORT.md)
+- Phase 305 ([Phase305PairAnchor.lean](./ProofGen/Erdos479/Phase305PairAnchor.lean)): `H_pair → H_anchor_pair` bookkeeping [record](./research/phase305/PHASE305_FINAL_REPORT.md)
+- Phase 306 ([Phase306ExpFamAudit.lean](./ProofGen/Erdos479/Phase306ExpFamAudit.lean)): `¬ ExpFamAP (−2)` and the `NAPUnbounded` audit identity [record](./research/phase306/PHASE306_FINAL_REPORT.md)
 
 - Independent Programme E ([ProgrammeE.lean](./ProofGen/Erdos479/ProgrammeE.lean)): Teichmüller stabilization in `ZMod (p^E)`, fixed-prime power finiteness except `(p, k) = (3, -1)` (`finite_prime_pow_mem_A_of_not_novak`), and prime cyclotomic/Mersenne norm finiteness except `k = 2` (`finite_mersenne_prime_mem_A_of_ne_two`, `mersenne_prime_mem_A_two`).
 - [Main.lean](./ProofGen/Erdos479/Main.lean): Top-level unified entrypoints.

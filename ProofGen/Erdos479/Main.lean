@@ -515,6 +515,9 @@ public import ProofGen.Erdos479.Phase300ClassCountSecondMoment
 public import ProofGen.Erdos479.Phase301DeltaDescents
 public import ProofGen.Erdos479.Phase302ExceptionEmpty
 public import ProofGen.Erdos479.Phase303KMNConverse
+public import ProofGen.Erdos479.Phase304MkM4Split
+public import ProofGen.Erdos479.Phase305PairAnchor
+public import ProofGen.Erdos479.Phase306ExpFamAudit
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

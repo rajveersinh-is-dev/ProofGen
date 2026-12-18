@@ -495,3 +495,6 @@ Scout/skip slots: Phases 87, 91, and 94 are scout-only (no independent record); 
 - **Phase 301** ([`PHASE301_FINAL_REPORT.md`](../research/phase301/PHASE301_FINAL_REPORT.md)) — `DeltaBasePosFour`/`SectorSplitHypFour` at odd `k = 3..15`
 - **Phase 302** ([`PHASE302_FINAL_REPORT.md`](../research/phase302/PHASE302_FINAL_REPORT.md)) — `E4'`/`Ek'` exception terms empty on the full range
 - **Phase 303** ([`PHASE303_FINAL_REPORT.md`](../research/phase303/PHASE303_FINAL_REPORT.md)) — KMN remainder splits exactly; refuted at `k = 4^a`
+- **Phase 304** ([`PHASE304_FINAL_REPORT.md`](../research/phase304/PHASE304_FINAL_REPORT.md)) — `Mk`/`M4` split equality at `k = 4`; ratio criterion
+- **Phase 305** ([`PHASE305_FINAL_REPORT.md`](../research/phase305/PHASE305_FINAL_REPORT.md)) — `H_pair → H_anchor_pair`
+- **Phase 306** ([`PHASE306_FINAL_REPORT.md`](../research/phase306/PHASE306_FINAL_REPORT.md)) — `ExpFamAP` audit lemmas

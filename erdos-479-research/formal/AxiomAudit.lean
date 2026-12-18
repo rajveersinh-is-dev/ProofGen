@@ -28023,6 +28023,17 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.Erdos479.kmnCharRemainder169_implies_apDev_kummer172
 #print axioms ProofGen.Erdos479.not_KMNCharRemainder169_four_pow
 
+-- Phase 306 (wave J: ExpFamAP audit).
+#print axioms ProofGen.Erdos479.not_ExpFamAP_neg_two
+#print axioms ProofGen.Erdos479.NAPUnbounded_iff_unbounded_odd_mem_A
+
+-- Phase 305 (wave J: H_pair implies the anchored pair condition).
+#print axioms ProofGen.Erdos479.H_pair_implies_H_anchor_pair
+
+-- Phase 304 (wave J: Mk/M4 split sets agree at k = 4 outside the exceptions).
+#print axioms ProofGen.Erdos479.splitPrimesLe_Mk_four_eq_M4
+#print axioms ProofGen.Erdos479.mem_splitPrimesLe_Mk_iff_ratio_of_mem_M4
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].

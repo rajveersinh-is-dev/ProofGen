@@ -545,6 +545,9 @@ import ProofGen.Erdos479.Phase300ClassCountSecondMoment
 import ProofGen.Erdos479.Phase301DeltaDescents
 import ProofGen.Erdos479.Phase302ExceptionEmpty
 import ProofGen.Erdos479.Phase303KMNConverse
+import ProofGen.Erdos479.Phase304MkM4Split
+import ProofGen.Erdos479.Phase305PairAnchor
+import ProofGen.Erdos479.Phase306ExpFamAudit
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 
