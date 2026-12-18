@@ -478,3 +478,5 @@ Scout/skip slots: Phases 87, 91, and 94 are scout-only (no independent record); 
 - **Phase 284** ([`PHASE284_FINAL_REPORT.md`](../research/phase284/PHASE284_FINAL_REPORT.md)) — `OrbitHRemainderTwo` refuted at `k = 2^a`
 - **Phase 285** ([`PHASE285_FINAL_REPORT.md`](../research/phase285/PHASE285_FINAL_REPORT.md)) — Kummer tail at `X/log X`
 - **Phase 286** ([`PHASE286_FINAL_REPORT.md`](../research/phase286/PHASE286_FINAL_REPORT.md)) — `MersenneMaxPrimeFacHyp` proved
+- **Phase 287** ([`PHASE287_FINAL_REPORT.md`](../research/phase287/PHASE287_FINAL_REPORT.md)) — `DedekindNZ223`/`SmallTranche221` refuted at `k = 1`
+- **Phase 288** ([`PHASE288_FINAL_REPORT.md`](../research/phase288/PHASE288_FINAL_REPORT.md)) — Mersenne consumers discharged

@@ -27945,6 +27945,11 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.Erdos479.half_add_one_le_of_residual_failure_mod_eight_four
 #print axioms ProofGen.Erdos479.mersenneMaxPrimeFacHyp_proved
 
+-- Phase 288 (wave F: Mersenne consumers discharged unconditionally).
+#print axioms ProofGen.Erdos479.mersenneAdmHyp_proved
+#print axioms ProofGen.Erdos479.PPowHypTwo_two_pow_proved
+#print axioms ProofGen.Erdos479.PPowHypTwoTwoPowOdd_proved
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].

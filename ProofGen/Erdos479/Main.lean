@@ -499,6 +499,7 @@ public import ProofGen.Erdos479.Phase283APDevSmallCompose
 public import ProofGen.Erdos479.Phase284OrbitHRefuted
 public import ProofGen.Erdos479.Phase285KummerTailXLog
 public import ProofGen.Erdos479.Phase286MersenneMargin
+public import ProofGen.Erdos479.Phase288MersenneDischarge
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
