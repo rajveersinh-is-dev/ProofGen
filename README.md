@@ -367,6 +367,9 @@ ProofGen/
 - Phase 280 ([Phase280CertificateCount.lean](./ProofGen/Erdos479/Phase280CertificateCount.lean)): certificate sets inject into order witnesses (M4.2) [record](./research/phase280/PHASE280_FINAL_REPORT.md)
 - Phase 281 ([Phase281UniformSplitBridge.lean](./ProofGen/Erdos479/Phase281UniformSplitBridge.lean)): uniform split target canonicalised as `PerLevelKummerDevFour`; bridge to `UniformSplitPlusOneHypFour` [record](./research/phase281/PHASE281_FINAL_REPORT.md)
 - Phase 282 ([Phase282PerLevelNotSufficient.lean](./ProofGen/Erdos479/Phase282PerLevelNotSufficient.lean)): NO-GOs retiring the crude per-level split/AP strategies [record](./research/phase282/PHASE282_FINAL_REPORT.md)
+- Phase 283 ([Phase283APDevSmallCompose.lean](./ProofGen/Erdos479/Phase283APDevSmallCompose.lean)): `APSecMomentHyp` ⇒ `APDevSmallHyp172` composition [record](./research/phase283/PHASE283_FINAL_REPORT.md)
+- Phase 284 ([Phase284OrbitHRefuted.lean](./ProofGen/Erdos479/Phase284OrbitHRefuted.lean)): the ℓ²-centre `OrbitHRemainderTwo` is refuted at `k = 2^a` [record](./research/phase284/PHASE284_FINAL_REPORT.md)
+- Phase 285 ([Phase285KummerTailXLog.lean](./ProofGen/Erdos479/Phase285KummerTailXLog.lean)): first unconditional Kummer tail at `X/log X`; small-tranche trivial scale [record](./research/phase285/PHASE285_FINAL_REPORT.md)
 
 - Independent Programme E ([ProgrammeE.lean](./ProofGen/Erdos479/ProgrammeE.lean)): Teichmüller stabilization in `ZMod (p^E)`, fixed-prime power finiteness except `(p, k) = (3, -1)` (`finite_prime_pow_mem_A_of_not_novak`), and prime cyclotomic/Mersenne norm finiteness except `k = 2` (`finite_mersenne_prime_mem_A_of_ne_two`, `mersenne_prime_mem_A_two`).
 - [Main.lean](./ProofGen/Erdos479/Main.lean): Top-level unified entrypoints.

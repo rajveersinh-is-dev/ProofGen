@@ -495,6 +495,9 @@ public import ProofGen.Erdos479.Phase279BadSetDensity
 public import ProofGen.Erdos479.Phase280CertificateCount
 public import ProofGen.Erdos479.Phase281UniformSplitBridge
 public import ProofGen.Erdos479.Phase282PerLevelNotSufficient
+public import ProofGen.Erdos479.Phase283APDevSmallCompose
+public import ProofGen.Erdos479.Phase284OrbitHRefuted
+public import ProofGen.Erdos479.Phase285KummerTailXLog
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

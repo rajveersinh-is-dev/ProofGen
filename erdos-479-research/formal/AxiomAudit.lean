@@ -27931,6 +27931,16 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.Erdos479.card_splitPrimesLe_M4_le_sq_not_suffices
 #print axioms ProofGen.Erdos479.apFinset169_card_le_not_suffices
 
+-- Phase 283 (wave E: AP-dev composition from the second-moment input).
+#print axioms ProofGen.Erdos479.apDevSmallHyp172_of_apSecMoment
+
+-- Phase 284 (wave E: the ℓ²-centre OrbitH remainder is refuted at k = 2^a).
+#print axioms ProofGen.Erdos479.not_orbitHRemainderTwo_two_pow
+
+-- Phase 285 (wave E: unconditional Kummer tail at X/log X; small-tranche trivial scale).
+#print axioms ProofGen.Erdos479.sum_kummerDev_tail_le_X_log220
+#print axioms ProofGen.Erdos479.sum_kummerDev_small_le_trivial220
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].

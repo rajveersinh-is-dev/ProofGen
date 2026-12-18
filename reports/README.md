@@ -474,3 +474,6 @@ Scout/skip slots: Phases 87, 91, and 94 are scout-only (no independent record); 
 - **Phase 280** ([`PHASE280_FINAL_REPORT.md`](../research/phase280/PHASE280_FINAL_REPORT.md)) — certificate lower bound for order witnesses (M4.2)
 - **Phase 281** ([`PHASE281_FINAL_REPORT.md`](../research/phase281/PHASE281_FINAL_REPORT.md)) — per-level uniform-split bridge (`PerLevelKummerDevFour`)
 - **Phase 282** ([`PHASE282_FINAL_REPORT.md`](../research/phase282/PHASE282_FINAL_REPORT.md)) — per-level strategy NO-GOs
+- **Phase 283** ([`PHASE283_FINAL_REPORT.md`](../research/phase283/PHASE283_FINAL_REPORT.md)) — `APSecMomentHyp` ⇒ `APDevSmallHyp172` composition
+- **Phase 284** ([`PHASE284_FINAL_REPORT.md`](../research/phase284/PHASE284_FINAL_REPORT.md)) — `OrbitHRemainderTwo` refuted at `k = 2^a`
+- **Phase 285** ([`PHASE285_FINAL_REPORT.md`](../research/phase285/PHASE285_FINAL_REPORT.md)) — Kummer tail at `X/log X`
