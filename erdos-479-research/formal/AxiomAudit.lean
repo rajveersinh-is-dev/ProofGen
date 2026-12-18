@@ -27980,6 +27980,9 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.Erdos479.idealSummatory_le_sq_mul_zeta_two223
 #print axioms ProofGen.Erdos479.classNumber_le_zeta_two_pow223
 
+-- Phase 295 (wave H: bounded-level range of the uniform split bound).
+#print axioms ProofGen.Erdos479.uniformSplitPlusOne_bounded_level
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].

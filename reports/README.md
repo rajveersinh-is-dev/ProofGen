@@ -486,3 +486,4 @@ Scout/skip slots: Phases 87, 91, and 94 are scout-only (no independent record); 
 - **Phase 292** ([`PHASE292_FINAL_REPORT.md`](../research/phase292/PHASE292_FINAL_REPORT.md)) — `ζ_K` dominated by a power of `ζ`, `ζ_K(2) ≤ 2^d`
 - **Phase 293** ([`PHASE293_FINAL_REPORT.md`](../research/phase293/PHASE293_FINAL_REPORT.md)) — order-witness inequality fails at `p = 13`
 - **Phase 294** ([`PHASE294_FINAL_REPORT.md`](../research/phase294/PHASE294_FINAL_REPORT.md)) — explicit class-number bound from `ζ_K(2) ≤ 2^d`
+- **Phase 295** ([`PHASE295_FINAL_REPORT.md`](../research/phase295/PHASE295_FINAL_REPORT.md)) — bounded-level range of the uniform split bound
