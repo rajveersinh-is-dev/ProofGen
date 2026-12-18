@@ -550,6 +550,8 @@ import ProofGen.Erdos479.Phase305PairAnchor
 import ProofGen.Erdos479.Phase306ExpFamAudit
 import ProofGen.Erdos479.Phase307SignedObstructions
 import ProofGen.Erdos479.Phase308BadSetCensus
+import ProofGen.Erdos479.Phase309DeltaMoreK
+import ProofGen.Erdos479.Phase310KummerPaired
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 

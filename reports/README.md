@@ -500,3 +500,5 @@ Scout/skip slots: Phases 87, 91, and 94 are scout-only (no independent record); 
 - **Phase 306** ([`PHASE306_FINAL_REPORT.md`](../research/phase306/PHASE306_FINAL_REPORT.md)) — `ExpFamAP` audit lemmas
 - **Phase 307** ([`PHASE307_FINAL_REPORT.md`](../research/phase307/PHASE307_FINAL_REPORT.md)) — signed-wall obstruction lemmas
 - **Phase 308** ([`PHASE308_FINAL_REPORT.md`](../research/phase308/PHASE308_FINAL_REPORT.md)) — exact bad-set census at 73
+- **Phase 309** ([`PHASE309_FINAL_REPORT.md`](../research/phase309/PHASE309_FINAL_REPORT.md)) — `SectorSplitHypFour` at `k = 5, 17`
+- **Phase 310** ([`PHASE310_FINAL_REPORT.md`](../research/phase310/PHASE310_FINAL_REPORT.md)) — real paired Kummer form (factor 4)

@@ -520,6 +520,8 @@ public import ProofGen.Erdos479.Phase305PairAnchor
 public import ProofGen.Erdos479.Phase306ExpFamAudit
 public import ProofGen.Erdos479.Phase307SignedObstructions
 public import ProofGen.Erdos479.Phase308BadSetCensus
+public import ProofGen.Erdos479.Phase309DeltaMoreK
+public import ProofGen.Erdos479.Phase310KummerPaired
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

@@ -28041,6 +28041,13 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.Erdos479.totient_ordFour_le_half
 #print axioms ProofGen.Erdos479.charSecondMomentTermFour_four_seven_ne_zero
 
+-- Phase 310 (wave J: paired real form of the a = 4 Kummer sum).
+#print axioms ProofGen.Erdos479.sum_erase_four_eq_four_re_half
+
+-- Phase 309 (wave J: more SectorSplitHypFour instances).
+#print axioms ProofGen.Erdos479.sectorSplitHypFour_five
+#print axioms ProofGen.Erdos479.sectorSplitHypFour_seventeen
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].
