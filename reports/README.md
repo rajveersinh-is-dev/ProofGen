@@ -467,3 +467,6 @@ Scout/skip slots: Phases 87, 91, and 94 are scout-only (no independent record); 
 - **Phase 273** ([`PHASE273_FINAL_REPORT.md`](../research/phase273/PHASE273_FINAL_REPORT.md)) — Mersenne V4: Wieferich endpoint on the surviving class
 - **Phase 274** ([`PHASE274_FINAL_REPORT.md`](../research/phase274/PHASE274_FINAL_REPORT.md)) — ℓ-part Kummer order-lattice core (M1.2 proved; M1.1/M1.3/M1.4 corrected after refutation)
 - **Phase 275** ([`PHASE275_FINAL_REPORT.md`](../research/phase275/PHASE275_FINAL_REPORT.md)) — two-adic split (M2.1/M2.2 proved; M2.3–M2.5 refuted)
+- **Phase 276** ([`PHASE276_FINAL_REPORT.md`](../research/phase276/PHASE276_FINAL_REPORT.md)) — small-order count M3.1
+- **Phase 277** ([`PHASE277_FINAL_REPORT.md`](../research/phase277/PHASE277_FINAL_REPORT.md)) — per-class order certificates M4.1/M4.3
+- **Phase 278** ([`PHASE278_FINAL_REPORT.md`](../research/phase278/PHASE278_FINAL_REPORT.md)) — class-count form of the pointwise budget M5.1–M5.3

@@ -518,6 +518,9 @@ import ProofGen.Erdos479.Phase271PsiRateGeneral
 import ProofGen.Erdos479.Phase273MersenneWieferich
 import ProofGen.Erdos479.Phase274KummerOrderDescent
 import ProofGen.Erdos479.Phase275TwoAdicSplit
+import ProofGen.Erdos479.Phase276SmallOrderCount
+import ProofGen.Erdos479.Phase277OrderCertificates
+import ProofGen.Erdos479.Phase278ClassCountBudget
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 

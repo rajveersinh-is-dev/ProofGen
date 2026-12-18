@@ -488,6 +488,9 @@ public import ProofGen.Erdos479.Phase271PsiRateGeneral
 public import ProofGen.Erdos479.Phase273MersenneWieferich
 public import ProofGen.Erdos479.Phase274KummerOrderDescent
 public import ProofGen.Erdos479.Phase275TwoAdicSplit
+public import ProofGen.Erdos479.Phase276SmallOrderCount
+public import ProofGen.Erdos479.Phase277OrderCertificates
+public import ProofGen.Erdos479.Phase278ClassCountBudget
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

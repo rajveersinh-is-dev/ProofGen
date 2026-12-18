@@ -27914,6 +27914,14 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.Erdos479.orderOf_two_dvd_two_mul_pred
 #print axioms ProofGen.Erdos479.twoPowPart_orderOf_four_eq_of_dvd_two_pow_add_one
 
+-- Phases 276-278 (wave B: small-order count; per-class order certificates; class-count budget form).
+#print axioms ProofGen.Erdos479.card_filter_totient_ordFour_le254
+#print axioms ProofGen.Erdos479.exists_hit_of_no_small_candidate
+#print axioms ProofGen.Erdos479.exists_hit_at_pred_with_order
+#print axioms ProofGen.Erdos479.phi_mul_nu_sub_omega_eq_sum_classCount
+#print axioms ProofGen.Erdos479.badSetPointwise_one_iff_classCount
+#print axioms ProofGen.Erdos479.mainTerm_le_nuFour_of_classCount
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].
