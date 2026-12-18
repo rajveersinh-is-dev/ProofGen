@@ -12,7 +12,7 @@ public import Mathlib.Tactic
    via `induced_shortest_path_isTree` on a diametral pair.
 2. `conjecture84_of_two_rad_sub_one_le_diam`: if `G.Connected`, `0 < G.minDegree`, and
    `2 * (radius G).toNat - 1 ≤ G.diam`, then `2 * rad / δ ≤ tree(G)`.
-3. `conjecture84_isTree`: trees satisfy Conjecture 84.
+3. `conjecture84_isTree` (in `Conjecture84General`): trees satisfy Conjecture 84.
 -/
 
 set_option linter.unusedSectionVars false

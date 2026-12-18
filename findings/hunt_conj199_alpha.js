@@ -1,5 +1,41 @@
+'use strict';
 // Search for connected graphs with tree(G) <= alpha(G) and kappa(G) >= alpha(G) - 2
 // (necessary condition for any counterexample to Conjecture 199 via Chvatal-Erdos).
+
+// ---------------------------------------------------------------- RNG / CLI
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function fisherYates(arr, rng) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  }
+  return arr;
+}
+const ARGS = process.argv.slice(2);
+function argValue(name) {
+  for (let i = 0; i < ARGS.length; i++) {
+    if (ARGS[i] === name) return ARGS[++i];
+    if (ARGS[i].startsWith(name + '=')) return ARGS[i].slice(name.length + 1);
+  }
+  return null;
+}
+if (ARGS.includes('--help')) {
+  console.log('usage: node hunt_conj199_alpha.js [--seed <n>] [--trials <n>] [--k-max <n>] [--m-max <n>]');
+  process.exit(0);
+}
+const SEED = parseInt(argValue('--seed') || '12345', 10) >>> 0;
+const TRIALS = Math.max(1, parseInt(argValue('--trials') || '300', 10) || 300);
+const K_MAX = Math.max(2, parseInt(argValue('--k-max') || '4', 10) || 4);
+const M_MAX = Math.max(3, parseInt(argValue('--m-max') || '8', 10) || 8);
+const rng = mulberry32(SEED);
 
 function isConnectedMask(n, adj, mask) {
   if (mask === 0) return false;
@@ -85,24 +121,24 @@ function hasHamPath(n, adj) {
 // where each vertex in I_a has >= k neighbors in K_m, and kappa = k, a >= k + 2.
 let minGap = 999;
 let alphaLeTree = 0;
-for (let k = 2; k <= 4; k++) {
-  for (let m = k + 1; m <= 8; m++) {
+for (let k = 2; k <= K_MAX; k++) {
+  for (let m = k + 1; m <= M_MAX; m++) {
     const a = k + 2;
     const n = m + a;
     if (n > 13) continue;
-    for (let trial = 0; trial < 300; trial++) {
+    for (let trial = 0; trial < TRIALS; trial++) {
       const adj = new Int32Array(n);
       // Random dense graph on 0..m-1
-      const pS = 0.5 + 0.5 * Math.random();
+      const pS = 0.5 + 0.5 * rng();
       for (let i = 0; i < m; i++) {
         for (let j = i + 1; j < m; j++) {
-          if (Math.random() < pS) { adj[i] |= (1 << j); adj[j] |= (1 << i); }
+          if (rng() < pS) { adj[i] |= (1 << j); adj[j] |= (1 << i); }
         }
       }
       // Connect each x in m..n-1 to k..k+1 vertices of 0..m-1
       for (let x = m; x < n; x++) {
-        const deg = k + (Math.random() < 0.2 ? 1 : 0);
-        const perm = Array.from({length: m}, (_, idx) => idx).sort(() => Math.random() - 0.5);
+        const deg = k + (rng() < 0.2 ? 1 : 0);
+        const perm = fisherYates(Array.from({ length: m }, (_, idx) => idx), rng);
         for (let r = 0; r < deg; r++) {
           const u = perm[r];
           adj[x] |= (1 << u); adj[u] |= (1 << x);
@@ -123,4 +159,4 @@ for (let k = 2; k <= 4; k++) {
     }
   }
 }
-console.log(`Done: alphaLeTree=${alphaLeTree}, minGap=${minGap}`);
+console.log(`Done: alphaLeTree=${alphaLeTree}, minGap=${minGap} (seed=${SEED})`);

@@ -13,7 +13,8 @@ Provides:
    to an injective `f : Fin 8 → α` preserving adjacency, yielding `8 ≤ largestInducedTreeSize G`.
 2. `T0Setup`: extracts the base 6-vertex induced path `u - v - a1 - a2 - a3 - w` and its exact
    distances from `rad(G) = 4`, `ecc(v) = 4`, and leaf `u` with unique neighbour `v`.
-3. `eight_le_of_P7_and_far`: Lemma M + Lemma Seg from `findings/rad4_ecc4_complete_proof.md` §2.
+3. `eight_le_of_P7_and_far`: Lemma M + Lemma Seg from `findings/rad4_ecc4_complete_proof.md`
+   §2 (proved in `Conjecture84Rad4Ecc4LemmaM`).
 -/
 
 set_option linter.unusedSectionVars false

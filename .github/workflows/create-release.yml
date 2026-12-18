@@ -15,6 +15,14 @@ jobs:
     permissions:
       contents: write
     steps:
+    - name: Check out repository
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+    - name: Set up Lean toolchain and verify build
+      uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+      with:
+        build: true
+        test: false
+        lint: false
     - name: lean-release-tag action
       uses: leanprover-community/lean-release-tag@v1
       with:

@@ -4,11 +4,17 @@ public import ProofGen.Conjecture84.Conjecture84Rad4Ecc4LemmaM
 public import Mathlib.Tactic
 
 /-!
-# WOWII Conjecture 84, `rad = 4, δ = 1, ecc(v) = 4` — Branch at `a₂` (`q₁ ∉ {a₁, a₃}`)
+# WOWII Conjecture 84, `rad = 4, δ = 1, ecc(v) = 4` — Branch at `a₂`, the "bad `z`" subcase
 
-Formalizes §6 of `findings/rad4_ecc4_complete_proof.md`:
-With the base induced path `u - v - a₁ - a₂ - a₃ - w` and a 4-arm `a₂ - z - z₂ - z₃ - z₄`
-where `z ∉ {a₁, a₃}`, we prove `8 ≤ largestInducedTreeSize G`.
+Auxiliary part of §6 of `findings/rad4_ecc4_complete_proof.md`: the first vertex `z` of
+the 4-arm `a₂ - z - z₂ - z₃ - z₄` has extra adjacencies to `v` and/or `a₁` (the `E23`
+configurations).  Under these hypotheses this file proves `8 ≤ largestInducedTreeSize G`
+(`eight_le_of_bad_z`), plus the `Fin 8`-transfer and `Fin.snoc` injectivity helpers it
+needs.
+
+This is not the general branch: `Conjecture84Rad4Ecc4CaseBranch.lean` proves the full
+arm-4 branch `eight_le_of_arm4_branch` (`z ∉ {a₁, a₃}`) and dispatches its bad-`z`
+subcases to `eight_le_of_bad_z` from this file.
 -/
 
 set_option linter.unusedSectionVars false

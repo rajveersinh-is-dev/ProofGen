@@ -23,6 +23,8 @@ import ProofGen.Conjecture84.Conjecture84CoreHelpers
 import ProofGen.Conjecture84.Conjecture84Trees
 import ProofGen.Conjecture84.Conjecture84DiamBound
 import ProofGen.Conjecture84.Conjecture84General
+import ProofGen.Conjecture84.Conjecture84TreeBound
+import ProofGen.Conjecture84.Conjecture84CutVertex
 import ProofGen.Conjecture84.Conjecture84Main
 
 -- ## WOWII Conjecture 199 (tree(G) - 2 <= kappa(G) -> Hamiltonian path)

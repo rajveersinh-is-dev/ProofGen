@@ -1,5 +1,8 @@
 # WOWII Conjecture 84 — quoted-core hunt (n=9..26)
 
+> [!WARNING]
+> **AUDIT NOTE (superseded / definition mismatch):** All 18 reported "quoted-core" graphs are unicyclic artifacts: `tree(G)` was operationalized here as the cyclomatic number `m − n + 1`, which equals `1` for every graph reported. For each of these graphs the true invariant (largest induced tree) satisfies `tree(G) ≥ 2·rad(G)` (the `n = 9` graph is tight with `tree(G) = 8 = 2·rad(G)`, and the rest satisfy `tree(G) > 2·rad(G)`), so none is a counterexample to Conjecture 84. The `tree(G)=m−n+1` column must not be read as `largestInducedTreeSize`. The historical log is preserved unchanged below.
+
 Fast Node.js tabu-search + simulated-annealing + structured-construction hunt over **exactly the quoted open core** below. Script: `hunt_quoted_core.js`. This run did **not** read `agent1_search_report.md` or `problems.yaml`.
 
 ## Quoted core searched (all conditions required simultaneously)

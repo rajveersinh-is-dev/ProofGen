@@ -1,5 +1,11 @@
 # Closing the span-1 residual (S1) for `ecc(v) = 2r − 4`: `tree(G) ≥ 2r`
 
+> [!WARNING]
+> **AUDIT NOTE (open / partly circular):**
+> - **Route B is circular under `(M1)`, or at best incomplete as written.** It aims to obtain a `2r`-tree from `(M1)` plus `isTree_insert_leaf`, but the ordered-insertion argument already assumes the `(2r−1)`-tree extension it is meant to construct, and no explicit final vertex set is exhibited.
+> - **Generalized Lemma Seg survivors grow `3, 4, 6, 8` for `r = 4..7`** (not a fixed set of three exceptions); at `r = 6` there is a 17-vertex obstruction with `maxTree = 11`, one short of the required `12`.
+> - The `r = 4` slice is machine-checked in Lean (`eight_le_of_rad4_ecc4`, `Conjecture84Rad4Ecc4.lean`); the general argument below is **not** a committed Lean theorem. The historical log is preserved unchanged below.
+
 **Scope.** `G` finite simple connected, `δ(G)=1`, leaf `u`, `v=N(u)`, `rad(G)=r`, `r ≥ 4`,
 `ecc(v)=2r−4`. Inside the contradiction hypothesis
 

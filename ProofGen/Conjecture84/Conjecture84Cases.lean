@@ -14,9 +14,9 @@ without touching `Conjecture84.lean`:
 1. `conjecture84_case_radius_le_one`: any connected nontrivial `G` with `0 < G.minDegree`
    and `(radius G).toNat ≤ 1` satisfies `2 * rad / δ ≤ tree(G)`, because there is an
    edge `K₂` (an induced tree on `2` vertices).
-2. `conjecture84_case_isTree`: any connected nontrivial tree `G` satisfies
-   `2 * rad / δ ≤ tree(G)`, because `tree(G) = Fintype.card α`, `δ = 1`, and
-   `2 * rad(G) ≤ Fintype.card α`.
+2. `conjecture84_isTree` (proved in `Conjecture84General`): any nontrivial tree `G`
+   with positive minimum degree satisfies `2 * rad / δ ≤ tree(G)`, because
+   `tree(G) = Fintype.card α`, `δ = 1`, and `2 * rad(G) ≤ Fintype.card α`.
 -/
 
 @[expose] public section

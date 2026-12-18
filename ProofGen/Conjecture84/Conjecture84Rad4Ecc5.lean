@@ -1,7 +1,8 @@
 module
 
-public import ProofGen.Conjecture84.Conjecture84Rad4
-public import ProofGen.Conjecture84.Conjecture84DiamBound
+public import ProofGen.Conjecture84Rad4
+public import ProofGen.Conjecture84CoreHelpers
+public import ProofGen.Conjecture84DiamBound
 public import Mathlib.Combinatorics.SimpleGraph.Walk.Chord
 public import Mathlib.Data.Nat.Dist
 public import Mathlib.Order.Interval.Finset.Nat
@@ -93,29 +94,6 @@ lemma not_adj_getVert_of_two_le_dist {G : SimpleGraph α} {a b : α} {p : G.Walk
 lemma getVert_injOn_of_length_eq_dist {G : SimpleGraph α} {a b : α} {p : G.Walk a b}
     (hp : p.length = G.dist a b) : Set.InjOn p.getVert {i | i ≤ p.length} :=
   (p.isPath_of_length_eq_dist hp).getVert_injOn
-
-/-! ## No unique neighbour outside a maximal induced tree -/
-
-/-- **No-1-neighbour.** If `S` induces a tree on `k` vertices and
-`largestInducedTreeSize G < k + 1`, then no vertex `x ∉ S` has exactly one neighbour
-in `S`. -/
-lemma no_one_neighbor_of_lt (G : SimpleGraph α) {S : Finset α} {k : ℕ}
-    (hT : (G.induce (S : Set α)).IsTree) (hS : S.card = k)
-    (hlt : largestInducedTreeSize G < k + 1)
-    {x : α} (hx : x ∉ S) :
-    ¬ (∃! t, t ∈ S ∧ G.Adj x t) := by
-  classical
-  rintro ⟨t, ⟨ht, hxt⟩, huniq⟩
-  have huniq' : ∀ w ∈ S, G.Adj x w → w = t := by
-    intro w hw hadj
-    exact huniq w ⟨hw, hadj⟩
-  have hT' : (G.induce ((insert x S : Finset α) : Set α)).IsTree :=
-    isTree_insert_leaf G hT hx ht hxt huniq'
-  have hcard : (insert x S : Finset α).card = k + 1 := by
-    rw [Finset.card_insert_of_notMem hx, hS]
-  have hle := le_largestInducedTreeSize_aux G hT'
-  rw [hcard] at hle
-  omega
 
 /-! ## Inserting a shortest path into an induced tree -/
 

@@ -17,7 +17,22 @@
  * the self-tests.  No external dependencies; deterministic seeded RNG.
  */
 const fs = require('fs');
-const OUT = 'C:/Users/davea/.gemini/antigravity/brain/2c1a6e4e-49f1-41c8-bde9-bd299dc1fd4e/scratch/tinsel_r4_hunt.md';
+const path = require('path');
+
+// By default nothing is written: pass --write (local findings report) or
+// --out <path>.  --self-test runs only the fast non-mutating self-tests.
+const ARGS = process.argv.slice(2);
+let OUT = null;
+let SELF_TEST = false;
+for (let i = 0; i < ARGS.length; i++) {
+  const a = ARGS[i];
+  if (a === '--self-test') SELF_TEST = true;
+  else if (a === '--write') OUT = path.join(__dirname, 'tinsel_r4_hunt.md');
+  else if (a === '--out') OUT = path.resolve(ARGS[++i] || '');
+  else if (a.startsWith('--out=')) OUT = path.resolve(a.slice('--out='.length));
+  else if (a === '--help') { console.log('usage: node hunt_r4.js [--write] [--out <path>] [--self-test]'); process.exit(0); }
+  else { console.error('unknown argument: ' + a); process.exit(2); }
+}
 const SEED = 20261205;
 const T_START = Date.now();
 
@@ -985,7 +1000,7 @@ function buildReport(selfLog, searchResults, exactInfo) {
   L.push('**`tree(G)≤7`** (the conjecture needs `tree(G)≥8`). For `δ=1`: `margin = tree(G)−2·rad(G)`;');
   L.push('counterexample iff `margin<0`, tight iff `margin=0` (all integer arithmetic).');
   L.push('');
-  L.push(`- Script: \`hunt_r4.js\` (this run) · output: \`tinsel_r4_hunt.md\` · seed \`${SEED}\` (mulberry32) · elapsed ${((Date.now() - T_START) / 1000).toFixed(1)} s · Node \`${process.version}\``);
+  L.push(`- Script: \`hunt_r4.js\` (this run) · output: \`${OUT ? OUT.replace(/\\/g, '/') : 'not written (--write/--out not given)'}\` · seed \`${SEED}\` (mulberry32) · elapsed ${((Date.now() - T_START) / 1000).toFixed(1)} s · Node \`${process.version}\``);
   L.push('- `tree(G)` method: randomised greedy connected-induced-tree growth (witnesses) + complete');
   L.push('  include/exclude DFS (incremental acyclicity via rollback DSU; closed-component prune).');
   L.push('  “Exact” below means the DFS exhausted the search for `tree+1`; cross-checked vs brute');
@@ -1152,13 +1167,18 @@ function bitsListOfAdj(adj) { return adj.map(mm => bitsOf(mm)); }
   console.log('# WOWII Conjecture 84 rad>=4 hunt');
   const selfLog = selfTests();
   for (const s of selfLog) console.log('[selftest] ' + s);
+  if (SELF_TEST) { console.log('[self-test] PASS hunt_r4'); return; }
   structuredPhase();
   const searchResults = searchPhase();
   const exactInfo = exactPhase();
   const report = buildReport(selfLog, searchResults, exactInfo);
-  fs.mkdirSync(require('path').dirname(OUT), { recursive: true });
-  fs.writeFileSync(OUT, report, 'utf8');
+  if (OUT) {
+    fs.mkdirSync(path.dirname(OUT), { recursive: true });
+    fs.writeFileSync(OUT, report, 'utf8');
+  } else {
+    console.log('[done] report not written (pass --write or --out <path>)');
+  }
   const ces = allRecords.filter(r => r.counterexample);
   console.log(`[done] generated=${generatedTotal} distinctInRegime=${allRecords.length} counterexamples=${ces.length} exactGraphs=${allRecords.filter(r => r.exactTree !== null).length} elapsed=${((Date.now() - T_START) / 1000).toFixed(1)}s`);
-  console.log(`[done] wrote ${OUT}`);
+  if (OUT) console.log(`[done] wrote ${OUT}`);
 })();

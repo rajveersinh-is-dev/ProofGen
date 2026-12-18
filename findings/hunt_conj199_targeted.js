@@ -1,5 +1,35 @@
+'use strict';
 // Targeted SA + structured search for Conjecture 199:
 // Minimize (tree(G) - kappa(G)) over connected graphs with NO Hamiltonian path.
+// Exit code: 2 if at least one counterexample (gap <= 0) was found, else 0.
+
+// ---------------------------------------------------------------- RNG / CLI
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const ARGS = process.argv.slice(2);
+function argValue(name) {
+  for (let i = 0; i < ARGS.length; i++) {
+    if (ARGS[i] === name) return ARGS[++i];
+    if (ARGS[i].startsWith(name + '=')) return ARGS[i].slice(name.length + 1);
+  }
+  return null;
+}
+if (ARGS.includes('--help')) {
+  console.log('usage: node hunt_conj199_targeted.js [--seed <n>] [--n-max <n>] [--restarts <n>] [--steps <n>]');
+  process.exit(0);
+}
+const SEED = parseInt(argValue('--seed') || '12345', 10) >>> 0;
+const N_MAX = Math.max(7, parseInt(argValue('--n-max') || '13', 10) || 13);
+const RESTARTS = Math.max(1, parseInt(argValue('--restarts') || '30', 10) || 30);
+const STEPS = Math.max(1, parseInt(argValue('--steps') || '300', 10) || 300);
+const rng = mulberry32(SEED);
 
 function hasHamPath(n, adj) {
   const full = (1 << n) - 1;
@@ -72,10 +102,11 @@ function largestInducedTree(n, adj) {
   return best;
 }
 
-// Simulated annealing on n = 7..14 starting from non-traceable graphs
+// ---------------------------------------------------------------- search
+const counterexamples = [];
 let bestGap = 999;
-for (let n = 7; n <= 13; n++) {
-  for (let restart = 0; restart < 30; restart++) {
+for (let n = 7; n <= N_MAX; n++) {
+  for (let restart = 0; restart < RESTARTS; restart++) {
     // Start with K_2 v (4 cliques or isolated vertices) or random sparse non-ham
     const adj = new Int32Array(n);
     // Cut set {0,1} connected to rest, rest split into 4 components
@@ -100,9 +131,9 @@ for (let n = 7; n <= 13; n++) {
       bestGap = curGap;
       console.log(`n=${n} init gap=${curGap} (tree=${curT}, kappa=${curK})`);
     }
-    for (let step = 0; step < 300; step++) {
-      const u = Math.floor(Math.random() * n);
-      const v = Math.floor(Math.random() * n);
+    for (let step = 0; step < STEPS; step++) {
+      const u = Math.floor(rng() * n);
+      const v = Math.floor(rng() * n);
       if (u === v) continue;
       // toggle edge (u, v)
       adj[u] ^= (1 << v); adj[v] ^= (1 << u);
@@ -114,10 +145,13 @@ for (let n = 7; n <= 13; n++) {
       const t = largestInducedTree(n, adj);
       const gap = t - 2 - k;
       if (gap <= 0) {
-        console.log(`COUNTEREXAMPLE! n=${n}, tree=${t}, kappa=${k}, adj=${Array.from(adj)}`);
-        process.exit(0);
+        counterexamples.push({ n, tree: t, kappa: k, adj: Array.from(adj) });
+        console.log(`COUNTEREXAMPLE! n=${n}, tree=${t}, kappa=${k}, gap=${gap}, adj=${Array.from(adj)}`);
+        bestGap = Math.min(bestGap, gap);
+        curGap = gap; curK = k; curT = t;
+        continue;
       }
-      if (gap <= curGap || Math.random() < 0.15) {
+      if (gap <= curGap || rng() < 0.15) {
         curGap = gap; curK = k; curT = t;
         if (gap < bestGap) {
           bestGap = gap;
@@ -127,6 +161,12 @@ for (let n = 7; n <= 13; n++) {
         adj[u] ^= (1 << v); adj[v] ^= (1 << u);
       }
     }
+    void curK; void curT;
   }
 }
-console.log(`Done! Minimum (tree - 2 - kappa) over all non-traceable graphs found = ${bestGap}`);
+console.log('---- summary ----');
+console.log(`n range: 7..${N_MAX}; restarts/run=${RESTARTS}; steps/restart=${STEPS}; seed=${SEED}`);
+console.log(`counterexamples found: ${counterexamples.length}`);
+for (const ce of counterexamples) console.log(`  n=${ce.n} tree=${ce.tree} kappa=${ce.kappa} adj=[${ce.adj.join(',')}]`);
+console.log(`Minimum (tree - 2 - kappa) over all non-traceable graphs found = ${bestGap}`);
+process.exitCode = counterexamples.length ? 2 : 0;

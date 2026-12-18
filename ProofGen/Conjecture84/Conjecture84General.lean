@@ -20,8 +20,6 @@ This file proves two further ingredients for WOWII Conjecture 84:
    `conjecture84_of_two_rad_sub_one_le_diam` applies.
 -/
 
-set_option maxHeartbeats 2000000
-
 set_option linter.unusedSectionVars false
 set_option linter.unusedDecidableInType false
 set_option linter.unusedFintypeInType false
@@ -300,9 +298,9 @@ lemma dist_getVert_div_two_le {G : SimpleGraph α} (hG : G.IsTree) {u v : α}
     hs_formula _ (p.getVert_mem_support t)
   have hsm : G.dist s (p.getVert t) = if i ≤ t then t - i else i - t := by
     by_cases hit : i ≤ t
-    · rw [if_pos hit, ← hi_eq]
+    · rw [ite_eq_left hit, ← hi_eq]
       exact dist_getVert_eq hG hp hD hit htD
-    · rw [if_neg hit]
+    · rw [ite_eq_right hit]
       have hti : t < i := Nat.lt_of_not_le hit
       rw [SimpleGraph.dist_comm, ← hi_eq]
       exact dist_getVert_eq hG hp hD (le_of_lt hti) hi_le
@@ -320,10 +318,10 @@ lemma dist_getVert_div_two_le {G : SimpleGraph α} (hG : G.IsTree) {u v : α}
   have hmain : G.dist w (p.getVert t) ≤ D - t := by
     rw [hdm, hsm]
     by_cases hit : i ≤ t
-    · rw [if_pos hit]
+    · rw [ite_eq_left hit]
       have hle : G.dist w s + (D - i) ≤ D := hdv ▸ hdvD
       omega
-    · rw [if_neg hit]
+    · rw [ite_eq_right hit]
       have hti : t < i := Nat.lt_of_not_le hit
       have hle : G.dist w s + i ≤ D := hdu ▸ hduD
       omega
