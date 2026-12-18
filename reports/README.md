@@ -509,3 +509,4 @@ Scout/skip slots: Phases 87, 91, and 94 are scout-only (no independent record); 
 - **Phase 315** ([`PHASE315_FINAL_REPORT.md`](../research/phase315/PHASE315_FINAL_REPORT.md)) — large-sieve no-go certificate for Type-II
 - **Phase 316** ([`PHASE316_FINAL_REPORT.md`](../research/phase316/PHASE316_FINAL_REPORT.md)) — hyperbola split and `4H` Type-II reduction
 - **Phase 317** ([`PHASE317_FINAL_REPORT.md`](../research/phase317/PHASE317_FINAL_REPORT.md)) — even instances 80, 86
+- **Phase 318** ([`PHASE318_FINAL_REPORT.md`](../research/phase318/PHASE318_FINAL_REPORT.md)) — even gaps 142, 218, 266

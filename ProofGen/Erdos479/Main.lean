@@ -529,6 +529,7 @@ public import ProofGen.Erdos479.Phase314PsiMeanTypeII
 public import ProofGen.Erdos479.Phase315TypeIINoGo
 public import ProofGen.Erdos479.Phase316TypeIIHyperbola
 public import ProofGen.Erdos479.Phase317DeltaEvenGaps
+public import ProofGen.Erdos479.Phase318DeltaEvenGapsTwo
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

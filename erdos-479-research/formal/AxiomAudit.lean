@@ -28087,6 +28087,11 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.Erdos479.sectorSplitHypFour_eighty
 #print axioms ProofGen.Erdos479.sectorSplitHypFour_eightysix
 
+-- Phase 318 (wave K: remaining even gaps).
+#print axioms ProofGen.Erdos479.sectorSplitHypFour_onehundredfortytwo
+#print axioms ProofGen.Erdos479.sectorSplitHypFour_twohundredeighteen
+#print axioms ProofGen.Erdos479.sectorSplitHypFour_twohundredsixtysix
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].
