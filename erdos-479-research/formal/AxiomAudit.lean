@@ -28096,6 +28096,10 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.Erdos479.sectorSplitHypFour_twentyfive
 #print axioms ProofGen.Erdos479.sectorSplitHypFour_fortynine
 
+-- Phase 320 (wave K: bad-prime structure).
+#print axioms ProofGen.Erdos479.ordFour_le_two_mul_omegaFour_sq_of_bad
+#print axioms ProofGen.Erdos479.not_ordFour_determines_bad
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].

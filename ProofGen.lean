@@ -561,6 +561,7 @@ import ProofGen.Erdos479.Phase316TypeIIHyperbola
 import ProofGen.Erdos479.Phase317DeltaEvenGaps
 import ProofGen.Erdos479.Phase318DeltaEvenGapsTwo
 import ProofGen.Erdos479.Phase319DeltaSquares
+import ProofGen.Erdos479.Phase320BadPrimeStructure
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 

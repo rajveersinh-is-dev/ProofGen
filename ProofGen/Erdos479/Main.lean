@@ -531,6 +531,7 @@ public import ProofGen.Erdos479.Phase316TypeIIHyperbola
 public import ProofGen.Erdos479.Phase317DeltaEvenGaps
 public import ProofGen.Erdos479.Phase318DeltaEvenGapsTwo
 public import ProofGen.Erdos479.Phase319DeltaSquares
+public import ProofGen.Erdos479.Phase320BadPrimeStructure
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

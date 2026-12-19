@@ -511,3 +511,4 @@ Scout/skip slots: Phases 87, 91, and 94 are scout-only (no independent record); 
 - **Phase 317** ([`PHASE317_FINAL_REPORT.md`](../research/phase317/PHASE317_FINAL_REPORT.md)) — even instances 80, 86
 - **Phase 318** ([`PHASE318_FINAL_REPORT.md`](../research/phase318/PHASE318_FINAL_REPORT.md)) — even gaps 142, 218, 266
 - **Phase 319** ([`PHASE319_FINAL_REPORT.md`](../research/phase319/PHASE319_FINAL_REPORT.md)) — square-blocked values 25, 49
+- **Phase 320** ([`PHASE320_FINAL_REPORT.md`](../research/phase320/PHASE320_FINAL_REPORT.md)) — bad-prime structure; order alone cannot decide badness
