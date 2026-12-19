@@ -579,6 +579,7 @@ import ProofGen.Erdos479.Phase334BandUniform
 import ProofGen.Erdos479.Phase335KEdgeVertical
 import ProofGen.Erdos479.Phase336OrbitTwoNoGo
 import ProofGen.Erdos479.Phase337ZeroFreeDisc
+import ProofGen.Erdos479.Phase338KEdgeCorrected
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 

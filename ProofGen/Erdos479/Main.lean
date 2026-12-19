@@ -549,6 +549,7 @@ public import ProofGen.Erdos479.Phase334BandUniform
 public import ProofGen.Erdos479.Phase335KEdgeVertical
 public import ProofGen.Erdos479.Phase336OrbitTwoNoGo
 public import ProofGen.Erdos479.Phase337ZeroFreeDisc
+public import ProofGen.Erdos479.Phase338KEdgeCorrected
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

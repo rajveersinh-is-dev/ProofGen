@@ -28162,6 +28162,11 @@ import ProofGen.Conjecture199.Conjecture199
 -- Phase 337 (wave K: zero-free disc on a selected circle).
 #print axioms ProofGen.Erdos479.exists_zeroFreeDisc191
 
+-- Phase 338 (wave K: vertical edge for the specific counting constant and c0 <= cStar).
+#print axioms ProofGen.Erdos479.exists_edgeSeparation237
+#print axioms ProofGen.Erdos479.KEdgeVertical237_of_le_sep
+#print axioms ProofGen.Erdos479.exists_KEdgeVertical237_capped
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].
