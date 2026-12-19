@@ -431,6 +431,7 @@ ProofGen/
 - Phase 344 ([Phase344ChiInterp.lean](./ProofGen/Erdos479/Phase344ChiInterp.lean)): three-lines interpolation bound `‖L(z,χ₃)‖ ≤ C(|Im z|+2)^((1−Re z)/2)(4+log)` on the critical strip [record](./research/phase344/PHASE344_FINAL_REPORT.md)
 - Phase 345 ([Phase345ChiDeriv.lean](./ProofGen/Erdos479/Phase345ChiDeriv.lean)): derivative bound with the needed exponent `5/32` [record](./research/phase345/PHASE345_FINAL_REPORT.md)
 - Phase 346 ([Phase346ChiNarrowStrip.lean](./ProofGen/Erdos479/Phase346ChiNarrowStrip.lean)): `ChiNarrowStripLower251` proved (exact `width159` strip lower bound for `L(·, χ₃)`) [record](./research/phase346/PHASE346_FINAL_REPORT.md)
+- Phase 347 ([Phase347ChiStripLogLower.lean](./ProofGen/Erdos479/Phase347ChiStripLogLower.lean)): narrow-strip good-height log-derivative bound; `ChiStripLogLower251` reduced to the single input `ChiLeftLogDerivSharp251` [record](./research/phase347/PHASE347_FINAL_REPORT.md)
 
 - Independent Programme E ([ProgrammeE.lean](./ProofGen/Erdos479/ProgrammeE.lean)): Teichmüller stabilization in `ZMod (p^E)`, fixed-prime power finiteness except `(p, k) = (3, -1)` (`finite_prime_pow_mem_A_of_not_novak`), and prime cyclotomic/Mersenne norm finiteness except `k = 2` (`finite_mersenne_prime_mem_A_of_ne_two`, `mersenne_prime_mem_A_two`).
 - [Main.lean](./ProofGen/Erdos479/Main.lean): Top-level unified entrypoints.

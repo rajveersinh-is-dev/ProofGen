@@ -28195,6 +28195,10 @@ import ProofGen.Conjecture199.Conjecture199
 -- Phase 346 (wave K: the chi narrow-strip lower bound).
 #print axioms ProofGen.Erdos479.chiNarrowStripLower251
 
+-- Phase 347 (wave K: good-height log-derivative bound on the narrow strip; ChiStripLogLower reduces to ChiLeftLogDerivSharp).
+#print axioms ProofGen.Erdos479.exists_norm_logDeriv_LFunction_chi3_le_sq_of_good_height_narrow
+#print axioms ProofGen.Erdos479.chiStripLogLower251_of_chiLeftLogDerivSharp251
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].
