@@ -527,3 +527,5 @@ Scout/skip slots: Phases 87, 91, and 94 are scout-only (no independent record); 
 - **Phase 333** ([`PHASE333_FINAL_REPORT.md`](../research/phase333/PHASE333_FINAL_REPORT.md)) — edge separation
 - **Phase 334** ([`PHASE334_FINAL_REPORT.md`](../research/phase334/PHASE334_FINAL_REPORT.md)) — uniform band constants
 - **Phase 335** ([`PHASE335_FINAL_REPORT.md`](../research/phase335/PHASE335_FINAL_REPORT.md)) — uniform half-band bound; KEdge all-`c₀` obstructed
+- **Phase 336** ([`PHASE336_FINAL_REPORT.md`](../research/phase336/PHASE336_FINAL_REPORT.md)) — base-2 orbit route dead at `2^a`
+- **Phase 337** ([`PHASE337_FINAL_REPORT.md`](../research/phase337/PHASE337_FINAL_REPORT.md)) — zero-free disc on a selected circle

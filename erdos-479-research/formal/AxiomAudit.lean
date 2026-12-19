@@ -28156,6 +28156,12 @@ import ProofGen.Conjecture199.Conjecture199
 -- Phase 335 (wave K: uniform half-band log-derivative bound).
 #print axioms ProofGen.Erdos479.exists_halfBand_verticalLogDerivBound_uniform237
 
+-- Phase 336 (wave K: base-2 l^2-centre orbit route is dead at 2^a).
+#print axioms ProofGen.Erdos479.not_orbitTwoLogFiveWeighted_two_pow
+
+-- Phase 337 (wave K: zero-free disc on a selected circle).
+#print axioms ProofGen.Erdos479.exists_zeroFreeDisc191
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].

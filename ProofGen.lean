@@ -577,6 +577,8 @@ import ProofGen.Erdos479.Phase332CenteredSplit
 import ProofGen.Erdos479.Phase333EdgeSeparation
 import ProofGen.Erdos479.Phase334BandUniform
 import ProofGen.Erdos479.Phase335KEdgeVertical
+import ProofGen.Erdos479.Phase336OrbitTwoNoGo
+import ProofGen.Erdos479.Phase337ZeroFreeDisc
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 
