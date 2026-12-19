@@ -413,6 +413,7 @@ ProofGen/
 - Phase 326 ([Phase326SignedBudgetInterface.lean](./ProofGen/Erdos479/Phase326SignedBudgetInterface.lean)): tail → bad-set budget; second-moment-plus-count → signed wall [record](./research/phase326/PHASE326_FINAL_REPORT.md)
 - Phase 327 ([Phase327AdjoinStructure.lean](./ProofGen/Erdos479/Phase327AdjoinStructure.lean)): `AdjoinableAboveHyp` monotonicity/transfer and two dead instances [record](./research/phase327/PHASE327_FINAL_REPORT.md)
 - Phase 328 ([Phase328MainSquareSharp.lean](./ProofGen/Erdos479/Phase328MainSquareSharp.lean)): `MainSquareLinearFour255` with `C ≤ 4` suffices for `SignedEquidHypFour 4` [record](./research/phase328/PHASE328_FINAL_REPORT.md)
+- Phase 329 ([Phase329KummerOrder.lean](./ProofGen/Erdos479/Phase329KummerOrder.lean)): order-fibre counts agree for the opaque and explicit Kummer values at `a = 4` [record](./research/phase329/PHASE329_FINAL_REPORT.md)
 
 - Independent Programme E ([ProgrammeE.lean](./ProofGen/Erdos479/ProgrammeE.lean)): Teichmüller stabilization in `ZMod (p^E)`, fixed-prime power finiteness except `(p, k) = (3, -1)` (`finite_prime_pow_mem_A_of_not_novak`), and prime cyclotomic/Mersenne norm finiteness except `k = 2` (`finite_mersenne_prime_mem_A_of_ne_two`, `mersenne_prime_mem_A_two`).
 - [Main.lean](./ProofGen/Erdos479/Main.lean): Top-level unified entrypoints.

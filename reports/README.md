@@ -520,3 +520,4 @@ Scout/skip slots: Phases 87, 91, and 94 are scout-only (no independent record); 
 - **Phase 326** ([`PHASE326_FINAL_REPORT.md`](../research/phase326/PHASE326_FINAL_REPORT.md)) — signed budget interfaces
 - **Phase 327** ([`PHASE327_FINAL_REPORT.md`](../research/phase327/PHASE327_FINAL_REPORT.md)) — AdjoinableAboveHyp structure
 - **Phase 328** ([`PHASE328_FINAL_REPORT.md`](../research/phase328/PHASE328_FINAL_REPORT.md)) — MainSquareLinear sharpened to `C ≤ 4`
+- **Phase 329** ([`PHASE329_FINAL_REPORT.md`](../research/phase329/PHASE329_FINAL_REPORT.md)) — Kummer order fibres agree at `a = 4`

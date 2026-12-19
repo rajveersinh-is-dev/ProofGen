@@ -28131,6 +28131,11 @@ import ProofGen.Conjecture199.Conjecture199
 -- Phase 328 (wave K: MainSquareLinear constant sharpened to C <= 4).
 #print axioms ProofGen.Erdos479.signedEquidHypFour_of_mainSquareLinear_le_four
 
+-- Phase 329 (wave K: order equality at a = 4 between the opaque and explicit Kummer values).
+#print axioms ProofGen.Erdos479.orderOf_eq_of_pow_eq_one_of_iff329
+#print axioms ProofGen.Erdos479.orderOf_powResidueVal169_four_eq237
+#print axioms ProofGen.Erdos479.orbitCount235_powResidueVal169_eq_kummerChar237
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].

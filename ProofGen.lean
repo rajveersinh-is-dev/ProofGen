@@ -570,6 +570,7 @@ import ProofGen.Erdos479.Phase325ChiRepThree
 import ProofGen.Erdos479.Phase326SignedBudgetInterface
 import ProofGen.Erdos479.Phase327AdjoinStructure
 import ProofGen.Erdos479.Phase328MainSquareSharp
+import ProofGen.Erdos479.Phase329KummerOrder
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 
