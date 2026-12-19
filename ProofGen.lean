@@ -563,6 +563,9 @@ import ProofGen.Erdos479.Phase318DeltaEvenGapsTwo
 import ProofGen.Erdos479.Phase319DeltaSquares
 import ProofGen.Erdos479.Phase320BadPrimeStructure
 import ProofGen.Erdos479.Phase321AdjoinBridge
+import ProofGen.Erdos479.Phase322AbcInterface
+import ProofGen.Erdos479.Phase323DeltaFiniteBase
+import ProofGen.Erdos479.Phase324EkPrimeUniform
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 

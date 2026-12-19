@@ -406,6 +406,9 @@ ProofGen/
 - Phase 319 ([Phase319DeltaSquares.lean](./ProofGen/Erdos479/Phase319DeltaSquares.lean)): `SectorSplitHypFour` at the square-blocked `k = 25, 49` [record](./research/phase319/PHASE319_FINAL_REPORT.md)
 - Phase 320 ([Phase320BadPrimeStructure.lean](./ProofGen/Erdos479/Phase320BadPrimeStructure.lean)): bad primes have `ord_p(4) ≤ 2ω_p²`; order alone cannot decide badness [record](./research/phase320/PHASE320_FINAL_REPORT.md)
 - Phase 321 ([Phase321AdjoinBridge.lean](./ProofGen/Erdos479/Phase321AdjoinBridge.lean)): `AdjoinableHyp k → H_adjoin k` bridge; `n = 1` instance at `k = 3` [record](./research/phase321/PHASE321_FINAL_REPORT.md)
+- Phase 322 ([Phase322AbcInterface.lean](./ProofGen/Erdos479/Phase322AbcInterface.lean)): an explicit abc inequality implies `AbcConjecture`/`AbcPow10` (interface only) [record](./research/phase322/PHASE322_FINAL_REPORT.md)
+- Phase 323 ([Phase323DeltaFiniteBase.lean](./ProofGen/Erdos479/Phase323DeltaFiniteBase.lean)): `DeltaBasePosFour k ↔ 0 < deltaSumOver k {2} ∪ primeFactors k` [record](./research/phase323/PHASE323_FINAL_REPORT.md)
+- Phase 324 ([Phase324EkPrimeUniform.lean](./ProofGen/Erdos479/Phase324EkPrimeUniform.lean)): `Ek'` exception conjunct uniformly bounded, no BV range [record](./research/phase324/PHASE324_FINAL_REPORT.md)
 
 - Independent Programme E ([ProgrammeE.lean](./ProofGen/Erdos479/ProgrammeE.lean)): Teichmüller stabilization in `ZMod (p^E)`, fixed-prime power finiteness except `(p, k) = (3, -1)` (`finite_prime_pow_mem_A_of_not_novak`), and prime cyclotomic/Mersenne norm finiteness except `k = 2` (`finite_mersenne_prime_mem_A_of_ne_two`, `mersenne_prime_mem_A_two`).
 - [Main.lean](./ProofGen/Erdos479/Main.lean): Top-level unified entrypoints.

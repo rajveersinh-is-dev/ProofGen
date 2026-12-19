@@ -28104,6 +28104,17 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.Erdos479.H_adjoin_of_AdjoinableHyp
 #print axioms ProofGen.Erdos479.H_adjoin_three_at_one
 
+-- Phase 324 (wave K: Ek' exception conjunct uniformly, no BV range).
+#print axioms ProofGen.Erdos479.card_splitPrimesLe_inter_Ek'_le_all
+
+-- Phase 323 (wave K: DeltaBasePosFour reduces to a finite base over the prime divisors of k).
+#print axioms ProofGen.Erdos479.deltaBasePosFour_iff
+#print axioms ProofGen.Erdos479.deltaSumOver_primeSetUpTo_pos_iff
+
+-- Phase 322 (wave K: explicit abc inequality implies AbcConjecture / AbcPow10).
+#print axioms ProofGen.Erdos479.abcConjecture_of_explicit
+#print axioms ProofGen.Erdos479.abcPow10_of_explicit
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].

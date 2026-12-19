@@ -533,6 +533,9 @@ public import ProofGen.Erdos479.Phase318DeltaEvenGapsTwo
 public import ProofGen.Erdos479.Phase319DeltaSquares
 public import ProofGen.Erdos479.Phase320BadPrimeStructure
 public import ProofGen.Erdos479.Phase321AdjoinBridge
+public import ProofGen.Erdos479.Phase322AbcInterface
+public import ProofGen.Erdos479.Phase323DeltaFiniteBase
+public import ProofGen.Erdos479.Phase324EkPrimeUniform
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
