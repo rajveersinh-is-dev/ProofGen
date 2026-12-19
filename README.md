@@ -405,6 +405,7 @@ ProofGen/
 - Phase 318 ([Phase318DeltaEvenGapsTwo.lean](./ProofGen/Erdos479/Phase318DeltaEvenGapsTwo.lean)): `SectorSplitHypFour` at even `k = 142, 218, 266` [record](./research/phase318/PHASE318_FINAL_REPORT.md)
 - Phase 319 ([Phase319DeltaSquares.lean](./ProofGen/Erdos479/Phase319DeltaSquares.lean)): `SectorSplitHypFour` at the square-blocked `k = 25, 49` [record](./research/phase319/PHASE319_FINAL_REPORT.md)
 - Phase 320 ([Phase320BadPrimeStructure.lean](./ProofGen/Erdos479/Phase320BadPrimeStructure.lean)): bad primes have `ord_p(4) ≤ 2ω_p²`; order alone cannot decide badness [record](./research/phase320/PHASE320_FINAL_REPORT.md)
+- Phase 321 ([Phase321AdjoinBridge.lean](./ProofGen/Erdos479/Phase321AdjoinBridge.lean)): `AdjoinableHyp k → H_adjoin k` bridge; `n = 1` instance at `k = 3` [record](./research/phase321/PHASE321_FINAL_REPORT.md)
 
 - Independent Programme E ([ProgrammeE.lean](./ProofGen/Erdos479/ProgrammeE.lean)): Teichmüller stabilization in `ZMod (p^E)`, fixed-prime power finiteness except `(p, k) = (3, -1)` (`finite_prime_pow_mem_A_of_not_novak`), and prime cyclotomic/Mersenne norm finiteness except `k = 2` (`finite_mersenne_prime_mem_A_of_ne_two`, `mersenne_prime_mem_A_two`).
 - [Main.lean](./ProofGen/Erdos479/Main.lean): Top-level unified entrypoints.

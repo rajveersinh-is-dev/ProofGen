@@ -28100,6 +28100,10 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.Erdos479.ordFour_le_two_mul_omegaFour_sq_of_bad
 #print axioms ProofGen.Erdos479.not_ordFour_determines_bad
 
+-- Phase 321 (wave K: AdjoinableHyp bridge and the n = 1 instance at k = 3).
+#print axioms ProofGen.Erdos479.H_adjoin_of_AdjoinableHyp
+#print axioms ProofGen.Erdos479.H_adjoin_three_at_one
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].
