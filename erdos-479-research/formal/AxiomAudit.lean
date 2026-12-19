@@ -28186,6 +28186,9 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.Erdos479.norm_LFunction_chi3_le_log
 #print axioms ProofGen.Erdos479.exists_norm_LFunction_chi3_one_le_log
 
+-- Phase 344 (wave K: three-lines interpolation bound for L(., chi3)).
+#print axioms ProofGen.Erdos479.exists_norm_LFunction_chi3_le_rpow_interp232
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].

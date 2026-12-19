@@ -585,6 +585,7 @@ import ProofGen.Erdos479.Phase340ChiDiscUpper
 import ProofGen.Erdos479.Phase341ChiLeftLogDeriv
 import ProofGen.Erdos479.Phase342ChiDirectLower
 import ProofGen.Erdos479.Phase343ChiOneValue
+import ProofGen.Erdos479.Phase344ChiInterp
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 
