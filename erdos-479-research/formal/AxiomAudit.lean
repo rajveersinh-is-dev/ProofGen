@@ -28175,6 +28175,10 @@ import ProofGen.Conjecture199.Conjecture199
 -- Phase 340 (wave K: polynomial disc upper bound for L(., chi3)).
 #print axioms ProofGen.Erdos479.exists_norm_LFunction_chi3_le_disc232
 
+-- Phase 341 (wave K: BC step and disc log bound for L(., chi3); ChiLeftLogDerivSharp251 NOT proved).
+#print axioms ProofGen.Erdos479.norm_logDeriv_le_of_ball_L251
+#print axioms ProofGen.Erdos479.log_norm_LFunction_chi3_le_disc251
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].

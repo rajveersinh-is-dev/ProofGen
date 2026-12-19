@@ -532,3 +532,4 @@ Scout/skip slots: Phases 87, 91, and 94 are scout-only (no independent record); 
 - **Phase 338** ([`PHASE338_FINAL_REPORT.md`](../research/phase338/PHASE338_FINAL_REPORT.md)) — capped KEdge vertical bound (`Ke = 2`)
 - **Phase 339** ([`PHASE339_FINAL_REPORT.md`](../research/phase339/PHASE339_FINAL_REPORT.md)) — good-height edge reduction; χ good-height selection
 - **Phase 340** ([`PHASE340_FINAL_REPORT.md`](../research/phase340/PHASE340_FINAL_REPORT.md)) — `L(·,χ₃)` disc upper bound
+- **Phase 341** ([`PHASE341_FINAL_REPORT.md`](../research/phase341/PHASE341_FINAL_REPORT.md)) — BC step + disc log bound (partial: sharpness not proved)
