@@ -537,3 +537,4 @@ Scout/skip slots: Phases 87, 91, and 94 are scout-only (no independent record); 
 - **Phase 343** ([`PHASE343_FINAL_REPORT.md`](../research/phase343/PHASE343_FINAL_REPORT.md)) — χ value bounds at and below `Re = 1`
 - **Phase 344** ([`PHASE344_FINAL_REPORT.md`](../research/phase344/PHASE344_FINAL_REPORT.md)) — χ three-lines interpolation bound
 - **Phase 345** ([`PHASE345_FINAL_REPORT.md`](../research/phase345/PHASE345_FINAL_REPORT.md)) — χ derivative bound (exponent 5/32)
+- **Phase 346** ([`PHASE346_FINAL_REPORT.md`](../research/phase346/PHASE346_FINAL_REPORT.md)) — `ChiNarrowStripLower251` proved

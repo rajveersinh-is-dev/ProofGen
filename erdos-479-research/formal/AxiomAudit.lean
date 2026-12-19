@@ -28192,6 +28192,9 @@ import ProofGen.Conjecture199.Conjecture199
 -- Phase 345 (wave K: derivative bound for L(., chi3) with exponent 5/32).
 #print axioms ProofGen.Erdos479.exists_norm_deriv_LFunction_chi3_le_interp232
 
+-- Phase 346 (wave K: the chi narrow-strip lower bound).
+#print axioms ProofGen.Erdos479.chiNarrowStripLower251
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].

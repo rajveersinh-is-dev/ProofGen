@@ -557,6 +557,7 @@ public import ProofGen.Erdos479.Phase342ChiDirectLower
 public import ProofGen.Erdos479.Phase343ChiOneValue
 public import ProofGen.Erdos479.Phase344ChiInterp
 public import ProofGen.Erdos479.Phase345ChiDeriv
+public import ProofGen.Erdos479.Phase346ChiNarrowStrip
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
