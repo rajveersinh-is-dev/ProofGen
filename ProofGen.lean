@@ -583,6 +583,7 @@ import ProofGen.Erdos479.Phase338KEdgeCorrected
 import ProofGen.Erdos479.Phase339GoodHeightEdge
 import ProofGen.Erdos479.Phase340ChiDiscUpper
 import ProofGen.Erdos479.Phase341ChiLeftLogDeriv
+import ProofGen.Erdos479.Phase342ChiDirectLower
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 
