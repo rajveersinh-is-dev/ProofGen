@@ -516,3 +516,6 @@ Scout/skip slots: Phases 87, 91, and 94 are scout-only (no independent record); 
 - **Phase 322** ([`PHASE322_FINAL_REPORT.md`](../research/phase322/PHASE322_FINAL_REPORT.md)) — explicit abc interface
 - **Phase 323** ([`PHASE323_FINAL_REPORT.md`](../research/phase323/PHASE323_FINAL_REPORT.md)) — DeltaBasePos finite-base equivalence
 - **Phase 324** ([`PHASE324_FINAL_REPORT.md`](../research/phase324/PHASE324_FINAL_REPORT.md)) — Ek' exception uniformly bounded
+- **Phase 325** ([`PHASE325_FINAL_REPORT.md`](../research/phase325/PHASE325_FINAL_REPORT.md)) — ℓ = 3 extraction from summed chiRep
+- **Phase 326** ([`PHASE326_FINAL_REPORT.md`](../research/phase326/PHASE326_FINAL_REPORT.md)) — signed budget interfaces
+- **Phase 327** ([`PHASE327_FINAL_REPORT.md`](../research/phase327/PHASE327_FINAL_REPORT.md)) — AdjoinableAboveHyp structure

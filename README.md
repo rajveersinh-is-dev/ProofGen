@@ -409,6 +409,9 @@ ProofGen/
 - Phase 322 ([Phase322AbcInterface.lean](./ProofGen/Erdos479/Phase322AbcInterface.lean)): an explicit abc inequality implies `AbcConjecture`/`AbcPow10` (interface only) [record](./research/phase322/PHASE322_FINAL_REPORT.md)
 - Phase 323 ([Phase323DeltaFiniteBase.lean](./ProofGen/Erdos479/Phase323DeltaFiniteBase.lean)): `DeltaBasePosFour k ↔ 0 < deltaSumOver k {2} ∪ primeFactors k` [record](./research/phase323/PHASE323_FINAL_REPORT.md)
 - Phase 324 ([Phase324EkPrimeUniform.lean](./ProofGen/Erdos479/Phase324EkPrimeUniform.lean)): `Ek'` exception conjunct uniformly bounded, no BV range [record](./research/phase324/PHASE324_FINAL_REPORT.md)
+- Phase 325 ([Phase325ChiRepThree.lean](./ProofGen/Erdos479/Phase325ChiRepThree.lean)): `ℓ = 3` extraction from the summed `chiRep` hypothesis [record](./research/phase325/PHASE325_FINAL_REPORT.md)
+- Phase 326 ([Phase326SignedBudgetInterface.lean](./ProofGen/Erdos479/Phase326SignedBudgetInterface.lean)): tail → bad-set budget; second-moment-plus-count → signed wall [record](./research/phase326/PHASE326_FINAL_REPORT.md)
+- Phase 327 ([Phase327AdjoinStructure.lean](./ProofGen/Erdos479/Phase327AdjoinStructure.lean)): `AdjoinableAboveHyp` monotonicity/transfer and two dead instances [record](./research/phase327/PHASE327_FINAL_REPORT.md)
 
 - Independent Programme E ([ProgrammeE.lean](./ProofGen/Erdos479/ProgrammeE.lean)): Teichmüller stabilization in `ZMod (p^E)`, fixed-prime power finiteness except `(p, k) = (3, -1)` (`finite_prime_pow_mem_A_of_not_novak`), and prime cyclotomic/Mersenne norm finiteness except `k = 2` (`finite_mersenne_prime_mem_A_of_ne_two`, `mersenne_prime_mem_A_two`).
 - [Main.lean](./ProofGen/Erdos479/Main.lean): Top-level unified entrypoints.

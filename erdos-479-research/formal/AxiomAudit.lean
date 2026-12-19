@@ -28115,6 +28115,19 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.Erdos479.abcConjecture_of_explicit
 #print axioms ProofGen.Erdos479.abcPow10_of_explicit
 
+-- Phase 325 (wave K: ell = 3 extraction from the summed chiRep hypothesis).
+#print axioms ProofGen.Erdos479.cubicChiThree226_of_fourCubicSum226
+
+-- Phase 326 (wave K: signed budget interfaces).
+#print axioms ProofGen.Erdos479.exists_badSetBudget_of_tail252
+#print axioms ProofGen.Erdos479.weakSignedFour168_of_sq_le_slack259
+
+-- Phase 327 (wave K: AdjoinableAboveHyp structure).
+#print axioms ProofGen.Erdos479.AdjoinableAboveHyp.mono
+#print axioms ProofGen.Erdos479.AdjoinableAboveHyp.of_adjoinableHyp
+#print axioms ProofGen.Erdos479.not_adjoinableAbove_three_one
+#print axioms ProofGen.Erdos479.not_adjoinableAbove_six_two
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].

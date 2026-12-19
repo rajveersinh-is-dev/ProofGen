@@ -536,6 +536,9 @@ public import ProofGen.Erdos479.Phase321AdjoinBridge
 public import ProofGen.Erdos479.Phase322AbcInterface
 public import ProofGen.Erdos479.Phase323DeltaFiniteBase
 public import ProofGen.Erdos479.Phase324EkPrimeUniform
+public import ProofGen.Erdos479.Phase325ChiRepThree
+public import ProofGen.Erdos479.Phase326SignedBudgetInterface
+public import ProofGen.Erdos479.Phase327AdjoinStructure
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

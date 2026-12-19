@@ -566,6 +566,9 @@ import ProofGen.Erdos479.Phase321AdjoinBridge
 import ProofGen.Erdos479.Phase322AbcInterface
 import ProofGen.Erdos479.Phase323DeltaFiniteBase
 import ProofGen.Erdos479.Phase324EkPrimeUniform
+import ProofGen.Erdos479.Phase325ChiRepThree
+import ProofGen.Erdos479.Phase326SignedBudgetInterface
+import ProofGen.Erdos479.Phase327AdjoinStructure
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 
