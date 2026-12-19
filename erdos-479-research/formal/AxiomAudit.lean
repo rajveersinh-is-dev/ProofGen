@@ -28128,6 +28128,9 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.Erdos479.not_adjoinableAbove_three_one
 #print axioms ProofGen.Erdos479.not_adjoinableAbove_six_two
 
+-- Phase 328 (wave K: MainSquareLinear constant sharpened to C <= 4).
+#print axioms ProofGen.Erdos479.signedEquidHypFour_of_mainSquareLinear_le_four
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].

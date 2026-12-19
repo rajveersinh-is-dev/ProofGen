@@ -519,3 +519,4 @@ Scout/skip slots: Phases 87, 91, and 94 are scout-only (no independent record); 
 - **Phase 325** ([`PHASE325_FINAL_REPORT.md`](../research/phase325/PHASE325_FINAL_REPORT.md)) — ℓ = 3 extraction from summed chiRep
 - **Phase 326** ([`PHASE326_FINAL_REPORT.md`](../research/phase326/PHASE326_FINAL_REPORT.md)) — signed budget interfaces
 - **Phase 327** ([`PHASE327_FINAL_REPORT.md`](../research/phase327/PHASE327_FINAL_REPORT.md)) — AdjoinableAboveHyp structure
+- **Phase 328** ([`PHASE328_FINAL_REPORT.md`](../research/phase328/PHASE328_FINAL_REPORT.md)) — MainSquareLinear sharpened to `C ≤ 4`
