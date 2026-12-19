@@ -414,6 +414,11 @@ ProofGen/
 - Phase 327 ([Phase327AdjoinStructure.lean](./ProofGen/Erdos479/Phase327AdjoinStructure.lean)): `AdjoinableAboveHyp` monotonicity/transfer and two dead instances [record](./research/phase327/PHASE327_FINAL_REPORT.md)
 - Phase 328 ([Phase328MainSquareSharp.lean](./ProofGen/Erdos479/Phase328MainSquareSharp.lean)): `MainSquareLinearFour255` with `C ≤ 4` suffices for `SignedEquidHypFour 4` [record](./research/phase328/PHASE328_FINAL_REPORT.md)
 - Phase 329 ([Phase329KummerOrder.lean](./ProofGen/Erdos479/Phase329KummerOrder.lean)): order-fibre counts agree for the opaque and explicit Kummer values at `a = 4` [record](./research/phase329/PHASE329_FINAL_REPORT.md)
+- Phase 330 ([Phase330KummerCS.lean](./ProofGen/Erdos479/Phase330KummerCS.lean)): Kummer deviation `≤ √(repaired χ²) + √(a=k χ²)` [record](./research/phase330/PHASE330_FINAL_REPORT.md)
+- Phase 331 ([Phase331PairSelfLoop.lean](./ProofGen/Erdos479/Phase331PairSelfLoop.lean)): `H_pair` self-loop closure provably bounded; `H_pair (−1)` refuted [record](./research/phase331/PHASE331_FINAL_REPORT.md)
+- Phase 332 ([Phase332CenteredSplit.lean](./ProofGen/Erdos479/Phase332CenteredSplit.lean)): centered-pairs hypothesis = `ℓ = 3` condition ∧ general aggregate [record](./research/phase332/PHASE332_FINAL_REPORT.md)
+- Phase 333 ([Phase333EdgeSeparation.lean](./ProofGen/Erdos479/Phase333EdgeSeparation.lean)): edge separation for `ζ` when `4c₀ ≤ c` [record](./research/phase333/PHASE333_FINAL_REPORT.md)
+- Phase 334 ([Phase334BandUniform.lean](./ProofGen/Erdos479/Phase334BandUniform.lean)): uniform-in-`c ≥ 1` vertical band `L¹` constants (`ζ` and `L(χ₃)`) [record](./research/phase334/PHASE334_FINAL_REPORT.md)
 
 - Independent Programme E ([ProgrammeE.lean](./ProofGen/Erdos479/ProgrammeE.lean)): Teichmüller stabilization in `ZMod (p^E)`, fixed-prime power finiteness except `(p, k) = (3, -1)` (`finite_prime_pow_mem_A_of_not_novak`), and prime cyclotomic/Mersenne norm finiteness except `k = 2` (`finite_mersenne_prime_mem_A_of_ne_two`, `mersenne_prime_mem_A_two`).
 - [Main.lean](./ProofGen/Erdos479/Main.lean): Top-level unified entrypoints.

@@ -521,3 +521,8 @@ Scout/skip slots: Phases 87, 91, and 94 are scout-only (no independent record); 
 - **Phase 327** ([`PHASE327_FINAL_REPORT.md`](../research/phase327/PHASE327_FINAL_REPORT.md)) — AdjoinableAboveHyp structure
 - **Phase 328** ([`PHASE328_FINAL_REPORT.md`](../research/phase328/PHASE328_FINAL_REPORT.md)) — MainSquareLinear sharpened to `C ≤ 4`
 - **Phase 329** ([`PHASE329_FINAL_REPORT.md`](../research/phase329/PHASE329_FINAL_REPORT.md)) — Kummer order fibres agree at `a = 4`
+- **Phase 330** ([`PHASE330_FINAL_REPORT.md`](../research/phase330/PHASE330_FINAL_REPORT.md)) — Kummer CS bridge to the χ² statistics
+- **Phase 331** ([`PHASE331_FINAL_REPORT.md`](../research/phase331/PHASE331_FINAL_REPORT.md)) — `H_pair` self-loop bounded; `−1` refuted
+- **Phase 332** ([`PHASE332_FINAL_REPORT.md`](../research/phase332/PHASE332_FINAL_REPORT.md)) — centered-pairs split
+- **Phase 333** ([`PHASE333_FINAL_REPORT.md`](../research/phase333/PHASE333_FINAL_REPORT.md)) — edge separation
+- **Phase 334** ([`PHASE334_FINAL_REPORT.md`](../research/phase334/PHASE334_FINAL_REPORT.md)) — uniform band constants

@@ -541,6 +541,11 @@ public import ProofGen.Erdos479.Phase326SignedBudgetInterface
 public import ProofGen.Erdos479.Phase327AdjoinStructure
 public import ProofGen.Erdos479.Phase328MainSquareSharp
 public import ProofGen.Erdos479.Phase329KummerOrder
+public import ProofGen.Erdos479.Phase330KummerCS
+public import ProofGen.Erdos479.Phase331PairSelfLoop
+public import ProofGen.Erdos479.Phase332CenteredSplit
+public import ProofGen.Erdos479.Phase333EdgeSeparation
+public import ProofGen.Erdos479.Phase334BandUniform
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

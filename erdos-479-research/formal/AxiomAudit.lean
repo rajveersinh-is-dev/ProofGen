@@ -28136,6 +28136,23 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.Erdos479.orderOf_powResidueVal169_four_eq237
 #print axioms ProofGen.Erdos479.orbitCount235_powResidueVal169_eq_kummerChar237
 
+-- Phase 332 (wave K: centered-pairs split into the ell = 3 condition and the general aggregate).
+#print axioms ProofGen.Erdos479.fourCenteredPairsHyp228_iff_three_and_rest237
+
+-- Phase 330 (wave K: Kummer deviation bounded by the square roots of the two chi^2 statistics).
+#print axioms ProofGen.Erdos479.kummerDev172_le_sqrt_chiSq_add
+
+-- Phase 331 (wave K: H_pair self-loop bounded; H_pair(-1) refuted).
+#print axioms ProofGen.Erdos479.self_loop_iff
+#print axioms ProofGen.Erdos479.not_H_pair_neg_one
+
+-- Phase 333 (wave K: edge separation for zeta).
+#print axioms ProofGen.Erdos479.stripSeparation236_edge237
+
+-- Phase 334 (wave K: uniform-in-c vertical band constants).
+#print axioms ProofGen.Erdos479.exists_integral_norm_logDeriv_zeta₁_le_uniform237
+#print axioms ProofGen.Erdos479.exists_integral_norm_logDeriv_L3_le_uniform237
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].

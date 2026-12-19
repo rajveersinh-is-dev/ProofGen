@@ -571,6 +571,11 @@ import ProofGen.Erdos479.Phase326SignedBudgetInterface
 import ProofGen.Erdos479.Phase327AdjoinStructure
 import ProofGen.Erdos479.Phase328MainSquareSharp
 import ProofGen.Erdos479.Phase329KummerOrder
+import ProofGen.Erdos479.Phase330KummerCS
+import ProofGen.Erdos479.Phase331PairSelfLoop
+import ProofGen.Erdos479.Phase332CenteredSplit
+import ProofGen.Erdos479.Phase333EdgeSeparation
+import ProofGen.Erdos479.Phase334BandUniform
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 
