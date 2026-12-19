@@ -427,6 +427,7 @@ ProofGen/
 - Phase 340 ([Phase340ChiDiscUpper.lean](./ProofGen/Erdos479/Phase340ChiDiscUpper.lean)): polynomial disc upper bound for `L(·, χ₃)` [record](./research/phase340/PHASE340_FINAL_REPORT.md)
 - Phase 341 ([Phase341ChiLeftLogDeriv.lean](./ProofGen/Erdos479/Phase341ChiLeftLogDeriv.lean)): BC step and disc log bound for `L(·, χ₃)`; `ChiLeftLogDerivSharp251` not proved (partial) [record](./research/phase341/PHASE341_FINAL_REPORT.md)
 - Phase 342 ([Phase342ChiDirectLower.lean](./ProofGen/Erdos479/Phase342ChiDirectLower.lean)): direct 3-4-1 fourth-power lower bound for `L(χ₃)` on `σ ≥ 1 + w` [record](./research/phase342/PHASE342_FINAL_REPORT.md)
+- Phase 343 ([Phase343ChiOneValue.lean](./ProofGen/Erdos479/Phase343ChiOneValue.lean)): `‖L(s,χ₃)‖ ≤ 8 log(|Im s|+2)` for `1 < Re s ≤ 2`, and the value bound at `Re = 1` [record](./research/phase343/PHASE343_FINAL_REPORT.md)
 
 - Independent Programme E ([ProgrammeE.lean](./ProofGen/Erdos479/ProgrammeE.lean)): Teichmüller stabilization in `ZMod (p^E)`, fixed-prime power finiteness except `(p, k) = (3, -1)` (`finite_prime_pow_mem_A_of_not_novak`), and prime cyclotomic/Mersenne norm finiteness except `k = 2` (`finite_mersenne_prime_mem_A_of_ne_two`, `mersenne_prime_mem_A_two`).
 - [Main.lean](./ProofGen/Erdos479/Main.lean): Top-level unified entrypoints.

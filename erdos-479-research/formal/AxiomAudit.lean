@@ -28182,6 +28182,10 @@ import ProofGen.Conjecture199.Conjecture199
 -- Phase 342 (wave K: direct 3-4-1 lower bound for L(., chi3) on sigma >= 1 + w).
 #print axioms ProofGen.Erdos479.width159_pow_three_div_le_norm_LFunction_chi3_pow_four
 
+-- Phase 343 (wave K: value bounds for L(., chi3), up to and at Re = 1).
+#print axioms ProofGen.Erdos479.norm_LFunction_chi3_le_log
+#print axioms ProofGen.Erdos479.exists_norm_LFunction_chi3_one_le_log
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].

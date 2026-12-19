@@ -534,3 +534,4 @@ Scout/skip slots: Phases 87, 91, and 94 are scout-only (no independent record); 
 - **Phase 340** ([`PHASE340_FINAL_REPORT.md`](../research/phase340/PHASE340_FINAL_REPORT.md)) — `L(·,χ₃)` disc upper bound
 - **Phase 341** ([`PHASE341_FINAL_REPORT.md`](../research/phase341/PHASE341_FINAL_REPORT.md)) — BC step + disc log bound (partial: sharpness not proved)
 - **Phase 342** ([`PHASE342_FINAL_REPORT.md`](../research/phase342/PHASE342_FINAL_REPORT.md)) — direct 3-4-1 χ lower bound on `σ ≥ 1+w`
+- **Phase 343** ([`PHASE343_FINAL_REPORT.md`](../research/phase343/PHASE343_FINAL_REPORT.md)) — χ value bounds at and below `Re = 1`
