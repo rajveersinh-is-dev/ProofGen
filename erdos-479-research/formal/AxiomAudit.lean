@@ -28167,6 +28167,11 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.Erdos479.KEdgeVertical237_of_le_sep
 #print axioms ProofGen.Erdos479.exists_KEdgeVertical237_capped
 
+-- Phase 339 (wave K: good-height edge predicate reduces DedekindPsiRate).
+#print axioms ProofGen.Erdos479.exists_good_height_both339
+#print axioms ProofGen.Erdos479.dedekindPsiRate226_of_edgeGoodHeight237
+#print axioms ProofGen.Erdos479.dedekindPsiRate226_of_edgeGoodHeight237_auto
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].
