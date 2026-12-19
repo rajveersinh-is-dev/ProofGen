@@ -551,6 +551,7 @@ public import ProofGen.Erdos479.Phase336OrbitTwoNoGo
 public import ProofGen.Erdos479.Phase337ZeroFreeDisc
 public import ProofGen.Erdos479.Phase338KEdgeCorrected
 public import ProofGen.Erdos479.Phase339GoodHeightEdge
+public import ProofGen.Erdos479.Phase340ChiDiscUpper
 
 /-!
 # Erdős Problem 479 — Unified Verified Results

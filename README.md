@@ -424,6 +424,7 @@ ProofGen/
 - Phase 337 ([Phase337ZeroFreeDisc.lean](./ProofGen/Erdos479/Phase337ZeroFreeDisc.lean)): zero-free disc of radius `~1/(T log T)` on a selected circle [record](./research/phase337/PHASE337_FINAL_REPORT.md)
 - Phase 338 ([Phase338KEdgeCorrected.lean](./ProofGen/Erdos479/Phase338KEdgeCorrected.lean)): vertical edge bound for the specific counting constant and `c₀ ≤ c★` (`exists_KEdgeVertical237_capped`) [record](./research/phase338/PHASE338_FINAL_REPORT.md)
 - Phase 339 ([Phase339GoodHeightEdge.lean](./ProofGen/Erdos479/Phase339GoodHeightEdge.lean)): good-height edge predicate reduces to `DedekindPsiRate226`; χ good-height selection [record](./research/phase339/PHASE339_FINAL_REPORT.md)
+- Phase 340 ([Phase340ChiDiscUpper.lean](./ProofGen/Erdos479/Phase340ChiDiscUpper.lean)): polynomial disc upper bound for `L(·, χ₃)` [record](./research/phase340/PHASE340_FINAL_REPORT.md)
 
 - Independent Programme E ([ProgrammeE.lean](./ProofGen/Erdos479/ProgrammeE.lean)): Teichmüller stabilization in `ZMod (p^E)`, fixed-prime power finiteness except `(p, k) = (3, -1)` (`finite_prime_pow_mem_A_of_not_novak`), and prime cyclotomic/Mersenne norm finiteness except `k = 2` (`finite_mersenne_prime_mem_A_of_ne_two`, `mersenne_prime_mem_A_two`).
 - [Main.lean](./ProofGen/Erdos479/Main.lean): Top-level unified entrypoints.
