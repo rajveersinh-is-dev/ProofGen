@@ -419,6 +419,7 @@ ProofGen/
 - Phase 332 ([Phase332CenteredSplit.lean](./ProofGen/Erdos479/Phase332CenteredSplit.lean)): centered-pairs hypothesis = `ℓ = 3` condition ∧ general aggregate [record](./research/phase332/PHASE332_FINAL_REPORT.md)
 - Phase 333 ([Phase333EdgeSeparation.lean](./ProofGen/Erdos479/Phase333EdgeSeparation.lean)): edge separation for `ζ` when `4c₀ ≤ c` [record](./research/phase333/PHASE333_FINAL_REPORT.md)
 - Phase 334 ([Phase334BandUniform.lean](./ProofGen/Erdos479/Phase334BandUniform.lean)): uniform-in-`c ≥ 1` vertical band `L¹` constants (`ζ` and `L(χ₃)`) [record](./research/phase334/PHASE334_FINAL_REPORT.md)
+- Phase 335 ([Phase335KEdgeVertical.lean](./ProofGen/Erdos479/Phase335KEdgeVertical.lean)): uniform half-band log-derivative bound; `KEdgeVertical237` for all `c₀` obstructed [record](./research/phase335/PHASE335_FINAL_REPORT.md)
 
 - Independent Programme E ([ProgrammeE.lean](./ProofGen/Erdos479/ProgrammeE.lean)): Teichmüller stabilization in `ZMod (p^E)`, fixed-prime power finiteness except `(p, k) = (3, -1)` (`finite_prime_pow_mem_A_of_not_novak`), and prime cyclotomic/Mersenne norm finiteness except `k = 2` (`finite_mersenne_prime_mem_A_of_ne_two`, `mersenne_prime_mem_A_two`).
 - [Main.lean](./ProofGen/Erdos479/Main.lean): Top-level unified entrypoints.

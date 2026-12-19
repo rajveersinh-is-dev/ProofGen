@@ -526,3 +526,4 @@ Scout/skip slots: Phases 87, 91, and 94 are scout-only (no independent record); 
 - **Phase 332** ([`PHASE332_FINAL_REPORT.md`](../research/phase332/PHASE332_FINAL_REPORT.md)) — centered-pairs split
 - **Phase 333** ([`PHASE333_FINAL_REPORT.md`](../research/phase333/PHASE333_FINAL_REPORT.md)) — edge separation
 - **Phase 334** ([`PHASE334_FINAL_REPORT.md`](../research/phase334/PHASE334_FINAL_REPORT.md)) — uniform band constants
+- **Phase 335** ([`PHASE335_FINAL_REPORT.md`](../research/phase335/PHASE335_FINAL_REPORT.md)) — uniform half-band bound; KEdge all-`c₀` obstructed

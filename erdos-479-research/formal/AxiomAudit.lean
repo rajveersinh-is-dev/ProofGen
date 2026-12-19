@@ -28153,6 +28153,9 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.Erdos479.exists_integral_norm_logDeriv_zeta₁_le_uniform237
 #print axioms ProofGen.Erdos479.exists_integral_norm_logDeriv_L3_le_uniform237
 
+-- Phase 335 (wave K: uniform half-band log-derivative bound).
+#print axioms ProofGen.Erdos479.exists_halfBand_verticalLogDerivBound_uniform237
+
 -- WOWII Conjecture 84 (unconditional) and Conjecture 199 (proved regimes),
 -- added 2026-12-18 (repository hygiene pass). Expected: only
 -- [propext, Classical.choice, Quot.sound].

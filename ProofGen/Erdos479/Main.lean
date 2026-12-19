@@ -546,6 +546,7 @@ public import ProofGen.Erdos479.Phase331PairSelfLoop
 public import ProofGen.Erdos479.Phase332CenteredSplit
 public import ProofGen.Erdos479.Phase333EdgeSeparation
 public import ProofGen.Erdos479.Phase334BandUniform
+public import ProofGen.Erdos479.Phase335KEdgeVertical
 
 /-!
 # Erdős Problem 479 — Unified Verified Results
