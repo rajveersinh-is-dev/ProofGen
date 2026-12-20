@@ -1,0 +1,574 @@
+{
+  "server_info": {
+    "name": "mathmind-mcp",
+    "title": "MathMind",
+    "version": "0.1.0"
+  },
+  "tool_names": [
+    "analyze_structure",
+    "search_representations",
+    "discover_invariants",
+    "transfer_analogy",
+    "find_recursive_structure",
+    "attack_conjecture",
+    "abstract_problem",
+    "refine_abstraction",
+    "experiment",
+    "generate_intermediate_lemmas",
+    "rank_reasoning_paths",
+    "orchestrate_reasoning",
+    "verify_lean",
+    "knowledge_query",
+    "knowledge_search",
+    "knowledge_dependencies",
+    "knowledge_store",
+    "get_job_status",
+    "cancel_job",
+    "system_health",
+    "batch_investigate",
+    "verify_and_store",
+    "batch_verify_lean"
+  ],
+  "resource_uris": [
+    "mathmind://operators/catalog",
+    "mathmind://knowledge/tiers"
+  ],
+  "operators_catalog": {
+    "contents": [
+      {
+        "mimeType": "application/json",
+        "text": "{\"operators\":[{\"description\":\"Module A: Parse expressions, equations, sequences, recurrences, matrices, graphs, or relations into canonical AST/DAG, SHA-256 fingerprint, symmetries, and equivalence checks.\",\"input_schema\":{\"additionalProperties\":true,\"properties\":{\"async_mode\":{\"default\":false,\"description\":\"Submit the work as a bounded background job and return its job id.\",\"type\":\"boolean\"},\"budget\":{\"additionalProperties\":true,\"description\":\"Optional ResourceBudget overrides: max_wall_time_s (0<..<=120), max_cpu_time_s (0<..<=90), max_memory_mb (32..=2048), max_iterations (1..=100000), max_output_bytes (1024..=10485760).\",\"type\":\"object\"},\"compare_with\":{\"description\":\"Optional second expression to compare against.\",\"type\":\"string\"},\"domain\":{\"default\":\"auto\",\"description\":\"Input domain selector.\",\"enum\":[\"auto\",\"expression\",\"equation\",\"sequence\",\"recurrence\",\"matrix\",\"graph\",\"set_relation\",\"combinatorics\"],\"type\":\"string\"},\"expression\":{\"description\":\"Expression to analyze.\",\"type\":\"string\"},\"payload\":{\"additionalProperties\":true,\"description\":\"Structured payload for non-expression domains.\",\"type\":\"object\"},\"seed\":{\"default\":20261215,\"description\":\"Deterministic random seed.\",\"type\":\"integer\"},\"verbosity\":{\"default\":\"full\",\"description\":\"Response verbosity: 'minimal' strips verbose explanations and duplicate metadata while keeping verification status, witnesses, canonical forms, structural fingerprints and Lean artifacts. Defaults to 'minimal' when the server runs with --compact.\",\"enum\":[\"full\",\"minimal\"],\"type\":\"string\"}},\"required\":[],\"type\":\"object\"},\"module\":\"Operator 1\",\"name\":\"analyze_structure\"},{\"description\":\"Module B: Discover alternative algebraic, variable-change, optimization, recurrence, matrix, or graph representations with tractability scoring.\",\"input_schema\":{\"additionalProperties\":true,\"properties\":{\"async_mode\":{\"default\":false,\"description\":\"Submit the work as a bounded background job and return its job id.\",\"type\":\"boolean\"},\"budget\":{\"additionalProperties\":true,\"description\":\"Optional ResourceBudget overrides: max_wall_time_s (0<..<=120), max_cpu_time_s (0<..<=90), max_memory_mb (32..=2048), max_iterations (1..=100000), max_output_bytes (1024..=10485760).\",\"type\":\"object\"},\"domain\":{\"description\":\"Domain hint (default \\\"auto\\\").\",\"type\":\"string\"},\"expression\":{\"description\":\"Expression to re-represent.\",\"type\":\"string\"},\"max_depth\":{\"default\":2,\"description\":\"Search depth (1..=6).\",\"type\":\"integer\"},\"payload\":{\"additionalProperties\":true,\"description\":\"Structured payload.\",\"type\":\"object\"},\"seed\":{\"default\":20261215,\"description\":\"Deterministic random seed.\",\"type\":\"integer\"},\"target_forms\":{\"description\":\"Target representation families.\",\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"verbosity\":{\"default\":\"full\",\"description\":\"Response verbosity: 'minimal' strips verbose explanations and duplicate metadata while keeping verification status, witnesses, canonical forms, structural fingerprints and Lean artifacts. Defaults to 'minimal' when the server runs with --compact.\",\"enum\":[\"full\",\"minimal\"],\"type\":\"string\"}},\"required\":[],\"type\":\"object\"},\"module\":\"Operator 2\",\"name\":\"search_representations\"},{\"description\":\"Module C: Discover exact linear, polynomial (Vandermonde nullspace), modular, matrix, graph, or algebraic invariants.\",\"input_schema\":{\"additionalProperties\":true,\"properties\":{\"async_mode\":{\"default\":false,\"description\":\"Submit the work as a bounded background job and return its job id.\",\"type\":\"boolean\"},\"budget\":{\"additionalProperties\":true,\"description\":\"Optional ResourceBudget overrides: max_wall_time_s (0<..<=120), max_cpu_time_s (0<..<=90), max_memory_mb (32..=2048), max_iterations (1..=100000), max_output_bytes (1024..=10485760).\",\"type\":\"object\"},\"edges\":{\"description\":\"Graph edges.\",\"items\":{\"description\":\"Graph edge as [source, target].\",\"items\":{\"type\":\"integer\"},\"type\":\"array\"},\"type\":\"array\"},\"expression\":{\"description\":\"Expression form of the system.\",\"type\":\"string\"},\"initial_state\":{\"additionalProperties\":true,\"description\":\"Initial state assignment.\",\"type\":\"object\"},\"matrix\":{\"description\":\"Matrix entries (numbers or symbolic strings).\",\"items\":{\"description\":\"Matrix row.\",\"items\":{\"type\":[\"number\",\"string\"]},\"type\":\"array\"},\"type\":\"array\"},\"max_degree\":{\"default\":2,\"description\":\"Maximum invariant degree (1..=4).\",\"type\":\"integer\"},\"modulus\":{\"description\":\"Optional modular modulus (2..=10007).\",\"type\":\"integer\"},\"seed\":{\"default\":20261215,\"description\":\"Deterministic random seed.\",\"type\":\"integer\"},\"system_type\":{\"default\":\"transition\",\"description\":\"Kind of system being analyzed.\",\"enum\":[\"recurrence\",\"transition\",\"matrix\",\"graph\",\"algebraic\"],\"type\":\"string\"},\"transitions\":{\"additionalProperties\":{\"type\":\"string\"},\"description\":\"Named transition rules, e.g. {\\\"x\\\": \\\"x + y\\\", \\\"y\\\": \\\"x\\\"}.\",\"type\":\"object\"},\"verbosity\":{\"default\":\"full\",\"description\":\"Response verbosity: 'minimal' strips verbose explanations and duplicate metadata while keeping verification status, witnesses, canonical forms, structural fingerprints and Lean artifacts. Defaults to 'minimal' when the server runs with --compact.\",\"enum\":[\"full\",\"minimal\"],\"type\":\"string\"}},\"required\":[],\"type\":\"object\"},\"module\":\"Operator 3\",\"name\":\"discover_invariants\"},{\"description\":\"Module D: Extract structural signatures across domains, classify isomorphisms/homomorphisms/analogies, and test transferred claims in the target domain.\",\"input_schema\":{\"additionalProperties\":true,\"properties\":{\"async_mode\":{\"default\":false,\"description\":\"Submit the work as a bounded background job and return its job id.\",\"type\":\"boolean\"},\"budget\":{\"additionalProperties\":true,\"description\":\"Optional ResourceBudget overrides: max_wall_time_s (0<..<=120), max_cpu_time_s (0<..<=90), max_memory_mb (32..=2048), max_iterations (1..=100000), max_output_bytes (1024..=10485760).\",\"type\":\"object\"},\"seed\":{\"default\":20261215,\"description\":\"Deterministic random seed.\",\"type\":\"integer\"},\"source\":{\"additionalProperties\":true,\"description\":\"Source structure description.\",\"type\":\"object\"},\"source_claim\":{\"description\":\"Claim to transport from source to target.\",\"type\":\"string\"},\"target\":{\"additionalProperties\":true,\"description\":\"Target structure description.\",\"type\":\"object\"},\"verbosity\":{\"default\":\"full\",\"description\":\"Response verbosity: 'minimal' strips verbose explanations and duplicate metadata while keeping verification status, witnesses, canonical forms, structural fingerprints and Lean artifacts. Defaults to 'minimal' when the server runs with --compact.\",\"enum\":[\"full\",\"minimal\"],\"type\":\"string\"}},\"required\":[\"source\",\"target\"],\"type\":\"object\"},\"module\":\"Operator 4\",\"name\":\"transfer_analogy\"},{\"description\":\"Module E: Detect linear recurrences (Hankel RREF + Berlekamp-Massey), finite-difference polynomials, generating functions, fixed points, and matrix self-similarity.\",\"input_schema\":{\"additionalProperties\":true,\"properties\":{\"async_mode\":{\"default\":false,\"description\":\"Submit the work as a bounded background job and return its job id.\",\"type\":\"boolean\"},\"budget\":{\"additionalProperties\":true,\"description\":\"Optional ResourceBudget overrides: max_wall_time_s (0<..<=120), max_cpu_time_s (0<..<=90), max_memory_mb (32..=2048), max_iterations (1..=100000), max_output_bytes (1024..=10485760).\",\"type\":\"object\"},\"expression\":{\"description\":\"Optional closed-form expression.\",\"type\":\"string\"},\"matrix\":{\"description\":\"Matrix entries.\",\"items\":{\"description\":\"Matrix row.\",\"items\":{\"type\":[\"number\",\"string\"]},\"type\":\"array\"},\"type\":\"array\"},\"max_order\":{\"default\":6,\"description\":\"Maximum recurrence order (1..=20).\",\"type\":\"integer\"},\"seed\":{\"default\":20261215,\"description\":\"Deterministic random seed.\",\"type\":\"integer\"},\"sequence\":{\"description\":\"Observed sequence values.\",\"items\":{\"type\":[\"integer\",\"number\",\"string\"]},\"type\":\"array\"},\"verbosity\":{\"default\":\"full\",\"description\":\"Response verbosity: 'minimal' strips verbose explanations and duplicate metadata while keeping verification status, witnesses, canonical forms, structural fingerprints and Lean artifacts. Defaults to 'minimal' when the server runs with --compact.\",\"enum\":[\"full\",\"minimal\"],\"type\":\"string\"}},\"required\":[],\"type\":\"object\"},\"module\":\"Operator 5\",\"name\":\"find_recursive_structure\"},{\"description\":\"Module F: Attack conjectures via boundary cases, seeded random trials, bounded exhaustive search, and symbolic difference solving; minimize witnesses and suggest domain restrictions.\",\"input_schema\":{\"additionalProperties\":true,\"properties\":{\"assumptions\":{\"description\":\"Assumptions restricting the search.\",\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"async_mode\":{\"default\":false,\"description\":\"Submit the work as a bounded background job and return its job id.\",\"type\":\"boolean\"},\"budget\":{\"additionalProperties\":true,\"description\":\"Optional ResourceBudget overrides: max_wall_time_s (0<..<=120), max_cpu_time_s (0<..<=90), max_memory_mb (32..=2048), max_iterations (1..=100000), max_output_bytes (1024..=10485760).\",\"type\":\"object\"},\"conjecture\":{\"description\":\"Conjecture statement or expression.\",\"type\":\"string\"},\"domain\":{\"default\":\"integers\",\"description\":\"Domain of quantification.\",\"enum\":[\"integers\",\"naturals\",\"reals\",\"algebra\",\"graph\",\"matrix\"],\"type\":\"string\"},\"search_bound\":{\"default\":20,\"description\":\"Bounded exhaustive search bound (1..=500).\",\"type\":\"integer\"},\"seed\":{\"default\":20261215,\"description\":\"Deterministic random seed.\",\"type\":\"integer\"},\"trials\":{\"default\":200,\"description\":\"Seeded random trials (1..=50000).\",\"type\":\"integer\"},\"variables\":{\"description\":\"Free variables (inferred when empty).\",\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"verbosity\":{\"default\":\"full\",\"description\":\"Response verbosity: 'minimal' strips verbose explanations and duplicate metadata while keeping verification status, witnesses, canonical forms, structural fingerprints and Lean artifacts. Defaults to 'minimal' when the server runs with --compact.\",\"enum\":[\"full\",\"minimal\"],\"type\":\"string\"}},\"required\":[\"conjecture\"],\"type\":\"object\"},\"module\":\"Operator 6\",\"name\":\"attack_conjecture\"},{\"description\":\"Module G: Lift concrete mathematical objects into verified algebraic/relational structures and track preserved vs lost properties.\",\"input_schema\":{\"additionalProperties\":true,\"properties\":{\"async_mode\":{\"default\":false,\"description\":\"Submit the work as a bounded background job and return its job id.\",\"type\":\"boolean\"},\"budget\":{\"additionalProperties\":true,\"description\":\"Optional ResourceBudget overrides: max_wall_time_s (0<..<=120), max_cpu_time_s (0<..<=90), max_memory_mb (32..=2048), max_iterations (1..=100000), max_output_bytes (1024..=10485760).\",\"type\":\"object\"},\"problem\":{\"additionalProperties\":true,\"description\":\"Structured concrete problem description.\",\"type\":\"object\"},\"seed\":{\"default\":20261215,\"description\":\"Deterministic random seed.\",\"type\":\"integer\"},\"target_structures\":{\"description\":\"Structures to abstract toward (e.g. \\\"group\\\", \\\"ring\\\").\",\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"verbosity\":{\"default\":\"full\",\"description\":\"Response verbosity: 'minimal' strips verbose explanations and duplicate metadata while keeping verification status, witnesses, canonical forms, structural fingerprints and Lean artifacts. Defaults to 'minimal' when the server runs with --compact.\",\"enum\":[\"full\",\"minimal\"],\"type\":\"string\"}},\"required\":[\"problem\"],\"type\":\"object\"},\"module\":\"Operator 7\",\"name\":\"abstract_problem\"},{\"description\":\"Module G: Identify missing axioms from counterexamples or required properties and refine the abstract structure along axiom hierarchies.\",\"input_schema\":{\"additionalProperties\":true,\"properties\":{\"async_mode\":{\"default\":false,\"description\":\"Submit the work as a bounded background job and return its job id.\",\"type\":\"boolean\"},\"budget\":{\"additionalProperties\":true,\"description\":\"Optional ResourceBudget overrides: max_wall_time_s (0<..<=120), max_cpu_time_s (0<..<=90), max_memory_mb (32..=2048), max_iterations (1..=100000), max_output_bytes (1024..=10485760).\",\"type\":\"object\"},\"counterexample\":{\"additionalProperties\":true,\"description\":\"Counterexample forcing refinement.\",\"type\":\"object\"},\"current_abstraction\":{\"description\":\"Current abstraction name or description.\",\"type\":\"string\"},\"problem\":{\"additionalProperties\":true,\"description\":\"Structured concrete problem description.\",\"type\":\"object\"},\"required_properties\":{\"description\":\"Properties the refined abstraction must preserve.\",\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"seed\":{\"default\":20261215,\"description\":\"Deterministic random seed.\",\"type\":\"integer\"},\"verbosity\":{\"default\":\"full\",\"description\":\"Response verbosity: 'minimal' strips verbose explanations and duplicate metadata while keeping verification status, witnesses, canonical forms, structural fingerprints and Lean artifacts. Defaults to 'minimal' when the server runs with --compact.\",\"enum\":[\"full\",\"minimal\"],\"type\":\"string\"}},\"required\":[\"problem\",\"current_abstraction\"],\"type\":\"object\"},\"module\":\"Operator 8\",\"name\":\"refine_abstraction\"},{\"description\":\"Module H: Execute seeded reproducible symbolic sweeps, numerical evaluations, Monte Carlo trials, bounded exhaustive searches, or asymptotic scaling fits.\",\"input_schema\":{\"additionalProperties\":true,\"properties\":{\"async_mode\":{\"default\":false,\"description\":\"Submit the work as a bounded background job and return its job id.\",\"type\":\"boolean\"},\"budget\":{\"additionalProperties\":true,\"description\":\"Optional ResourceBudget overrides: max_wall_time_s (0<..<=120), max_cpu_time_s (0<..<=90), max_memory_mb (32..=2048), max_iterations (1..=100000), max_output_bytes (1024..=10485760).\",\"type\":\"object\"},\"experiment_type\":{\"default\":\"symbolic_sweep\",\"description\":\"Experiment family.\",\"enum\":[\"symbolic_sweep\",\"numerical_eval\",\"monte_carlo\",\"bounded_exhaustive\",\"asymptotic_scaling\"],\"type\":\"string\"},\"expression\":{\"description\":\"Expression under test.\",\"type\":\"string\"},\"parameters\":{\"additionalProperties\":true,\"description\":\"Parameter ranges to sweep (name -> list or object).\",\"type\":\"object\"},\"predicate\":{\"description\":\"Optional predicate applied to results.\",\"type\":\"string\"},\"seed\":{\"default\":20261215,\"description\":\"Deterministic random seed.\",\"type\":\"integer\"},\"trials\":{\"default\":100,\"description\":\"Number of trials (1..=50000).\",\"type\":\"integer\"},\"verbosity\":{\"default\":\"full\",\"description\":\"Response verbosity: 'minimal' strips verbose explanations and duplicate metadata while keeping verification status, witnesses, canonical forms, structural fingerprints and Lean artifacts. Defaults to 'minimal' when the server runs with --compact.\",\"enum\":[\"full\",\"minimal\"],\"type\":\"string\"}},\"required\":[\"expression\"],\"type\":\"object\"},\"module\":\"Operator 9\",\"name\":\"experiment\"},{\"description\":\"Deterministic structural goal decomposition producing topologically ordered sub-lemmas with Lean-4-exportable skeletons.\",\"input_schema\":{\"additionalProperties\":true,\"properties\":{\"assumptions\":{\"description\":\"Available assumptions.\",\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"async_mode\":{\"default\":false,\"description\":\"Submit the work as a bounded background job and return its job id.\",\"type\":\"boolean\"},\"budget\":{\"additionalProperties\":true,\"description\":\"Optional ResourceBudget overrides: max_wall_time_s (0<..<=120), max_cpu_time_s (0<..<=90), max_memory_mb (32..=2048), max_iterations (1..=100000), max_output_bytes (1024..=10485760).\",\"type\":\"object\"},\"domain\":{\"description\":\"Mathematical domain hint (default \\\"algebra\\\").\",\"type\":\"string\"},\"max_lemmas\":{\"default\":6,\"description\":\"Maximum number of lemmas (1..=20).\",\"type\":\"integer\"},\"seed\":{\"default\":20261215,\"description\":\"Deterministic random seed.\",\"type\":\"integer\"},\"target_statement\":{\"description\":\"Statement to decompose.\",\"type\":\"string\"},\"verbosity\":{\"default\":\"full\",\"description\":\"Response verbosity: 'minimal' strips verbose explanations and duplicate metadata while keeping verification status, witnesses, canonical forms, structural fingerprints and Lean artifacts. Defaults to 'minimal' when the server runs with --compact.\",\"enum\":[\"full\",\"minimal\"],\"type\":\"string\"}},\"required\":[\"target_statement\"],\"type\":\"object\"},\"module\":\"Operator 10\",\"name\":\"generate_intermediate_lemmas\"},{\"description\":\"Deterministic 1-3 step reasoning path ranker combining Module A features, LearningLayer telemetry, synergy, and cost.\",\"input_schema\":{\"additionalProperties\":true,\"properties\":{\"async_mode\":{\"default\":false,\"description\":\"Submit the work as a bounded background job and return its job id.\",\"type\":\"boolean\"},\"budget\":{\"additionalProperties\":true,\"description\":\"Optional ResourceBudget overrides: max_wall_time_s (0<..<=120), max_cpu_time_s (0<..<=90), max_memory_mb (32..=2048), max_iterations (1..=100000), max_output_bytes (1024..=10485760).\",\"type\":\"object\"},\"candidate_paths\":{\"description\":\"Candidate paths as operator-name sequences.\",\"items\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"type\":\"array\"},\"max_paths\":{\"default\":5,\"description\":\"Maximum number of paths to return (1..=20).\",\"type\":\"integer\"},\"objective\":{\"default\":\"balanced\",\"description\":\"Ranking objective.\",\"enum\":[\"accuracy\",\"verification_yield\",\"low_cost\",\"balanced\"],\"type\":\"string\"},\"problem\":{\"additionalProperties\":true,\"description\":\"Structured problem description.\",\"type\":\"object\"},\"seed\":{\"default\":20261215,\"description\":\"Deterministic random seed.\",\"type\":\"integer\"},\"verbosity\":{\"default\":\"full\",\"description\":\"Response verbosity: 'minimal' strips verbose explanations and duplicate metadata while keeping verification status, witnesses, canonical forms, structural fingerprints and Lean artifacts. Defaults to 'minimal' when the server runs with --compact.\",\"enum\":[\"full\",\"minimal\"],\"type\":\"string\"}},\"required\":[\"problem\"],\"type\":\"object\"},\"module\":\"Operator 11\",\"name\":\"rank_reasoning_paths\"}]}",
+        "uri": "mathmind://operators/catalog"
+      }
+    ]
+  },
+  "knowledge_tiers": {
+    "contents": [
+      {
+        "mimeType": "application/json",
+        "text": "{\"anti_conflation_policy\":\"VERIFIED_KNOWLEDGE strictly requires VerificationStatus.VERIFIED and a non-null verification_artifact_id referencing a passing 4-stage Lean 4 VerificationArtifact (exit_code=0, has_sorry=false, unintended_axioms=[], forbidden_constructs=[], statement_matched=true).\",\"tiers\":{\"CANDIDATE_KNOWLEDGE\":{\"allowed_verification_statuses\":[\"CANDIDATE\"],\"requires_formal_lean_artifact\":false},\"EXPERIMENTAL_EVIDENCE\":{\"allowed_verification_statuses\":[\"EXPERIMENTAL\",\"INCONCLUSIVE\"],\"requires_formal_lean_artifact\":false},\"REJECTED_OR_INVALID_RESULTS\":{\"allowed_verification_statuses\":[\"REFUTED\",\"ERROR\"],\"requires_formal_lean_artifact\":false},\"VERIFIED_KNOWLEDGE\":{\"allowed_verification_statuses\":[\"VERIFIED\"],\"requires_formal_lean_artifact\":true}}}",
+        "uri": "mathmind://knowledge/tiers"
+      }
+    ]
+  },
+  "analyze_structure": {
+    "content": [
+      {
+        "text": "{\"candidates\":[{\"canonical_form\":\"-k^2 + k*n + 1\",\"domain\":\"expression\",\"expression\":\"-k^2 + k*n + 1\",\"formalizable_lean\":null,\"holding_conditions\":[],\"id\":\"5db07ef9dbf0b8df\",\"metadata\":{\"operation_count\":7,\"resolved_domain\":\"expression\",\"structural_fingerprint\":\"61b5bae3239d4815a11fe69dd2e6f620f4708d6f11cc85e75442f9822273b399\",\"symmetry_group_generators\":[],\"variables\":[\"k\",\"n\"]},\"score\":1.0,\"title\":\"Canonical expression structure\",\"verification_status\":\"CANDIDATE\"}],\"computational_cost\":{\"cpu_ms\":0.0,\"iterations\":6,\"memory_peak_mb\":0.0,\"wall_ms\":0.8876},\"evidence\":[{\"counterexample\":null,\"data\":{\"domain\":\"exact rational arithmetic\",\"simplified_diff\":\"0\"},\"description\":\"Symbolic simplification confirmed simplify(lhs - rhs) == 0 (pending Lean 4 check for formal VERIFIED)\",\"kind\":\"symbolic_equivalence\",\"numerical_trials\":9,\"symbolic_check\":true}],\"input_summary\":\"structure analysis (expression): -k^2 + k*n + 1\",\"known_limitations\":[\"Symbolic analysis produces CANDIDATE results only; formal proof requires Lean 4 verification.\",\"CPU time and peak memory are not measured by the Rust orchestrator (reported as 0.0); wall time is measured. max_wall_time_s, max_iterations and max_output_bytes are enforced; max_cpu_time_s and max_memory_mb are advisory in this backend.\"],\"mathematical_explanations\":[\"Parsed expression into canonical form '-k^2 + k*n + 1' with 2 free variable(s).\",\"Symbolic simplification confirmed simplify(lhs - rhs) == 0 (pending Lean 4 check for formal VERIFIED)\"],\"operation_id\":\"op_analyze_structure_52a9a4c602cef293\",\"operator_name\":\"analyze_structure\",\"reproducibility\":{\"algorithm\":\"operator_analyze_structure\",\"algorithm_version\":\"1.0.0\",\"duration_ms\":0.8876,\"execution_environment\":{\"lean_version\":null,\"mathlib_available\":false,\"networkx_version\":\"n/a\",\"numpy_version\":\"n/a\",\"platform\":\"windows-x86_64\",\"python_version\":\"rust\",\"sandboxed\":true,\"scipy_version\":\"n/a\",\"sympy_version\":\"n/a (native Rust port)\"},\"input\":{\"compare_with\":\"(n^2 + 4 - (n - 2*k)^2)/4\",\"domain\":\"expression\",\"expression\":\"k*(n - k) + 1\",\"payload\":{}},\"intermediate_artifacts\":[],\"output\":{\"ast_tokens\":[\"-\",\"k\",\"^\",\"NUM_INT\",\"+\",\"k\",\"*\",\"n\",\"+\",\"NUM_INT\"],\"ast_tree\":{\"id\":\"n_0\",\"node_count\":7,\"op\":\"Add\",\"value\":\"k * (n - k) + 1\"},\"canonical_form\":\"-k^2 + k*n + 1\",\"dependency_dag\":{\"edge_count\":6,\"edges\":[{\"from\":\"dag_2\",\"relation\":\"DEPENDS_ON\",\"to\":\"dag_1\"},{\"from\":\"dag_2\",\"relation\":\"DEPENDS_ON\",\"to\":\"dag_0\"},{\"from\":\"dag_3\",\"relation\":\"DEPENDS_ON\",\"to\":\"dag_0\"},{\"from\":\"dag_3\",\"relation\":\"DEPENDS_ON\",\"to\":\"dag_2\"},{\"from\":\"dag_5\",\"relation\":\"DEPENDS_ON\",\"to\":\"dag_3\"},{\"from\":\"dag_5\",\"relation\":\"DEPENDS_ON\",\"to\":\"dag_4\"}],\"node_count\":6,\"nodes\":[{\"depth\":1,\"expr\":\"k\",\"id\":\"dag_0\",\"op\":\"Symbol\"},{\"depth\":1,\"expr\":\"n\",\"id\":\"dag_1\",\"op\":\"Symbol\"},{\"depth\":2,\"expr\":\"n - k\",\"id\":\"dag_2\",\"op\":\"Sub\"},{\"depth\":3,\"expr\":\"k * (n - k)\",\"id\":\"dag_3\",\"op\":\"Mul\"},{\"depth\":1,\"expr\":\"1\",\"id\":\"dag_4\",\"op\":\"Number\"},{\"depth\":4,\"expr\":\"k * (n - k) + 1\",\"id\":\"dag_5\",\"op\":\"Add\"}]},\"domain\":\"expression\",\"operation_histogram\":{\"Add\":1,\"Mul\":1,\"Sub\":1},\"structural_fingerprint\":\"61b5bae3239d4815a11fe69dd2e6f620f4708d6f11cc85e75442f9822273b399\",\"symmetry_group_generators\":[],\"variables\":[\"k\",\"n\"]},\"parameters\":{},\"random_seed\":20261215,\"timestamp\":\"2026-12-20T17:30:03.572351+00:00\",\"verification_status\":\"CANDIDATE\"},\"suggested_next_operations\":[{\"operator_name\":\"search_representations\",\"reason\":\"Explore algebraic/variable-change representations of this expression\",\"suggested_parameters\":{\"domain\":\"expression\",\"expression\":\"k*(n - k) + 1\"}}],\"verification_status\":\"CANDIDATE\"}",
+        "type": "text"
+      }
+    ],
+    "structuredContent": {
+      "candidates": [
+        {
+          "canonical_form": "-k^2 + k*n + 1",
+          "domain": "expression",
+          "expression": "-k^2 + k*n + 1",
+          "formalizable_lean": null,
+          "holding_conditions": [],
+          "id": "5db07ef9dbf0b8df",
+          "metadata": {
+            "operation_count": 7,
+            "resolved_domain": "expression",
+            "structural_fingerprint": "61b5bae3239d4815a11fe69dd2e6f620f4708d6f11cc85e75442f9822273b399",
+            "symmetry_group_generators": [],
+            "variables": [
+              "k",
+              "n"
+            ]
+          },
+          "score": 1.0,
+          "title": "Canonical expression structure",
+          "verification_status": "CANDIDATE"
+        }
+      ],
+      "computational_cost": {
+        "cpu_ms": 0.0,
+        "iterations": 6,
+        "memory_peak_mb": 0.0,
+        "wall_ms": 0.8876
+      },
+      "evidence": [
+        {
+          "counterexample": null,
+          "data": {
+            "domain": "exact rational arithmetic",
+            "simplified_diff": "0"
+          },
+          "description": "Symbolic simplification confirmed simplify(lhs - rhs) == 0 (pending Lean 4 check for formal VERIFIED)",
+          "kind": "symbolic_equivalence",
+          "numerical_trials": 9,
+          "symbolic_check": true
+        }
+      ],
+      "input_summary": "structure analysis (expression): -k^2 + k*n + 1",
+      "known_limitations": [
+        "Symbolic analysis produces CANDIDATE results only; formal proof requires Lean 4 verification.",
+        "CPU time and peak memory are not measured by the Rust orchestrator (reported as 0.0); wall time is measured. max_wall_time_s, max_iterations and max_output_bytes are enforced; max_cpu_time_s and max_memory_mb are advisory in this backend."
+      ],
+      "mathematical_explanations": [
+        "Parsed expression into canonical form '-k^2 + k*n + 1' with 2 free variable(s).",
+        "Symbolic simplification confirmed simplify(lhs - rhs) == 0 (pending Lean 4 check for formal VERIFIED)"
+      ],
+      "operation_id": "op_analyze_structure_52a9a4c602cef293",
+      "operator_name": "analyze_structure",
+      "reproducibility": {
+        "algorithm": "operator_analyze_structure",
+        "algorithm_version": "1.0.0",
+        "duration_ms": 0.8876,
+        "execution_environment": {
+          "lean_version": null,
+          "mathlib_available": false,
+          "networkx_version": "n/a",
+          "numpy_version": "n/a",
+          "platform": "windows-x86_64",
+          "python_version": "rust",
+          "sandboxed": true,
+          "scipy_version": "n/a",
+          "sympy_version": "n/a (native Rust port)"
+        },
+        "input": {
+          "compare_with": "(n^2 + 4 - (n - 2*k)^2)/4",
+          "domain": "expression",
+          "expression": "k*(n - k) + 1",
+          "payload": {}
+        },
+        "intermediate_artifacts": [],
+        "output": {
+          "ast_tokens": [
+            "-",
+            "k",
+            "^",
+            "NUM_INT",
+            "+",
+            "k",
+            "*",
+            "n",
+            "+",
+            "NUM_INT"
+          ],
+          "ast_tree": {
+            "id": "n_0",
+            "node_count": 7,
+            "op": "Add",
+            "value": "k * (n - k) + 1"
+          },
+          "canonical_form": "-k^2 + k*n + 1",
+          "dependency_dag": {
+            "edge_count": 6,
+            "edges": [
+              {
+                "from": "dag_2",
+                "relation": "DEPENDS_ON",
+                "to": "dag_1"
+              },
+              {
+                "from": "dag_2",
+                "relation": "DEPENDS_ON",
+                "to": "dag_0"
+              },
+              {
+                "from": "dag_3",
+                "relation": "DEPENDS_ON",
+                "to": "dag_0"
+              },
+              {
+                "from": "dag_3",
+                "relation": "DEPENDS_ON",
+                "to": "dag_2"
+              },
+              {
+                "from": "dag_5",
+                "relation": "DEPENDS_ON",
+                "to": "dag_3"
+              },
+              {
+                "from": "dag_5",
+                "relation": "DEPENDS_ON",
+                "to": "dag_4"
+              }
+            ],
+            "node_count": 6,
+            "nodes": [
+              {
+                "depth": 1,
+                "expr": "k",
+                "id": "dag_0",
+                "op": "Symbol"
+              },
+              {
+                "depth": 1,
+                "expr": "n",
+                "id": "dag_1",
+                "op": "Symbol"
+              },
+              {
+                "depth": 2,
+                "expr": "n - k",
+                "id": "dag_2",
+                "op": "Sub"
+              },
+              {
+                "depth": 3,
+                "expr": "k * (n - k)",
+                "id": "dag_3",
+                "op": "Mul"
+              },
+              {
+                "depth": 1,
+                "expr": "1",
+                "id": "dag_4",
+                "op": "Number"
+              },
+              {
+                "depth": 4,
+                "expr": "k * (n - k) + 1",
+                "id": "dag_5",
+                "op": "Add"
+              }
+            ]
+          },
+          "domain": "expression",
+          "operation_histogram": {
+            "Add": 1,
+            "Mul": 1,
+            "Sub": 1
+          },
+          "structural_fingerprint": "61b5bae3239d4815a11fe69dd2e6f620f4708d6f11cc85e75442f9822273b399",
+          "symmetry_group_generators": [],
+          "variables": [
+            "k",
+            "n"
+          ]
+        },
+        "parameters": {},
+        "random_seed": 20261215,
+        "timestamp": "2026-12-20T17:30:03.572351+00:00",
+        "verification_status": "CANDIDATE"
+      },
+      "suggested_next_operations": [
+        {
+          "operator_name": "search_representations",
+          "reason": "Explore algebraic/variable-change representations of this expression",
+          "suggested_parameters": {
+            "domain": "expression",
+            "expression": "k*(n - k) + 1"
+          }
+        }
+      ],
+      "verification_status": "CANDIDATE"
+    }
+  },
+  "search_representations": {
+    "content": [
+      {
+        "text": "{\"candidates\":[{\"canonical_form\":\"k * n - k * k + 1\",\"domain\":\"expression\",\"expression\":\"k * n - k * k + 1\",\"formalizable_lean\":null,\"holding_conditions\":[],\"id\":\"ed9df08f2ab8918f\",\"metadata\":{\"ast_node_count\":9,\"degree\":2,\"form_name\":\"expanded\",\"provenance\":[\"original\",\"expanded\"],\"sparsity\":0.7,\"structural_fingerprint\":\"fe7a7b0c65f6cb9e9b7e80fcc75ee8eb5f50493f9e095a4d931374a49936007b\"},\"score\":0.6322,\"title\":\"expanded representation\",\"verification_status\":\"CANDIDATE\"}],\"computational_cost\":{\"cpu_ms\":0.0,\"iterations\":3,\"memory_peak_mb\":0.0,\"wall_ms\":0.9365},\"evidence\":[{\"counterexample\":null,\"data\":{\"edge_count\":2,\"node_count\":3},\"description\":\"Constructed RepresentationGraph with 3 unique node(s) and 2 typed relation edge(s) (cycle-avoidance active).\",\"kind\":\"representation_graph\",\"numerical_trials\":null,\"symbolic_check\":true}],\"input_summary\":\"representation search (expression) from 61b5bae3239d4815a11fe69dd2e6f620f4708d6f11cc85e75442f9822273b399\",\"known_limitations\":[\"Generated representations carry symbolic/structural provenance (CANDIDATE); equivalence in restricted domains (e.g. log transforms) carries explicit holding conditions.\",\"CPU time and peak memory are not measured by the Rust orchestrator (reported as 0.0); wall time is measured. max_wall_time_s, max_iterations and max_output_bytes are enforced; max_cpu_time_s and max_memory_mb are advisory in this backend.\"],\"mathematical_explanations\":[\"Discovered 3 distinct representation(s) across max_depth=3; top tractable form is 'expanded' (score=0.6322).\"],\"operation_id\":\"op_search_representations_eb44ebb27c0ce5c3\",\"operator_name\":\"search_representations\",\"reproducibility\":{\"algorithm\":\"operator_search_representations\",\"algorithm_version\":\"1.0.0\",\"duration_ms\":0.9365,\"execution_environment\":{\"lean_version\":null,\"mathlib_available\":false,\"networkx_version\":\"n/a\",\"numpy_version\":\"n/a\",\"platform\":\"windows-x86_64\",\"python_version\":\"rust\",\"sandboxed\":true,\"scipy_version\":\"n/a\",\"sympy_version\":\"n/a (native Rust port)\"},\"input\":{\"domain\":\"expression\",\"expression\":\"k*(n - k) + 1\",\"max_depth\":3,\"payload\":{},\"target_forms\":[\"factored\",\"expanded\",\"quadratic\",\"centered\",\"polynomial\"]},\"intermediate_artifacts\":[],\"output\":{\"domain\":\"expression\",\"representation_graph\":{\"edges\":[{\"description\":\"Algebraic expansion\",\"relation\":\"EQUIVALENT\",\"source\":\"87c3efe79d65aa3900f64e9b686c15f1ee4a9a1e0f7d125a1d1c6c8693568f67\",\"target\":\"fe7a7b0c65f6cb9e9b7e80fcc75ee8eb5f50493f9e095a4d931374a49936007b\",\"transform_name\":\"expanded\"},{\"description\":\"First-order stationarity grad(f) = 0 with Hessian classification 'indefinite'\",\"relation\":\"IMPLIES\",\"source\":\"87c3efe79d65aa3900f64e9b686c15f1ee4a9a1e0f7d125a1d1c6c8693568f67\",\"target\":\"036e953c398511df299c20aeb0a797427ab4adb5451c316b37e36b8559d66d34\",\"transform_name\":\"optimization_gradient_kkt\"}],\"nodes\":[{\"ast_node_count\":8,\"canonical_form\":\"[n - k + k * -1 = 0, k = 0]\",\"degree\":1,\"domain\":\"optimization\",\"expression\":\"[n - k + k * -1 = 0, k = 0]\",\"fingerprint\":\"036e953c398511df299c20aeb0a797427ab4adb5451c316b37e36b8559d66d34\",\"form_name\":\"optimization_gradient_kkt\",\"holding_conditions\":[\"Smooth unconstrained stationary point necessary condition (grad(f) = 0)\"],\"metadata\":{\"gradient\":[\"n - k + k * -1\",\"k\"],\"hessian\":[[\"-2\",\"1\"],[\"1\",\"0\"]],\"hessian_definiteness\":\"indefinite\"},\"provenance\":[\"original\",\"optimization_gradient_kkt\"],\"sparsity\":0.5,\"tractability_score\":0.72},{\"ast_node_count\":7,\"canonical_form\":\"k * (n - k) + 1\",\"degree\":2,\"domain\":\"expression\",\"expression\":\"k * (n - k) + 1\",\"fingerprint\":\"87c3efe79d65aa3900f64e9b686c15f1ee4a9a1e0f7d125a1d1c6c8693568f67\",\"form_name\":\"original\",\"holding_conditions\":[],\"metadata\":{},\"provenance\":[\"original\"],\"sparsity\":0.7,\"tractability_score\":0.6703},{\"ast_node_count\":9,\"canonical_form\":\"k * n - k * k + 1\",\"degree\":2,\"domain\":\"expression\",\"expression\":\"k * n - k * k + 1\",\"fingerprint\":\"fe7a7b0c65f6cb9e9b7e80fcc75ee8eb5f50493f9e095a4d931374a49936007b\",\"form_name\":\"expanded\",\"holding_conditions\":[],\"metadata\":{},\"provenance\":[\"original\",\"expanded\"],\"sparsity\":0.7,\"tractability_score\":0.6322}]},\"root_fingerprint\":\"61b5bae3239d4815a11fe69dd2e6f620f4708d6f11cc85e75442f9822273b399\"},\"parameters\":{},\"random_seed\":20261215,\"timestamp\":\"2026-12-20T17:30:03.574532+00:00\",\"verification_status\":\"CANDIDATE\"},\"suggested_next_operations\":[{\"operator_name\":\"discover_invariants\",\"reason\":\"Search for invariant quantities in discovered forms\",\"suggested_parameters\":{\"expression\":\"k * n - k * k + 1\"}}],\"verification_status\":\"CANDIDATE\"}",
+        "type": "text"
+      }
+    ],
+    "structuredContent": {
+      "candidates": [
+        {
+          "canonical_form": "k * n - k * k + 1",
+          "domain": "expression",
+          "expression": "k * n - k * k + 1",
+          "formalizable_lean": null,
+          "holding_conditions": [],
+          "id": "ed9df08f2ab8918f",
+          "metadata": {
+            "ast_node_count": 9,
+            "degree": 2,
+            "form_name": "expanded",
+            "provenance": [
+              "original",
+              "expanded"
+            ],
+            "sparsity": 0.7,
+            "structural_fingerprint": "fe7a7b0c65f6cb9e9b7e80fcc75ee8eb5f50493f9e095a4d931374a49936007b"
+          },
+          "score": 0.6322,
+          "title": "expanded representation",
+          "verification_status": "CANDIDATE"
+        }
+      ],
+      "computational_cost": {
+        "cpu_ms": 0.0,
+        "iterations": 3,
+        "memory_peak_mb": 0.0,
+        "wall_ms": 0.9365
+      },
+      "evidence": [
+        {
+          "counterexample": null,
+          "data": {
+            "edge_count": 2,
+            "node_count": 3
+          },
+          "description": "Constructed RepresentationGraph with 3 unique node(s) and 2 typed relation edge(s) (cycle-avoidance active).",
+          "kind": "representation_graph",
+          "numerical_trials": null,
+          "symbolic_check": true
+        }
+      ],
+      "input_summary": "representation search (expression) from 61b5bae3239d4815a11fe69dd2e6f620f4708d6f11cc85e75442f9822273b399",
+      "known_limitations": [
+        "Generated representations carry symbolic/structural provenance (CANDIDATE); equivalence in restricted domains (e.g. log transforms) carries explicit holding conditions.",
+        "CPU time and peak memory are not measured by the Rust orchestrator (reported as 0.0); wall time is measured. max_wall_time_s, max_iterations and max_output_bytes are enforced; max_cpu_time_s and max_memory_mb are advisory in this backend."
+      ],
+      "mathematical_explanations": [
+        "Discovered 3 distinct representation(s) across max_depth=3; top tractable form is 'expanded' (score=0.6322)."
+      ],
+      "operation_id": "op_search_representations_eb44ebb27c0ce5c3",
+      "operator_name": "search_representations",
+      "reproducibility": {
+        "algorithm": "operator_search_representations",
+        "algorithm_version": "1.0.0",
+        "duration_ms": 0.9365,
+        "execution_environment": {
+          "lean_version": null,
+          "mathlib_available": false,
+          "networkx_version": "n/a",
+          "numpy_version": "n/a",
+          "platform": "windows-x86_64",
+          "python_version": "rust",
+          "sandboxed": true,
+          "scipy_version": "n/a",
+          "sympy_version": "n/a (native Rust port)"
+        },
+        "input": {
+          "domain": "expression",
+          "expression": "k*(n - k) + 1",
+          "max_depth": 3,
+          "payload": {},
+          "target_forms": [
+            "factored",
+            "expanded",
+            "quadratic",
+            "centered",
+            "polynomial"
+          ]
+        },
+        "intermediate_artifacts": [],
+        "output": {
+          "domain": "expression",
+          "representation_graph": {
+            "edges": [
+              {
+                "description": "Algebraic expansion",
+                "relation": "EQUIVALENT",
+                "source": "87c3efe79d65aa3900f64e9b686c15f1ee4a9a1e0f7d125a1d1c6c8693568f67",
+                "target": "fe7a7b0c65f6cb9e9b7e80fcc75ee8eb5f50493f9e095a4d931374a49936007b",
+                "transform_name": "expanded"
+              },
+              {
+                "description": "First-order stationarity grad(f) = 0 with Hessian classification 'indefinite'",
+                "relation": "IMPLIES",
+                "source": "87c3efe79d65aa3900f64e9b686c15f1ee4a9a1e0f7d125a1d1c6c8693568f67",
+                "target": "036e953c398511df299c20aeb0a797427ab4adb5451c316b37e36b8559d66d34",
+                "transform_name": "optimization_gradient_kkt"
+              }
+            ],
+            "nodes": [
+              {
+                "ast_node_count": 8,
+                "canonical_form": "[n - k + k * -1 = 0, k = 0]",
+                "degree": 1,
+                "domain": "optimization",
+                "expression": "[n - k + k * -1 = 0, k = 0]",
+                "fingerprint": "036e953c398511df299c20aeb0a797427ab4adb5451c316b37e36b8559d66d34",
+                "form_name": "optimization_gradient_kkt",
+                "holding_conditions": [
+                  "Smooth unconstrained stationary point necessary condition (grad(f) = 0)"
+                ],
+                "metadata": {
+                  "gradient": [
+                    "n - k + k * -1",
+                    "k"
+                  ],
+                  "hessian": [
+                    [
+                      "-2",
+                      "1"
+                    ],
+                    [
+                      "1",
+                      "0"
+                    ]
+                  ],
+                  "hessian_definiteness": "indefinite"
+                },
+                "provenance": [
+                  "original",
+                  "optimization_gradient_kkt"
+                ],
+                "sparsity": 0.5,
+                "tractability_score": 0.72
+              },
+              {
+                "ast_node_count": 7,
+                "canonical_form": "k * (n - k) + 1",
+                "degree": 2,
+                "domain": "expression",
+                "expression": "k * (n - k) + 1",
+                "fingerprint": "87c3efe79d65aa3900f64e9b686c15f1ee4a9a1e0f7d125a1d1c6c8693568f67",
+                "form_name": "original",
+                "holding_conditions": [],
+                "metadata": {},
+                "provenance": [
+                  "original"
+                ],
+                "sparsity": 0.7,
+                "tractability_score": 0.6703
+              },
+              {
+                "ast_node_count": 9,
+                "canonical_form": "k * n - k * k + 1",
+                "degree": 2,
+                "domain": "expression",
+                "expression": "k * n - k * k + 1",
+                "fingerprint": "fe7a7b0c65f6cb9e9b7e80fcc75ee8eb5f50493f9e095a4d931374a49936007b",
+                "form_name": "expanded",
+                "holding_conditions": [],
+                "metadata": {},
+                "provenance": [
+                  "original",
+                  "expanded"
+                ],
+                "sparsity": 0.7,
+                "tractability_score": 0.6322
+              }
+            ]
+          },
+          "root_fingerprint": "61b5bae3239d4815a11fe69dd2e6f620f4708d6f11cc85e75442f9822273b399"
+        },
+        "parameters": {},
+        "random_seed": 20261215,
+        "timestamp": "2026-12-20T17:30:03.574532+00:00",
+        "verification_status": "CANDIDATE"
+      },
+      "suggested_next_operations": [
+        {
+          "operator_name": "discover_invariants",
+          "reason": "Search for invariant quantities in discovered forms",
+          "suggested_parameters": {
+            "expression": "k * n - k * k + 1"
+          }
+        }
+      ],
+      "verification_status": "CANDIDATE"
+    }
+  },
+  "generate_intermediate_lemmas": {
+    "content": [
+      {
+        "text": "{\"candidates\":[{\"canonical_form\":\"base_cases_grounded\",\"domain\":\"recurrence\",\"expression\":\"Base cases of 'For n >= 1, a(n) = 0 iff for all k in [1, floor(n/2)], P_n(k) = k*(n-k) + 1 is not prime; moreover 4*P_n(k) = n^2 + 4 - (n-2k)^2, if p is prime and p | n and k^2 \u2261 1 (mod p) then p | P_n(k), and if n is prime then P_n(1) = n is prime so a(n) > 0.' satisfy well-founded initialization\",\"formalizable_lean\":\"theorem recurrence_base_case (n : Nat) (h_1 : n >= 1 is a positive integer) (h_2 : P_n(k) = k*(n - k) + 1 for integer k with 1 <= k <= floor(n/2)) (h_3 : a(n) = sup { P_n(k) : 1 <= k <= floor(n/2), Prime(P_n(k)) } with sup empty = 0) : For n >= 1, a(n) = 0 iff for all k in [1, floor(n/2)], P_n(k) = k*(n-k) + 1 is not prime; moreover 4*P_n(k) = n^2 + 4 - (n-2k)^2, if p is prime and p | n and k^2 \u2261 1 (mod p) then p | P_n(k), and if n is prime then P_n(1) = n is prime so a(n) > 0.\",\"holding_conditions\":[\"n >= 1 is a positive integer\",\"P_n(k) = k*(n - k) + 1 for integer k with 1 <= k <= floor(n/2)\",\"a(n) = sup { P_n(k) : 1 <= k <= floor(n/2), Prime(P_n(k)) } with sup empty = 0\"],\"id\":\"lemma_1_708a1fbce4\",\"metadata\":{\"depends_on\":[],\"role\":\"base_case\",\"topo_order\":0},\"score\":0.88,\"title\":\"Recurrence Base-Case Grounding\",\"verification_status\":\"CANDIDATE\"}],\"computational_cost\":{\"cpu_ms\":0.0,\"iterations\":1,\"memory_peak_mb\":0.0,\"wall_ms\":0.32180000000000003},\"evidence\":[{\"counterexample\":null,\"data\":{\"lemma_count\":1,\"topological_ids\":[\"lemma_1_708a1fbce4\"]},\"description\":\"Decomposed target statement into 1 topologically ordered sub-lemma(s).\",\"kind\":\"structural_lemma_decomposition\",\"numerical_trials\":null,\"symbolic_check\":true}],\"input_summary\":\"lemma decomposition (expression): For n >= 1, a(n) = 0 iff for all k in [1, floor(n/2)], P_n(k) = k*(n-k) + 1 is not prime; moreover 4*P_n(k) = n^2 + 4 - \",\"known_limitations\":[\"Generated sub-lemmas are structural decompositions tagged CANDIDATE until formally proven in Lean 4.\",\"CPU time and peak memory are not measured by the Rust orchestrator (reported as 0.0); wall time is measured. max_wall_time_s, max_iterations and max_output_bytes are enforced; max_cpu_time_s and max_memory_mb are advisory in this backend.\"],\"mathematical_explanations\":[\"Produced 1 topologically ordered sub-lemmas for 'For n >= 1, a(n) = 0 iff for all k in [1, floor(n/2)], P_n(k) = k*(n-k) + 1 is n'.\"],\"operation_id\":\"op_generate_intermediate_lemmas_9df537d1c33ad7fc\",\"operator_name\":\"generate_intermediate_lemmas\",\"reproducibility\":{\"algorithm\":\"operator_generate_intermediate_lemmas\",\"algorithm_version\":\"1.0.0\",\"duration_ms\":0.32180000000000003,\"execution_environment\":{\"lean_version\":null,\"mathlib_available\":false,\"networkx_version\":\"n/a\",\"numpy_version\":\"n/a\",\"platform\":\"windows-x86_64\",\"python_version\":\"rust\",\"sandboxed\":true,\"scipy_version\":\"n/a\",\"sympy_version\":\"n/a (native Rust port)\"},\"input\":{\"assumptions\":[\"n >= 1 is a positive integer\",\"P_n(k) = k*(n - k) + 1 for integer k with 1 <= k <= floor(n/2)\",\"a(n) = sup { P_n(k) : 1 <= k <= floor(n/2), Prime(P_n(k)) } with sup empty = 0\"],\"domain\":\"expression\",\"max_lemmas\":10,\"target_statement\":\"For n >= 1, a(n) = 0 iff for all k in [1, floor(n/2)], P_n(k) = k*(n-k) + 1 is not prime; moreover 4*P_n(k) = n^2 + 4 - (n-2k)^2, if p is prime and p | n and k^2 \u2261 1 (mod p) then p | P_n(k), and if n is prime then P_n(1) = n is prime so a(n) > 0.\"},\"intermediate_artifacts\":[],\"output\":{\"lemma_count\":1,\"topological_ids\":[\"lemma_1_708a1fbce4\"]},\"parameters\":{\"domain\":\"expression\",\"max_lemmas\":10},\"random_seed\":20261215,\"timestamp\":\"2026-12-20T17:30:03.576007+00:00\",\"verification_status\":\"CANDIDATE\"},\"suggested_next_operations\":[{\"operator_name\":\"attack_conjecture\",\"reason\":\"Stress-test generated sub-lemmas against boundary and randomized counterexamples\",\"suggested_parameters\":{\"conjecture\":\"For n >= 1, a(n) = 0 iff for all k in [1, floor(n/2)], P_n(k) = k*(n-k) + 1 is not prime; moreover 4*P_n(k) = n^2 + 4 - (n-2k)^2, if p is prime and p | n and k^2 \u2261 1 (mod p) then p | P_n(k), and if n is prime then P_n(1) = n is prime so a(n) > 0.\"}}],\"verification_status\":\"CANDIDATE\"}",
+        "type": "text"
+      }
+    ],
+    "structuredContent": {
+      "candidates": [
+        {
+          "canonical_form": "base_cases_grounded",
+          "domain": "recurrence",
+          "expression": "Base cases of 'For n >= 1, a(n) = 0 iff for all k in [1, floor(n/2)], P_n(k) = k*(n-k) + 1 is not prime; moreover 4*P_n(k) = n^2 + 4 - (n-2k)^2, if p is prime and p | n and k^2 \u2261 1 (mod p) then p | P_n(k), and if n is prime then P_n(1) = n is prime so a(n) > 0.' satisfy well-founded initialization",
+          "formalizable_lean": "theorem recurrence_base_case (n : Nat) (h_1 : n >= 1 is a positive integer) (h_2 : P_n(k) = k*(n - k) + 1 for integer k with 1 <= k <= floor(n/2)) (h_3 : a(n) = sup { P_n(k) : 1 <= k <= floor(n/2), Prime(P_n(k)) } with sup empty = 0) : For n >= 1, a(n) = 0 iff for all k in [1, floor(n/2)], P_n(k) = k*(n-k) + 1 is not prime; moreover 4*P_n(k) = n^2 + 4 - (n-2k)^2, if p is prime and p | n and k^2 \u2261 1 (mod p) then p | P_n(k), and if n is prime then P_n(1) = n is prime so a(n) > 0.",
+          "holding_conditions": [
+            "n >= 1 is a positive integer",
+            "P_n(k) = k*(n - k) + 1 for integer k with 1 <= k <= floor(n/2)",
+            "a(n) = sup { P_n(k) : 1 <= k <= floor(n/2), Prime(P_n(k)) } with sup empty = 0"
+          ],
+          "id": "lemma_1_708a1fbce4",
+          "metadata": {
+            "depends_on": [],
+            "role": "base_case",
+            "topo_order": 0
+          },
+          "score": 0.88,
+          "title": "Recurrence Base-Case Grounding",
+          "verification_status": "CANDIDATE"
+        }
+      ],
+      "computational_cost": {
+        "cpu_ms": 0.0,
+        "iterations": 1,
+        "memory_peak_mb": 0.0,
+        "wall_ms": 0.32180000000000003
+      },
+      "evidence": [
+        {
+          "counterexample": null,
+          "data": {
+            "lemma_count": 1,
+            "topological_ids": [
+              "lemma_1_708a1fbce4"
+            ]
+          },
+          "description": "Decomposed target statement into 1 topologically ordered sub-lemma(s).",
+          "kind": "structural_lemma_decomposition",
+          "numerical_trials": null,
+          "symbolic_check": true
+        }
+      ],
+      "input_summary": "lemma decomposition (expression): For n >= 1, a(n) = 0 iff for all k in [1, floor(n/2)], P_n(k) = k*(n-k) + 1 is not prime; moreover 4*P_n(k) = n^2 + 4 - ",
+      "known_limitations": [
+        "Generated sub-lemmas are structural decompositions tagged CANDIDATE until formally proven in Lean 4.",
+        "CPU time and peak memory are not measured by the Rust orchestrator (reported as 0.0); wall time is measured. max_wall_time_s, max_iterations and max_output_bytes are enforced; max_cpu_time_s and max_memory_mb are advisory in this backend."
+      ],
+      "mathematical_explanations": [
+        "Produced 1 topologically ordered sub-lemmas for 'For n >= 1, a(n) = 0 iff for all k in [1, floor(n/2)], P_n(k) = k*(n-k) + 1 is n'."
+      ],
+      "operation_id": "op_generate_intermediate_lemmas_9df537d1c33ad7fc",
+      "operator_name": "generate_intermediate_lemmas",
+      "reproducibility": {
+        "algorithm": "operator_generate_intermediate_lemmas",
+        "algorithm_version": "1.0.0",
+        "duration_ms": 0.32180000000000003,
+        "execution_environment": {
+          "lean_version": null,
+          "mathlib_available": false,
+          "networkx_version": "n/a",
+          "numpy_version": "n/a",
+          "platform": "windows-x86_64",
+          "python_version": "rust",
+          "sandboxed": true,
+          "scipy_version": "n/a",
+          "sympy_version": "n/a (native Rust port)"
+        },
+        "input": {
+          "assumptions": [
+            "n >= 1 is a positive integer",
+            "P_n(k) = k*(n - k) + 1 for integer k with 1 <= k <= floor(n/2)",
+            "a(n) = sup { P_n(k) : 1 <= k <= floor(n/2), Prime(P_n(k)) } with sup empty = 0"
+          ],
+          "domain": "expression",
+          "max_lemmas": 10,
+          "target_statement": "For n >= 1, a(n) = 0 iff for all k in [1, floor(n/2)], P_n(k) = k*(n-k) + 1 is not prime; moreover 4*P_n(k) = n^2 + 4 - (n-2k)^2, if p is prime and p | n and k^2 \u2261 1 (mod p) then p | P_n(k), and if n is prime then P_n(1) = n is prime so a(n) > 0."
+        },
+        "intermediate_artifacts": [],
+        "output": {
+          "lemma_count": 1,
+          "topological_ids": [
+            "lemma_1_708a1fbce4"
+          ]
+        },
+        "parameters": {
+          "domain": "expression",
+          "max_lemmas": 10
+        },
+        "random_seed": 20261215,
+        "timestamp": "2026-12-20T17:30:03.576007+00:00",
+        "verification_status": "CANDIDATE"
+      },
+      "suggested_next_operations": [
+        {
+          "operator_name": "attack_conjecture",
+          "reason": "Stress-test generated sub-lemmas against boundary and randomized counterexamples",
+          "suggested_parameters": {
+            "conjecture": "For n >= 1, a(n) = 0 iff for all k in [1, floor(n/2)], P_n(k) = k*(n-k) + 1 is not prime; moreover 4*P_n(k) = n^2 + 4 - (n-2k)^2, if p is prime and p | n and k^2 \u2261 1 (mod p) then p | P_n(k), and if n is prime then P_n(1) = n is prime so a(n) > 0."
+          }
+        }
+      ],
+      "verification_status": "CANDIDATE"
+    }
+  }
+}

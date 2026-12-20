@@ -1,0 +1,124 @@
+TIMEOUT after 900.05s (limit 900s)
+--- STDOUT ---
+Now let me derive the singular series carefully and compute a deterministic census of it.
+The singular series is now pinned down. Let me verify the key literature through the arXiv server.
+
+--- STDERR ---
+[0m
+> math-lead · subq-savant-1.4
+[0m→ [0mRead findings/a109905/INITIAL_RESEARCH.md 
+[0m→ [0mRead findings/a109905/PROOF_DEPENDENCIES.md 
+> math-lead · subq-savant-1.4
+[0m→ [0mRead findings/a109905 
+[0m✱ [0mGlob "findings/a109905/**/*.md" [90m10 matches[0m
+> math-lead · subq-savant-1.4
+[0m→ [0mRead findings/a109905/RESEARCH_LEDGER.md 
+[0m→ [0mRead findings/a109905/CURRENT_STATUS.md 
+[0m→ [0mRead findings/a109905/waves/WAVE_001/PROMPT_3.md 
+> math-lead · subq-savant-1.4
+[0m→ [0mRead findings/a109905/README.md 
+[0m$ [0mpython -c "print('hello')"; uv --version
+hello
+uv 0.13.14 (4cfccfead 2026-12-10 x86_64-pc-windows-msvc)
+> math-lead · subq-savant-1.4
+[0m# [0mTodos
+[•] Derive explicit singular series S(n) (p=2 factor, Legendre symbol formula) and verify on small n by hand
+[ ] Run deterministic singular-series census over n <= X (exact arithmetic) and analyze minimum / argmin structure
+[ ] Survey real literature via arxiv MCP: Iwaniec 1978, BHP 2001, Friedlander-Iwaniec, Heath-Brown, Maynard, Gallagher, parity problem
+[ ] Analyze quantifier-swap / exceptional-set bounds rigorously (what is unconditional vs open)
+[ ] Write complete report to findings/a109905/waves/WAVE_001/AGENT3.md
+[0m⚙ [0mexecute {"code":"const r = await search({ query: \"arxiv\", limit: 30 });\nreturn r;"} 
+> math-lead · subq-savant-1.4
+[0m← [0mWrite C:/Users/davea/AppData/Local/Temp/opencode/a109905_singular_series.py
+Created file successfully: C:/Users/davea/AppData/Local/Temp/opencode/a109905_singular_series.py
+> math-lead · subq-savant-1.4
+[0m$ [0muv run --with numpy python "C:\Users\davea\AppData\Local\Temp\opencode\a109905_singular_series.py" 20000 50000
+Installed 1 package in 382ms
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_singular_series.py:73: RuntimeWarning: divide by zero encountered in divide
+  E = S * ns / np.log(ns)
+N=20000  P=50000  #primes(P)=5133
+20 smallest S(n):
+  n= 15990  S=1.120898  n*S/log(n)=1851.6202  (n/2)*S/log(n^2/4)=498.6096
+  n=  4830  S=1.153528  n*S/log(n)=656.8195  (n/2)*S/log(n^2/4)=178.8167
+  n=  9420  S=1.177547  n*S/log(n)=1212.2161  (n/2)*S/log(n^2/4)=327.8914
+  n= 14040  S=1.184973  n*S/log(n)=1742.1570  (n/2)*S/log(n^2/4)=469.6263
+  n=  9690  S=1.190193  n*S/log(n)=1256.4719  (n/2)*S/log(n^2/4)=339.7764
+  n=  6480  S=1.219428  n*S/log(n)=900.3496  (n/2)*S/log(n^2/4)=244.3887
+  n=  7800  S=1.220456  n*S/log(n)=1062.2275  (n/2)*S/log(n^2/4)=287.8178
+  n= 13410  S=1.222589  n*S/log(n)=1725.0991  (n/2)*S/log(n^2/4)=465.2040
+  n= 13020  S=1.223206  n*S/log(n)=1680.9933  (n/2)*S/log(n^2/4)=453.4212
+  n=  6090  S=1.226440  n*S/log(n)=857.0889  (n/2)*S/log(n^2/4)=232.7883
+  n= 19950  S=1.234404  n*S/log(n)=2487.2631  (n/2)*S/log(n^2/4)=668.6248
+  n= 11550  S=1.236058  n*S/log(n)=1526.1709  (n/2)*S/log(n^2/4)=412.0769
+  n= 17010  S=1.236439  n*S/log(n)=2158.9808  (n/2)*S/log(n^2/4)=581.0920
+  n= 12420  S=1.239664  n*S/log(n)=1633.2362  (n/2)*S/log(n^2/4)=440.7136
+  n=  9900  S=1.262806  n*S/log(n)=1358.8459  (n/2)*S/log(n^2/4)=367.3906
+  n=  6300  S=1.263444  n*S/log(n)=909.8561  (n/2)*S/log(n^2/4)=247.0373
+  n= 16620  S=1.263460  n*S/log(n)=2160.7255  (n/2)*S/log(n^2/4)=581.6680
+  n=  5460  S=1.271143  n*S/log(n)=806.5397  (n/2)*S/log(n^2/4)=219.2994
+  n= 19110  S=1.276334  n*S/log(n)=2474.2156  (n/2)*S/log(n^2/4)=665.3359
+  n= 15960  S=1.280415  n*S/log(n)=2111.5687  (n/2)*S/log(n^2/4)=568.6178
+20 largest S(n):
+  n=  4021  S=12.679232
+  n= 19291  S=12.540150
+  n=  2239  S=12.164543
+  n=  3779  S=12.024008
+  n= 10177  S=12.004289
+  n= 10711  S=11.982547
+  n=  2209  S=11.943061
+  n=  6301  S=11.893914
+  n=  1259  S=11.874953
+  n= 10609  S=11.843017
+min over n<=N of S(n)*n/log n  = 8.1968 at n=6
+S(n) for n = 6, 30, 54, 210, 2310, 30030: 6:2.4478, 30:1.5879, 54:1.8918, 210:1.4261, 2310:1.2818
+> math-lead · subq-savant-1.4
+[0m$ [0muv run --with numpy python "C:\Users\davea\AppData\Local\Temp\opencode\a109905_singular_series.py" 200000 50000
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_singular_series.py:73: RuntimeWarning: divide by zero encountered in divide
+  E = S * ns / np.log(ns)
+N=200000  P=50000  #primes(P)=5133
+20 smallest S(n):
+  n=133770  S=1.099824  n*S/log(n)=12463.9944  (n/2)*S/log(n^2/4)=3310.3914
+  n= 39930  S=1.112793  n*S/log(n)=4193.8962  (n/2)*S/log(n^2/4)=1121.8700
+  n= 20130  S=1.115817  n*S/log(n)=2266.5468  (n/2)*S/log(n^2/4)=609.2504
+  n=168810  S=1.117363  n*S/log(n)=15670.7958  (n/2)*S/log(n^2/4)=4157.0933
+  n=178680  S=1.118589  n*S/log(n)=16527.2146  (n/2)*S/log(n^2/4)=4383.0227
+  n= 15990  S=1.120898  n*S/log(n)=1851.6202  (n/2)*S/log(n^2/4)=498.6096
+  n=165510  S=1.122048  n*S/log(n)=15454.2332  (n/2)*S/log(n^2/4)=4100.0560
+  n=111690  S=1.127639  n*S/log(n)=10835.4747  (n/2)*S/log(n^2/4)=2880.6516
+  n= 70140  S=1.133121  n*S/log(n)=7122.7214  (n/2)*S/log(n^2/4)=1898.6222
+  n=139470  S=1.134187  n*S/log(n)=13353.9062  (n/2)*S/log(n^2/4)=3545.9694
+  n=127860  S=1.137724  n*S/log(n)=12371.2228  (n/2)*S/log(n^2/4)=3286.5395
+  n= 76680  S=1.143382  n*S/log(n)=7795.0930  (n/2)*S/log(n^2/4)=2076.7583
+  n=147030  S=1.145035  n*S/log(n)=14149.3449  (n/2)*S/log(n^2/4)=3756.1529
+  n=160830  S=1.148015  n*S/log(n)=15401.5386  (n/2)*S/log(n^2/4)=4086.6745
+  n= 66150  S=1.151102  n*S/log(n)=6860.1420  (n/2)*S/log(n^2/4)=1829.2687
+  n=175740  S=1.151476  n*S/log(n)=16756.1791  (n/2)*S/log(n^2/4)=4444.1153
+  n=  4830  S=1.153528  n*S/log(n)=656.8195  (n/2)*S/log(n^2/4)=178.8167
+  n= 40110  S=1.154774  n*S/log(n)=4369.8750  (n/2)*S/log(n^2/4)=1168.9097
+  n= 63240  S=1.157038  n*S/log(n)=6619.0093  (n/2)*S/log(n^2/4)=1765.4488
+  n=161700  S=1.158266  n*S/log(n)=15616.0920  (n/2)*S/log(n^2/4)=4143.4901
+20 largest S(n):
+  n=  4021  S=12.679232
+  n= 34777  S=12.673249
+  n= 19291  S=12.540150
+  n=120733  S=12.501019
+  n= 35099  S=12.486878
+  n=107813  S=12.468031
+  n=121993  S=12.394633
+  n=126101  S=12.379471
+  n=125527  S=12.352891
+  n= 56587  S=12.337030
+min over n<=N of S(n)*n/log n  = 8.1968 at n=6
+S(n) for n = 6, 30, 54, 210, 2310, 30030: 6:2.4478, 30:1.5879, 54:1.8918, 210:1.4261, 2310:1.2818, 30030:1.5232
+> math-lead · subq-savant-1.4
+[0m⚙ [0mexecute {"code":"const qs = [\n  'ti:\"Primes represented by incomplete norm forms\"',\n  'ti:\"Large differences between consecutive primes\"',\n  'ti:\"The difference between consecutive primes\"',\n  'ti:\"Small gaps between primes\"',\n];\nconst out = [];\nfor (const q of qs) {\n  try {\n    const r = await tools.arxiv.search_papers({ query: q, max_results: 4, abstract_mode: \"none\" });\n    out.push({ q, hits: (r.results ?? r.items ?? r).slice?.(0, 4) });\n  } catch (e) { out.push({ q, error: String(e) }); }\n}\nreturn out;"} 
+> math-lead · subq-savant-1.4
+[0m⚙ [0mexecute {"code":"const r = await tools.arxiv.search_papers({ query: 'Maynard primes norm forms', max_results: 5, abstract_mode: \"snippet\" });\nreturn r;"} 
+> math-lead · subq-savant-1.4
+[0m⚙ [0mexecute {"code":"const qs = [\n  { q: 'au:Maynard AND ti:\"norm forms\"', k: 3 },\n  { q: 'au:Matomaki AND ti:\"consecutive primes\"', k: 4 },\n  { q: 'ti:\"primes in short intervals\" AND abs:\"0.525\"', k: 3 },\n];\nconst out = [];\nfor (const { q, k } of qs) {\n  const r = await tools.arxiv.search_papers({ query: q, max_results: k, abstract_mode: \"snippet\" });\n  out.push({ q, papers: (r.papers || []).map(p => ({ id: p.id, title: p.title, authors: p.authors, year: p.published?.slice(0, 4) })) });\n}\nreturn out;"} 
+> math-lead · subq-savant-1.4
+[0m⚙ [0mexecute {"code":"const qs = [\n  { q: 'au:Matomaki AND ti:\"large differences\"', k: 3 },\n  { q: 'au:Maynard AND ti:\"Small gaps between primes\"', k: 3 },\n  { q: 'ti:\"Variants of the Selberg sieve, and bounded intervals containing many primes\"', k: 2 },\n  { q: 'ti:\"Long gaps between primes\"', k: 3 },\n  { q: 'abs:\"Landau\" AND abs:\"n^2+1\" AND abs:\"primes\"', k: 4 },\n];\nconst out = [];\nfor (const { q, k } of qs) {\n  const r = await tools.arxiv.search_papers({ query: q, max_results: k, abstract_mode: \"snippet\" });\n  out.push({ q, papers: (r.papers || []).map(p => ({ id: p.id, title: p.title, authors: p.authors, year: p.published?.slice(0, 4) })) });\n}\nreturn out;"} 
+> math-lead · subq-savant-1.4
+[0m⚙ [0mexecute {"code":"const qs = [\n  { q: 'au:Matomaki AND abs:\"primes\"', k: 5 },\n  { q: 'au:Baier AND au:Zhao AND abs:\"short intervals\"', k: 3 },\n  { q: '\"k(n-k)+1\"', k: 3 },\n  { q: 'abs:\"primes of the form\" AND abs:\"quadratic polynomial\"', k: 4 },\n];\nconst out = [];\nfor (const { q, k } of qs) {\n  const r = await tools.arxiv.search_papers({ query: q, max_results: k, abstract_mode: \"snippet\" });\n  out.push({ q, papers: (r.papers || []).map(p => ({ id: p.id, title: p.title, authors: p.authors, year: p.published?.slice(0, 4) })) });\n}\nreturn out;"} 
+> math-lead · subq-savant-1.4
+

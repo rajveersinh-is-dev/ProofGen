@@ -592,6 +592,15 @@ import ProofGen.Erdos479.Phase347ChiStripLogLower
 import ProofGen.Erdos479.Phase234LChi3ZFR
 import ProofGen.Erdos479.Main
 
+-- ## OEIS A109905 (greatest prime of the form k(n-k)+1, 1 <= k <= floor(n/2))
+import ProofGen.A109905.Statement
+import ProofGen.A109905.BasicLemmas
+import ProofGen.A109905.Divisibility
+import ProofGen.A109905.Congruences
+import ProofGen.A109905.PrimeExistence
+import ProofGen.A109905.Covering
+import ProofGen.A109905.Main
+
 /-!
 # ProofGen — Multi-Problem Formal Verification Root
 

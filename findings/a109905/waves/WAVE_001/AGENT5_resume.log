@@ -1,0 +1,51 @@
+EXIT=0
+Report written to `findings/a109905/waves/WAVE_001/AGENT5.md`.
+
+1. **Audit PASS:** the baseline is statement-faithful to upstream, marker-free, and all 38 theorems use only `[propext, Classical.choice, Quot.sound]`; `lake build ProofGen.A109905.Main` exits 0 (2525 jobs, only header-linter warnings).
+2. **Eight new lemmas** were drafted, type-checked with `lake env lean`, and axiom-audited: 36/72 residues of `P`, `n^2+4` never a square, exact 2-adic and `p ∣ n` divisibility characterizations, `k=3` prime forcing, and a Legendre-symbol bridge (whose `p ≤ n` hypothesis is provably necessary).
+3. **Both terminal outcomes remain open:** Programme A hits a quadratic-prime barrier, Programme B needs an interval-covering search; Mathlib has Bertrand, CRT, Legendre reciprocity and Dirichlet, but no covering-system theory.
+
+---
+[0m
+> math-lead · subq-savant-1.4
+[0m→ [0mRead C:/Users/davea/AppData/Local/Temp/opencode/a109905_drafts.lean 
+[0m$ [0mlake env lean C:\Users\davea\AppData\Local\Temp\opencode\a109905_checks.lean 2>&1; echo "EXIT=$LASTEXITCODE"
+Nat.exists_prime_lt_and_le_two_mul : ∀ (n : ℕ), n ≠ 0 → ∃ p, Nat.Prime p ∧ n < p ∧ p ≤ 2 * n
+Nat.exists_infinite_primes : ∀ (n : ℕ), ∃ p, n ≤ p ∧ Nat.Prime p
+@Nat.infinite_setOfPred_prime_and_modEq : ∀ {q a : ℕ}, q ≠ 0 → a.Coprime q → {p | Nat.Prime p ∧ p ≡ a [MOD q]}.Infinite
+Nat.forall_exists_prime_gt_and_modEq : ∀ (n : ℕ) {q a : ℕ}, q ≠ 0 → a.Coprime q → ∃ p > n, Nat.Prime p ∧ p ≡ a [MOD q]
+@Nat.chineseRemainder : {m n : ℕ} → n.Coprime m → (a b : ℕ) → { k // k ≡ a [MOD n] ∧ k ≡ b [MOD m] }
+@Nat.chineseRemainder_modEq_unique : ∀ {m n : ℕ} (co : n.Coprime m) {a b z : ℕ},
+  z ≡ a [MOD n] → z ≡ b [MOD m] → z ≡ ↑(Nat.chineseRemainder co a b) [MOD n * m]
+@ZMod.chineseRemainder : {m n : ℕ} → m.Coprime n → ZMod (m * n) ≃+* ZMod m × ZMod n
+legendreSym : (p : ℕ) → [Fact (Nat.Prime p)] → ℤ → ℤ
+legendreSym.eq_one_iff' : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)] {a : ℕ}, ↑a ≠ 0 → (legendreSym p ↑a = 1 ↔ IsSquare ↑a)
+legendreSym.eq_neg_one_iff' : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)] {a : ℕ}, legendreSym p ↑a = -1 ↔ ¬IsSquare ↑a
+@legendreSym.quadratic_reciprocity : ∀ {p q : ℕ} [inst : Fact (Nat.Prime p)] [inst_1 : Fact (Nat.Prime q)],
+  p ≠ 2 → q ≠ 2 → p ≠ q → legendreSym q ↑p * legendreSym p ↑q = (-1) ^ (p / 2 * (q / 2))
+@legendreSym.quadratic_reciprocity' : ∀ {p q : ℕ} [inst : Fact (Nat.Prime p)] [inst_1 : Fact (Nat.Prime q)],
+  p ≠ 2 → q ≠ 2 → legendreSym q ↑p = (-1) ^ (p / 2 * (q / 2)) * legendreSym p ↑q
+@ZMod.exists_sq_eq_neg_one_iff : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)], IsSquare (-1) ↔ p % 4 ≠ 3
+@ZMod.exists_sq_eq_two_iff : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)], p ≠ 2 → (IsSquare 2 ↔ p % 8 = 1 ∨ p % 8 = 7)
+@ZMod.exists_sq_eq_neg_two_iff : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)], p ≠ 2 → (IsSquare (-2) ↔ p % 8 = 1 ∨ p % 8 = 3)
+@ZMod.natCast_eq_zero_iff_even : ∀ {n : ℕ}, ↑n = 0 ↔ Even n
+@ZMod.natCast_eq_one_iff_odd : ∀ {n : ℕ}, ↑n = 1 ↔ Odd n
+ZMod.natCast_eq_natCast_iff : ∀ (a b c : ℕ), ↑a = ↑b ↔ a ≡ b [MOD c]
+ZMod.natCast_eq_zero_iff : ∀ (a b : ℕ), ↑a = 0 ↔ b ∣ a
+@ZMod.val_lt : ∀ {n : ℕ} [NeZero n] (a : ZMod n), a.val < n
+@ZMod.natCast_zmod_val : ∀ {n : ℕ} [NeZero n] (a : ZMod n), ↑a.val = a
+@sq_eq_one_iff : ∀ {R : Type u_1} [inst : Ring R] {a : R} [NoZeroDivisors R], a ^ 2 = 1 ↔ a = 1 ∨ a = -1
+@Nat.even_mul : ∀ {m n : ℕ}, Even (m * n) ↔ Even m ∨ Even n
+@Nat.odd_mul : ∀ {m n : ℕ}, Odd (m * n) ↔ Odd m ∧ Odd n
+@Nat.Odd.sub_odd : ∀ {m n : ℕ}, Odd m → Odd n → Even (m - n)
+@Nat.even_iff : ∀ {n : ℕ}, Even n ↔ n % 2 = 0
+@Nat.odd_iff : ∀ {n : ℕ}, Odd n ↔ n % 2 = 1
+@Nat.dvd_iff_mod_eq_zero : ∀ {m n : ℕ}, m ∣ n ↔ n % m = 0
+@schnirelmannDensity_setOfPred_mod_eq_one : ∀ {m : ℕ}, m ≠ 1 → schnirelmannDensity {n | n % m = 1} = (↑m)⁻¹
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_checks.lean:37:8: error(lean.unknownIdentifier): Unknown identifier `HenselianRing`
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_checks.lean:38:8: error(lean.unknownIdentifier): Unknown constant `IsAdicComplete.henselianRing`
+EXIT=1
+> math-lead · subq-savant-1.4
+[0m← [0mWrite findings/a109905/waves/WAVE_001/AGENT5.md
+Created file successfully: findings/a109905/waves/WAVE_001/AGENT5.md
+> math-lead · subq-savant-1.4

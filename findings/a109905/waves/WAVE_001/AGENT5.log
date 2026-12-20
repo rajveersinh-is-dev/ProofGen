@@ -1,0 +1,2391 @@
+TIMEOUT after 900.05s (limit 900s)
+--- STDOUT ---
+I'll start by surveying the baseline files and the formal-conjectures statement.
+Baseline builds cleanly. Now the axiom audit for every theorem in `ProofGen.A109905`.
+All 38 theorems use only standard axioms. Now the Mathlib reconnaissance.
+Now I'll draft the reusable lemmas and iterate against the compiler.
+All eight drafts compile. Now the axiom footprint of the drafts.
+
+--- STDERR ---
+[0m
+> math-lead · subq-savant-1.4
+[0m→ [0mRead ProofGen/A109905/Statement.lean 
+[0m$ [0mrg --files ProofGen/A109905 findings/a109905 2>$null; echo "---"; rg --files ProofGen | head -50
+ProofGen/A109905\Statement.lean
+ProofGen/A109905\PrimeExistence.lean
+ProofGen/A109905\Main.lean
+ProofGen/A109905\Divisibility.lean
+ProofGen/A109905\Covering.lean
+ProofGen/A109905\Congruences.lean
+ProofGen/A109905\BasicLemmas.lean
+findings/a109905\PROOF_DEPENDENCIES.md
+findings/a109905\mathmind_baseline.json
+findings/a109905\INITIAL_RESEARCH.md
+findings/a109905\CURRENT_STATUS.md
+findings/a109905\RESEARCH_LEDGER.md
+findings/a109905\README.md
+findings/a109905\run_mathmind_baseline.py
+findings/a109905\run_wave.py
+findings/a109905\waves\WAVE_001\PROMPT_5.md
+findings/a109905\waves\WAVE_001\PROMPT_4.md
+findings/a109905\waves\WAVE_001\PROMPT_3.md
+findings/a109905\waves\WAVE_001\PROMPT_2.md
+findings/a109905\waves\WAVE_001\PROMPT_1.md
+---
+head : The term 'head' is not recognized as the name of a cmdlet, function, script file, or operable program. Check 
+the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:89
++ ...  findings/a109905 2>$null; echo "---"; rg --files ProofGen | head -50
++                                                                  ~~~~
+    + CategoryInfo          : ObjectNotFound: (head:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+> math-lead · subq-savant-1.4
+[0m→ [0mRead ProofGen/A109905/Divisibility.lean 
+[0m→ [0mRead ProofGen/A109905/Congruences.lean 
+[0m→ [0mRead ProofGen/A109905/BasicLemmas.lean 
+[0m→ [0mRead ProofGen/A109905/Covering.lean 
+[0m→ [0mRead ProofGen/A109905/Main.lean 
+[0m→ [0mRead ProofGen/A109905/PrimeExistence.lean 
+> math-lead · subq-savant-1.4
+[0m→ [0mRead findings/a109905/CURRENT_STATUS.md 
+[0m→ [0mRead findings/a109905/PROOF_DEPENDENCIES.md 
+[0m% [0mWebFetch https://raw.githubusercontent.com/google-deepmind/formal-conjectures/main/FormalConjectures/OEIS/109905.lean 
+> math-lead · subq-savant-1.4
+[0m$ [0mrg -n "sorry|admit|axiom|native_decide|ofReduceBool|trustCompiler|unsafe" ProofGen/A109905 --glob "*.lean"
+ProofGen/A109905\Statement.lean:28:definitions — never with `sorry`.
+ProofGen/A109905\Main.lean:15:no `sorry`, `admit`, or custom axiom is present anywhere in this development.
+[0m$ [0mGet-Content lakefile.lean; echo ---; Get-Content lean-toolchain; echo ---; Get-Content ProofGen.lean -ErrorAction SilentlyContinue; echo ---; Get-Content ProofGen/A109905.lean -ErrorAction SilentlyContinue
+Get-Content : Cannot find path 'C:\Users\davea\OneDrive\Desktop\ProofGen\lakefile.lean' because it does not exist.
+At line:1 char:1
++ Get-Content lakefile.lean; echo ---; Get-Content lean-toolchain; echo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\davea\...n\lakefile.lean:String) [Get-Content], ItemNotFoundEx 
+   ception
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCommand
+ 
+---
+leanprover/lean4:v4.36.0
+---
+-- ## Shared Utilities
+import ProofGen.Basic
+
+-- ## WOWII Conjecture 84 (tree(G) >= 2 * rad(G) / delta(G))
+import ProofGen.Conjecture84.Conjecture84
+import ProofGen.Conjecture84.Conjecture84Lemmas
+import ProofGen.Conjecture84.Conjecture84Cases
+import ProofGen.Conjecture84.Conjecture84Rad2
+import ProofGen.Conjecture84.Conjecture84Rad3
+import ProofGen.Conjecture84.Conjecture84Rad4
+import ProofGen.Conjecture84.Conjecture84Rad4Ecc5
+import ProofGen.Conjecture84.Conjecture84Ecc2rMinus3
+import ProofGen.Conjecture84.Conjecture84Ecc2rMinus4Core
+import ProofGen.Conjecture84.Conjecture84Rad5Ecc6LemmaM
+import ProofGen.Conjecture84.Conjecture84Rad4Ecc4Core
+import ProofGen.Conjecture84.Conjecture84Rad4Ecc4LemmaM
+import ProofGen.Conjecture84.Conjecture84Rad4Ecc4CaseA3
+import ProofGen.Conjecture84.Conjecture84Rad4Ecc4CaseA1
+import ProofGen.Conjecture84.Conjecture84Rad4Ecc4CaseBranchBad
+import ProofGen.Conjecture84.Conjecture84Rad4Ecc4CaseBranch
+import ProofGen.Conjecture84.Conjecture84Rad4Ecc4
+import ProofGen.Conjecture84.Conjecture84CoreHelpers
+import ProofGen.Conjecture84.Conjecture84Trees
+import ProofGen.Conjecture84.Conjecture84DiamBound
+import ProofGen.Conjecture84.Conjecture84General
+import ProofGen.Conjecture84.Conjecture84TreeBound
+import ProofGen.Conjecture84.Conjecture84CutVertex
+import ProofGen.Conjecture84.Conjecture84Main
+
+-- ## WOWII Conjecture 199 (tree(G) - 2 <= kappa(G) -> Hamiltonian path)
+import ProofGen.Conjecture199.Conjecture199
+
+-- ## Erd�`s Problem 479 (infinitude of {n >= 1 : 2^n == k (mod n)})
+import ProofGen.Erdos479.Statement
+import ProofGen.Erdos479.PrimeAdjoining
+import ProofGen.Erdos479.LocalObstructions
+import ProofGen.Erdos479.SpecialCases
+import ProofGen.Erdos479.NegTwoPow
+import ProofGen.Erdos479.StructuralTheorems
+import ProofGen.Erdos479.BoundedSupport
+import ProofGen.Erdos479.MultiPrime
+import ProofGen.Erdos479.Recurrences
+import ProofGen.Erdos479.TwoPrimeStructure
+import ProofGen.Erdos479.MultiPrimeExtensions
+import ProofGen.Erdos479.StructuralBarriers
+import ProofGen.Erdos479.ClosingReductions
+import ProofGen.Erdos479.WeakenedReductions
+import ProofGen.Erdos479.CyclotomicObstructions
+import ProofGen.Erdos479.SubclassClassification
+import ProofGen.Erdos479.ReductionAudit
+import ProofGen.Erdos479.OrderLiftingAndShift
+import ProofGen.Erdos479.TransferAndMultiplicity
+import ProofGen.Erdos479.Phase6LiftingDichotomy
+import ProofGen.Erdos479.Phase6PrimePowerGap
+import ProofGen.Erdos479.Phase6MonomialAndAlignment
+import ProofGen.Erdos479.BridgeLiftingTransfer
+import ProofGen.Erdos479.TrackFAnalyticDynamics
+import ProofGen.Erdos479.Phase7UnboundedLiftAndTrackE
+import ProofGen.Erdos479.Phase7PrimePowerGap
+import ProofGen.Erdos479.Phase7MonomialAndAlignment
+import ProofGen.Erdos479.Phase8TransferGraph
+import ProofGen.Erdos479.Phase8SeedAndObstructions
+import ProofGen.Erdos479.Phase9ReciprocalOrders
+import ProofGen.Erdos479.Phase9ReciprocalCycles
+import ProofGen.Erdos479.Phase9PrimePairConstruction
+import ProofGen.Erdos479.Phase9DirectSeed
+import ProofGen.Erdos479.Phase9TransferExtensions
+import ProofGen.Erdos479.Phase9Obstructions
+import ProofGen.Erdos479.ProgrammeE
+import ProofGen.Erdos479.Phase10ReciprocalNetworks
+import ProofGen.Erdos479.Phase10StructuralAndObstructions
+import ProofGen.Erdos479.Phase11DivisorSpectrum
+import ProofGen.Erdos479.Phase12SupplyEquivalence
+import ProofGen.Erdos479.Phase13FactorizedTarget
+import ProofGen.Erdos479.Phase14CoherentPool
+import ProofGen.Erdos479.Phase15OddSupply
+import ProofGen.Erdos479.Phase15NestedTower
+import ProofGen.Erdos479.Phase15HDBridge
+import ProofGen.Erdos479.Phase16OddInfinitude
+import ProofGen.Erdos479.Phase16HDBridgeTwo
+import ProofGen.Erdos479.Phase19ABC
+import ProofGen.Erdos479.Phase20AbcBridge
+import ProofGen.Erdos479.Phase21ErrorBridge
+import ProofGen.Erdos479.Phase21Base2Bang
+import ProofGen.Erdos479.Phase22SignedEquid
+import ProofGen.Erdos479.Phase23HTAD
+import ProofGen.Erdos479.Phase24AvgChar
+import ProofGen.Erdos479.Phase25MV
+import ProofGen.Erdos479.Phase26LSQ
+import ProofGen.Erdos479.Phase27BM
+import ProofGen.Erdos479.Phase28BMResp
+import ProofGen.Erdos479.Phase29QSide
+import ProofGen.Erdos479.Phase30Split
+import ProofGen.Erdos479.Phase31Dyadic
+import ProofGen.Erdos479.Phase32TopBlock
+import ProofGen.Erdos479.Phase33Adjoin
+import ProofGen.Erdos479.Phase34TopChar
+import ProofGen.Erdos479.Phase35TopT1
+import ProofGen.Erdos479.Phase36Comp
+import ProofGen.Erdos479.Phase37Sharp
+import ProofGen.Erdos479.Phase38DivEquid
+import ProofGen.Erdos479.Phase39Density
+import ProofGen.Erdos479.Phase40Sector
+import ProofGen.Erdos479.Phase41UB
+import ProofGen.Erdos479.Phase42LargeTail
+import ProofGen.Erdos479.Phase43Split
+import ProofGen.Erdos479.Phase44SplitDensity
+import ProofGen.Erdos479.Phase45Isolation
+import ProofGen.Erdos479.Phase46Euler
+import ProofGen.Erdos479.Phase47Seeds
+import ProofGen.Erdos479.Phase47LargeSeeds
+import ProofGen.Erdos479.Phase48Seeds
+import ProofGen.Erdos479.Phase49Adjoin
+import ProofGen.Erdos479.Phase50Adjoin
+import ProofGen.Erdos479.Phase51Factor
+import ProofGen.Erdos479.Phase52Adjoin
+import ProofGen.Erdos479.Phase53LocalFactor
+import ProofGen.Erdos479.Phase55Kummer
+import ProofGen.Erdos479.Phase56LemmaR
+import ProofGen.Erdos479.Phase57Conductor
+import ProofGen.Erdos479.Phase58Split
+import ProofGen.Erdos479.Phase59Cyclotomic
+import ProofGen.Erdos479.Phase60Assembly
+import ProofGen.Erdos479.Phase61Degree
+import ProofGen.Erdos479.Phase62Injectivity
+import ProofGen.Erdos479.Phase63Pairing
+import ProofGen.Erdos479.Phase64Descent
+import ProofGen.Erdos479.Phase65Assembly2
+import ProofGen.Erdos479.Phase66OddEval
+import ProofGen.Erdos479.Phase67OddProduct
+import ProofGen.Erdos479.Phase68OddStep
+import ProofGen.Erdos479.Phase69OddProduct
+import ProofGen.Erdos479.Phase70TwoPart
+import ProofGen.Erdos479.Phase71SquareTests
+import ProofGen.Erdos479.Phase72Quartic
+import ProofGen.Erdos479.Phase73ArithComplete
+import ProofGen.Erdos479.Phase74SectorDensity
+import ProofGen.Erdos479.Phase75Delta
+import ProofGen.Erdos479.Phase76Capstone
+import ProofGen.Erdos479.Phase77WienerIkehara
+import ProofGen.Erdos479.Phase78Nonvanishing
+import ProofGen.Erdos479.Phase79Continuation
+import ProofGen.Erdos479.Phase80AvgUB
+import ProofGen.Erdos479.Phase81GeneralMN
+import ProofGen.Erdos479.Phase82MoreK
+import ProofGen.Erdos479.Phase83TwoPartGeneral
+import ProofGen.Erdos479.Phase84NegSq
+import ProofGen.Erdos479.Phase85TwoPartAll
+import ProofGen.Erdos479.Phase86LevelResiduals
+import ProofGen.Erdos479.Phase88LatticeCount
+import ProofGen.Erdos479.Phase89TubeBound
+import ProofGen.Erdos479.Phase90IdealCounting
+import ProofGen.Erdos479.Phase92SignedCapstone
+import ProofGen.Erdos479.Phase93MoreHTAD
+import ProofGen.Erdos479.Phase95SubfieldBridge
+import ProofGen.Erdos479.Phase96Exceptions
+import ProofGen.Erdos479.Phase97ExplicitConductor
+import ProofGen.Erdos479.Phase98SplitUniform
+import ProofGen.Erdos479.Phase99Implication
+import ProofGen.Erdos479.Phase100MasterReduction
+import ProofGen.Erdos479.Phase101MasterCorollaries
+import ProofGen.Erdos479.Phase102MoreK2
+import ProofGen.Erdos479.Phase103MoreK3
+import ProofGen.Erdos479.Phase104MoreK4
+import ProofGen.Erdos479.Phase105MoreK5
+import ProofGen.Erdos479.Phase106MoreK6
+import ProofGen.Erdos479.Phase107MoreK7
+import ProofGen.Erdos479.Phase108MoreK8
+import ProofGen.Erdos479.Phase109MoreK9
+import ProofGen.Erdos479.Phase110MoreK10
+import ProofGen.Erdos479.Phase111MoreK11
+import ProofGen.Erdos479.Phase112MoreK12
+import ProofGen.Erdos479.Phase113MoreK13
+import ProofGen.Erdos479.Phase114MoreK14
+import ProofGen.Erdos479.Phase115MoreK15
+import ProofGen.Erdos479.Phase116MoreK16
+import ProofGen.Erdos479.Phase117MoreK17
+import ProofGen.Erdos479.Phase118MoreK18
+import ProofGen.Erdos479.Phase119MoreK19
+import ProofGen.Erdos479.Phase120MoreK20
+import ProofGen.Erdos479.Phase121MoreK21
+import ProofGen.Erdos479.Phase122MoreK22
+import ProofGen.Erdos479.Phase123MoreK23
+import ProofGen.Erdos479.Phase124WeakMaster
+import ProofGen.Erdos479.Phase128SplitChar
+import ProofGen.Erdos479.Phase129TailCount
+import ProofGen.Erdos479.Phase131Parseval
+import ProofGen.Erdos479.Phase131bLargeSieve
+import ProofGen.Erdos479.Phase132SharpSieve
+import ProofGen.Erdos479.Phase133Hilbert
+import ProofGen.Erdos479.Phase134AvgChebotarev
+import ProofGen.Erdos479.Phase135BrunTitchmarsh
+import ProofGen.Erdos479.Phase136TypeII
+import ProofGen.Erdos479.Phase137HrAllClass
+import ProofGen.Erdos479.Phase138SignedMoment
+import ProofGen.Erdos479.Phase139AbcBypass
+import ProofGen.Erdos479.Phase140Delta162
+import ProofGen.Erdos479.Phase141AssemblyV2
+import ProofGen.Erdos479.Phase142OddBang
+import ProofGen.Erdos479.Phase143GeneralBang
+import ProofGen.Erdos479.Phase144Base2Bang
+import ProofGen.Erdos479.Phase145DeltaParam
+import ProofGen.Erdos479.Phase146TerminalFam
+import ProofGen.Erdos479.Phase147DeltaParam2
+import ProofGen.Erdos479.Phase148CentralTypeII
+import ProofGen.Erdos479.Phase149Mertens
+import ProofGen.Erdos479.Phase150MertensRate
+import ProofGen.Erdos479.Phase151ZeroFree
+import ProofGen.Erdos479.Phase152GammaDecay
+import ProofGen.Erdos479.Phase153MiddleStrip
+import ProofGen.Erdos479.Phase154SharpZFR
+import ProofGen.Erdos479.Phase155Interp12
+import ProofGen.Erdos479.Phase156Interp01
+import ProofGen.Erdos479.Phase157MertensRate
+import ProofGen.Erdos479.Phase158SharpWidth
+import ProofGen.Erdos479.Phase159MertensRate2
+import ProofGen.Erdos479.Phase160StripLower
+import ProofGen.Erdos479.Phase161MertensRate3
+import ProofGen.Erdos479.Phase162SmallIm
+import ProofGen.Erdos479.Phase163Perron
+import ProofGen.Erdos479.Phase164UniformBT
+import ProofGen.Erdos479.Phase165PsiMean
+import ProofGen.Erdos479.Phase166BV
+import ProofGen.Erdos479.Phase167SecondMoment
+import ProofGen.Erdos479.Phase168TerminalRepair
+import ProofGen.Erdos479.Phase169AvgCheb
+import ProofGen.Erdos479.Phase170NotAvgCheb
+import ProofGen.Erdos479.Phase171CorrectedMaster
+import ProofGen.Erdos479.Phase172RemainderSplit
+import ProofGen.Erdos479.Phase173PsiRate
+import ProofGen.Erdos479.Phase174ConductorGroup
+import ProofGen.Erdos479.Phase175PiPsi
+import ProofGen.Erdos479.Phase176PiPsiConv
+import ProofGen.Erdos479.Phase177SharpWidth
+import ProofGen.Erdos479.Phase178PsiRateSharp
+import ProofGen.Erdos479.Phase179PerronRect
+import ProofGen.Erdos479.Phase180Jensen
+import ProofGen.Erdos479.Phase180Blaschke
+import ProofGen.Erdos479.Phase180Xi
+import ProofGen.Erdos479.Phase180ArgPrinciple
+import ProofGen.Erdos479.Phase181ZeroCount
+import ProofGen.Erdos479.Phase182ZeroFn
+import ProofGen.Erdos479.Phase182LogDerivBounds
+import ProofGen.Erdos479.Phase182CircleLogDeriv
+import ProofGen.Erdos479.Phase182Isolation
+import ProofGen.Erdos479.Phase183ZeroPrincipal
+import ProofGen.Erdos479.Phase183FamilyPort
+import ProofGen.Erdos479.Phase183HrAllIff
+import ProofGen.Erdos479.Phase183PartialFractions
+import ProofGen.Erdos479.Phase183APDevSmall
+import ProofGen.Erdos479.Phase184IsolationRepair
+import ProofGen.Erdos479.Phase185SharpAssembly
+import ProofGen.Erdos479.Phase185DigammaLog
+import ProofGen.Erdos479.Phase187SquarefreeCriterion
+import ProofGen.Erdos479.Phase186GaussRep
+import ProofGen.Erdos479.Phase186SeriesBound
+import ProofGen.Erdos479.Phase188DigammaLogBound
+import ProofGen.Erdos479.Phase186LocalUniform
+import ProofGen.Erdos479.Phase189ZeroSum
+import ProofGen.Erdos479.Phase189CanonicalProduct
+import ProofGen.Erdos479.Phase190EntireLog
+import ProofGen.Erdos479.Phase190RiemannProduct
+import ProofGen.Erdos479.Phase190ProductLowerBound
+import ProofGen.Erdos479.Phase191WeightedProduct
+import ProofGen.Erdos479.Phase191CircleSelection
+import ProofGen.Erdos479.Phase191OrderPoly
+import ProofGen.Erdos479.Phase192OrderPolyLog
+import ProofGen.Erdos479.Phase192XiFactor
+import ProofGen.Erdos479.Phase193TailBound
+import ProofGen.Erdos479.Phase193OrderPolyLogSq
+import ProofGen.Erdos479.Phase193DistFactor
+import ProofGen.Erdos479.Phase194XiAffine
+import ProofGen.Erdos479.Phase195ZetaLogDeriv
+import ProofGen.Erdos479.Phase196PrincipalPart
+import ProofGen.Erdos479.Phase197LogSqZFR
+import ProofGen.Erdos479.Phase198VerticalIntegral
+import ProofGen.Erdos479.Phase199PsiRateAssembly
+import ProofGen.Erdos479.Phase199LocalCountAudit
+import ProofGen.Erdos479.Phase200SmallHeight
+import ProofGen.Erdos479.Phase200PsiRateWired
+import ProofGen.Erdos479.Phase201CompactStrip
+import ProofGen.Erdos479.Phase201ZeroRepulsion
+import ProofGen.Erdos479.Phase202FirstMoment
+import ProofGen.Erdos479.Phase202IntervalProbe
+import ProofGen.Erdos479.Phase203EtaLower
+import ProofGen.Erdos479.Phase203LocalCountSharp
+import ProofGen.Erdos479.Phase204Interval
+import ProofGen.Erdos479.Phase204EtaNumeric
+import ProofGen.Erdos479.Phase205Trig
+import ProofGen.Erdos479.Phase205LogTail
+import ProofGen.Erdos479.Phase206LogGrid
+import ProofGen.Erdos479.Phase206EtaBox
+import ProofGen.Erdos479.Phase207Tiling
+import ProofGen.Erdos479.Phase207MiddlePrep
+import ProofGen.Erdos479.Phase208MiddleTiling
+import ProofGen.Erdos479.Phase208PairTaylor
+import ProofGen.Erdos479.Phase209LowerMid
+import ProofGen.Erdos479.Phase209WideT
+import ProofGen.Erdos479.Phase210ZoneBrackets
+import ProofGen.Erdos479.Phase210LargeKEnclosure
+import ProofGen.Erdos479.Phase211TDependentZones
+import ProofGen.Erdos479.Phase211ComputableLog
+import ProofGen.Erdos479.Phase212LogTable128
+import ProofGen.Erdos479.Phase213ZoneCancel
+import ProofGen.Erdos479.Phase213KernelBoxes
+import ProofGen.Erdos479.Phase214LogTableFine
+import ProofGen.Erdos479.Phase214LogTable256
+import ProofGen.Erdos479.Phase215KernelBoxesFine
+import ProofGen.Erdos479.Phase216BoxesA
+import ProofGen.Erdos479.Phase216BoxesB
+import ProofGen.Erdos479.Phase217BoxesHighT
+import ProofGen.Erdos479.Phase219LogPrincipal
+import ProofGen.Erdos479.Phase219APDevSmall
+import ProofGen.Erdos479.Phase219SectorSplit
+import ProofGen.Erdos479.Phase219AbcReplace
+import ProofGen.Erdos479.Phase220Canonical
+import ProofGen.Erdos479.Phase220SignedMaster
+import ProofGen.Erdos479.Phase220Quadratic
+import ProofGen.Erdos479.Phase220Cubic
+import ProofGen.Erdos479.Phase220SmallL
+import ProofGen.Erdos479.Phase221DedekindRate
+import ProofGen.Erdos479.Phase221SignedCollapse
+import ProofGen.Erdos479.Phase221DyadicCS
+import ProofGen.Erdos479.Phase221MediumL
+import ProofGen.Erdos479.Phase221GroupedSum
+import ProofGen.Erdos479.Phase222ChiSq
+import ProofGen.Erdos479.Phase222BDH
+import ProofGen.Erdos479.Phase222Dedekind
+import ProofGen.Erdos479.Phase222Tranches
+import ProofGen.Erdos479.Phase222Shortcut
+import ProofGen.Erdos479.Phase223Orthogonality
+import ProofGen.Erdos479.Phase223SingleD
+import ProofGen.Erdos479.Phase223SmallTranche
+import ProofGen.Erdos479.Phase223UniformDedekind
+import ProofGen.Erdos479.Phase223Reciprocity
+import ProofGen.Erdos479.Phase224CubicReciprocity
+import ProofGen.Erdos479.Phase224HeckeUniform
+import ProofGen.Erdos479.Phase224SingleDPieces
+import ProofGen.Erdos479.Phase224Shortcut2
+import ProofGen.Erdos479.Phase225ChiSqRepair
+import ProofGen.Erdos479.Phase225EqualPair
+import ProofGen.Erdos479.Phase225ThreeExact
+import ProofGen.Erdos479.Phase225TypeIIBox
+import ProofGen.Erdos479.Phase225SignedAssembly
+import ProofGen.Erdos479.Phase226KChiSq
+import ProofGen.Erdos479.Phase226FourPart
+import ProofGen.Erdos479.Phase226HeckeRate
+import ProofGen.Erdos479.Phase226Reciprocity
+import ProofGen.Erdos479.Phase226Shortcut3
+import ProofGen.Erdos479.Phase227CubicReciprocity
+import ProofGen.Erdos479.Phase227EqualValueK
+import ProofGen.Erdos479.Phase227FourCubic
+import ProofGen.Erdos479.Phase227CubicPsiRate
+import ProofGen.Erdos479.Phase227APDensity
+import ProofGen.Erdos479.Phase228Discover1
+import ProofGen.Erdos479.Phase228Discover2
+import ProofGen.Erdos479.Phase228Discover3
+import ProofGen.Erdos479.Phase228Discover4
+import ProofGen.Erdos479.Phase228Discover5
+import ProofGen.Erdos479.Phase229WeakKummer
+import ProofGen.Erdos479.Phase229DSq
+import ProofGen.Erdos479.Phase229Geo
+import ProofGen.Erdos479.Phase229OddK
+import ProofGen.Erdos479.Phase230WeakFour
+import ProofGen.Erdos479.Phase230GeoConst
+import ProofGen.Erdos479.Phase230Consolidate
+import ProofGen.Erdos479.Phase230RelativePIT
+import ProofGen.Erdos479.Phase230PsiKPerron
+import ProofGen.Erdos479.Phase231LChi3Hadamard
+import ProofGen.Erdos479.Phase231LogTable32
+import ProofGen.Erdos479.Phase231CanonicalChain
+import ProofGen.Erdos479.Phase231EtaHalf
+import ProofGen.Erdos479.Phase231Harvest
+import ProofGen.Erdos479.Phase232StripL
+import ProofGen.Erdos479.Phase232XiChiHadamard
+import ProofGen.Erdos479.Phase232BoxesFine
+import ProofGen.Erdos479.Phase232StitchZetaOmega
+import ProofGen.Erdos479.Phase233XiChiEntireLog
+import ProofGen.Erdos479.Phase233bXiChiUncond
+import ProofGen.Erdos479.Phase232PartialReHalf
+import ProofGen.Erdos479.Phase234XiChiAffine
+import ProofGen.Erdos479.Phase234PsiRate
+import ProofGen.Erdos479.Phase235HadamardRest
+import ProofGen.Erdos479.Phase235OrbitKummer
+import ProofGen.Erdos479.Phase235HorizontalEdge
+import ProofGen.Erdos479.Phase235LogDeriv177
+import ProofGen.Erdos479.Phase235VerticalL1
+import ProofGen.Erdos479.Phase236LogDerivDist
+import ProofGen.Erdos479.Phase236VerticalL1Assembly
+import ProofGen.Erdos479.Phase237SmallStrip
+import ProofGen.Erdos479.Phase237OrbitWithin
+import ProofGen.Erdos479.Phase237RefuteFour
+import ProofGen.Erdos479.Phase237ZKRect
+import ProofGen.Erdos479.Phase237HorizontalTierB
+import ProofGen.Erdos479.Phase237ChiVerticalL1
+import ProofGen.Erdos479.Phase237PsiRateCorrected
+import ProofGen.Erdos479.Phase237Separated
+import ProofGen.Erdos479.Phase237FourRepL3
+import ProofGen.Erdos479.Phase237OrbitImplies
+import ProofGen.Erdos479.Phase237SmallLogDeriv
+import ProofGen.Erdos479.Phase237TwistNormalForm
+import ProofGen.Erdos479.Phase237EtaBoxes
+import ProofGen.Erdos479.Phase237DedekindPsiRate
+import ProofGen.Erdos479.Phase237LChi3Rate
+import ProofGen.Erdos479.Phase237EndpointDomination
+import ProofGen.Erdos479.Phase237EtaBand2
+import ProofGen.Erdos479.Phase237BVLevelSum
+import ProofGen.Erdos479.Phase237SignedOrbitDev
+import ProofGen.Erdos479.Phase237ChoiceFree
+import ProofGen.Erdos479.Phase237FourChiSqSplit
+import ProofGen.Erdos479.Phase237SignedEquid
+import ProofGen.Erdos479.Phase237LeftLogDeriv
+import ProofGen.Erdos479.Phase237RefuteFourB
+import ProofGen.Erdos479.Phase237TwistMinFour
+import ProofGen.Erdos479.Phase237DedekindZFRThree
+import ProofGen.Erdos479.Phase237DSqFourPart
+import ProofGen.Erdos479.Phase237SignedEquid2
+import ProofGen.Erdos479.Phase237EffectivePNT
+import ProofGen.Erdos479.Phase237DedekindEdgeFinal
+import ProofGen.Erdos479.Phase237ImS1Bound
+import ProofGen.Erdos479.Phase237RelativeChebotarev
+import ProofGen.Erdos479.Phase237KummerCharRep
+import ProofGen.Erdos479.Phase237CubicSymbolMatch
+import ProofGen.Erdos479.Phase237M4ZFR
+import ProofGen.Erdos479.Phase237RefuteFourPow
+import ProofGen.Erdos479.Phase237EisensteinBridge
+import ProofGen.Erdos479.Phase237OrbitRefutePow
+import ProofGen.Erdos479.Phase237RecipChoice
+import ProofGen.Erdos479.Phase237OrbitCanon
+import ProofGen.Erdos479.Phase237VerticalCommon
+import ProofGen.Erdos479.Phase238ZetaLogDerivBC
+import ProofGen.Erdos479.Phase238VaughanTaoForm
+import ProofGen.Erdos479.Phase238WildConductor
+import ProofGen.Erdos479.Phase238CompactStrip
+import ProofGen.Erdos479.Phase239APDevSmallDirect
+import ProofGen.Erdos479.Phase239BVTypeI
+import ProofGen.Erdos479.Phase239K2MN
+import ProofGen.Erdos479.Phase240K2MNSplit
+import ProofGen.Erdos479.Phase240K2MNDegree
+import ProofGen.Erdos479.Phase240K2MNArith
+import ProofGen.Erdos479.Phase240K2MNDensity
+import ProofGen.Erdos479.Phase244SigmaCore
+import ProofGen.Erdos479.Phase246DsumPoly
+import ProofGen.Erdos479.Phase247EtaAssembly
+import ProofGen.Erdos479.Phase240PPowTwo
+import ProofGen.Erdos479.Phase240SignedEquidTwo
+import ProofGen.Erdos479.Phase240TerminalTwo
+import ProofGen.Erdos479.Phase237AboveBand
+import ProofGen.Erdos479.Phase238PsiOneRate
+import ProofGen.Erdos479.Phase239PsiOneRectangle
+import ProofGen.Erdos479.Phase249RectangleShift
+import ProofGen.Erdos479.Phase249OrbitCheap
+import ProofGen.Erdos479.Phase249SignedSquare
+import ProofGen.Erdos479.Phase249TypeIIL2
+import ProofGen.Erdos479.Phase249Mersenne
+import ProofGen.Erdos479.Phase249SectorTwo
+import ProofGen.Erdos479.Phase249MasterRewire
+import ProofGen.Erdos479.Phase249EquivalentRefute
+import ProofGen.Erdos479.Phase249Base2Instances
+import ProofGen.Erdos479.Phase249KummerTwo
+import ProofGen.Erdos479.Phase250Kummer2DR3
+import ProofGen.Erdos479.Phase250TypeIIL2Collapse
+import ProofGen.Erdos479.Phase250Base2ExcBound
+import ProofGen.Erdos479.Phase250Orbit1D
+import ProofGen.Erdos479.Phase251WithinMin
+import ProofGen.Erdos479.Phase251SignedFour
+import ProofGen.Erdos479.Phase251GeoConstMargin
+import ProofGen.Erdos479.Phase251M4Edge
+import ProofGen.Erdos479.Phase251ChiStripLower
+import ProofGen.Erdos479.Phase252M4Factor
+import ProofGen.Erdos479.Phase252OrbitSquareCube
+import ProofGen.Erdos479.Phase252SignedThreshold
+import ProofGen.Erdos479.Phase253OrbitDensityZero
+import ProofGen.Erdos479.Phase253APRecip
+import ProofGen.Erdos479.Phase254MainDivergesNeg
+import ProofGen.Erdos479.Phase254MkInstances
+import ProofGen.Erdos479.Phase255MainDivergesEven
+import ProofGen.Erdos479.Phase255WeightedPrimMass
+import ProofGen.Erdos479.Phase255SignedLinearL2
+import ProofGen.Erdos479.Phase255FullKummerTwo
+import ProofGen.Erdos479.Phase256ChoiceFreeMin
+import ProofGen.Erdos479.Phase256MersenneThinning
+import ProofGen.Erdos479.Phase257MainDivergesFourPos
+import ProofGen.Erdos479.Phase257BadSetBudget
+import ProofGen.Erdos479.Phase257Orbit3DOF
+import ProofGen.Erdos479.Phase258MainDivergesFourNeg
+import ProofGen.Erdos479.Phase259TypeIRemoval
+import ProofGen.Erdos479.Phase259OrbitLittleO
+import ProofGen.Erdos479.Phase259SignedGoodSlack
+import ProofGen.Erdos479.Phase259MainDivergesFourQuartic
+import ProofGen.Erdos479.Phase258Base2FirstMoment
+import ProofGen.Erdos479.Phase259AnovaTwoWay
+import ProofGen.Erdos479.Phase260Base2Covariance
+import ProofGen.Erdos479.Phase260KummerDictionary
+import ProofGen.Erdos479.Phase260TypeIISieve
+import ProofGen.Erdos479.Phase261SignedCharIdentity
+import ProofGen.Erdos479.Phase261OrbitTwoWeighted
+import ProofGen.Erdos479.Phase261APLevelDev
+import ProofGen.Erdos479.Phase262InteractionBridge
+import ProofGen.Erdos479.Phase262AxisLow
+import ProofGen.Erdos479.Phase262QuarticOne
+import ProofGen.Erdos479.Phase263KummerCharRep
+import ProofGen.Erdos479.Phase263K2MNFour16
+import ProofGen.Erdos479.Phase264Base2Capstone
+import ProofGen.Erdos479.Phase264AxisRight
+import ProofGen.Erdos479.Phase264QuarticDensity
+import ProofGen.Erdos479.Phase265QuarticFive
+import ProofGen.Erdos479.Phase265WithinMax
+import ProofGen.Erdos479.Phase265PiPsiSharp
+import ProofGen.Erdos479.Phase266QuarticCore
+import ProofGen.Erdos479.Phase267UniformSplit
+import ProofGen.Erdos479.Phase267RightCanon
+import ProofGen.Erdos479.Phase267SignedTail
+import ProofGen.Erdos479.Phase268MersenneRestrict
+import ProofGen.Erdos479.Phase269MersenneTwoBang
+import ProofGen.Erdos479.Phase270APSecMoment
+import ProofGen.Erdos479.Phase271PsiRateGeneral
+import ProofGen.Erdos479.Phase273MersenneWieferich
+import ProofGen.Erdos479.Phase274KummerOrderDescent
+import ProofGen.Erdos479.Phase275TwoAdicSplit
+import ProofGen.Erdos479.Phase276SmallOrderCount
+import ProofGen.Erdos479.Phase277OrderCertificates
+import ProofGen.Erdos479.Phase278ClassCountBudget
+import ProofGen.Erdos479.Phase279BadSetDensity
+import ProofGen.Erdos479.Phase280CertificateCount
+import ProofGen.Erdos479.Phase281UniformSplitBridge
+import ProofGen.Erdos479.Phase282PerLevelNotSufficient
+import ProofGen.Erdos479.Phase283APDevSmallCompose
+import ProofGen.Erdos479.Phase284OrbitHRefuted
+import ProofGen.Erdos479.Phase285KummerTailXLog
+import ProofGen.Erdos479.Phase286MersenneMargin
+import ProofGen.Erdos479.Phase288MersenneDischarge
+import ProofGen.Erdos479.Phase289SignedEquidInstances
+import ProofGen.Erdos479.Phase290APSecMomentDiagonal
+import ProofGen.Erdos479.Phase291PerLevelException
+import ProofGen.Erdos479.Phase292DedekindZetaCompare
+import ProofGen.Erdos479.Phase293OrderWitnessThirteen
+import ProofGen.Erdos479.Phase294ClassNumberBound
+import ProofGen.Erdos479.Phase295BoundedLevelSplit
+import ProofGen.Erdos479.Phase296SectorSplitUncond
+import ProofGen.Erdos479.Phase297SplitDensityUncond
+import ProofGen.Erdos479.Phase298SectorSplitGeneral
+import ProofGen.Erdos479.Phase299DeltaMulSq
+import ProofGen.Erdos479.Phase300ClassCountSecondMoment
+import ProofGen.Erdos479.Phase301DeltaDescents
+import ProofGen.Erdos479.Phase302ExceptionEmpty
+import ProofGen.Erdos479.Phase303KMNConverse
+import ProofGen.Erdos479.Phase304MkM4Split
+import ProofGen.Erdos479.Phase305PairAnchor
+import ProofGen.Erdos479.Phase306ExpFamAudit
+import ProofGen.Erdos479.Phase307SignedObstructions
+import ProofGen.Erdos479.Phase308BadSetCensus
+import ProofGen.Erdos479.Phase309DeltaMoreK
+import ProofGen.Erdos479.Phase310KummerPaired
+import ProofGen.Erdos479.Phase311DeltaOddBatch
+import ProofGen.Erdos479.Phase312DeltaOddBatchThree
+import ProofGen.Erdos479.Phase313DeltaOddBatchFour
+import ProofGen.Erdos479.Phase314PsiMeanTypeII
+import ProofGen.Erdos479.Phase315TypeIINoGo
+import ProofGen.Erdos479.Phase316TypeIIHyperbola
+import ProofGen.Erdos479.Phase317DeltaEvenGaps
+import ProofGen.Erdos479.Phase318DeltaEvenGapsTwo
+import ProofGen.Erdos479.Phase319DeltaSquares
+import ProofGen.Erdos479.Phase320BadPrimeStructure
+import ProofGen.Erdos479.Phase321AdjoinBridge
+import ProofGen.Erdos479.Phase322AbcInterface
+import ProofGen.Erdos479.Phase323DeltaFiniteBase
+import ProofGen.Erdos479.Phase324EkPrimeUniform
+import ProofGen.Erdos479.Phase325ChiRepThree
+import ProofGen.Erdos479.Phase326SignedBudgetInterface
+import ProofGen.Erdos479.Phase327AdjoinStructure
+import ProofGen.Erdos479.Phase328MainSquareSharp
+import ProofGen.Erdos479.Phase329KummerOrder
+import ProofGen.Erdos479.Phase330KummerCS
+import ProofGen.Erdos479.Phase331PairSelfLoop
+import ProofGen.Erdos479.Phase332CenteredSplit
+import ProofGen.Erdos479.Phase333EdgeSeparation
+import ProofGen.Erdos479.Phase334BandUniform
+import ProofGen.Erdos479.Phase335KEdgeVertical
+import ProofGen.Erdos479.Phase336OrbitTwoNoGo
+import ProofGen.Erdos479.Phase337ZeroFreeDisc
+import ProofGen.Erdos479.Phase338KEdgeCorrected
+import ProofGen.Erdos479.Phase339GoodHeightEdge
+import ProofGen.Erdos479.Phase340ChiDiscUpper
+import ProofGen.Erdos479.Phase341ChiLeftLogDeriv
+import ProofGen.Erdos479.Phase342ChiDirectLower
+import ProofGen.Erdos479.Phase343ChiOneValue
+import ProofGen.Erdos479.Phase344ChiInterp
+import ProofGen.Erdos479.Phase345ChiDeriv
+import ProofGen.Erdos479.Phase346ChiNarrowStrip
+import ProofGen.Erdos479.Phase347ChiStripLogLower
+import ProofGen.Erdos479.Phase234LChi3ZFR
+import ProofGen.Erdos479.Main
+
+-- ## OEIS A109905 (greatest prime of the form k(n-k)+1, 1 <= k <= floor(n/2))
+import ProofGen.A109905.Statement
+import ProofGen.A109905.BasicLemmas
+import ProofGen.A109905.Divisibility
+import ProofGen.A109905.Congruences
+import ProofGen.A109905.PrimeExistence
+import ProofGen.A109905.Covering
+import ProofGen.A109905.Main
+
+/-!
+# ProofGen �?" Multi-Problem Formal Verification Root
+
+Root import barrel for all machine-verified theorems in `ProofGen`.
+Each problem lives under its own namespace/module group (e.g., `ProofGen/Conjecture84*`
+or `ProofGen/<Problem>/...`) and is imported here so `lake build` verifies the
+entire repository with zero `sorry`s and standard axioms only.
+-/
+---
+> math-lead · subq-savant-1.4
+[0m$ [0mrg -n "^theorem|^lemma|^def " ProofGen/A109905 --glob "*.lean"
+ProofGen/A109905\Statement.lean:15:def a (n : ℕ) : ℕ :=
+ProofGen/A109905\Statement.lean:21:theorem conjecture :
+ProofGen/A109905\Statement.lean:36:def P (n k : ℕ) : ℕ :=
+ProofGen/A109905\Statement.lean:44:def a (n : ℕ) : ℕ :=
+ProofGen/A109905\Statement.lean:51:def knownZeros : Finset ℕ :=
+ProofGen/A109905\Statement.lean:58:def conjecture : Prop :=
+ProofGen/A109905\Statement.lean:64:def noAdditionalZeros : Prop :=
+ProofGen/A109905\Statement.lean:68:theorem conjecture_iff_not_noAdditionalZeros : conjecture ↔ ¬ noAdditionalZeros := by
+ProofGen/A109905\Divisibility.lean:27:theorem two_dvd_P_of_even_odd {n k : ℕ} (hn : Even n) (hk : Odd k) (hle : k ≤ n) :
+ProofGen/A109905\Divisibility.lean:41:theorem not_prime_P_of_even_odd {n k : ℕ} (hn4 : 4 ≤ n) (hn : Even n)
+ProofGen/A109905\Divisibility.lean:47:theorem three_dvd_P_of_three_dvd_not_dvd {n k : ℕ} (hn : 3 ∣ n) (hk : ¬ 3 ∣ k) (hle : k ≤ n) :
+ProofGen/A109905\Divisibility.lean:61:theorem not_prime_P_of_three_dvd_not_dvd {n k : ℕ} (hn6 : 6 ≤ n) (hn : 3 ∣ n)
+ProofGen/A109905\Divisibility.lean:70:theorem six_dvd_of_prime_candidate {n k : ℕ} (hn6 : 6 ≤ n) (h6 : 6 ∣ n)
+ProofGen/A109905\Divisibility.lean:85:theorem P_six_mul_eq (m j : ℕ) : P (6 * m) (6 * j) = 36 * j * (m - j) + 1 := by
+ProofGen/A109905\Divisibility.lean:93:theorem a_six_mul_eq_zero_iff {m : ℕ} (hm : 1 ≤ m) :
+ProofGen/A109905\Divisibility.lean:111:theorem P_six_mul_centered_int {m j : ℕ} (hjm : j ≤ m) :
+ProofGen/A109905\Divisibility.lean:121:theorem dvd_P_of_dvd_n_of_sq_modEq_one {p n k : ℕ} (hpn : p ∣ n)
+ProofGen/A109905\Divisibility.lean:138:theorem not_prime_P_of_dvd_n_of_sq_modEq_one {p n k : ℕ} (hp : p.Prime)
+ProofGen/A109905\Divisibility.lean:148:theorem dvd_P_iff_zmod_sq {p n k : ℕ} (hp : p.Prime) (hodd : p ≠ 2) (hle : k ≤ n) :
+ProofGen/A109905\Divisibility.lean:180:theorem not_dvd_P_of_not_isSquare {p n k : ℕ} (hp : p.Prime) (hodd : p ≠ 2)
+ProofGen/A109905\BasicLemmas.lean:27:theorem a_eq_sup_P (n : ℕ) :
+ProofGen/A109905\BasicLemmas.lean:32:theorem a_eq_zero_iff (n : ℕ) :
+ProofGen/A109905\BasicLemmas.lean:57:theorem a_pos_iff (n : ℕ) :
+ProofGen/A109905\BasicLemmas.lean:63:theorem not_prime_of_dvd_of_lt {d m : ℕ} (hd1 : 1 < d) (hdm : d < m) (hdvd : d ∣ m) :
+ProofGen/A109905\BasicLemmas.lean:69:theorem P_one_eq {n : ℕ} (hn : 1 ≤ n) : P n 1 = n := by
+ProofGen/A109905\BasicLemmas.lean:74:theorem P_two_eq {n : ℕ} (hn : 2 ≤ n) : P n 2 = 2 * n - 3 := by
+ProofGen/A109905\BasicLemmas.lean:79:theorem P_symm {n k : ℕ} (hk : k ≤ n) : P n (n - k) = P n k := by
+ProofGen/A109905\BasicLemmas.lean:84:theorem four_mul_P_add_sq {n k : ℕ} (hk : 2 * k ≤ n) :
+ProofGen/A109905\BasicLemmas.lean:91:theorem four_mul_P_int {n k : ℕ} (hk : k ≤ n) :
+ProofGen/A109905\BasicLemmas.lean:98:theorem four_mul_P_le {n k : ℕ} (hk : 2 * k ≤ n) : 4 * P n k ≤ n ^ 2 + 4 := by
+ProofGen/A109905\BasicLemmas.lean:103:theorem P_lt_P_of_lt {n k₁ k₂ : ℕ} (h12 : k₁ < k₂) (h2 : 2 * k₂ ≤ n) :
+ProofGen/A109905\BasicLemmas.lean:112:theorem n_le_P {n k : ℕ} (hk1 : 1 ≤ k) (hk2 : k ≤ n / 2) : n ≤ P n k := by
+ProofGen/A109905\BasicLemmas.lean:121:theorem two_le_P {n k : ℕ} (hn : 2 ≤ n) (hk1 : 1 ≤ k) (hk2 : k ≤ n / 2) : 2 ≤ P n k :=
+ProofGen/A109905\BasicLemmas.lean:125:theorem a_eq_zero_iff_composite {n : ℕ} (hn : 2 ≤ n) :
+ProofGen/A109905\BasicLemmas.lean:136:theorem a_pos_of_prime {n : ℕ} (hp : n.Prime) : 0 < a n := by
+ProofGen/A109905\BasicLemmas.lean:145:theorem not_prime_of_a_eq_zero {n : ℕ} (hzero : a n = 0) : ¬ n.Prime := by
+ProofGen/A109905\BasicLemmas.lean:151:theorem a_pos_of_two_mul_sub_three_prime {n : ℕ} (hn : 4 ≤ n) (hp : (2 * n - 3).Prime) :
+ProofGen/A109905\BasicLemmas.lean:158:theorem a_1 : a 1 = 0 := by
+ProofGen/A109905\BasicLemmas.lean:164:theorem a_2 : a 2 = 2 := by
+ProofGen/A109905\BasicLemmas.lean:169:theorem a_3 : a 3 = 3 := by
+ProofGen/A109905\BasicLemmas.lean:174:theorem a_4 : a 4 = 5 := by
+ProofGen/A109905\BasicLemmas.lean:179:theorem a_5 : a 5 = 7 := by
+ProofGen/A109905\BasicLemmas.lean:184:theorem a_6 : a 6 = 0 := by
+ProofGen/A109905\BasicLemmas.lean:195:theorem a_30 : a 30 = 0 := by
+ProofGen/A109905\BasicLemmas.lean:220:theorem a_54 : a 54 = 0 := by
+[0m$ [0mGet-ChildItem -Name lakefile*,lean-toolchain,lake-manifest.json 2>$null; echo ---; Get-Process lean,lake -ErrorAction SilentlyContinue | Select-Object Id,ProcessName,StartTime
+lakefile.toml
+lean-toolchain
+lake-manifest.json
+---
+> math-lead · subq-savant-1.4
+[0m$ [0mGet-Content lakefile.toml
+name = "ProofGen"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["ProofGen"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a �+� b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "ProofGen"
+> math-lead · subq-savant-1.4
+[0m$ [0mlake build ProofGen.A109905.Main 2>&1 | Select-Object -Last 40; echo "EXIT=$LASTEXITCODE"
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [1991/2069] Replayed ProofGen.A109905.BasicLemmas
+warning: ProofGen/A109905/BasicLemmas.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [2516/2525] Replayed ProofGen.A109905.Divisibility
+warning: ProofGen/A109905/Divisibility.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [2518/2525] Replayed ProofGen.A109905.Congruences
+warning: ProofGen/A109905/Congruences.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [2520/2525] Replayed ProofGen.A109905.PrimeExistence
+warning: ProofGen/A109905/PrimeExistence.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [2522/2525] Replayed ProofGen.A109905.Covering
+warning: ProofGen/A109905/Covering.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [2524/2525] Replayed ProofGen.A109905.Main
+warning: ProofGen/A109905/Main.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+Build completed successfully (2525 jobs).
+EXIT=0
+> math-lead · subq-savant-1.4
+[0m← [0mWrite C:/Users/davea/AppData/Local/Temp/opencode/a109905_axiom_audit.lean
+Created file successfully: C:/Users/davea/AppData/Local/Temp/opencode/a109905_axiom_audit.lean
+> math-lead · subq-savant-1.4
+[0m$ [0mlake env lean C:\Users\davea\AppData\Local\Temp\opencode\a109905_axiom_audit.lean 2>&1; echo "EXIT=$LASTEXITCODE"
+'ProofGen.A109905.conjecture_iff_not_noAdditionalZeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofGen.A109905.a_eq_sup_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofGen.A109905.a_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofGen.A109905.a_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofGen.A109905.not_prime_of_dvd_of_lt' depends on axioms: [propext, Quot.sound]
+'ProofGen.A109905.P_one_eq' depends on axioms: [propext, Quot.sound]
+'ProofGen.A109905.P_two_eq' depends on axioms: [propext, Quot.sound]
+'ProofGen.A109905.P_symm' depends on axioms: [propext]
+'ProofGen.A109905.four_mul_P_add_sq' depends on axioms: [propext, Quot.sound]
+'ProofGen.A109905.four_mul_P_int' depends on axioms: [propext, Quot.sound]
+'ProofGen.A109905.four_mul_P_le' depends on axioms: [propext, Quot.sound]
+'ProofGen.A109905.P_lt_P_of_lt' depends on axioms: [propext, Quot.sound]
+'ProofGen.A109905.n_le_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofGen.A109905.two_le_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofGen.A109905.a_eq_zero_iff_composite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofGen.A109905.a_pos_of_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofGen.A109905.not_prime_of_a_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofGen.A109905.a_pos_of_two_mul_sub_three_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofGen.A109905.a_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofGen.A109905.a_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofGen.A109905.a_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofGen.A109905.a_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofGen.A109905.a_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofGen.A109905.a_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofGen.A109905.a_30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofGen.A109905.a_54' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofGen.A109905.two_dvd_P_of_even_odd' depends on axioms: [propext, Quot.sound]
+'ProofGen.A109905.not_prime_P_of_even_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofGen.A109905.three_dvd_P_of_three_dvd_not_dvd' depends on axioms: [propext, Quot.sound]
+'ProofGen.A109905.not_prime_P_of_three_dvd_not_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofGen.A109905.six_dvd_of_prime_candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofGen.A109905.P_six_mul_eq' depends on axioms: [propext]
+'ProofGen.A109905.a_six_mul_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofGen.A109905.P_six_mul_centered_int' depends on axioms: [propext, Quot.sound]
+'ProofGen.A109905.dvd_P_of_dvd_n_of_sq_modEq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofGen.A109905.not_prime_P_of_dvd_n_of_sq_modEq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofGen.A109905.dvd_P_iff_zmod_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofGen.A109905.not_dvd_P_of_not_isSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT=0
+> math-lead · subq-savant-1.4
+[0m$ [0m$root='.lake/packages/mathlib/Mathlib'; rg -n --glob '*.lean' "quadratic reciprocity|quadraticReciprocity|legendreSym_mul|eq_one_iff" $root | Select-Object -First 60
+.lake/packages/mathlib/Mathlib\Basic\Sign\Defs.lean:286:theorem sign_eq_one_iff : sign a = 1 ↔ 0 < a := by
+.lake/packages/mathlib/Mathlib\Basic\Sign\Basic.lean:149:  · simp_rw [pos_eq_one, sign_eq_one_iff] at h ⊢
+.lake/packages/mathlib/Mathlib\FieldTheory\SeparableDegree.lean:167:  rw [finSepDegree, Nat.card_eq_one_iff_unique]
+.lake/packages/mathlib/Mathlib\FieldTheory\SeparableDegree.lean:528:theorem natSepDegree_eq_one_iff_of_monic' (q : ℕ) [ExpChar F q] (hm : f.Monic)
+.lake/packages/mathlib/Mathlib\FieldTheory\SeparableDegree.lean:542:theorem natSepDegree_eq_one_iff_of_monic (q : ℕ) [ExpChar F q] (hm : f.Monic)
+.lake/packages/mathlib/Mathlib\FieldTheory\SeparableDegree.lean:544:  simp_rw [hi.natSepDegree_eq_one_iff_of_monic' q hm, map_sub, expand_X, expand_C]
+.lake/packages/mathlib/Mathlib\FieldTheory\SeparableDegree.lean:555:alias natSepDegree_eq_one_iff_of_irreducible' := Irreducible.natSepDegree_eq_one_iff_of_monic'
+.lake/packages/mathlib/Mathlib\FieldTheory\SeparableDegree.lean:557:alias natSepDegree_eq_one_iff_of_irreducible := Irreducible.natSepDegree_eq_one_iff_of_monic
+.lake/packages/mathlib/Mathlib\FieldTheory\SeparableDegree.lean:567:  rw [h, aroots_def, Algebra.algebraMap_self, map_id, Multiset.toFinset_card_eq_one_iff] at h2
+.lake/packages/mathlib/Mathlib\FieldTheory\SeparableDegree.lean:578:  obtain ⟨n, y, hf⟩ := (hm.natSepDegree_eq_one_iff_of_irreducible q hi).1 h
+.lake/packages/mathlib/Mathlib\FieldTheory\SeparableDegree.lean:615:theorem natSepDegree_eq_one_iff (q : ℕ) [ExpChar F q] (hm : f.Monic) :
+.lake/packages/mathlib/Mathlib\FieldTheory\SeparableDegree.lean:634:theorem natSepDegree_eq_one_iff_eq_expand_X_sub_C : (minpoly F x).natSepDegree = 1 ↔
+.lake/packages/mathlib/Mathlib\FieldTheory\SeparableDegree.lean:639:    exact (minpoly.irreducible halg).natSepDegree_eq_one_iff_of_monic' q
+.lake/packages/mathlib/Mathlib\FieldTheory\SeparableDegree.lean:646:theorem natSepDegree_eq_one_iff_eq_X_pow_sub_C : (minpoly F x).natSepDegree = 1 ↔
+.lake/packages/mathlib/Mathlib\FieldTheory\SeparableDegree.lean:648:  simp only [minpoly.natSepDegree_eq_one_iff_eq_expand_X_sub_C q, map_sub, expand_X, expand_C]
+.lake/packages/mathlib/Mathlib\FieldTheory\SeparableDegree.lean:652:theorem natSepDegree_eq_one_iff_pow_mem : (minpoly F x).natSepDegree = 1 ↔
+.lake/packages/mathlib/Mathlib\FieldTheory\SeparableDegree.lean:657:  · obtain ⟨n, y, hx⟩ := (minpoly.natSepDegree_eq_one_iff_eq_X_pow_sub_C q).1 h
+.lake/packages/mathlib/Mathlib\FieldTheory\SeparableDegree.lean:668:theorem natSepDegree_eq_one_iff_eq_X_sub_C_pow : (minpoly F x).natSepDegree = 1 ↔
+.lake/packages/mathlib/Mathlib\FieldTheory\SeparableDegree.lean:672:  refine ⟨fun h ↦ ?_, fun ⟨n, h⟩ ↦ (natSepDegree_eq_one_iff_pow_mem q).2 ?_⟩
+.lake/packages/mathlib/Mathlib\FieldTheory\SeparableDegree.lean:673:  · obtain ⟨n, y, h⟩ := (natSepDegree_eq_one_iff_eq_X_pow_sub_C q).1 h
+.lake/packages/mathlib/Mathlib\FieldTheory\Relrank.lean:94:theorem relrank_eq_one_iff : relrank A B = 1 ↔ B ≤ A := by
+.lake/packages/mathlib/Mathlib\FieldTheory\Relrank.lean:95:  rw [relrank, IntermediateField.rank_eq_one_iff, ← IntermediateField.toSubfield_inj,
+.lake/packages/mathlib/Mathlib\FieldTheory\Relrank.lean:99:theorem relfinrank_eq_one_iff : relfinrank A B = 1 ↔ B ≤ A := by
+.lake/packages/mathlib/Mathlib\FieldTheory\Relrank.lean:100:  rw [relfinrank_eq_toNat_relrank, toNat_eq_one, relrank_eq_one_iff]
+.lake/packages/mathlib/Mathlib\FieldTheory\Relrank.lean:102:alias ⟨_, relrank_eq_one_of_le⟩ := relrank_eq_one_iff
+.lake/packages/mathlib/Mathlib\FieldTheory\Relrank.lean:104:alias ⟨_, relfinrank_eq_one_of_le⟩ := relfinrank_eq_one_iff
+.lake/packages/mathlib/Mathlib\FieldTheory\Relrank.lean:336:theorem relrank_eq_one_iff : relrank A B = 1 ↔ B ≤ A :=
+.lake/packages/mathlib/Mathlib\FieldTheory\Relrank.lean:337:  Subfield.relrank_eq_one_iff
+.lake/packages/mathlib/Mathlib\FieldTheory\Relrank.lean:339:theorem relfinrank_eq_one_iff : relfinrank A B = 1 ↔ B ≤ A :=
+.lake/packages/mathlib/Mathlib\FieldTheory\Relrank.lean:340:  Subfield.relfinrank_eq_one_iff
+.lake/packages/mathlib/Mathlib\FieldTheory\Relrank.lean:342:alias ⟨_, relrank_eq_one_of_le⟩ := relrank_eq_one_iff
+.lake/packages/mathlib/Mathlib\FieldTheory\Relrank.lean:344:alias ⟨_, relfinrank_eq_one_of_le⟩ := relfinrank_eq_one_iff
+.lake/packages/mathlib/Mathlib\Combinatorics\SimpleGraph\Walk\Basic.lean:114:lemma exists_length_eq_one_iff {u v : V} : (∃ (p : G.Walk u v), p.length = 1) ↔ G.Adj u v :=
+.lake/packages/mathlib/Mathlib\FieldTheory\RatFunc\Luroth.lean:485:  refine le_antisymm (relfinrank_eq_one_iff.mp ?_) adjoin_generator_le
+.lake/packages/mathlib/Mathlib\AlgebraicTopology\SimplicialSet\StdSimplexOne.lean:51:lemma objMk₁_apply_eq_one_iff {n : ℕ} (i : Fin (n + 2)) (j : Fin (n + 1)) :
+.lake/packages/mathlib/Mathlib\AlgebraicTopology\SimplicialSet\StdSimplexOne.lean:53:  SimplexCategory.toMk₁_apply_eq_one_iff ..
+.lake/packages/mathlib/Mathlib\FieldTheory\PurelyInseparable\PerfectClosure.lean:80:  rw [mem_perfectClosure_iff, minpoly.natSepDegree_eq_one_iff_pow_mem (ringExpChar F)]
+.lake/packages/mathlib/Mathlib\FieldTheory\PurelyInseparable\Basic.lean:216:  have hdeg := (minpoly.natSepDegree_eq_one_iff_pow_mem q).2 (h x)
+.lake/packages/mathlib/Mathlib\FieldTheory\PurelyInseparable\Basic.lean:220:  rwa [hsep.natSepDegree_eq_natDegree, minpoly.natDegree_eq_one_iff] at hdeg
+.lake/packages/mathlib/Mathlib\FieldTheory\PurelyInseparable\Basic.lean:288:  simp_rw [isPurelyInseparable_iff_pow_mem F q, minpoly.natSepDegree_eq_one_iff_pow_mem q]
+.lake/packages/mathlib/Mathlib\FieldTheory\PurelyInseparable\Basic.lean:300:    minpoly.natSepDegree_eq_one_iff_eq_X_pow_sub_C q]
+.lake/packages/mathlib/Mathlib\FieldTheory\PurelyInseparable\Basic.lean:313:    minpoly.natSepDegree_eq_one_iff_eq_X_sub_C_pow q]
+.lake/packages/mathlib/Mathlib\FieldTheory\PurelyInseparable\Basic.lean:340:      refine hx (finrank_adjoin_simple_eq_one_iff.mp (le_antisymm (this ▸ H) ?_))
+.lake/packages/mathlib/Mathlib\FieldTheory\PurelyInseparable\Basic.lean:356:      IntermediateField.finrank_eq_one_iff] at this
+.lake/packages/mathlib/Mathlib\FieldTheory\PurelyInseparable\Basic.lean:387:      ((minpoly.natSepDegree_eq_one_iff_eq_X_pow_sub_C q).mpr <|
+.lake/packages/mathlib/Mathlib\FieldTheory\PurelyInseparable\Basic.lean:446:  rw [isPurelyInseparable_iff_finSepDegree_eq_one, Field.finSepDegree, Nat.card_eq_one_iff_unique,
+.lake/packages/mathlib/Mathlib\FieldTheory\PurelyInseparable\Basic.lean:452:  rw [← separableClosure.eq_top_iff, ← IntermediateField.finrank_eq_one_iff_eq_top, finInsepDegree]
+.lake/packages/mathlib/Mathlib\FieldTheory\PurelyInseparable\Basic.lean:539:  rw [isPurelyInseparable_iff_finSepDegree_eq_one, finSepDegree, Nat.card_eq_one_iff_unique]
+.lake/packages/mathlib/Mathlib\Combinatorics\SimpleGraph\Subgraph.lean:861:theorem degree_eq_one_iff_existsUnique_adj {G' : Subgraph G} {v : V} [Fintype (G'.neighborSet v)] :
+.lake/packages/mathlib/Mathlib\Combinatorics\SimpleGraph\Star.lean:102:  degree_eq_one_iff_existsUnique_adj.mpr ⟨r, by simp [h], by grind⟩
+.lake/packages/mathlib/Mathlib\FieldTheory\PrimitiveElement.lean:400:  rw [IntermediateField.finrank_top, ← AlgHom.card_of_splits _ _ A, Fintype.card_eq_one_iff]
+.lake/packages/mathlib/Mathlib\Combinatorics\SimpleGraph\Diam.lean:94:  rw [← edist_eq_one_iff_adj]
+.lake/packages/mathlib/Mathlib\Combinatorics\SimpleGraph\Diam.lean:107:    exact edist_eq_one_iff_adj.mp (le_antisymm (hd') hd).symm
+.lake/packages/mathlib/Mathlib\Combinatorics\SimpleGraph\Diam.lean:114:lemma eccent_eq_one_iff [Nontrivial α] (u : α) :
+.lake/packages/mathlib/Mathlib\Combinatorics\SimpleGraph\Density.lean:132:  rw [edgeDensity, edgeDensity, ← add_div, div_eq_one_iff_eq]
+.lake/packages/mathlib/Mathlib\Combinatorics\SimpleGraph\Density.lean:342:  rw [edgeDensity_def, edgeDensity_def, ← add_div, div_eq_one_iff_eq]
+.lake/packages/mathlib/Mathlib\Combinatorics\SimpleGraph\Acyclic.lean:514:  grind [card_connectedComponent_eq_one_iff, h.ncard_edgeSet_add_card_connectedComponent]
+.lake/packages/mathlib/Mathlib\Combinatorics\SimpleGraph\Acyclic.lean:543:    rw [degree_eq_one_iff_existsUnique_adj]
+.lake/packages/mathlib/Mathlib\Combinatorics\SimpleGraph\DegreeSum.lean:136:    rw [mem_filter_univ, Ne, ZMod.natCast_eq_zero_iff_even, ZMod.natCast_eq_one_iff_odd,
+.lake/packages/mathlib/Mathlib\Basic\ENNReal\Inv.lean:528:theorem div_eq_one_iff {a b : ℝ≥0∞} (hb₀ : b ≠ 0) (hb₁ : b ≠ ∞) : a / b = 1 ↔ a = b :=
+[0m$ [0m$root='.lake/packages/mathlib/Mathlib'; rg -n --glob '*.lean' "def legendreSym|theorem legendreSym|lemma legendreSym" $root | Select-Object -First 60
+.lake/packages/mathlib/Mathlib\NumberTheory\LucasLehmer.lean:125:lemma legendreSym_mersenne_two {p : ℕ} [Fact (mersenne p).Prime] (hp : 3 ≤ p) :
+.lake/packages/mathlib/Mathlib\NumberTheory\LucasLehmer.lean:132:lemma legendreSym_mersenne_three {p : ℕ} [Fact (mersenne p).Prime] (hp : 3 ≤ p) (odd : Odd p) :
+.lake/packages/mathlib/Mathlib\NumberTheory\LegendreSymbol\JacobiSymbol.lean:115:theorem legendreSym.to_jacobiSym (p : ℕ) [fp : Fact p.Prime] (a : ℤ) :
+.lake/packages/mathlib/Mathlib\NumberTheory\LegendreSymbol\Basic.lean:109:def legendreSym (a : ℤ) : ℤ :=
+.lake/packages/mathlib/Mathlib\NumberTheory\LegendreSymbol\Basic.lean:274:theorem legendreSym.at_neg_one (hp : p ≠ 2) : legendreSym p (-1) = χ₄ p := by
+.lake/packages/mathlib/Mathlib\NumberTheory\LegendreSymbol\Basic.lean:279:theorem legendreSym.at_neg (hp : p ≠ 2) (a : ℤ) : legendreSym p (-a) = χ₄ p * legendreSym p a := by
+> math-lead · subq-savant-1.4
+[0m$ [0m$root='.lake/packages/mathlib/Mathlib'; rg -n "^(theorem|lemma|def) " "$root/NumberTheory/LegendreSymbol/Basic.lean" | Select-Object -First 80; echo ===; rg -n "quadratic_reciprocity|quadraticReciprocity" $root --glob '*.lean' | Select-Object -First 20
+50:theorem euler_criterion_units (x : (ZMod p)ˣ) : (∃ y : (ZMod p)ˣ, y ^ 2 = x) ↔ x ^ (p / 2) = 1 := by
+62:theorem euler_criterion {a : ZMod p} (ha : a ≠ 0) : IsSquare (a : ZMod p) ↔ a ^ (p / 2) = 1 := by
+75:theorem pow_div_two_eq_neg_one_or_one {a : ZMod p} (ha : a ≠ 0) :
+109:def legendreSym (a : ℤ) : ℤ :=
+116:theorem eq_pow (a : ℤ) : (legendreSym p a : ZMod p) = (a : ZMod p) ^ (p / 2) := by
+135:theorem eq_one_or_neg_one {a : ℤ} (ha : (a : ZMod p) ≠ 0) :
+139:theorem eq_neg_one_iff_not_one {a : ℤ} (ha : (a : ZMod p) ≠ 0) :
+144:theorem eq_zero_iff (a : ℤ) : legendreSym p a = 0 ↔ (a : ZMod p) = 0 :=
+148:theorem at_zero : legendreSym p 0 = 0 := by rw [legendreSym, Int.cast_zero, MulChar.map_zero]
+151:theorem at_one : legendreSym p 1 = 1 := by rw [legendreSym, Int.cast_one, MulChar.map_one]
+159:def hom : ℤ →*₀ ℤ where
+166:theorem sq_one {a : ℤ} (ha : (a : ZMod p) ≠ 0) : legendreSym p a ^ 2 = 1 :=
+170:theorem sq_one' {a : ℤ} (ha : (a : ZMod p) ≠ 0) : legendreSym p (a ^ 2) = 1 := by
+180:theorem eq_one_iff {a : ℤ} (ha0 : (a : ZMod p) ≠ 0) : legendreSym p a = 1 ↔ IsSquare (a : ZMod p) :=
+183:theorem eq_one_iff' {a : ℕ} (ha0 : (a : ZMod p) ≠ 0) :
+190:theorem eq_neg_one_iff {a : ℤ} : legendreSym p a = -1 ↔ ¬IsSquare (a : ZMod p) :=
+193:theorem eq_neg_one_iff' {a : ℕ} : legendreSym p a = -1 ↔ ¬IsSquare (a : ZMod p) := by
+197:theorem card_sqrts (hp : p ≠ 2) (a : ℤ) :
+216:theorem eq_one_of_sq_sub_mul_sq_eq_zero {p : ℕ} [Fact p.Prime] {a : ℤ} (ha : (a : ZMod p) ≠ 0)
+226:theorem eq_one_of_sq_sub_mul_sq_eq_zero' {p : ℕ} [Fact p.Prime] {a : ℤ} (ha : (a : ZMod p) ≠ 0)
+236:theorem eq_zero_mod_of_eq_neg_one {p : ℕ} [Fact p.Prime] {a : ℤ} (h : legendreSym p a = -1)
+250:theorem prime_dvd_of_eq_neg_one {p : ℕ} [Fact p.Prime] {a : ℤ} (h : legendreSym p a = -1) {x y : ℤ}
+274:theorem legendreSym.at_neg_one (hp : p ≠ 2) : legendreSym p (-1) = χ₄ p := by
+279:theorem legendreSym.at_neg (hp : p ≠ 2) (a : ℤ) : legendreSym p (-a) = χ₄ p * legendreSym p a := by
+285:theorem exists_sq_eq_neg_one_iff : IsSquare (-1 : ZMod p) ↔ p % 4 ≠ 3 := by
+288:theorem mod_four_ne_three_of_sq_eq_neg_one {y : ZMod p} (hy : y ^ 2 = -1) : p % 4 ≠ 3 :=
+292:theorem mod_four_ne_three_of_sq_eq_neg_sq' {x y : ZMod p} (hy : y ≠ 0) (hxy : x ^ 2 = -y ^ 2) :
+299:theorem mod_four_ne_three_of_sq_eq_neg_sq {x y : ZMod p} (hx : x ≠ 0) (hxy : x ^ 2 = -y ^ 2) :
+===
+.lake/packages/mathlib/Mathlib\NumberTheory\Wilson.lean:42:assert_not_exists legendreSym.quadratic_reciprocity
+.lake/packages/mathlib/Mathlib\NumberTheory\LucasLehmer.lean:134:  rw [(by rfl : (3 : ℤ) = (3 : ℕ)), legendreSym.quadratic_reciprocity_three_mod_four (by simp)
+.lake/packages/mathlib/Mathlib\NumberTheory\LegendreSymbol\QuadraticReciprocity.lean:16:We prove the law of quadratic reciprocity, see `legendreSym.quadratic_reciprocity` and
+.lake/packages/mathlib/Mathlib\NumberTheory\LegendreSymbol\QuadraticReciprocity.lean:17:`legendreSym.quadratic_reciprocity'`, as well as the
+.lake/packages/mathlib/Mathlib\NumberTheory\LegendreSymbol\QuadraticReciprocity.lean:94:See `jacobiSym.quadratic_reciprocity` and variants for a version of Quadratic Reciprocity
+.lake/packages/mathlib/Mathlib\NumberTheory\LegendreSymbol\QuadraticReciprocity.lean:107:theorem quadratic_reciprocity (hp : p ≠ 2) (hq : q ≠ 2) (hpq : p ≠ q) :
+.lake/packages/mathlib/Mathlib\NumberTheory\LegendreSymbol\QuadraticReciprocity.lean:123:theorem quadratic_reciprocity' (hp : p ≠ 2) (hq : q ≠ 2) :
+.lake/packages/mathlib/Mathlib\NumberTheory\LegendreSymbol\QuadraticReciprocity.lean:127:  · have qr := congr($(quadratic_reciprocity hp hq h) * legendreSym p q)
+.lake/packages/mathlib/Mathlib\NumberTheory\LegendreSymbol\QuadraticReciprocity.lean:133:theorem quadratic_reciprocity_one_mod_four (hp : p % 4 = 1) (hq : q ≠ 2) :
+.lake/packages/mathlib/Mathlib\NumberTheory\LegendreSymbol\QuadraticReciprocity.lean:135:  rw [quadratic_reciprocity'
+.lake/packages/mathlib/Mathlib\NumberTheory\LegendreSymbol\QuadraticReciprocity.lean:141:theorem quadratic_reciprocity_three_mod_four (hp : p % 4 = 3) (hq : q % 4 = 3) :
+.lake/packages/mathlib/Mathlib\NumberTheory\LegendreSymbol\QuadraticReciprocity.lean:144:  rw [quadratic_reciprocity', pow_mul, nop hp, nop hq, neg_one_mul] <;>
+.lake/packages/mathlib/Mathlib\NumberTheory\LegendreSymbol\QuadraticReciprocity.lean:160:      quadratic_reciprocity_one_mod_four hp1 hq1]
+.lake/packages/mathlib/Mathlib\NumberTheory\LegendreSymbol\QuadraticReciprocity.lean:167:    quadratic_reciprocity_three_mod_four hp3 hq3, neg_inj]
+.lake/packages/mathlib/Mathlib\NumberTheory\LegendreSymbol\JacobiSymbol.lean:41:* Quadratic reciprocity (`jacobiSym.quadratic_reciprocity`,
+.lake/packages/mathlib/Mathlib\NumberTheory\LegendreSymbol\JacobiSymbol.lean:42:  `jacobiSym.quadratic_reciprocity_one_mod_four`,
+.lake/packages/mathlib/Mathlib\NumberTheory\LegendreSymbol\JacobiSymbol.lean:43:  `jacobiSym.quadratic_reciprocity_three_mod_four`)
+.lake/packages/mathlib/Mathlib\NumberTheory\LegendreSymbol\JacobiSymbol.lean:404:theorem quadratic_reciprocity' {a b : ℕ} (ha : Odd a) (hb : Odd b) :
+.lake/packages/mathlib/Mathlib\NumberTheory\LegendreSymbol\JacobiSymbol.lean:420:    qrSign.neg_one_pow hpo hqo, @legendreSym.quadratic_reciprocity' p q ⟨pp⟩ ⟨pq⟩ hp hq]
+.lake/packages/mathlib/Mathlib\NumberTheory\LegendreSymbol\JacobiSymbol.lean:423:theorem quadratic_reciprocity {a b : ℕ} (ha : Odd a) (hb : Odd b) :
+[0m$ [0m$root='.lake/packages/mathlib/Mathlib'; rg -n "hensel|Hensel" $root --glob '*.lean' | Select-Object -First 40; echo ===CRT===; rg -n "chineseRemainder" $root --glob '*.lean' | Select-Object -First 40
+.lake/packages/mathlib/Mathlib\Dynamics\Newton.lean:17:as Hensel's lemma and the Jordan-Chevalley decomposition.
+.lake/packages/mathlib/Mathlib\RingTheory\Henselian.lean:13:# Henselian rings
+.lake/packages/mathlib/Mathlib\RingTheory\Henselian.lean:15:In this file we set up the basic theory of Henselian (local) rings.
+.lake/packages/mathlib/Mathlib\RingTheory\Henselian.lean:16:A ring `R` is *Henselian* at an ideal `I` if the following conditions hold:
+.lake/packages/mathlib/Mathlib\RingTheory\Henselian.lean:26:A local ring `R` is *Henselian* if it is Henselian at its maximal ideal.
+.lake/packages/mathlib/Mathlib\RingTheory\Henselian.lean:32:* `HenselianRing`: a typeclass on commutative rings,
+.lake/packages/mathlib/Mathlib\RingTheory\Henselian.lean:33:  asserting that the ring is Henselian at the ideal `I`.
+.lake/packages/mathlib/Mathlib\RingTheory\Henselian.lean:34:* `HenselianLocalRing`: a typeclass on commutative rings, asserting that the ring is local Henselian
+.lake/packages/mathlib/Mathlib\RingTheory\Henselian.lean:35:* `Field.henselian`: fields are Henselian local rings
+.lake/packages/mathlib/Mathlib\RingTheory\Henselian.lean:36:* `Henselian.TFAE`: equivalent ways of expressing the Henselian property for local rings
+.lake/packages/mathlib/Mathlib\RingTheory\Henselian.lean:37:* `IsAdicComplete.henselianRing`:
+.lake/packages/mathlib/Mathlib\RingTheory\Henselian.lean:38:  a ring `R` with ideal `I` that is `I`-adically complete is Henselian at `I`
+.lake/packages/mathlib/Mathlib\RingTheory\Henselian.lean:47:we can give more equivalent characterization of Henselian rings.
+.lake/packages/mathlib/Mathlib\RingTheory\Henselian.lean:50:from the residue field to the Henselian ring.
+.lake/packages/mathlib/Mathlib\RingTheory\Henselian.lean:72:/-- A ring `R` is *Henselian* at an ideal `I` if the following condition holds:
+.lake/packages/mathlib/Mathlib\RingTheory\Henselian.lean:80:class HenselianRing (R : Type*) [CommRing R] (I : Ideal R) : Prop where
+.lake/packages/mathlib/Mathlib\RingTheory\Henselian.lean:82:  is_henselian :
+.lake/packages/mathlib/Mathlib\RingTheory\Henselian.lean:86:/-- A local ring `R` is *Henselian* if the following condition holds:
+.lake/packages/mathlib/Mathlib\RingTheory\Henselian.lean:92:In other words, `R` is local Henselian if it is Henselian at the ideal `I`,
+.lake/packages/mathlib/Mathlib\RingTheory\Henselian.lean:93:in the sense of `HenselianRing`. -/
+.lake/packages/mathlib/Mathlib\RingTheory\Henselian.lean:94:class HenselianLocalRing (R : Type*) [CommRing R] : Prop extends IsLocalRing R where
+.lake/packages/mathlib/Mathlib\RingTheory\Henselian.lean:95:  is_henselian :
+.lake/packages/mathlib/Mathlib\RingTheory\Henselian.lean:100:instance (priority := 100) Field.henselian (K : Type*) [Field K] : HenselianLocalRing K where
+.lake/packages/mathlib/Mathlib\RingTheory\Henselian.lean:101:  is_henselian f _ a₀ h₁ _ := by
+.lake/packages/mathlib/Mathlib\RingTheory\Henselian.lean:105:theorem HenselianLocalRing.TFAE (R : Type u) [CommRing R] [IsLocalRing R] :
+.lake/packages/mathlib/Mathlib\RingTheory\Henselian.lean:107:      [HenselianLocalRing R,
+.lake/packages/mathlib/Mathlib\RingTheory\Henselian.lean:130:    have H := HenselianLocalRing.is_henselian f hf a₀
+.lake/packages/mathlib/Mathlib\RingTheory\Henselian.lean:140:instance (R : Type*) [CommRing R] [hR : HenselianLocalRing R] :
+.lake/packages/mathlib/Mathlib\RingTheory\Henselian.lean:141:    HenselianRing R (maximalIdeal R) where
+.lake/packages/mathlib/Mathlib\RingTheory\Henselian.lean:143:  is_henselian := by
+.lake/packages/mathlib/Mathlib\RingTheory\Henselian.lean:145:    refine HenselianLocalRing.is_henselian f hf a₀ h₁ ?_
+.lake/packages/mathlib/Mathlib\RingTheory\Henselian.lean:152:/-- A ring `R` that is `I`-adically complete is Henselian at `I`. -/
+.lake/packages/mathlib/Mathlib\RingTheory\Henselian.lean:153:instance (priority := 100) IsAdicComplete.henselianRing (R : Type*) [CommRing R] (I : Ideal R)
+.lake/packages/mathlib/Mathlib\RingTheory\Henselian.lean:154:    [IsAdicComplete I R] : HenselianRing R I where
+.lake/packages/mathlib/Mathlib\RingTheory\Henselian.lean:156:  is_henselian := by
+.lake/packages/mathlib/Mathlib\NumberTheory\Padics\PadicVal\Basic.lean:53:* [R. Y. Lewis, *A formal proof of Hensel's lemma over the p-adic integers*][lewis2019]
+.lake/packages/mathlib/Mathlib\NumberTheory\Padics\PadicNumbers.lean:57:* [R. Y. Lewis, *A formal proof of Hensel's lemma over the p-adic integers*][lewis2019]
+.lake/packages/mathlib/Mathlib\NumberTheory\Padics\PadicNorm.lean:33:* [R. Y. Lewis, *A formal proof of Hensel's lemma over the p-adic integers*][lewis2019]
+.lake/packages/mathlib/Mathlib\NumberTheory\Padics\PadicIntegers.lean:44:* [R. Y. Lewis, *A formal proof of Hensel's lemma over the p-adic integers*][lewis2019]
+.lake/packages/mathlib/Mathlib\NumberTheory\Padics\Hensel.lean:16:# Hensel's lemma on `ℤ_p`
+===CRT===
+.lake/packages/mathlib/Mathlib\Data\ZMod\Basic.lean:888:def chineseRemainder {m n : ℕ} (h : m.Coprime n) : ZMod (m * n) ≃+* ZMod m × ZMod n :=
+.lake/packages/mathlib/Mathlib\Data\ZMod\Basic.lean:894:    else Nat.chineseRemainder h x.1.val x.2.val
+.lake/packages/mathlib/Mathlib\Data\ZMod\Basic.lean:919:          ⟨(Nat.chineseRemainder h (cast x : ZMod m).val (cast x : ZMod n).val).2.left.trans ?_,
+.lake/packages/mathlib/Mathlib\Data\ZMod\Basic.lean:920:            (Nat.chineseRemainder h (cast x : ZMod m).val (cast x : ZMod n).val).2.right.trans ?_⟩
+.lake/packages/mathlib/Mathlib\Data\Nat\Totient.lean:140:    rw [Fintype.card_congr (Units.mapEquiv (ZMod.chineseRemainder h).toMulEquiv).toEquiv,
+.lake/packages/mathlib/Mathlib\Data\Nat\ModEq.lean:431:def chineseRemainder' (h : a ≡ b [MOD gcd n m]) : { k // k ≡ a [MOD n] ∧ k ≡ b [MOD m] } :=
+.lake/packages/mathlib/Mathlib\Data\Nat\ModEq.lean:473:def chineseRemainder (co : n.Coprime m) (a b : ℕ) : { k // k ≡ a [MOD n] ∧ k ≡ b [MOD m] } :=
+.lake/packages/mathlib/Mathlib\Data\Nat\ModEq.lean:474:  chineseRemainder' (by convert @modEq_one a b)
+.lake/packages/mathlib/Mathlib\Data\Nat\ModEq.lean:476:theorem chineseRemainder'_lt_lcm (h : a ≡ b [MOD gcd n m]) (hn : n ≠ 0) (hm : m ≠ 0) :
+.lake/packages/mathlib/Mathlib\Data\Nat\ModEq.lean:477:    ↑(chineseRemainder' h) < lcm n m := by
+.lake/packages/mathlib/Mathlib\Data\Nat\ModEq.lean:478:  dsimp only [chineseRemainder']
+.lake/packages/mathlib/Mathlib\Data\Nat\ModEq.lean:483:theorem chineseRemainder_lt_mul (co : n.Coprime m) (a b : ℕ) (hn : n ≠ 0) (hm : m ≠ 0) :
+.lake/packages/mathlib/Mathlib\Data\Nat\ModEq.lean:484:    ↑(chineseRemainder co a b) < n * m :=
+.lake/packages/mathlib/Mathlib\Data\Nat\ModEq.lean:485:  lt_of_lt_of_le (chineseRemainder'_lt_lcm _ hn hm) (le_of_eq co.lcm_eq_mul)
+.lake/packages/mathlib/Mathlib\Data\Nat\ModEq.lean:490:theorem chineseRemainder_modEq_unique (co : n.Coprime m) {a b z}
+.lake/packages/mathlib/Mathlib\Data\Nat\ModEq.lean:491:    (hzan : z ≡ a [MOD n]) (hzbm : z ≡ b [MOD m]) : z ≡ chineseRemainder co a b [MOD n * m] := by
+.lake/packages/mathlib/Mathlib\Data\Nat\ModEq.lean:493:    mod_lcm (hzan.trans ((chineseRemainder co a b).prop.1).symm)
+.lake/packages/mathlib/Mathlib\Data\Nat\ModEq.lean:494:      (hzbm.trans ((chineseRemainder co a b).prop.2).symm)
+.lake/packages/mathlib/Mathlib\Data\Nat\ChineseRemainder.lean:21:- `chineseRemainderOfList`: Definition of the Chinese remainder of a list
+.lake/packages/mathlib/Mathlib\Data\Nat\ChineseRemainder.lean:65:def chineseRemainderOfList : (l : List ι) → l.Pairwise (Coprime on s) →
+.lake/packages/mathlib/Mathlib\Data\Nat\ChineseRemainder.lean:74:    have ih := chineseRemainderOfList l co.of_cons
+.lake/packages/mathlib/Mathlib\Data\Nat\ChineseRemainder.lean:75:    have k := chineseRemainder this (a i) ih
+.lake/packages/mathlib/Mathlib\Data\Nat\ChineseRemainder.lean:81:@[simp] theorem chineseRemainderOfList_nil :
+.lake/packages/mathlib/Mathlib\Data\Nat\ChineseRemainder.lean:82:    (chineseRemainderOfList a s [] List.Pairwise.nil : ℕ) = 0 := rfl
+.lake/packages/mathlib/Mathlib\Data\Nat\ChineseRemainder.lean:84:theorem chineseRemainderOfList_lt_prod (l : List ι)
+.lake/packages/mathlib/Mathlib\Data\Nat\ChineseRemainder.lean:86:    chineseRemainderOfList a s l co < (l.map s).prod := by
+.lake/packages/mathlib/Mathlib\Data\Nat\ChineseRemainder.lean:90:    simp only [chineseRemainderOfList, List.map_cons, List.prod_cons]
+.lake/packages/mathlib/Mathlib\Data\Nat\ChineseRemainder.lean:96:    refine chineseRemainder_lt_mul this (a i) (chineseRemainderOfList a s l co.of_cons)
+.lake/packages/mathlib/Mathlib\Data\Nat\ChineseRemainder.lean:102:theorem chineseRemainderOfList_modEq_unique (l : List ι)
+.lake/packages/mathlib/Mathlib\Data\Nat\ChineseRemainder.lean:104:    z ≡ chineseRemainderOfList a s l co [MOD (l.map s).prod] := by
+.lake/packages/mathlib/Mathlib\Data\Nat\ChineseRemainder.lean:108:    simp only [List.map_cons, List.prod_cons, chineseRemainderOfList]
+.lake/packages/mathlib/Mathlib\Data\Nat\ChineseRemainder.lean:114:    exact chineseRemainder_modEq_unique this
+.lake/packages/mathlib/Mathlib\Data\Nat\ChineseRemainder.lean:117:theorem chineseRemainderOfList_perm {l l' : List ι} (hl : l.Perm l')
+.lake/packages/mathlib/Mathlib\Data\Nat\ChineseRemainder.lean:119:    (chineseRemainderOfList a s l co : ℕ) =
+.lake/packages/mathlib/Mathlib\Data\Nat\ChineseRemainder.lean:120:    chineseRemainderOfList a s l' (co.perm hl coprime_comm.mpr) := by
+.lake/packages/mathlib/Mathlib\Data\Nat\ChineseRemainder.lean:121:  let z := chineseRemainderOfList a s l' (co.perm hl coprime_comm.mpr)
+.lake/packages/mathlib/Mathlib\Data\Nat\ChineseRemainder.lean:123:  exact (chineseRemainderOfList_modEq_unique a s l co (z := z)
+.lake/packages/mathlib/Mathlib\Data\Nat\ChineseRemainder.lean:125:      (chineseRemainderOfList_lt_prod _ _ _ _ hs)
+.lake/packages/mathlib/Mathlib\Data\Nat\ChineseRemainder.lean:127:          exact chineseRemainderOfList_lt_prod _ _ _ _
+.lake/packages/mathlib/Mathlib\Data\Nat\ChineseRemainder.lean:132:def chineseRemainderOfMultiset {m : Multiset ι} :
+> math-lead · subq-savant-1.4
+[0m$ [0m$root='.lake/packages/mathlib/Mathlib'; rg -n "infinite_setOf_prime|Dirichlet|dirichlet" $root --glob '*.lean' | Select-Object -First 30; echo ===COVERING===; rg -n "covering system|CoveringSystem|covering_system" $root --glob '*.lean' | Select-Object -First 20; echo ===DENSITY===; rg -n "card_filter_modEq|density|Finset.*modEq" "$root/Data/ZMod" --glob '*.lean' | Select-Object -First 30
+.lake/packages/mathlib/Mathlib\AlgebraicGeometry\EllipticCurve\LFunction.lean:68:/-- The L-function of a Weierstrass curve `W` over a number field `K` as a formal Dirichlet series.
+.lake/packages/mathlib/Mathlib\AlgebraicGeometry\EllipticCurve\LFunction.lean:76:Then the L-function of `W` is the formal Dirichlet series defined as the product of `1 / fₚ(‖p‖⁻ˢ)`
+.lake/packages/mathlib/Mathlib\NumberTheory\ZetaValues.lean:460:/-- Explicit formula for `L(χ, 3)`, where `χ` is the unique nontrivial Dirichlet character modulo 4.
+.lake/packages/mathlib/Mathlib\NumberTheory\WellApproximable.lean:49:* `NormedAddCommGroup.exists_norm_nsmul_le`: a general version of Dirichlet's approximation theorem
+.lake/packages/mathlib/Mathlib\NumberTheory\WellApproximable.lean:50:* `AddCircle.exists_norm_nsmul_le`: Dirichlet's approximation theorem
+.lake/packages/mathlib/Mathlib\NumberTheory\WellApproximable.lean:319:/-- A general version of **Dirichlet's approximation theorem**.
+.lake/packages/mathlib/Mathlib\NumberTheory\WellApproximable.lean:354:/-- **Dirichlet's approximation theorem**
+.lake/packages/mathlib/Mathlib\NumberTheory\ArithmeticFunction\Zeta.lean:13:We define `ζ` to be the arithmetic function with `ζ n = 1` for `0 < n` (whose Dirichlet series
+.lake/packages/mathlib/Mathlib\NumberTheory\ArithmeticFunction\Zeta.lean:22:  the multiplication instance defined by Dirichlet convolution.
+.lake/packages/mathlib/Mathlib\NumberTheory\ArithmeticFunction\Zeta.lean:26:arithmetic functions, dirichlet convolution, divisors
+.lake/packages/mathlib/Mathlib\NumberTheory\ArithmeticFunction\Zeta.lean:37:/-- `ζ 0 = 0`, otherwise `ζ x = 1`. The Dirichlet Series is the Riemann `ζ`. -/
+.lake/packages/mathlib/Mathlib\Combinatorics\Enumerative\IncidenceAlgebra.lean:61:- Connect to the more advanced theory of arithmetic functions, and Dirichlet convolution.
+.lake/packages/mathlib/Mathlib\NumberTheory\ArithmeticFunction\Moebius.lean:36:arithmetic functions, dirichlet convolution, divisors
+.lake/packages/mathlib/Mathlib\NumberTheory\ArithmeticFunction\Misc.lean:15:`0`, considered as a ring under Dirichlet convolution). Note that the Von Mangoldt and Möbius
+.lake/packages/mathlib/Mathlib\NumberTheory\ArithmeticFunction\Misc.lean:35:arithmetic functions, dirichlet convolution, divisors
+.lake/packages/mathlib/Mathlib\NumberTheory\ArithmeticFunction\Misc.lean:436:--TODO: Dirichlet hyperbola method to get sums of length `sqrt N`
+.lake/packages/mathlib/Mathlib\NumberTheory\ArithmeticFunction\LFunction.lean:15:This file constructs L-functions as formal Dirichlet series.
+.lake/packages/mathlib/Mathlib\NumberTheory\ArithmeticFunction\LFunction.lean:20:* `ArithmeticFunction.eulerProduct f`: the Euler product of a family `f i` of Dirichlet series.
+.lake/packages/mathlib/Mathlib\NumberTheory\ArithmeticFunction\LFunction.lean:26:* `ofPowerSeries` gives the local Euler factor as a formal Dirichlet series on powers of `q`.
+.lake/packages/mathlib/Mathlib\NumberTheory\ArithmeticFunction\LFunction.lean:43:[multivariate power series] ----> [Dirichlet series] ----> [L-function in s] (the Euler product)
+.lake/packages/mathlib/Mathlib\NumberTheory\ArithmeticFunction\LFunction.lean:60:/-- The arithmetic function corresponding to the Dirichlet series `f(q⁻ˢ)`.
+.lake/packages/mathlib/Mathlib\NumberTheory\ArithmeticFunction\Defs.lean:18:# Arithmetic Functions and Dirichlet Convolution
+.lake/packages/mathlib/Mathlib\NumberTheory\ArithmeticFunction\Defs.lean:22:functions are endowed with a multiplication, given by Dirichlet convolution, and pointwise addition,
+.lake/packages/mathlib/Mathlib\NumberTheory\ArithmeticFunction\Defs.lean:23:to form the Dirichlet ring.
+.lake/packages/mathlib/Mathlib\NumberTheory\ArithmeticFunction\Defs.lean:29:* Multiplication and power instances on `ArithmeticFunction R`, are defined using Dirichlet
+.lake/packages/mathlib/Mathlib\NumberTheory\ArithmeticFunction\Defs.lean:37:arithmetic functions, dirichlet convolution, divisors
+.lake/packages/mathlib/Mathlib\NumberTheory\ArithmeticFunction\Defs.lean:50:  Dirichlet convolution. -/
+.lake/packages/mathlib/Mathlib\NumberTheory\ArithmeticFunction\Defs.lean:236:/-- The Dirichlet convolution of two arithmetic functions `f` and `g` is another arithmetic function
+.lake/packages/mathlib/Mathlib\NumberTheory\ArithmeticFunction\Defs.lean:248:/-- The Dirichlet convolution of two arithmetic functions `f` and `g` is another arithmetic function
+.lake/packages/mathlib/Mathlib\NumberTheory\ArithmeticFunction\Defs.lean:360:section DirichletInverse
+===COVERING===
+===DENSITY===
+[0m$ [0m$root='.lake/packages/mathlib/Mathlib'; rg -n "exists_prime_lt_and_le_two_mul|bertrand|Bertrand" $root --glob '*.lean' | Select-Object -First 30; echo ===; rg -n "def primeCounting|theorem primeCounting|primeCounting" $root --glob '*.lean' | Select-Object -First 25
+.lake/packages/mathlib/Mathlib\Data\Nat\Choose\Factorization.lean:28:These results appear in the [Erdős proof of Bertrand's postulate][aigner1999proofs].
+.lake/packages/mathlib/Mathlib\Data\Nat\Choose\Central.lean:93:[Tochiori's refinement of Erdős's proof of Bertrand's postulate][tochiori_bertrand].
+.lake/packages/mathlib/Mathlib\Data\Nat\Choose\Central.lean:110:because it appears in Erdős's proof of Bertrand's postulate.
+.lake/packages/mathlib/Mathlib\NumberTheory\Bertrand.lean:16:# Bertrand's Postulate
+.lake/packages/mathlib/Mathlib\NumberTheory\Bertrand.lean:18:This file contains a proof of Bertrand's postulate: That between any positive number and its
+.lake/packages/mathlib/Mathlib\NumberTheory\Bertrand.lean:29:[Shigenori Tochiori][tochiori_bertrand]. In particular we use the cleaner bound on the central
+.lake/packages/mathlib/Mathlib\NumberTheory\Bertrand.lean:35:* [S. Tochiori, _Considering the Proof of “There is a Prime between n and 2n”_][tochiori_bertrand]
+.lake/packages/mathlib/Mathlib\NumberTheory\Bertrand.lean:36:* [M. Carneiro, _Arithmetic in Metamath, Case Study: Bertrand's Postulate_][carneiro2015arithmetic]
+.lake/packages/mathlib/Mathlib\NumberTheory\Bertrand.lean:40:Bertrand, prime, binomial coefficients
+.lake/packages/mathlib/Mathlib\NumberTheory\Bertrand.lean:52:namespace Bertrand
+.lake/packages/mathlib/Mathlib\NumberTheory\Bertrand.lean:54:/-- A refined version of the `Bertrand.main_inequality` below.
+.lake/packages/mathlib/Mathlib\NumberTheory\Bertrand.lean:120:end Bertrand
+.lake/packages/mathlib/Mathlib\NumberTheory\Bertrand.lean:128:/-- The inequality which contradicts Bertrand's postulate, for large enough `n`.
+.lake/packages/mathlib/Mathlib\NumberTheory\Bertrand.lean:130:theorem bertrand_main_inequality {n : ℕ} (n_large : 512 ≤ n) :
+.lake/packages/mathlib/Mathlib\NumberTheory\Bertrand.lean:134:  refine _root_.trans ?_ (Bertrand.real_main_inequality (mod_cast n_large))
+.lake/packages/mathlib/Mathlib\NumberTheory\Bertrand.lean:142:/-- A lemma that tells us that, in the case where Bertrand's postulate does not hold, the prime
+.lake/packages/mathlib/Mathlib\NumberTheory\Bertrand.lean:158:/-- An upper bound on the central binomial coefficient used in the proof of Bertrand's postulate.
+.lake/packages/mathlib/Mathlib\NumberTheory\Bertrand.lean:163:4. Between `n` and `2 * n`, which would not exist in the case where Bertrand's postulate is false.
+.lake/packages/mathlib/Mathlib\NumberTheory\Bertrand.lean:166:theorem centralBinom_le_of_no_bertrand_prime (n : ℕ) (n_large : 2 < n)
+.lake/packages/mathlib/Mathlib\NumberTheory\Bertrand.lean:197:/-- Proves that **Bertrand's postulate** holds for all sufficiently large `n`.
+.lake/packages/mathlib/Mathlib\NumberTheory\Bertrand.lean:199:theorem exists_prime_lt_and_le_two_mul_eventually (n : ℕ) (n_large : 512 ≤ n) :
+.lake/packages/mathlib/Mathlib\NumberTheory\Bertrand.lean:209:    centralBinom_le_of_no_bertrand_prime n (lt_of_lt_of_le (by norm_num1) n_large) no_prime
+.lake/packages/mathlib/Mathlib\NumberTheory\Bertrand.lean:210:  grw [this, ← mul_assoc, bertrand_main_inequality n_large]
+.lake/packages/mathlib/Mathlib\NumberTheory\Bertrand.lean:212:/-- Proves that Bertrand's postulate holds over all positive naturals less than n by identifying a
+.lake/packages/mathlib/Mathlib\NumberTheory\Bertrand.lean:216:theorem exists_prime_lt_and_le_two_mul_succ {n} (q) {p : ℕ} (prime_p : Nat.Prime p)
+.lake/packages/mathlib/Mathlib\NumberTheory\Bertrand.lean:222:**Bertrand's Postulate**: For any positive natural number, there is a prime which is greater than
+.lake/packages/mathlib/Mathlib\NumberTheory\Bertrand.lean:225:theorem exists_prime_lt_and_le_two_mul (n : ℕ) (hn0 : n ≠ 0) :
+.lake/packages/mathlib/Mathlib\NumberTheory\Bertrand.lean:231:  · exact exists_prime_lt_and_le_two_mul_eventually n h
+.lake/packages/mathlib/Mathlib\NumberTheory\Bertrand.lean:240:        `(tactic| refine exists_prime_lt_and_le_two_mul_succ $i (by norm_num1) (by norm_num1) ?_)
+.lake/packages/mathlib/Mathlib\NumberTheory\Bertrand.lean:243:alias bertrand := Nat.exists_prime_lt_and_le_two_mul
+===
+.lake/packages/mathlib/Mathlib\NumberTheory\Chebyshev.lean:43:- `Chebyshev.primeCounting_eq_theta_div_log_add_integral` relates the prime counting function to `θ`
+.lake/packages/mathlib/Mathlib\NumberTheory\Chebyshev.lean:44:- `Chebyshev.eventually_primeCounting_le` gives an asymptotic upper bound on the
+.lake/packages/mathlib/Mathlib\NumberTheory\Chebyshev.lean:293:theorem psi_le_primeCounting_mul_log (n : ℕ) : ψ n ≤ (π n) * log n := by
+.lake/packages/mathlib/Mathlib\NumberTheory\Chebyshev.lean:294:  rw [psi_eq_sum_mul_log_prime, ← primesLE_card_eq_primeCounting, ← nsmul_eq_mul, ← sum_const]
+.lake/packages/mathlib/Mathlib\NumberTheory\Chebyshev.lean:301:theorem psi_le_primeCounting_mul_log' (x : ℝ) : ψ x ≤ (π ⌊x⌋₊) * log x := by
+.lake/packages/mathlib/Mathlib\NumberTheory\Chebyshev.lean:302:  grw [psi_eq_psi_coe_floor, psi_le_primeCounting_mul_log]
+.lake/packages/mathlib/Mathlib\NumberTheory\Chebyshev.lean:684:/-- Integrability for the integral in `Chebyshev.primeCounting_eq_theta_div_log_add_integral`. -/
+.lake/packages/mathlib/Mathlib\NumberTheory\Chebyshev.lean:695:theorem primeCounting_eq_theta_div_log_add_integral {x : ℝ} (hx : 2 ≤ x) :
+.lake/packages/mathlib/Mathlib\NumberTheory\Chebyshev.lean:698:  simp only [primeCounting, primeCounting', count_eq_card_filter_range]
+.lake/packages/mathlib/Mathlib\NumberTheory\Chebyshev.lean:732:theorem theta_eq_primeCounting_mul_log_sub_integral {x : ℝ} (hx : 2 ≤ x) :
+.lake/packages/mathlib/Mathlib\NumberTheory\Chebyshev.lean:748:  simp only [primeCounting, primeCounting', count_eq_card_filter_range]
+.lake/packages/mathlib/Mathlib\NumberTheory\Chebyshev.lean:817:/-- Bound on the integral in `Chebyshev.primeCounting_eq_theta_div_log_add_integral`. -/
+.lake/packages/mathlib/Mathlib\NumberTheory\Chebyshev.lean:851:theorem primeCounting_sub_theta_div_log_isBigO :
+.lake/packages/mathlib/Mathlib\NumberTheory\Chebyshev.lean:855:  rw [primeCounting_eq_theta_div_log_add_integral hx]
+.lake/packages/mathlib/Mathlib\NumberTheory\Chebyshev.lean:859:theorem eventually_primeCounting_le {ε : ℝ} (εpos : 0 < ε) :
+.lake/packages/mathlib/Mathlib\NumberTheory\Chebyshev.lean:863:  rw [primeCounting_eq_theta_div_log_add_integral hx, add_mul, add_div]
+.lake/packages/mathlib/Mathlib\NumberTheory\Chebyshev.lean:873:  grw [div_le_iff₀ (log_pos (mod_cast h)), ← psi_le_primeCounting_mul_log, psi_ge]
+.lake/packages/mathlib/Mathlib\NumberTheory\Chebyshev.lean:877:  grw [div_le_iff₀ (log_pos hx), ← psi_le_primeCounting_mul_log', psi_ge']
+.lake/packages/mathlib/Mathlib\NumberTheory\Chebyshev.lean:883:  · grw [psi_ge_of_seven_le hn', ← psi_le_primeCounting_mul_log]
+.lake/packages/mathlib/Mathlib\NumberTheory\Chebyshev.lean:890:  (theta_le_psi n).trans (psi_le_primeCounting_mul_log n)
+.lake/packages/mathlib/Mathlib\NumberTheory\Chebyshev.lean:893:  grw [← psi_le_primeCounting_mul_log', theta_le_psi]
+.lake/packages/mathlib/Mathlib\NumberTheory\Chebyshev.lean:924:theorem isLittleO_primeCounting_mul_log_sub_theta :
+.lake/packages/mathlib/Mathlib\NumberTheory\Chebyshev.lean:928:    grind [primeCounting_eq_theta_div_log_add_integral, Real.log_pos]
+.lake/packages/mathlib/Mathlib\NumberTheory\Chebyshev.lean:937:  refine (IsBigO.of_bound' ?_).trans_isLittleO isLittleO_primeCounting_mul_log_sub_theta
+.lake/packages/mathlib/Mathlib\NumberTheory\Chebyshev.lean:948:        primesLE_card_eq_primeCounting, theta_eq_sum_primesLE]
+> math-lead · subq-savant-1.4
+[0m$ [0m$root='.lake/packages/mathlib/Mathlib'; rg -n "sq_eq_one_iff|eq_one_iff.*sq|IsSquare.*ZMod|exists_sq_eq" "$root/Data/ZMod" $root/FieldTheory $root/NumberTheory --glob '*.lean' | Select-Object -First 50
+.lake/packages/mathlib/Mathlib/NumberTheory\Zsqrtd\QuadraticReciprocity.lean:41:      let ⟨k, hk⟩ := (ZMod.exists_sq_eq_neg_one_iff (p := p)).2 hp3
+.lake/packages/mathlib/Mathlib/NumberTheory\Pell.lean:88:  rw [← norm_eq_one_iff_mem_unitary, norm_def, sq, sq, ← mul_assoc]
+.lake/packages/mathlib/Mathlib/NumberTheory\Pell.lean:231:  rw [H, sq (0 : ℤ), mul_zero, mul_zero, sub_zero, sq_eq_one_iff] at prop
+.lake/packages/mathlib/Mathlib/NumberTheory\MulChar\Basic.lean:573:    · refine .inr <| sq_eq_one_iff.mp ?_
+.lake/packages/mathlib/Mathlib/NumberTheory\SumTwoSquares.lean:77:theorem ZMod.isSquare_neg_one_of_dvd {m n : ℕ} (hd : m ∣ n) (hs : IsSquare (-1 : ZMod n)) :
+.lake/packages/mathlib/Mathlib/NumberTheory\SumTwoSquares.lean:78:    IsSquare (-1 : ZMod m) := by
+.lake/packages/mathlib/Mathlib/NumberTheory\SumTwoSquares.lean:85:theorem ZMod.isSquare_neg_one_mul {m n : ℕ} (hc : m.Coprime n) (hm : IsSquare (-1 : ZMod m))
+.lake/packages/mathlib/Mathlib/NumberTheory\SumTwoSquares.lean:86:    (hn : IsSquare (-1 : ZMod n)) : IsSquare (-1 : ZMod (m * n)) := by
+.lake/packages/mathlib/Mathlib/NumberTheory\SumTwoSquares.lean:87:  have : IsSquare (-1 : ZMod m × ZMod n) := by
+.lake/packages/mathlib/Mathlib/NumberTheory\SumTwoSquares.lean:97:    (hp : p ∈ n.primeFactors) (hs : IsSquare (-1 : ZMod n)) : p % 4 ≠ 3 := by
+.lake/packages/mathlib/Mathlib/NumberTheory\SumTwoSquares.lean:106:    (hn : Squarefree n) : IsSquare (-1 : ZMod n) ↔ ∀ q ∈ n.primeFactors, q % 4 ≠ 3 := by
+.lake/packages/mathlib/Mathlib/NumberTheory\SumTwoSquares.lean:117:    have hp₁ := ZMod.exists_sq_eq_neg_one_iff.mpr <| H _ <|
+.lake/packages/mathlib/Mathlib/NumberTheory\SumTwoSquares.lean:126:    IsSquare (-1 : ZMod n) ↔ ∀ {q : ℕ}, q ∣ n → q % 4 ≠ 3 := by
+.lake/packages/mathlib/Mathlib/NumberTheory\SumTwoSquares.lean:147:theorem Nat.eq_sq_add_sq_of_isSquare_mod_neg_one {n : ℕ} (h : IsSquare (-1 : ZMod n)) :
+.lake/packages/mathlib/Mathlib/NumberTheory\SumTwoSquares.lean:154:    have hp : IsSquare (-1 : ZMod p) := ZMod.isSquare_neg_one_of_dvd ⟨n, rfl⟩ h
+.lake/packages/mathlib/Mathlib/NumberTheory\SumTwoSquares.lean:155:    obtain ⟨u, v, huv⟩ := Nat.Prime.sq_add_sq (ZMod.exists_sq_eq_neg_one_iff.mp hp)
+.lake/packages/mathlib/Mathlib/NumberTheory\SumTwoSquares.lean:162:    (hc : IsCoprime x y) : IsSquare (-1 : ZMod n.natAbs) := by
+.lake/packages/mathlib/Mathlib/NumberTheory\SumTwoSquares.lean:177:    (hc : x.Coprime y) : IsSquare (-1 : ZMod n) := by
+.lake/packages/mathlib/Mathlib/NumberTheory\SumTwoSquares.lean:185:    (∃ x y : ℕ, n = x ^ 2 + y ^ 2) ↔ ∃ a b : ℕ, n = a ^ 2 * b ∧ IsSquare (-1 : ZMod b) := by
+.lake/packages/mathlib/Mathlib/NumberTheory\Fermat.lean:186:  obtain ⟨a, ha⟩ := (exists_sq_eq_two_iff hp2).mpr (Or.inl hp8)
+.lake/packages/mathlib/Mathlib/NumberTheory\LegendreSymbol\QuadraticReciprocity.lean:19:`ZMod.exists_sq_eq_prime_iff_of_mod_four_eq_one` and
+.lake/packages/mathlib/Mathlib/NumberTheory\LegendreSymbol\QuadraticReciprocity.lean:20:`ZMod.exists_sq_eq_prime_iff_of_mod_four_eq_three`.
+.lake/packages/mathlib/Mathlib/NumberTheory\LegendreSymbol\QuadraticReciprocity.lean:24:`legendreSym.at_two` and `ZMod.exists_sq_eq_two_iff` for `2` and
+.lake/packages/mathlib/Mathlib/NumberTheory\LegendreSymbol\QuadraticReciprocity.lean:25:`legendreSym.at_neg_two` and `ZMod.exists_sq_eq_neg_two_iff` for `-2`.
+.lake/packages/mathlib/Mathlib/NumberTheory\LegendreSymbol\QuadraticReciprocity.lean:74:theorem exists_sq_eq_two_iff (hp : p ≠ 2) : IsSquare (2 : ZMod p) ↔ p % 8 = 1 ∨ p % 8 = 7 := by
+.lake/packages/mathlib/Mathlib/NumberTheory\LegendreSymbol\QuadraticReciprocity.lean:80:theorem exists_sq_eq_neg_two_iff (hp : p ≠ 2) : IsSquare (-2 : ZMod p) ↔ p % 8 = 1 ∨ p % 8 = 3 := by
+.lake/packages/mathlib/Mathlib/NumberTheory\LegendreSymbol\QuadraticReciprocity.lean:155:theorem exists_sq_eq_prime_iff_of_mod_four_eq_one (hp1 : p % 4 = 1) (hq1 : q ≠ 2) :
+.lake/packages/mathlib/Mathlib/NumberTheory\LegendreSymbol\QuadraticReciprocity.lean:156:    IsSquare (q : ZMod p) ↔ IsSquare (p : ZMod q) := by
+.lake/packages/mathlib/Mathlib/NumberTheory\LegendreSymbol\QuadraticReciprocity.lean:164:theorem exists_sq_eq_prime_iff_of_mod_four_eq_three (hp3 : p % 4 = 3) (hq3 : q % 4 = 3)
+.lake/packages/mathlib/Mathlib/NumberTheory\LegendreSymbol\QuadraticReciprocity.lean:165:    (hpq : p ≠ q) : IsSquare (q : ZMod p) ↔ ¬IsSquare (p : ZMod q) := by
+.lake/packages/mathlib/Mathlib/NumberTheory\LegendreSymbol\QuadraticChar\GaussSum.lean:104:    IsSquare (p : F) ↔ quadraticChar (ZMod p) (χ₄ (Fintype.card F) * Fintype.card F) ≠ -1 := by
+.lake/packages/mathlib/Mathlib/NumberTheory\DirichletCharacter\Basic.lean:543:  suffices ψ (-1) ^ 2 = 1 by convert! sq_eq_one_iff.mp this
+.lake/packages/mathlib/Mathlib/NumberTheory\LegendreSymbol\QuadraticChar\Basic.lean:151:  sq_eq_one_iff.1 <| quadraticChar_sq_one ha
+.lake/packages/mathlib/Mathlib/NumberTheory\LegendreSymbol\JacobiSymbol.lean:273:    ¬IsSquare (a : ZMod b) := fun ⟨r, ha⟩ => by
+.lake/packages/mathlib/Mathlib/NumberTheory\LegendreSymbol\JacobiSymbol.lean:281:    J(a | p) = -1 ↔ ¬IsSquare (a : ZMod p) := by
+.lake/packages/mathlib/Mathlib/NumberTheory\LegendreSymbol\JacobiSymbol.lean:287:    IsSquare (a : ZMod p) :=
+.lake/packages/mathlib/Mathlib/NumberTheory\GaussSum.lean:378:    refine (sq_eq_one_iff.1 ?_).resolve_left ?_
+.lake/packages/mathlib/Mathlib/NumberTheory\LegendreSymbol\Basic.lean:26:`legendreSym.at_neg_one` and `ZMod.exists_sq_eq_neg_one_iff` for `-1`.
+.lake/packages/mathlib/Mathlib/NumberTheory\LegendreSymbol\Basic.lean:30:`legendreSym.at_two` and `ZMod.exists_sq_eq_two_iff` for `2`,
+.lake/packages/mathlib/Mathlib/NumberTheory\LegendreSymbol\Basic.lean:31:`legendreSym.at_neg_two` and `ZMod.exists_sq_eq_neg_two_iff` for `-2`.
+.lake/packages/mathlib/Mathlib/NumberTheory\LegendreSymbol\Basic.lean:62:theorem euler_criterion {a : ZMod p} (ha : a ≠ 0) : IsSquare (a : ZMod p) ↔ a ^ (p / 2) = 1 := by
+.lake/packages/mathlib/Mathlib/NumberTheory\LegendreSymbol\Basic.lean:180:theorem eq_one_iff {a : ℤ} (ha0 : (a : ZMod p) ≠ 0) : legendreSym p a = 1 ↔ IsSquare (a : ZMod p) :=
+.lake/packages/mathlib/Mathlib/NumberTheory\LegendreSymbol\Basic.lean:184:    legendreSym p a = 1 ↔ IsSquare (a : ZMod p) := by
+.lake/packages/mathlib/Mathlib/NumberTheory\LegendreSymbol\Basic.lean:190:theorem eq_neg_one_iff {a : ℤ} : legendreSym p a = -1 ↔ ¬IsSquare (a : ZMod p) :=
+.lake/packages/mathlib/Mathlib/NumberTheory\LegendreSymbol\Basic.lean:193:theorem eq_neg_one_iff' {a : ℕ} : legendreSym p a = -1 ↔ ¬IsSquare (a : ZMod p) := by
+.lake/packages/mathlib/Mathlib/NumberTheory\LegendreSymbol\Basic.lean:285:theorem exists_sq_eq_neg_one_iff : IsSquare (-1 : ZMod p) ↔ p % 4 ≠ 3 := by
+.lake/packages/mathlib/Mathlib/NumberTheory\LegendreSymbol\Basic.lean:289:  exists_sq_eq_neg_one_iff.1 ⟨y, hy ▸ pow_two y⟩
+[0m$ [0m$root='.lake/packages/mathlib/Mathlib'; rg -n "infinitely many primes|infinite.*prime|primes.*arithmetic progression|modEq.*Prime|Prime.*modEq" $root --glob '*.lean' | Select-Object -First 40
+.lake/packages/mathlib/Mathlib\FieldTheory\AxGrothendieck.lean:183:  · rw [ACF_zero_realize_iff_infinite_ACF_prime_realize]
+.lake/packages/mathlib/Mathlib\GroupTheory\Sylow.lean:375:theorem card_sylow_modEq_one [Fact p.Prime] [Finite (Sylow p G)] :
+.lake/packages/mathlib/Mathlib\GroupTheory\Sylow.lean:607:theorem card_quotient_normalizer_modEq_card_quotient [Finite G] {p : ℕ} {n : ℕ} [hp : Fact p.Prime]
+.lake/packages/mathlib/Mathlib\GroupTheory\Sylow.lean:616:theorem card_normalizer_modEq_card [Finite G] {p : ℕ} {n : ℕ} [hp : Fact p.Prime] {H : Subgroup G}
+.lake/packages/mathlib/Mathlib\NumberTheory\FermatPsp.lean:41:- `Nat.exists_infinite_pseudoprimes`: there are infinitely many pseudoprimes to any base `b ≥ 1`
+.lake/packages/mathlib/Mathlib\NumberTheory\FermatPsp.lean:104:theorem probablePrime_iff_modEq (n : ℕ) {b : ℕ} (h : 1 ≤ b) :
+.lake/packages/mathlib/Mathlib\NumberTheory\FermatPsp.lean:182:The primary purpose of this definition is to help prove `exists_infinite_pseudoprimes`. For a proof
+.lake/packages/mathlib/Mathlib\NumberTheory\FermatPsp.lean:194:The primary purpose of this lemma is to help prove `exists_infinite_pseudoprimes`.
+.lake/packages/mathlib/Mathlib\NumberTheory\FermatPsp.lean:292:to create it. The primary purpose of this lemma is to help prove `exists_infinite_pseudoprimes`.
+.lake/packages/mathlib/Mathlib\NumberTheory\FermatPsp.lean:305:/-- For all positive bases, there exist infinitely many **Fermat pseudoprimes** to that base.
+.lake/packages/mathlib/Mathlib\NumberTheory\FermatPsp.lean:307:that `m ≤ n`. This form is similar to `Nat.exists_infinite_primes`.
+.lake/packages/mathlib/Mathlib\NumberTheory\FermatPsp.lean:309:theorem exists_infinite_pseudoprimes {b : ℕ} (h : 1 ≤ b) (m : ℕ) :
+.lake/packages/mathlib/Mathlib\NumberTheory\FermatPsp.lean:312:  -- If `2 ≤ b`, then because there exist infinite prime numbers, there is a prime number p with
+.lake/packages/mathlib/Mathlib\NumberTheory\FermatPsp.lean:318:  · have h := Nat.exists_infinite_primes (b * (b ^ 2 - 1) + 1 + m)
+.lake/packages/mathlib/Mathlib\NumberTheory\FermatPsp.lean:346:  obtain ⟨p, hp⟩ := exists_infinite_pseudoprimes h n
+.lake/packages/mathlib/Mathlib\NumberTheory\FermatPsp.lean:349:/-- Infinite set variant of `Nat.exists_infinite_pseudoprimes`
+.lake/packages/mathlib/Mathlib\NumberTheory\FermatPsp.lean:351:theorem infinite_setOfPred_pseudoprimes {b : ℕ} (h : 1 ≤ b) :
+.lake/packages/mathlib/Mathlib\NumberTheory\FermatPsp.lean:356:alias infinite_setOf_pseudoprimes := infinite_setOfPred_pseudoprimes
+.lake/packages/mathlib/Mathlib\NumberTheory\FactorisationProperties.lean:179:  obtain ⟨b, h1, h2⟩ := exists_infinite_primes a.succ
+.lake/packages/mathlib/Mathlib\NumberTheory\FactorisationProperties.lean:195:  obtain ⟨p, ⟨_, h2⟩⟩ := exists_infinite_primes (max (n + 1) 3)
+.lake/packages/mathlib/Mathlib\NumberTheory\EulerProduct\Basic.lean:386:/-! ### Reindexing infinite sums and products over prime powers -/
+.lake/packages/mathlib/Mathlib\GroupTheory\SpecificGroups\Cyclic.lean:872:  · rw [Nat.card_eq_zero_of_infinite, Nat.coprime_zero_left] at h
+.lake/packages/mathlib/Mathlib\GroupTheory\SpecificGroups\Cyclic.lean:876:  · rw [Nat.card_eq_zero_of_infinite (α := f.range), Nat.coprime_zero_right] at h
+.lake/packages/mathlib/Mathlib\NumberTheory\WellApproximable.lean:226:    obtain ⟨p, hp, hp'⟩ := n.exists_infinite_primes
+.lake/packages/mathlib/Mathlib\NumberTheory\SmoothNumbers.lean:77:  obtain ⟨p, hp₁, hp₂⟩ := exists_infinite_primes (1 + Finset.sup s id)
+.lake/packages/mathlib/Mathlib\GroupTheory\Perm\Cycle\Type.lean:356:theorem card_compl_support_modEq [DecidableEq α] {p n : ℕ} [hp : Fact p.Prime] {σ : Perm α}
+.lake/packages/mathlib/Mathlib\FieldTheory\Finite\Basic.lean:489:theorem Nat.sq_add_sq_zmodEq (p : ℕ) [Fact p.Prime] (x : ℤ) :
+.lake/packages/mathlib/Mathlib\FieldTheory\Finite\Basic.lean:502:theorem Nat.sq_add_sq_modEq (p : ℕ) [Fact p.Prime] (x : ℕ) :
+.lake/packages/mathlib/Mathlib\ModelTheory\Algebra\Field\IsAlgClosed.lean:25:* `FirstOrder.Field.ACF_zero_realize_iff_infinite_ACF_prime_realize` : the Lefschetz principle.
+.lake/packages/mathlib/Mathlib\ModelTheory\Algebra\Field\IsAlgClosed.lean:221:theorem ACF_zero_realize_iff_infinite_ACF_prime_realize {φ : Language.ring.Sentence} :
+.lake/packages/mathlib/Mathlib\ModelTheory\Algebra\Field\IsAlgClosed.lean:237:    fun h => ACF_zero_realize_iff_infinite_ACF_prime_realize.2
+.lake/packages/mathlib/Mathlib\NumberTheory\LSeries\WeakPNT.lean:16:We deduce the prime number theorem, and its version for primes in arithmetic progressions, from
+.lake/packages/mathlib/Mathlib\NumberTheory\LSeries\WeakPNT.lean:214:    simp [nth_monotone infinite_setOfPred_prime n.le_succ]
+.lake/packages/mathlib/Mathlib\NumberTheory\LSeries\WeakPNT.lean:217:      infinite_setOfPred_prime).tendsto_atTop).eventually (eventually_exists_prime_mem_Ioc hε)]
+.lake/packages/mathlib/Mathlib\NumberTheory\LSeries\WeakPNT.lean:222:      (nth_add_one_le_iff infinite_setOfPred_prime hq).mpr (mod_cast hq1)
+.lake/packages/mathlib/Mathlib\NumberTheory\LSeries\PrimesInAP.lean:14:# Dirichlet's Theorem on primes in arithmetic progression
+.lake/packages/mathlib/Mathlib\NumberTheory\LSeries\PrimesInAP.lean:17:and `a : ZMod q` is invertible, then there are infinitely many prime numbers `p` such that
+.lake/packages/mathlib/Mathlib\NumberTheory\LSeries\PrimesInAP.lean:51:8. This finally easily implies that there must be infinitely many primes in the residue class.
+.lake/packages/mathlib/Mathlib\NumberTheory\LSeries\PrimesInAP.lean:61:* `Nat.infinite_setOfPred_prime_and_eq_mod` states that the set of primes `p`
+.lake/packages/mathlib/Mathlib\NumberTheory\LSeries\PrimesInAP.lean:180:on primes in an arithmetic progression. -/
+> math-lead · subq-savant-1.4
+[0m$ [0m$root='.lake/packages/mathlib/Mathlib'; rg -n "card_filter.*mod|filter.*modEq|card.*modEq|density" "$root/Data/Nat" "$root/Algebra/Order" "$root/Combinatorics" --glob '*.lean' | Select-Object -First 40
+.lake/packages/mathlib/Mathlib/Combinatorics\Schnirelmann.lean:17:# Schnirelmann density
+.lake/packages/mathlib/Mathlib/Combinatorics\Schnirelmann.lean:19:We define the Schnirelmann density of a set `A` of natural numbers as
+.lake/packages/mathlib/Mathlib/Combinatorics\Schnirelmann.lean:20:$inf_{n > 0} |A ∩ {1,...,n}| / n$. As this density is very sensitive to changes in small values,
+.lake/packages/mathlib/Mathlib/Combinatorics\Schnirelmann.lean:25:* Simple bounds on the Schnirelmann density, that it is between 0 and 1 are given in
+.lake/packages/mathlib/Mathlib/Combinatorics\Schnirelmann.lean:27:* `schnirelmannDensity_le_of_notMem`: If `k ∉ A`, the density can be easily upper-bounded by
+.lake/packages/mathlib/Mathlib/Combinatorics\Schnirelmann.lean:38:* Give other calculations of the density, for example powers and their sumsets.
+.lake/packages/mathlib/Mathlib/Combinatorics\Schnirelmann.lean:39:* Define other densities like the lower and upper asymptotic density, and the natural density,
+.lake/packages/mathlib/Mathlib/Combinatorics\Schnirelmann.lean:40:  and show how these relate to the Schnirelmann density.
+.lake/packages/mathlib/Mathlib/Combinatorics\Schnirelmann.lean:41:* Prove Schnirelmann's theorem and Mann's theorem on the subadditivity of this density.
+.lake/packages/mathlib/Mathlib/Combinatorics\Schnirelmann.lean:52:/-- The Schnirelmann density is defined as the infimum of $|A ∩ {1, ..., n}| / n$ as n ranges over
+.lake/packages/mathlib/Mathlib/Combinatorics\Schnirelmann.lean:69:For any natural `n`, the Schnirelmann density multiplied by `n` is bounded by `|A ∩ {1, ..., n}|`.
+.lake/packages/mathlib/Mathlib/Combinatorics\Schnirelmann.lean:70:Note this property fails for the natural density.
+.lake/packages/mathlib/Mathlib/Combinatorics\Schnirelmann.lean:79:To show the Schnirelmann density is upper bounded by `x`, it suffices to show
+.lake/packages/mathlib/Mathlib/Combinatorics\Schnirelmann.lean:94:If `k` is omitted from the set, its Schnirelmann density is upper bounded by `1 - k⁻¹`.
+.lake/packages/mathlib/Mathlib/Combinatorics\Schnirelmann.lean:108:/-- The Schnirelmann density of a set not containing `1` is `0`. -/
+.lake/packages/mathlib/Mathlib/Combinatorics\Schnirelmann.lean:112:/-- The Schnirelmann density is increasing with the set. -/
+.lake/packages/mathlib/Mathlib/Combinatorics\Schnirelmann.lean:117:/-- The Schnirelmann density of `A` is `1` if and only if `A` contains all the positive naturals. -/
+.lake/packages/mathlib/Mathlib/Combinatorics\Schnirelmann.lean:132:/-- The Schnirelmann density of `A` containing `0` is `1` if and only if `A` is the naturals. -/
+.lake/packages/mathlib/Mathlib/Combinatorics\Schnirelmann.lean:162:/-- The Schnirelmann density is unaffected by adding `0`. -/
+.lake/packages/mathlib/Mathlib/Combinatorics\Schnirelmann.lean:167:/-- The Schnirelmann density is unaffected by removing `0`. -/
+.lake/packages/mathlib/Mathlib/Combinatorics\Schnirelmann.lean:180:If the Schnirelmann density is `0`, there is a positive natural for which
+.lake/packages/mathlib/Mathlib/Combinatorics\Schnirelmann.lean:195:/-- The Schnirelmann density of any finset is `0`. -/
+.lake/packages/mathlib/Mathlib/Combinatorics\Schnirelmann.lean:209:/-- The Schnirelmann density of any finite set is `0`. -/
+.lake/packages/mathlib/Mathlib/Combinatorics\Schnirelmann.lean:229:The Schnirelmann density of the set of naturals which are `1 mod m` is `m⁻¹`, for any `m ≠ 1`.
+.lake/packages/mathlib/Mathlib/Combinatorics\SimpleGraph\Triangle\Counting.lean:35:/-- The vertices of `s` whose density in `t` is `ε` less than expected. -/
+.lake/packages/mathlib/Mathlib/Combinatorics\SimpleGraph\Density.lean:15:# Edge density
+.lake/packages/mathlib/Mathlib/Combinatorics\SimpleGraph\Density.lean:17:This file defines the number and density of edges of a relation/graph.
+.lake/packages/mathlib/Mathlib/Combinatorics\SimpleGraph\Density.lean:23:* `Rel.edgeDensity`: Edge density of a relation.
+.lake/packages/mathlib/Mathlib/Combinatorics\SimpleGraph\Density.lean:25:* `SimpleGraph.edgeDensity`: Edge density of a graph.
+.lake/packages/mathlib/Mathlib/Combinatorics\SimpleGraph\Density.lean:48:/-- Edge density of a relation between two finsets of vertices. -/
+.lake/packages/mathlib/Mathlib/Combinatorics\SimpleGraph\Density.lean:388:unsafe def positivity_edge_density : expr → tactic strictness
+.lake/packages/mathlib/Mathlib/Combinatorics\SimpleGraph\Extremal\TuranDensity.lean:17:# Turán density
+.lake/packages/mathlib/Mathlib/Combinatorics\SimpleGraph\Extremal\TuranDensity.lean:19:This file defines the **Turán density** of a simple graph.
+.lake/packages/mathlib/Mathlib/Combinatorics\SimpleGraph\Extremal\TuranDensity.lean:23:* `SimpleGraph.turanDensity H` is the **Turán density** of the simple graph `H`, defined as the
+.lake/packages/mathlib/Mathlib/Combinatorics\SimpleGraph\Extremal\TuranDensity.lean:76:/-- The **Turán density** of a simple graph `H` is the limit of `extremalNumber n H / n.choose 2`
+.lake/packages/mathlib/Mathlib/Combinatorics\SimpleGraph\Extremal\TuranDensity.lean:100:/-- The **Turán density** of a simple graph `H` is well-defined. -/
+.lake/packages/mathlib/Mathlib/Combinatorics\SimpleGraph\Extremal\TuranDensity.lean:144:/-- The edge density of `H`-free simple graphs on `turanDensityConst H ε` vertices
+.lake/packages/mathlib/Mathlib/Combinatorics\SimpleGraph\Extremal\TuranDensity.lean:147:Contrapositively, `turanDensity H + ε` is the density at which `H` is always contained in simple
+.lake/packages/mathlib/Mathlib/Combinatorics\SimpleGraph\Extremal\ErdosStoneSimonovits.lean:172:  exact_mod_cast mul_le_card_filter_mul K hr_pos ht'_pos hδ (mod_cast hN)
+.lake/packages/mathlib/Mathlib/Combinatorics\SimpleGraph\Regularity\Uniform.lean:21:Finsets of vertices `s` and `t` are `ε`-uniform in a graph `G` if their edge density is at most
+[0m$ [0m$root='.lake/packages/mathlib/Mathlib'; rg -n "^(theorem|lemma|def) |infinite_setOfPred_prime_and_eq_mod|exists_infinite_primes" "$root/NumberTheory/LSeries/PrimesInAP.lean" | Select-Object -First 40; echo ===; rg -n "theorem exists_infinite_primes" $root --glob '*.lean'
+61:* `Nat.infinite_setOfPred_prime_and_eq_mod` states that the set of primes `p`
+91:lemma residueClass_nonneg (n : ℕ) : 0 ≤ residueClass a n :=
+94:lemma residueClass_le (n : ℕ) : residueClass a n ≤ vonMangoldt n :=
+98:lemma residueClass_apply_zero : residueClass a 0 = 0 := by
+102:lemma abscissaOfAbsConv_residueClass_le_one :
+118:lemma support_residueClass_prime_div :
+181:lemma summable_residueClass_non_primes_div :
+218:lemma residueClass_apply (ha : IsUnit a) (n : ℕ) :
+228:lemma residueClass_eq (ha : IsUnit a) :
+238:lemma LSeries_residueClass_eq (ha : IsUnit a) {s : ℂ} (hs : 1 < s.re) :
+266:lemma continuousOn_LFunctionResidueClassAux' :
+289:lemma continuousOn_LFunctionResidueClassAux :
+304:lemma eqOn_LFunctionResidueClassAux (ha : IsUnit a) :
+328:lemma LFunctionResidueClassAux_real (ha : IsUnit a) {x : ℝ} (hx : 1 < x) :
+348:lemma LSeries_residueClass_lower_bound (ha : IsUnit a) :
+379:lemma not_summable_residueClass_prime_div (ha : IsUnit a) :
+431:theorem infinite_setOfPred_prime_and_eq_mod (ha : IsUnit a) :
+438:alias infinite_setOf_prime_and_eq_mod := infinite_setOfPred_prime_and_eq_mod
+443:theorem forall_exists_prime_gt_and_eq_mod (ha : IsUnit a) (n : ℕ) :
+445:  obtain ⟨p, hp₁, hp₂⟩ := Set.infinite_iff_exists_gt.mp (infinite_setOfPred_prime_and_eq_mod ha) n
+451:theorem forall_exists_prime_gt_and_zmodEq (n : ℕ) {q : ℕ} {a : ℤ} (hq : q ≠ 0) (h : IsCoprime a q) :
+463:theorem forall_exists_prime_gt_and_modEq (n : ℕ) {q a : ℕ} (hq : q ≠ 0) (h : a.Coprime q) :
+468:lemma frequently_atTop_prime_and_modEq {q a : ℕ} (hq : q ≠ 0) (h : a.Coprime q) :
+475:lemma infinite_setOfPred_prime_and_modEq {q a : ℕ} (hq : q ≠ 0) (h : a.Coprime q) :
+===
+.lake/packages/mathlib/Mathlib\Data\Nat\Prime\Infinite.lean:35:theorem exists_infinite_primes (n : ℕ) : ∃ p, n ≤ p ∧ Prime p :=
+> math-lead · subq-savant-1.4
+[0m$ [0m$root='.lake/packages/mathlib/Mathlib'; Get-Content "$root/NumberTheory/LSeries/PrimesInAP.lean" | Select-Object -Skip 425 -First 55; echo ===SCHNIRELMANN===; Get-Content "$root/Combinatorics/Schnirelmann.lean" | Select-Object -Skip 220 -First 20
+variable {q : �,} [NeZero q] {a : ZMod q}
+
+/-- **Dirichlet's Theorem** on primes in arithmetic progression: if `q` is a positive
+integer and `a : ZMod q` is a unit, then there are infinitely many prime numbers `p`
+such that `(p : ZMod q) = a`. -/
+theorem infinite_setOfPred_prime_and_eq_mod (ha : IsUnit a) :
+    {p : �, | p.Prime �^ (p : ZMod q) = a}.Infinite := by
+  by_contra! H
+  exact not_summable_residueClass_prime_div ha <|
+    summable_of_hasFiniteSupport <| show Set.Finite _ from support_residueClass_prime_div a �-, H
+
+@[deprecated (since := "2026-07-09")]
+alias infinite_setOf_prime_and_eq_mod := infinite_setOfPred_prime_and_eq_mod
+
+/-- **Dirichlet's Theorem** on primes in arithmetic progression: if `q` is a positive
+integer and `a : ZMod q` is a unit, then there are infinitely many prime numbers `p`
+such that `(p : ZMod q) = a`. -/
+theorem forall_exists_prime_gt_and_eq_mod (ha : IsUnit a) (n : �,) :
+    �^� p > n, p.Prime �^ (p : ZMod q) = a := by
+  obtain �Y"p, hp�,?, hp�,,�Yc := Set.infinite_iff_exists_gt.mp (infinite_setOfPred_prime_and_eq_mod ha) n
+  exact �Y"p, hp�,,.gt, Set.mem_ofPred.mp hp�,?�Yc
+
+/-- **Dirichlet's Theorem** on primes in arithmetic progression: if `q` is a positive
+integer and `a : �,` is coprime to `q`, then there are infinitely many prime numbers `p`
+such that `p �%� a mod q`. -/
+theorem forall_exists_prime_gt_and_zmodEq (n : �,) {q : �,} {a : �,} (hq : q �%� 0) (h : IsCoprime a q) :
+    �^� p > n, p.Prime �^ p �%� a [ZMOD q] := by
+  have : NeZero q := �Y"hq�Yc
+  have : IsUnit (a : ZMod q) := by
+    rwa [ZMod.isUnit_intCast_iff_isCoprime, isCoprime_comm]
+  obtain �Y"p, hpn, hpp, heq�Yc := forall_exists_prime_gt_and_eq_mod this n
+  refine �Y"p, hpn, hpp, ?_�Yc
+  simpa [�+? ZMod.intCast_eq_intCast_iff] using heq
+
+/-- **Dirichlet's Theorem** on primes in arithmetic progression: if `q` is a positive
+integer and `a : �,` is coprime to `q`, then there are infinitely many prime numbers `p`
+such that `p �%� a mod q`. -/
+theorem forall_exists_prime_gt_and_modEq (n : �,) {q a : �,} (hq : q �%� 0) (h : a.Coprime q) :
+    �^� p > n, p.Prime �^ p �%� a [MOD q] := by
+  simpa using forall_exists_prime_gt_and_zmodEq n (q := q) (a := a) hq (by simpa)
+
+open Filter in
+lemma frequently_atTop_prime_and_modEq {q a : �,} (hq : q �%� 0) (h : a.Coprime q) :
+    �^��� p in atTop, p.Prime �^ p �%� a [MOD q] := by
+  rw [frequently_atTop]
+  intro n
+  obtain �Y"p, hn, hp, ha�Yc := forall_exists_prime_gt_and_modEq n hq h
+  exact �Y"p, hn.le, hp, ha�Yc
+
+lemma infinite_setOfPred_prime_and_modEq {q a : �,} (hq : q �%� 0) (h : a.Coprime q) :
+    Set.Infinite {p : �, | p.Prime �^ p �%� a [MOD q]} :=
+  frequently_atTop_iff_infinite.1 (frequently_atTop_prime_and_modEq hq h)
+
+@[deprecated (since := "2026-07-09")]
+alias infinite_setOf_prime_and_modEq := infinite_setOfPred_prime_and_modEq
+===SCHNIRELMANN===
+
+lemma schnirelmannDensity_setOfPred_prime : schnirelmannDensity (Set.ofPred Nat.Prime) = 0 :=
+  schnirelmannDensity_eq_zero_of_one_notMem <| by simp [Nat.not_prime_one]
+
+@[deprecated (since := "2026-07-09")]
+alias schnirelmannDensity_setOf_prime := schnirelmannDensity_setOfPred_prime
+
+/--
+The Schnirelmann density of the set of naturals which are `1 mod m` is `m�?�A1`, for any `m �%� 1`.
+
+Note that if `m = 1`, this set is empty.
+-/
+lemma schnirelmannDensity_setOfPred_mod_eq_one {m : �,} (hm : m �%� 1) :
+    schnirelmannDensity {n | n % m = 1} = (m�?�A1 : �,?) := by
+  rcases m.eq_zero_or_pos with rfl | hm'
+  A� simp only [Nat.cast_zero, inv_zero]
+    refine schnirelmannDensity_finite ?_
+    simp
+  apply le_antisymm (schnirelmannDensity_le_of_le m hm'.ne' _) _
+  A� rw [�+? one_div, �+? @Nat.cast_one �,?]
+[0m$ [0m$root='.lake/packages/mathlib/Mathlib'; rg -n "^(theorem|lemma|def) " "$root/Data/ZMod/Basic.lean" | rg -i "card|val|cast|eq_iff|modEq|sq" | Select-Object -First 50
+56:def val : ??? {n : ???}, ZMod n ??? ???
+60:theorem val_lt {n : ???} [NeZero n] (a : ZMod n) : a.val < n := by
+67:theorem val_le {n : ???} [NeZero n] (a : ZMod n) : a.val ??? n :=
+71:theorem val_zero : ??? {n}, (0 : ZMod n).val = 0
+76:theorem val_one' : (1 : ZMod 0).val = 1 :=
+80:theorem val_neg' {n : ZMod 0} : (-n).val = n.val :=
+84:theorem val_mul' {m n : ZMod 0} : (m * n).val = m.val * n.val :=
+88:theorem val_natCast (n a : ???) : (a : ZMod n).val = a % n := by
+94:lemma val_natCast_of_lt {n a : ???} (h : a < n) : (a : ZMod n).val = a := by
+97:lemma val_ofNat (n a : ???) [a.AtLeastTwo] : (ofNat(a) : ZMod n).val = ofNat(a) % n := val_natCast ..
+99:lemma val_ofNat_of_lt {n a : ???} [a.AtLeastTwo] (han : a < n) : (ofNat(a) : ZMod n).val = ofNat(a) :=
+103:theorem val_unit' {n : ZMod 0} : IsUnit n ??? n.val = 1 := by
+107:lemma eq_one_of_isUnit_natCast {n : ???} (h : IsUnit (n : ZMod 0)) : n = 1 := by
+144:theorem natCast_self (n : ???) : (n : ZMod n) = 0 :=
+148:theorem natCast_self' (n : ???) : (n + 1 : ZMod (n + 1)) = 0 := by
+152:lemma natCast_pow_eq_zero_of_le (p : ???) {m n : ???} (h : n ??? m) :
+169:def cast : ??? {n : ???}, ZMod n ??? R
+175:theorem cast_zero : (cast (0 : ZMod n) : R) = 0 := by
+181:theorem cast_eq_val [NeZero n] (a : ZMod n) : (cast a : R) = a.val := by
+189:theorem _root_.Prod.fst_zmod_cast (a : ZMod n) : (cast a : R ?? S).fst = cast a := by
+195:theorem _root_.Prod.snd_zmod_cast (a : ZMod n) : (cast a : R ?? S).snd = cast a := by
+204:theorem natCast_zmod_val {n : ???} [NeZero n] (a : ZMod n) : (a.val : ZMod n) = a := by
+209:theorem natCast_rightInverse [NeZero n] : Function.RightInverse val ((???) : ??? ??? ZMod n) :=
+212:theorem natCast_zmod_surjective [NeZero n] : Function.Surjective ((???) : ??? ??? ZMod n) :=
+219:theorem intCast_zmod_cast (a : ZMod n) : ((cast a : ???) : ZMod n) = a := by
+225:theorem intCast_rightInverse : Function.RightInverse (cast : ZMod n ??? ???) ((???) : ??? ??? ZMod n) :=
+228:theorem intCast_surjective : Function.Surjective ((???) : ??? ??? ZMod n) :=
+231:lemma ??forall?? {P : ZMod n ??? Prop} : (??? x, P x) ??? ??? x : ???, P x := intCast_surjective.forall
+232:lemma ??exists?? {P : ZMod n ??? Prop} : (??? x, P x) ??? ??? x : ???, P x := intCast_surjective.exists
+234:theorem cast_id : ??? (n) (i : ZMod n), (ZMod.cast i : ZMod n) = i
+239:theorem cast_id' : (ZMod.cast : ZMod n ??? ZMod n) = id :=
+246:theorem natCast_comp_val [NeZero n] : ((???) : ??? ??? R) ??? (val : ZMod n ??? ???) = cast := by
+254:theorem intCast_comp_cast : ((???) : ??? ??? R) ??? (cast : ZMod n ??? ???) = cast := by
+263:theorem natCast_val [NeZero n] (i : ZMod n) : (i.val : R) = cast i :=
+267:theorem intCast_cast (i : ZMod n) : ((cast i : ???) : R) = cast i :=
+270:theorem cast_add_eq_ite {n : ???} (a b : ZMod n) :
+292:theorem cast_one (h : m ??? n) : (cast (1 : ZMod n) : R) = 1 := by
+306:theorem cast_add (h : m ??? n) (a b : ZMod n) : (cast (a + b : ZMod n) : R) = cast a + cast b := by
+317:theorem cast_mul (h : m ??? n) (a b : ZMod n) : (cast (a * b : ZMod n) : R) = cast a * cast b := by
+330:def castHom (h : m ??? n) (R : Type*) [Ring R] [CharP R m] : ZMod n ???+* R where
+338:theorem castHom_apply {h : m ??? n} (i : ZMod n) : castHom h R i = cast i :=
+342:theorem cast_sub (h : m ??? n) (a b : ZMod n) : (cast (a - b : ZMod n) : R) = cast a - cast b :=
+346:theorem cast_neg (h : m ??? n) (a : ZMod n) : (cast (-a : ZMod n) : R) = -(cast a) :=
+350:theorem cast_pow (h : m ??? n) (a : ZMod n) (k : ???) : (cast (a ^ k : ZMod n) : R) = (cast a) ^ k :=
+354:theorem cast_natCast (h : m ??? n) (k : ???) : (cast (k : ZMod n) : R) = k :=
+358:theorem cast_intCast (h : m ??? n) (k : ???) : (cast (k : ZMod n) : R) = k :=
+361:theorem castHom_surjective (h : m ??? n) : Function.Surjective (castHom h (ZMod m)) :=
+373:theorem cast_one' : (cast (1 : ZMod n) : R) = 1 := by simp
+375:theorem cast_add' (a b : ZMod n) : (cast (a + b : ZMod n) : R) = cast a + cast b := by simp
+377:theorem cast_mul' (a b : ZMod n) : (cast (a * b : ZMod n) : R) = cast a * cast b := by simp
+> math-lead · subq-savant-1.4
+[0m$ [0m$root='.lake/packages/mathlib/Mathlib'; rg -n "isSquare.*add|add.*isSquare|sq_add_four|four.*not.*sq|not_isSquare" "$root/Data/Nat" "$root/NumberTheory" "$root/Algebra" --glob '*.lean' | Select-Object -First 40
+.lake/packages/mathlib/Mathlib/NumberTheory\LegendreSymbol\QuadraticChar\GaussSum.lean:109:  · rwa [← Iff.not_left quadraticChar_neg_one_iff_not_isSquare, quadraticChar_odd_prime hF hp]
+.lake/packages/mathlib/Mathlib/NumberTheory\LegendreSymbol\QuadraticChar\Basic.lean:159:theorem quadraticChar_neg_one_iff_not_isSquare {a : F} : quadraticChar F a = -1 ↔ ¬IsSquare a := by
+.lake/packages/mathlib/Mathlib/NumberTheory\LegendreSymbol\QuadraticChar\Basic.lean:166:  (FiniteField.exists_nonsquare hF).imp fun _ h₁ ↦ quadraticChar_neg_one_iff_not_isSquare.mpr h₁
+.lake/packages/mathlib/Mathlib/NumberTheory\LegendreSymbol\QuadraticChar\Basic.lean:234:    · rw [quadraticChar_neg_one_iff_not_isSquare.mpr h]
+.lake/packages/mathlib/Mathlib/NumberTheory\LegendreSymbol\QuadraticChar\Basic.lean:246:  rw [← quadraticChar_neg_one_iff_not_isSquare] at hF
+.lake/packages/mathlib/Mathlib/NumberTheory\Real\Irrational.lean:136:  irrational_sqrt_natCast_iff.mpr hp.not_isSquare
+.lake/packages/mathlib/Mathlib/NumberTheory\SumTwoSquares.lean:147:theorem Nat.eq_sq_add_sq_of_isSquare_mod_neg_one {n : ℕ} (h : IsSquare (-1 : ZMod n)) :
+.lake/packages/mathlib/Mathlib/NumberTheory\SumTwoSquares.lean:161:theorem ZMod.isSquare_neg_one_of_eq_sq_add_sq_of_isCoprime {n x y : ℤ} (h : n = x ^ 2 + y ^ 2)
+.lake/packages/mathlib/Mathlib/NumberTheory\SumTwoSquares.lean:176:theorem ZMod.isSquare_neg_one_of_eq_sq_add_sq_of_coprime {n x y : ℕ} (h : n = x ^ 2 + y ^ 2)
+.lake/packages/mathlib/Mathlib/NumberTheory\SumTwoSquares.lean:179:  exact ZMod.isSquare_neg_one_of_eq_sq_add_sq_of_isCoprime h hc.isCoprime
+.lake/packages/mathlib/Mathlib/NumberTheory\SumTwoSquares.lean:194:        ZMod.isSquare_neg_one_of_eq_sq_add_sq_of_coprime rfl h₂⟩
+.lake/packages/mathlib/Mathlib/NumberTheory\SumTwoSquares.lean:196:    obtain ⟨x', y', h⟩ := Nat.eq_sq_add_sq_of_isSquare_mod_neg_one h₂
+.lake/packages/mathlib/Mathlib/NumberTheory\Pell.lean:33:See `Pell.exists_of_not_isSquare` and `Pell.Solution₁.exists_nontrivial_of_not_isSquare`.
+.lake/packages/mathlib/Mathlib/NumberTheory\Pell.lean:324:theorem exists_of_not_isSquare (h₀ : 0 < d) (hd : ¬IsSquare d) :
+.lake/packages/mathlib/Mathlib/NumberTheory\Pell.lean:389:theorem exists_iff_not_isSquare (h₀ : 0 < d) :
+.lake/packages/mathlib/Mathlib/NumberTheory\Pell.lean:391:  refine ⟨?_, exists_of_not_isSquare h₀⟩
+.lake/packages/mathlib/Mathlib/NumberTheory\Pell.lean:400:theorem exists_nontrivial_of_not_isSquare (h₀ : 0 < d) (hd : ¬IsSquare d) :
+.lake/packages/mathlib/Mathlib/NumberTheory\Pell.lean:402:  obtain ⟨x, y, prop, hy⟩ := exists_of_not_isSquare h₀ hd
+.lake/packages/mathlib/Mathlib/NumberTheory\Pell.lean:408:theorem exists_pos_of_not_isSquare (h₀ : 0 < d) (hd : ¬IsSquare d) :
+.lake/packages/mathlib/Mathlib/NumberTheory\Pell.lean:410:  obtain ⟨x, y, h, hy⟩ := exists_of_not_isSquare h₀ hd
+.lake/packages/mathlib/Mathlib/NumberTheory\Pell.lean:458:theorem exists_of_not_isSquare (h₀ : 0 < d) (hd : ¬IsSquare d) :
+.lake/packages/mathlib/Mathlib/NumberTheory\Pell.lean:460:  obtain ⟨a, ha₁, ha₂⟩ := exists_pos_of_not_isSquare h₀ hd
+.lake/packages/mathlib/Mathlib/NumberTheory\Pell.lean:632:  obtain ⟨a₁, ha₁⟩ := IsFundamental.exists_of_not_isSquare h₀ hd
+.lake/packages/mathlib/Mathlib/NumberTheory\Pell.lean:661:  obtain ⟨a₁, ha₁⟩ := IsFundamental.exists_of_not_isSquare h₀ hd
+.lake/packages/mathlib/Mathlib/NumberTheory\LegendreSymbol\Basic.lean:191:  quadraticChar_neg_one_iff_not_isSquare
+.lake/packages/mathlib/Mathlib/Algebra\QuadraticAlgebra\Int.lean:128:    isField_iff_not_isSquare_discr, discr_intCast]
+.lake/packages/mathlib/Mathlib/Algebra\QuadraticAlgebra\Discriminant.lean:38:* `QuadraticAlgebra.isField_iff_not_isSquare_discr`: over a field with `2 ≠ 0`,
+.lake/packages/mathlib/Mathlib/Algebra\QuadraticAlgebra\Discriminant.lean:263:theorem isField_iff_not_isSquare_discr [NeZero (2 : K)] {a b : K} :
+.lake/packages/mathlib/Mathlib/Algebra\Prime\Lemmas.lean:151:theorem Prime.not_isSquare (hp : Prime p) : ¬IsSquare p :=
+.lake/packages/mathlib/Mathlib/Algebra\Prime\Lemmas.lean:152:  hp.irreducible.not_isSquare
+.lake/packages/mathlib/Mathlib/Algebra\Prime\Lemmas.lean:154:theorem IsSquare.not_prime (ha : IsSquare a) : ¬Prime a := fun h => h.not_isSquare ha
+.lake/packages/mathlib/Mathlib/Algebra\Group\Even.lean:161:@[to_additive (attr := simp, grind =)] lemma isSquare_inv : IsSquare a⁻¹ ↔ IsSquare a := by
+.lake/packages/mathlib/Mathlib/Algebra\Group\Even.lean:164:@[to_additive] alias ⟨_, IsSquare.inv⟩ := isSquare_inv
+.lake/packages/mathlib/Mathlib/Algebra\Group\Irreducible\Lemmas.lean:104:lemma Irreducible.not_isSquare (ha : Irreducible x) : ¬IsSquare x := by
+.lake/packages/mathlib/Mathlib/Algebra\Group\Irreducible\Lemmas.lean:110:lemma IsSquare.not_irreducible (ha : IsSquare x) : ¬Irreducible x := fun h => h.not_isSquare ha
+.lake/packages/mathlib/Mathlib/Algebra\Order\Ring\Basic.lean:31:lemma not_isSquare_of_neg [Semiring R] [LinearOrder R]
+.lake/packages/mathlib/Mathlib/Algebra\Order\Group\Unbundled\Abs.lean:215:@[to_additive] lemma isSquare_mabs : IsSquare |a|ₘ ↔ IsSquare a :=
+[0m$ [0m$root='.lake/packages/mathlib/Mathlib'; rg -n "natCast_eq_zero_iff_even|natCast_eq_one_iff_odd" $root --glob '*.lean'; echo ===SQONE===; rg -n "theorem sq_eq_one_iff|lemma sq_eq_one_iff" $root --glob '*.lean'; echo ===MULADDMOD===; rg -n "theorem mul_add_mod|lemma mul_add_mod" "$root/Data/Nat" --glob '*.lean' | Select-Object -First 10
+.lake/packages/mathlib/Mathlib\Data\ZMod\Basic.lean:758:theorem natCast_eq_zero_iff_even {n : ℕ} : (n : ZMod 2) = 0 ↔ Even n :=
+.lake/packages/mathlib/Mathlib\Data\ZMod\Basic.lean:761:alias ⟨_, _root_.Even.natCast_zmod_two⟩ := natCast_eq_zero_iff_even
+.lake/packages/mathlib/Mathlib\Data\ZMod\Basic.lean:769:theorem natCast_eq_one_iff_odd {n : ℕ} : (n : ZMod 2) = 1 ↔ Odd n :=
+.lake/packages/mathlib/Mathlib\Data\ZMod\Basic.lean:772:alias ⟨_, _root_.Odd.natCast_zmod_two⟩ := natCast_eq_one_iff_odd
+.lake/packages/mathlib/Mathlib\Data\ZMod\Basic.lean:775:  simp [natCast_eq_zero_iff_even]
+.lake/packages/mathlib/Mathlib\Combinatorics\SimpleGraph\DegreeSum.lean:132:    rw [← ZMod.natCast_eq_zero_iff_even]
+.lake/packages/mathlib/Mathlib\Combinatorics\SimpleGraph\DegreeSum.lean:136:    rw [mem_filter_univ, Ne, ZMod.natCast_eq_zero_iff_even, ZMod.natCast_eq_one_iff_odd,
+.lake/packages/mathlib/Mathlib\GroupTheory\Coxeter\Inversion.lean:92:    simpa [lengthParity_eq_ofAdd_length, ZMod.natCast_eq_one_iff_odd]
+===SQONE===
+.lake/packages/mathlib/Mathlib\Algebra\Ring\Commute.lean:172:@[simp] lemma sq_eq_one_iff : a ^ 2 = 1 ↔ a = 1 ∨ a = -1 := by
+===MULADDMOD===
+> math-lead · subq-savant-1.4
+[0m$ [0m$root='.lake/packages/mathlib/Mathlib'; rg -n "sub_odd|odd_sub|odd_add|add_odd|even_sub|sub_even|Even.mul|Odd.mul" "$root/Algebra/Group/Even.lean" "$root/Data/Nat/Parity.lean" 2>$null | Select-Object -First 60
+(no output)
+[0m$ [0m$root='.lake/packages/mathlib/Mathlib'; Get-Content "$root/Algebra/Ring/Commute.lean" | Select-Object -Skip 160 -First 20; echo ===; rg -n "mul_add_mod" $root --glob '*.lean' | Select-Object -First 10; echo ===; rg -n "theorem.*odd_iff|theorem.*even_iff" "$root/Data/Nat/Parity.lean" | Select-Object -First 20
+@[simp] lemma neg_one_pow_mul_eq_zero_iff : (-1) ^ n * a = 0 �+" a = 0 := by
+  rcases neg_one_pow_eq_or R n with h | h <;> simp [h]
+
+@[simp] lemma mul_neg_one_pow_eq_zero_iff : a * (-1) ^ n = 0 �+" a = 0 := by
+  obtain h | h := neg_one_pow_eq_or R n <;> simp [h]
+
+lemma neg_one_pow_eq_pow_mod_two (n : �,) : (-1 : R) ^ n = (-1) ^ (n % 2) := by
+  rw [�+? Nat.mod_add_div n 2, pow_add, pow_mul]; simp [sq]
+
+variable [NoZeroDivisors R]
+
+@[simp] lemma sq_eq_one_iff : a ^ 2 = 1 �+" a = 1 �^" a = -1 := by
+  rw [�+? (Commute.one_right a).sq_eq_sq_iff_eq_or_eq_neg, one_pow]
+
+lemma sq_ne_one_iff : a ^ 2 �%� 1 �+" a �%� 1 �^ a �%� -1 := sq_eq_one_iff.not.trans not_or
+
+end Ring
+
+/-- Representation of a difference of two squares in a commutative ring as a product. -/
+theorem mul_self_sub_mul_self [NonUnitalNonAssocCommRing R] (a b : R) :
+===
+.lake/packages/mathlib/Mathlib\Combinatorics\SimpleGraph\Extremal\Turan.lean:348:      Nat.mul_add_mod_self_left]
+.lake/packages/mathlib/Mathlib\Combinatorics\SimpleGraph\CompleteMultipartite.lean:255:        rw [Nat.mul_add_mod_self_right]
+.lake/packages/mathlib/Mathlib\Combinatorics\SimpleGraph\CompleteMultipartite.lean:264:    rw [turanGraph_adj, Equiv.coe_fn_mk, Nat.mul_add_mod_self_right, Nat.mod_eq_of_lt v.1.prop,
+.lake/packages/mathlib/Mathlib\Combinatorics\SimpleGraph\CompleteMultipartite.lean:265:      Nat.mul_add_mod_self_right, Nat.mod_eq_of_lt w.1.prop, ← Fin.ext_iff.ne,
+.lake/packages/mathlib/Mathlib\Combinatorics\Schnirelmann.lean:256:    simp only [Nat.mul_add_mod', Nat.mod_eq_of_lt hm, add_pos_iff, or_true, and_true, true_and,
+.lake/packages/mathlib/Mathlib\SetTheory\Ordinal\CantorNormalForm.lean:89:      mul_add_mod_self, mod_eq_of_lt hy]
+.lake/packages/mathlib/Mathlib\SetTheory\Ordinal\Arithmetic.lean:761:theorem mul_add_mod_self (x y z : Ordinal) : (x * y + z) % x = z % x := by
+.lake/packages/mathlib/Mathlib\SetTheory\Ordinal\Arithmetic.lean:768:  simpa using mul_add_mod_self x y 0
+.lake/packages/mathlib/Mathlib\SetTheory\Ordinal\Arithmetic.lean:770:theorem mul_add_mod_mul {w x : Ordinal} (hw : w < x) (y z : Ordinal) :
+.lake/packages/mathlib/Mathlib\SetTheory\Ordinal\Arithmetic.lean:779:  · convert mul_add_mod_mul hx y z using 1 <;>
+===
+rg: .lake/packages/mathlib/Mathlib/Data/Nat/Parity.lean: IO error for operation on .lake/packages/mathlib/Mathlib/Data/Nat/Parity.lean: The system cannot find the file specified. (os error 2)
+> math-lead · subq-savant-1.4
+[0m$ [0m$root='.lake/packages/mathlib/Mathlib'; rg -n "theorem mul_add_mod|lemma mul_add_mod|mul_add_mod_self_left|mul_add_mod_self_right" $root --glob '*.lean' | Select-Object -First 15; echo ===PARITY===; rg --files $root | rg -i "parity|even" | Select-Object -First 20
+.lake/packages/mathlib/Mathlib\Combinatorics\SimpleGraph\Extremal\Turan.lean:348:      Nat.mul_add_mod_self_left]
+.lake/packages/mathlib/Mathlib\Combinatorics\SimpleGraph\CompleteMultipartite.lean:255:        rw [Nat.mul_add_mod_self_right]
+.lake/packages/mathlib/Mathlib\Combinatorics\SimpleGraph\CompleteMultipartite.lean:264:    rw [turanGraph_adj, Equiv.coe_fn_mk, Nat.mul_add_mod_self_right, Nat.mod_eq_of_lt v.1.prop,
+.lake/packages/mathlib/Mathlib\Combinatorics\SimpleGraph\CompleteMultipartite.lean:265:      Nat.mul_add_mod_self_right, Nat.mod_eq_of_lt w.1.prop, ← Fin.ext_iff.ne,
+.lake/packages/mathlib/Mathlib\SetTheory\Ordinal\Arithmetic.lean:761:theorem mul_add_mod_self (x y z : Ordinal) : (x * y + z) % x = z % x := by
+.lake/packages/mathlib/Mathlib\SetTheory\Ordinal\Arithmetic.lean:770:theorem mul_add_mod_mul {w x : Ordinal} (hw : w < x) (y z : Ordinal) :
+===PARITY===
+.lake/packages/mathlib/Mathlib\Algebra\Ring\Parity.lean
+.lake/packages/mathlib/Mathlib\Algebra\Ring\Int\Parity.lean
+.lake/packages/mathlib/Mathlib\Algebra\Homology\HomologicalComplexLimitsEventuallyConstant.lean
+.lake/packages/mathlib/Mathlib\Algebra\Group\Subgroup\Even.lean
+.lake/packages/mathlib/Mathlib\Algebra\Group\Nat\Even.lean
+.lake/packages/mathlib/Mathlib\Algebra\Group\Int\Even.lean
+.lake/packages/mathlib/Mathlib\Algebra\Group\EvenFunction.lean
+.lake/packages/mathlib/Mathlib\Algebra\Group\Even.lean
+.lake/packages/mathlib/Mathlib\LinearAlgebra\CliffordAlgebra\EvenEquiv.lean
+.lake/packages/mathlib/Mathlib\LinearAlgebra\CliffordAlgebra\Even.lean
+.lake/packages/mathlib/Mathlib\CategoryTheory\Limits\Constructions\EventuallyConstant.lean
+.lake/packages/mathlib/Mathlib\SetTheory\Cardinal\EventuallyConst.lean
+.lake/packages/mathlib/Mathlib\Tactic\NormNum\Parity.lean
+.lake/packages/mathlib/Mathlib\NumberTheory\LSeries\HurwitzZetaEven.lean
+.lake/packages/mathlib/Mathlib\Data\Fintype\Parity.lean
+.lake/packages/mathlib/Mathlib\Data\Fin\Parity.lean
+.lake/packages/mathlib/Mathlib\MeasureTheory\MeasurableSpace\EventuallyMeasurable.lean
+.lake/packages/mathlib/Mathlib\Data\Nat\EvenOddRec.lean
+.lake/packages/mathlib/Mathlib\Order\Filter\EventuallyConst.lean
+> math-lead · subq-savant-1.4
+[0m$ [0m$root='.lake/packages/mathlib/Mathlib'; rg -n "^(theorem|lemma|protected theorem|protected lemma) " "$root/Algebra/Group/Nat/Even.lean" "$root/Algebra/Ring/Parity.lean" | Select-Object -First 80
+.lake/packages/mathlib/Mathlib/Algebra/Group/Nat/Even.lean:27:lemma even_iff : Even n ↔ n % 2 = 0 where
+.lake/packages/mathlib/Mathlib/Algebra/Group/Nat/Even.lean:38:lemma not_even_iff : ¬ Even n ↔ n % 2 = 1 := by grind
+.lake/packages/mathlib/Mathlib/Algebra/Group/Nat/Even.lean:48:lemma succ_mod_two_eq_zero_iff : (m + 1) % 2 = 0 ↔ m % 2 = 1 := by lia
+.lake/packages/mathlib/Mathlib/Algebra/Group/Nat/Even.lean:50:lemma succ_mod_two_eq_one_iff : (m + 1) % 2 = 1 ↔ m % 2 = 0 := by lia
+.lake/packages/mathlib/Mathlib/Algebra/Group/Nat/Even.lean:52:lemma two_not_dvd_two_mul_add_one (n : ℕ) : ¬2 ∣ 2 * n + 1 := by lia
+.lake/packages/mathlib/Mathlib/Algebra/Group/Nat/Even.lean:54:lemma two_not_dvd_two_mul_sub_one {n} : 0 < n → ¬2 ∣ 2 * n - 1 := by lia
+.lake/packages/mathlib/Mathlib/Algebra/Group/Nat/Even.lean:67:lemma even_pow' (h : n ≠ 0) : Even (m ^ n) ↔ Even m := by grind
+.lake/packages/mathlib/Mathlib/Algebra/Group/Nat/Even.lean:69:lemma even_mul_succ_self (n : ℕ) : Even (n * (n + 1)) := by grind
+.lake/packages/mathlib/Mathlib/Algebra/Group/Nat/Even.lean:71:lemma even_mul_pred_self (n : ℕ) : Even (n * (n - 1)) := by grind
+.lake/packages/mathlib/Mathlib/Algebra/Group/Nat/Even.lean:73:lemma two_mul_div_two_of_even : Even n → 2 * (n / 2) = n := fun h ↦
+.lake/packages/mathlib/Mathlib/Algebra/Group/Nat/Even.lean:76:lemma div_two_mul_two_of_even : Even n → n / 2 * 2 = n :=
+.lake/packages/mathlib/Mathlib/Algebra/Group/Nat/Even.lean:79:theorem one_lt_of_ne_zero_of_even (h0 : n ≠ 0) (hn : Even n) : 1 < n := by grind
+.lake/packages/mathlib/Mathlib/Algebra/Group/Nat/Even.lean:81:theorem add_one_lt_of_even (hn : Even n) (hm : Even m) (hnm : n < m) :
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:46:lemma Even.neg_one_pow (h : Even n) : (-1 : α) ^ n = 1 := by rw [h.neg_pow, one_pow]
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:77:lemma even_iff_exists_two_mul : Even a ↔ ∃ b, a = 2 * b := by simp [even_iff_exists_two_nsmul]
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:79:lemma even_iff_two_dvd : Even a ↔ 2 ∣ a := by simp [Even, Dvd.dvd, two_mul]
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:83:lemma Even.trans_dvd (ha : Even a) (hab : a ∣ b) : Even b :=
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:86:lemma Dvd.dvd.even (hab : a ∣ b) (ha : Even a) : Even b := ha.trans_dvd hab
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:93:lemma even_two_mul (a : α) : Even (2 * a) := ⟨a, two_mul _⟩
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:95:lemma Even.pow_of_ne_zero (ha : Even a) : ∀ {n : ℕ}, n ≠ 0 → Even (a ^ n)
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:102:lemma odd_iff_exists_bit1 : Odd a ↔ ∃ b, a = 2 * b + 1 := exists_congr fun b ↦ by rw [two_mul]
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:109:lemma Even.add_odd : Even a → Odd b → Odd (a + b) := by
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:112:lemma Even.odd_add (ha : Even a) (hb : Odd b) : Odd (b + a) := add_comm a b ▸ ha.add_odd hb
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:113:lemma Odd.add_even (ha : Odd a) (hb : Even b) : Odd (a + b) := add_comm a b ▸ hb.add_odd ha
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:115:lemma Odd.add_odd : Odd a → Odd b → Even (a + b) := by
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:129:lemma odd_two_mul_add_one (a : α) : Odd (2 * a + 1) := ⟨_, rfl⟩
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:135:lemma Odd.map [FunLike F α β] [RingHomClass F α β] (f : F) : Odd a → Odd (f a) := by
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:138:lemma Odd.natCast {R : Type*} [Semiring R] {n : ℕ} (hn : Odd n) : Odd (n : R) :=
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:147:lemma Odd.pow {n : ℕ} (ha : Odd a) : Odd (a ^ n) := by
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:152:lemma Odd.pow_add_pow_eq_zero [IsCancelAdd α] (hn : Odd n) (hab : a + b = 0) :
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:166:theorem Even.of_isUnit_two (h : IsUnit (2 : α)) (a : α) : Even a :=
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:169:theorem isUnit_two_iff_forall_even : IsUnit (2 : α) ↔ ∀ a : α, Even a := by
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:180:theorem Odd.of_isUnit_two (h : IsUnit (2 : α)) (a : α) : Odd a := by
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:193:lemma Units.isSquare_coe_iff {a : αˣ} : IsSquare (a : α) ↔ IsSquare a :=
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:199:lemma Odd.neg_pow : Odd n → ∀ a : α, (-a) ^ n = -a ^ n := by
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:209:lemma even_neg_two : Even (-2 : α) := by simp only [even_neg, even_two]
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:211:lemma Odd.neg (hp : Odd a) : Odd (-a) := by
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:219:lemma odd_neg_one : Odd (-1 : α) := by simp
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:221:lemma Odd.sub_even (ha : Odd a) (hb : Even b) : Odd (a - b) := by
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:224:lemma Even.sub_odd (ha : Even a) (hb : Odd b) : Odd (a - b) := by
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:227:lemma Odd.sub_odd (ha : Odd a) (hb : Odd b) : Even (a - b) := by
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:231:lemma even_add_one : Even (a + 1) ↔ Odd a :=
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:235:lemma even_sub_one : Even (a - 1) ↔ Odd a :=
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:239:lemma even_add_two : Even (a + 2) ↔ Even a :=
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:243:lemma even_sub_two : Even (a - 2) ↔ Even a :=
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:247:lemma odd_add_one : Odd (a + 1) ↔ Even a :=
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:251:lemma odd_sub_one : Odd (a - 1) ↔ Even a :=
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:255:lemma odd_add_two : Odd (a + 2) ↔ Odd a := by
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:259:lemma odd_sub_two : Odd (a - 2) ↔ Odd a := by
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:268:lemma odd_iff : Odd n ↔ n % 2 = 1 :=
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:273:lemma not_odd_iff : ¬Odd n ↔ n % 2 = 0 := by grind
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:280:lemma _root_.Odd.not_two_dvd_nat (h : Odd n) : ¬(2 ∣ n) := by grind
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:282:lemma even_xor_odd (n : ℕ) : Xor (Even n) (Odd n) := by grind
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:284:lemma even_or_odd (n : ℕ) : Even n ∨ Odd n := (even_xor_odd n).or
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:286:lemma even_or_odd' (n : ℕ) : ∃ k, n = 2 * k ∨ n = 2 * k + 1 := by
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:289:lemma even_xor_odd' (n : ℕ) : ∃ k, Xor (n = 2 * k) (n = 2 * k + 1) := by
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:294:lemma odd_add_one {n : ℕ} : Odd (n + 1) ↔ ¬ Odd n := by grind
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:296:lemma mod_two_add_add_odd_mod_two (m : ℕ) {n : ℕ} (hn : Odd n) : m % 2 + (m + n) % 2 = 1 := by grind
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:302:lemma even_add' : Even (m + n) ↔ (Odd m ↔ Odd n) := by grind
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:306:lemma not_even_two_mul_add_one (n : ℕ) : ¬ Even (2 * n + 1) := by grind
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:308:lemma even_sub' (h : n ≤ m) : Even (m - n) ↔ (Odd m ↔ Odd n) := by grind
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:310:lemma Odd.sub_odd (hm : Odd m) (hn : Odd n) : Even (m - n) := by grind
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:314:lemma odd_mul : Odd (m * n) ↔ Odd m ∧ Odd n := by grind
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:316:lemma Odd.of_mul_left (h : Odd (m * n)) : Odd m :=
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:319:lemma Odd.of_mul_right (h : Odd (m * n)) : Odd n :=
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:322:lemma odd_pow_iff {e : ℕ} (he : e ≠ 0) : Odd (n ^ e) ↔ Odd n := by grind
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:324:lemma even_div : Even (m / n) ↔ m % (2 * n) / n = 0 := by
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:329:lemma odd_add' : Odd (m + n) ↔ (Odd n ↔ Even m) := by grind
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:331:lemma ne_of_odd_add (h : Odd (m + n)) : m ≠ n := by grind
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:335:lemma Odd.sub_even (h : n ≤ m) (hm : Odd m) (hn : Even n) : Odd (m - n) := by grind
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:337:lemma odd_sub' (h : n ≤ m) : Odd (m - n) ↔ (Odd n ↔ Even m) := by grind
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:339:lemma Even.sub_odd (h : n ≤ m) (hm : Even m) (hn : Odd n) : Odd (m - n) := by grind
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:341:lemma two_mul_div_two_add_one_of_odd (h : Odd n) : 2 * (n / 2) + 1 = n := by grind
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:343:lemma div_two_mul_two_add_one_of_odd (h : Odd n) : n / 2 * 2 + 1 = n := by grind
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:345:lemma one_add_div_two_mul_two_of_odd (h : Odd n) : 1 + n / 2 * 2 = n := by grind
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:347:lemma two_dvd_mul_add_one (k : ℕ) : 2 ∣ k * (k + 1) :=
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:350:lemma two_dvd_mul_sub_one (k : ℕ) : 2 ∣ k * (k - 1) := by
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:354:lemma eight_dvd_sq_sub_one_of_odd {k : ℕ} (hk : Odd k) : 8 ∣ k ^ 2 - 1 := by
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:375:lemma iterate_two_mul (hf : Involutive f) (n : ℕ) : f^[2 * n] = id := by
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:378:lemma iterate_two_mul_add_one (hf : Involutive f) (n : ℕ) : f^[2 * n + 1] = f := by
+> math-lead · subq-savant-1.4
+[0m$ [0m$root='.lake/packages/mathlib/Mathlib'; rg -n "lemma (Even|Odd)\.(mul|add|sub)|lemma (mul|add|sub)_(even|odd)" "$root/Algebra/Group/Even.lean" "$root/Algebra/Ring/Parity.lean" | Select-Object -First 30; echo ===; rg -n "even_mul|Even.mul" "$root/Algebra" --glob '*.lean' | Select-Object -First 20
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:62:@[simp] lemma Even.mul_left [LeftDistribClass α] (ha : Even a) (b : α) : Even (b * a) := by
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:67:@[simp] lemma Even.mul_right [RightDistribClass α] (ha : Even a) (b : α) : Even (a * b) := by
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:109:lemma Even.add_odd : Even a → Odd b → Odd (a + b) := by
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:113:lemma Odd.add_even (ha : Odd a) (hb : Even b) : Odd (a + b) := add_comm a b ▸ hb.add_odd ha
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:115:lemma Odd.add_odd : Odd a → Odd b → Even (a + b) := by
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:124:@[simp] lemma Even.add_one (h : Even a) : Odd (a + 1) := h.add_odd odd_one
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:126:@[simp] lemma Odd.add_one (h : Odd a) : Even (a + 1) := h.add_odd odd_one
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:141:@[simp] lemma Odd.mul : Odd a → Odd b → Odd (a * b) := by
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:221:lemma Odd.sub_even (ha : Odd a) (hb : Even b) : Odd (a - b) := by
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:224:lemma Even.sub_odd (ha : Even a) (hb : Odd b) : Odd (a - b) := by
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:227:lemma Odd.sub_odd (ha : Odd a) (hb : Odd b) : Even (a - b) := by
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:310:lemma Odd.sub_odd (hm : Odd m) (hn : Odd n) : Even (m - n) := by grind
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:335:lemma Odd.sub_even (h : n ≤ m) (hm : Odd m) (hn : Even n) : Odd (m - n) := by grind
+.lake/packages/mathlib/Mathlib/Algebra/Ring/Parity.lean:339:lemma Even.sub_odd (h : n ≤ m) (hm : Even m) (hn : Odd n) : Odd (m - n) := by grind
+===
+.lake/packages/mathlib/Mathlib/Algebra\Group\EvenFunction.lean:123:lemma Even.mul_even (hf : f.Even) (hg : g.Even) : (f * g).Even := by
+.lake/packages/mathlib/Mathlib/Algebra\Group\EvenFunction.lean:127:lemma Even.mul_odd [HasDistribNeg R] (hf : f.Even) (hg : g.Odd) : (f * g).Odd := by
+.lake/packages/mathlib/Mathlib/Algebra\Group\Int\Even.lean:64:@[parity_simps, grind =] lemma even_mul : Even (m * n) ↔ Even m ∨ Even n := by
+.lake/packages/mathlib/Mathlib/Algebra\Ring\Periodic.lean:265:theorem Antiperiodic.nat_even_mul_periodic [NonAssocSemiring α] [InvolutiveNeg β]
+.lake/packages/mathlib/Mathlib/Algebra\Ring\Periodic.lean:275:  rw [← add_assoc, h, h.nat_even_mul_periodic]
+.lake/packages/mathlib/Mathlib/Algebra\Ring\Periodic.lean:282:theorem Antiperiodic.int_even_mul_periodic [NonAssocRing α] [InvolutiveNeg β] (h : Antiperiodic f c)
+.lake/packages/mathlib/Mathlib/Algebra\Ring\Periodic.lean:293:  rw [← add_assoc, h, h.int_even_mul_periodic]
+.lake/packages/mathlib/Mathlib/Algebra\Ring\Parity.lean:62:@[simp] lemma Even.mul_left [LeftDistribClass α] (ha : Even a) (b : α) : Even (b * a) := by
+.lake/packages/mathlib/Mathlib/Algebra\Ring\Parity.lean:67:@[simp] lemma Even.mul_right [RightDistribClass α] (ha : Even a) (b : α) : Even (a * b) := by
+.lake/packages/mathlib/Mathlib/Algebra\Ring\Parity.lean:348:  even_iff_two_dvd.mp (even_mul_succ_self k)
+.lake/packages/mathlib/Mathlib/Algebra\Ring\NegOnePow.lean:106:  simpa [mul_sub, negOnePow_eq_iff] using n.even_mul_pred_self
+.lake/packages/mathlib/Mathlib/Algebra\Ring\Int\Parity.lean:80:lemma even_mul_succ_self (n : ℤ) : Even (n * (n + 1)) := by grind
+.lake/packages/mathlib/Mathlib/Algebra\Ring\Int\Parity.lean:82:lemma even_mul_pred_self (n : ℤ) : Even (n * (n - 1)) := by grind
+.lake/packages/mathlib/Mathlib/Algebra\Ring\Int\Parity.lean:100:  even_iff_two_dvd.mp (even_mul_succ_self k)
+.lake/packages/mathlib/Mathlib/Algebra\Group\Nat\Even.lean:58:@[parity_simps, grind =] lemma even_mul : Even (m * n) ↔ Even m ∨ Even n := by
+.lake/packages/mathlib/Mathlib/Algebra\Group\Nat\Even.lean:69:lemma even_mul_succ_self (n : ℕ) : Even (n * (n + 1)) := by grind
+.lake/packages/mathlib/Mathlib/Algebra\Group\Nat\Even.lean:71:lemma even_mul_pred_self (n : ℕ) : Even (n * (n - 1)) := by grind
+> math-lead · subq-savant-1.4
+[0m← [0mWrite C:/Users/davea/AppData/Local/Temp/opencode/a109905_drafts.lean
+Created file successfully: C:/Users/davea/AppData/Local/Temp/opencode/a109905_drafts.lean
+> math-lead · subq-savant-1.4
+[0m$ [0mlake env lean C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean 2>&1; echo "EXIT=$LASTEXITCODE"
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:17:2: error: No goals to be solved
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:28:47: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  j * (m - j)
+in the target expression
+  36 * j * (m - j) = 72 * t
+
+m j : ℕ
+hm : Odd m
+t : ℕ
+ht : j * (m - j) = t + t
+⊢ 36 * j * (m - j) = 72 * t
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:30:2: error: No goals to be solved
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:44:2: error: linarith failed to find a contradiction
+n : ℕ
+hn : 0 < n
+hs : n ^ 2 + 4 = (n + 1) * (n + 1)
+h1 : n < n + 1
+h2 : n + 1 < n + 2
+⊢ False
+failed
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:54:30: warning: Possibly looping simp theorem: `Nat.mul_mod`
+
+Hint: You can disable a simp theorem from the default simp set by passing `- theoremName` to `simp`.
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:54:43: warning: Possibly looping simp theorem: `Nat.add_mod`
+
+Hint: You can disable a simp theorem from the default simp set by passing `- theoremName` to `simp`.
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:54:4: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:72:6: error: Type mismatch: After simplification, term
+  hz
+ has type
+  1 - ↑k ^ 2 = 0
+but is expected to have type
+  ↑k ^ 2 - 1 = 0
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:75:49: error: Tactic `assumption` failed
+
+p n k : ℕ
+hpn : p ∣ n
+hle : k ≤ n
+⊢ k ^ 2 ≡ 1 [MOD p]
+EXIT=1
+> math-lead · subq-savant-1.4
+[0m← [0mWrite C:/Users/davea/AppData/Local/Temp/opencode/a109905_drafts.lean
+Wrote file successfully: C:/Users/davea/AppData/Local/Temp/opencode/a109905_drafts.lean
+> math-lead · subq-savant-1.4
+[0m$ [0mlake env lean C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean 2>&1; echo "EXIT=$LASTEXITCODE"
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:56:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a * ?b % ?n
+in the target expression
+  (k * (n - k) + 1) % 2 = 0 ↔ n % 2 = 0 ∧ k % 2 = 1
+
+case inl.inl
+n k : ℕ
+hle : k ≤ n
+hsum : n - k + k = n
+hk2 : k % 2 = 0
+hn2 : n % 2 = 0
+hnk : (n - k) % 2 = 0
+⊢ (k * (n - k) + 1) % 2 = 0 ↔ n % 2 = 0 ∧ k % 2 = 1
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:59:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a * ?b % ?n
+in the target expression
+  (k * (n - k) + 1) % 2 = 0 ↔ n % 2 = 0 ∧ k % 2 = 1
+
+case inl.inr
+n k : ℕ
+hle : k ≤ n
+hsum : n - k + k = n
+hk2 : k % 2 = 0
+hn2 : n % 2 = 1
+hnk : (n - k) % 2 = 1
+⊢ (k * (n - k) + 1) % 2 = 0 ↔ n % 2 = 0 ∧ k % 2 = 1
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:62:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a * ?b % ?n
+in the target expression
+  (k * (n - k) + 1) % 2 = 0 ↔ n % 2 = 0 ∧ k % 2 = 1
+
+case inr.inl
+n k : ℕ
+hle : k ≤ n
+hsum : n - k + k = n
+hk2 : k % 2 = 1
+hn2 : n % 2 = 0
+hnk : (n - k) % 2 = 1
+⊢ (k * (n - k) + 1) % 2 = 0 ↔ n % 2 = 0 ∧ k % 2 = 1
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:65:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a * ?b % ?n
+in the target expression
+  (k * (n - k) + 1) % 2 = 0 ↔ n % 2 = 0 ∧ k % 2 = 1
+
+case inr.inr
+n k : ℕ
+hle : k ≤ n
+hsum : n - k + k = n
+hk2 : k % 2 = 1
+hn2 : n % 2 = 1
+hnk : (n - k) % 2 = 0
+⊢ (k * (n - k) + 1) % 2 = 0 ↔ n % 2 = 0 ∧ k % 2 = 1
+EXIT=1
+> math-lead · subq-savant-1.4
+[0m$ [0m(Get-Content C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean) -replace 'rw \[Nat\.mul_mod, Nat\.add_mod,', 'rw [Nat.add_mod, Nat.mul_mod,' | Set-Content C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean; lake env lean C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean 2>&1; echo "EXIT=$LASTEXITCODE"
+EXIT=0
+> math-lead · subq-savant-1.4
+[0m$ [0m$root='.lake/packages/mathlib/Mathlib'; rg -n "def IsSquare|theorem isSquare_iff|lemma isSquare_iff" $root --glob '*.lean' | Select-Object -First 10; echo ===; rg -n "two_ne_zero|natCast_eq_zero_iff'" "$root/Data/ZMod" --glob '*.lean' | Select-Object -First 15; echo ===; rg -n "theorem val_lt|lemma val_lt|natCast_zmod_val" "$root/Data/ZMod/Basic.lean" | Select-Object -First 10
+.lake/packages/mathlib/Mathlib\Analysis\Real\Sqrt.lean:302:@[simp] lemma isSquare_iff : IsSquare x ↔ 0 ≤ x :=
+.lake/packages/mathlib/Mathlib\Data\Rat\Lemmas.lean:156:theorem isSquare_iff {q : ℚ} : IsSquare q ↔ IsSquare q.num ∧ IsSquare q.den := by
+.lake/packages/mathlib/Mathlib\Data\Nat\Factorization\Defs.lean:196:theorem isSquare_iff_even_factorization {n : ℕ} :
+.lake/packages/mathlib/Mathlib\Data\Nat\Factorization\Defs.lean:216:theorem isSquare_iff_nonneg_even_factorization {n : ℤ} :
+.lake/packages/mathlib/Mathlib\NumberTheory\Padics\PadicVal\Basic.lean:401:theorem isSquare_iff_even_factorization {a : ℚ} :
+.lake/packages/mathlib/Mathlib\Algebra\Group\Even.lean:56:def IsSquare (a : α) : Prop := ∃ r, a = r * r
+.lake/packages/mathlib/Mathlib\Algebra\Group\Even.lean:62:lemma isSquare_iff_exists_mul_self (a : α) : IsSquare a ↔ ∃ r, a = r * r := .rfl
+.lake/packages/mathlib/Mathlib\Algebra\Group\Even.lean:132:lemma isSquare_iff_exists_sq (a : α) : IsSquare a ↔ ∃ r, a = r ^ 2 := by simp [IsSquare, pow_two]
+.lake/packages/mathlib/Mathlib\FieldTheory\Finite\Basic.lean:843:theorem isSquare_iff (hF : ringChar F ≠ 2) {a : F} (ha : a ≠ 0) :
+===
+===
+60:theorem val_lt {n : ℕ} [NeZero n] (a : ZMod n) : a.val < n := by
+204:theorem natCast_zmod_val {n : ℕ} [NeZero n] (a : ZMod n) : (a.val : ZMod n) = a := by
+210:  natCast_zmod_val
+223:    rw [Int.cast_natCast, natCast_zmod_val]
+236:  | _ + 1, i => natCast_zmod_val i
+580:    rw [Nat.cast_add, natCast_zmod_val, Nat.cast_mul, natCast_self, zero_mul,
+740:        rw [natCast_zmod_val]
+786:  rw [ZMod.natCast_zmod_val, ZMod.coe_mul_inv_eq_one _ hmn]
+809:  rw [← natCast_zmod_val ((u * u⁻¹ : Units (ZMod (n + 1))) : ZMod (n + 1))]
+878:  left_inv := fun ⟨_, _, _, _⟩ => Units.ext (natCast_zmod_val _)
+> math-lead · subq-savant-1.4
+[0m← [0mEdit C:/Users/davea/AppData/Local/Temp/opencode/a109905_drafts.lean
+Index: C:/Users/davea/AppData/Local/Temp/opencode/a109905_drafts.lean
+===================================================================
+--- C:/Users/davea/AppData/Local/Temp/opencode/a109905_drafts.lean
++++ C:/Users/davea/AppData/Local/Temp/opencode/a109905_drafts.lean
+@@ -83,5 +83,61 @@
+     exact (ZMod.natCast_eq_natCast_iff (k ^ 2) 1 p).mp (by simpa using hk)
+   · intro hk
+     exact dvd_P_of_dvd_n_of_sq_modEq_one hpn hk hle
+ 
++/-! ## 5. Prime in range at `k = 3` -/
++
++theorem a_pos_of_three_mul_sub_eight_prime {n : ℕ} (hn : 6 ≤ n) (hp : (3 * n - 8).Prime) :
++    0 < a n := by
++  rw [a_pos_iff]
++  refine ⟨3, Finset.mem_Icc.mpr ⟨by omega, by omega⟩, ?_⟩
++  have h : P n 3 = 3 * n - 8 := by unfold P; omega
++  rwa [h]
++
++/-! ## 6. Legendre-symbol bridge for `p ≤ n` -/
++
++theorem exists_dvd_P_iff_legendreSym {p n : ℕ} (hp : p.Prime) (hodd : p ≠ 2) (hpn : p ≤ n)
++    (hnsq : ((n ^ 2 + 4 : ℕ) : ZMod p) ≠ 0) :
++    (∃ k, p ∣ P n k) ↔ legendreSym p ((n ^ 2 + 4 : ℕ) : ℤ) = 1 := by
++  haveI : Fact p.Prime := ⟨hp⟩
++  constructor
++  · rintro ⟨k, hk⟩
++    have hkn : k ≤ n := by
++      by_contra h
++      push Not at h
++      have hzero : n - k = 0 := by omega
++      unfold P at hk
++      rw [hzero, mul_zero, zero_add] at hk
++      exact hp.ne_one (Nat.dvd_one.mp hk)
++    have hsq := (dvd_P_iff_zmod_sq hp hodd hkn).mp hk
++    rw [legendreSym.eq_one_iff' hnsq]
++    refine ⟨(n : ZMod p) - 2 * (k : ZMod p), ?_⟩
++    rw [← pow_two, ← hsq]
++    push_cast
++    ring
++  · intro hleg
++    have his : IsSquare ((n ^ 2 + 4 : ℕ) : ZMod p) :=
++      (legendreSym.eq_one_iff' hnsq).mp hleg
++    obtain ⟨s, hs⟩ := his
++    haveI : NeZero p := ⟨hp.ne_zero⟩
++    have h2 : (2 : ZMod p) ≠ 0 := by
++      rw [ZMod.natCast_eq_zero_iff]
++      intro hd
++      rcases hp.eq_one_or_self_of_dvd 2 hd with h | h
++      · exact hp.ne_one h
++      · exact hodd h
++    set k0 : ZMod p := ((n : ZMod p) - s) * (2 : ZMod p)⁻¹ with hk0def
++    have hkn : k0.val ≤ n := by
++      have := ZMod.val_lt k0
++      omega
++    refine ⟨k0.val, ?_⟩
++    have hk0 : ((k0.val : ℕ) : ZMod p) = k0 := ZMod.natCast_zmod_val k0
++    apply (dvd_P_iff_zmod_sq hp hodd hkn).mpr
++    have hmain : (n : ZMod p) - 2 * k0 = s := by
++      rw [hk0def]
++      field_simp
++      ring
++    rw [hk0, hmain, ← hs]
++    push_cast
++    ring
++
+ end ProofGen.A109905
+
+> math-lead · subq-savant-1.4
+[0m$ [0mlake env lean C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean 2>&1; echo "EXIT=$LASTEXITCODE"
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:100:23: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fact (Nat.Prime p)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:101:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:112:32: error: Application type mismatch: The argument
+  hnsq
+has type
+  ↑(n ^ 2 + 4) ≠ 0
+of sort `Prop` but is expected to have type
+  ℕ
+of sort `Type` in the application
+  @legendreSym.eq_one_iff' hnsq
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:119:31: error: Application type mismatch: The argument
+  hnsq
+has type
+  ↑(n ^ 2 + 4) ≠ 0
+of sort `Prop` but is expected to have type
+  ℕ
+of sort `Type` in the application
+  @legendreSym.eq_one_iff' hnsq
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:121:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:123:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑?a = 0
+in the target expression
+  2 ≠ 0
+
+p n : ℕ
+hp : Nat.Prime p
+hodd : p ≠ 2
+hpn : p ≤ n
+hnsq : ↑(n ^ 2 + 4) ≠ 0
+this✝ : Fact (Nat.Prime p)
+hleg : sorry = 1
+s : ZMod p
+hs : ↑(n ^ 2 + 4) = s * s
+this : NeZero p
+⊢ 2 ≠ 0
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:139:20: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  s * s
+in the target expression
+  s ^ 2 = ↑n ^ 2 + 4
+
+case mpr
+p n : ℕ
+hp : Nat.Prime p
+hodd : p ≠ 2
+hpn : p ≤ n
+hnsq : ↑(n ^ 2 + 4) ≠ 0
+this✝ : Fact (Nat.Prime p)
+hleg : sorry = 1
+s : ZMod p
+hs : ↑(n ^ 2 + 4) = s * s
+this : NeZero p
+h2 : 2 ≠ 0
+k0 : ZMod p := (↑n - s) * 2⁻¹
+hk0def : k0 = (↑n - s) * 2⁻¹
+hkn : k0.val ≤ n
+hk0 : ↑k0.val = k0
+hmain : ↑n - 2 * k0 = s
+⊢ s ^ 2 = ↑n ^ 2 + 4
+EXIT=1
+> math-lead · subq-savant-1.4
+[0m$ [0mGet-Content .lake/packages/mathlib/Mathlib/NumberTheory/LegendreSymbol/Basic.lean | Select-Object -Skip 100 -First 90
+* `0` if `a` is `0` modulo `p`;
+* `1` if `a` is a nonzero square modulo `p`
+* `-1` otherwise.
+
+Note the order of the arguments! The advantage of the order chosen here is
+that `legendreSym p` is a multiplicative function `�, �+' �,`.
+-/
+def legendreSym (a : �,) : �, :=
+  quadraticChar (ZMod p) a
+
+namespace legendreSym
+
+set_option backward.isDefEq.respectTransparency false in
+/-- We have the congruence `legendreSym p a �%� a ^ (p / 2) mod p`. -/
+theorem eq_pow (a : �,) : (legendreSym p a : ZMod p) = (a : ZMod p) ^ (p / 2) := by
+  rcases eq_or_ne (ringChar (ZMod p)) 2 with hc | hc
+  A� by_cases ha : (a : ZMod p) = 0
+    A� rw [legendreSym, ha, quadraticChar_zero,
+        zero_pow (Nat.div_pos (@Fact.out p.Prime).two_le (succ_pos 1)).ne']
+      norm_cast
+    A� have := (ringChar_zmod_n p).symm.trans hc
+      -- p = 2
+      subst p
+      rw [legendreSym, quadraticChar_eq_one_of_char_two hc ha]
+      revert ha
+      push_cast
+      generalize (a : ZMod 2) = b; fin_cases b
+      A� tauto
+      A� simp
+  A� convert! quadraticChar_eq_pow_of_char_ne_two' hc (a : ZMod p)
+    exact (card p).symm
+
+/-- If `p �^ a`, then `legendreSym p a` is `1` or `-1`. -/
+theorem eq_one_or_neg_one {a : �,} (ha : (a : ZMod p) �%� 0) :
+    legendreSym p a = 1 �^" legendreSym p a = -1 :=
+  quadraticChar_dichotomy ha
+
+theorem eq_neg_one_iff_not_one {a : �,} (ha : (a : ZMod p) �%� 0) :
+    legendreSym p a = -1 �+" A�legendreSym p a = 1 :=
+  quadraticChar_eq_neg_one_iff_not_one ha
+
+/-- The Legendre symbol of `p` and `a` is zero iff `p �^� a`. -/
+theorem eq_zero_iff (a : �,) : legendreSym p a = 0 �+" (a : ZMod p) = 0 :=
+  quadraticChar_eq_zero_iff
+
+@[simp]
+theorem at_zero : legendreSym p 0 = 0 := by rw [legendreSym, Int.cast_zero, MulChar.map_zero]
+
+@[simp]
+theorem at_one : legendreSym p 1 = 1 := by rw [legendreSym, Int.cast_one, MulChar.map_one]
+
+/-- The Legendre symbol is multiplicative in `a` for `p` fixed. -/
+protected theorem mul (a b : �,) : legendreSym p (a * b) = legendreSym p a * legendreSym p b := by
+  simp [legendreSym, Int.cast_mul, map_mul]
+
+/-- The Legendre symbol is a homomorphism of monoids with zero. -/
+@[simps]
+def hom : �, �+'*�,? �, where
+  toFun := legendreSym p
+  map_zero' := at_zero p
+  map_one' := at_one p
+  map_mul' := legendreSym.mul p
+
+/-- The square of the symbol is 1 if `p �^ a`. -/
+theorem sq_one {a : �,} (ha : (a : ZMod p) �%� 0) : legendreSym p a ^ 2 = 1 :=
+  quadraticChar_sq_one ha
+
+/-- The Legendre symbol of `a^2` at `p` is 1 if `p �^ a`. -/
+theorem sq_one' {a : �,} (ha : (a : ZMod p) �%� 0) : legendreSym p (a ^ 2) = 1 := by
+  dsimp only [legendreSym]
+  rw [Int.cast_pow]
+  exact quadraticChar_sq_one' ha
+
+/-- The Legendre symbol depends only on `a` mod `p`. -/
+protected theorem mod (a : �,) : legendreSym p a = legendreSym p (a % p) := by
+  simp only [legendreSym, intCast_mod]
+
+/-- When `p �^ a`, then `legendreSym p a = 1` iff `a` is a square mod `p`. -/
+theorem eq_one_iff {a : �,} (ha0 : (a : ZMod p) �%� 0) : legendreSym p a = 1 �+" IsSquare (a : ZMod p) :=
+  quadraticChar_one_iff_isSquare ha0
+
+theorem eq_one_iff' {a : �,} (ha0 : (a : ZMod p) �%� 0) :
+    legendreSym p a = 1 �+" IsSquare (a : ZMod p) := by
+  rw [eq_one_iff]
+  A� norm_cast
+  A� exact mod_cast ha0
+
+/-- `legendreSym p a = -1` iff `a` is a nonsquare mod `p`. -/
+theorem eq_neg_one_iff {a : �,} : legendreSym p a = -1 �+" A�IsSquare (a : ZMod p) :=
+> math-lead · subq-savant-1.4
+[0m$ [0m(Get-Content C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean) |
+  ForEach-Object {
+    $_ -replace 'legendreSym p \(\(n \^ 2 \+ 4 : ℕ\) : ℤ\) = 1 :=', '@legendreSym p ⟨hp⟩ ((n ^ 2 + 4 : ℕ) : ℤ) = 1 :=' `
+       -replace 'have h2 : \(2 : ZMod p\) ≠ 0 := by\r?$', 'have h2 : (2 : ZMod p) ≠ 0 := by'
+  } | Set-Content C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean
+# fix h2 body and final rw via targeted edits with sd-like replacement
+python -c "
+import io
+p=r'C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean'
+s=io.open(p,encoding='utf-8').read()
+s=s.replace('''    have h2 : (2 : ZMod p) ≠ 0 := by
+      rw [ZMod.natCast_eq_zero_iff]
+      intro hd
+      rcases hp.eq_one_or_self_of_dvd 2 hd with h | h
+      · exact hp.ne_one h
+      · exact hodd h''','''    have h2 : (2 : ZMod p) ≠ 0 := by
+      intro hzero
+      have hd : p ∣ 2 := (ZMod.natCast_eq_zero_iff 2 p).mp hzero
+      rcases hp.eq_one_or_self_of_dvd 2 hd with h | h
+      · exact hp.ne_one h
+      · exact hodd h''')
+s=s.replace('''    rw [hk0, hmain, ← hs]
+    push_cast
+    ring''','''    rw [hk0, hmain, pow_two, ← hs]
+    push_cast
+    ring''')
+io.open(p,'w',encoding='utf-8').write(s)
+"
+lake env lean C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean 2>&1; echo "EXIT=$LASTEXITCODE"
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:100:23: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fact (Nat.Prime p)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:101:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:112:32: error: Application type mismatch: The argument
+  hnsq
+has type
+  ↑(n ^ 2 + 4) ≠ 0
+of sort `Prop` but is expected to have type
+  ℕ
+of sort `Type` in the application
+  @legendreSym.eq_one_iff' hnsq
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:119:31: error: Application type mismatch: The argument
+  hnsq
+has type
+  ↑(n ^ 2 + 4) ≠ 0
+of sort `Prop` but is expected to have type
+  ℕ
+of sort `Type` in the application
+  @legendreSym.eq_one_iff' hnsq
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:121:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:125:40: error: Application type mismatch: The argument
+  hd
+has type
+  p ∣ 2
+but is expected to have type
+  2 ∣ p
+in the application
+  Nat.Prime.eq_one_or_self_of_dvd hp 2 hd
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:126:24: error: Application type mismatch: The argument
+  h
+has type
+  2 = 1
+but is expected to have type
+  p = 1
+in the application
+  Nat.Prime.ne_one hp h
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:127:19: error: Application type mismatch: The argument
+  h
+has type
+  2 = p
+but is expected to have type
+  p = 2
+in the application
+  hodd h
+EXIT=1
+> math-lead · subq-savant-1.4
+[0m→ [0mRead C:/Users/davea/AppData/Local/Temp/opencode/a109905_drafts.lean [90m[offset=90, limit=55][0m
+> math-lead · subq-savant-1.4
+[0m← [0mEdit C:/Users/davea/AppData/Local/Temp/opencode/a109905_drafts.lean
+Index: C:/Users/davea/AppData/Local/Temp/opencode/a109905_drafts.lean
+===================================================================
+--- C:/Users/davea/AppData/Local/Temp/opencode/a109905_drafts.lean
++++ C:/Users/davea/AppData/Local/Temp/opencode/a109905_drafts.lean
+@@ -96,9 +96,9 @@
+ /-! ## 6. Legendre-symbol bridge for `p ≤ n` -/
+ 
+ theorem exists_dvd_P_iff_legendreSym {p n : ℕ} (hp : p.Prime) (hodd : p ≠ 2) (hpn : p ≤ n)
+     (hnsq : ((n ^ 2 + 4 : ℕ) : ZMod p) ≠ 0) :
+-    (∃ k, p ∣ P n k) ↔ legendreSym p ((n ^ 2 + 4 : ℕ) : ℤ) = 1 := by
++    (∃ k, p ∣ P n k) ↔ @legendreSym p ⟨hp⟩ ((n ^ 2 + 4 : ℕ) : ℤ) = 1 := by
+   haveI : Fact p.Prime := ⟨hp⟩
+   constructor
+   · rintro ⟨k, hk⟩
+     have hkn : k ≤ n := by
+
+[0m← [0mEdit C:/Users/davea/AppData/Local/Temp/opencode/a109905_drafts.lean
+Index: C:/Users/davea/AppData/Local/Temp/opencode/a109905_drafts.lean
+===================================================================
+--- C:/Users/davea/AppData/Local/Temp/opencode/a109905_drafts.lean
++++ C:/Users/davea/AppData/Local/Temp/opencode/a109905_drafts.lean
+@@ -108,9 +108,9 @@
+       unfold P at hk
+       rw [hzero, mul_zero, zero_add] at hk
+       exact hp.ne_one (Nat.dvd_one.mp hk)
+     have hsq := (dvd_P_iff_zmod_sq hp hodd hkn).mp hk
+-    rw [legendreSym.eq_one_iff' hnsq]
++    rw [legendreSym.eq_one_iff' (a := n ^ 2 + 4) hnsq]
+     refine ⟨(n : ZMod p) - 2 * (k : ZMod p), ?_⟩
+     rw [← pow_two, ← hsq]
+     push_cast
+     ring
+
+[0m← [0mEdit C:/Users/davea/AppData/Local/Temp/opencode/a109905_drafts.lean
+Index: C:/Users/davea/AppData/Local/Temp/opencode/a109905_drafts.lean
+===================================================================
+--- C:/Users/davea/AppData/Local/Temp/opencode/a109905_drafts.lean
++++ C:/Users/davea/AppData/Local/Temp/opencode/a109905_drafts.lean
+@@ -115,9 +115,9 @@
+     push_cast
+     ring
+   · intro hleg
+     have his : IsSquare ((n ^ 2 + 4 : ℕ) : ZMod p) :=
+-      (legendreSym.eq_one_iff' hnsq).mp hleg
++      (legendreSym.eq_one_iff' (a := n ^ 2 + 4) hnsq).mp hleg
+     obtain ⟨s, hs⟩ := his
+     haveI : NeZero p := ⟨hp.ne_zero⟩
+     have h2 : (2 : ZMod p) ≠ 0 := by
+       intro hzero
+
+[0m← [0mEdit C:/Users/davea/AppData/Local/Temp/opencode/a109905_drafts.lean
+Index: C:/Users/davea/AppData/Local/Temp/opencode/a109905_drafts.lean
+===================================================================
+--- C:/Users/davea/AppData/Local/Temp/opencode/a109905_drafts.lean
++++ C:/Users/davea/AppData/Local/Temp/opencode/a109905_drafts.lean
+@@ -121,11 +121,11 @@
+     haveI : NeZero p := ⟨hp.ne_zero⟩
+     have h2 : (2 : ZMod p) ≠ 0 := by
+       intro hzero
+       have hd : p ∣ 2 := (ZMod.natCast_eq_zero_iff 2 p).mp hzero
+-      rcases hp.eq_one_or_self_of_dvd 2 hd with h | h
+-      · exact hp.ne_one h
+-      · exact hodd h
++      have hle : p ≤ 2 := Nat.le_of_dvd (by decide) hd
++      have hge : 2 ≤ p := hp.two_le
++      exact hodd (by omega)
+     set k0 : ZMod p := ((n : ZMod p) - s) * (2 : ZMod p)⁻¹ with hk0def
+     have hkn : k0.val ≤ n := by
+       have := ZMod.val_lt k0
+       omega
+
+> math-lead · subq-savant-1.4
+[0m$ [0mlake env lean C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean 2>&1; echo "EXIT=$LASTEXITCODE"
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:101:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:112:49: error: Application type mismatch: The argument
+  hnsq
+has type
+  ↑(n ^ 2 + 4) ≠ 0
+of sort `Prop` but is expected to have type
+  ℕ
+of sort `Type` in the application
+  @legendreSym.eq_one_iff' hnsq
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:119:48: error: Application type mismatch: The argument
+  hnsq
+has type
+  ↑(n ^ 2 + 4) ≠ 0
+of sort `Prop` but is expected to have type
+  ℕ
+of sort `Type` in the application
+  @legendreSym.eq_one_iff' hnsq
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:121:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+EXIT=1
+> math-lead · subq-savant-1.4
+[0m$ [0m@'
+import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+#check @legendreSym.eq_one_iff'
+#check @legendreSym.eq_one_iff
+#check legendreSym
+'@ | lake env lean --stdin 2>&1; echo "EXIT=$LASTEXITCODE"
+legendreSym.eq_one_iff' : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)] {a : ℕ}, ↑a ≠ 0 → (legendreSym p ↑a = 1 ↔ IsSquare ↑a)
+legendreSym.eq_one_iff : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)] {a : ℤ}, ↑a ≠ 0 → (legendreSym p a = 1 ↔ IsSquare ↑a)
+legendreSym (p : ℕ) [Fact (Nat.Prime p)] (a : ℤ) : ℤ
+EXIT=0
+> math-lead · subq-savant-1.4
+[0m$ [0mGet-Content C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean | Select-Object -Skip 108 -First 15
+rw [hzero, mul_zero, zero_add] at hk
+      exact hp.ne_one (Nat.dvd_one.mp hk)
+    have hsq := (dvd_P_iff_zmod_sq hp hodd hkn).mp hk
+    rw [legendreSym.eq_one_iff' (a := n ^ 2 + 4) hnsq]
+    refine �Y"(n : ZMod p) - 2 * (k : ZMod p), ?_�Yc
+    rw [�+? pow_two, �+? hsq]
+    push_cast
+    ring
+  A� intro hleg
+    have his : IsSquare ((n ^ 2 + 4 : �,) : ZMod p) :=
+      (legendreSym.eq_one_iff' (a := n ^ 2 + 4) hnsq).mp hleg
+    obtain �Y"s, hs�Yc := his
+    haveI : NeZero p := �Y"hp.ne_zero�Yc
+    have h2 : (2 : ZMod p) �%� 0 := by
+      intro hzero
+> math-lead · subq-savant-1.4
+[0m$ [0m@'
+import ProofGen.A109905.Divisibility
+import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+open ProofGen.A109905
+example {p n : ℕ} (hp : p.Prime) (hnsq : ((n^2+4 : ℕ) : ZMod p) ≠ 0) :
+    @legendreSym p ⟨hp⟩ ((n^2+4 : ℕ) : ℤ) = 1 ↔ IsSquare ((n^2+4 : ℕ) : ZMod p) := by
+  haveI : Fact p.Prime := ⟨hp⟩
+  exact legendreSym.eq_one_iff' (a := n^2+4) hnsq
+'@ | lake env lean --stdin 2>&1; echo "EXIT=$LASTEXITCODE"
+<stdin>:4:16: error: unexpected token '}'; expected '_' or identifier
+EXIT=1
+> math-lead · subq-savant-1.4
+[0m← [0mWrite C:/Users/davea/AppData/Local/Temp/opencode/mini.lean
+Created file successfully: C:/Users/davea/AppData/Local/Temp/opencode/mini.lean
+> math-lead · subq-savant-1.4
+[0m$ [0mlake env lean C:\Users\davea\AppData\Local\Temp\opencode\mini.lean 2>&1; echo "EXIT=$LASTEXITCODE"
+C:\Users\davea\AppData\Local\Temp\opencode\mini.lean:9:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+C:\Users\davea\AppData\Local\Temp\opencode\mini.lean:10:49: error: Application type mismatch: The argument
+  hnsq
+has type
+  ↑(n ^ 2 + 4) ≠ 0
+of sort `Prop` but is expected to have type
+  ℕ
+of sort `Type` in the application
+  @legendreSym.eq_one_iff' hnsq
+EXIT=1
+> math-lead · subq-savant-1.4
+[0m← [0mWrite C:/Users/davea/AppData/Local/Temp/opencode/mini.lean
+Wrote file successfully: C:/Users/davea/AppData/Local/Temp/opencode/mini.lean
+> math-lead · subq-savant-1.4
+[0m$ [0mlake env lean C:\Users\davea\AppData\Local\Temp\opencode\mini.lean 2>&1; echo "EXIT=$LASTEXITCODE"
+EXIT=0
+> math-lead · subq-savant-1.4
+[0m$ [0mpython -c "
+import io
+p=r'C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean'
+s=io.open(p,encoding='utf-8').read()
+s=s.replace('  haveI : Fact p.Prime := \u27e8hp\u27e9\n','')
+s=s.replace('rw [legendreSym.eq_one_iff\' (a := n ^ 2 + 4) hnsq]','rw [@legendreSym.eq_one_iff\' p \u27e8hp\u27e9 (n ^ 2 + 4) hnsq]')
+s=s.replace('(legendreSym.eq_one_iff\' (a := n ^ 2 + 4) hnsq).mp hleg','(@legendreSym.eq_one_iff\' p \u27e8hp\u27e9 (n ^ 2 + 4) hnsq).mp hleg')
+io.open(p,'w',encoding='utf-8').write(s)
+"
+lake env lean C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean 2>&1; echo "EXIT=$LASTEXITCODE"
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:113:19: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑n ^ 2 + 4
+in the target expression
+  ↑(n ^ 2 + 4) = (↑n - 2 * ↑k) ^ 2
+
+case mp
+p n : ℕ
+hp : Nat.Prime p
+hodd : p ≠ 2
+hpn : p ≤ n
+hnsq : ↑(n ^ 2 + 4) ≠ 0
+k : ℕ
+hk : p ∣ P n k
+hkn : k ≤ n
+hsq : (↑n - 2 * ↑k) ^ 2 = ↑n ^ 2 + 4
+⊢ ↑(n ^ 2 + 4) = (↑n - 2 * ↑k) ^ 2
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:120:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:136:6: error: `field_simp` made no progress on the goal
+EXIT=1
+> math-lead · subq-savant-1.4
+[0m$ [0mpython -c "
+import io
+p=r'C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean'
+s=io.open(p,encoding='utf-8').read()
+s=s.replace('''    rw [\u2190 pow_two, \u2190 hsq]
+    push_cast
+    ring''','''    push_cast
+    simpa [pow_two] using hsq.symm''')
+s=s.replace('''    have hmain : (n : ZMod p) - 2 * k0 = s := by
+      rw [hk0def]
+      field_simp
+      ring''','''    have h2' : (2 : ZMod p) * (2 : ZMod p)\u207b\u00b9 = 1 := mul_inv_cancel\u2080 h2
+    have hmain : (n : ZMod p) - 2 * k0 = s := by
+      rw [hk0def]
+      calc
+        (n : ZMod p) - 2 * ((n - s) * 2\u207b\u00b9) = (n : ZMod p) - (n - s) * (2 * 2\u207b\u00b9) := by ring
+        _ = s := by rw [h2']; ring''')
+io.open(p,'w',encoding='utf-8').write(s)
+"
+lake env lean C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean 2>&1; echo "EXIT=$LASTEXITCODE"
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:119:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:133:52: error: Type mismatch
+  mul_inv_cancel₀ ?m.345
+has type
+  ?m.344 * @Inv.inv ?m.342 GroupWithZero.toDivInvMonoid.toInv ?m.344 = 1
+but is expected to have type
+  2 * @Inv.inv (ZMod p) (ZMod.instInv p) 2 = 1
+EXIT=1
+> math-lead · subq-savant-1.4
+[0m$ [0mpython -c "
+import io
+p=r'C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean'
+s=io.open(p,encoding='utf-8').read()
+s=s.replace('''    have h2 : (2 : ZMod p) \u2260 0 := by''','''    haveI : Fact p.Prime := \u27e8hp\u27e9
+    have h2 : (2 : ZMod p) \u2260 0 := by''')
+io.open(p,'w',encoding='utf-8').write(s)
+"
+lake env lean C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean 2>&1; echo "EXIT=$LASTEXITCODE"
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:119:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_drafts.lean:120:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+EXIT=0
+> math-lead · subq-savant-1.4
+

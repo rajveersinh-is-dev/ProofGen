@@ -1,0 +1,58 @@
+TIMEOUT after 900.05s (limit 900s)
+--- STDOUT ---
+
+--- STDERR ---
+[0m
+> math-lead · subq-savant-1.4
+[0m→ [0mRead findings/a109905/PROOF_DEPENDENCIES.md 
+[0m→ [0mRead findings/a109905/INITIAL_RESEARCH.md 
+> math-lead · subq-savant-1.4
+[0m→ [0mRead ProofGen/A109905/Divisibility.lean 
+[0m$ [0mls findings/a109905; ls findings/a109905/waves/WAVE_001 2>$null; ls ProofGen/A109905
+Directory: C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----        20-12-2026     23:02                waves                                                                
+-a----        20-12-2026     23:00           1473 CURRENT_STATUS.md                                                    
+-a----        20-12-2026     23:00           3646 INITIAL_RESEARCH.md                                                  
+-a----        20-12-2026     23:00          54337 mathmind_baseline.json                                               
+-a----        20-12-2026     23:00           3631 PROOF_DEPENDENCIES.md                                                
+-a----        20-12-2026     23:00           1695 README.md                                                            
+-a----        20-12-2026     23:00           1169 RESEARCH_LEDGER.md                                                   
+-a----        20-12-2026     23:00           5909 run_mathmind_baseline.py                                             
+-a----        20-12-2026     23:01           4914 run_wave.py                                                          
+
+
+    Directory: C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_001
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+-a----        20-12-2026     23:02           4221 PROMPT_1.md                                                          
+-a----        20-12-2026     23:02           6142 PROMPT_2.md                                                          
+-a----        20-12-2026     23:02           6198 PROMPT_3.md                                                          
+-a----        20-12-2026     23:02          10745 PROMPT_4.md                                                          
+-a----        20-12-2026     23:02           4414 PROMPT_5.md                                                          
+
+
+    Directory: C:\Users\davea\OneDrive\Desktop\ProofGen\ProofGen\A109905
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+-a----        20-12-2026     23:01          10468 BasicLemmas.lean                                                     
+-a----        20-12-2026     22:59            322 Congruences.lean                                                     
+-a----        20-12-2026     22:59            295 Covering.lean                                                        
+-a----        20-12-2026     23:02           8258 Divisibility.lean                                                    
+-a----        20-12-2026     22:59            621 Main.lean                                                            
+-a----        20-12-2026     22:59            299 PrimeExistence.lean                                                  
+-a----        20-12-2026     23:01           2120 Statement.lean
+> math-lead · subq-savant-1.4
+[0m→ [0mRead ProofGen/A109905/BasicLemmas.lean 
+[0m→ [0mRead ProofGen/A109905/Statement.lean 
+> math-lead · subq-savant-1.4
+> math-lead · subq-savant-1.4
+> math-lead · subq-savant-1.4
+

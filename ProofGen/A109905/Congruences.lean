@@ -1,0 +1,204 @@
+module
+
+public import ProofGen.A109905.Divisibility
+public import Mathlib.Algebra.Ring.Parity
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+/-!
+# OEIS A109905 — Congruence Theory and Modular Coverings
+
+Machine-verified congruence obstructions and covering theorems:
+- `P_six_mul_mod_36`: `P (6 * m) (6 * j) % 36 = 1`
+- `P_six_mul_mod_72_of_odd`: `Odd m → P (6 * m) (6 * j) % 72 = 1`
+- `two_dvd_P_iff`: `2 ∣ P n k ↔ Even n ∧ Odd k` (for `k ≤ n`)
+- `dvd_P_iff_sq_modEq_one_of_dvd`: for `p ∣ n` and `k ≤ n`, `p ∣ P n k ↔ k ^ 2 ≡ 1 [MOD p]`
+- **Theorem C (`exists_not_dvd_P`, `no_finite_covering`, `no_finite_covering_six_mul`):**
+  no finite set `Q` of integers `> 1` can cover all `k : ℕ` (nor all `j : ℕ` for `n = 6 * m`)
+  via `q ∣ P n k`.
+-/
+
+@[expose] public section
+
+namespace ProofGen.A109905
+
+/-- For every `m, j : ℕ`, `P (6 * m) (6 * j) ≡ 1 (mod 36)`. -/
+theorem P_six_mul_mod_36 (m j : ℕ) : P (6 * m) (6 * j) % 36 = 1 := by
+  rw [P_six_mul_eq]
+  have h : 36 * j * (m - j) = 36 * (j * (m - j)) := by ring
+  rw [h, Nat.mul_add_mod_self_left]
+
+/-- When `m` is odd, `P (6 * m) (6 * j) ≡ 1 (mod 72)` for every `j : ℕ`. -/
+theorem P_six_mul_mod_72_of_odd {m j : ℕ} (hm : Odd m) :
+    P (6 * m) (6 * j) % 72 = 1 := by
+  rw [P_six_mul_eq]
+  have heven : Even (j * (m - j)) := by
+    rw [Nat.even_mul]
+    rcases Nat.even_or_odd j with hj | hj
+    · exact Or.inl hj
+    · exact Or.inr (Nat.Odd.sub_odd hm hj)
+  obtain ⟨t, ht⟩ := heven
+  have h : 36 * j * (m - j) = 72 * t := by
+    rw [mul_assoc, ht]
+    ring
+  rw [h, Nat.mul_add_mod_self_left]
+
+/-- Exact 2-adic divisibility characterization: for `k ≤ n`, `2 ∣ P n k ↔ Even n ∧ Odd k`. -/
+theorem two_dvd_P_iff {n k : ℕ} (hle : k ≤ n) : 2 ∣ P n k ↔ Even n ∧ Odd k := by
+  rw [Nat.dvd_iff_mod_eq_zero, Nat.even_iff, Nat.odd_iff, P]
+  have hsum : n - k + k = n := Nat.sub_add_cancel hle
+  have hk2 : k % 2 = 0 ∨ k % 2 = 1 := by omega
+  have hn2 : n % 2 = 0 ∨ n % 2 = 1 := by omega
+  rcases hk2 with hk2 | hk2 <;> rcases hn2 with hn2 | hn2
+  · have hnk : (n - k) % 2 = 0 := by omega
+    rw [Nat.add_mod, Nat.mul_mod, hk2, hnk, hn2]
+    norm_num
+  · have hnk : (n - k) % 2 = 1 := by omega
+    rw [Nat.add_mod, Nat.mul_mod, hk2, hnk, hn2]
+    norm_num
+  · have hnk : (n - k) % 2 = 1 := by omega
+    rw [Nat.add_mod, Nat.mul_mod, hk2, hnk, hn2]
+    norm_num
+  · have hnk : (n - k) % 2 = 0 := by omega
+    rw [Nat.add_mod, Nat.mul_mod, hk2, hnk, hn2]
+    norm_num
+
+/-- Exact prime-modulus divisibility for `p ∣ n` and `k ≤ n`:
+`p ∣ P n k ↔ k ^ 2 ≡ 1 [MOD p]`. -/
+theorem dvd_P_iff_sq_modEq_one_of_dvd {p n k : ℕ} (hpn : p ∣ n) (hle : k ≤ n) :
+    p ∣ P n k ↔ k ^ 2 ≡ 1 [MOD p] := by
+  constructor
+  · intro hd
+    have hz : ((P n k : ℕ) : ZMod p) = 0 := (ZMod.natCast_eq_zero_iff _ _).mpr hd
+    have hident : ((P n k : ℕ) : ZMod p) = 1 - (k : ZMod p) ^ 2 := by
+      unfold P
+      push_cast [hle]
+      have hn0 : (n : ZMod p) = 0 := (ZMod.natCast_eq_zero_iff n p).mpr hpn
+      rw [hn0]
+      ring
+    rw [hident] at hz
+    have hk : (k : ZMod p) ^ 2 = 1 := (sub_eq_zero.mp hz).symm
+    exact (ZMod.natCast_eq_natCast_iff (k ^ 2) 1 p).mp (by simpa using hk)
+  · intro hk
+    exact dvd_P_of_dvd_n_of_sq_modEq_one hpn hk hle
+
+/-- If `q ∣ k` and `q > 1`, then `q ∤ P n k` (since `P n k ≡ 1 (mod q)`). -/
+theorem not_dvd_P_of_dvd_k {q n k : ℕ} (hq : 1 < q) (hdk : q ∣ k) : ¬ q ∣ P n k := by
+  intro hd
+  unfold P at hd
+  have h1 : q ∣ k * (n - k) := dvd_mul_of_dvd_left hdk (n - k)
+  have h2 : q ∣ 1 := (Nat.dvd_add_right h1).mp hd
+  exact (Nat.not_lt_of_ge (Nat.le_of_dvd (by decide) h2)) hq
+
+/-- Theorem C (CRT obstruction): for any `n` and any finite set `Q` of integers `> 1`,
+there exists `k` (`= ∏ q ∈ Q, q`, positive) such that no `q ∈ Q` divides `P n k`. -/
+theorem exists_not_dvd_P (n : ℕ) (Q : Finset ℕ) (hQ : ∀ q ∈ Q, 1 < q) :
+    ∃ k : ℕ, 0 < k ∧ k = Q.prod id ∧ ∀ q ∈ Q, ¬ q ∣ P n k := by
+  refine ⟨Q.prod id, ?_, rfl, ?_⟩
+  · exact Nat.pos_of_ne_zero <| Finset.prod_ne_zero_iff.mpr fun q hq =>
+      Nat.ne_of_gt (lt_trans Nat.zero_lt_one (hQ q hq))
+  · intro q hq
+    exact not_dvd_P_of_dvd_k (hQ q hq) (Finset.dvd_prod_of_mem id hq)
+
+/-- Corollary of Theorem C: no finite set of moduli `> 1` covers all `k : ℕ`. -/
+theorem no_finite_covering (n : ℕ) (Q : Finset ℕ) (hQ : ∀ q ∈ Q, 1 < q) :
+    ¬ ∀ k : ℕ, ∃ q ∈ Q, q ∣ P n k := by
+  intro hcov
+  obtain ⟨k, _, _, hnot⟩ := exists_not_dvd_P n Q hQ
+  obtain ⟨q, hq, hd⟩ := hcov k
+  exact hnot q hq hd
+
+/-- Theorem C for the `6 ∣ n` reduction: no finite set of moduli `> 1` covers all
+`j : ℕ` for `P (6 * m) (6 * j) = 36 * j * (m - j) + 1`. -/
+theorem no_finite_covering_six_mul (m : ℕ) (Q : Finset ℕ) (hQ : ∀ q ∈ Q, 1 < q) :
+    ¬ ∀ j : ℕ, ∃ q ∈ Q, q ∣ P (6 * m) (6 * j) := by
+  intro hcov
+  set j0 : ℕ := Q.prod id
+  obtain ⟨q, hq, hd⟩ := hcov j0
+  have hdk : q ∣ 6 * j0 := dvd_mul_of_dvd_right (Finset.dvd_prod_of_mem id hq) 6
+  exact not_dvd_P_of_dvd_k (hQ q hq) hdk hd
+
+/-- Exact `2`-adic mod-4 classification (Agent 2, Lemma L4):
+`4 ∣ P n k ↔ 4 ∣ n ∧ Odd k` (for `k ≤ n`). -/
+theorem four_dvd_P_iff {n k : ℕ} (hle : k ≤ n) : 4 ∣ P n k ↔ 4 ∣ n ∧ Odd k := by
+  have hcast : ∀ a b : ℕ, (a : ZMod 4) = ((a % 4 : ℕ) : ZMod 4) := fun a _ => by
+    rw [ZMod.natCast_eq_natCast_iff]; exact (Nat.mod_modEq a 4).symm
+  have h4 : ∀ n' k' : ZMod 4, (k' * (n' - k') + 1 = 0) ↔ (n' = 0 ∧ (k' = 1 ∨ k' = 3)) := by
+    decide
+  rw [← ZMod.natCast_eq_zero_iff (P n k) 4, ← ZMod.natCast_eq_zero_iff n 4]
+  have hP : ((P n k : ℕ) : ZMod 4) = (k : ZMod 4) * ((n : ZMod 4) - (k : ZMod 4)) + 1 := by
+    unfold P; push_cast [hle]; ring
+  rw [hP, h4]
+  have hkodd : Odd k ↔ (k : ZMod 4) = 1 ∨ (k : ZMod 4) = 3 := by
+    rw [Nat.odd_iff, hcast k 4, show k % 2 = (k % 4) % 2 by omega]
+    have : k % 4 = 0 ∨ k % 4 = 1 ∨ k % 4 = 2 ∨ k % 4 = 3 := by omega
+    rcases this with r | r | r | r <;> (rw [r]; decide)
+  exact and_congr_right fun _ => hkodd.symm
+
+/-- Helper: every odd natural number squares to `1` in `ZMod 8`. -/
+private theorem odd_sq_zmod8 {k : ℕ} (hodd : k % 2 = 1) : (k : ZMod 8) ^ 2 = 1 := by
+  have hcast : (k : ZMod 8) = ((k % 8 : ℕ) : ZMod 8) := by
+    rw [ZMod.natCast_eq_natCast_iff]; exact (Nat.mod_modEq k 8).symm
+  rw [hcast]
+  have : k % 8 = 1 ∨ k % 8 = 3 ∨ k % 8 = 5 ∨ k % 8 = 7 := by omega
+  rcases this with r | r | r | r <;> (rw [r]; decide)
+
+/-- Exact `2`-adic mod-8 classification (Agent 2, Lemma L4):
+`8 ∣ P n k ↔ 8 ∣ n ∧ Odd k` (for `k ≤ n`). -/
+theorem eight_dvd_P_iff {n k : ℕ} (hle : k ≤ n) : 8 ∣ P n k ↔ 8 ∣ n ∧ Odd k := by
+  rw [← ZMod.natCast_eq_zero_iff (P n k) 8, ← ZMod.natCast_eq_zero_iff n 8, Nat.odd_iff]
+  have hP : ((P n k : ℕ) : ZMod 8) = (k : ZMod 8) * ((n : ZMod 8) - (k : ZMod 8)) + 1 := by
+    unfold P; push_cast [hle]; ring
+  rw [hP]
+  constructor
+  · intro hkn
+    have hodd : k % 2 = 1 := by
+      by_contra hne
+      have hk2 : k % 2 = 0 := by omega
+      have h2 : 2 ∣ P n k := by
+        have h8 : 8 ∣ P n k := (ZMod.natCast_eq_zero_iff (P n k) 8).mp (hP.symm ▸ hkn)
+        exact dvd_trans (by decide : 2 ∣ 8) h8
+      have hodd' : Odd k := ((two_dvd_P_iff hle).mp h2).2
+      have := Nat.odd_iff.mp hodd'
+      omega
+    have hsq : (k : ZMod 8) ^ 2 = 1 := odd_sq_zmod8 hodd
+    have hmul : (k : ZMod 8) * (n : ZMod 8) = 0 := by
+      have hexp : (k : ZMod 8) * (n : ZMod 8) =
+          ((k : ZMod 8) * ((n : ZMod 8) - (k : ZMod 8)) + 1) + ((k : ZMod 8) ^ 2 - 1) := by ring
+      rw [hexp, hkn, hsq]; ring
+    have hn0 : (n : ZMod 8) = 0 := by
+      have := congrArg ((k : ZMod 8) * ·) hmul
+      simp only [mul_zero, ← mul_assoc, ← sq, hsq, one_mul] at this
+      exact this
+    exact ⟨hn0, hodd⟩
+  · rintro ⟨hn0, hodd⟩
+    rw [hn0, ← odd_sq_zmod8 hodd]; ring
+
+/-- Exact `f_m(j) = P (6 * m) (6 * j)` mod `72` classification (Agent 1, §2.4):
+for `j ≤ m`, `P (6 * m) (6 * j) % 72 = 37 ↔ Even m ∧ Odd j` (otherwise `% 72 = 1`). -/
+theorem P_six_mul_mod_72_eq_37_iff {m j : ℕ} (hjm : j ≤ m) :
+    P (6 * m) (6 * j) % 72 = 37 ↔ Even m ∧ Odd j := by
+  rw [P_six_mul_eq, Nat.even_iff, Nat.odd_iff]
+  have h1 : 36 * j * (m - j) + 1 = 36 * (j * (m - j)) + 1 := by ring
+  rw [h1]
+  have hmod : (36 * (j * (m - j)) + 1) % 72 = 36 * ((j * (m - j)) % 2) + 1 := by
+    have hq := Nat.div_add_mod (j * (m - j)) 2
+    omega
+  rw [hmod]
+  have hprod : (j * (m - j)) % 2 = 1 ↔ m % 2 = 0 ∧ j % 2 = 1 := by
+    rw [Nat.mul_mod]
+    have hj2 : j % 2 = 0 ∨ j % 2 = 1 := by omega
+    have hm2 : m % 2 = 0 ∨ m % 2 = 1 := by omega
+    rcases hj2 with hj2 | hj2 <;> rcases hm2 with hm2 | hm2
+    · simp [hj2, hm2]
+    · simp [hj2, hm2]
+    · have hmj : (m - j) % 2 = 1 := by omega
+      simp [hj2, hm2, hmj]
+    · have hmj : (m - j) % 2 = 0 := by omega
+      simp [hj2, hm2, hmj]
+  constructor
+  · intro h
+    exact hprod.mp (by omega)
+  · intro h
+    rw [hprod.mpr h]
+
+end ProofGen.A109905

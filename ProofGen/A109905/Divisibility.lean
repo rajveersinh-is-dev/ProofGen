@@ -1,0 +1,186 @@
+module
+
+public import ProofGen.A109905.BasicLemmas
+public import Mathlib.Data.ZMod.Basic
+
+/-!
+# OEIS A109905 — Divisibility and Modular Reduction Theorems
+
+General structural divisibility reductions for `P_n(k) = k(n - k) + 1`:
+- Parity reduction (`2 ∣ n`, `k` odd ⇒ `2 ∣ P_n(k)`, composite for `n ≥ 4`)
+- Mod-3 reduction (`3 ∣ n`, `3 ∤ k` ⇒ `3 ∣ P_n(k)`, composite for `n ≥ 6`)
+- Combined `6 ∣ n` reduction (any prime candidate `P_{6m}(k)` forces `6 ∣ k`)
+- Reduced polynomial identity: `P (6 * m) (6 * j) = 36 * j * (m - j) + 1`
+- General prime-modulus reduction: `p.Prime`, `p ∣ n`, `k^2 ≡ 1 [MOD p]` ⇒ `p ∣ P_n(k)`,
+  and composite whenever `p < n`
+- Odd-prime quadratic-residue characterization in `ZMod p`:
+  `p ∣ P_n(k) ↔ ((n : ZMod p) - 2 * k)^2 = (n : ZMod p)^2 + 4`
+- Quadratic non-residue immunity: if `n^2 + 4` is not a square mod odd prime `p`,
+  then `p ∤ P_n(k)` for all `k ≤ n`.
+-/
+
+@[expose] public section
+
+namespace ProofGen.A109905
+
+/-- Parity reduction: if `n` is even and `k` is odd (with `k ≤ n`), then `2 ∣ P n k`. -/
+theorem two_dvd_P_of_even_odd {n k : ℕ} (hn : Even n) (hk : Odd k) (hle : k ≤ n) :
+    2 ∣ P n k := by
+  unfold P
+  rcases hn with ⟨m, rfl⟩
+  rcases hk with ⟨j, rfl⟩
+  have hz : (((2 * j + 1) * (m + m - (2 * j + 1)) + 1 : ℕ) : ℤ) =
+      2 * ((2 * j + 1) * ((m : ℤ) - (j : ℤ) - 1) + ((j : ℤ) + 1)) := by
+    push_cast [hle]
+    ring
+  have hd : (2 : ℤ) ∣ (((2 * j + 1) * (m + m - (2 * j + 1)) + 1 : ℕ) : ℤ) := ⟨_, hz⟩
+  exact_mod_cast hd
+
+/-- Parity compositeness: if `n ≥ 4` is even and `k` is odd in `[1, n / 2]`,
+`P n k` is not prime. -/
+theorem not_prime_P_of_even_odd {n k : ℕ} (hn4 : 4 ≤ n) (hn : Even n)
+    (hk : Odd k) (hk1 : 1 ≤ k) (hk2 : k ≤ n / 2) : ¬ (P n k).Prime := by
+  have hlt : 2 < P n k := lt_of_lt_of_le (by omega) (n_le_P hk1 hk2)
+  exact not_prime_of_dvd_of_lt (by decide) hlt (two_dvd_P_of_even_odd hn hk (by omega))
+
+/-- Divisibility by 3: if `3 ∣ n` and `¬ 3 ∣ k` (with `k ≤ n`), then `3 ∣ P n k`. -/
+theorem three_dvd_P_of_three_dvd_not_dvd {n k : ℕ} (hn : 3 ∣ n) (hk : ¬ 3 ∣ k) (hle : k ≤ n) :
+    3 ∣ P n k := by
+  unfold P
+  rcases hn with ⟨m, rfl⟩
+  have hr : k % 3 = 1 ∨ k % 3 = 2 := by omega
+  rcases hr with hr | hr
+  · have hq : k * (3 * m - k) % 3 = 2 := by
+      rw [Nat.mul_mod, hr, show (3 * m - k) % 3 = 2 by omega]
+    exact Nat.dvd_of_mod_eq_zero (by omega)
+  · have hq : k * (3 * m - k) % 3 = 2 := by
+      rw [Nat.mul_mod, hr, show (3 * m - k) % 3 = 1 by omega]
+    exact Nat.dvd_of_mod_eq_zero (by omega)
+
+/-- Mod-3 compositeness: if `3 ∣ n`, `n ≥ 6`, `3 ∤ k`, `k ∈ [1, n / 2]`, `P n k` is not prime. -/
+theorem not_prime_P_of_three_dvd_not_dvd {n k : ℕ} (hn6 : 6 ≤ n) (hn : 3 ∣ n)
+    (hk : ¬ 3 ∣ k) (hk1 : 1 ≤ k) (hk2 : k ≤ n / 2) : ¬ (P n k).Prime := by
+  have hlt : 3 < P n k := lt_of_lt_of_le (by omega) (n_le_P hk1 hk2)
+  exact not_prime_of_dvd_of_lt (by decide) hlt (three_dvd_P_of_three_dvd_not_dvd hn hk (by omega))
+
+/--
+Combined `6 ∣ n` reduction: for `n ≥ 6` divisible by `6`, any `k ∈ [1, n / 2]` yielding
+a prime `P n k` must satisfy `6 ∣ k`.
+-/
+theorem six_dvd_of_prime_candidate {n k : ℕ} (hn6 : 6 ≤ n) (h6 : 6 ∣ n)
+    (hk1 : 1 ≤ k) (hk2 : k ≤ n / 2) (hp : (P n k).Prime) : 6 ∣ k := by
+  have heven : Even n := by
+    rcases h6 with ⟨m, rfl⟩; exact ⟨3 * m, by ring⟩
+  have h3n : 3 ∣ n := dvd_trans (by decide : 3 ∣ 6) h6
+  have h2k : 2 ∣ k := by
+    by_contra h
+    have hodd : Odd k := Nat.odd_iff.mpr (by omega)
+    exact not_prime_P_of_even_odd (by omega) heven hodd hk1 hk2 hp
+  have h3k : 3 ∣ k := by
+    by_contra h
+    exact not_prime_P_of_three_dvd_not_dvd hn6 h3n h hk1 hk2 hp
+  exact (Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide : Nat.Coprime 2 3) h2k h3k)
+
+/-- Reduced polynomial for `n = 6 * m`, `k = 6 * j`: `P (6 * m) (6 * j) = 36 * j * (m - j) + 1`. -/
+theorem P_six_mul_eq (m j : ℕ) : P (6 * m) (6 * j) = 36 * j * (m - j) + 1 := by
+  unfold P
+  have : 6 * m - 6 * j = 6 * (m - j) := (Nat.mul_sub_left_distrib 6 m j).symm
+  rw [this]
+  ring
+
+/-- Exact zero characterization for multiples of `6`:
+`a (6 * m) = 0` iff no `36j(m-j)+1` is prime. -/
+theorem a_six_mul_eq_zero_iff {m : ℕ} (hm : 1 ≤ m) :
+    a (6 * m) = 0 ↔ ∀ j ∈ Finset.Icc 1 (m / 2), ¬ (36 * j * (m - j) + 1).Prime := by
+  rw [a_eq_zero_iff]
+  constructor
+  · intro h j hj
+    rw [Finset.mem_Icc] at hj
+    have hk : 6 * j ∈ Finset.Icc 1 ((6 * m) / 2) := Finset.mem_Icc.mpr ⟨by omega, by omega⟩
+    have := h (6 * j) hk
+    rwa [P_six_mul_eq] at this
+  · intro h k hk hp
+    rw [Finset.mem_Icc] at hk
+    have h6k : 6 ∣ k := six_dvd_of_prime_candidate (by omega) ⟨m, rfl⟩ hk.1 hk.2 hp
+    rcases h6k with ⟨j, rfl⟩
+    rw [P_six_mul_eq] at hp
+    exact h j (Finset.mem_Icc.mpr ⟨by omega, by omega⟩) hp
+
+/-- Centered identity for `n = 6 * m`, `k = 6 * j` in `ℤ`:
+`P (6m) (6j) = 9m^2 + 1 - 9(m - 2j)^2`. -/
+theorem P_six_mul_centered_int {m j : ℕ} (hjm : j ≤ m) :
+    (P (6 * m) (6 * j) : ℤ) = 9 * (m : ℤ) ^ 2 + 1 - 9 * ((m : ℤ) - 2 * (j : ℤ)) ^ 2 := by
+  rw [P_six_mul_eq]
+  push_cast [hjm]
+  ring
+
+/--
+General prime-modulus congruence: for any `p` dividing `n`, `P n k ≡ 1 - k^2 (mod p)`,
+so whenever `k ^ 2 ≡ 1 [MOD p]` we obtain `p ∣ P n k`.
+-/
+theorem dvd_P_of_dvd_n_of_sq_modEq_one {p n k : ℕ} (hpn : p ∣ n)
+    (hk : k ^ 2 ≡ 1 [MOD p]) (hle : k ≤ n) : p ∣ P n k := by
+  have hzmod : ((P n k : ℕ) : ZMod p) = 0 := by
+    unfold P
+    push_cast [hle]
+    have hn0 : (n : ZMod p) = 0 := (ZMod.natCast_eq_zero_iff n p).mpr hpn
+    have hk1 : (k : ZMod p) ^ 2 = 1 := by
+      have := (ZMod.natCast_eq_natCast_iff (k ^ 2) 1 p).mpr hk
+      simpa using this
+    rw [hn0, ← hk1]
+    ring
+  exact (ZMod.natCast_eq_zero_iff (P n k) p).mp hzmod
+
+/--
+General prime-modulus compositeness criterion: if `p` is prime, `p ∣ n`, `p < n`,
+`k ∈ [1, n / 2]`, and `k ^ 2 ≡ 1 [MOD p]`, then `P n k` is composite.
+-/
+theorem not_prime_P_of_dvd_n_of_sq_modEq_one {p n k : ℕ} (hp : p.Prime)
+    (hpn : p ∣ n) (hpltn : p < n) (hk : k ^ 2 ≡ 1 [MOD p])
+    (hk1 : 1 ≤ k) (hk2 : k ≤ n / 2) : ¬ (P n k).Prime := by
+  have hlt : p < P n k := lt_of_lt_of_le hpltn (n_le_P hk1 hk2)
+  exact not_prime_of_dvd_of_lt hp.one_lt hlt (dvd_P_of_dvd_n_of_sq_modEq_one hpn hk (by omega))
+
+/--
+Exact divisibility characterization for any odd prime `p`:
+`p ∣ P_n(k) ↔ (n - 2k)^2 = n^2 + 4` in `ZMod p`.
+-/
+theorem dvd_P_iff_zmod_sq {p n k : ℕ} (hp : p.Prime) (hodd : p ≠ 2) (hle : k ≤ n) :
+    p ∣ P n k ↔ ((n : ZMod p) - 2 * (k : ZMod p)) ^ 2 = (n : ZMod p) ^ 2 + 4 := by
+  have h4ne : (4 : ZMod p) ≠ 0 := by
+    intro h4
+    have hd : p ∣ 4 := (ZMod.natCast_eq_zero_iff 4 p).mp (by simpa using h4)
+    have hle4 : p ≤ 4 := Nat.le_of_dvd (by decide) hd
+    have hge2 : 2 ≤ p := hp.two_le
+    interval_cases p
+    · exact hodd rfl
+    · norm_num at hd
+    · exact absurd hp (by decide)
+  have hident : (4 : ZMod p) * ((P n k : ℕ) : ZMod p) =
+      (n : ZMod p) ^ 2 + 4 - ((n : ZMod p) - 2 * (k : ZMod p)) ^ 2 := by
+    have hz := congrArg (fun t : ℤ => (t : ZMod p)) (four_mul_P_int hle)
+    simpa using hz
+  constructor
+  · intro hd
+    have h0 : ((P n k : ℕ) : ZMod p) = 0 := (ZMod.natCast_eq_zero_iff (P n k) p).mpr hd
+    rw [h0, mul_zero] at hident
+    exact (sub_eq_zero.mp hident.symm).symm
+  · intro hsq
+    rw [hsq, sub_self] at hident
+    have h4mul : ((4 * P n k : ℕ) : ZMod p) = 0 := by simpa using hident
+    have hd4mul : p ∣ 4 * P n k := (ZMod.natCast_eq_zero_iff (4 * P n k) p).mp h4mul
+    rcases hp.dvd_mul.mp hd4mul with hd4 | hdP
+    · exact absurd ((ZMod.natCast_eq_zero_iff 4 p).mpr hd4) (by simpa using h4ne)
+    · exact hdP
+
+/--
+Quadratic non-residue immunity: if `n^2 + 4` is not a square in `ZMod p` for an odd prime `p`,
+then `p` never divides `P_n(k)` for any `k ≤ n`.
+-/
+theorem not_dvd_P_of_not_isSquare {p n k : ℕ} (hp : p.Prime) (hodd : p ≠ 2)
+    (hnsq : ¬ IsSquare ((n : ZMod p) ^ 2 + 4)) (hle : k ≤ n) : ¬ p ∣ P n k := by
+  intro hd
+  rw [dvd_P_iff_zmod_sq hp hodd hle] at hd
+  exact hnsq ⟨(n : ZMod p) - 2 * (k : ZMod p), by rw [← sq, hd]⟩
+
+end ProofGen.A109905
