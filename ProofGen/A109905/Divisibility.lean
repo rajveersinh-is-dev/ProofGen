@@ -217,4 +217,55 @@ theorem not_dvd_two_P_of_ge_n {p n k₁ k₂ : ℕ} (hp : p.Prime)
   · exact absurd hA (Nat.not_dvd_of_pos_of_lt (by omega) (by omega))
   · exact absurd hB (Nat.not_dvd_of_pos_of_lt (by omega) (by omega))
 
+/-- Multiplicity rigidity for primes `p > n / 2`: if `p` divides both `P n k₁` and `P n k₂`
+with `1 ≤ k₁ < k₂ ≤ n / 2`, then necessarily `k₁ + k₂ = n - p`. -/
+theorem add_eq_sub_of_dvd_two_P_of_gt_half {p n k₁ k₂ : ℕ} (hp : p.Prime)
+    (h1 : 1 ≤ k₁) (h12 : k₁ < k₂) (h2 : k₂ ≤ n / 2) (hgt : n / 2 < p)
+    (hd1 : p ∣ P n k₁) (hd2 : p ∣ P n k₂) :
+    k₁ + k₂ = n - p := by
+  rcases dvd_sub_or_add_of_dvd_two_P hp h1 h12 h2 hd1 hd2 with hA | hB
+  · exact absurd hA (Nat.not_dvd_of_pos_of_lt (by omega) (by omega))
+  · obtain ⟨t, ht⟩ := hB
+    have hpos : 0 < n - k₁ - k₂ := by omega
+    have hlt : n - k₁ - k₂ < 2 * p := by omega
+    have ht1 : t = 1 := by nlinarith
+    rw [ht1, mul_one] at ht
+    omega
+
+/-- At most 2 candidates in `[1, n / 2]` are divisible by any prime `p > n / 2`. -/
+theorem card_dvd_P_le_two_of_gt_half {p n : ℕ} (hp : p.Prime) (hgt : n / 2 < p) :
+    ((Finset.Icc 1 (n / 2)).filter (fun k => p ∣ P n k)).card ≤ 2 := by
+  by_contra h
+  push Not at h
+  set S := (Finset.Icc 1 (n / 2)).filter (fun k => p ∣ P n k)
+  obtain ⟨k₁, hk₁, k₂, hk₂, hne12⟩ := Finset.one_lt_card.mp (by omega : 1 < S.card)
+  have hS2 : 0 < (S.erase k₁ |>.erase k₂).card := by
+    have c1 : (S.erase k₁).card = S.card - 1 := Finset.card_erase_of_mem hk₁
+    have hk2' : k₂ ∈ S.erase k₁ := Finset.mem_erase.mpr ⟨hne12.symm, hk₂⟩
+    have c2 : ((S.erase k₁).erase k₂).card = (S.erase k₁).card - 1 := Finset.card_erase_of_mem hk2'
+    omega
+  obtain ⟨k₃, hk₃⟩ := Finset.card_pos.mp hS2
+  have hne32 : k₃ ≠ k₂ := (Finset.mem_erase.mp hk₃).1
+  have hk₃' : k₃ ∈ S.erase k₁ := (Finset.mem_erase.mp hk₃).2
+  have hne31 : k₃ ≠ k₁ := (Finset.mem_erase.mp hk₃').1
+  have hk₃S : k₃ ∈ S := (Finset.mem_erase.mp hk₃').2
+  have mem : ∀ x ∈ S, 1 ≤ x ∧ x ≤ n / 2 ∧ p ∣ P n x := by
+    intro x hx
+    simp only [S, Finset.mem_filter, Finset.mem_Icc] at hx
+    exact ⟨hx.1.1, hx.1.2, hx.2⟩
+  have ⟨h1a, h1b, h1c⟩ := mem k₁ hk₁
+  have ⟨h2a, h2b, h2c⟩ := mem k₂ hk₂
+  have ⟨h3a, h3b, h3c⟩ := mem k₃ hk₃S
+  have pair : ∀ a b, 1 ≤ a → a < b → b ≤ n / 2 → p ∣ P n a → p ∣ P n b → a + b = n - p :=
+    fun a b ha hab hb da db => add_eq_sub_of_dvd_two_P_of_gt_half hp ha hab hb hgt da db
+  have sym : ∀ a b, 1 ≤ a → a ≤ n / 2 → 1 ≤ b → b ≤ n / 2 → a ≠ b →
+      p ∣ P n a → p ∣ P n b → a + b = n - p := by
+    intro a b ha1 ha2 hb1 hb2 hne da db
+    rcases lt_or_gt_of_ne hne with hlt | hlt
+    · exact pair a b ha1 hlt hb2 da db
+    · rw [add_comm]; exact pair b a hb1 hlt ha2 db da
+  have e12 := sym k₁ k₂ h1a h1b h2a h2b hne12 h1c h2c
+  have e13 := sym k₁ k₃ h1a h1b h3a h3b hne31.symm h1c h3c
+  omega
+
 end ProofGen.A109905

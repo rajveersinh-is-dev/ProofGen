@@ -51,4 +51,35 @@ theorem a_pos_iff_exists_shifted_prime_factorization (n : ℕ) :
       omega
     rwa [hPu]
 
+/-- Coprimality of `k` and `1 - k^2` (enabling Dirichlet / Siegel–Walfisz on
+`P_n(k) = k * n + (1 - k^2)`). -/
+theorem bezout_k_one_sub_k_sq (k : ℤ) : k * k + 1 * (1 - k ^ 2) = 1 := by
+  ring
+
+/-- `Nat.Coprime k (k^2 - 1)` for `k ≥ 1`, enabling Dirichlet / Siegel–Walfisz on
+`P_n(k) = k * n + (1 - k^2) ≡ 1 (mod k)`. -/
+theorem coprime_k_sq_sub_one {k : ℕ} (hk : 1 ≤ k) : Nat.Coprime k (k ^ 2 - 1) := by
+  have h : k ∣ k ^ 2 := ⟨k, by ring⟩
+  rw [Nat.coprime_comm]
+  refine Nat.coprime_of_dvd' fun p _ hd1 hd2 => ?_
+  have hsub : p ∣ k ^ 2 - (k ^ 2 - 1) := Nat.dvd_sub (dvd_trans hd2 h) hd1
+  have hone : k ^ 2 - (k ^ 2 - 1) = 1 := by
+    have hge : 1 ≤ k ^ 2 := by nlinarith
+    omega
+  rwa [hone] at hsub
+
+/-- Corrected Wave 3 determinant identity for the pair of linear forms
+`L₁(n) = k₁ n + (1 - k₁^2)` and `L₂(n) = k₂ n + (1 - k₂^2)`. -/
+theorem det_pair_linear_forms (k₁ k₂ : ℤ) :
+    k₁ * (1 - k₂ ^ 2) - k₂ * (1 - k₁ ^ 2) = (k₁ - k₂) * (1 + k₁ * k₂) := by
+  ring
+
+/-- Non-vanishing of the pair determinant for distinct positive `k₁ < k₂`. -/
+theorem det_pair_linear_forms_ne_zero {k₁ k₂ : ℕ} (h12 : k₁ < k₂) :
+    ((k₁ : ℤ) * (1 - (k₂ : ℤ) ^ 2) - (k₂ : ℤ) * (1 - (k₁ : ℤ) ^ 2)) ≠ 0 := by
+  rw [det_pair_linear_forms]
+  have h1 : (k₁ : ℤ) - (k₂ : ℤ) < 0 := by omega
+  have h2 : (0 : ℤ) < 1 + (k₁ : ℤ) * (k₂ : ℤ) := by positivity
+  exact ne_of_lt (mul_neg_of_neg_of_pos h1 h2)
+
 end ProofGen.A109905

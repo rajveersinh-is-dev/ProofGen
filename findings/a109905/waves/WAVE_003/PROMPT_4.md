@@ -1,0 +1,8 @@
+Do NOT call any tools. Write a rigorous, self-contained Markdown report (700-1000 words) for Project A109905 Wave 3 Agent 4 (Multi-Prime Structured Families & Pairwise-Coprimality Consequences).
+Problem: P_n(k) = k(n-k)+1. Known zeros {1,6,30,54}.
+Already Lean-verified: for n = 2*3^b, P(6j) = 36j(3^{b-1}-j)+1, 5 never divides when b even (b>=2), 7 never divides when 3 nmid b (b>=1), general periodicity mod ord_q(9). Also: for p >= n, all P_n(k) (1<=k<=n/2) are pairwise coprime at p!
+Cover with COMPLETE proofs:
+1. Family n = 2 * 3^b: extend the periodic immunity rules explicitly to q = 11 (ord=5: b%5 in {0,1,4} => 0 classes) and q = 13 (ord=3: 3|b => 0 classes), and find ALL residue classes b mod 30 where {5, 7, 11, 13} are ALL dead (i.e., zero prime hits from {2,3,5,7,11,13} across ALL j in [1, (3^{b-1}-1)/2]!). Prove what that forces on any zero n = 2*3^b!
+2. Family n = 2 * 3^b * 5^c (generalizing 30 = 2*3*5!): derive exact survivor polynomial (k = 6j, j != ±6^{-1} mod 5 => j % 5 != 1, 4, i.e., j % 5 in {0, 2, 3}!), exact survivor count, and exact periodic Legendre rules for q = 7, 11, 13 in terms of (b, c)!
+3. Exact multiplicity theorem for primes p in (n/2, n): prove that if p.Prime, n/2 < p < n, and p | P_n(k1) and p | P_n(k2) with 1 <= k1 < k2 <= n/2, then k1 + k2 = n - p! Hence deduce an exact upper bound on #{k in [1, n/2] : p | P_n(k)} (at most 2, and if n-p is odd/small even fewer — check exact condition!).
+4. Can this sharp multiplicity bound (<= 2 for p in (n/2, n), <= 1 for p >= n) be combined with a(n) = 0? Check honestly and finish with a 3-line summary.

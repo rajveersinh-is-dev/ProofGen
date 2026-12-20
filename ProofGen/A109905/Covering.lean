@@ -144,4 +144,111 @@ theorem lcm_covering_primes_gt {n : ℕ} (Q : Finset ℕ) (hQ : ∀ q ∈ Q, q.P
 `d^2 ≡ 4^2 + 4 (mod 2)` on all even `d`, yet `¬ (4 < ({2} : Finset ℕ).lcm id)`. -/
 theorem lcm_q2_regression : ¬ (4 < ({2} : Finset ℕ).lcm id) := by decide
 
+/-- Exact Jacobsthal character sum (Wave 3 Agent 1):
+for every odd prime `p`, `∑ n : ZMod p, legendreSym p ((n.val : ℤ) ^ 2 + 4) = -1`. -/
+theorem sum_legendreSym_n_sq_add_four (p : ℕ) [Fact p.Prime] (hodd : p ≠ 2) :
+    ∑ n : ZMod p, legendreSym p ((n.val : ℤ) ^ 2 + 4) = -1 := by
+  classical
+  have hp : p.Prime := Fact.out
+  have h2ne : (2 : ZMod p) ≠ 0 := by
+    intro hz
+    have hd : p ∣ 2 := (ZMod.natCast_eq_zero_iff 2 p).mp hz
+    have hle : p ≤ 2 := Nat.le_of_dvd (by decide) hd
+    have hge : 2 ≤ p := hp.two_le
+    exact hodd (by omega)
+  have h4ne : (4 : ZMod p) ≠ 0 := by
+    rw [show (4 : ZMod p) = 2 * 2 by norm_num]
+    exact mul_ne_zero h2ne h2ne
+  let S : Finset (ZMod p × ZMod p) :=
+    Finset.univ.filter fun q => q.2 ^ 2 = q.1 ^ 2 + 4
+  let T : Finset (ZMod p) := Finset.univ.filter fun u => u ≠ 0
+  have hST : S.card = T.card := by
+    refine Finset.card_bij (fun q _ => q.2 - q.1) ?_ ?_ ?_
+    · intro q hq
+      have heq : q.2 ^ 2 = q.1 ^ 2 + 4 := (Finset.mem_filter.mp hq).2
+      refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩
+      intro hsub
+      have hmul : (q.2 - q.1) * (q.2 + q.1) = 4 := by
+        calc (q.2 - q.1) * (q.2 + q.1) = q.2 ^ 2 - q.1 ^ 2 := by ring
+          _ = 4 := by rw [heq]; ring
+      rw [hsub, zero_mul] at hmul
+      exact h4ne hmul.symm
+    · intro q₁ hq₁ q₂ hq₂ heq
+      have e1 : (q₁.2 - q₁.1) * (q₁.2 + q₁.1) = 4 := by
+        have h := (Finset.mem_filter.mp hq₁).2
+        calc (q₁.2 - q₁.1) * (q₁.2 + q₁.1) = q₁.2 ^ 2 - q₁.1 ^ 2 := by ring
+          _ = 4 := by rw [h]; ring
+      have e2 : (q₂.2 - q₂.1) * (q₂.2 + q₂.1) = 4 := by
+        have h := (Finset.mem_filter.mp hq₂).2
+        calc (q₂.2 - q₂.1) * (q₂.2 + q₂.1) = q₂.2 ^ 2 - q₂.1 ^ 2 := by ring
+          _ = 4 := by rw [h]; ring
+      have hne : q₁.2 - q₁.1 ≠ 0 := by
+        intro hz; rw [hz, zero_mul] at e1; exact h4ne e1.symm
+      have hadd : q₁.2 + q₁.1 = q₂.2 + q₂.1 := by
+        rw [← heq] at e2
+        exact mul_left_cancel₀ hne (e1.trans e2.symm)
+      have h2y : 2 * q₁.2 = 2 * q₂.2 := by
+        calc 2 * q₁.2 = (q₁.2 - q₁.1) + (q₁.2 + q₁.1) := by ring
+          _ = (q₂.2 - q₂.1) + (q₂.2 + q₂.1) := by rw [heq, hadd]
+          _ = 2 * q₂.2 := by ring
+      have h2x : 2 * q₁.1 = 2 * q₂.1 := by
+        calc 2 * q₁.1 = (q₁.2 + q₁.1) - (q₁.2 - q₁.1) := by ring
+          _ = (q₂.2 + q₂.1) - (q₂.2 - q₂.1) := by rw [heq, hadd]
+          _ = 2 * q₂.1 := by ring
+      exact Prod.ext (mul_left_cancel₀ h2ne h2x) (mul_left_cancel₀ h2ne h2y)
+    · intro u hu
+      have hune : u ≠ 0 := (Finset.mem_filter.mp hu).2
+      let x : ZMod p := (4 * u⁻¹ - u) * (2 : ZMod p)⁻¹
+      let y : ZMod p := (4 * u⁻¹ + u) * (2 : ZMod p)⁻¹
+      have h2inv : (2 : ZMod p) * (2 : ZMod p)⁻¹ = 1 := mul_inv_cancel₀ h2ne
+      have huinv : u * u⁻¹ = 1 := mul_inv_cancel₀ hune
+      have hsub : y - x = u := by
+        calc y - x = (2 * u) * (2 : ZMod p)⁻¹ := by dsimp [x, y]; ring
+          _ = u * ((2 : ZMod p) * (2 : ZMod p)⁻¹) := by ring
+          _ = u := by rw [h2inv, mul_one]
+      have hsum : y + x = 4 * u⁻¹ := by
+        calc y + x = (2 * (4 * u⁻¹)) * (2 : ZMod p)⁻¹ := by dsimp [x, y]; ring
+          _ = (4 * u⁻¹) * ((2 : ZMod p) * (2 : ZMod p)⁻¹) := by ring
+          _ = 4 * u⁻¹ := by rw [h2inv, mul_one]
+      refine ⟨(x, y), Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩, hsub⟩
+      have hdiff : y ^ 2 - x ^ 2 = 4 := by
+        calc y ^ 2 - x ^ 2 = (y - x) * (y + x) := by ring
+          _ = u * (4 * u⁻¹) := by rw [hsub, hsum]
+          _ = 4 * (u * u⁻¹) := by ring
+          _ = 4 := by rw [huinv, mul_one]
+      exact eq_add_of_sub_eq' hdiff
+  have hTcard : T.card = p - 1 := by
+    have : T = Finset.univ.erase (0 : ZMod p) := by
+      ext u; simp [T]
+    rw [this, Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ, ZMod.card]
+  have hScard_int : (S.card : ℤ) = ∑ n : ZMod p, (legendreSym p ((n.val : ℤ) ^ 2 + 4) + 1) := by
+    have hfib : S.card =
+        ∑ n : ZMod p, (Finset.univ.filter (fun y : ZMod p => y ^ 2 = n ^ 2 + 4)).card := by
+      simp only [S]
+      rw [← Finset.card_sigma]
+      refine Finset.card_bij (fun q _ => ⟨q.1, q.2⟩) ?_ ?_ ?_
+      · intro q hq; simpa using hq
+      · intro q₁ _ q₂ _ h
+        exact Prod.ext (congrArg Sigma.fst h) (by simpa using congrArg Sigma.snd h)
+      · intro s hs
+        refine ⟨(s.1, s.2), ?_, rfl⟩
+        simpa using hs
+    rw [hfib, Nat.cast_sum]
+    refine Finset.sum_congr rfl fun n _ => ?_
+    have hcast : ((n.val : ℤ) ^ 2 + 4 : ZMod p) = n ^ 2 + 4 := by
+      push_cast
+      rw [ZMod.natCast_zmod_val]
+    have hset : Finset.univ.filter (fun y : ZMod p => y ^ 2 = n ^ 2 + 4) =
+        {y : ZMod p | y ^ 2 = ((n.val : ℤ) ^ 2 + 4 : ℤ)}.toFinset := by
+      ext y; simp
+    rw [hset]
+    exact legendreSym.card_sqrts p hodd ((n.val : ℤ) ^ 2 + 4)
+  have hsum_eq : ∑ n : ZMod p, (legendreSym p ((n.val : ℤ) ^ 2 + 4) + 1) = (p : ℤ) - 1 := by
+    rw [← hScard_int, hST, hTcard]
+    have hp1 : 1 ≤ p := hp.one_le
+    omega
+  rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, ZMod.card, nsmul_eq_mul,
+    mul_one] at hsum_eq
+  linarith
+
 end ProofGen.A109905

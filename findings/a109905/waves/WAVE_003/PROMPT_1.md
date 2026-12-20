@@ -1,0 +1,7 @@
+Do NOT call any tools. Write a rigorous, self-contained Markdown report (700-1000 words) for Project A109905 Wave 3 Agent 1 (Algebraic Structure: Exact Jacobsthal Sum & Complete p-adic Lifting).
+Problem: P_n(k) = k(n-k)+1, a(n) = sup{P_n(k) : 1 <= k <= floor(n/2), Prime(P_n(k))}. Known zeros: {1,6,30,54}.
+Prove completely:
+1. EXACT Jacobsthal character sum: for every odd prime p, prove sum_{n in F_p} ((n^2+4)/p) = -1 (via counting points on the conic y^2 - n^2 = 4, i.e., (y-n)(y+n) = 4!). Deduce exact counts of (chi = 0, +1, -1) for both p == 1 (mod 4) (z = 2, (p-3)/2, (p-1)/2) and p == 3 (mod 4) (z = 0, (p-1)/2, (p+1)/2), and prove E[S_p] = 1 + 1/(p(p-1)) for S_p(n) = 1 - chi_p(n)/(p-1), so prod_all_p E[S_p] = zeta(2)*zeta(3)/zeta(6)!
+2. Complete odd-prime p-adic root count c_{p^e}(n) = #{k mod p^e : p^e | P_n(k)} for ALL e >= 1, including the exact formula in the singular case p^2 | n^2+4 (parametrized by v_p(n^2+4) = s!).
+3. Odd-n vs even-n structural dichotomy: for odd n = 2t+1, P_n(k) is always odd (S_2 = 2), and P_n(k) = t(t+1)+1 - (t-k)(t+1-k). Derive exact mod-3, mod-4, and mod-8 behavior of P_{2t+1}(k) and check whether any algebraic identity constrains odd zeros n > 1.
+4. Lean 4 proof sketches for sum_legendreSym_n_sq_add_four and card_survivor_classes, plus 3-line summary.

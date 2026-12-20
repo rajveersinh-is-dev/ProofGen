@@ -316,4 +316,96 @@ theorem not_dvd_P_two_mul_three_pow_of_period {q b d j : ℕ} (hq : q.Prime) (ho
     pow_orderOf_eq_one, one_pow, mul_one]
   exact hnsq
 
+/-- Periodic mod-11 immunity for `n = 2 * 3^b` when `b % 5 ∈ {0, 1, 4}` (`b ≥ 1`):
+`11` never divides `P (2 * 3^b) (6 * j)` for any `j ≤ 3^(b - 1)`. -/
+theorem eleven_not_dvd_P_two_mul_three_pow_of_mod_5 {b j : ℕ} (hb : 1 ≤ b)
+    (h5 : b % 5 = 0 ∨ b % 5 = 1 ∨ b % 5 = 4) (hj : j ≤ 3 ^ (b - 1)) :
+    ¬ 11 ∣ P (2 * 3 ^ b) (6 * j) := by
+  have h6 : 2 * 3 ^ b = 6 * 3 ^ (b - 1) := by
+    obtain ⟨c, rfl⟩ := Nat.exists_eq_add_of_le' hb
+    simp [pow_succ]; ring
+  have hle : 6 * j ≤ 2 * 3 ^ b := by rw [h6]; omega
+  have hpow5 : (9 : ZMod 11) ^ 5 = 1 := by decide
+  have hsplit : (9 : ZMod 11) ^ b = (9 : ZMod 11) ^ (b % 5) := by
+    have hmul : b = 5 * (b / 5) + b % 5 := (Nat.div_add_mod b 5).symm
+    calc (9 : ZMod 11) ^ b = (9 : ZMod 11) ^ (5 * (b / 5) + b % 5) :=
+            congrArg ((9 : ZMod 11) ^ ·) hmul
+      _ = ((9 : ZMod 11) ^ 5) ^ (b / 5) * (9 : ZMod 11) ^ (b % 5) := by rw [pow_add, pow_mul]
+      _ = (9 : ZMod 11) ^ (b % 5) := by rw [hpow5, one_pow, one_mul]
+  apply not_dvd_P_of_not_isSquare (by decide) (by decide) _ hle
+  rw [disc_two_mul_three_pow_zmod, hsplit]
+  rcases h5 with h | h | h <;> rw [h]
+  · rintro ⟨r, hr⟩; have : ∀ x : ZMod 11, x * x ≠ 4 * ((9 : ZMod 11) ^ 0 + 1) := by decide
+    exact this r hr.symm
+  · rintro ⟨r, hr⟩; have : ∀ x : ZMod 11, x * x ≠ 4 * ((9 : ZMod 11) ^ 1 + 1) := by decide
+    exact this r hr.symm
+  · rintro ⟨r, hr⟩; have : ∀ x : ZMod 11, x * x ≠ 4 * ((9 : ZMod 11) ^ 4 + 1) := by decide
+    exact this r hr.symm
+
+/-- Periodic mod-13 immunity for `n = 2 * 3^b` when `3 ∣ b` (`b ≥ 1`):
+`13` never divides `P (2 * 3^b) (6 * j)` for any `j ≤ 3^(b - 1)`. -/
+theorem thirteen_not_dvd_P_two_mul_three_pow_of_three_dvd {b j : ℕ} (hb : 1 ≤ b)
+    (h3 : 3 ∣ b) (hj : j ≤ 3 ^ (b - 1)) : ¬ 13 ∣ P (2 * 3 ^ b) (6 * j) := by
+  have h6 : 2 * 3 ^ b = 6 * 3 ^ (b - 1) := by
+    obtain ⟨c, rfl⟩ := Nat.exists_eq_add_of_le' hb
+    simp [pow_succ]; ring
+  have hle : 6 * j ≤ 2 * 3 ^ b := by rw [h6]; omega
+  obtain ⟨t, rfl⟩ := h3
+  have hpow3 : (9 : ZMod 13) ^ 3 = 1 := by decide
+  apply not_dvd_P_of_not_isSquare (by decide) (by decide) _ hle
+  rw [disc_two_mul_three_pow_zmod, pow_mul, hpow3, one_pow]
+  rintro ⟨r, hr⟩
+  have : ∀ x : ZMod 13, x * x ≠ 4 * ((1 : ZMod 13) + 1) := by decide
+  exact this r hr.symm
+
+/-- Dichotomy (Wave 3 Agent 4): for EVERY `b : ℕ`, at least one of `7` or `13` has a square
+discriminant `(2 * 3^b)^2 + 4` modulo `q` (since `7` is live iff `3 ∣ b` and `13` is live
+iff `3 ∤ b`). Thus `{5, 7, 11, 13}` can never be simultaneously immune on `n = 2 * 3^b`. -/
+theorem seven_or_thirteen_isSquare_disc_two_mul_three_pow (b : ℕ) :
+    IsSquare (((2 * 3 ^ b : ℕ) : ZMod 7) ^ 2 + 4) ∨
+    IsSquare (((2 * 3 ^ b : ℕ) : ZMod 13) ^ 2 + 4) := by
+  by_cases h3 : 3 ∣ b
+  · left
+    obtain ⟨t, rfl⟩ := h3
+    rw [disc_two_mul_three_pow_zmod, pow_mul]
+    have hpow : (9 : ZMod 7) ^ 3 = 1 := by decide
+    rw [hpow, one_pow]
+    exact ⟨1, by decide⟩
+  · right
+    rw [disc_two_mul_three_pow_zmod]
+    have hpow3 : (9 : ZMod 13) ^ 3 = 1 := by decide
+    have hsplit : (9 : ZMod 13) ^ b = (9 : ZMod 13) ^ (b % 3) := by
+      have hmul : b = 3 * (b / 3) + b % 3 := (Nat.div_add_mod b 3).symm
+      calc (9 : ZMod 13) ^ b = (9 : ZMod 13) ^ (3 * (b / 3) + b % 3) :=
+              congrArg ((9 : ZMod 13) ^ ·) hmul
+        _ = ((9 : ZMod 13) ^ 3) ^ (b / 3) * (9 : ZMod 13) ^ (b % 3) := by rw [pow_add, pow_mul]
+        _ = (9 : ZMod 13) ^ (b % 3) := by rw [hpow3, one_pow, one_mul]
+    rw [hsplit]
+    have hm : b % 3 = 1 ∨ b % 3 = 2 := by omega
+    rcases hm with hm | hm <;> rw [hm]
+    · exact ⟨1, by decide⟩
+    · exact ⟨4, by decide⟩
+
+/-- Exact mod-5 survivor characterization for `n = 2 * 3^b * 5^c`, `k = 6 * j`
+(`b, c ≥ 1`, `6 * j ≤ 2 * 3^b * 5^c`): `5` avoids `P n (6 * j)` iff `j % 5 ∈ {0, 2, 3}`. -/
+theorem not_five_dvd_P_two_three_five_pow_iff {b c j : ℕ} (_hb : 1 ≤ b) (hc : 1 ≤ c)
+    (hle : 6 * j ≤ 2 * 3 ^ b * 5 ^ c) :
+    ¬ 5 ∣ P (2 * 3 ^ b * 5 ^ c) (6 * j) ↔ j % 5 = 0 ∨ j % 5 = 2 ∨ j % 5 = 3 := by
+  have h5n : 5 ∣ 2 * 3 ^ b * 5 ^ c :=
+    dvd_mul_of_dvd_right (dvd_pow_self 5 (by omega)) _
+  rw [dvd_P_iff_sq_modEq_one_of_dvd h5n hle]
+  have hmod : (6 * j) ^ 2 ≡ j ^ 2 [MOD 5] := by
+    have : 6 * j ≡ j [MOD 5] := by
+      change (6 * j) % 5 = j % 5
+      omega
+    exact this.pow 2
+  rw [show (6 * j) ^ 2 ≡ 1 [MOD 5] ↔ j ^ 2 ≡ 1 [MOD 5] from
+    ⟨fun h => hmod.symm.trans h, fun h => hmod.trans h⟩]
+  have hsq : j ^ 2 ≡ 1 [MOD 5] ↔ (j % 5) ^ 2 % 5 = 1 := by
+    change j ^ 2 % 5 = 1 % 5 ↔ (j % 5) ^ 2 % 5 = 1
+    rw [Nat.pow_mod]
+  rw [hsq]
+  have hr : j % 5 = 0 ∨ j % 5 = 1 ∨ j % 5 = 2 ∨ j % 5 = 3 ∨ j % 5 = 4 := by omega
+  rcases hr with r | r | r | r | r <;> simp [r]
+
 end ProofGen.A109905
