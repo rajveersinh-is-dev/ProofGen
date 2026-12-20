@@ -1,0 +1,56 @@
+TIMEOUT after 600.05s (limit 600s)
+--- STDOUT ---
+
+--- STDERR ---
+[0m
+> math-lead · subq-savant-1.4
+[0m✱ [0mGrep "A109905" [90min findings · 40 matches[0m
+[0m$ [0mGet-ChildItem -Recurse -Depth 3 findings\a109905 | Select-Object FullName, Length | Format-Table -AutoSize
+FullName                                                                                   Length
+--------                                                                                   ------
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves                                  
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\CURRENT_STATUS.md                2995  
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\INITIAL_RESEARCH.md              3646  
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\mathmind_baseline.json           54337 
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\PROOF_DEPENDENCIES.md            3909  
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\README.md                        1695  
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\RESEARCH_LEDGER.md               5005  
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\run_mathmind_baseline.py         5909  
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\run_wave.py                      4914  
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_001                         
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_002                         
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_001\AGENT1.log        7278  
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_001\AGENT1.md         27004 
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_001\AGENT2.log        30897 
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_001\AGENT2.md         24345 
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_001\AGENT3.log        9219  
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_001\AGENT3.md         24721 
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_001\AGENT4.log        4103  
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_001\AGENT4.md         19180 
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_001\AGENT5.log        171252
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_001\AGENT5.md         25925 
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_001\AGENT5_resume.log 4590  
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_001\PROMPT_1.md       4221  
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_001\PROMPT_2.md       6142  
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_001\PROMPT_3.md       6198  
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_001\PROMPT_4.md       10745 
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_001\PROMPT_5.md       4414  
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_001\SUMMARY.json      1021  
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_002\PROMPT_1.md       4367  
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_002\PROMPT_2.md       5972  
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_002\PROMPT_3.md       6510  
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_002\PROMPT_4.md       5734  
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_002\PROMPT_5.md       5311
+> math-lead · subq-savant-1.4
+[0m→ [0mRead findings/a109905/INITIAL_RESEARCH.md 
+[0m→ [0mRead findings/a109905/CURRENT_STATUS.md 
+[0m→ [0mRead findings/a109905/waves/WAVE_001/AGENT3.md 
+> math-lead · subq-savant-1.4
+[0m→ [0mRead ProofGen/A109905/Statement.lean 
+[0m→ [0mRead findings/a109905/waves/WAVE_002/PROMPT_3.md 
+> math-lead · subq-savant-1.4
+[0m→ [0mRead findings/a109905/RESEARCH_LEDGER.md 
+[0m✱ [0mGrep "Ford|moment|variance|28/27|dyadic|multiplication table|divisor" [90min findings/a109905/waves/WAVE_001 · 21 matches[0m
+> math-lead · subq-savant-1.4
+> math-lead · subq-savant-1.4
+

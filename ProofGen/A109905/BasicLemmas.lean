@@ -1,6 +1,8 @@
 module
 
 public import ProofGen.A109905.Statement
+public import Mathlib.Algebra.Polynomial.Degree.Domain
+public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.IntervalCases
@@ -333,5 +335,87 @@ theorem n_sq_add_four_eq_add_two_sq_sub_four_P_one {n : ℕ} (hn : 1 ≤ n) :
     n ^ 2 + 4 + 4 * P n 1 = (n + 2) ^ 2 := by
   rw [P_one_eq hn]
   ring
+
+/-- Corrected Agent 1 Theorem 4.3 (over `ℚ[X]`):
+if `g ^ 2 + 4 = q ^ 2` in `Polynomial ℚ`, then `g` must be constant (`g.natDegree = 0`).
+Note: unlike the original claim, infinitely many rational constants exist
+(e.g. `g = 8/3, q = 10/3`). -/
+theorem sq_add_four_poly_natDegree_zero (g q : Polynomial ℚ) (h : g ^ 2 + 4 = q ^ 2) :
+    g.natDegree = 0 := by
+  have hfac : (q - g) * (q + g) = 4 := by
+    have : (q - g) * (q + g) = q ^ 2 - g ^ 2 := by ring
+    rw [this, ← h]; ring
+  have h4ne : (4 : Polynomial ℚ) ≠ 0 := by
+    intro hz
+    have := congrArg (Polynomial.eval 0) hz
+    norm_num at this
+  have h1ne : q - g ≠ 0 := fun hz => by rw [hz, zero_mul] at hfac; exact h4ne hfac.symm
+  have h2ne : q + g ≠ 0 := fun hz => by rw [hz, mul_zero] at hfac; exact h4ne hfac.symm
+  have hdeg4 : (4 : Polynomial ℚ).natDegree = 0 := by
+    simp
+  have hsum : (q - g).natDegree + (q + g).natDegree = 0 := by
+    rw [← Polynomial.natDegree_mul h1ne h2ne, hfac, hdeg4]
+  have hd1 : (q - g).natDegree = 0 := by omega
+  have hd2 : (q + g).natDegree = 0 := by omega
+  have h2g : Polynomial.C (2 : ℚ) * g = (q + g) - (q - g) := by
+    have : Polynomial.C (2 : ℚ) = 2 := by exact Polynomial.C_ofNat 2
+    rw [this]; ring
+  have hd2g : (Polynomial.C (2 : ℚ) * g).natDegree = 0 := by
+    rw [h2g]
+    exact Nat.le_zero.mp ((Polynomial.natDegree_sub_le _ _).trans (by simp [hd1, hd2]))
+  by_cases hg0 : g = 0
+  · simp [hg0]
+  · have hCne : Polynomial.C (2 : ℚ) ≠ 0 := Polynomial.C_ne_zero.mpr (by norm_num)
+    rw [Polynomial.natDegree_mul hCne hg0, Polynomial.natDegree_C, zero_add] at hd2g
+    exact hd2g
+
+/-- Corrected Agent 1 Theorem 4.3 (over `ℤ[X]`):
+if `g ^ 2 + 4 = q ^ 2` in `Polynomial ℤ`, then `g = 0`. -/
+theorem sq_add_four_poly_int_eq_zero (g q : Polynomial ℤ) (h : g ^ 2 + 4 = q ^ 2) :
+    g = 0 := by
+  have hfac : (q - g) * (q + g) = 4 := by
+    have : (q - g) * (q + g) = q ^ 2 - g ^ 2 := by ring
+    rw [this, ← h]; ring
+  have h4ne : (4 : Polynomial ℤ) ≠ 0 := by
+    intro hz
+    have := congrArg (Polynomial.eval 0) hz
+    norm_num at this
+  have h1ne : q - g ≠ 0 := fun hz => by rw [hz, zero_mul] at hfac; exact h4ne hfac.symm
+  have h2ne : q + g ≠ 0 := fun hz => by rw [hz, mul_zero] at hfac; exact h4ne hfac.symm
+  have hdeg4 : (4 : Polynomial ℤ).natDegree = 0 := by
+    simp
+  have hsum : (q - g).natDegree + (q + g).natDegree = 0 := by
+    rw [← Polynomial.natDegree_mul h1ne h2ne, hfac, hdeg4]
+  have hd1 : (q - g).natDegree = 0 := by omega
+  have hd2 : (q + g).natDegree = 0 := by omega
+  have h2g : Polynomial.C (2 : ℤ) * g = (q + g) - (q - g) := by
+    have : Polynomial.C (2 : ℤ) = 2 := by exact Polynomial.C_ofNat 2
+    rw [this]; ring
+  have hdeg_g : g.natDegree = 0 := by
+    by_cases hg0 : g = 0
+    · simp [hg0]
+    · have hCne : Polynomial.C (2 : ℤ) ≠ 0 := Polynomial.C_ne_zero.mpr (by norm_num)
+      have hd2g : (Polynomial.C (2 : ℤ) * g).natDegree = 0 := by
+        rw [h2g]
+        exact Nat.le_zero.mp ((Polynomial.natDegree_sub_le _ _).trans (by simp [hd1, hd2]))
+      rw [Polynomial.natDegree_mul hCne hg0, Polynomial.natDegree_C, zero_add] at hd2g
+      exact hd2g
+  rw [Polynomial.eq_C_of_natDegree_eq_zero hdeg_g] at h ⊢
+  have hev := congrArg (Polynomial.eval 0) h
+  simp only [Polynomial.eval_add, Polynomial.eval_pow, Polynomial.eval_C,
+    Polynomial.eval_ofNat] at hev
+  have hc0 : g.coeff 0 = 0 := by
+    by_contra hne
+    have hpos : 0 < (g.coeff 0).natAbs := Int.natAbs_pos.mpr hne
+    have hsq : ((g.coeff 0).natAbs) ^ 2 + 4 = ((Polynomial.eval 0 q).natAbs) ^ 2 := by
+      have habs : ∀ z : ℤ, |z| ^ 2 = z ^ 2 := fun z => by
+        rcases abs_choice z with h | h
+        · rw [h]
+        · rw [h, neg_sq]
+      zify
+      rw [habs, habs]
+      exact hev
+    exact not_isSquare_n_sq_add_four hpos ⟨(Polynomial.eval 0 q).natAbs, by rw [← sq, hsq]⟩
+  simp [hc0]
 
 end ProofGen.A109905

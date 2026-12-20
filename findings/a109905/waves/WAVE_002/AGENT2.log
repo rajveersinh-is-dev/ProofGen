@@ -1,0 +1,429 @@
+CMD: opencode run --model subquadratic/subq-savant-1.4#high --auto --archived --title A109905-WAVE_002-Agent2 <prompt:5926 chars>
+EXIT: 0
+ELAPSED_S: 302.87
+--- STDOUT ---
+Now I'll write the Wave 2 / Agent 2 report.
+Done. Wrote `findings/a109905/waves/WAVE_002/AGENT2.md` (only that file; `ProofGen/` untouched).
+
+Content of the report:
+- **§2.1 (new, unconditional):** any covering prime set satisfies $\prod_{q\in Q} q \ge N/2$ (CRT period count). Consequences: $\max Q \gg \log N$ and $|Q| \gg \log N/\log\log N$.
+- **§2.3:** exact reduction of a covering to a gap $N/2 \le g_2(M_{\rm odd};(N/2)^2+1)$.
+- **§3:** the scaling obstruction — Erdős–Rankin decouples modulus from length; A109905 ties $A=N^2+4$ to $N$. Forcing $(A/q)=+1$ via $q\mid N$ forces $M\mid N$ (so $r\le\log_2 N$) and is rigorously dead for large $N$; nonzero residues make the least $N$ exponentially large in $r$.
+- **§4–5:** honest status of $g_2$ bounds (Iwaniec dim-1 cited/unverified; dim-2 polynomial bound is a CANDIDATE) and the threshold theorem $g_2\le C_0 r^C \Rightarrow z\gg N^{1/C}$ (e.g. $\sqrt N$ for the Iwaniec-type $r^2\log^2 r$), with a table.
+- **§7:** $N=10^9$ needs $|Q|\gtrsim 2.8\text{–}22\text{k}$ primes and $z\gtrsim 2\times10^4\text{–}2\times10^5$, $M\ge5\times10^8$.
+- **§8:** Lean-ready target statements (`g2`, `prod_covering_primes_ge`, `covering_implies_g2_ge`, `max_covering_prime_ge_rpow`).
+
+I flagged the brief's "$N^{1/2-\varepsilon}$ just below $N/2$" as a slip (it is just below $\sqrt N$), and labelled every claim PROVED / CANDIDATE / BARRIER / CITATION. Nothing resolves the conjecture; the unconditional modulus bound is the solid new piece.
+
+--- STDERR ---
+[0m
+> math-lead · subq-savant-1.4
+[0m✱ [0mGlob "findings/a109905/**/*.md" [90m20 matches[0m
+[0m$ [0mGet-ChildItem -Recurse findings/a109905 -ErrorAction SilentlyContinue | Select-Object FullName | Format-Table -AutoSize; Write-Output "---"; Get-ChildItem ProofGen/A109905 -ErrorAction SilentlyContinue | Select-Object Name
+FullName                                                                                  
+--------                                                                                  
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves                           
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\CURRENT_STATUS.md               
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\INITIAL_RESEARCH.md             
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\mathmind_baseline.json          
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\PROOF_DEPENDENCIES.md           
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\README.md                       
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\RESEARCH_LEDGER.md              
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\run_mathmind_baseline.py        
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\run_wave.py                     
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_001                  
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_002                  
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_001\AGENT1.log       
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_001\AGENT1.md        
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_001\AGENT2.log       
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_001\AGENT2.md        
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_001\AGENT3.log       
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_001\AGENT3.md        
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_001\AGENT4.log       
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_001\AGENT4.md        
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_001\AGENT5.log       
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_001\AGENT5.md        
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_001\AGENT5_resume.log
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_001\PROMPT_1.md      
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_001\PROMPT_2.md      
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_001\PROMPT_3.md      
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_001\PROMPT_4.md      
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_001\PROMPT_5.md      
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_001\SUMMARY.json     
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_002\PROMPT_1.md      
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_002\PROMPT_2.md      
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_002\PROMPT_3.md      
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_002\PROMPT_4.md      
+C:\Users\davea\OneDrive\Desktop\ProofGen\findings\a109905\waves\WAVE_002\PROMPT_5.md      
+
+
+---
+
+Name               
+----               
+BasicLemmas.lean   
+Congruences.lean   
+Covering.lean      
+Divisibility.lean  
+Main.lean          
+PrimeExistence.lean
+Statement.lean
+> math-lead · subq-savant-1.4
+[0m$ [0mGet-Content findings/a109905/CURRENT_STATUS.md -TotalCount 120; Write-Output "=== COVERING.lean ==="; Get-Content ProofGen/A109905/Covering.lean -TotalCount 200
+# Project A109905 �?" Current Status
+
+- **Branch:** `a109905-research`
+- **Resolution Status:** OPEN
+- **Completed Waves:** 1 (all 5 reports received: `AGENT1.md`..`AGENT5.md`, 121 KB total; audited line-by-line by Antigravity)
+- **Next Wave:** Wave 2 (5 parallel OpenCode `subquadratic/subq-savant-1.4#high` agents launching)
+- **Authoritative Lean 4 Build:** PASS (`lake build ProofGen.A109905.Main`, exit 0, 5915 jobs, 0 errors, 0 `sorry`)
+- **Axiom Audit:** PASS (49 audited theorems in `ProofGen.A109905.*` use only `[propext, Classical.choice, Quot.sound]`; zero forbidden markers in code)
+
+## Lean Modules (`ProofGen/A109905/`)
+
+| Module | Verified Contents | Status |
+|---|---|---|
+| `Statement.lean` | `P`, `a`, `knownZeros`, `conjecture`, `noAdditionalZeros`, `conjecture_iff_not_noAdditionalZeros` | PASS (std axioms) |
+| `BasicLemmas.lean` | `a_eq_zero_iff`, `a_pos_iff`, bounds, monotonicity, `four_mul_P_*`, `a_1`..`a_6`, `a_30`, `a_54`, `a_pos_of_prime`, `not_isSquare_n_sq_add_four`, `P_two_mul_int`, `P_add_sub_P_int`, `P_add_add_P_sub_int`, `P_bezout_int`, `dvd_bezout_of_dvd_P_pair`, `linear_sub_discriminant_int`, `n_sq_add_four_eq_*` | PASS (std axioms) |
+| `Divisibility.lean` | Parity, mod-3, `6 �^� n` reduction, `dvd_P_of_dvd_n_of_sq_modEq_one`, `dvd_P_iff_zmod_sq`, `not_dvd_P_of_not_isSquare` | PASS (std axioms) |
+| `Congruences.lean` | `P_six_mul_mod_36`, `P_six_mul_mod_72_of_odd`, `P_six_mul_mod_72_eq_37_iff`, `two_dvd_P_iff`, `four_dvd_P_iff`, `eight_dvd_P_iff`, `dvd_P_iff_sq_modEq_one_of_dvd`, **Theorem C** (`not_dvd_P_of_dvd_k`, `exists_not_dvd_P`, `no_finite_covering`, `no_finite_covering_six_mul`) | PASS (std axioms) |
+| `PrimeExistence.lean` | `a_pos_of_three_mul_sub_eight_prime` | PASS (std axioms) |
+| `Covering.lean` | `exists_dvd_P_iff_legendreSym` (preserving necessary `p �% n`) | PASS (std axioms) |
+| `Main.lean` | Re-export barrel | PASS (std axioms) |
+
+## Wave 1 Key Structural Conclusions
+1. **Dead routes closed:** All-$\mathbb{Z}$ covering classes (Theorem C, Lean-verified), polynomial/residue-class factorization (Theorem 4.1 + corrected 4.3), singular-series suppression ($\mathfrak{S}(n) \gg 1/\log n$), naive Bertrand/Chebyshev count on $M_n$ (margin $+0.2704n$), bare second-moment quantifier swap ($28/27 > 1$), direct Hough/BBMST/CF-T application.
+2. **Exact open targets:**
+   - **Programme A (`noAdditionalZeros`):** Parity/quadratic-prime barrier for fixed $n$. New Wave 2 angle: **shifted-prime factorization** $a(n) > 0 \iff \exists$ prime $p,\ u+v=n,\ uv=p-1$, plus **real quadratic field** $K = \mathbb{Q}(\sqrt{n^2+4})$ (norm $-1$ unit $\varepsilon$).
+   - **Programme B (`conjecture`):** Interval covering of $[1, \lfloor N/2 \rfloor]$ with $\operatorname{lcm}(Q \cup \{2\}) > N$ and $\forall k, \gcd(M, P_N(k)) > 1$. New Wave 2 angle: **scaling obstruction** of CRT multiplication ($N \mapsto qN$ multiplies interval length by $q$), exact **minimum-cover** theory, and structured families $n = 2 \cdot 3^b$ / $n = M m$.
+=== COVERING.lean ===
+module
+
+public import ProofGen.A109905.Divisibility
+public import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+
+/-!
+# OEIS A109905 �?" Constructive Composite Coverings (Programme B)
+
+Legendre-symbol divisibility bridge and interval-covering characterization:
+- `exists_dvd_P_iff_legendreSym`: for an odd prime `p �% n` with `p �^ n^2 + 4`,
+  `(�^� k, p �^� P n k) �+" legendreSym p (n^2 + 4) = 1`.
+  Note: the hypothesis `p �% n` is strictly necessary (counterexample: `n = 2`, `p = 7`).
+-/
+
+@[expose] public section
+
+namespace ProofGen.A109905
+
+/--
+Legendre-symbol bridge for odd primes `p �% n` with `p �^ n^2 + 4`:
+some `P n k` is divisible by `p` iff `n^2 + 4` is a quadratic residue mod `p`.
+The hypothesis `hpn : p �% n` is necessary (e.g., `n = 2, p = 7` is a counterexample without it).
+-/
+theorem exists_dvd_P_iff_legendreSym {p n : �,} [Fact p.Prime] (hodd : p �%� 2) (hpn : p �% n)
+    (hnsq : ((n ^ 2 + 4 : �,) : ZMod p) �%� 0) :
+    (�^� k, p �^� P n k) �+" legendreSym p ((n ^ 2 + 4 : �,) : �,) = 1 := by
+  have hp : p.Prime := Fact.out
+  constructor
+  A� rintro �Y"k, hk�Yc
+    have hkn : k �% n := by
+      by_contra h
+      push Not at h
+      have hzero : n - k = 0 := by omega
+      unfold P at hk
+      rw [hzero, mul_zero, zero_add] at hk
+      exact hp.ne_one (Nat.dvd_one.mp hk)
+    have hsq := (dvd_P_iff_zmod_sq hp hodd hkn).mp hk
+    rw [legendreSym.eq_one_iff' p hnsq]
+    refine �Y"(n : ZMod p) - 2 * (k : ZMod p), ?_�Yc
+    push_cast
+    simpa [pow_two] using hsq.symm
+  A� intro hleg
+    have his : IsSquare ((n ^ 2 + 4 : �,) : ZMod p) :=
+      (legendreSym.eq_one_iff' p hnsq).mp hleg
+    obtain �Y"s, hs�Yc := his
+    have h2 : (2 : ZMod p) �%� 0 := by
+      intro hzero
+      have hd : p �^� 2 := (ZMod.natCast_eq_zero_iff 2 p).mp hzero
+      have hle : p �% 2 := Nat.le_of_dvd (by decide) hd
+      have hge : 2 �% p := hp.two_le
+      exact hodd (by omega)
+    set k0 : ZMod p := ((n : ZMod p) - s) * (2 : ZMod p)�?�A1 with hk0def
+    have hkn : k0.val �% n := by
+      have := ZMod.val_lt k0
+      omega
+    refine �Y"k0.val, ?_�Yc
+    have hk0 : ((k0.val : �,) : ZMod p) = k0 := ZMod.natCast_zmod_val k0
+    apply (dvd_P_iff_zmod_sq hp hodd hkn).mpr
+    have h2' : (2 : ZMod p) * (2 : ZMod p)�?�A1 = 1 := mul_inv_cancel�,? h2
+    have hmain : (n : ZMod p) - 2 * k0 = s := by
+      rw [hk0def]
+      calc
+        (n : ZMod p) - 2 * ((n - s) * 2�?�A1) = (n : ZMod p) - (n - s) * (2 * 2�?�A1) := by ring
+        _ = s := by rw [h2']; ring
+    rw [hk0, hmain, pow_two, �+? hs]
+    push_cast
+    ring
+
+end ProofGen.A109905
+[0m$ [0mGet-Content findings/a109905/waves/WAVE_001/AGENT4.md -TotalCount 100; Write-Output "=== AGENT2 W1 ==="; Get-Content findings/a109905/waves/WAVE_001/AGENT2.md -TotalCount 80
+# Wave 1 / Agent 4 �?" Constructive Number Theory and Global Arguments
+
+Project A109905, OEIS A109905 (`P_n(k) = k(n-k)+1`, `a(n) = sup` of the prime values).
+Status labels used throughout:
+
+- **PROVED** �?" full argument given (elementary and checkable line by line).
+- **CANDIDATE** �?" exact statement with a plausible but incomplete route.
+- **BARRIER** �?" exact statement showing a proposed argument *cannot* conclude (with proof).
+- **EVIDENCE** �?" finite computation, never proof.
+
+All definitions match `ProofGen/A109905/Statement.lean` (`P`, `a`) and reuse the
+proved lemmas of `BasicLemmas.lean` / `Divisibility.lean`.
+
+---
+
+## 0. Normal form used everywhere
+
+For `1 �% k �% �OSn/2�O<` put `d := n - 2k`. Then `d �^^ D_n := {d : 0 �% d �% n-2, d �%� n (mod 2)}`
+and `k �+� d` is a bijection `[1, n/2] �+' D_n` (`k = (n-d)/2`). The centered identity
+(`BasicLemmas.four_mul_P_int`) gives
+
+    4A�P_n(k) = nA� + 4 - dA�.                                              (0.1)
+
+Consequently, for every prime `q`:
+
+    q �^� P_n(k)  �Y�  dA� �%� nA� + 4 (mod q).                                 (0.2)
+
+(For `q = 2` this is the statement `d �%� n (mod 2)`, which holds automatically.)
+The set of roots of `XA� = nA�+4` in `ZMod q` is
+
+    E_q(n) := {d mod q : dA� �%� nA� + 4 (mod q)},   |E_q(n)| �^^ {0,1,2}:
+
+- if `q �^ nA�+4`: `|E_q| = 2` when `(nA�+4 / q) = +1`, `0` when `�^'1`;
+- if `q �^� nA�+4`: `|E_q| = 1` (the root is `d �%� 0`);
+- if `q �^� n`: `E_q = {A�2}`, i.e. `k �%� A�1 (mod q)` (`|E_q| = 2` for odd `q`).
+
+**Master reformulation (PROVED, immediate from (0.2)).**
+
+    a(n) = 0  �Y�  �^? d �^^ D_n , �^� prime q : d �^^ E_q(n) (mod q).
+
+Equivalently: with `Q` any set of primes containing all prime divisors of all `P_n(k)`,
+`a(n) = 0` iff `Q` "covers" `D_n` in the above sense. This is the exact dictionary
+between A109905 and covering systems; every statement below is phrased in it.
+
+---
+
+## 1. Why {6, 30, 54} are zeros: exact survivor count
+
+### 1.1 Definition
+
+For `n �%� 1` let
+
+    Surv(n) := { k �^^ [1, �OSn/2�O<] : �^? prime p, p �^� n �Y1 p �^ P_n(k) }.
+
+By A0 and `p �^� n �Y1 E_p = {A�2}`, `k �^^ Surv(n) �Y� �^? p �^� n prime: kA� �%� 1 (mod p)`.
+Any `k �^% Surv(n)` is killed by a prime `p �^� n �% P_n(k)` (and `p < P_n(k)` unless
+`p = P_n(k) = n`, i.e. `k = 1`, `n` prime). Hence `a(n) = 0` requires every `k �^^ Surv(n)`
+with `k �%� 2` to be killed by a prime `q �^ n` (`q` then automatically satisfies
+`(nA�+4/q) �^^ {0,+1}` by (0.2)).
+
+### 1.2 The exact class structure (PROVED)
+
+The condition `kA� �%� 1 (mod p)` depends on `k` only modulo `p`, hence only on
+`k mod rad(n)`. Counting classes modulo `n`:
+
+    #{r mod n : r survives} = (n / rad n) A� �^?_{p �^� n, p odd} (p - 2).       (1.1)
+
+Proof. For `p^I� �^� n` odd, `kA� �%� 1 (mod p)` has exactly two classes mod `p`
+(`k = A�1`, distinct as `p` odd) lifted to `p^{I�-1}(p-2)` classes mod `p^I�`.
+For `p = 2`: `kA� �%� 1 (mod 2) �Y� k` odd, `2^{I�-1}` even classes mod `2^I�` out of
+`2^I�`; `2^{I�-1} = 2^{I�}/2 = 2^{I�}/rad` contribution `= (2^I�/2)A�(1/2)`�?� assembling
+the multiplicative factors gives (1.1). �^Z
+
+Since for even `n` each class mod `n` meets `[1, n/2]` at most once, and exactly once
+when its representative lies in `[1, n/2]`:
+
+    #Surv(n) = #{ r : 1 �% r �% n/2, r survives mod n }                       (1.2)
+
+which lies between `(n/4)A��^?_{p odd �^� n}(1-2/p) - C(n)/2` and that plus `C(n)`,
+with `C(n) = (n/rad n)A��^?_{p odd �^� n}(p-2)`. In particular
+
+    #Surv(n) = (n/4) A� �^?_{p �^� n, p odd} (1 - 2/p) + O( C(n) ).               (1.3)
+
+This is the requested formula: for `n = P_r# = �^?_{i�%r} p_i` (or any even squarefree
+`n` divisible by 2), the fraction of surviving `k` in the full period is
+`(1/2)A��^?_{p odd �^� n}(1 - 2/p)` (the `1/2` is the `p = 2` factor `(p-2)/p = 1/2`),
+matching the task statement. Note `�^?_{p odd �^� n}(1-2/p) = �^?_{odd p}(1-1/p)A� A� �^?_{odd p}(1-1/(p-1)A�)`,
+so by Mertens
+
+    �^?_{p �% y, p odd} (1 - 2/p) = (c + o(1)) / (log y)A� ,   c := 4e^{-2I3} �^?_{p odd}(1 - 1/(p-1)A�) > 0.
+
+### 1.3 The three known zeros, structurally
+
+- **n = 6**: survivor classes mod 6 = `{0}` (`k �%� 0 mod 6`); `[1,3]` contains none.
+  So `Surv(6) = �^.` and `a(6) = 0` already from the primes `2, 3 �^� 6`. The zero is a
+  *boundary effect*: the class `0 mod 6` exceeds `n/2 = 3`.
+- **n = 30 = 2A�3A�5**: survivor classes mod 30 = `{0, 12, 18}` (3 classes, by (1.1));
+  `[1,15]` meets only `12`. `P_30(12) = 217 = 7A�31`; `7 �^ 30` and `7` works because
+  `30A�+4 = 904 �%� 1 (mod 7)` is a square, giving `d = 30-24 = 6 �%� -1 (mod 7)`.
+  (The value `k = 6` has `P = 145 = 5A�29` and is killed by `5 �^� 30` since `6 �%� 1 (mod 5)`;
+=== AGENT2 W1 ===
+# Project A109905 �?" Wave 1, Agent 2: Congruence Theory and Modular Coverings
+
+**Assignment:** local congruence structure of $P_n(k) \bmod p^e$; exact covering-system
+formulation for Programme B; applicability of Hough (2015) / BBMST (2022); the $6\mid n$
+reduction and effective minimum modulus; finite-interval vs all-$\mathbb Z$ gap;
+existence/obstruction of a "pure covering class".
+
+**Terminal outcome reached by this agent: NONE.**
+Neither `conjecture` (Outcome A) nor `noAdditionalZeros` (Outcome B) is established here.
+The main positive results are (i) a complete local classification, and (ii) an exact
+obstruction theorem: *no finite prime set can ever cover all of $\mathbb Z$*, so the
+"pure covering class" programme is dead in its all-$\mathbb Z$ form; the interval form is
+shown to be exactly equivalent to a quadratic-prime existence question and no elementary
+obstruction to it exists.
+
+**Classification labels:** the CRT obstruction is a *discovery class 2* (a clean, reusable
+structural theorem, not a paper-level novelty); the local classification is *class 4*
+(standard $p$-adic bookkeeping, fully proved); the interval covering analysis is *class 3*.
+Problem difficulty: **5** (the remaining gap is a quadratic-prime/covering-system problem).
+
+**Method and honesty notes.** No brute force, no candidate scanning. The only computations
+run were exact modular-arithmetic identity checks (`uv run --with sympy`, scripts kept outside
+the repository in the temp directory): they *confirm* the hand-proved classification statements
+and are cited as evidence only. Every external theorem quote below was checked against the
+arXiv abstract via the `arxiv` MCP and is cited with its arXiv id.
+
+---
+
+## 1. Setup and notation
+
+$P_n(k) = k(n-k)+1$ for $n,k \in \mathbb N$ (truncated subtraction, but throughout the
+relevant range $k \le n$). $a(n) = \sup\{P_n(k) : 1 \le k \le \lfloor n/2\rfloor,\ P_n(k)\ \text{prime}\}$,
+$\sup\emptyset = 0$. Known zeros $1, 6, 30, 54$.
+
+For $n \ge 2$, $k \in [1,\lfloor n/2\rfloor]$:
+- $P_n(k) \ge n$ and $P_n(k) \le n^2/4 + 1$;
+- the centered identity $4P_n(k) = n^2 + 4 - (n-2k)^2$ (already in `Divisibility.lean`);
+- $P_n(k) = P_n(n-k)$.
+
+For a prime $q$ define the **covered class count**
+$$c_q(n) := \#\{k \bmod q : q \mid P_n(k)\} = \#\{k \in \mathbb Z/q : k^2 - nk - 1 \equiv 0 \pmod q\}.$$
+The covered set is the root set of the quadratic $x^2 - nx - 1$; we write
+$\mathcal R_q(n) \subseteq \mathbb Z/q$ for it. For a finite set $Q$ of primes put
+$M_Q := \prod_{q\in Q} q$ and, for prime powers $Q = \{q_i^{e_i}\}$,
+$M := \prod_i q_i^{e_i}$.
+
+Basic facts used repeatedly:
+- $\mathcal R_q(n)$ is **symmetric about $n/2$**: if $k$ is a root then so is $n-k$ (since
+  $P_n(k) = P_n(n-k)$).
+- $\mathcal R_q(n)$ is **closed under $k \mapsto -k^{-1}$**: the two roots satisfy
+  $k_1 k_2 \equiv -1 \pmod q$ (product of roots $= -1$). This is the exact statement behind the
+  "symmetric pair $\frac{n\pm s}{2}$" in the brief.
+- $k \equiv 0 \pmod q$ is **never** a root ($P_n(0)=1$), and neither is $k \equiv n$ (then
+  $P_n(k) \equiv -1$).
+
+---
+
+## 2. Exact local congruence structure (Theorem L)
+
+All statements below are for $k$ ranging over $\mathbb Z/q$ (equivalently over $0 \le k < q$;
+for $k \le n$ the truncated subtraction agrees with the integer formula, and the reduction
+$k \mapsto k \bmod q$ commutes with $P_n$ once $k \le n$; in the proof of the covering
+equivalences we only ever use $k \le \lfloor n/2\rfloor$).
+
+### L1. Odd $p$, $p \mid n$: exactly 2 roots for every $e \ge 1$.
+
+$P_n(k) \equiv 1 - k^2 \pmod p$, so the roots mod $p$ are $k \equiv \pm 1$.
+$f(k) = k^2 - nk - 1$ has $f'(k) = 2k - n \equiv 2k \not\equiv 0 \pmod p$ at $k = \pm1$
+($p$ odd). By Hensel each root lifts uniquely to a root mod $p^e$ for every $e$.
+Hence $c_{p^e}(n) = 2$.
+
+(Verified: for $p \in \{3,5,7,11\}$, $e \le 4$, $n \equiv 0 \pmod p$, all counts are $2$.)
+
+### L2. Odd $p$, $p \nmid n$, $p \nmid n^2+4$: Hensel in the regular case.
+
+The roots satisfy $(n - 2k)^2 \equiv n^2 + 4 \pmod p$. Since $p$ is odd, $2$ is invertible,
+and if $s^2 \equiv n^2+4$ with $s \not\equiv 0$ then $k = (n \pm s)/2$ are the two roots and
+$f'(k) = 2k - n = \mp s \not\equiv 0 \pmod p$. Thus:
+- if $\left(\frac{n^2+4}{p}\right) = 1$: exactly $2$ roots mod $p^e$ for every $e$;
+- if $\left(\frac{n^2+4}{p}\right) = -1$: $0$ roots for every $e$ (no root mod $p$ at all).
+> math-lead · subq-savant-1.4
+[0m→ [0mRead findings/a109905/README.md [90m[limit=40][0m
+[0m✱ [0mGrep "def P|def a|theorem a_eq_zero_iff|four_mul_P" [90min ProofGen/A109905/Statement.lean · 3 matches[0m
+> math-lead · subq-savant-1.4
+[0m→ [0mRead ProofGen/A109905/Statement.lean [90m[offset=30, limit=25][0m
+> math-lead · subq-savant-1.4
+[0m← [0mWrite findings/a109905/waves/WAVE_002/AGENT2.md
+Created file successfully: findings/a109905/waves/WAVE_002/AGENT2.md
+> math-lead · subq-savant-1.4
+[0m← [0mEdit findings/a109905/waves/WAVE_002/AGENT2.md
+Index: findings/a109905/waves/WAVE_002/AGENT2.md
+===================================================================
+--- findings/a109905/waves/WAVE_002/AGENT2.md
++++ findings/a109905/waves/WAVE_002/AGENT2.md
+@@ -237,12 +237,11 @@
+ 
+ $$r \ge \sqrt{N/2} = \sqrt{5\times10^{8}} \approx 22{,}361,\qquad
+ z \ge p_r \approx r\log r \approx 22{,}361\cdot 10.0 \approx 2.2\times10^{5}.$$
+ 
+-Under the more realistic $r^2\log^2 r$:
++Under the more realistic $r^2\log^2 r$ (solve $r\log r = \sqrt{N/2} = 22{,}361$):
+ 
+-$$r \gtrsim \frac{\sqrt{N/2}}{\log_2(N/2)} \approx \frac{22{,}361}{14.5}\approx 1{,}540,\qquad
+-z \gtrsim p_{1540}\approx 1540\cdot 8.0 \approx 1.2\times10^{4}.$$
++$$r \gtrsim 2{,}800,\qquad z \gtrsim p_{2800}\approx 2800\cdot 8.0 \approx 2.2\times10^{4}.$$
+ 
+ Either way a zero at $N=10^9$ requires a covering with $|Q|\gg 10^{3}$–$10^{4}$ primes and
+ modulus $M\ge 5\times10^8$: the covering is a genuinely large, structured object, not a small
+ local certificate. Combined with the finiteness of the known zeros $\{1,6,30,54\}$, this is
+
+> math-lead · subq-savant-1.4
+[0m← [0mEdit findings/a109905/waves/WAVE_002/AGENT2.md
+Index: findings/a109905/waves/WAVE_002/AGENT2.md
+===================================================================
+--- findings/a109905/waves/WAVE_002/AGENT2.md
++++ findings/a109905/waves/WAVE_002/AGENT2.md
+@@ -173,15 +173,14 @@
+ - **PROVED (large-prime lemma).** If every prime $q\mid M$ satisfies $q > 2r$, $r=\omega(M)$,
+   then in any block of $2r+1$ consecutive integers each $q$ rules out at most $2$ residues, so
+   at most $2r$ are bad and $g_2(M;A)\le 2r+1$. (Useful corollary: a covering set cannot consist
+   only of primes $>2r$; some $q\le 2r$ is required.)
+-- **PROVED (trivial).** $g_2(M;A)\le 3^{r}$: inclusion–exclusion
+-  $\sum_{e\mid M}\mu(e)\#\{e\le L: e\mid d^2-A\}$ has main term
+-  $L\prod(1-\rho_A/q)$ and error $\sum_{e\mid M}\rho_A(e)\le\sum_{e\mid M}2^{\omega(e)}=3^{r}$;
+-  choosing $L>3^{r}/\prod(1-\rho_A/q)\cdot(\dots)$ is not enough naively (the product is
+-  $\asymp(\log r)^{-2}$), but the *counting* bound $g_2\le 3^{r}$ holds by the pigeonhole on the
+-  $3^{r}$ residue symbols. Feeding $3^r$ into (2.4): $N/2\le 3^{r}$, $r\ge\log_3(N/2)$, hence
+-  $z\ge \log_3(N/2)\gg\log N$ (matches §2.2).
++- **CANDIDATE (trivial bound, analogue of Kanold).** $g_2(M;A)\le 3^{r}$ is the expected
++  analogue of Kanold's $g(M)\le 2^r=\dots$ (each of the $r$ primes contributes at most two
++  forbidden classes, and an induction over primes suggests a factor $\le 3$ per prime).
++  I state it as **CANDIDATE, not proved here**. *If* it holds, feeding (2.4): $N/2\le 3^{r}$,
++  $r\ge\log_3(N/2)$, hence $z\ge \log_3(N/2)\gg\log N$. (The $\log N$ bound itself is already
++  unconditional from §2.2 and needs no gap input.)
+ - **CANDIDATE (the sieve input).** Combinatorial-sieve (dimension $\kappa=2$, Rosser–Iwaniec /
+   Selberg) applied to the set $\{d: \gcd(d^2-A,M)=1\}$ is *expected* to give
+   $$g_2(M;A)\;\ll\; r^{C}\qquad\text{for an absolute } C\ (\text{plausibly } C=2+\varepsilon).$$
+   I do **not** claim this is proved in the literature in this exact form; the dimension-2 sieve
+
+> math-lead · subq-savant-1.4
+[0m← [0mEdit findings/a109905/waves/WAVE_002/AGENT2.md
+Index: findings/a109905/waves/WAVE_002/AGENT2.md
+===================================================================
+--- findings/a109905/waves/WAVE_002/AGENT2.md
++++ findings/a109905/waves/WAVE_002/AGENT2.md
+@@ -202,9 +202,9 @@
+ More sharply, using $r\le\pi(z)\le z$: $z^{C}\ge N/(2C_0)$, i.e. $\boxed{z \gtrsim N^{1/C}}$.
+ 
+ | $g_2$ bound | consequence for a zero $N$ |
+ |---|---|
+-| $3^{r}$ (trivial) | $z\gg\log N$ |
++| $3^{r}$ (candidate, Kanold-type) | $z\gg\log N$ |
+ | $r^2\log^2 r$ (Iwaniec-type, **CANDIDATE**) | $z\gg \sqrt{N}/\log N$ |
+ | $r^{2+\varepsilon}$ (**CANDIDATE**) | $z\gg N^{1/(2+\varepsilon)}$ |
+ | $r^{10}$ (**CANDIDATE**) | $z\gg N^{1/10}$ |
+ 
+
+> math-lead · subq-savant-1.4
+

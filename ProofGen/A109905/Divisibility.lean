@@ -183,4 +183,38 @@ theorem not_dvd_P_of_not_isSquare {p n k : ℕ} (hp : p.Prime) (hodd : p ≠ 2)
   rw [dvd_P_iff_zmod_sq hp hodd hle] at hd
   exact hnsq ⟨(n : ZMod p) - 2 * (k : ZMod p), by rw [← sq, hd]⟩
 
+/-- Shift identity in `ℕ`: for `k₁ ≤ k₂` and `k₁ + k₂ ≤ n`,
+`P n k₂ = P n k₁ + (k₂ - k₁) * (n - k₁ - k₂)`. -/
+theorem P_add_mul_sub_eq {n k₁ k₂ : ℕ} (hk12 : k₁ ≤ k₂) (hsum : k₁ + k₂ ≤ n) :
+    P n k₂ = P n k₁ + (k₂ - k₁) * (n - k₁ - k₂) := by
+  have e1 : n - k₁ + k₁ = n := Nat.sub_add_cancel (by omega)
+  have e2 : n - k₂ + k₂ = n := Nat.sub_add_cancel (by omega)
+  have e3 : n - k₁ - k₂ + k₁ + k₂ = n := by omega
+  have e4 : k₂ - k₁ + k₁ = k₂ := Nat.sub_add_cancel hk12
+  unfold P
+  nlinarith [e1, e2, e3, e4]
+
+/-- If a prime `p` divides both `P n k₁` and `P n k₂` with `1 ≤ k₁ < k₂ ≤ n / 2`,
+then `p ∣ k₂ - k₁` or `p ∣ n - k₁ - k₂`. -/
+theorem dvd_sub_or_add_of_dvd_two_P {p n k₁ k₂ : ℕ} (hp : p.Prime)
+    (_h1 : 1 ≤ k₁) (h12 : k₁ < k₂) (h2 : k₂ ≤ n / 2)
+    (hd1 : p ∣ P n k₁) (hd2 : p ∣ P n k₂) :
+    p ∣ (k₂ - k₁) ∨ p ∣ (n - k₁ - k₂) := by
+  have hsum : k₁ + k₂ ≤ n := by omega
+  have hid := P_add_mul_sub_eq h12.le hsum
+  have hdvd : p ∣ (k₂ - k₁) * (n - k₁ - k₂) := by
+    have h := Nat.dvd_sub hd2 hd1
+    rwa [hid, Nat.add_sub_cancel_left] at h
+  exact hp.dvd_mul.mp hdvd
+
+/-- Pairwise coprimality for `p ≥ n`: no prime `p ≥ n` divides two distinct candidates
+`P n k₁, P n k₂` with `1 ≤ k₁ < k₂ ≤ n / 2`. -/
+theorem not_dvd_two_P_of_ge_n {p n k₁ k₂ : ℕ} (hp : p.Prime)
+    (h1 : 1 ≤ k₁) (h12 : k₁ < k₂) (h2 : k₂ ≤ n / 2) (hpn : n ≤ p) :
+    ¬ (p ∣ P n k₁ ∧ p ∣ P n k₂) := by
+  rintro ⟨hd1, hd2⟩
+  rcases dvd_sub_or_add_of_dvd_two_P hp h1 h12 h2 hd1 hd2 with hA | hB
+  · exact absurd hA (Nat.not_dvd_of_pos_of_lt (by omega) (by omega))
+  · exact absurd hB (Nat.not_dvd_of_pos_of_lt (by omega) (by omega))
+
 end ProofGen.A109905

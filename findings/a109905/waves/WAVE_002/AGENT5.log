@@ -1,0 +1,494 @@
+TIMEOUT after 600.05s (limit 600s)
+--- STDOUT ---
+I'll start by setting up a scratch file outside `ProofGen/` and checking the environment.
+Item 1 passes. Now item 2 (pairwise coprimality):
+Item 2 needs a different approach for the shift identity. Let me experiment:
+Item 2 passes. Now item 5 (small-factor certificate) — first check `minFac` lemma names:
+
+--- STDERR ---
+[0m
+> math-lead · subq-savant-1.4
+[0m→ [0mRead ProofGen/A109905/Statement.lean 
+[0m$ [0mls ProofGen/A109905; git log --oneline -3
+Directory: C:\Users\davea\OneDrive\Desktop\ProofGen\ProofGen\A109905
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+-a----        20-12-2026     23:26          13967 BasicLemmas.lean                                                     
+-a----        20-12-2026     23:27           9081 Congruences.lean                                                     
+-a----        20-12-2026     23:23           2583 Covering.lean                                                        
+-a----        20-12-2026     23:02           8258 Divisibility.lean                                                    
+-a----        20-12-2026     22:59            621 Main.lean                                                            
+-a----        20-12-2026     23:23            744 PrimeExistence.lean                                                  
+-a----        20-12-2026     23:01           2120 Statement.lean                                                       
+b47341d A109905 Wave 1: exact formalization, 49 verified lemmas, 5-agent audit
+b842790 Erdos479 Phase 347 (wave K): narrow-strip good-height log-derivative bound; ChiStripLogLower reduces to ChiLeftLogDerivSharp
+f211d38 Erdos479 Phase 346 (wave K): ChiNarrowStripLower251 proved at the exact width159
+> math-lead · subq-savant-1.4
+[0m$ [0mrg -n "theorem|lemma" ProofGen/A109905/BasicLemmas.lean ProofGen/A109905/Covering.lean ProofGen/A109905/Congruences.lean ProofGen/A109905/Divisibility.lean ProofGen/A109905/PrimeExistence.lean
+ProofGen/A109905/Divisibility.lean:27:theorem two_dvd_P_of_even_odd {n k : ℕ} (hn : Even n) (hk : Odd k) (hle : k ≤ n) :
+ProofGen/A109905/Divisibility.lean:41:theorem not_prime_P_of_even_odd {n k : ℕ} (hn4 : 4 ≤ n) (hn : Even n)
+ProofGen/A109905/Divisibility.lean:47:theorem three_dvd_P_of_three_dvd_not_dvd {n k : ℕ} (hn : 3 ∣ n) (hk : ¬ 3 ∣ k) (hle : k ≤ n) :
+ProofGen/A109905/Divisibility.lean:61:theorem not_prime_P_of_three_dvd_not_dvd {n k : ℕ} (hn6 : 6 ≤ n) (hn : 3 ∣ n)
+ProofGen/A109905/Divisibility.lean:70:theorem six_dvd_of_prime_candidate {n k : ℕ} (hn6 : 6 ≤ n) (h6 : 6 ∣ n)
+ProofGen/A109905/Divisibility.lean:85:theorem P_six_mul_eq (m j : ℕ) : P (6 * m) (6 * j) = 36 * j * (m - j) + 1 := by
+ProofGen/A109905/Divisibility.lean:93:theorem a_six_mul_eq_zero_iff {m : ℕ} (hm : 1 ≤ m) :
+ProofGen/A109905/Divisibility.lean:111:theorem P_six_mul_centered_int {m j : ℕ} (hjm : j ≤ m) :
+ProofGen/A109905/Divisibility.lean:121:theorem dvd_P_of_dvd_n_of_sq_modEq_one {p n k : ℕ} (hpn : p ∣ n)
+ProofGen/A109905/Divisibility.lean:138:theorem not_prime_P_of_dvd_n_of_sq_modEq_one {p n k : ℕ} (hp : p.Prime)
+ProofGen/A109905/Divisibility.lean:148:theorem dvd_P_iff_zmod_sq {p n k : ℕ} (hp : p.Prime) (hodd : p ≠ 2) (hle : k ≤ n) :
+ProofGen/A109905/Divisibility.lean:180:theorem not_dvd_P_of_not_isSquare {p n k : ℕ} (hp : p.Prime) (hodd : p ≠ 2)
+ProofGen/A109905/PrimeExistence.lean:8:Unconditional theorems establishing `0 < a n` for structural families of `n`:
+ProofGen/A109905/PrimeExistence.lean:18:theorem a_pos_of_three_mul_sub_eight_prime {n : ℕ} (hn : 6 ≤ n) (hp : (3 * n - 8).Prime) :
+ProofGen/A109905/Congruences.lean:10:Machine-verified congruence obstructions and covering theorems:
+ProofGen/A109905/Congruences.lean:25:theorem P_six_mul_mod_36 (m j : ℕ) : P (6 * m) (6 * j) % 36 = 1 := by
+ProofGen/A109905/Congruences.lean:31:theorem P_six_mul_mod_72_of_odd {m j : ℕ} (hm : Odd m) :
+ProofGen/A109905/Congruences.lean:46:theorem two_dvd_P_iff {n k : ℕ} (hle : k ≤ n) : 2 ∣ P n k ↔ Even n ∧ Odd k := by
+ProofGen/A109905/Congruences.lean:67:theorem dvd_P_iff_sq_modEq_one_of_dvd {p n k : ℕ} (hpn : p ∣ n) (hle : k ≤ n) :
+ProofGen/A109905/Congruences.lean:85:theorem not_dvd_P_of_dvd_k {q n k : ℕ} (hq : 1 < q) (hdk : q ∣ k) : ¬ q ∣ P n k := by
+ProofGen/A109905/Congruences.lean:94:theorem exists_not_dvd_P (n : ℕ) (Q : Finset ℕ) (hQ : ∀ q ∈ Q, 1 < q) :
+ProofGen/A109905/Congruences.lean:103:theorem no_finite_covering (n : ℕ) (Q : Finset ℕ) (hQ : ∀ q ∈ Q, 1 < q) :
+ProofGen/A109905/Congruences.lean:112:theorem no_finite_covering_six_mul (m : ℕ) (Q : Finset ℕ) (hQ : ∀ q ∈ Q, 1 < q) :
+ProofGen/A109905/Congruences.lean:122:theorem four_dvd_P_iff {n k : ℕ} (hle : k ≤ n) : 4 ∣ P n k ↔ 4 ∣ n ∧ Odd k := by
+ProofGen/A109905/Congruences.lean:138:private theorem odd_sq_zmod8 {k : ℕ} (hodd : k % 2 = 1) : (k : ZMod 8) ^ 2 = 1 := by
+ProofGen/A109905/Congruences.lean:147:theorem eight_dvd_P_iff {n k : ℕ} (hle : k ≤ n) : 8 ∣ P n k ↔ 8 ∣ n ∧ Odd k := by
+ProofGen/A109905/Congruences.lean:178:theorem P_six_mul_mod_72_eq_37_iff {m j : ℕ} (hjm : j ≤ m) :
+ProofGen/A109905/BasicLemmas.lean:27:theorem a_eq_sup_P (n : ℕ) :
+ProofGen/A109905/BasicLemmas.lean:32:theorem a_eq_zero_iff (n : ℕ) :
+ProofGen/A109905/BasicLemmas.lean:57:theorem a_pos_iff (n : ℕ) :
+ProofGen/A109905/BasicLemmas.lean:63:theorem not_prime_of_dvd_of_lt {d m : ℕ} (hd1 : 1 < d) (hdm : d < m) (hdvd : d ∣ m) :
+ProofGen/A109905/BasicLemmas.lean:69:theorem P_one_eq {n : ℕ} (hn : 1 ≤ n) : P n 1 = n := by
+ProofGen/A109905/BasicLemmas.lean:74:theorem P_two_eq {n : ℕ} (hn : 2 ≤ n) : P n 2 = 2 * n - 3 := by
+ProofGen/A109905/BasicLemmas.lean:79:theorem P_symm {n k : ℕ} (hk : k ≤ n) : P n (n - k) = P n k := by
+ProofGen/A109905/BasicLemmas.lean:84:theorem four_mul_P_add_sq {n k : ℕ} (hk : 2 * k ≤ n) :
+ProofGen/A109905/BasicLemmas.lean:91:theorem four_mul_P_int {n k : ℕ} (hk : k ≤ n) :
+ProofGen/A109905/BasicLemmas.lean:98:theorem four_mul_P_le {n k : ℕ} (hk : 2 * k ≤ n) : 4 * P n k ≤ n ^ 2 + 4 := by
+ProofGen/A109905/BasicLemmas.lean:103:theorem P_lt_P_of_lt {n k₁ k₂ : ℕ} (h12 : k₁ < k₂) (h2 : 2 * k₂ ≤ n) :
+ProofGen/A109905/BasicLemmas.lean:112:theorem n_le_P {n k : ℕ} (hk1 : 1 ≤ k) (hk2 : k ≤ n / 2) : n ≤ P n k := by
+ProofGen/A109905/BasicLemmas.lean:121:theorem two_le_P {n k : ℕ} (hn : 2 ≤ n) (hk1 : 1 ≤ k) (hk2 : k ≤ n / 2) : 2 ≤ P n k :=
+ProofGen/A109905/BasicLemmas.lean:125:theorem a_eq_zero_iff_composite {n : ℕ} (hn : 2 ≤ n) :
+ProofGen/A109905/BasicLemmas.lean:136:theorem a_pos_of_prime {n : ℕ} (hp : n.Prime) : 0 < a n := by
+ProofGen/A109905/BasicLemmas.lean:145:theorem not_prime_of_a_eq_zero {n : ℕ} (hzero : a n = 0) : ¬ n.Prime := by
+ProofGen/A109905/BasicLemmas.lean:151:theorem a_pos_of_two_mul_sub_three_prime {n : ℕ} (hn : 4 ≤ n) (hp : (2 * n - 3).Prime) :
+ProofGen/A109905/BasicLemmas.lean:158:theorem a_1 : a 1 = 0 := by
+ProofGen/A109905/BasicLemmas.lean:164:theorem a_2 : a 2 = 2 := by
+ProofGen/A109905/BasicLemmas.lean:169:theorem a_3 : a 3 = 3 := by
+ProofGen/A109905/BasicLemmas.lean:174:theorem a_4 : a 4 = 5 := by
+ProofGen/A109905/BasicLemmas.lean:179:theorem a_5 : a 5 = 7 := by
+ProofGen/A109905/BasicLemmas.lean:184:theorem a_6 : a 6 = 0 := by
+ProofGen/A109905/BasicLemmas.lean:195:theorem a_30 : a 30 = 0 := by
+ProofGen/A109905/BasicLemmas.lean:220:theorem a_54 : a 54 = 0 := by
+ProofGen/A109905/BasicLemmas.lean:259:theorem not_isSquare_n_sq_add_four {n : ℕ} (hn : 0 < n) : ¬ IsSquare (n ^ 2 + 4) := by
+ProofGen/A109905/BasicLemmas.lean:273:theorem P_two_mul_int {t k : ℕ} (hk : k ≤ 2 * t) :
+ProofGen/A109905/BasicLemmas.lean:281:theorem P_add_sub_P_int {n k h : ℕ} (hkh : k + h ≤ n) :
+ProofGen/A109905/BasicLemmas.lean:289:theorem P_add_add_P_sub_int {n k h : ℕ} (hhk : h ≤ k) (hkh : k + h ≤ n) :
+ProofGen/A109905/BasicLemmas.lean:297:theorem P_bezout_int {n k h : ℕ} (hkh : k + h ≤ n) :
+ProofGen/A109905/BasicLemmas.lean:307:theorem dvd_bezout_of_dvd_P_pair {g n k h : ℕ} (hkh : k + h ≤ n)
+ProofGen/A109905/BasicLemmas.lean:318:theorem linear_sub_discriminant_int (n a b : ℤ) :
+ProofGen/A109905/BasicLemmas.lean:324:theorem n_sq_add_four_eq_succ_sq_sub_P_two {n : ℕ} (hn : 2 ≤ n) :
+ProofGen/A109905/BasicLemmas.lean:332:theorem n_sq_add_four_eq_add_two_sq_sub_four_P_one {n : ℕ} (hn : 1 ≤ n) :
+ProofGen/A109905/Covering.lean:24:theorem exists_dvd_P_iff_legendreSym {p n : ℕ} [Fact p.Prime] (hodd : p ≠ 2) (hpn : p ≤ n)
+> math-lead · subq-savant-1.4
+[0m→ [0mRead ProofGen/A109905/BasicLemmas.lean 
+> math-lead · subq-savant-1.4
+[0m$ [0mcat lakefile.toml 2>$null; cat lakefile.lean 2>$null; cat lean-toolchain; ls ProofGen/A109905/*.lean | Measure-Object | % Count; cat ProofGen/A109905/Main.lean
+name = "ProofGen"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["ProofGen"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a �+� b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "ProofGen"
+leanprover/lean4:v4.36.0
+7
+module
+
+public import ProofGen.A109905.Statement
+public import ProofGen.A109905.BasicLemmas
+public import ProofGen.A109905.Divisibility
+public import ProofGen.A109905.Congruences
+public import ProofGen.A109905.PrimeExistence
+public import ProofGen.A109905.Covering
+
+/-!
+# OEIS A109905 �?" Headline Verified Exports
+
+Re-exports all machine-verified A109905 modules in `ProofGen.A109905`.
+The open conjecture (`conjecture` / `noAdditionalZeros`) remains unresolved;
+no `sorry`, `admit`, or custom axiom is present anywhere in this development.
+-/
+
+@[expose] public section
+
+namespace ProofGen.A109905
+
+end ProofGen.A109905
+> math-lead · subq-savant-1.4
+[0m$ [0mmkdir -Force C:\Users\davea\AppData\Local\Temp\opencode\a109905_w5 | Out-Null; Get-Process lean,lake -ErrorAction SilentlyContinue | Select-Object Id,ProcessName
+(no output)
+> math-lead · subq-savant-1.4
+[0m← [0mWrite C:/Users/davea/AppData/Local/Temp/opencode/a109905_w5/Item1.lean
+Created file successfully: C:/Users/davea/AppData/Local/Temp/opencode/a109905_w5/Item1.lean
+> math-lead · subq-savant-1.4
+[0m$ [0mlake env lean C:\Users\davea\AppData\Local\Temp\opencode\a109905_w5\Item1.lean; echo "EXIT=$LASTEXITCODE"
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_w5\Item1.lean:25:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 1
+  c ≥ 0
+  b ≥ 0
+  b - 2*c ≤ 0
+  b - c ≥ 1
+where
+ b := ↑n
+ c := ↑(n - u)
+ d := ↑p
+EXIT=1
+> math-lead · subq-savant-1.4
+[0m← [0mEdit C:/Users/davea/AppData/Local/Temp/opencode/a109905_w5/Item1.lean
+Index: C:/Users/davea/AppData/Local/Temp/opencode/a109905_w5/Item1.lean
+===================================================================
+--- C:/Users/davea/AppData/Local/Temp/opencode/a109905_w5/Item1.lean
++++ C:/Users/davea/AppData/Local/Temp/opencode/a109905_w5/Item1.lean
+@@ -19,8 +19,9 @@
+     omega
+   · rintro ⟨p, u, v, hp, hu1, huv, huvn, huvp⟩
+     refine ⟨u, Finset.mem_Icc.mpr ⟨hu1, by omega⟩, ?_⟩
+     have hn : n - u = v := by omega
++    have hp2 : 2 ≤ p := hp.two_le
+     unfold P
+     rw [hn]
+     omega
+ 
+
+> math-lead · subq-savant-1.4
+[0m$ [0mlake env lean C:\Users\davea\AppData\Local\Temp\opencode\a109905_w5\Item1.lean; echo "EXIT=$LASTEXITCODE"
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_w5\Item1.lean:26:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 2
+  c ≥ 0
+  b ≥ 0
+  b - 2*c ≤ 0
+  b - c ≥ 1
+where
+ b := ↑n
+ c := ↑(n - u)
+ d := ↑p
+EXIT=1
+> math-lead · subq-savant-1.4
+[0m← [0mEdit C:/Users/davea/AppData/Local/Temp/opencode/a109905_w5/Item1.lean
+Index: C:/Users/davea/AppData/Local/Temp/opencode/a109905_w5/Item1.lean
+===================================================================
+--- C:/Users/davea/AppData/Local/Temp/opencode/a109905_w5/Item1.lean
++++ C:/Users/davea/AppData/Local/Temp/opencode/a109905_w5/Item1.lean
+@@ -20,9 +20,11 @@
+   · rintro ⟨p, u, v, hp, hu1, huv, huvn, huvp⟩
+     refine ⟨u, Finset.mem_Icc.mpr ⟨hu1, by omega⟩, ?_⟩
+     have hn : n - u = v := by omega
+     have hp2 : 2 ≤ p := hp.two_le
+-    unfold P
+-    rw [hn]
+-    omega
++    have hPu : P n u = p := by
++      unfold P
++      rw [hn]
++      omega
++    rwa [hPu]
+ 
+ end ProofGen.A109905
+
+> math-lead · subq-savant-1.4
+[0m$ [0mlake env lean C:\Users\davea\AppData\Local\Temp\opencode\a109905_w5\Item1.lean; echo "EXIT=$LASTEXITCODE"
+EXIT=0
+> math-lead · subq-savant-1.4
+[0m← [0mWrite C:/Users/davea/AppData/Local/Temp/opencode/a109905_w5/Item2.lean
+Created file successfully: C:/Users/davea/AppData/Local/Temp/opencode/a109905_w5/Item2.lean
+> math-lead · subq-savant-1.4
+[0m$ [0mlake env lean C:\Users\davea\AppData\Local\Temp\opencode\a109905_w5\Item2.lean; echo "EXIT=$LASTEXITCODE"
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_w5\Item2.lean:11:51: error: unsolved goals
+n k₁ k₂ : ℕ
+hk12 : k₁ ≤ k₂
+hsum : k₁ + k₂ ≤ n
+hk1n : k₁ ≤ n
+hk2n : k₂ ≤ n
+⊢ 1 + ↑k₂ * ↑n - ↑k₂ ^ 2 = 1 + ↑k₂ * ↑(n - k₁ - k₂) + ↑n * ↑k₁ - ↑k₁ * ↑(n - k₁ - k₂) - ↑k₁ ^ 2
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_w5\Item2.lean:28:4: error: Type mismatch
+  (Nat.dvd_add_iff_right hd1).mp hd2
+has type
+  p ∣ P n k₁ + (P n k₁ + (k₂ - k₁) * (n - k₁ - k₂))
+but is expected to have type
+  p ∣ (k₂ - k₁) * (n - k₁ - k₂)
+EXIT=1
+> math-lead · subq-savant-1.4
+[0m← [0mWrite C:/Users/davea/AppData/Local/Temp/opencode/a109905_w5/TryShift.lean
+Created file successfully: C:/Users/davea/AppData/Local/Temp/opencode/a109905_w5/TryShift.lean
+> math-lead · subq-savant-1.4
+[0m$ [0mlake env lean C:\Users\davea\AppData\Local\Temp\opencode\a109905_w5\TryShift.lean; echo "EXIT=$LASTEXITCODE"
+EXIT=0
+> math-lead · subq-savant-1.4
+[0m← [0mEdit C:/Users/davea/AppData/Local/Temp/opencode/a109905_w5/Item2.lean
+Index: C:/Users/davea/AppData/Local/Temp/opencode/a109905_w5/Item2.lean
+===================================================================
+--- C:/Users/davea/AppData/Local/Temp/opencode/a109905_w5/Item2.lean
++++ C:/Users/davea/AppData/Local/Temp/opencode/a109905_w5/Item2.lean
+@@ -10,11 +10,14 @@
+ theorem P_add_mul_sub_eq {n k₁ k₂ : ℕ} (hk12 : k₁ ≤ k₂) (hsum : k₁ + k₂ ≤ n) :
+     P n k₂ = P n k₁ + (k₂ - k₁) * (n - k₁ - k₂) := by
+   have hk1n : k₁ ≤ n := by omega
+   have hk2n : k₂ ≤ n := by omega
++  have e1 : n - k₁ + k₁ = n := Nat.sub_add_cancel hk1n
++  have e2 : n - k₂ + k₂ = n := Nat.sub_add_cancel hk2n
++  have e3 : n - k₁ - k₂ + k₁ + k₂ = n := by omega
++  have e4 : k₂ - k₁ + k₁ = k₂ := Nat.sub_add_cancel hk12
+   unfold P
+-  zify [hk1n, hk2n, hsum, hk12]
+-  ring
++  nlinarith [e1, e2, e3, e4]
+ 
+ /-- If a prime `p` divides both `P n k₁` and `P n k₂` with `1 ≤ k₁ < k₂ ≤ n/2`,
+ then `p` divides `k₂ - k₁` or `n - k₁ - k₂`. -/
+ theorem dvd_sub_or_add_of_dvd_two_P {p n k₁ k₂ : ℕ} (hp : p.Prime)
+
+> math-lead · subq-savant-1.4
+[0m← [0mEdit C:/Users/davea/AppData/Local/Temp/opencode/a109905_w5/Item2.lean
+Index: C:/Users/davea/AppData/Local/Temp/opencode/a109905_w5/Item2.lean
+===================================================================
+--- C:/Users/davea/AppData/Local/Temp/opencode/a109905_w5/Item2.lean
++++ C:/Users/davea/AppData/Local/Temp/opencode/a109905_w5/Item2.lean
+@@ -25,11 +25,12 @@
+     (hd1 : p ∣ P n k₁) (hd2 : p ∣ P n k₂) :
+     p ∣ (k₂ - k₁) ∨ p ∣ (n - k₁ - k₂) := by
+   have hsum : k₁ + k₂ ≤ n := by omega
+   have hid := P_add_mul_sub_eq h12.le hsum
+-  rw [hid] at hd2
+-  have hdvd : p ∣ (k₂ - k₁) * (n - k₁ - k₂) :=
+-    (Nat.dvd_add_iff_right hd1).mp hd2
++  have hle : P n k₁ ≤ P n k₂ := (P_lt_P_of_lt h12 (by omega)).le
++  have hdvd : p ∣ (k₂ - k₁) * (n - k₁ - k₂) := by
++    have h := Nat.dvd_sub hd2 hd1 hle
++    rwa [hid, Nat.add_sub_cancel_left] at h
+   exact hp.dvd_mul.mp hdvd
+ 
+ /-- Pairwise coprimality barrier: for a prime `p ≥ n` no two distinct `P n k`
+ with `1 ≤ k₁ < k₂ ≤ n/2` are both divisible by `p`. -/
+
+> math-lead · subq-savant-1.4
+[0m$ [0mlake env lean C:\Users\davea\AppData\Local\Temp\opencode\a109905_w5\Item2.lean; echo "EXIT=$LASTEXITCODE"
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_w5\Item2.lean:31:14: error: Function expected at
+  Nat.dvd_sub hd2 hd1
+but this term has type
+  p ∣ P n k₂ - P n k₁
+
+Note: Expected a function because this term is being applied to the argument
+  hle
+EXIT=1
+> math-lead · subq-savant-1.4
+[0m← [0mEdit C:/Users/davea/AppData/Local/Temp/opencode/a109905_w5/Item2.lean
+Index: C:/Users/davea/AppData/Local/Temp/opencode/a109905_w5/Item2.lean
+===================================================================
+--- C:/Users/davea/AppData/Local/Temp/opencode/a109905_w5/Item2.lean
++++ C:/Users/davea/AppData/Local/Temp/opencode/a109905_w5/Item2.lean
+@@ -27,9 +27,9 @@
+   have hsum : k₁ + k₂ ≤ n := by omega
+   have hid := P_add_mul_sub_eq h12.le hsum
+   have hle : P n k₁ ≤ P n k₂ := (P_lt_P_of_lt h12 (by omega)).le
+   have hdvd : p ∣ (k₂ - k₁) * (n - k₁ - k₂) := by
+-    have h := Nat.dvd_sub hd2 hd1 hle
++    have h := Nat.dvd_sub hd2 hd1
+     rwa [hid, Nat.add_sub_cancel_left] at h
+   exact hp.dvd_mul.mp hdvd
+ 
+ /-- Pairwise coprimality barrier: for a prime `p ≥ n` no two distinct `P n k`
+
+> math-lead · subq-savant-1.4
+[0m$ [0mlake env lean C:\Users\davea\AppData\Local\Temp\opencode\a109905_w5\Item2.lean; echo "EXIT=$LASTEXITCODE"
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_w5\Item2.lean:24:5: warning: Variable name `h1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+EXIT=0
+> math-lead · subq-savant-1.4
+[0m⚙ [0mmath_search_mathlib {"pattern":"theorem minFac_(prime|dvd|sq_le_self|le_)"} 
+> math-lead · subq-savant-1.4
+[0m$ [0mrg -n "minFac" .lake/packages/mathlib/Mathlib/Data/Nat/Prime/Defs.lean | head -40; rg -n "minFac_sq|minFac_le" .lake/packages/mathlib/Mathlib -g "*.lean" | head -20
+head : The term 'head' is not recognized as the name of a cmdlet, function, script file, or operable program. Check 
+the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:74
++ ... lake/packages/mathlib/Mathlib/Data/Nat/Prime/Defs.lean | head -40; rg ...
++                                                              ~~~~
+    + CategoryInfo          : ObjectNotFound: (head:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+head : The term 'head' is not recognized as the name of a cmdlet, function, script file, or operable program. Check 
+the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:157
++ ... c_sq|minFac_le" .lake/packages/mathlib/Mathlib -g "*.lean" | head -20
++                                                                  ~~~~
+    + CategoryInfo          : ObjectNotFound: (head:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+> math-lead · subq-savant-1.4
+[0m$ [0mrg -n "minFac" .lake/packages/mathlib/Mathlib/Data/Nat/Prime/Defs.lean | Select-Object -First 40
+23:- `Nat.minFac n`: the minimal prime factor of a natural number `n ≠ 1`
+195:theorem minFac_lemma (n k : ℕ) (h : ¬n < k * k) : sqrt n - k < sqrt n + 2 - k :=
+199:If `n < k * k`, then `minFacAux n k = n`, if `k | n`, then `minFacAux n k = k`.
+200:Otherwise, `minFacAux n k = minFacAux n (k+2)` using well-founded recursion.
+201:If `n` is odd and `1 < n`, then `minFacAux n 3` is the smallest prime factor of `n`.
+206:def minFacAux (n : ℕ) : ℕ → ℕ
+212:        minFacAux n (k + 2)
+214:decreasing_by simp_wf; apply minFac_lemma n k; assumption
+218:def minFac (n : ℕ) : ℕ :=
+219:  if 2 ∣ n then 2 else minFacAux n 3
+222:theorem minFac_zero : minFac 0 = 2 :=
+226:theorem minFac_one : minFac 1 = 1 := by
+227:  simp [minFac, minFacAux]
+230:theorem minFac_two : minFac 2 = 2 := by
+231:  simp [minFac]
+233:theorem minFac_eq (n : ℕ) : minFac n = if 2 ∣ n then 2 else minFacAux n 3 := rfl
+235:private def minFacProp (n k : ℕ) :=
+238:private theorem minFacAux_has_prop {n : ℕ} (n2 : 2 ≤ n) :
+239:    ∀ k i, k = 2 * i + 3 → (∀ m, 2 ≤ m → m ∣ n → k ≤ m) → minFacProp n (minFacAux n k)
+241:    rw [minFacAux]
+255:        have := minFac_lemma n k h
+256:        minFacAux_has_prop n2 (k + 2) (i + 1) (by simp [k, e, Nat.left_distrib, add_right_comm])
+269:private theorem minFac_has_prop {n : ℕ} (n1 : n ≠ 1) : minFacProp n (minFac n) := by
+271:  · simp [n0, minFacProp]
+275:  simp only [minFac_eq]
+279:      minFacAux_has_prop n2 3 0 rfl fun m m2 d => (Nat.eq_or_lt_of_le m2).resolve_left (mt ?_ d2)
+282:theorem minFac_dvd (n : ℕ) : minFac n ∣ n :=
+283:  if n1 : n = 1 then by simp [n1] else (minFac_has_prop n1).2.1
+285:theorem minFac_prime {n : ℕ} (n1 : n ≠ 1) : Prime (minFac n) :=
+286:  let ⟨f2, fd, a⟩ := minFac_has_prop n1
+290:theorem minFac_prime_iff {n : ℕ} : Prime (minFac n) ↔ n ≠ 1 := by
+291:  refine ⟨?_, minFac_prime⟩
+293:  simp only [minFac_one, not_prime_one] at h
+295:theorem minFac_le_of_dvd {n : ℕ} : ∀ {m : ℕ}, 2 ≤ m → m ∣ n → minFac n ≤ m := by
+298:  · apply (minFac_has_prop n1).2.2
+300:theorem minFac_pos (n : ℕ) : 0 < minFac n := by
+303:  · exact (minFac_prime n1).pos
+305:theorem minFac_le {n : ℕ} (H : 0 < n) : minFac n ≤ n :=
+306:  le_of_dvd H (minFac_dvd n)
+308:theorem le_minFac {m n : ℕ} : n = 1 ∨ m ≤ minFac n ↔ ∀ p, Prime p → p ∣ n → m ≤ p :=
+> math-lead · subq-savant-1.4
+[0m$ [0mrg -n "minFac" .lake/packages/mathlib/Mathlib/Data/Nat/Prime/Defs.lean | Select-Object -Skip 40; rg -n "minFac_sq|minFac_mul|sq.*minFac" .lake/packages/mathlib/Mathlib/Data/Nat -g "*.lean"
+311:      le_trans h <| minFac_le_of_dvd pp.two_le d,
+312:    fun H => or_iff_not_imp_left.2 fun n1 => H _ (minFac_prime n1) (minFac_dvd _)⟩
+314:theorem le_minFac' {m n : ℕ} : n = 1 ∨ m ≤ minFac n ↔ ∀ p, 2 ≤ p → p ∣ n → m ≤ p :=
+317:      le_trans h <| minFac_le_of_dvd pp d,
+318:    fun H => le_minFac.2 fun p pp d => H p pp.two_le d⟩
+320:theorem prime_def_minFac {p : ℕ} : Prime p ↔ 2 ≤ p ∧ minFac p = p :=
+323:      let ⟨f2, fd, _⟩ := minFac_has_prop <| ne_of_gt pp.one_lt
+325:    fun ⟨p2, e⟩ => e ▸ minFac_prime (ne_of_gt p2)⟩
+328:theorem Prime.minFac_eq {p : ℕ} (hp : Prime p) : minFac p = p :=
+329:  (prime_def_minFac.1 hp).2
+336:  decidable_of_iff' _ prime_def_minFac
+342:theorem not_prime_iff_minFac_lt {n : ℕ} (n2 : 2 ≤ n) : ¬Prime n ↔ minFac n < n :=
+343:  (not_congr <| prime_def_minFac.trans <| and_iff_right n2).trans
+344:    (lt_iff_le_and_ne.trans <| and_iff_right <| minFac_le <| le_of_succ_le n2).symm
+346:theorem minFac_le_div {n : ℕ} (pos : 0 < n) (np : ¬Prime n) : minFac n ≤ n / minFac n :=
+347:  match minFac_dvd n with
+351:    rw [prime_def_minFac, not_and_or, ← h1, eq_self_iff_true, _root_.not_true, _root_.or_false,
+353:    rw [le_antisymm (le_of_lt_succ np) (succ_le_of_lt pos), minFac_one, Nat.div_one]
+358:    rw [Nat.mul_div_cancel_left _ (minFac_pos _)]
+359:    exact minFac_le_of_dvd (le_add_left 2 x) ⟨minFac n, by rwa [mul_comm]⟩
+363:theorem minFac_sq_le_self {n : ℕ} (w : 0 < n) (h : ¬Prime n) : minFac n ^ 2 ≤ n :=
+364:  have t : minFac n ≤ n / minFac n := minFac_le_div w h
+366:    minFac n ^ 2 = minFac n * minFac n := sq (minFac n)
+367:    _ ≤ n / minFac n * minFac n := Nat.mul_le_mul_right (minFac n) t
+368:    _ ≤ n := div_mul_le_self n (minFac n)
+371:theorem minFac_eq_one_iff {n : ℕ} : minFac n = 1 ↔ n = 1 := by
+375:    have := minFac_prime hn
+379:    simp [minFac, minFacAux]
+382:theorem minFac_eq_two_iff (n : ℕ) : minFac n = 2 ↔ 2 ∣ n := by
+386:    exact minFac_dvd n
+388:    have ub := minFac_le_of_dvd (le_refl 2) h
+389:    have lb := minFac_pos n
+391:    suffices n.minFac = 1 by simp_all
+394:theorem factors_lemma {k} : (k + 2) / minFac (k + 2) < k + 2 :=
+395:  div_lt_self (Nat.zero_lt_succ _) (minFac_prime (by
+403:  ⟨minFac n, minFac_prime hn, minFac_dvd _⟩
+408:  refine ⟨c.minFac, minFac_prime (by grind), (minFac_dvd c).mul_left m, ?_⟩
+409:  rw [Nat.mul_div_assoc m (minFac_dvd c)]
+.lake/packages/mathlib/Mathlib/Data/Nat\Choose\Lucas.lean:167:lemma minFac_sq_ndvd_gcd_choose_of_isPrimePow (h : IsPrimePow n) :
+.lake/packages/mathlib/Mathlib/Data/Nat\Choose\Lucas.lean:209:    refine multiplicity_eq_of_dvd_of_not_dvd ?_ (minFac_sq_ndvd_gcd_choose_of_isPrimePow h)
+.lake/packages/mathlib/Mathlib/Data/Nat\Prime\Defs.lean:363:theorem minFac_sq_le_self {n : ℕ} (w : 0 < n) (h : ¬Prime n) : minFac n ^ 2 ≤ n :=
+.lake/packages/mathlib/Mathlib/Data/Nat\Prime\Defs.lean:366:    minFac n ^ 2 = minFac n * minFac n := sq (minFac n)
+> math-lead · subq-savant-1.4
+[0m$ [0mrg -n -B3 -A2 "minFac_prime hn, minFac_dvd" .lake/packages/mathlib/Mathlib/Data/Nat/Prime/Defs.lean
+400-end MinFac
+401-
+402-theorem exists_prime_and_dvd {n : ℕ} (hn : n ≠ 1) : ∃ p, Prime p ∧ p ∣ n :=
+403:  ⟨minFac n, minFac_prime hn, minFac_dvd _⟩
+404-
+405-theorem exists_prime_and_dvd_and_dvd_div {m n : ℕ} (hmn : m ∣ n) (hne : m ≠ n) :
+> math-lead · subq-savant-1.4
+[0m$ [0mrg -n -A6 "exists_prime_and_dvd_and_dvd_div" .lake/packages/mathlib/Mathlib/Data/Nat/Prime/Defs.lean
+405:theorem exists_prime_and_dvd_and_dvd_div {m n : ℕ} (hmn : m ∣ n) (hne : m ≠ n) :
+406-    ∃ p, Prime p ∧ p ∣ n ∧ m ∣ n / p := by
+407-  obtain ⟨c, rfl⟩ := hmn
+408-  refine ⟨c.minFac, minFac_prime (by grind), (minFac_dvd c).mul_left m, ?_⟩
+409-  rw [Nat.mul_div_assoc m (minFac_dvd c)]
+410-  exact Nat.dvd_mul_right _ _
+411-
+> math-lead · subq-savant-1.4
+[0m⚙ [0mmath_search_mathlib {"pattern":"mul_self_le_mul_self_iff"} 
+> math-lead · subq-savant-1.4
+[0m← [0mWrite C:/Users/davea/AppData/Local/Temp/opencode/a109905_w5/Item5.lean
+Created file successfully: C:/Users/davea/AppData/Local/Temp/opencode/a109905_w5/Item5.lean
+> math-lead · subq-savant-1.4
+[0m$ [0mlake env lean C:\Users\davea\AppData\Local\Temp\opencode\a109905_w5\Item5.lean; echo "EXIT=$LASTEXITCODE"
+C:\Users\davea\AppData\Local\Temp\opencode\a109905_w5\Item5.lean:24:55: error: Application type mismatch: The argument
+  hk.right
+has type
+  k ≤ n / 2
+but is expected to have type
+  2 * k ≤ n
+in the application
+  four_mul_P_le hk.right
+EXIT=1
+> math-lead · subq-savant-1.4
+[0m✗ [0mEdit C:/Users/davea/AppData/Local/Temp/opencode/a109905_w5/Item5.lean failed
+[91m[1mError: [0mCould not find oldString in C:\Users\davea\AppData\Local\Temp\opencode\a109905_w5\Item5.lean. It must match exactly, including whitespace and indentation.
+> math-lead · subq-savant-1.4
+[0m→ [0mRead C:/Users/davea/AppData/Local/Temp/opencode/a109905_w5/Item5.lean [90m[offset=22, limit=6][0m
+> math-lead · subq-savant-1.4
+[0m← [0mEdit C:/Users/davea/AppData/Local/Temp/opencode/a109905_w5/Item5.lean
+Index: C:/Users/davea/AppData/Local/Temp/opencode/a109905_w5/Item5.lean
+===================================================================
+--- C:/Users/davea/AppData/Local/Temp/opencode/a109905_w5/Item5.lean
++++ C:/Users/davea/AppData/Local/Temp/opencode/a109905_w5/Item5.lean
+@@ -20,9 +20,9 @@
+     have hsq : (P n k).minFac ^ 2 ≤ P n k :=
+       Nat.minFac_sq_le_self (by omega) hnp
+     have hp2 : 2 ≤ (P n k).minFac := (Nat.minFac_prime hne1).two_le
+     refine ⟨(P n k).minFac, Nat.minFac_prime hne1, Nat.minFac_dvd _, ?_, ?_⟩
+-    · have h4 : 4 * P n k ≤ n ^ 2 + 4 := four_mul_P_le hk.2
++    · have h4 : 4 * P n k ≤ n ^ 2 + 4 := four_mul_P_le (show 2 * k ≤ n by omega)
+       have hdiv : n = 2 * (n / 2) + n % 2 := (Nat.div_add_mod n 2).symm
+       have hr : n % 2 ≤ 1 := Nat.le_of_lt_succ (Nat.mod_lt n (by norm_num))
+       have hkey : n ^ 2 + 4 ≤ 4 * (n / 2 + 1) ^ 2 := by nlinarith
+       have hle : (P n k).minFac ^ 2 ≤ (n / 2 + 1) ^ 2 := by nlinarith
+
+> math-lead · subq-savant-1.4
+[0m$ [0mlake env lean C:\Users\davea\AppData\Local\Temp\opencode\a109905_w5\Item5.lean; echo "EXIT=$LASTEXITCODE"
+EXIT=0
+> math-lead · subq-savant-1.4
+

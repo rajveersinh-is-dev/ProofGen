@@ -66,4 +66,82 @@ theorem exists_dvd_P_iff_legendreSym {p n : ℕ} [Fact p.Prime] (hodd : p ≠ 2)
     push_cast
     ring
 
+/-- Exact small-factor certificate characterization (Wave 2): for `n ≥ 2`, `a n = 0` iff
+every candidate `P n k` (`1 ≤ k ≤ n / 2`) has a proper prime divisor `p ≤ n / 2 + 1`. -/
+theorem a_eq_zero_iff_forall_exists_prime_dvd_le {n : ℕ} (hn : 2 ≤ n) :
+    a n = 0 ↔ ∀ k ∈ Finset.Icc 1 (n / 2),
+      ∃ p : ℕ, p.Prime ∧ p ∣ P n k ∧ p ≤ n / 2 + 1 ∧ p < P n k := by
+  constructor
+  · intro hz k hk
+    rw [Finset.mem_Icc] at hk
+    have hP2 : 2 ≤ P n k := two_le_P hn hk.1 hk.2
+    have hnp : ¬ (P n k).Prime := (a_eq_zero_iff n).mp hz k (Finset.mem_Icc.mpr hk)
+    have hne1 : P n k ≠ 1 := by omega
+    have hsq : (P n k).minFac ^ 2 ≤ P n k :=
+      Nat.minFac_sq_le_self (by omega) hnp
+    have hp2 : 2 ≤ (P n k).minFac := (Nat.minFac_prime hne1).two_le
+    refine ⟨(P n k).minFac, Nat.minFac_prime hne1, Nat.minFac_dvd _, ?_, ?_⟩
+    · have h4 : 4 * P n k ≤ n ^ 2 + 4 := four_mul_P_le (show 2 * k ≤ n by omega)
+      have hdiv : n = 2 * (n / 2) + n % 2 := (Nat.div_add_mod n 2).symm
+      have hr : n % 2 ≤ 1 := Nat.le_of_lt_succ (Nat.mod_lt n (by norm_num))
+      have hkey : n ^ 2 + 4 ≤ 4 * (n / 2 + 1) ^ 2 := by nlinarith
+      have hle : (P n k).minFac ^ 2 ≤ (n / 2 + 1) ^ 2 := by nlinarith
+      exact Nat.mul_self_le_mul_self_iff.mp (by simpa [pow_two] using hle)
+    · nlinarith
+  · intro h
+    rw [a_eq_zero_iff]
+    intro k hk hp
+    obtain ⟨p, hpp, hpdvd, _, hplt⟩ := h k hk
+    exact not_prime_of_dvd_of_lt hpp.one_lt hplt hpdvd hp
+
+/-- Unconditional product lower bound (Wave 2, Agent 2 §2.1 sharpened via Theorem C):
+any finite set `Q` of moduli `> 1` covering `[1, n / 2]` satisfies `n / 2 < ∏ q ∈ Q, q`. -/
+theorem prod_covering_gt {n : ℕ} (Q : Finset ℕ) (hQ : ∀ q ∈ Q, 1 < q)
+    (hcov : ∀ k ∈ Finset.Icc 1 (n / 2), ∃ q ∈ Q, q ∣ P n k) :
+    n / 2 < Q.prod id := by
+  by_contra hle
+  push Not at hle
+  have hpos : 0 < Q.prod id := Nat.pos_of_ne_zero <| Finset.prod_ne_zero_iff.mpr fun q hq =>
+    Nat.ne_of_gt (lt_trans Nat.zero_lt_one (hQ q hq))
+  obtain ⟨q, hq, hd⟩ := hcov (Q.prod id) (Finset.mem_Icc.mpr ⟨hpos, hle⟩)
+  unfold P at hd
+  have h1 : q ∣ Q.prod id * (n - Q.prod id) :=
+    dvd_mul_of_dvd_left (Finset.dvd_prod_of_mem id hq) (n - Q.prod id)
+  have h2 : q ∣ 1 := (Nat.dvd_add_right h1).mp hd
+  exact (Nat.not_lt_of_ge (Nat.le_of_dvd (by decide) h2)) (hQ q hq)
+
+/-- Pairwise-coprime moduli satisfy `Q.lcm id = Q.prod id`, lifting `n < Q.prod id`
+to `n < Q.lcm id` (corrected Wave 2 Agent 5 core). -/
+theorem lcm_eq_prod_of_pairwise_coprime (Q : Finset ℕ)
+    (hcop : ∀ q ∈ Q, ∀ r ∈ Q, q ≠ r → Nat.Coprime q r) :
+    Q.lcm id = Q.prod id := by
+  classical
+  induction Q using Finset.induction_on with
+  | empty => simp
+  | insert a s ha ih =>
+    have hs : ∀ q ∈ s, ∀ r ∈ s, q ≠ r → Nat.Coprime q r :=
+      fun q hq r hr hqr =>
+        hcop q (Finset.mem_insert_of_mem hq) r (Finset.mem_insert_of_mem hr) hqr
+    have ha' : Nat.Coprime a (s.prod id) := by
+      rw [Nat.coprime_prod_right_iff]
+      intro b hb
+      exact hcop a (Finset.mem_insert_self a s) b (Finset.mem_insert_of_mem hb)
+        (fun h => ha (h ▸ hb))
+    rw [Finset.lcm_insert, Finset.prod_insert ha, ih hs]
+    exact ha'.lcm_eq_mul
+
+/-- Unconditional lcm lower bound for a prime covering set of `[1, n / 2]`:
+`n / 2 < Q.lcm id`. -/
+theorem lcm_covering_primes_gt {n : ℕ} (Q : Finset ℕ) (hQ : ∀ q ∈ Q, q.Prime)
+    (hcov : ∀ k ∈ Finset.Icc 1 (n / 2), ∃ q ∈ Q, q ∣ P n k) :
+    n / 2 < Q.lcm id := by
+  have hcop : ∀ q ∈ Q, ∀ r ∈ Q, q ≠ r → Nat.Coprime q r := fun q hq r hr hqr =>
+    (Nat.coprime_primes (hQ q hq) (hQ r hr)).mpr hqr
+  rw [lcm_eq_prod_of_pairwise_coprime Q hcop]
+  exact prod_covering_gt Q (fun q hq => (hQ q hq).one_lt) hcov
+
+/-- Negative regression noted by Wave 2 Agent 5: `Q = {2}` satisfies
+`d^2 ≡ 4^2 + 4 (mod 2)` on all even `d`, yet `¬ (4 < ({2} : Finset ℕ).lcm id)`. -/
+theorem lcm_q2_regression : ¬ (4 < ({2} : Finset ℕ).lcm id) := by decide
+
 end ProofGen.A109905

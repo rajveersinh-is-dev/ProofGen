@@ -1,0 +1,49 @@
+{
+  "wave": 2,
+  "model": "subquadratic/subq-savant-1.4#high",
+  "parallelism": 5,
+  "total_elapsed_s": 600.06,
+  "results": [
+    {
+      "agent": 1,
+      "exit_code": -1,
+      "elapsed_s": 600.05,
+      "timeout": true,
+      "deliverable_exists": false,
+      "deliverable_bytes": 0
+    },
+    {
+      "agent": 2,
+      "exit_code": 0,
+      "elapsed_s": 302.87,
+      "deliverable_exists": true,
+      "deliverable_bytes": 16624,
+      "stdout_tail": "imes10^8$.\n- **\u00a78:** Lean-ready target statements (`g2`, `prod_covering_primes_ge`, `covering_implies_g2_ge`, `max_covering_prime_ge_rpow`).\n\nI flagged the brief's \"$N^{1/2-\\varepsilon}$ just below $N/2$\" as a slip (it is just below $\\sqrt N$), and labelled every claim PROVED / CANDIDATE / BARRIER / CITATION. Nothing resolves the conjecture; the unconditional modulus bound is the solid new piece.\n",
+      "stderr_tail": "d{z \\gtrsim N^{1/C}}$.\n \n | $g_2$ bound | consequence for a zero $N$ |\n |---|---|\n-| $3^{r}$ (trivial) | $z\\gg\\log N$ |\n+| $3^{r}$ (candidate, Kanold-type) | $z\\gg\\log N$ |\n | $r^2\\log^2 r$ (Iwaniec-type, **CANDIDATE**) | $z\\gg \\sqrt{N}/\\log N$ |\n | $r^{2+\\varepsilon}$ (**CANDIDATE**) | $z\\gg N^{1/(2+\\varepsilon)}$ |\n | $r^{10}$ (**CANDIDATE**) | $z\\gg N^{1/10}$ |\n \n\n> math-lead \u00b7 subq-savant-1.4\n"
+    },
+    {
+      "agent": 3,
+      "exit_code": -1,
+      "elapsed_s": 600.05,
+      "timeout": true,
+      "deliverable_exists": false,
+      "deliverable_bytes": 0
+    },
+    {
+      "agent": 4,
+      "exit_code": -1,
+      "elapsed_s": 600.05,
+      "timeout": true,
+      "deliverable_exists": false,
+      "deliverable_bytes": 0
+    },
+    {
+      "agent": 5,
+      "exit_code": -1,
+      "elapsed_s": 600.05,
+      "timeout": true,
+      "deliverable_exists": false,
+      "deliverable_bytes": 0
+    }
+  ]
+}

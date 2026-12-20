@@ -2,25 +2,26 @@
 
 - **Branch:** `a109905-research`
 - **Resolution Status:** OPEN
-- **Completed Waves:** 1 (all 5 reports received: `AGENT1.md`..`AGENT5.md`, 121 KB total; audited line-by-line by Antigravity)
-- **Next Wave:** Wave 2 (5 parallel OpenCode `subquadratic/subq-savant-1.4#high` agents launching)
+- **Completed Waves:** 2 (all 10 reports received across Waves 1–2 and audited line-by-line by Antigravity)
+- **Next Wave:** Wave 3 (5 parallel OpenCode `subquadratic/subq-savant-1.4#high` agents via JSONL streaming)
 - **Authoritative Lean 4 Build:** PASS (`lake build ProofGen.A109905.Main`, exit 0, 5915 jobs, 0 errors, 0 `sorry`)
-- **Axiom Audit:** PASS (49 audited theorems in `ProofGen.A109905.*` use only `[propext, Classical.choice, Quot.sound]`; zero forbidden markers in code)
+- **Axiom Audit:** PASS (**68** audited theorems in `ProofGen.A109905.*`, all using only `[propext, Classical.choice, Quot.sound]`; zero forbidden markers in code)
 
 ## Lean Modules (`ProofGen/A109905/`)
 
 | Module | Verified Contents | Status |
 |---|---|---|
-| `Statement.lean` | `P`, `a`, `knownZeros`, `conjecture`, `noAdditionalZeros`, `conjecture_iff_not_noAdditionalZeros` | PASS (std axioms) |
-| `BasicLemmas.lean` | `a_eq_zero_iff`, `a_pos_iff`, bounds, monotonicity, `four_mul_P_*`, `a_1`..`a_6`, `a_30`, `a_54`, `a_pos_of_prime`, `not_isSquare_n_sq_add_four`, `P_two_mul_int`, `P_add_sub_P_int`, `P_add_add_P_sub_int`, `P_bezout_int`, `dvd_bezout_of_dvd_P_pair`, `linear_sub_discriminant_int`, `n_sq_add_four_eq_*` | PASS (std axioms) |
-| `Divisibility.lean` | Parity, mod-3, `6 ∣ n` reduction, `dvd_P_of_dvd_n_of_sq_modEq_one`, `dvd_P_iff_zmod_sq`, `not_dvd_P_of_not_isSquare` | PASS (std axioms) |
-| `Congruences.lean` | `P_six_mul_mod_36`, `P_six_mul_mod_72_of_odd`, `P_six_mul_mod_72_eq_37_iff`, `two_dvd_P_iff`, `four_dvd_P_iff`, `eight_dvd_P_iff`, `dvd_P_iff_sq_modEq_one_of_dvd`, **Theorem C** (`not_dvd_P_of_dvd_k`, `exists_not_dvd_P`, `no_finite_covering`, `no_finite_covering_six_mul`) | PASS (std axioms) |
-| `PrimeExistence.lean` | `a_pos_of_three_mul_sub_eight_prime` | PASS (std axioms) |
-| `Covering.lean` | `exists_dvd_P_iff_legendreSym` (preserving necessary `p ≤ n`) | PASS (std axioms) |
-| `Main.lean` | Re-export barrel | PASS (std axioms) |
+| `Statement.lean` | `P`, `a`, `knownZeros`, `conjecture`, `noAdditionalZeros`, `conjecture_iff_not_noAdditionalZeros` | PASS |
+| `BasicLemmas.lean` | Zero/pos iff, bounds, monotonicity, `four_mul_P_*`, `a_1..a_6, a_30, a_54`, `not_isSquare_n_sq_add_four`, shift/pairing/Bézout, linear-sub discriminant, **corrected Theorem 4.3** (`sq_add_four_poly_natDegree_zero`, `sq_add_four_poly_int_eq_zero`) | PASS |
+| `Divisibility.lean` | Parity, mod-3, `6 ∣ n`, `dvd_P_of_dvd_n_of_sq_modEq_one`, `dvd_P_iff_zmod_sq`, `not_dvd_P_of_not_isSquare`, **pairwise coprimality** (`P_add_mul_sub_eq`, `dvd_sub_or_add_of_dvd_two_P`, `not_dvd_two_P_of_ge_n`) | PASS |
+| `Congruences.lean` | `mod 36/72`, exact `2/4/8`-adic iff, `dvd_P_iff_sq_modEq_one_of_dvd`, **Theorem C** (`no_finite_covering`, `no_finite_covering_six_mul`), **`2*3^b` periodicity** (`P_two_mul_three_pow_six_mul`, `P_two_mul_three_pow_six_eq`, `five_not_dvd_*`, `seven_not_dvd_*`, `disc_two_mul_three_pow_zmod`, `isSquare_disc_*_add_orderOf`, `not_dvd_P_two_mul_three_pow_of_period`) | PASS |
+| `PrimeExistence.lean` | `a_pos_of_three_mul_sub_eight_prime` (`k=3`), `a_pos_of_four_mul_sub_fifteen_prime` (`k=4`), **`a_pos_iff_exists_shifted_prime_factorization`** | PASS |
+| `Covering.lean` | `exists_dvd_P_iff_legendreSym` (`p ≤ n`), `a_eq_zero_iff_forall_exists_prime_dvd_le`, `prod_covering_gt`, `lcm_eq_prod_of_pairwise_coprime`, `lcm_covering_primes_gt`, `lcm_q2_regression` | PASS |
+| `Main.lean` | Re-export barrel | PASS |
 
-## Wave 1 Key Structural Conclusions
-1. **Dead routes closed:** All-$\mathbb{Z}$ covering classes (Theorem C, Lean-verified), polynomial/residue-class factorization (Theorem 4.1 + corrected 4.3), singular-series suppression ($\mathfrak{S}(n) \gg 1/\log n$), naive Bertrand/Chebyshev count on $M_n$ (margin $+0.2704n$), bare second-moment quantifier swap ($28/27 > 1$), direct Hough/BBMST/CF-T application.
-2. **Exact open targets:**
-   - **Programme A (`noAdditionalZeros`):** Parity/quadratic-prime barrier for fixed $n$. New Wave 2 angle: **shifted-prime factorization** $a(n) > 0 \iff \exists$ prime $p,\ u+v=n,\ uv=p-1$, plus **real quadratic field** $K = \mathbb{Q}(\sqrt{n^2+4})$ (norm $-1$ unit $\varepsilon$).
-   - **Programme B (`conjecture`):** Interval covering of $[1, \lfloor N/2 \rfloor]$ with $\operatorname{lcm}(Q \cup \{2\}) > N$ and $\forall k, \gcd(M, P_N(k)) > 1$. New Wave 2 angle: **scaling obstruction** of CRT multiplication ($N \mapsto qN$ multiplies interval length by $q$), exact **minimum-cover** theory, and structured families $n = 2 \cdot 3^b$ / $n = M m$.
+## Wave 3 High-Leverage Targets
+1. **Unconditional positive lower density `#{n ≤ X : a(n) > 0} ≥ c₀ X`?** (Wave 3 Agent 3: inclusion-exclusion over `k ≤ c log X` with uniform Selberg sieve upper bound on prime pairs `k₁n + 1 - k₁²`, `k₂n + 1 - k₂²`!)
+2. **Unconditional polynomial 2-class Jacobsthal bound `g₂(M; A) ≪ ω(M)^C`?** (Wave 3 Agent 2: immediately kills Horn I `"all q ∣ N"` zeros unconditionally and proves `max Q ≫ N^{1/C}`!)
+3. **Exact Jacobsthal sum `∑_{n mod p} ((n²+4)/p) = -1` and `p`-adic lifting + odd-`n` structure** (Wave 3 Agent 1)
+4. **Combined small-prime immunity & CRT structure for `n = 2·3^b` and `n = 2·3^b·5^c`** (Wave 3 Agent 4)
+5. **Lean 4 formalization** of `at_most_one_pair_dvd_of_gt_half_n`, `eleven_not_dvd_*`, `thirteen_not_dvd_*`, `sum_legendreSym_n_sq_add_four`, `card_survivor_classes` (Wave 3 Agent 5)

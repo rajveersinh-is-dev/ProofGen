@@ -1,0 +1,155 @@
+TIMEOUT after 600.05s (limit 600s)
+--- STDOUT ---
+I have the context I need (definitions, Wave 1 report). Let me verify the exact modular/Legendre table and a few factorizations with a deterministic exact computation (no search), then write the report.
+
+--- STDERR ---
+[0m
+> math-lead · subq-savant-1.4
+[0m✱ [0mGlob "findings/a109905/**/*.md" [90m20 matches[0m
+[0m✱ [0mGlob "research/**/*.md" [90m40 matches[0m
+> math-lead · subq-savant-1.4
+[0m→ [0mRead findings/a109905/waves/WAVE_001/AGENT4.md 
+[0m→ [0mRead findings/a109905/INITIAL_RESEARCH.md 
+> math-lead · subq-savant-1.4
+[0m$ [0muv run --with sympy python -c "
+from sympy import isprime, factorint
+qs=[5,7,11,13,17,19]
+print('q : ord_q(9)')
+for q in qs:
+    o=1; x=9%q
+    while x!=1: x=x*9%q; o+=1
+    print(q,o)
+print()
+print('b, q, T=(3^(2b)+1)/9 mod q, chi, #classes')
+for b in range(1,13):
+    for q in qs:
+        T=(pow(3,2*b,q)+1)*pow(9,-1,q)%q
+        chi=0 if T==0 else (1 if pow(T,(q-1)//2,q)==1 else -1)
+        print(b,q,T,chi,1+chi)
+    print()
+print('j=1 value 4*3^(b+1)-35:')
+for b in range(1,9):
+    v=4*3**(b+1)-35
+    print(b,v,factorint(v),isprime(v))
+print('middle value 3^(2b)-8:')
+for b in range(2,7):
+    v=3**(2*b)-8
+    print(b,v,factorint(v),isprime(v))
+print('b=3 full family:',[ (j,36*j*(9-j)+1,factorint(36*j*(9-j)+1)) for j in range(1,5)])
+print('b=4 j=1:',937,isprime(937))
+print('b=2 j=1:',73,isprime(73))
+"
+
+q : ord_q(9)
+5 2
+7 3
+11 5
+13 3
+17 8
+19 9
+
+b, q, T=(3^(2b)+1)/9 mod q, chi, #classes
+1 5 0 0 1
+1 7 5 -1 0
+1 11 6 -1 0
+1 13 4 1 2
+1 17 3 -1 0
+1 19 18 -1 0
+
+2 5 3 -1 0
+2 7 6 -1 0
+2 11 3 1 2
+2 13 12 1 2
+2 17 11 -1 0
+2 19 7 1 2
+
+3 5 0 0 1
+3 7 1 1 2
+3 11 9 1 2
+3 13 6 -1 0
+3 17 15 1 2
+3 19 3 -1 0
+
+4 5 3 -1 0
+4 7 5 -1 0
+4 11 8 -1 0
+4 13 4 1 2
+4 17 0 0 1
+4 19 5 1 2
+
+5 5 0 0 1
+5 7 6 -1 0
+5 11 10 -1 0
+5 13 12 1 2
+5 17 1 1 2
+5 19 4 1 2
+
+6 5 3 -1 0
+6 7 1 1 2
+6 11 6 -1 0
+6 13 6 -1 0
+6 17 10 -1 0
+6 19 14 -1 0
+
+7 5 0 0 1
+7 7 5 -1 0
+7 11 3 1 2
+7 13 4 1 2
+7 17 6 -1 0
+7 19 9 1 2
+
+8 5 3 -1 0
+8 7 6 -1 0
+8 11 9 1 2
+8 13 12 1 2
+8 17 4 1 2
+8 19 2 -1 0
+
+9 5 0 0 1
+9 7 1 1 2
+9 11 8 -1 0
+9 13 6 -1 0
+9 17 3 -1 0
+9 19 15 -1 0
+
+10 5 3 -1 0
+10 7 5 -1 0
+10 11 10 -1 0
+10 13 4 1 2
+10 17 11 -1 0
+10 19 18 -1 0
+
+11 5 0 0 1
+11 7 6 -1 0
+11 11 6 -1 0
+11 13 12 1 2
+11 17 15 1 2
+11 19 7 1 2
+
+12 5 3 -1 0
+12 7 1 1 2
+12 11 3 1 2
+12 13 6 -1 0
+12 17 0 0 1
+12 19 3 -1 0
+
+j=1 value 4*3^(b+1)-35:
+1 1 {} False
+2 73 {73: 1} True
+3 289 {17: 2} False
+4 937 {937: 1} True
+5 2881 {43: 1, 67: 1} False
+6 8713 {8713: 1} True
+7 26209 {26209: 1} True
+8 78697 {78697: 1} True
+middle value 3^(2b)-8:
+2 73 {73: 1} True
+3 721 {7: 1, 103: 1} False
+4 6553 {6553: 1} True
+5 59041 {17: 1, 23: 1, 151: 1} False
+6 531433 {7: 1, 31: 2, 79: 1} False
+b=3 full family: [(1, 289, {17: 2}), (2, 505, {5: 1, 101: 1}), (3, 649, {11: 1, 59: 1}), (4, 721, {7: 1, 103: 1})]
+b=4 j=1: 937 True
+b=2 j=1: 73 True
+> math-lead · subq-savant-1.4
+

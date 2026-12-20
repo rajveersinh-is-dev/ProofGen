@@ -201,4 +201,119 @@ theorem P_six_mul_mod_72_eq_37_iff {m j : ℕ} (hjm : j ≤ m) :
   · intro h
     rw [hprod.mpr h]
 
+/-- Reduced polynomial for the family `n = 2 * 3^b`, `k = 6 * j` (`b ≥ 1`):
+`P (2 * 3^b) (6 * j) = 36 * j * (3^(b - 1) - j) + 1`. -/
+theorem P_two_mul_three_pow_six_mul {b j : ℕ} (hb : 1 ≤ b) :
+    P (2 * 3 ^ b) (6 * j) = 36 * j * (3 ^ (b - 1) - j) + 1 := by
+  have h6 : 2 * 3 ^ b = 6 * 3 ^ (b - 1) := by
+    obtain ⟨c, rfl⟩ := Nat.exists_eq_add_of_le' hb
+    simp [pow_succ]; ring
+  rw [h6, P_six_mul_eq]
+
+/-- Periodic mod-5 immunity for `n = 2 * 3^b` with `b` even (`b ≥ 2`):
+`5` never divides `P (2 * 3^b) (6 * j)` for any `j ≤ 3^(b - 1)` (since `3^(2b) + 1 ≡ 2 (mod 5)`,
+a quadratic non-residue mod `5`). -/
+theorem five_not_dvd_P_two_mul_three_pow_of_even_b {b j : ℕ} (hb : Even b) (hb2 : 2 ≤ b)
+    (hj : j ≤ 3 ^ (b - 1)) : ¬ 5 ∣ P (2 * 3 ^ b) (6 * j) := by
+  have h6 : 2 * 3 ^ b = 6 * 3 ^ (b - 1) := by
+    obtain ⟨c, rfl⟩ := Nat.exists_eq_add_of_le' (show 1 ≤ b by omega)
+    simp [pow_succ]; ring
+  rw [h6]
+  have hnsq : ¬ IsSquare (((6 * 3 ^ (b - 1) : ℕ) : ZMod 5) ^ 2 + 4) := by
+    obtain ⟨t, rfl⟩ := hb
+    have hpow : (3 : ZMod 5) ^ (2 * (t + t)) = 1 := by
+      have h4 : (3 : ZMod 5) ^ 4 = 1 := by decide
+      calc (3 : ZMod 5) ^ (2 * (t + t)) = ((3 : ZMod 5) ^ 4) ^ t := by rw [← pow_mul]; ring_nf
+        _ = 1 := by rw [h4, one_pow]
+    have hval3 : ((6 * 3 ^ (t + t - 1) : ℕ) : ZMod 5) ^ 2 + 4 = 3 := by
+      have : ((6 * 3 ^ (t + t - 1) : ℕ) : ZMod 5) = ((2 * 3 ^ (t + t) : ℕ) : ZMod 5) := by
+        rw [← h6]
+      rw [this]
+      push_cast
+      have hexp : (2 * (3 : ZMod 5) ^ (t + t)) ^ 2 + 4 =
+          4 * (3 : ZMod 5) ^ (2 * (t + t)) + 4 := by rw [mul_pow, ← pow_mul]; ring
+      rw [hexp, hpow]; decide
+    rw [hval3]
+    rintro ⟨r, hr⟩
+    have : ∀ x : ZMod 5, x * x ≠ 3 := by decide
+    exact this r hr.symm
+  exact not_dvd_P_of_not_isSquare (by decide) (by decide) hnsq (by omega)
+
+/-- Periodic mod-7 immunity for `n = 2 * 3^b` when `3 ∤ b` (`b ≥ 1`):
+`7` never divides `P (2 * 3^b) (6 * j)` for any `j ≤ 3^(b - 1)` (since `n^2 + 4 mod 7`
+is `5` when `b ≡ 1 (mod 3)` and `6` when `b ≡ 2 (mod 3)`, both non-squares mod `7`). -/
+theorem seven_not_dvd_P_two_mul_three_pow_of_not_three_dvd {b j : ℕ} (hb : 1 ≤ b)
+    (h3 : ¬ 3 ∣ b) (hj : j ≤ 3 ^ (b - 1)) : ¬ 7 ∣ P (2 * 3 ^ b) (6 * j) := by
+  have h6 : 2 * 3 ^ b = 6 * 3 ^ (b - 1) := by
+    obtain ⟨c, rfl⟩ := Nat.exists_eq_add_of_le' hb
+    simp [pow_succ]; ring
+  rw [h6]
+  have hpow6 : (3 : ZMod 7) ^ 6 = 1 := by decide
+  have hsplit : (3 : ZMod 7) ^ (2 * b) = (3 : ZMod 7) ^ (2 * (b % 3)) := by
+    have hdiv : b = 3 * (b / 3) + b % 3 := (Nat.div_add_mod b 3).symm
+    have hmul : 2 * b = 6 * (b / 3) + 2 * (b % 3) := by omega
+    calc (3 : ZMod 7) ^ (2 * b)
+        = (3 : ZMod 7) ^ (6 * (b / 3) + 2 * (b % 3)) := by rw [hmul]
+      _ = ((3 : ZMod 7) ^ 6) ^ (b / 3) * (3 : ZMod 7) ^ (2 * (b % 3)) := by
+          rw [pow_add, pow_mul]
+      _ = (3 : ZMod 7) ^ (2 * (b % 3)) := by rw [hpow6, one_pow, one_mul]
+  have hnsq : ¬ IsSquare (((6 * 3 ^ (b - 1) : ℕ) : ZMod 7) ^ 2 + 4) := by
+    have hcast : ((6 * 3 ^ (b - 1) : ℕ) : ZMod 7) = ((2 * 3 ^ b : ℕ) : ZMod 7) := by rw [← h6]
+    rw [hcast]
+    push_cast
+    have hexp : (2 * (3 : ZMod 7) ^ b) ^ 2 + 4 = 4 * (3 : ZMod 7) ^ (2 * b) + 4 := by
+      rw [mul_pow, ← pow_mul]; ring
+    rw [hexp, hsplit]
+    have hmod : b % 3 = 1 ∨ b % 3 = 2 := by omega
+    rcases hmod with hm | hm <;> rw [hm]
+    · rintro ⟨r, hr⟩
+      have : ∀ x : ZMod 7, x * x ≠ 4 * (3 : ZMod 7) ^ 2 + 4 := by decide
+      exact this r hr.symm
+    · rintro ⟨r, hr⟩
+      have : ∀ x : ZMod 7, x * x ≠ 4 * (3 : ZMod 7) ^ 4 + 4 := by decide
+      exact this r hr.symm
+  exact not_dvd_P_of_not_isSquare (by decide) (by decide) hnsq (by omega)
+
+/-- Value at `j = 1` (`k = 6`) for the family `n = 2 * 3^b` (`b ≥ 1`):
+`P (2 * 3^b) 6 = 4 * 3^(b + 1) - 35`. -/
+theorem P_two_mul_three_pow_six_eq {b : ℕ} (hb : 1 ≤ b) :
+    P (2 * 3 ^ b) 6 = 4 * 3 ^ (b + 1) - 35 := by
+  have h3b : 3 ≤ 3 ^ b := by
+    calc 3 = 3 ^ 1 := by norm_num
+      _ ≤ 3 ^ b := Nat.pow_le_pow_right (by norm_num) hb
+  unfold P
+  have hpow : 3 ^ (b + 1) = 3 * 3 ^ b := by rw [pow_succ]; ring
+  rw [hpow]
+  omega
+
+/-- Discriminant periodicity for `n = 2 * 3^b` mod any `q`:
+`((2 * 3^b)^2 + 4 : ZMod q) = 4 * (9^b + 1)`. -/
+theorem disc_two_mul_three_pow_zmod (b q : ℕ) :
+    ((2 * 3 ^ b : ℕ) : ZMod q) ^ 2 + 4 = 4 * ((9 : ZMod q) ^ b + 1) := by
+  push_cast
+  have h9 : (9 : ZMod q) ^ b = (3 : ZMod q) ^ (2 * b) := by
+    rw [show (9 : ZMod q) = 3 ^ 2 by norm_num, ← pow_mul]
+  rw [h9, mul_pow, ← pow_mul]
+  ring
+
+/-- General periodicity of `q`-divisibility of `P (2 * 3^b) (6j)` in `b`
+with period `orderOf (9 : ZMod q)`. -/
+theorem isSquare_disc_two_mul_three_pow_add_orderOf (b q : ℕ) :
+    IsSquare (((2 * 3 ^ (b + orderOf (9 : ZMod q)) : ℕ) : ZMod q) ^ 2 + 4) ↔
+    IsSquare (((2 * 3 ^ b : ℕ) : ZMod q) ^ 2 + 4) := by
+  rw [disc_two_mul_three_pow_zmod, disc_two_mul_three_pow_zmod, pow_add,
+    pow_orderOf_eq_one, mul_one]
+
+/-- Exact corollary: for any odd prime `q`, `q` divides no `P (2 * 3^(b + k * ord_q(9))) (6j)`
+whenever `q` divides no `P (2 * 3^b) (6j)` (i.e., `4 * (9^b + 1)` is a QNR mod `q`). -/
+theorem not_dvd_P_two_mul_three_pow_of_period {q b d j : ℕ} (hq : q.Prime) (hodd : q ≠ 2)
+    (hd : d = orderOf (9 : ZMod q)) (t : ℕ)
+    (hnsq : ¬ IsSquare ((4 : ZMod q) * ((9 : ZMod q) ^ b + 1)))
+    (hj : 6 * j ≤ 2 * 3 ^ (b + t * d)) :
+    ¬ q ∣ P (2 * 3 ^ (b + t * d)) (6 * j) := by
+  apply not_dvd_P_of_not_isSquare hq hodd _ hj
+  rw [disc_two_mul_three_pow_zmod, pow_add, mul_comm t d, pow_mul, hd,
+    pow_orderOf_eq_one, one_pow, mul_one]
+  exact hnsq
+
 end ProofGen.A109905

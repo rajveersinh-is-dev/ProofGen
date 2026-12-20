@@ -4,27 +4,25 @@ Strict provenance ledger separating `VERIFIED` (ProofGen Lean kernel + standard 
 
 | ID | Wave | Status | Statement / Approach | Evidence / Exact Audit Reason |
 |---|---|---|---|---|
-| L001 | Base | `VERIFIED` | `Statement.lean`, `BasicLemmas.lean`, `Divisibility.lean` (27 baseline theorems, exact `109905.lean` match) | `lake build ProofGen.A109905.Main` exit 0; `#print axioms` std only |
-| L002 | Base | `VERIFIED` | `4*P_n(k) + (n-2k)^2 = n^2 + 4` (`four_mul_P_add_sq`, `four_mul_P_int`) | MathMind `simplified_diff == 0`; ProofGen Lean `[propext, Quot.sound]` |
-| L003 | Base | `REJECTED` | Brute-force scanning / random candidate hunting for $N > 10^9$ | Prohibited by mission rules; cannot resolve universal statement |
-| L004 | Base | `VERIFIED` | `n^2 + 4` is never a square for `n > 0` (`not_isSquare_n_sq_add_four`) | ProofGen Lean `[propext, Classical.choice, Quot.sound]` |
-| L005 | W1 | `VERIFIED` | `P_six_mul_mod_36`, `P_six_mul_mod_72_of_odd`, `P_six_mul_mod_72_eq_37_iff` (with necessary `j ≤ m`) | ProofGen Lean verified (std axioms); caught missing `j ≤ m` edge case |
-| L006 | W1 | `VERIFIED` | Exact 2-adic classifications `two_dvd_P_iff`, `four_dvd_P_iff`, `eight_dvd_P_iff` (Agent 2 L4) | ProofGen Lean verified (std axioms) + sympy cross-check `e ≤ 4` |
-| L007 | W1 | `VERIFIED` | `dvd_P_iff_sq_modEq_one_of_dvd` (`p ∣ n ⇒ (p ∣ P n k ↔ k^2 ≡ 1 [MOD p])`) | ProofGen Lean verified (std axioms) |
-| L008 | W1 | `VERIFIED` | **Theorem C**: `not_dvd_P_of_dvd_k`, `exists_not_dvd_P`, `no_finite_covering`, `no_finite_covering_six_mul` | ProofGen Lean verified (std axioms); refutes all-$\mathbb{Z}$ covering classes |
-| L009 | W1 | `VERIFIED` | `a_pos_of_three_mul_sub_eight_prime` (`k = 3`, `n ≥ 6`) | ProofGen Lean verified (std axioms) |
-| L010 | W1 | `VERIFIED` | `exists_dvd_P_iff_legendreSym` (odd prime `p ≤ n`, `p ∤ n^2+4`) | ProofGen Lean verified (std axioms); Agent 5 proved `p ≤ n` necessary (`n=2, p=7`) |
-| L011 | W1 | `VERIFIED` | Agent 1 algebraic suite: `P_two_mul_int`, `P_add_sub_P_int`, `P_add_add_P_sub_int`, `P_bezout_int`, `dvd_bezout_of_dvd_P_pair`, `linear_sub_discriminant_int`, `n_sq_add_four_eq_*` | ProofGen Lean verified (std axioms) + sympy `Bezout diff: 0` |
-| L012 | W1 | `REJECTED` | Agent 1 Theorem 4.3 as stated (`g ∈ ℚ[m], g^2+4=q^2 ⇒ g ∈ {0, ±3/2}`) | **Counterexample:** constant $g = 8/3, q = 10/3$ gives $(8/3)^2+4 = 100/9 = (10/3)^2$. True statement: `g` must be constant (`g.natDegree = 0`), and over `ℤ[m]` only `g = 0` |
-| L013 | W1 | `REJECTED` | Agent 4 R4 phrase *"every `P_n(k)` is `Q`-smooth"* | **Counterexample:** `n = 30`, `Q = {2,3,5,7}`, `P_30(12) = 217 = 7·31` (`31 ∉ Q`). True statement: `gcd(M, P_n(k)) > 1` |
-| L014 | W1 | `REJECTED` | Brute-force covering search over `m` (Agent 5 recommendation #4) | Prohibited by mission rules |
-| L015 | W1 | `REJECTED` | Direct application of Hough (2015) / BBMST (2022) / CF-T (2022) to interval covering | Hypotheses fail: finite interval, up to 2 classes per prime (non-distinct moduli); verified via arXiv (`1307.0874`, `1811.03547`, `2211.01417`, `1703.02133`, `2211.08548`) |
-| L016 | W1 | `REJECTED` | Singular-series suppression ($\mathfrak{S}(n) \to 0$) as route to zeros | $\mathfrak{S}(n) \gg 1/\log n$ uncond., $\gg 1/\log\log n$ GRH (note: Agent 3 §1.4 $p^2 \mid n^2+4$ error term can be $O(\log\log\log n)$, not $O(1)$ — still $\ll n/\log^2 n$) |
-| L017 | W1 | `REJECTED` | First-order Chebyshev/Bertrand bound on $M_n = \prod_k P_n(k)$ | Margin `(log 2 + γ - 1)n ≈ +0.2704n > 0`; half of mass carried by large prime factors `q ∈ (n/2, n^2/8)` |
-| L018 | W1 | `REJECTED` | Bare second-moment quantifier swap for $|E(X)| = o(X)$ | Ratio `28/27 > 1` even under Hardy–Littlewood pair correlations |
-| L019 | W1 | `REJECTED` | Naive "surviving fraction `1/(log z)^2 > 0` forbids interval covering" | Invalid barrier (Agent 4 §2.4): interval covering only needs uncovered residues outside `[0, n-2]` with `lcm(Q ∪ {2}) > n` |
-| L020 | W1 | `CANDIDATE` | `a(n) = 0 ∧ n > 1 ⇒ n ≡ 6 (mod 12)` (`n ≡ 6 (mod 24)` for `6, 30, 54`) | Unproved pattern from only 3 data points |
-| L021 | W1 | `CANDIDATE` | Uniform S-unit contradiction on `gcd(M, P_n(k)) > 1` (Agent 4 R6) | Requires uniform bounds with varying `Q`; unproved |
-| L022 | W1 | `CANDIDATE` | Exact `lcm_covering_gt` (`n < Q.lcm id`) and `card_survivor_classes` | Proved in prose (Agent 4 §1.2, §2.3); queued for Wave 2 Lean formalization |
-| L023 | W2 | `CANDIDATE` | Shifted-prime divisor-pair reformulation: `a(n) > 0 ↔ ∃ p prime, u+v=n ∧ uv=p-1` | New Wave 2 angle (Agent 3 + Agent 5) |
-| L024 | W2 | `CANDIDATE` | Real quadratic field `K = ℚ(√(n^2+4))` norm-`-1` unit / Rabinowitsch-style obstruction | New Wave 2 angle (Agent 1) |
+| L001–L011 | Base/W1 | `VERIFIED` | 49 baseline + Wave 1 theorems in `ProofGen.A109905.*` | `lake build` exit 0; `#print axioms` std only |
+| L012 | W1 | `REJECTED` | Agent 1 Theorem 4.3 (`g ∈ ℚ[m] ⇒ g ∈ {0, ±3/2}`) | Counterexample: `g = 8/3, q = 10/3`. Corrected & Lean-verified as L025 |
+| L013 | W1 | `REJECTED` | Agent 4 R4 phrase *"every `P_n(k)` is `Q`-smooth"* | Counterexample: `P_30(12) = 217 = 7·31`. Corrected: `gcd(M, P_n(k)) > 1` |
+| L014 | W1 | `REJECTED` | Brute-force covering search over `m` | Prohibited by mission rules |
+| L015 | W1 | `REJECTED` | Direct Hough/BBMST/CF-T on interval covering | Hypotheses fail (finite interval, 2 classes/prime) |
+| L016 | W1 | `REJECTED` | Singular-series suppression (`S(n) → 0`) | `S(n) ≫ 1/log n` uncond., `≫ 1/log log n` GRH |
+| L017 | W1 | `REJECTED` | First-order Chebyshev/Bertrand bound on `M_n` | Margin `+0.2704n > 0`; half mass in primes `q > n/2` |
+| L018 | W1 | `REJECTED` | Bare second-moment quantifier swap for `|E(X)| = o(X)` | Ratio `28/27 > 1` even under pair correlations |
+| L019 | W1 | `REJECTED` | Naive "density `1/(log z)^2 > 0` forbids interval covering" | Invalid barrier; finite intervals only need `M > n/2` |
+| L025 | W2 | `VERIFIED` | `sq_add_four_poly_natDegree_zero` (`ℚ[X]`) & `sq_add_four_poly_int_eq_zero` (`ℤ[X]`) | ProofGen Lean verified (std axioms) |
+| L026 | W2 | `VERIFIED` | `a_pos_of_four_mul_sub_fifteen_prime` & `a_pos_iff_exists_shifted_prime_factorization` | ProofGen Lean verified (std axioms) |
+| L027 | W2 | `VERIFIED` | `P_add_mul_sub_eq`, `dvd_sub_or_add_of_dvd_two_P`, `not_dvd_two_P_of_ge_n` | ProofGen Lean verified (std axioms) |
+| L028 | W2 | `VERIFIED` | `a_eq_zero_iff_forall_exists_prime_dvd_le`, `prod_covering_gt`, `lcm_eq_prod_of_pairwise_coprime`, `lcm_covering_primes_gt`, `lcm_q2_regression` | ProofGen Lean verified (std axioms) |
+| L029 | W2 | `VERIFIED` | `2*3^b` suite: `P_two_mul_three_pow_six_mul`, `P_two_mul_three_pow_six_eq`, `five_not_dvd_*`, `seven_not_dvd_*`, `disc_two_mul_three_pow_zmod`, `isSquare_disc_*_add_orderOf`, `not_dvd_P_two_mul_three_pow_of_period` | ProofGen Lean verified (std axioms) + sympy table `q ∈ {5,7,11,13,17,19}` |
+| L030 | W2 | `REJECTED` | Prompt sign `P_n(k) = +N(ε - k)` (caught by W2 Agent 1) | Counterexample `n=1, k=1`: `P_1(1)=1`, `N(ε-1)=-1`. True identity: `P_n(k) = -N(ε-k) = -N(k-ε)` |
+| L031 | W2 | `REJECTED` | Odd CF formula `[n; overline((n-1)/2,1,1,(n-1)/2,2n)]` at `n = 1` | At `n = 1`, `√5 = [2; overline(4)]`; formula holds for odd `n ≥ 3` (verified `n ≤ 10, 30, 54`) |
+| L032 | W2 | `REJECTED` | Naive `lcm_covering_gt` using `d^2 ≡ n^2+4 (mod 2)` at `q = 2` | Counterexample `n = 4, Q = {2}` (`lcm = 2 ≤ 4`); Lean regression `lcm_q2_regression` |
+| L033 | W2 | `REJECTED` | W2 Agent 3 §1 claim *"gcd(d, n-d) = 1 when d(n-d)+1 prime"* | Counterexample: `n=8, d=2, n-d=6`: `2*6+1 = 13` prime, `gcd(2, 6) = 2 ≠ 1` |
+| L034 | W2 | `REJECTED` | W2 Agent 3 §3 assumption `P(χ = 0) = 1/p` for `χ_p(n) = ((n^2+4)/p)` | Exact count is `z = 2` if `p ≡ 1 (mod 4)` and `0` if `p ≡ 3 (mod 4)`, with `∑_n χ_p(n) = -1` so `E[S_p] = 1 + 1/(p(p-1))` (product = `ζ(2)ζ(3)/ζ(6)`!) |
+| L035 | W2 | `REJECTED` | Using Kanold `3^r` bound for Horn I (`ω(Q) ≤ log₂ N`) | `3^{log₂ N} = N^{log₂ 3} ≈ N^{1.585} ≫ N`; requires polynomial `g₂(M; A) ≪ r^C` |
+| L036 | W3 | `CANDIDATE` | Unconditional positive lower density `#{n ≤ X : a(n) > 0} ≥ c₀ X` via Bonferroni + uniform Selberg pair sieve (`k ≤ c log X`) | Wave 3 Agent 3 attack |
+| L037 | W3 | `CANDIDATE` | Unconditional polynomial 2-class Jacobsthal bound `g₂(M; A) ≪ ω(M)^C` (kills Horn I unconditionally & proves `max Q ≫ N^{1/C}`) | Wave 3 Agent 2 attack |
