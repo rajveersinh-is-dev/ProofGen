@@ -1,8 +1,8 @@
-# Project A109905 — Proof Dependency DAG (After Wave 28)
+# Project A109905 — Proof Dependency DAG (After Wave 29)
 
 ```mermaid
 flowchart TD
-    S["VERIFIED: ProofGen.A109905 (201 Lean 4 theorems; full-repo 19444 jobs exit 0, module 6191 jobs)"]
+    S["VERIFIED: ProofGen.A109905 (205 Lean 4 theorems; module 6191 jobs, full-repo 19444 jobs at W28)"]
     PA1["PROVED: Theorem PD-PZ (W5): 1/8 = 12.5% global"]
     PA2["PROVED: Theorem PD-1D-BV (W6-W9): 1/4 = 25.0% global!\nVERIFIED No-Go: moment_no_go_two_atom + delta=0 optimum"]
     PA3["CANDIDATE / CITATION_GAP:\nTheorem PD-Effective (discard q1|n, q1|d -> 25.0%-o(1); (H-EffBV) open)\nChen 1978 (25.53%) | BFI 1986 Thm 10 (28.57%) | Wu 2004 (29.27%) | EH (50.0%)"]
@@ -18,12 +18,12 @@ flowchart TD
     S --> PB_CORE --> PB1 --> PB2 --> PB3 --> PB4 --> OUTA["TERMINAL A: conjecture"]
 ```
 
-## Wave 28 Summary of Verified vs Open Obligations
+## Wave 29 Summary of Verified vs Open Obligations
 
 | Tier | Item | Discovery / Diff |
 |---|---|---|
-| **VERIFIED (Lean 4, 201 theorems)** | All W1–W27 (197) **plus W28 (4)**: `gcd_P_add_one_dvd`, `odd_P_of_even_coprime`, `gcd_P_six_mul_step_dvd`, `P_six_mul_mid_eq` (full-repo `lake build`: `19444 jobs`, exit 0!) | Class 2 / Diff 3 |
-| **PROVED (zero black box!)** | **`Theorem P6-Brun-Richert`** (`≥ c N/(log N)²` distinct `N^{1/22}`-rough `P_6` in `S(N)`), **`Theorem PD-1D-BV` in every fixed `n ≡ r (mod M)` (`≥ 25.0%`)**, `6∣N` distance-`6r` prime-repetition graph (`r=1`: only `q ∣ 9t²-8`, `≤ 44` large exceptional primes for `q ≥ N^{1/22}`, no union-bound gain), **no-go** for combining `PD-1D-BV + P_6` to beat `3/4` zero density, localized `∑_{q ∈ Q_out ∩ [z, N/2]} 1/q ≫ 1/(log N)²`, `ϖ_id,min(σ) = 2 log(σ+1) + 2` (plain Richert + Brun `P_5` no-go), bipartite graph no-go, `Theorem J2-Brun` (`r^{11}(log r)^{14}`) | **Class 2 / Diff 4** |
+| **VERIFIED (Lean 4, 205 theorems)** | All W1–W28 (201) **plus W29 (4)**: `cyclotomic_two_mul_odd_eq`, `P_six_mul_mid_eq_right`, `P_six_mul_diff_eq`, `gcd_P_six_mul_r_dvd_of_coprime` | Class 2 / Diff 3 |
+| **PROVED (zero black box!)** | **`Theorem P6-Brun-Richert`**, **`Theorem PD-1D-BV` in every fixed progression (`≥ 25.0%`)**, exact `6∣N` distance-`6r` criterion (`q∣r`: `9(t-2j)² ≡ 9t²+1 mod q`), even-`N` mod-8 & genus-character parity (`n_3+n_7` even), CRT-kills-`κ=1` proof (`(log y/log w)²` at `y=c log N`), product asymptotic `c=2` (`maxFac` fallacy blocks valuation bound), `PD-1D-BV + P_6` no-go, `ϖ_id,min(σ)` Brun `P_5` no-go, bipartite no-go, `Theorem J2-Brun` | **Class 2 / Diff 4** |
 | **HEURISTIC (not proof)** | Primorial `(loglog N)²` CRT cancellation ⇒ `λ ~ c N/(log N · L(1, χ_{N²+4}))`, `Pr(a(N)=0) ≲ exp(-c' N/(log N)²)` (favors Outcome B strongly) | Class 3 / Diff 3 |
 | **CANDIDATE / CITATION_GAP** | Uniform-in-`N` `P_5` (DHR `κ=2` DDE exact, table values unverified; `σ < e²-1`), `Theorem PD-Effective` (`(H-EffBV)` constants), Chen 1978 (`25.53%`), BFI 1986 Thm 10 (`28.57%`), Wu 2004 (`29.27%`), `∑ R(N) ~ C X` | Class 2 / Diff 4 |
 | **BLOCKED / DOES_NOT_APPLY** | FI (`x²+y⁴`), HB (`x³+2y³`), Maynard 2020, Merikoski, circle method `Q~X`/`Q=(log X)^B`, fix-`j` BV, smooth `p-1` divisors, higher-moment upper bounds | Class 3 / Diff 3 |

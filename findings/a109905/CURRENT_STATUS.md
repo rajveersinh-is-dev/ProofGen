@@ -2,17 +2,17 @@
 
 - **Branch:** `a109905-research`
 - **Resolution Status:** **OPEN** (neither `conjecture` nor `noAdditionalZeros` is unconditionally proved)
-- **Completed Waves:** **28** (all **140/140** OpenCode reports received and audited line-by-line by Antigravity; **Wave 24+ uses `opencode/muse-ember-1.1-free#max`** — 0 timeouts across 5 full waves!)
-- **Authoritative Lean 4 Build:** PASS (`lake build ProofGen.A109905.Main`, exit 0, **6191 jobs**, 0 errors, 0 `sorry`, **0 warnings beyond header style across all 7 modules**; **full-repo `lake build` at Wave 28: exit 0, `19444 jobs`!**)
-- **Axiom Audit:** PASS (**201** audited theorems in `ProofGen.A109905.*`, all using only `[propext, Classical.choice, Quot.sound]`; zero forbidden markers in code)
-- **MathMind DB:** **40/40** A109905 Waves 1–28 knowledge records persisted in `a109905.db`
+- **Completed Waves:** **29** (all **145/145** OpenCode reports received and audited line-by-line by Antigravity; **Wave 24+ uses `opencode/muse-ember-1.1-free#max`** — 0 timeouts across 6 full waves!)
+- **Authoritative Lean 4 Build:** PASS (`lake build ProofGen.A109905.Main`, exit 0, **6191 jobs**, 0 errors, 0 `sorry`, **0 warnings beyond header style across all 7 modules**; last full-repo `lake build` at Wave 28: exit 0, `19444 jobs`)
+- **Axiom Audit:** PASS (**205** audited theorems in `ProofGen.A109905.*`, all using only `[propext, Classical.choice, Quot.sound]`; zero forbidden markers in code)
+- **MathMind DB:** **42/42** A109905 Waves 1–29 knowledge records persisted in `a109905.db`
 
 ## Headline Unconditional Results Established (Waves 1–27)
 
 | Result | Exact Statement | Discovery / Diff | Status |
 |---|---|---|---|
-| **Lean 4 Library** | **201** audited theorems in `ProofGen/A109905/` (exact `109905.lean` statement, zero `sorry`, zero `native_decide`, zero warnings beyond header style, std axioms only; full-repo `lake build` `19444 jobs` exit 0) | Class 2–3 / Diff 3–4 | **VERIFIED** |
-| **Resultant Divisibility & `6∣N` Step Specialization** | `gcd_P_shift_dvd`, `gcd_P_add_one_dvd`, `gcd_P_six_mul_step_dvd`, `P_six_mul_mid_eq`, `coprime_P_add_two_of_coprime_n`, `odd_P_of_odd_n`, `odd_P_of_even_coprime`, `squarefree_of_card_S_eq_zero` (**Lean!**): `d=1 ⇒ ∣ N²+3`; `6∣N, d=6 ⇒ ∣ 9t²-8` (144 stripped), attained iff `2j=t-1` (`P_{6(2t+1)}(6t) = 9(2t+1)²-8`); `k ∈ S(N) ⇒ gcd(P_N(k), P_N(k+2)) = 1`; `|S(n)|=0 ⇒ Squarefree n` | Class 2 / Diff 3 | **VERIFIED** (Lean!) |
+| **Lean 4 Library** | **205** audited theorems in `ProofGen/A109905/` (exact `109905.lean` statement, zero `sorry`, zero `native_decide`, zero warnings beyond header style, std axioms only; full-repo `lake build` `19444 jobs` exit 0 at W28) | Class 2–3 / Diff 3–4 | **VERIFIED** |
+| **Cyclotomic & `6∣N` Distance-`6r` Algebra** | `cyclotomic_two_mul_odd_eq` (`X^(2m)+1 = ∏_{d∣m} Φ_{4d}(X)` for odd `m`), `P_six_mul_mid_eq_right`, `P_six_mul_diff_eq`, `gcd_P_six_mul_r_dvd_of_coprime`, `gcd_P_shift_dvd`, `gcd_P_add_one_dvd`, `gcd_P_six_mul_step_dvd`, `P_six_mul_mid_eq`, `coprime_P_add_two_of_coprime_n`, `odd_P_of_odd_n`, `odd_P_of_even_coprime`, `squarefree_of_card_S_eq_zero` (**Lean!**) | Class 2 / Diff 3 | **VERIFIED** (Lean!) |
 | **`PD-1D-BV` in Every Fixed Progression** | ∀ fixed `M ≥ 1, r ∈ ℤ`, `liminf #{n ≤ X : n ≡ r (mod M), a(n) > 0}/(X/M) ≥ 1/4 = 25.0%` (incl. `6m`, odd `n`, `0, 2 mod 4`!) | Class 2 / Diff 4 | **PROVED** |
 | **ZERO-BLACK-BOX Uniform-in-`N` `P_6` in `S(N)`!** | `brun_p6_piecewise_numeric`, `not_dvd_P_sq_of_ram_simple`, `card_hit_le_sum_inv_bound`, `richert_omega_bound_real`, `card_non_survivor_dvd_ge_z_le` (**Lean!**): ∀ `N ≥ N₀`, `≥ c N/(log N)²` distinct `k ∈ S(N)` (`N^{1/22}`-rough) have **`Ω(P_N(k)) ≤ 6`**, forcing `∑_{q ∈ Q_out ∩ [z, N/2]} 1/q ≫ 1/(log N)²` & `|Q_out ∩ [z, N/2]| ≫ N^{1/22}/(log N)^{24/11}` | **Class 2 / Diff 4** | **PROVED** + **VERIFIED** (Lean backbones) |
 | **Richert Ideal Optimum & `P_5` Floor** | `richert_ideal_min_eq` (**Lean!**): `ϖ_id,min(σ) = 2 log(σ+1) + 2` at `α*=(σ+1)/(2σ+1), s*=2σ+1`. Brun (`σ ≥ 10.5`) gives floor `6.8847 > 6` (**`P_5` impossible** for plain Richert + Brun!); DHR (`σ ≈ 4.2665`) gives floor `5.3229` (error allowance `≤ 0.677`) | Class 2–3 / Diff 3 | **VERIFIED** (Lean!) + **PROVED** |

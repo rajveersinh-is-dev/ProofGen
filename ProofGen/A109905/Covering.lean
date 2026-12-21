@@ -4,6 +4,7 @@ public import ProofGen.A109905.Divisibility
 public import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.NormNum.Prime
+public import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 
 /-!
 # OEIS A109905 — Constructive Composite Coverings (Programme B)
@@ -4659,5 +4660,139 @@ theorem P_six_mul_mid_eq (t : ℕ) :
   · unfold P
     have h1 : 6 * (t + 1) ≤ 6 * (2 * t + 1) := by omega
     zify [h1, h8]; ring
+
+/-- Right-hand symmetry peak identity on the `6`-sublattice (Wave 29). -/
+theorem P_six_mul_mid_eq_right (t : ℕ) :
+    P (6 * (2 * t + 1)) (6 * (t + 1)) = 9 * (2 * t + 1) ^ 2 - 8 :=
+  (P_six_mul_mid_eq t).2
+
+/-- Exact difference identity on the `6`-sublattice (Wave 29):
+for `j + r ≤ t`, `P (6t) (6(j+r)) - P (6t) (6j) = 36 * r * (t - 2j - r)` in `ℤ`. -/
+theorem P_six_mul_diff_eq {t j r : ℕ} (hjr : j + r ≤ t) :
+    (P (6 * t) (6 * (j + r)) : ℤ) - (P (6 * t) (6 * j) : ℤ) =
+      36 * (r : ℤ) * ((t : ℤ) - 2 * (j : ℤ) - (r : ℤ)) := by
+  have h1 : 6 * (j + r) ≤ 6 * t := by omega
+  have h2 : 6 * j ≤ 6 * t := by omega
+  unfold P
+  push_cast [h1, h2]
+  ring
+
+/-- General distance-`6r` divisibility on the `6`-sublattice (Wave 29):
+for `j + r ≤ t`, if `P (6t) (6j)` is coprime to `6t` and the gcd `g` is coprime to `r`,
+then `g ∣ 9 * t^2 + 1 - 9 * r^2` in `ℤ`. -/
+theorem gcd_P_six_mul_r_dvd_of_coprime {t j r : ℕ} (hjr : j + r ≤ t)
+    (hcop : Nat.Coprime (P (6 * t) (6 * j)) (6 * t))
+    (hcop_r : Nat.Coprime (Nat.gcd (P (6 * t) (6 * j)) (P (6 * t) (6 * (j + r)))) r) :
+    ((Nat.gcd (P (6 * t) (6 * j)) (P (6 * t) (6 * (j + r))) : ℕ) : ℤ) ∣
+      9 * (t : ℤ) ^ 2 + 1 - 9 * (r : ℤ) ^ 2 := by
+  set g : ℕ := Nat.gcd (P (6 * t) (6 * j)) (P (6 * t) (6 * (j + r)))
+  have hkd : 6 * j + 6 * r ≤ 6 * t := by omega
+  have hshift := gcd_P_shift_dvd (N := 6 * t) (k := 6 * j) (d := 6 * r) hkd
+  have heq_add : 6 * j + 6 * r = 6 * (j + r) := by ring
+  rw [heq_add] at hshift
+  have hraw : (g : ℤ) ∣ (144 * (r : ℤ) ^ 2) * (9 * (t : ℤ) ^ 2 + 1 - 9 * (r : ℤ) ^ 2) := by
+    have : ((6 * r : ℕ) : ℤ) ^ 2 * (((6 * t : ℕ) : ℤ) ^ 2 + 4 - ((6 * r : ℕ) : ℤ) ^ 2) =
+        (144 * (r : ℤ) ^ 2) * (9 * (t : ℤ) ^ 2 + 1 - 9 * (r : ℤ) ^ 2) := by
+      push_cast; ring
+    exact this ▸ hshift
+  have h2 : Nat.Coprime (P (6 * t) (6 * j)) 2 := hcop.coprime_dvd_right ⟨3 * t, by ring⟩
+  have h3 : Nat.Coprime (P (6 * t) (6 * j)) 3 := hcop.coprime_dvd_right ⟨2 * t, by ring⟩
+  have hg_2 : Nat.Coprime g 2 := h2.coprime_dvd_left (Nat.gcd_dvd_left _ _)
+  have hg_3 : Nat.Coprime g 3 := h3.coprime_dvd_left (Nat.gcd_dvd_left _ _)
+  have hg_144 : Nat.Coprime g 144 := by
+    have h16 : Nat.Coprime g 16 := by simpa using hg_2.pow_right 4
+    have h9 : Nat.Coprime g 9 := by simpa using hg_3.pow_right 2
+    simpa using h16.mul_right h9
+  have hg_r2 : Nat.Coprime g (r ^ 2) := hcop_r.pow_right 2
+  have hg_all : Nat.Coprime g (144 * r ^ 2) := hg_144.mul_right hg_r2
+  have hcop_int : IsCoprime (g : ℤ) ((144 * r ^ 2 : ℕ) : ℤ) :=
+    Int.isCoprime_iff_gcd_eq_one.mpr (by exact_mod_cast hg_all.gcd_eq_one)
+  push_cast at hcop_int
+  exact hcop_int.dvd_of_dvd_mul_left hraw
+
+/-- Cyclotomic factorization of `X^(2m) + 1` for odd `m` (Wave 29):
+`X^(2m) + 1 = ∏_{d ∣ m} Φ_{4d}(X)` in `ℤ[X]`, underlying our Zsigmondy ramification bound
+`|Q_ram(2 * p^(2t+1))| ≥ τ(2t + 1)` unconditionally. -/
+theorem cyclotomic_two_mul_odd_eq {m : ℕ} (hm : Odd m) :
+    (Polynomial.X : Polynomial ℤ) ^ (2 * m) + 1 =
+      ∏ d ∈ m.divisors, Polynomial.cyclotomic (4 * d) ℤ := by
+  have hm0 : m ≠ 0 := by rcases hm with ⟨k, rfl⟩; omega
+  have h4pos : 0 < 4 * m := by omega
+  have h2pos : 0 < 2 * m := by omega
+  have h4 := Polynomial.prod_cyclotomic_eq_X_pow_sub_one h4pos ℤ
+  have h2 := Polynomial.prod_cyclotomic_eq_X_pow_sub_one h2pos ℤ
+  have hfac : (Polynomial.X : Polynomial ℤ) ^ (4 * m) - 1 =
+      ((Polynomial.X : Polynomial ℤ) ^ (2 * m) - 1) *
+        ((Polynomial.X : Polynomial ℤ) ^ (2 * m) + 1) := by
+    rw [show 4 * m = 2 * m * 2 by ring, pow_mul _ (2 * m) 2]
+    ring
+  have hclass : ∀ d : ℕ, d ∣ 4 * m → d ∣ 2 * m ∨ ∃ e, e ∣ m ∧ d = 4 * e := by
+    intro d hd
+    by_cases h4d : 4 ∣ d
+    · obtain ⟨e, rfl⟩ := h4d
+      exact Or.inr ⟨e, (mul_dvd_mul_iff_left (by norm_num)).mp hd, rfl⟩
+    · by_cases h2d : 2 ∣ d
+      · obtain ⟨d', rfl⟩ := h2d
+        have hodd : ¬ 2 ∣ d' := by rintro ⟨k, rfl⟩; exact h4d ⟨k, by ring⟩
+        have hc2 : Nat.Coprime d' 2 := (Nat.prime_two.coprime_iff_not_dvd.mpr hodd).symm
+        have hd'm : d' ∣ m :=
+          hc2.dvd_of_dvd_mul_left <|
+            (mul_dvd_mul_iff_left (by norm_num : (2 : ℕ) ≠ 0)).mp <| by
+              rw [show 2 * (2 * m) = 4 * m by ring]
+              exact hd
+        exact Or.inl (mul_dvd_mul_left 2 hd'm)
+      · have hc2 : Nat.Coprime d 2 := (Nat.prime_two.coprime_iff_not_dvd.mpr h2d).symm
+        have hc4 : Nat.Coprime d 4 := by simpa using hc2.pow_right 2
+        exact Or.inl ((hc4.dvd_of_dvd_mul_left hd).trans ⟨2, by ring⟩)
+  have hpart : (4 * m).divisors = (2 * m).divisors ∪ m.divisors.image (4 * ·) := by
+    ext d
+    simp only [Nat.mem_divisors, Finset.mem_union, Finset.mem_image]
+    constructor
+    · rintro ⟨hd, -⟩
+      rcases hclass d hd with h | ⟨e, he, rfl⟩
+      · exact Or.inl ⟨h, by omega⟩
+      · exact Or.inr ⟨e, ⟨he, hm0⟩, rfl⟩
+    · rintro (⟨h, -⟩ | ⟨e, ⟨he, -⟩, rfl⟩)
+      · exact ⟨h.trans ⟨2, by ring⟩, by omega⟩
+      · exact ⟨mul_dvd_mul_left 4 he, by omega⟩
+  have hdisj : Disjoint (2 * m).divisors (m.divisors.image (4 * ·)) := by
+    rw [Finset.disjoint_left]
+    intro d hd hmem
+    rw [Finset.mem_image] at hmem
+    obtain ⟨e, he_mem, rfl⟩ := hmem
+    have he : e ∣ m := (Nat.mem_divisors.mp he_mem).1
+    have hepos : 0 < e := Nat.pos_of_dvd_of_pos he (Nat.pos_of_ne_zero hm0)
+    obtain ⟨t, ht⟩ := he
+    obtain ⟨s, hs⟩ := (Nat.mem_divisors.mp hd).1
+    have hts : t = 2 * s := by
+      apply Nat.mul_left_cancel hepos
+      apply Nat.mul_left_cancel (by norm_num : (0 : ℕ) < 2)
+      calc 2 * (e * t) = 2 * m := by rw [ht]
+        _ = 4 * e * s := hs
+        _ = 2 * (e * (2 * s)) := by ring
+    have htodd : Odd t := by
+      have h := hm; rw [ht] at h; exact (Nat.odd_mul.mp h).2
+    obtain ⟨u, hu⟩ := htodd
+    omega
+  have hne : (Polynomial.X : Polynomial ℤ) ^ (2 * m) - 1 ≠ 0 := by
+    intro h0
+    have hc := congrArg (fun p : Polynomial ℤ => p.coeff 0) h0
+    simp [hm0] at hc
+  have key : ((Polynomial.X : Polynomial ℤ) ^ (2 * m) - 1) *
+        ((Polynomial.X : Polynomial ℤ) ^ (2 * m) + 1) =
+      ((Polynomial.X : Polynomial ℤ) ^ (2 * m) - 1) *
+        ∏ d ∈ m.divisors, Polynomial.cyclotomic (4 * d) ℤ := by
+    calc ((Polynomial.X : Polynomial ℤ) ^ (2 * m) - 1) *
+            ((Polynomial.X : Polynomial ℤ) ^ (2 * m) + 1)
+        = (Polynomial.X : Polynomial ℤ) ^ (4 * m) - 1 := hfac.symm
+      _ = ∏ d ∈ (4 * m).divisors, Polynomial.cyclotomic d ℤ := h4.symm
+      _ = (∏ d ∈ (2 * m).divisors, Polynomial.cyclotomic d ℤ) *
+            (∏ d ∈ m.divisors.image (4 * ·), Polynomial.cyclotomic d ℤ) := by
+          rw [hpart]; exact Finset.prod_union hdisj
+      _ = ((Polynomial.X : Polynomial ℤ) ^ (2 * m) - 1) *
+            ∏ d ∈ m.divisors, Polynomial.cyclotomic (4 * d) ℤ := by
+          rw [h2]; congr 1
+          exact Finset.prod_image (fun a _ b _ hab => Nat.mul_left_cancel (by norm_num) hab)
+  exact mul_left_cancel₀ hne key
 
 end ProofGen.A109905
