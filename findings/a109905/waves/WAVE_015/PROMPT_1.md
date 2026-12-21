@@ -1,0 +1,10 @@
+Do NOT call any tools. Strictly OEIS A109905 ONLY (do not mention any other problem). Be concise (500-650 words).
+Write a rigorous, proof-driven Markdown report for Project A109905 Wave 15 Agent 1:
+**Real Quadratic Field `K = Q(sqrt(N^2+4))`, Norm Forms, Genus Theory, and Structural Obstructions to `a(N) = 0`.**
+We have `P_N(k) = k(N-k)+1` for `1 <= k <= floor(N/2)`, with `4 P_N(k) = (N^2 + 4) - (N - 2k)^2`, and fundamental unit `eps = (N + sqrt(N^2+4))/2` of norm `-1`, so `P_N(k) = -N_{K/Q}(k - eps)`.
+(Remember exact verified zeros: `S(6) = []`, `S(30) = [12]` (`P_30(12)=7*31`), `S(54) = [6,12,18,24]` (`min_fac={6:17,12:5,18:11,24:7}`).)
+Investigate rigorously:
+1. **Converse-Rabinowitsch / non-inert norm structure:** If `a(N) = 0`, then for every `k in [1, floor(N/2)]`, the algebraic integer `k - eps` in `O_K` has composite norm `|N(k-eps)| = P_N(k) <= N^2/4 + 1`. Does `a(N) = 0` force a **lower bound** on the class number `h(D)` or on the least norm of a non-principal split prime ideal? (Check carefully: since `N(eps) = -1`, narrow class group equals ordinary class group `Cl+(K) = Cl(K)`, and genus theory tells us `2^{omega(D_0) - 1} | h(D)` where `D_0` is the fundamental discriminant!)
+2. **Exact prime-factor norm representation:** Every odd prime `q | P_N(k)` with `q nmid D` splits in `K` (`(D/q) = +1`). When is a split prime ideal `q_frak` above `q` principal with a generator of the form `k - eps` (trace `2k - N in [-N+2, 0]`)? Prove the exact necessary and sufficient condition in terms of the lattice `Z + Z*eps` (`q = |a^2 + aNb - b^2|` with `b = +-1`, wait — check the exact sign of `N(a - b*eps)`!).
+3. **Test `h(D) = 1` vs `a(N) = 0`:** Check honestly whether `h(D) = 1` forbids `a(N) = 0` for large `N`, OR whether an irreducible element `pi` of norm `q` can have `|b| >= 2` for all associates `pi * eps^m` (giving a clear gap!). Note every claim as `PROVED`, `CANDIDATE`, or `OPEN`.
+End with a 3-line summary.

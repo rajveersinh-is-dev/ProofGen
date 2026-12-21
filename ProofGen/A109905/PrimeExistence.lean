@@ -598,4 +598,86 @@ theorem chi8_quad_pos (s : ℝ) (hs : 0 < s) (k : ℕ) :
   rw [h1, h2] at hlt
   linarith
 
+/-- Elementary exponential envelope for Brun's inverse product factor (Wave 15):
+for all `0 ≤ x ≤ 1 / 2`, `(1 - x)⁻¹ ≤ exp(2x)`. -/
+theorem inv_one_sub_le_exp_two_mul {x : ℝ} (hx0 : 0 ≤ x) (hx : x ≤ 1 / 2) :
+    (1 - x)⁻¹ ≤ Real.exp (2 * x) := by
+  have hpos : 0 < 1 - x := by linarith
+  have hexp : 1 + 2 * x ≤ Real.exp (2 * x) := by
+    have := Real.add_one_le_exp (2 * x); linarith
+  have hprod : 1 ≤ (1 - x) * (1 + 2 * x) := by nlinarith
+  have hle : (1 - x)⁻¹ ≤ 1 + 2 * x := by
+    calc
+      (1 - x)⁻¹ = (1 - x)⁻¹ * 1 := by ring
+      _ ≤ (1 - x)⁻¹ * ((1 - x) * (1 + 2 * x)) :=
+        mul_le_mul_of_nonneg_left hprod (inv_nonneg.mpr hpos.le)
+      _ = 1 + 2 * x := by field_simp [hpos.ne']
+  exact hle.trans hexp
+
+/-- Every finite paired partial sum of `L(s, χ₄)` is strictly positive for all `s > 0`
+and `m ≥ 1` (Wave 15). -/
+theorem chi4_partial_sum_pos (s : ℝ) (hs : 0 < s) (m : ℕ) (hm : 0 < m) :
+    0 < ∑ k ∈ Finset.range m,
+      (((4 * k + 1 : ℕ) : ℝ) ^ (-s) - ((4 * k + 3 : ℕ) : ℝ) ^ (-s)) :=
+  Finset.sum_pos (fun k _ => chi4_pair_pos s hs k) ⟨0, Finset.mem_range.mpr hm⟩
+
+/-- Every finite 4-term grouped partial sum of `L(s, χ₈)` is strictly positive for all `s > 0`
+and `m ≥ 1` (Wave 15; corrected sign `((8k+1)-(8k+3)) - ((8k+5)-(8k+7))` matching `χ₈`). -/
+theorem chi8_partial_sum_pos (s : ℝ) (hs : 0 < s) (m : ℕ) (hm : 0 < m) :
+    0 < ∑ k ∈ Finset.range m,
+      ((((8 * k + 1 : ℕ) : ℝ) ^ (-s) - ((8 * k + 3 : ℕ) : ℝ) ^ (-s)) -
+       (((8 * k + 5 : ℕ) : ℝ) ^ (-s) - ((8 * k + 7 : ℕ) : ℝ) ^ (-s))) :=
+  Finset.sum_pos (fun k _ => chi8_quad_pos s hs k) ⟨0, Finset.mem_range.mpr hm⟩
+
+/-- Product lift of `inv_one_sub_le_exp_two_mul` (Wave 15): for any finite set `s` and
+weights `0 ≤ p q ≤ 1 / 2` (in particular `p q = 2 / q` for primes `q ≥ 5`),
+`∏ q ∈ s, (1 - p q)⁻¹ ≤ exp (2 * ∑ q ∈ s, p q)`. -/
+theorem inv_prod_one_sub_le_exp_two_sum {α : Type*} (s : Finset α) (p : α → ℝ)
+    (hp : ∀ q ∈ s, 0 ≤ p q ∧ p q ≤ 1 / 2) :
+    (∏ q ∈ s, (1 - p q))⁻¹ ≤ Real.exp (2 * ∑ q ∈ s, p q) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert a t ha ih =>
+    have hpa := hp a (Finset.mem_insert_self a t)
+    have hpt : ∀ q ∈ t, 0 ≤ p q ∧ p q ≤ 1 / 2 :=
+      fun q hq => hp q (Finset.mem_insert_of_mem hq)
+    rw [Finset.prod_insert ha, mul_inv_rev, Finset.sum_insert ha, mul_add, Real.exp_add]
+    have hpos_a : 0 ≤ (1 - p a)⁻¹ := inv_nonneg.mpr (by linarith)
+    have hpos_t : 0 ≤ (∏ q ∈ t, (1 - p q))⁻¹ :=
+      inv_nonneg.mpr (Finset.prod_nonneg fun q hq => by linarith [(hpt q hq).2])
+    calc (∏ q ∈ t, (1 - p q))⁻¹ * (1 - p a)⁻¹
+        ≤ Real.exp (2 * ∑ q ∈ t, p q) * Real.exp (2 * p a) :=
+          mul_le_mul (ih hpt) (inv_one_sub_le_exp_two_mul hpa.1 hpa.2) hpos_a
+            (Real.exp_pos _).le
+      _ = Real.exp (2 * p a) * Real.exp (2 * ∑ q ∈ t, p q) := mul_comm _ _
+
+/-- Elementary convergence ratio for Brun's multi-block sieve at `δ = 1/4, c = 2` (Wave 15):
+`exp(2 * (1/4)) * (exp(1) * (1/4) / 2)^2 < 1`, ensuring geometric decay uniformly for all `r`
+using only primes `q ≥ 5` (no `q ≥ 11` threshold needed). -/
+theorem brun_exp_ratio_at_quarter_lt_one :
+    Real.exp (2 * (1 / 4 : ℝ)) * (Real.exp 1 * (1 / 4 : ℝ) / 2) ^ 2 < 1 := by
+  have hhalf_pos : 0 < Real.exp (1 / 2 : ℝ) := Real.exp_pos _
+  have hhalf : Real.exp (1 / 2 : ℝ) ≤ 2 := by
+    have h1 : (1 / 2 : ℝ) ≤ Real.exp (-(1 / 2 : ℝ)) := by
+      have := Real.add_one_le_exp (-(1 / 2 : ℝ)); linarith
+    have hmul : (1 / 2 : ℝ) * Real.exp (1 / 2 : ℝ) ≤ 1 := by
+      calc (1 / 2 : ℝ) * Real.exp (1 / 2 : ℝ)
+          ≤ Real.exp (-(1 / 2 : ℝ)) * Real.exp (1 / 2 : ℝ) :=
+            mul_le_mul_of_nonneg_right h1 hhalf_pos.le
+        _ = Real.exp (-(1 / 2 : ℝ) + (1 / 2 : ℝ)) := (Real.exp_add _ _).symm
+        _ = 1 := by norm_num
+    linarith
+  have he : Real.exp 1 ≤ 4 := by
+    have hsq : Real.exp (1 / 2 : ℝ) ^ 2 = Real.exp 1 := by
+      rw [← Real.exp_nat_mul]; norm_num
+    nlinarith
+  have h24 : Real.exp (2 * (1 / 4 : ℝ)) = Real.exp (1 / 2 : ℝ) := by norm_num
+  rw [h24]
+  have hterm : (Real.exp 1 * (1 / 4 : ℝ) / 2) ^ 2 ≤ (1 / 2 : ℝ) ^ 2 := by
+    have h0 : 0 ≤ Real.exp 1 * (1 / 4 : ℝ) / 2 := by linarith [Real.exp_pos 1]
+    have h1 : Real.exp 1 * (1 / 4 : ℝ) / 2 ≤ 1 / 2 := by linarith
+    nlinarith
+  nlinarith [sq_nonneg (Real.exp 1 * (1 / 4 : ℝ) / 2)]
+
 end ProofGen.A109905

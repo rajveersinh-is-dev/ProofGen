@@ -1,0 +1,15 @@
+# A109905 Wave 15 Agent 1
+## Real quadratic `K = Q(√(N²+4))`: norm forms, genus theory, and obstructions to `a(N) = 0`
+
+**Setup.** Let `d = N²+4`, `D` the fundamental discriminant of `K`, and `eps = (N+√d)/2`. Then `eps·eps' = (N²-d)/4 = -1`, so `N(eps) = -1`. For `k ≥ 1`, `N(k-eps) = k² - Nk - 1 = -P_N(k)`, and `4P_N(k) = d - (N-2k)²`. **PROVED.** Because a unit of norm `-1` exists, the narrow class group equals the ordinary one, `Cl⁺(K) = Cl(K)` (standard).
+
+**1. Genus theory.** Let `t = ω(D)` count prime divisors of `D` (2 counted once). The genus theory of forms gives `|Cl/Cl²| = 2^{t-1}`, hence `2^{t-1} | h(D)` (**PROVED**, classical), so `h(D) ≥ 2^{t-1}` regardless of zeros. Does `a(N) = 0` force more? No implication is provable from the class group alone: at `N = 6`, `D = 40 = 8·5`, `h(40) = h(Q(√10)) = 2`, and `P_6(1), P_6(2), P_6(3) = 6, 9, 10` are all composite. So an all-composite row coexists with `h = 2`, the minimum genus theory permits for `t = 2`. Whether `h = 1` can coexist with an all-composite row is **OPEN**: with `h = 1` every ideal is principal and only polynomial compositeness remains. Minkowski gives a non-principal ideal of norm `≤ (2/π)√D < N` when `h > 1`, but values reach `N²/4 + 1`, so non-principality can force a zero at `k` only if a non-principal prime of norm `≤ N²/4+1` divides `P_N(k)`; covering that range is **OPEN**.
+
+**2. Exact norm representation.** For odd `p`, `p | P_N(k) ⟺ (N-2k)² ≡ d (mod p)` (**PROVED**). Hence `p | D` (ramified, with `2k ≡ N mod p`) or `p` splits; inert primes divide no `P_N(k)` (**PROVED**). For `x = a - b·eps`, `N(x) = a² - abN - b²` (**PROVED**: `eps + eps' = N`, `eps·eps' = -1`); `b = 1` gives `-P_N(a)`, `b = -1` gives `-P_N(-a)`. Finally `P_N(k) = q` prime `⟺ k - eps` is a unit multiple of a generator of a principal prime ideal above `q` (**PROVED**). Consequently, if a non-principal prime above `q` divides `P_N(k)`, then `P_N(k) ≥ 2q`, i.e., it is composite (**PROVED**).
+
+**3. `h(D) = 1` versus `a(N) = 0`, and the `|b| ≥ 2` gap.** If `h(D) = 1` the obstruction above vanishes: prime values of `P_N` are exactly prime elements, so `h(D) = 1` does not forbid `a(N) = 0` (**PROVED**); whether both occur for these discriminants is **OPEN**. For a principal `q` with generator `π = a - b·eps`, the `b`-coefficients of associates `π·eps^m` obey `b_{m+2} = N b_{m+1} + b_m`, so `|b_m| → ∞` in both directions (**PROVED**; characteristic roots `eps`, `-1/eps`). If every `|b_m| ≥ 2`, then `q` divides `P_N(k)` at two residues mod `q` but never equals it: a clean gap (**PROVED**). Since `gcd(b_0, b_1)` divides every `b_m`, any common divisor `> 1` rules out `|b_m| = 1` (**PROVED**). Frequency of such primes is **CANDIDATE**; whether such gaps cover all `k` for some `N` is **OPEN**.
+
+**Summary.**
+- `N(k-eps) = -P_N(k)`, `N(eps) = -1 ⟹ Cl⁺ = Cl`, and `2^{ω(D)-1} | h(D)` (PROVED).
+- Non-principal split divisors force compositeness, yet `a(N) = 0` yields no class-number bound; the `h = 1` case stays OPEN.
+- The `|b| ≥ 2` associate gap is a genuine obstruction (PROVED via gcd), its coverage CANDIDATE/OPEN.

@@ -1967,4 +1967,148 @@ theorem card_dvd_P_le_interval_bound {n q : ℕ} (hq : 0 < q)
     _ = 2 * (n / (2 * q) + 1) := by
           rw [Nat.div_div_eq_div_mul]; ring
 
+/-- Exact conic point count over `ZMod q` (Wave 15): for any odd prime `q > 2` and `c ≠ 0`,
+`#{(x, y) ∈ (ZMod q)² : x² - y² = c} = q - 1`. Applied to `x = N, y = r, c = -4`, this
+quantifies the exact CRT conic freedom at each prime `q`. -/
+theorem conic_mod_prime_card (q : ℕ) [Fact q.Prime] (hq : 2 < q)
+    (c : ZMod q) (hc : c ≠ 0) :
+    ((Finset.univ : Finset (ZMod q × ZMod q)).filter
+      (fun p => p.1 ^ 2 - p.2 ^ 2 = c)).card = q - 1 := by
+  have h2 : (2 : ZMod q) ≠ 0 := by
+    rw [show (2 : ZMod q) = ((2 : ℕ) : ZMod q) by norm_num, Ne, ZMod.natCast_eq_zero_iff]
+    intro h
+    have := Nat.le_of_dvd (by norm_num) h
+    omega
+  have hA : ((Finset.univ : Finset (ZMod q × ZMod q)).filter
+      (fun p => p.1 ^ 2 - p.2 ^ 2 = c)).card =
+      ((Finset.univ : Finset (ZMod q × ZMod q)).filter
+        (fun p => p.1 * p.2 = c)).card := by
+    refine Finset.card_bij (fun p _ => (p.1 - p.2, p.1 + p.2)) ?_ ?_ ?_
+    · intro p hp
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hp ⊢
+      rw [← hp]; ring
+    · intro p _ r _ h
+      simp only [Prod.mk.injEq] at h
+      ext
+      · have : (2 : ZMod q) * p.1 = (2 : ZMod q) * r.1 := by linear_combination h.1 + h.2
+        exact mul_left_cancel₀ h2 this
+      · have : (2 : ZMod q) * p.2 = (2 : ZMod q) * r.2 := by linear_combination h.2 - h.1
+        exact mul_left_cancel₀ h2 this
+    · intro p hp
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hp ⊢
+      refine ⟨((p.1 + p.2) * (2 : ZMod q)⁻¹, (p.2 - p.1) * (2 : ZMod q)⁻¹), ?_, ?_⟩
+      · have hxy :
+          (((p.1 + p.2) * (2 : ZMod q)⁻¹ - (p.2 - p.1) * (2 : ZMod q)⁻¹) *
+           ((p.1 + p.2) * (2 : ZMod q)⁻¹ + (p.2 - p.1) * (2 : ZMod q)⁻¹)) = p.1 * p.2 := by
+          field_simp [h2]; ring
+        have hsq :
+          (((p.1 + p.2) * (2 : ZMod q)⁻¹) ^ 2 - ((p.2 - p.1) * (2 : ZMod q)⁻¹) ^ 2) =
+            p.1 * p.2 := by
+          rw [← hxy]; ring
+        rw [hsq, hp]
+      · ext <;> field_simp [h2] <;> ring
+  rw [hA]
+  have hB : ((Finset.univ : Finset (ZMod q × ZMod q)).filter
+      (fun p => p.1 * p.2 = c)).card =
+      ((Finset.univ : Finset (ZMod q)).filter (fun u => u ≠ 0)).card := by
+    refine Finset.card_bij (fun p _ => p.1) ?_ ?_ ?_
+    · intro p hp
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hp ⊢
+      intro h0
+      exact hc (by rw [← hp, h0, zero_mul])
+    · intro p hp r hr h
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hp hr h
+      have h0 : p.1 ≠ 0 := by intro h0; exact hc (by rw [← hp, h0, zero_mul])
+      have hmul : p.1 * p.2 = p.1 * r.2 := by rw [hp, h, hr]
+      exact Prod.ext h (mul_left_cancel₀ h0 hmul)
+    · intro u hu
+      refine ⟨(u, c * u⁻¹), ?_, rfl⟩
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hu ⊢
+      calc u * (c * u⁻¹) = c * (u * u⁻¹) := by ring
+        _ = c := by rw [mul_inv_cancel₀ hu, mul_one]
+  rw [hB]
+  have hset : (Finset.univ.filter (fun u : ZMod q => u ≠ 0)) = Finset.univ.erase 0 := by
+    ext u; simp [Finset.mem_erase]
+  rw [hset, Finset.card_erase_of_mem (Finset.mem_univ 0), Finset.card_univ, ZMod.card]
+
+open Classical in
+/-- Window-cover survivor lower bound (Wave 15): if every block `[a + 1, a + W]` (`W > 0`)
+contains a survivor avoiding `hit`, then `[1, N / 2]` contains at least `(N / 2) / W`
+survivors. Applied to `Q_in ∪ Q_ram` with Jacobsthal bound `W`, this lower-bounds the
+number of elements of `[1, ⌊N/2⌋]` that `Q_out` must cover. -/
+theorem survivors_ge_div_of_window_cover (N W : ℕ) (_hW : 0 < W)
+    (hit : ℕ → Prop)
+    (hcover : ∀ a, ∃ k ∈ Finset.Icc (a + 1) (a + W), ¬ hit k) :
+    (N / 2) / W ≤ ((Finset.Icc 1 (N / 2)).filter (fun k => ¬ hit k)).card := by
+  let k : ℕ → ℕ := fun j => Classical.choose (hcover (j * W))
+  have hk : ∀ j, k j ∈ Finset.Icc (j * W + 1) (j * W + W) ∧ ¬ hit (k j) :=
+    fun j => Classical.choose_spec (hcover (j * W))
+  let S := Finset.range ((N / 2) / W)
+  have hmem : ∀ j ∈ S, k j ∈ (Finset.Icc 1 (N / 2)).filter (fun k => ¬ hit k) := by
+    intro j hj
+    simp only [S, Finset.mem_range] at hj
+    obtain ⟨hkI, hnh⟩ := hk j
+    simp only [Finset.mem_filter, Finset.mem_Icc] at hkI ⊢
+    refine ⟨⟨by omega, ?_⟩, hnh⟩
+    have h1 : j + 1 ≤ (N / 2) / W := Nat.succ_le_of_lt hj
+    calc k j ≤ j * W + W := hkI.2
+      _ = (j + 1) * W := by ring
+      _ ≤ (N / 2) / W * W := Nat.mul_le_mul_right W h1
+      _ ≤ N / 2 := Nat.div_mul_le_self _ _
+  have hinj : Function.Injective k := by
+    intro i j hij
+    by_contra hne
+    rcases Nat.lt_or_gt_of_ne hne with hlt | hlt
+    · have h1 : (i + 1) * W ≤ j * W := Nat.mul_le_mul_right W (by omega)
+      have hi := (hk i).1; have hj := (hk j).1
+      simp only [Finset.mem_Icc] at hi hj
+      rw [Nat.succ_mul] at h1
+      omega
+    · have h1 : (j + 1) * W ≤ i * W := Nat.mul_le_mul_right W (by omega)
+      have hi := (hk i).1; have hj := (hk j).1
+      simp only [Finset.mem_Icc] at hi hj
+      rw [Nat.succ_mul] at h1
+      omega
+  have hsub : S.image k ⊆ (Finset.Icc 1 (N / 2)).filter (fun k => ¬ hit k) := by
+    intro x hx
+    obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hx
+    exact hmem j hj
+  have hcard : (S.image k).card = S.card := Finset.card_image_of_injective S hinj
+  have hle := Finset.card_le_card hsub
+  rw [hcard] at hle
+  simpa [S] using hle
+
+/-- Every prime in `Q_out` is at least `7` (Wave 15): for `q ∈ {2, 3, 5}`, any divisor
+`q ∣ P n k` must divide either `n` (`Q_in`) or `n ^ 2 + 4` (`Q_ram`). -/
+theorem Q_out_prime_ge_seven {q n k : ℕ} (hq : q.Prime) (hk : k ≤ n)
+    (hdvd : q ∣ P n k) (hnin : ¬ q ∣ n) (hnram : ¬ q ∣ n ^ 2 + 4) : 7 ≤ q := by
+  by_contra hlt
+  have hq235 : q = 2 ∨ q = 3 ∨ q = 5 := by
+    have := hq.two_le
+    interval_cases q
+    · exact Or.inl rfl
+    · exact Or.inr (Or.inl rfl)
+    · exfalso; exact absurd hq (by decide)
+    · exact Or.inr (Or.inr rfl)
+    · exfalso; exact absurd hq (by decide)
+  have hz : (k : ZMod q) * ((n : ZMod q) - (k : ZMod q)) + 1 = 0 := by
+    have h0 : ((P n k : ℕ) : ZMod q) = 0 := (ZMod.natCast_eq_zero_iff (P n k) q).mpr hdvd
+    unfold P at h0
+    push_cast [Nat.cast_sub hk] at h0
+    exact h0
+  have hn0 : (n : ZMod q) ≠ 0 := by rwa [Ne, ZMod.natCast_eq_zero_iff]
+  have hd0 : (n : ZMod q) ^ 2 + 4 ≠ 0 := by
+    intro h
+    apply hnram
+    rw [← ZMod.natCast_eq_zero_iff]
+    push_cast
+    exact h
+  rcases hq235 with rfl | rfl | rfl
+  · have : ∀ a b : ZMod 2, b * (a - b) + 1 = 0 → a = 0 ∨ a ^ 2 + 4 = 0 := by decide
+    exact (this (n : ZMod 2) (k : ZMod 2) hz).elim hn0 hd0
+  · have : ∀ a b : ZMod 3, b * (a - b) + 1 = 0 → a = 0 ∨ a ^ 2 + 4 = 0 := by decide
+    exact (this (n : ZMod 3) (k : ZMod 3) hz).elim hn0 hd0
+  · have : ∀ a b : ZMod 5, b * (a - b) + 1 = 0 → a = 0 ∨ a ^ 2 + 4 = 0 := by decide
+    exact (this (n : ZMod 5) (k : ZMod 5) hz).elim hn0 hd0
+
 end ProofGen.A109905
