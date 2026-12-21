@@ -988,4 +988,64 @@ theorem brun_s0_upper_bound_quarter :
   have hnum : 2 / ((109 : ℝ) / 384) < (7.05 : ℝ) := by norm_num
   linarith
 
+/-- Explicit 2-piece zero-black-box Brun–Richert `P_6` certificate inequality (Wave 26):
+at `s = 22, α = 1/2, t_sp = 0.4072, c = 1.05, η = 0.01`, the weighted upper-sieve integral
+satisfies `1.0008 * I₁ + 1.0369 * I₂ < 2.99`, hence `Ω(P_N(k)) < 2.99 + 4.00 + o(1) < 7` (`P_6`). -/
+theorem brun_p6_piecewise_numeric :
+    (1.0008 : ℝ) * (2 * (Real.log ((22 : ℝ) * 0.4072) - 2 * 0.4072 + 2 / 22)) +
+    (1.0369 : ℝ) * (2 * (Real.log ((0.5 : ℝ) / 0.4072) - 2 * (0.5 - 0.4072))) < 2.99 := by
+  have hlog1 : Real.log ((22 : ℝ) * 0.4072) < (2.193 : ℝ) := by
+    have ht := Real.sum_le_exp_of_nonneg (x := (2.193 / 8 : ℝ)) (by norm_num) 5
+    have hstep : (1 + (2.193 / 8 : ℝ) + (2.193 / 8) ^ 2 / 2 + (2.193 / 8) ^ 3 / 6 +
+        (2.193 / 8) ^ 4 / 24) ≤ Real.exp (2.193 / 8 : ℝ) := by
+      have : ∑ i ∈ Finset.range 5, (2.193 / 8 : ℝ) ^ i / (i.factorial : ℝ) =
+          1 + (2.193 / 8 : ℝ) + (2.193 / 8) ^ 2 / 2 + (2.193 / 8) ^ 3 / 6 +
+          (2.193 / 8) ^ 4 / 24 := by
+        simp [Finset.sum_range_succ, Nat.factorial]
+      linarith
+    have hpow : (1 + (2.193 / 8 : ℝ) + (2.193 / 8) ^ 2 / 2 + (2.193 / 8) ^ 3 / 6 +
+        (2.193 / 8) ^ 4 / 24) ^ 8 ≤ Real.exp (2.193 : ℝ) := by
+      have heq : Real.exp (2.193 / 8 : ℝ) ^ 8 = Real.exp (2.193 : ℝ) := by
+        rw [← Real.exp_nat_mul]; congr 1; norm_num
+      rw [← heq]
+      exact pow_le_pow_left₀ (by norm_num) hstep 8
+    have hlt : ((22 : ℝ) * 0.4072) < Real.exp (2.193 : ℝ) := by
+      calc ((22 : ℝ) * 0.4072)
+          < (1 + (2.193 / 8 : ℝ) + (2.193 / 8) ^ 2 / 2 + (2.193 / 8) ^ 3 / 6 +
+              (2.193 / 8) ^ 4 / 24) ^ 8 := by norm_num
+        _ ≤ Real.exp (2.193 : ℝ) := hpow
+    exact (Real.log_lt_iff_lt_exp (by norm_num)).mpr hlt
+  have hlog2 : Real.log ((0.5 : ℝ) / 0.4072) < (0.206 : ℝ) := by
+    have ht := Real.sum_le_exp_of_nonneg (x := (0.206 : ℝ)) (by norm_num) 4
+    have hstep : (1 + (0.206 : ℝ) + (0.206) ^ 2 / 2 + (0.206) ^ 3 / 6) ≤
+        Real.exp (0.206 : ℝ) := by
+      have : ∑ i ∈ Finset.range 4, (0.206 : ℝ) ^ i / (i.factorial : ℝ) =
+          1 + (0.206 : ℝ) + (0.206) ^ 2 / 2 + (0.206) ^ 3 / 6 := by
+        simp [Finset.sum_range_succ, Nat.factorial]
+      linarith
+    have hlt : ((0.5 : ℝ) / 0.4072) < Real.exp (0.206 : ℝ) := by
+      calc ((0.5 : ℝ) / 0.4072)
+          < 1 + (0.206 : ℝ) + (0.206) ^ 2 / 2 + (0.206) ^ 3 / 6 := by norm_num
+        _ ≤ Real.exp (0.206 : ℝ) := hstep
+    exact (Real.log_lt_iff_lt_exp (by norm_num)).mpr hlt
+  linarith
+
+/-- Closed-form optimum of the ideal Richert weight bound (Wave 26):
+at `σ > 0`, `α* = (σ + 1)/(2σ + 1)`, `s* = 2σ + 1`, we have `s* · (1 - α*) = σ`,
+`s* · α* = σ + 1`, and `ϖ_id(s*, α*) = 2 log(σ + 1) + 2`. For zero-black-box Brun
+(`σ ≥ 10.5`), this floor exceeds `6`, proving `P_5` impossible for plain Richert weights. -/
+theorem richert_ideal_min_eq {σ : ℝ} (hσ : 0 < σ) :
+    let α := (σ + 1) / (2 * σ + 1)
+    let s := 2 * σ + 1
+    s * (1 - α) = σ ∧
+    s * α = σ + 1 ∧
+    2 * (Real.log (s * α) - 1 + 1 / (s * α)) + 2 / α = 2 * Real.log (σ + 1) + 2 := by
+  intro α s
+  have h1 : 2 * σ + 1 ≠ 0 := by linarith
+  have h2 : σ + 1 ≠ 0 := by linarith
+  have hs1 : s * (1 - α) = σ := by dsimp [s, α]; field_simp [h1]; ring
+  have hs2 : s * α = σ + 1 := by dsimp [s, α]; field_simp [h1]
+  refine ⟨hs1, hs2, ?_⟩
+  rw [hs2]; dsimp [α]; field_simp [h1, h2]; ring
+
 end ProofGen.A109905

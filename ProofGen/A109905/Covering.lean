@@ -4342,4 +4342,111 @@ theorem no_zero_even_ge_fiftyeight {n : ℕ} (hn0 : 0 < n) (hev : Even n) (hz : 
   · exact hnot (by decide)
   · exact hpos (k := 2) (by omega) (by omega) (by norm_num) hz
 
+/-- Closing the `ρ_N(p²)` double-root gap (Wave 26): for any odd prime `p` and `k ≤ N`,
+if `p ∣ N² + 4` and `¬ p² ∣ N² + 4`, then `¬ p² ∣ P N k`. -/
+theorem not_dvd_P_sq_of_ram_simple {p N k : ℕ} (hp : p.Prime) (_hodd : p ≠ 2)
+    (hk : k ≤ N) (hram : p ∣ N ^ 2 + 4) (hsimple : ¬ p ^ 2 ∣ N ^ 2 + 4) :
+    ¬ p ^ 2 ∣ P N k := by
+  intro hsq
+  have h4eq : (4 : ℤ) * (P N k : ℤ) = ((N : ℤ) ^ 2 + 4) - ((N : ℤ) - 2 * k) ^ 2 := by
+    unfold P; push_cast [hk]; ring
+  have hp_int : (p : ℤ) ∣ (N : ℤ) ^ 2 + 4 := by exact_mod_cast hram
+  have hp2_int : (p : ℤ) ^ 2 ∣ (4 : ℤ) * (P N k : ℤ) :=
+    dvd_mul_of_dvd_right (by exact_mod_cast hsq) 4
+  have hp_4P : (p : ℤ) ∣ (4 : ℤ) * (P N k : ℤ) :=
+    dvd_trans (dvd_pow_self (p : ℤ) (by norm_num)) hp2_int
+  have hp_diff_sq : (p : ℤ) ∣ ((N : ℤ) - 2 * k) ^ 2 := by
+    have : ((N : ℤ) - 2 * k) ^ 2 = ((N : ℤ) ^ 2 + 4) - (4 : ℤ) * (P N k : ℤ) := by linarith
+    rw [this]; exact dvd_sub hp_int hp_4P
+  have hp_prime_int : Prime (p : ℤ) := Nat.prime_iff_prime_int.mp hp
+  have hp_diff : (p : ℤ) ∣ (N : ℤ) - 2 * k :=
+    hp_prime_int.dvd_of_dvd_pow hp_diff_sq
+  have hp2_diff_sq : (p : ℤ) ^ 2 ∣ ((N : ℤ) - 2 * k) ^ 2 := by
+    simpa [pow_two] using mul_dvd_mul hp_diff hp_diff
+  have hp2_N : (p : ℤ) ^ 2 ∣ (N : ℤ) ^ 2 + 4 := by
+    have : (N : ℤ) ^ 2 + 4 = (4 : ℤ) * (P N k : ℤ) + ((N : ℤ) - 2 * k) ^ 2 := by linarith
+    rw [this]; exact dvd_add hp2_int hp2_diff_sq
+  exact hsimple (by exact_mod_cast hp2_N)
+
+/-- Elementary harmonic-sum covering bound (Wave 26): if `Q` is a finite set of primes
+with `z ≤ q ≤ N / 2` (`2 ≤ z`) covering a subset `H ⊆ Icc 1 (N / 2)`, then
+`H.card ≤ 2 * N * ∑ q ∈ Q, 1 / q` (in `ℝ`). -/
+theorem card_hit_le_sum_inv_bound {N z : ℕ} (_hz : 2 ≤ z)
+    {Q H : Finset ℕ}
+    (hQ : ∀ q ∈ Q, q.Prime ∧ z ≤ q ∧ q ≤ N / 2)
+    (hH : H ⊆ Finset.Icc 1 (N / 2))
+    (hcov : ∀ k ∈ H, ∃ q ∈ Q, q ∣ P N k) :
+    (H.card : ℝ) ≤ 2 * (N : ℝ) * ∑ q ∈ Q, (1 : ℝ) / (q : ℝ) := by
+  have hsub : H ⊆ Q.biUnion fun q => (Finset.Icc 1 (N / 2)).filter fun k => q ∣ P N k := by
+    intro k hk
+    obtain ⟨q, hq, hdvd⟩ := hcov k hk
+    exact Finset.mem_biUnion.mpr ⟨q, hq, Finset.mem_filter.mpr ⟨hH hk, hdvd⟩⟩
+  have hcard_nat : H.card ≤ ∑ q ∈ Q, (N / q + 2) := by
+    calc H.card
+        ≤ (Q.biUnion fun q => (Finset.Icc 1 (N / 2)).filter fun k => q ∣ P N k).card :=
+          Finset.card_le_card hsub
+      _ ≤ ∑ q ∈ Q, ((Finset.Icc 1 (N / 2)).filter fun k => q ∣ P N k).card :=
+          Finset.card_biUnion_le
+      _ ≤ ∑ q ∈ Q, (N / q + 2) := by
+          refine Finset.sum_le_sum fun q hq => ?_
+          obtain ⟨hqp, hzq, hqN⟩ := hQ q hq
+          have hroots : ∃ r₁ r₂, ∀ k ∈ Finset.Icc 1 (N / 2), q ∣ P N k →
+              k % q = r₁ ∨ k % q = r₂ := by
+            have : Fact q.Prime := ⟨hqp⟩
+            by_cases hq2 : q = 2
+            · subst hq2
+              refine ⟨0, 1, fun k _ _ => by omega⟩
+            · by_cases hex : ∃ k₀, q ∣ P N k₀ ∧ k₀ ≤ N
+              · obtain ⟨k₀, hk₀, hle₀⟩ := hex
+                refine ⟨k₀ % q, (N - k₀) % q, fun k hk hdvd => ?_⟩
+                have hkn : k ≤ N := by have := (Finset.mem_Icc.mp hk).2; omega
+                have hk0z : (P N k₀ : ZMod q) = 0 := (ZMod.natCast_eq_zero_iff _ q).mpr hk₀
+                have hkz : (P N k : ZMod q) = 0 := (ZMod.natCast_eq_zero_iff _ q).mpr hdvd
+                have hdiff : ((k : ZMod q) - (k₀ : ZMod q)) *
+                    ((N : ZMod q) - (k₀ : ZMod q) - (k : ZMod q)) = 0 := by
+                  have e1 : (P N k : ZMod q) =
+                      (k : ZMod q) * ((N : ZMod q) - (k : ZMod q)) + 1 := by
+                    unfold P; rw [Nat.cast_add, Nat.cast_mul, Nat.cast_sub hkn]; norm_num
+                  have e2 : (P N k₀ : ZMod q) =
+                      (k₀ : ZMod q) * ((N : ZMod q) - (k₀ : ZMod q)) + 1 := by
+                    unfold P; rw [Nat.cast_add, Nat.cast_mul, Nat.cast_sub hle₀]; norm_num
+                  rw [e1] at hkz; rw [e2] at hk0z
+                  linear_combination hkz - hk0z
+                rcases mul_eq_zero.mp hdiff with h1 | h2
+                · left
+                  exact (ZMod.natCast_eq_natCast_iff' k k₀ q).mp (sub_eq_zero.mp h1)
+                · right
+                  have heq : (k : ZMod q) = ((N - k₀ : ℕ) : ZMod q) := by
+                    rw [Nat.cast_sub hle₀]; linear_combination -h2
+                  exact (ZMod.natCast_eq_natCast_iff' k (N - k₀) q).mp heq
+              · refine ⟨0, 0, fun k hk hdvd => ?_⟩
+                exfalso
+                exact hex ⟨k, hdvd, by have := (Finset.mem_Icc.mp hk).2; omega⟩
+          have h1 := card_dvd_P_le_interval_bound hqp.pos hroots
+          have h2 : 2 * (N / (2 * q) + 1) ≤ N / q + 2 := by
+            have : 2 * (N / (2 * q)) ≤ N / q := by
+              rw [Nat.le_div_iff_mul_le hqp.pos]
+              have := Nat.div_mul_le_self N (2 * q)
+              linarith
+            omega
+          omega
+  have hcast : (H.card : ℝ) ≤ ∑ q ∈ Q, ((N / q + 2 : ℕ) : ℝ) := by exact_mod_cast hcard_nat
+  calc (H.card : ℝ)
+      ≤ ∑ q ∈ Q, ((N / q + 2 : ℕ) : ℝ) := hcast
+    _ ≤ ∑ q ∈ Q, (2 * (N : ℝ) * ((1 : ℝ) / (q : ℝ))) := by
+        refine Finset.sum_le_sum fun q hq => ?_
+        obtain ⟨hqp, _, hqN⟩ := hQ q hq
+        have hq_pos : (0 : ℝ) < (q : ℝ) := Nat.cast_pos.mpr hqp.pos
+        have hdiv_le : ((N / q : ℕ) : ℝ) ≤ (N : ℝ) / (q : ℝ) := by
+          rw [le_div_iff₀ hq_pos]
+          exact_mod_cast Nat.div_mul_le_self N q
+        have h2_le : (2 : ℝ) ≤ (N : ℝ) / (q : ℝ) := by
+          rw [le_div_iff₀ hq_pos]
+          exact_mod_cast (show 2 * q ≤ N by omega)
+        push_cast
+        have : 2 * (N : ℝ) * ((1 : ℝ) / (q : ℝ)) = 2 * ((N : ℝ) / (q : ℝ)) := by ring
+        linarith
+    _ = 2 * (N : ℝ) * ∑ q ∈ Q, (1 : ℝ) / (q : ℝ) := by
+        rw [Finset.mul_sum]
+
 end ProofGen.A109905
