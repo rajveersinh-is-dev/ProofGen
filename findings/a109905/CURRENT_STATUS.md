@@ -2,16 +2,17 @@
 
 - **Branch:** `a109905-research`
 - **Resolution Status:** **OPEN** (neither `conjecture` nor `noAdditionalZeros` is unconditionally proved)
-- **Completed Waves:** **31** full waves (**155/155** OpenCode reports audited) + **Waves 32p–38p** (27 new Lean theorems verified + 16-digit zero-table DHR `κ=2` `(α₂, β₂)` solve & `P_5` bounds; OpenCode Wave 32+ on `opencode/muse-ember-1.1-free#max` HTTP 429 until ~`16:37Z`)
+- **Completed Waves:** **31** full waves (**155/155** OpenCode reports audited) + **Waves 32p–39p** (31 new Lean theorems verified + 16-digit zero-table DHR `κ=2` `(α₂, β₂)` solve & `P_5` bounds; OpenCode Wave 32+ on `opencode/muse-ember-1.1-free#max` HTTP 429 until ~`17:13Z`)
 - **Authoritative Lean 4 Build:** PASS (`lake build ProofGen.A109905.Main`, exit 0, **6193 jobs**, 0 errors, 0 `sorry`, **0 warnings beyond header style across all 7 modules**; last full-repo `lake build` at Wave 28: exit 0, `19444 jobs`)
-- **Axiom Audit:** PASS (**240** audited theorems in `ProofGen.A109905.*`, all using only `[propext, Classical.choice, Quot.sound]`; zero forbidden markers in code)
-- **MathMind DB:** **53/53** A109905 Waves 1–38p knowledge records persisted in `a109905.db`
+- **Axiom Audit:** PASS (**244** audited theorems in `ProofGen.A109905.*`, all using only `[propext, Classical.choice, Quot.sound]`; zero forbidden markers in code)
+- **MathMind DB:** **54/54** A109905 Waves 1–39p knowledge records persisted in `a109905.db`
 
 ## Headline Unconditional Results Established (Waves 1–27)
 
 | Result | Exact Statement | Discovery / Diff | Status |
 |---|---|---|---|
-| **Lean 4 Library** | **240** audited theorems in `ProofGen/A109905/` (exact `109905.lean` statement, zero `sorry`, zero `native_decide`, **0 warnings beyond header style**, std axioms only; full-repo `lake build` `19444 jobs` exit 0 at W28) | Class 2–3 / Diff 3–4 | **VERIFIED** |
+| **Lean 4 Library** | **244** audited theorems in `ProofGen/A109905/` (exact `109905.lean` statement, zero `sorry`, zero `native_decide`, **0 warnings beyond header style**, std axioms only; full-repo `lake build` `19444 jobs` exit 0 at W28) | Class 2–3 / Diff 3–4 | **VERIFIED** |
+| **`q = 13, 17` & General `Q_in` Characterizations** | `thirteen_dvd_P_iff_of_Q_ram`, `thirteen_dvd_P_iff_of_Q_out`, `seventeen_dvd_P_iff_of_Q_ram`, `dvd_P_iff_pm_one_of_prime_dvd_n` (`q ∣ N → (q ∣ P N k ↔ k ≡ ±1 mod q)`) (**Lean!**) | Class 2 / Diff 3 | **VERIFIED** (Lean!) |
 | **Ramification IFF, Vieta & Small-Prime Tables** | `exists_dvd_sq_add_four_iff_mod_four_ne_three` (`(∃ N, q ∣ N²+4) ↔ q % 4 ≠ 3`, all primes `q`!), `vieta_roots_mod_prime` (`k₁+k₂=N, k₁k₂=-1, k₁,k₂≠0`), `five_dvd_P_thirty_mul_iff`, `eleven_dvd_P_iff_of_Q_out` (**Lean!**) | Class 2 / Diff 3 | **VERIFIED** (Lean!) |
 | **DHR `κ = 2` `σ₂(4)` & `z = N^{2/11}` `P_5` Margin** | `dhrG2_24_at_four`, `dhrG2_24_mem_Icc`, `dhr_k2_sigma2_at_four_lt` (`σ₂(4) < 0.545`), `dhr_k2_richert_p5_at_55_195_margin` (`2·1.95 + 2.60·I_ideal(5.5,1.95) < 5.96 < 6`, vs true `2.44841`) (**Lean!**) | **Class 2 / Diff 4** | **VERIFIED** (Lean!) |
 | **DHR `κ = 2` Monotonicity & `P_5` Margin Bound** | `dhrG2_24_antitoneOn`, `dhrSigma2_24_pos_of_Icc`, `dhr_k2_richert_p5_margin` (`2·1.4 + 1.20·I_ideal(8.5,1.4) < 5.15 < 6`, vs true `I_dhr/I_ideal ≈ 1.1697`) (**Lean!**) | **Class 2 / Diff 4** | **VERIFIED** (Lean!) |

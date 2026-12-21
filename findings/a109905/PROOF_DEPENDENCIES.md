@@ -1,8 +1,8 @@
-# Project A109905 — Proof Dependency DAG (After Wave 38p)
+# Project A109905 — Proof Dependency DAG (After Wave 39p)
 
 ```mermaid
 flowchart TD
-    S["VERIFIED: ProofGen.A109905 (240 Lean 4 theorems; module 6193 jobs, 0 warnings beyond header style)"]
+    S["VERIFIED: ProofGen.A109905 (244 Lean 4 theorems; module 6193 jobs, 0 warnings beyond header style)"]
     PA1["PROVED: Theorem PD-PZ (W5): 1/8 = 12.5% global"]
     PA2["PROVED: Theorem PD-1D-BV (W6-W9): 1/4 = 25.0% global!\nVERIFIED No-Go: moment_no_go_two_atom + delta=0 optimum"]
     PA3["CANDIDATE / CITATION_GAP:\nTheorem PD-Effective (discard q1|n, q1|d -> 25.0%-o(1); (H-EffBV) open)\nChen 1978 (25.53%) | BFI 1986 Thm 10 (28.57%) | Wu 2004 (29.27%) | EH (50.0%)"]
@@ -18,11 +18,11 @@ flowchart TD
     S --> PB_CORE --> PB1 --> PB2 --> PB3 --> PB4 --> OUTA["TERMINAL A: conjecture"]
 ```
 
-## Wave 38p Summary of Verified vs Open Obligations
+## Wave 39p Summary of Verified vs Open Obligations
 
 | Tier | Item | Discovery / Diff |
 |---|---|---|
-| **VERIFIED (Lean 4, 240 theorems)** | All W1–W37p (236) **plus W38p (4)**: `exists_dvd_sq_add_four_iff_mod_four_ne_three`, `vieta_roots_mod_prime`, `five_dvd_P_thirty_mul_iff`, `eleven_dvd_P_iff_of_Q_out` | Class 2 / Diff 3 |
+| **VERIFIED (Lean 4, 244 theorems)** | All W1–W38p (240) **plus W39p (4)**: `thirteen_dvd_P_iff_of_Q_ram`, `thirteen_dvd_P_iff_of_Q_out`, `seventeen_dvd_P_iff_of_Q_ram`, `dvd_P_iff_pm_one_of_prime_dvd_n` | Class 2 / Diff 3 |
 | **CANDIDATE (16-digit zero-table adjoint!)** | **DHR `κ=2` `P_5` inside `S(N)`** (`DHR_K2_P5_CERT.md`): exact `q₂(s)=s³-6s²+9s-8/3` + `Q₀(s)` independently solve **`α₂=5.357727445594462, β₂=4.266450284148642`** (`R_G=-3.8e-27, R_H=-1.0e-25`); `(8.5,1.4) ⇒ 5.0652494 < 6` (`I_dhr/I_ideal ≈ 1.1697 < 1.20`); `(5.5,1.95) ⇒ 5.81693105 < 6` (`z=N^{2/11}`); `0.06525` from `P_4` (`CITATION_GAP` pending interval Jacobian + uniform Buchstab proof) | **Class 2 / Diff 4** |
 | **PROVED (zero black box!)** | **`Theorem P6-Brun-Richert`**, **`Theorem PD-1D-BV` in every fixed progression (`≥ 25.0%`)**, small-prime `Q_out` classification (`q ∈ {7,11,13,17,19}`, `30m` CRT `1156/5929`), `max{n : survFactor n ≤ B} = Θ(B(loglog B)²)` (`max_31 = 420`), `E_{HL}(X)` thin-sequence barrier (even GRH `X^{1/2+ε} ≫ √X`), divisor-pair sumset, Ford (2008) no-go, CRT-kills-`κ=1`, `PD-1D-BV + P_6` no-go, `Theorem J2-Brun` | **Class 2 / Diff 4** |
 | **HEURISTIC (not proof)** | Primorial `(loglog N)²` CRT cancellation ⇒ `λ ~ c N/(log N · L(1, χ_{N²+4}))`, `Pr(a(N)=0) ≲ exp(-c' N/(log N)²)` (favors Outcome B strongly) | Class 3 / Diff 3 |

@@ -1,6 +1,6 @@
 # OEIS A109905 — Formal Mathematical Research Programme
 
-> **Status: OPEN** (**31 full waves**, 155/155 audited reports, plus **Waves 32p–38p**; **240** audited Lean 4 theorems in `ProofGen/A109905/`, zero `sorry`, zero warnings beyond header style, standard axioms only; **53/53** MathMind DB records).
+> **Status: OPEN** (**31 full waves**, 155/155 audited reports, plus **Waves 32p–39p**; **244** audited Lean 4 theorems in `ProofGen/A109905/`, zero `sorry`, zero warnings beyond header style, standard axioms only; **54/54** MathMind DB records).
 > No unconditional proof of `conjecture` or `noAdditionalZeros` exists yet.
 
 ## Problem Statement

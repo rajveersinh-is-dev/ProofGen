@@ -5196,4 +5196,75 @@ theorem eleven_dvd_P_iff_of_Q_out {N k : ℕ} (hk : k ≤ N)
   have hm : k % 11 < 11 := Nat.mod_lt k (by norm_num)
   rcases hN with h | h | h | h <;> rw [h] <;> interval_cases (k % 11) <;> decide
 
+/-- Exact `Q_ram` double-root characterization for `q = 13` (Wave 39p):
+for `k ≤ N`, when `N % 13 = 3 ∨ N % 13 = 10`, `13 ∣ P N k` iff `k % 13 = 8` (at `3`)
+or `k % 13 = 5` (at `10`). -/
+theorem thirteen_dvd_P_iff_of_Q_ram {N k : ℕ} (hk : k ≤ N)
+    (hN : N % 13 = 3 ∨ N % 13 = 10) :
+    13 ∣ P N k ↔ (N % 13 = 3 ∧ k % 13 = 8) ∨ (N % 13 = 10 ∧ k % 13 = 5) := by
+  have hdvd : 13 ∣ P N k ↔ (P N k : ZMod 13) = 0 :=
+    (ZMod.natCast_eq_zero_iff (P N k) 13).symm
+  have hcast : (P N k : ZMod 13) =
+      (k : ZMod 13) * ((N : ZMod 13) - (k : ZMod 13)) + 1 := by
+    unfold P; rw [Nat.cast_add, Nat.cast_mul, Nat.cast_sub hk]; norm_num
+  rw [hdvd, hcast, ← ZMod.natCast_mod k 13, ← ZMod.natCast_mod N 13]
+  have hm : k % 13 < 13 := Nat.mod_lt k (by norm_num)
+  rcases hN with h | h <;> rw [h] <;> interval_cases (k % 13) <;> decide
+
+/-- Exact `Q_out` root table for `q = 13` (Wave 39p):
+for `k ≤ N`, when `N % 13 ∈ {5, 6, 7, 8}`, `13 ∣ P N k` holds on the exact pairs
+`{7,11}`, `{9,10}`, `{3,4}`, `{2,6}` respectively. -/
+theorem thirteen_dvd_P_iff_of_Q_out {N k : ℕ} (hk : k ≤ N)
+    (hN : N % 13 = 5 ∨ N % 13 = 6 ∨ N % 13 = 7 ∨ N % 13 = 8) :
+    13 ∣ P N k ↔
+      (N % 13 = 5 ∧ (k % 13 = 7 ∨ k % 13 = 11)) ∨
+      (N % 13 = 6 ∧ (k % 13 = 9 ∨ k % 13 = 10)) ∨
+      (N % 13 = 7 ∧ (k % 13 = 3 ∨ k % 13 = 4)) ∨
+      (N % 13 = 8 ∧ (k % 13 = 2 ∨ k % 13 = 6)) := by
+  have hdvd : 13 ∣ P N k ↔ (P N k : ZMod 13) = 0 :=
+    (ZMod.natCast_eq_zero_iff (P N k) 13).symm
+  have hcast : (P N k : ZMod 13) =
+      (k : ZMod 13) * ((N : ZMod 13) - (k : ZMod 13)) + 1 := by
+    unfold P; rw [Nat.cast_add, Nat.cast_mul, Nat.cast_sub hk]; norm_num
+  rw [hdvd, hcast, ← ZMod.natCast_mod k 13, ← ZMod.natCast_mod N 13]
+  have hm : k % 13 < 13 := Nat.mod_lt k (by norm_num)
+  rcases hN with h | h | h | h <;> rw [h] <;> interval_cases (k % 13) <;> decide
+
+/-- Exact `Q_ram` double-root characterization for `q = 17` (Wave 39p):
+for `k ≤ N`, when `N % 17 = 8 ∨ N % 17 = 9`, `17 ∣ P N k` iff `k % 17 = 4` (at `8`)
+or `k % 17 = 13` (at `9`). -/
+theorem seventeen_dvd_P_iff_of_Q_ram {N k : ℕ} (hk : k ≤ N)
+    (hN : N % 17 = 8 ∨ N % 17 = 9) :
+    17 ∣ P N k ↔ (N % 17 = 8 ∧ k % 17 = 4) ∨ (N % 17 = 9 ∧ k % 17 = 13) := by
+  have hdvd : 17 ∣ P N k ↔ (P N k : ZMod 17) = 0 :=
+    (ZMod.natCast_eq_zero_iff (P N k) 17).symm
+  have hcast : (P N k : ZMod 17) =
+      (k : ZMod 17) * ((N : ZMod 17) - (k : ZMod 17)) + 1 := by
+    unfold P; rw [Nat.cast_add, Nat.cast_mul, Nat.cast_sub hk]; norm_num
+  rw [hdvd, hcast, ← ZMod.natCast_mod k 17, ← ZMod.natCast_mod N 17]
+  have hm : k % 17 < 17 := Nat.mod_lt k (by norm_num)
+  rcases hN with h | h <;> rw [h] <;> interval_cases (k % 17) <;> decide
+
+/-- Complete `Q_in` characterization for any prime `q ∣ N` (Wave 39p):
+for `k ≤ N`, `q ∣ P N k ↔ (k : ZMod q) = 1 ∨ (k : ZMod q) = -1`. -/
+theorem dvd_P_iff_pm_one_of_prime_dvd_n {q N k : ℕ} [Fact q.Prime]
+    (hqN : q ∣ N) (hk : k ≤ N) :
+    q ∣ P N k ↔ (k : ZMod q) = 1 ∨ (k : ZMod q) = -1 := by
+  have hdvd : q ∣ P N k ↔ (P N k : ZMod q) = 0 :=
+    (ZMod.natCast_eq_zero_iff (P N k) q).symm
+  have hN0 : (N : ZMod q) = 0 := (ZMod.natCast_eq_zero_iff N q).mpr hqN
+  have hcast : (P N k : ZMod q) = (1 - (k : ZMod q)) * (1 + (k : ZMod q)) := by
+    unfold P
+    rw [Nat.cast_add, Nat.cast_mul, Nat.cast_sub hk, hN0]
+    norm_num
+    ring
+  rw [hdvd, hcast, mul_eq_zero]
+  constructor
+  · rintro (h | h)
+    · left; linear_combination -h
+    · right; linear_combination h
+  · rintro (h | h)
+    · left; rw [h]; ring
+    · right; rw [h]; ring
+
 end ProofGen.A109905
