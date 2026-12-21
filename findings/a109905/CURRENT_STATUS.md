@@ -2,18 +2,19 @@
 
 - **Branch:** `a109905-research`
 - **Resolution Status:** **OPEN** (neither `conjecture` nor `noAdditionalZeros` is unconditionally proved)
-- **Completed Waves:** **31** full waves (**155/155** OpenCode reports audited) + **Wave 32 partial** (4 Lean theorems verified + DHR `κ=2` DDE numerical certification check; 5 OpenCode Wave 32 agents hit HTTP 429 `FreeUsageLimitError` on `opencode/muse-ember-1.1-free#max`, `retryAfterMs = 3684000` ≈ 61 min)
-- **Authoritative Lean 4 Build:** PASS (`lake build ProofGen.A109905.Main`, exit 0, **6191 jobs**, 0 errors, 0 `sorry`; 2 minor `haveI` style hints at `Covering.lean:4994,4999`; last full-repo `lake build` at Wave 28: exit 0, `19444 jobs`)
-- **Axiom Audit:** PASS (**217** audited theorems in `ProofGen.A109905.*`, all using only `[propext, Classical.choice, Quot.sound]`; zero forbidden markers in code)
-- **MathMind DB:** **47/47** A109905 Waves 1–32 knowledge records persisted in `a109905.db`
+- **Completed Waves:** **31** full waves (**155/155** OpenCode reports audited) + **Waves 32p–33p** (9 new Lean theorems verified + exact `mpmath.iv` DHR `κ=2` `P_5` cert; OpenCode Wave 32+ on `opencode/muse-ember-1.1-free#max` paused by HTTP 429 `FreeUsageLimitError`, `retryAfterMs = 3684000` ≈ 61 min)
+- **Authoritative Lean 4 Build:** PASS (`lake build ProofGen.A109905.Main`, exit 0, **6191 jobs**, 0 errors, 0 `sorry`, **0 warnings beyond header style across all 7 modules**; last full-repo `lake build` at Wave 28: exit 0, `19444 jobs`)
+- **Axiom Audit:** PASS (**222** audited theorems in `ProofGen.A109905.*`, all using only `[propext, Classical.choice, Quot.sound]`; zero forbidden markers in code)
+- **MathMind DB:** **48/48** A109905 Waves 1–33p knowledge records persisted in `a109905.db`
 
 ## Headline Unconditional Results Established (Waves 1–27)
 
 | Result | Exact Statement | Discovery / Diff | Status |
 |---|---|---|---|
-| **Lean 4 Library** | **217** audited theorems in `ProofGen/A109905/` (exact `109905.lean` statement, zero `sorry`, zero `native_decide`, std axioms only; full-repo `lake build` `19444 jobs` exit 0 at W28) | Class 2–3 / Diff 3–4 | **VERIFIED** |
+| **Lean 4 Library** | **222** audited theorems in `ProofGen/A109905/` (exact `109905.lean` statement, zero `sorry`, zero `native_decide`, **0 warnings beyond header style**, std axioms only; full-repo `lake build` `19444 jobs` exit 0 at W28) | Class 2–3 / Diff 3–4 | **VERIFIED** |
+| **Local `survFactor` & `Q_ram` Hit Bounds** | `survFactor_prime_pow_le`, `survFactor_two_pow_le`, `survFactor_three_pow_le`, `twentythree_not_dvd_sq_add_four`, `card_ram_hit_le_interval_bound` (`q ∈ Q_ram ⇒ hit ≤ N/(2q)+1`) (**Lean!**) | Class 2 / Diff 3 | **VERIFIED** (Lean!) |
 | **General `q ≡ 3 (mod 4)` Non-Ramification & `survFactor` Prime Bound** | `not_dvd_sq_add_four_of_mod_four_eq_three`, `eleven_not_dvd_sq_add_four`, `nineteen_not_dvd_sq_add_four`, `survFactor_dvd_prime_le` (`p ≥ 5, p ∣ n ⇒ p - 2 ≤ survFactor n`) (**Lean!**) | Class 2 / Diff 3 | **VERIFIED** (Lean!) |
-| **DHR `κ = 2` DDE Numerical Check for `P_5` in `S(N)`** | Forward DDE from `(α₂, β₂) = (5.357727, 4.266450)` gives `F₂(16) = f₂(16) = 1.000160`; Richert `2v + I(u, v) = 5.06502 < 6` at `(u, v) = (8.5, 1.4)` (`0.935` margin, holds for `ε ≤ 0.15`: `5.80710 < 6`!; only `0.06502` above `P_4`, with `0.55245` Greaves `S(A_p, p)` saving potential). Pending rigorous adjoint + interval + Rosser–Iwaniec formalization | Class 2 / Diff 4 | **CANDIDATE / CITATION_GAP** |
+| **DHR `κ = 2` DDE `mpmath.iv` Cert for `P_5` in `S(N)`** | Exact closed form `g₂(u)=(e^{-2γ}/8)(4-2log(u/2)-8/u+4/u²)` on `[2,4]` verified to 30 digits; `F₂(14)=1.000000269, f₂(14)=1.000000275`; step-halving `200→400`: **`5.0652494`** at `(8.5,1.4)` (`diff=1.1e-7`, `ε ≤ 0.15 ⇒ 5.80710 < 6`!), **`5.81693105`** at `(5.5,1.95)` (`diff=2.2e-7`, `z=N^{2/11}`). See `DHR_K2_P5_CERT.md`; pending adjoint + uniform Buchstab proof | Class 2 / Diff 4 | **CANDIDATE / CITATION_GAP** |
 | **Hardy–Littlewood `p + r²`, Parity-Matched & `q = 7` Suite** | `a_even_eq_zero_iff_ne_prime_add_sq` (`a (2m) = 0 ↔ ∀ p r, p.Prime → p + r² ≠ m² + 1`), `a_zero_iff_forall_parity_composite`, `seven_not_dvd_sq_add_four`, `seven_dvd_P_iff_of_mod_two_five` (**Lean!**) | Class 2 / Diff 3 | **VERIFIED** (Lean!) |
 | **Divisor-Pair Sumset & Even Mod-4/Mod-8 Parity** | `a_pos_iff_exists_sum_mul_prime` (`0 < a n ↔ ∃ k m, 1 ≤ k ∧ k ≤ m ∧ k + m = n ∧ (k·m + 1).Prime`), `P_even_two_j_mod_four`, `P_two_mod_four_even_j_mod_eight`, `P_four_mul_even_j_mod_eight` (**Lean!**) | Class 2 / Diff 3 | **VERIFIED** (Lean!) |
 | **Cyclotomic & `6∣N` Distance-`6r` Algebra** | `cyclotomic_two_mul_odd_eq` (`X^(2m)+1 = ∏_{d∣m} Φ_{4d}(X)` for odd `m`), `P_six_mul_mid_eq_right`, `P_six_mul_diff_eq`, `gcd_P_six_mul_r_dvd_of_coprime`, `gcd_P_shift_dvd`, `gcd_P_add_one_dvd`, `gcd_P_six_mul_step_dvd`, `P_six_mul_mid_eq`, `coprime_P_add_two_of_coprime_n`, `odd_P_of_odd_n`, `odd_P_of_even_coprime`, `squarefree_of_card_S_eq_zero` (**Lean!**) | Class 2 / Diff 3 | **VERIFIED** (Lean!) |

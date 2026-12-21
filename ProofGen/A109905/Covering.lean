@@ -4991,12 +4991,12 @@ theorem not_dvd_sq_add_four_of_mod_four_eq_three {q : ℕ} [Fact q.Prime]
 
 /-- `11` never ramifies for A109905 (Wave 32). -/
 theorem eleven_not_dvd_sq_add_four (N : ℕ) : ¬ (11 ∣ N ^ 2 + 4) := by
-  haveI : Fact (Nat.Prime 11) := ⟨by norm_num⟩
+  have : Fact (Nat.Prime 11) := ⟨by norm_num⟩
   exact not_dvd_sq_add_four_of_mod_four_eq_three (by norm_num) N
 
 /-- `19` never ramifies for A109905 (Wave 32). -/
 theorem nineteen_not_dvd_sq_add_four (N : ℕ) : ¬ (19 ∣ N ^ 2 + 4) := by
-  haveI : Fact (Nat.Prime 19) := ⟨by norm_num⟩
+  have : Fact (Nat.Prime 19) := ⟨by norm_num⟩
   exact not_dvd_sq_add_four_of_mod_four_eq_three (by norm_num) N
 
 /-- Every prime divisor `p ≥ 5` of `n` contributes at least `p - 2` to `survFactor n`
@@ -5020,5 +5020,75 @@ theorem survFactor_dvd_prime_le {n p : ℕ} (hn : 2 ≤ n) (hp : p.Prime)
           (p ^ (n.factorization p - 1) * (p - 2)) *
           ∏ q ∈ (n.primeFactors.erase 2).erase p, q ^ (n.factorization q - 1) * (q - 2) :=
         Nat.mul_le_mul (Nat.mul_le_mul_right _ h2) hrest
+
+/-- Full local odd-prime-power factor lower bound on `survFactor n` (Wave 33). -/
+theorem survFactor_prime_pow_le {n p : ℕ} (hn : 2 ≤ n) (hp : p.Prime)
+    (hpn : p ∣ n) (hp2 : p ≠ 2) :
+    p ^ (n.factorization p - 1) * (p - 2) ≤ survFactor n :=
+  survOdd_term_le_survFactor n p (Nat.mem_primeFactors.mpr ⟨hp, hpn, by omega⟩) hp2
+
+/-- Full 2-adic factor lower bound on `survFactor n` (Wave 33). -/
+theorem survFactor_two_pow_le {n : ℕ} (h2 : 2 ∣ n) :
+    2 ^ (n.factorization 2 - 1) ≤ survFactor n := by
+  unfold survFactor
+  rw [ite_eq_left h2]
+  have hrest := one_le_survOddProd n (n.primeFactors.erase 2) (Finset.Subset.refl _)
+  calc 2 ^ (n.factorization 2 - 1)
+      = 2 ^ (n.factorization 2 - 1) * 1 := (mul_one _).symm
+    _ ≤ 2 ^ (n.factorization 2 - 1) *
+          ∏ q ∈ n.primeFactors.erase 2, q ^ (n.factorization q - 1) * (q - 2) :=
+        Nat.mul_le_mul_left _ hrest
+
+/-- Full 3-adic factor lower bound on `survFactor n` (Wave 33). -/
+theorem survFactor_three_pow_le {n : ℕ} (hn : 2 ≤ n) (h3 : 3 ∣ n) :
+    3 ^ (n.factorization 3 - 1) ≤ survFactor n := by
+  have h := survFactor_prime_pow_le hn (by norm_num : Nat.Prime 3) h3 (by norm_num)
+  simpa using h
+
+/-- `23` never ramifies for A109905 (Wave 33). -/
+theorem twentythree_not_dvd_sq_add_four (N : ℕ) : ¬ (23 ∣ N ^ 2 + 4) := by
+  have : Fact (Nat.Prime 23) := ⟨by norm_num⟩
+  exact not_dvd_sq_add_four_of_mod_four_eq_three (by norm_num) N
+
+/-- Exact finite-interval hit bound for ramified primes `q ∈ Q_ram(N)` (Wave 33):
+every odd prime `q ∣ N² + 4` hits at most one residue class mod `q`, hence at most
+`N / (2 * q) + 1` values of `k ∈ [1, ⌊N / 2⌋]` (half the `Q_out` bound). -/
+theorem card_ram_hit_le_interval_bound {N q : ℕ} [Fact q.Prime] (hodd : q ≠ 2)
+    (hram : q ∣ N ^ 2 + 4) :
+    ((Finset.Icc 1 (N / 2)).filter fun k => q ∣ P N k).card ≤ N / (2 * q) + 1 := by
+  have hqp : q.Prime := Fact.out
+  have h2ne : (2 : ZMod q) ≠ 0 := by
+    intro h2
+    have hq2 : q ∣ 2 := (ZMod.natCast_eq_zero_iff 2 q).mp (by simpa using h2)
+    have hle := Nat.le_of_dvd (by norm_num) hq2
+    have := hqp.two_le
+    omega
+  have hD : ((N ^ 2 + 4 : ℕ) : ZMod q) = 0 := (ZMod.natCast_eq_zero_iff _ q).mpr hram
+  let r : ℕ := ((N : ZMod q) * (2 : ZMod q)⁻¹).val
+  have hsub : (Finset.Icc 1 (N / 2)).filter (fun k => q ∣ P N k) ⊆
+      (Finset.Icc 1 (N / 2)).filter (fun k => k % q = r) := by
+    intro k hk
+    simp only [Finset.mem_filter] at hk ⊢
+    refine ⟨hk.1, ?_⟩
+    have hkn : k ≤ N := by have := (Finset.mem_Icc.mp hk.1).2; omega
+    have hkz : (P N k : ZMod q) = 0 := (ZMod.natCast_eq_zero_iff _ q).mpr hk.2
+    have hsq : ((2 : ZMod q) * (k : ZMod q) - (N : ZMod q)) ^ 2 = 0 := by
+      have e : (P N k : ZMod q) = (k : ZMod q) * ((N : ZMod q) - (k : ZMod q)) + 1 := by
+        unfold P; rw [Nat.cast_add, Nat.cast_mul, Nat.cast_sub hkn]; norm_num
+      rw [e] at hkz
+      push_cast at hD
+      linear_combination hD - 4 * hkz
+    have hlin : (2 : ZMod q) * (k : ZMod q) = (N : ZMod q) :=
+      sub_eq_zero.mp (sq_eq_zero_iff.mp hsq)
+    have hkz_eq : (k : ZMod q) = (N : ZMod q) * (2 : ZMod q)⁻¹ := by
+      calc (k : ZMod q) = (2 : ZMod q)⁻¹ * ((2 : ZMod q) * (k : ZMod q)) := by
+            field_simp [h2ne]
+        _ = (2 : ZMod q)⁻¹ * (N : ZMod q) := by rw [hlin]
+        _ = (N : ZMod q) * (2 : ZMod q)⁻¹ := mul_comm _ _
+    have hval := congrArg ZMod.val hkz_eq
+    simpa [r, ZMod.val_natCast] using hval
+  have hbound := card_Icc_mod_eq_le (N / 2) q r hqp.pos
+  rw [Nat.div_div_eq_div_mul] at hbound
+  exact (Finset.card_le_card hsub).trans hbound
 
 end ProofGen.A109905
