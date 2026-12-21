@@ -4931,7 +4931,7 @@ theorem a_zero_iff_forall_parity_composite {n : ℕ} (hn : 2 ≤ n) :
         have := Nat.pow_le_pow_left hsn 2; omega
       zify [show k ≤ n by omega, hsq]
       have hsz : (s : ℤ) = (n : ℤ) - 2 * (k : ℤ) := by
-        show ((n - 2 * k : ℕ) : ℤ) = (n : ℤ) - 2 * (k : ℤ)
+        change ((n - 2 * k : ℕ) : ℤ) = (n : ℤ) - 2 * (k : ℤ)
         rw [Nat.cast_sub (by omega)]; push_cast; ring
       rw [hsz]; ring
     have heq : (n ^ 2 + 4 - s ^ 2) / 4 = P n k := by omega
@@ -4965,5 +4965,60 @@ theorem seven_dvd_P_iff_of_mod_two_five {N k : ℕ} (hk : k ≤ N)
   rcases hN with h2 | h5
   · rw [h2]; interval_cases (k % 7) <;> norm_num
   · rw [h5]; interval_cases (k % 7) <;> norm_num
+
+/-- General non-ramification theorem for `q ≡ 3 (mod 4)` (Wave 32):
+no prime `q ≡ 3 (mod 4)` ever divides `N² + 4`, so `Q_ram(N) ∩ {q ≡ 3 mod 4} = ∅`
+for every `N`. -/
+theorem not_dvd_sq_add_four_of_mod_four_eq_three {q : ℕ} [Fact q.Prime]
+    (hq : q % 4 = 3) (N : ℕ) : ¬ (q ∣ N ^ 2 + 4) := by
+  intro hdvd
+  have hz : ((N ^ 2 + 4 : ℕ) : ZMod q) = 0 := (ZMod.natCast_eq_zero_iff _ q).mpr hdvd
+  have hsq : ((N : ZMod q)) ^ 2 = -(2 : ZMod q) ^ 2 := by
+    push_cast at hz; linear_combination hz
+  have h2ne : (2 : ZMod q) ≠ 0 := by
+    intro h2
+    have hq2 : q ∣ 2 := (ZMod.natCast_eq_zero_iff 2 q).mp (by simpa using h2)
+    have := Nat.le_of_dvd (by norm_num) hq2
+    omega
+  have hneg1 : IsSquare (-1 : ZMod q) := by
+    refine ⟨(N : ZMod q) * (2 : ZMod q)⁻¹, ?_⟩
+    have hmul : ((N : ZMod q) * (2 : ZMod q)⁻¹) ^ 2 = -1 := by
+      rw [mul_pow, hsq]
+      field_simp [h2ne]
+    simpa [pow_two] using hmul.symm
+  have hne : q % 4 ≠ 3 := (ZMod.exists_sq_eq_neg_one_iff (p := q)).mp hneg1
+  exact hne hq
+
+/-- `11` never ramifies for A109905 (Wave 32). -/
+theorem eleven_not_dvd_sq_add_four (N : ℕ) : ¬ (11 ∣ N ^ 2 + 4) := by
+  haveI : Fact (Nat.Prime 11) := ⟨by norm_num⟩
+  exact not_dvd_sq_add_four_of_mod_four_eq_three (by norm_num) N
+
+/-- `19` never ramifies for A109905 (Wave 32). -/
+theorem nineteen_not_dvd_sq_add_four (N : ℕ) : ¬ (19 ∣ N ^ 2 + 4) := by
+  haveI : Fact (Nat.Prime 19) := ⟨by norm_num⟩
+  exact not_dvd_sq_add_four_of_mod_four_eq_three (by norm_num) N
+
+/-- Every prime divisor `p ≥ 5` of `n` contributes at least `p - 2` to `survFactor n`
+(Wave 32, foundation of `max {n : survFactor n ≤ B} = Θ(B (loglog B)²)`). -/
+theorem survFactor_dvd_prime_le {n p : ℕ} (hn : 2 ≤ n) (hp : p.Prime)
+    (hpn : p ∣ n) (hp5 : 5 ≤ p) : p - 2 ≤ survFactor n := by
+  have hp_mem : p ∈ n.primeFactors := Nat.mem_primeFactors.mpr ⟨hp, hpn, by omega⟩
+  have hp2 : p ≠ 2 := by omega
+  have hsplit := survFactor_split_odd n p hp_mem hp2
+  rw [hsplit]
+  have h2 := one_le_survTwoPart n
+  have hrest := one_le_survOddProd n ((n.primeFactors.erase 2).erase p)
+    (Finset.erase_subset _ _)
+  have hpow : 1 ≤ p ^ (n.factorization p - 1) := Nat.one_le_pow _ _ hp.pos
+  have hprod_ge : p - 2 ≤ p ^ (n.factorization p - 1) * (p - 2) := by
+    calc p - 2 = 1 * (p - 2) := (one_mul _).symm
+      _ ≤ p ^ (n.factorization p - 1) * (p - 2) := Nat.mul_le_mul_right _ hpow
+  calc p - 2 ≤ p ^ (n.factorization p - 1) * (p - 2) := hprod_ge
+    _ = 1 * (p ^ (n.factorization p - 1) * (p - 2)) * 1 := by ring
+    _ ≤ (if 2 ∣ n then 2 ^ (n.factorization 2 - 1) else 1) *
+          (p ^ (n.factorization p - 1) * (p - 2)) *
+          ∏ q ∈ (n.primeFactors.erase 2).erase p, q ^ (n.factorization q - 1) * (q - 2) :=
+        Nat.mul_le_mul (Nat.mul_le_mul_right _ h2) hrest
 
 end ProofGen.A109905
