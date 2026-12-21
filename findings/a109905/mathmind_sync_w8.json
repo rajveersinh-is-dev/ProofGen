@@ -1,0 +1,482 @@
+[
+  {
+    "title": "A109905 ProofGen Lean 4 Library (106 audited theorems)",
+    "tier": "CANDIDATE_KNOWLEDGE",
+    "ok": true,
+    "response": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"canonical_form\":\"-k^2 + k*n + 1\",\"created\":true,\"created_at\":\"2026-12-21T03:05:11.063341+00:00\",\"domain\":\"number_theory\",\"id\":\"ki_b8b35a939c77b061\",\"parent_version_id\":null,\"payload\":{\"commit\":\"bfb6bfc\",\"proofgen_verified\":true,\"theorem_count\":106,\"waves\":\"1-8\"},\"reproducibility\":{\"algorithm\":\"mcp_knowledge_store\",\"algorithm_version\":\"0.1.0\",\"duration_ms\":0.0,\"execution_environment\":{\"lean_version\":null,\"mathlib_available\":false,\"networkx_version\":\"not-applicable\",\"numpy_version\":\"not-applicable\",\"platform\":\"windows-x86_64\",\"python_version\":\"rust-native\",\"sandboxed\":true,\"scipy_version\":\"not-applicable\",\"sympy_version\":\"not-applicable\"},\"input\":{\"domain\":\"number_theory\",\"statement_text\":\"106 theorems in ProofGen/A109905/ (Lean 4 v4.36.0 + Mathlib v4.36.0) verified by lake build ProofGen.A109905.Main (exit 0, 5915 jobs, 0 sorry) and #print axioms strictly [propext, Classical.choice, Quot.sound]. Covers Statement, BasicLemmas, Divisibility, Congruences, PrimeExistence, Covering.\",\"title\":\"A109905 ProofGen Lean 4 Library (106 audited theorems)\"},\"intermediate_artifacts\":[],\"output\":{},\"parameters\":{\"transport\":\"stdio\"},\"random_seed\":20261215,\"timestamp\":\"2026-12-21T03:05:11.063110+00:00\",\"verification_status\":\"CANDIDATE\"},\"statement_text\":\"106 theorems in ProofGen/A109905/ (Lean 4 v4.36.0 + Mathlib v4.36.0) verified by lake build ProofGen.A109905.Main (exit 0, 5915 jobs, 0 sorry) and #print axioms strictly [propext, Classical.choice, Quot.sound]. Covers Statement, BasicLemmas, Divisibility, Congruences, PrimeExistence, Covering.\",\"structural_fingerprint\":\"61b5bae3239d4815a11fe69dd2e6f620f4708d6f11cc85e75442f9822273b399\",\"tier\":\"CANDIDATE_KNOWLEDGE\",\"title\":\"A109905 ProofGen Lean 4 Library (106 audited theorems)\",\"updated_at\":\"2026-12-21T03:05:11.063341+00:00\",\"verification_artifact_id\":null,\"verification_status\":\"CANDIDATE\",\"version\":1}",
+            "type": "text"
+          }
+        ],
+        "structuredContent": {
+          "canonical_form": "-k^2 + k*n + 1",
+          "created": true,
+          "created_at": "2026-12-21T03:05:11.063341+00:00",
+          "domain": "number_theory",
+          "id": "ki_b8b35a939c77b061",
+          "parent_version_id": null,
+          "payload": {
+            "commit": "bfb6bfc",
+            "proofgen_verified": true,
+            "theorem_count": 106,
+            "waves": "1-8"
+          },
+          "reproducibility": {
+            "algorithm": "mcp_knowledge_store",
+            "algorithm_version": "0.1.0",
+            "duration_ms": 0.0,
+            "execution_environment": {
+              "lean_version": null,
+              "mathlib_available": false,
+              "networkx_version": "not-applicable",
+              "numpy_version": "not-applicable",
+              "platform": "windows-x86_64",
+              "python_version": "rust-native",
+              "sandboxed": true,
+              "scipy_version": "not-applicable",
+              "sympy_version": "not-applicable"
+            },
+            "input": {
+              "domain": "number_theory",
+              "statement_text": "106 theorems in ProofGen/A109905/ (Lean 4 v4.36.0 + Mathlib v4.36.0) verified by lake build ProofGen.A109905.Main (exit 0, 5915 jobs, 0 sorry) and #print axioms strictly [propext, Classical.choice, Quot.sound]. Covers Statement, BasicLemmas, Divisibility, Congruences, PrimeExistence, Covering.",
+              "title": "A109905 ProofGen Lean 4 Library (106 audited theorems)"
+            },
+            "intermediate_artifacts": [],
+            "output": {},
+            "parameters": {
+              "transport": "stdio"
+            },
+            "random_seed": 20261215,
+            "timestamp": "2026-12-21T03:05:11.063110+00:00",
+            "verification_status": "CANDIDATE"
+          },
+          "statement_text": "106 theorems in ProofGen/A109905/ (Lean 4 v4.36.0 + Mathlib v4.36.0) verified by lake build ProofGen.A109905.Main (exit 0, 5915 jobs, 0 sorry) and #print axioms strictly [propext, Classical.choice, Quot.sound]. Covers Statement, BasicLemmas, Divisibility, Congruences, PrimeExistence, Covering.",
+          "structural_fingerprint": "61b5bae3239d4815a11fe69dd2e6f620f4708d6f11cc85e75442f9822273b399",
+          "tier": "CANDIDATE_KNOWLEDGE",
+          "title": "A109905 ProofGen Lean 4 Library (106 audited theorems)",
+          "updated_at": "2026-12-21T03:05:11.063341+00:00",
+          "verification_artifact_id": null,
+          "verification_status": "CANDIDATE",
+          "version": 1
+        }
+      }
+    }
+  },
+  {
+    "title": "Theorem PD-1D-BV: Unconditional Global Lower Density 1/4 = 25.0%",
+    "tier": "CANDIDATE_KNOWLEDGE",
+    "ok": true,
+    "response": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"canonical_form\":\"liminf_{X -> inf} #{n <= X : a(n) > 0} / X >= 1/4 (= 25.0%) unconditionally for ALL n <= X (even and odd), using k = P_r# * m <= (log X)^2, exact elimination k_1 P_n(k_2) = k_2 p + (k_1 - k_2)(1 + k_1 k_2), 1D Selberg + Bombieri-Vinogradov (A = 28, B = B_0(28) + 2, z = X^{1/4}/(log X)^{B/2}), Paley-Zygmund, and r -> inf.\",\"created\":true,\"created_at\":\"2026-12-21T03:05:11.066061+00:00\",\"domain\":\"number_theory\",\"id\":\"ki_bf8f501b3dfd3d28\",\"parent_version_id\":null,\"payload\":{\"proofgen_verified_backbone\":[\"paley_zygmund_card_biUnion_ge\",\"linear_form_elim\",\"gcd_linear_form_elim\",\"totient_primorial_mul_split\",\"pair_density_E_lt_nat\"],\"status\":\"PROVED_PROSE\"},\"reproducibility\":{\"algorithm\":\"mcp_knowledge_store\",\"algorithm_version\":\"0.1.0\",\"duration_ms\":0.0,\"execution_environment\":{\"lean_version\":null,\"mathlib_available\":false,\"networkx_version\":\"not-applicable\",\"numpy_version\":\"not-applicable\",\"platform\":\"windows-x86_64\",\"python_version\":\"rust-native\",\"sandboxed\":true,\"scipy_version\":\"not-applicable\",\"sympy_version\":\"not-applicable\"},\"input\":{\"domain\":\"number_theory\",\"statement_text\":\"liminf_{X -> inf} #{n <= X : a(n) > 0} / X >= 1/4 (= 25.0%) unconditionally for ALL n <= X (even and odd), using k = P_r# * m <= (log X)^2, exact elimination k_1 P_n(k_2) = k_2 p + (k_1 - k_2)(1 + k_1 k_2), 1D Selberg + Bombieri-Vinogradov (A = 28, B = B_0(28) + 2, z = X^{1/4}/(log X)^{B/2}), Paley-Zygmund, and r -> inf.\",\"title\":\"Theorem PD-1D-BV: Unconditional Global Lower Density 1/4 = 25.0%\"},\"intermediate_artifacts\":[],\"output\":{},\"parameters\":{\"transport\":\"stdio\"},\"random_seed\":20261215,\"timestamp\":\"2026-12-21T03:05:11.065913+00:00\",\"verification_status\":\"CANDIDATE\"},\"statement_text\":\"liminf_{X -> inf} #{n <= X : a(n) > 0} / X >= 1/4 (= 25.0%) unconditionally for ALL n <= X (even and odd), using k = P_r# * m <= (log X)^2, exact elimination k_1 P_n(k_2) = k_2 p + (k_1 - k_2)(1 + k_1 k_2), 1D Selberg + Bombieri-Vinogradov (A = 28, B = B_0(28) + 2, z = X^{1/4}/(log X)^{B/2}), Paley-Zygmund, and r -> inf.\",\"structural_fingerprint\":\"86ff120afa0eb513d608812ab3f5be3d0fb5228ff47109e7ac924c5da817afae\",\"tier\":\"CANDIDATE_KNOWLEDGE\",\"title\":\"Theorem PD-1D-BV: Unconditional Global Lower Density 1/4 = 25.0%\",\"updated_at\":\"2026-12-21T03:05:11.066061+00:00\",\"verification_artifact_id\":null,\"verification_status\":\"CANDIDATE\",\"version\":1}",
+            "type": "text"
+          }
+        ],
+        "structuredContent": {
+          "canonical_form": "liminf_{X -> inf} #{n <= X : a(n) > 0} / X >= 1/4 (= 25.0%) unconditionally for ALL n <= X (even and odd), using k = P_r# * m <= (log X)^2, exact elimination k_1 P_n(k_2) = k_2 p + (k_1 - k_2)(1 + k_1 k_2), 1D Selberg + Bombieri-Vinogradov (A = 28, B = B_0(28) + 2, z = X^{1/4}/(log X)^{B/2}), Paley-Zygmund, and r -> inf.",
+          "created": true,
+          "created_at": "2026-12-21T03:05:11.066061+00:00",
+          "domain": "number_theory",
+          "id": "ki_bf8f501b3dfd3d28",
+          "parent_version_id": null,
+          "payload": {
+            "proofgen_verified_backbone": [
+              "paley_zygmund_card_biUnion_ge",
+              "linear_form_elim",
+              "gcd_linear_form_elim",
+              "totient_primorial_mul_split",
+              "pair_density_E_lt_nat"
+            ],
+            "status": "PROVED_PROSE"
+          },
+          "reproducibility": {
+            "algorithm": "mcp_knowledge_store",
+            "algorithm_version": "0.1.0",
+            "duration_ms": 0.0,
+            "execution_environment": {
+              "lean_version": null,
+              "mathlib_available": false,
+              "networkx_version": "not-applicable",
+              "numpy_version": "not-applicable",
+              "platform": "windows-x86_64",
+              "python_version": "rust-native",
+              "sandboxed": true,
+              "scipy_version": "not-applicable",
+              "sympy_version": "not-applicable"
+            },
+            "input": {
+              "domain": "number_theory",
+              "statement_text": "liminf_{X -> inf} #{n <= X : a(n) > 0} / X >= 1/4 (= 25.0%) unconditionally for ALL n <= X (even and odd), using k = P_r# * m <= (log X)^2, exact elimination k_1 P_n(k_2) = k_2 p + (k_1 - k_2)(1 + k_1 k_2), 1D Selberg + Bombieri-Vinogradov (A = 28, B = B_0(28) + 2, z = X^{1/4}/(log X)^{B/2}), Paley-Zygmund, and r -> inf.",
+              "title": "Theorem PD-1D-BV: Unconditional Global Lower Density 1/4 = 25.0%"
+            },
+            "intermediate_artifacts": [],
+            "output": {},
+            "parameters": {
+              "transport": "stdio"
+            },
+            "random_seed": 20261215,
+            "timestamp": "2026-12-21T03:05:11.065913+00:00",
+            "verification_status": "CANDIDATE"
+          },
+          "statement_text": "liminf_{X -> inf} #{n <= X : a(n) > 0} / X >= 1/4 (= 25.0%) unconditionally for ALL n <= X (even and odd), using k = P_r# * m <= (log X)^2, exact elimination k_1 P_n(k_2) = k_2 p + (k_1 - k_2)(1 + k_1 k_2), 1D Selberg + Bombieri-Vinogradov (A = 28, B = B_0(28) + 2, z = X^{1/4}/(log X)^{B/2}), Paley-Zygmund, and r -> inf.",
+          "structural_fingerprint": "86ff120afa0eb513d608812ab3f5be3d0fb5228ff47109e7ac924c5da817afae",
+          "tier": "CANDIDATE_KNOWLEDGE",
+          "title": "Theorem PD-1D-BV: Unconditional Global Lower Density 1/4 = 25.0%",
+          "updated_at": "2026-12-21T03:05:11.066061+00:00",
+          "verification_artifact_id": null,
+          "verification_status": "CANDIDATE",
+          "version": 1
+        }
+      }
+    }
+  },
+  {
+    "title": "Theorem J2-Brun: Self-Contained g_2(M; A) << r^{11} (log r)^{14}",
+    "tier": "CANDIDATE_KNOWLEDGE",
+    "ok": true,
+    "response": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"canonical_form\":\"For odd squarefree M with r = omega(M) >= 2 and any A in Z, Brun's kappa = 2 combinatorial sieve with (b, delta) = (2, 0.25) gives E_bound = 0.0186 < 0.5 and s_0 = 10.04 < 11, yielding g_2(M; A) <= K r^{11} (log r)^{14} with zero numerical DHR root-finding. Cited DHR f_2(5) > 0 sharpens this to r^5 (log r)^8.\",\"created\":true,\"created_at\":\"2026-12-21T03:05:11.067682+00:00\",\"domain\":\"number_theory\",\"id\":\"ki_2572b4fb61748568\",\"parent_version_id\":null,\"payload\":{\"E_bound\":0.0186,\"b\":2,\"delta\":0.25,\"s0\":10.04,\"status\":\"PROVED_PROSE\",\"wave\":8},\"reproducibility\":{\"algorithm\":\"mcp_knowledge_store\",\"algorithm_version\":\"0.1.0\",\"duration_ms\":0.0,\"execution_environment\":{\"lean_version\":null,\"mathlib_available\":false,\"networkx_version\":\"not-applicable\",\"numpy_version\":\"not-applicable\",\"platform\":\"windows-x86_64\",\"python_version\":\"rust-native\",\"sandboxed\":true,\"scipy_version\":\"not-applicable\",\"sympy_version\":\"not-applicable\"},\"input\":{\"domain\":\"number_theory\",\"statement_text\":\"For odd squarefree M with r = omega(M) >= 2 and any A in Z, Brun's kappa = 2 combinatorial sieve with (b, delta) = (2, 0.25) gives E_bound = 0.0186 < 0.5 and s_0 = 10.04 < 11, yielding g_2(M; A) <= K r^{11} (log r)^{14} with zero numerical DHR root-finding. Cited DHR f_2(5) > 0 sharpens this to r^5 (log r)^8.\",\"title\":\"Theorem J2-Brun: Self-Contained g_2(M; A) << r^{11} (log r)^{14}\"},\"intermediate_artifacts\":[],\"output\":{},\"parameters\":{\"transport\":\"stdio\"},\"random_seed\":20261215,\"timestamp\":\"2026-12-21T03:05:11.067569+00:00\",\"verification_status\":\"CANDIDATE\"},\"statement_text\":\"For odd squarefree M with r = omega(M) >= 2 and any A in Z, Brun's kappa = 2 combinatorial sieve with (b, delta) = (2, 0.25) gives E_bound = 0.0186 < 0.5 and s_0 = 10.04 < 11, yielding g_2(M; A) <= K r^{11} (log r)^{14} with zero numerical DHR root-finding. Cited DHR f_2(5) > 0 sharpens this to r^5 (log r)^8.\",\"structural_fingerprint\":\"b9cd840fc146a71e7df6f855bd7de3523af4e1aaa320215718766099c3088f5b\",\"tier\":\"CANDIDATE_KNOWLEDGE\",\"title\":\"Theorem J2-Brun: Self-Contained g_2(M; A) << r^{11} (log r)^{14}\",\"updated_at\":\"2026-12-21T03:05:11.067682+00:00\",\"verification_artifact_id\":null,\"verification_status\":\"CANDIDATE\",\"version\":1}",
+            "type": "text"
+          }
+        ],
+        "structuredContent": {
+          "canonical_form": "For odd squarefree M with r = omega(M) >= 2 and any A in Z, Brun's kappa = 2 combinatorial sieve with (b, delta) = (2, 0.25) gives E_bound = 0.0186 < 0.5 and s_0 = 10.04 < 11, yielding g_2(M; A) <= K r^{11} (log r)^{14} with zero numerical DHR root-finding. Cited DHR f_2(5) > 0 sharpens this to r^5 (log r)^8.",
+          "created": true,
+          "created_at": "2026-12-21T03:05:11.067682+00:00",
+          "domain": "number_theory",
+          "id": "ki_2572b4fb61748568",
+          "parent_version_id": null,
+          "payload": {
+            "E_bound": 0.0186,
+            "b": 2,
+            "delta": 0.25,
+            "s0": 10.04,
+            "status": "PROVED_PROSE",
+            "wave": 8
+          },
+          "reproducibility": {
+            "algorithm": "mcp_knowledge_store",
+            "algorithm_version": "0.1.0",
+            "duration_ms": 0.0,
+            "execution_environment": {
+              "lean_version": null,
+              "mathlib_available": false,
+              "networkx_version": "not-applicable",
+              "numpy_version": "not-applicable",
+              "platform": "windows-x86_64",
+              "python_version": "rust-native",
+              "sandboxed": true,
+              "scipy_version": "not-applicable",
+              "sympy_version": "not-applicable"
+            },
+            "input": {
+              "domain": "number_theory",
+              "statement_text": "For odd squarefree M with r = omega(M) >= 2 and any A in Z, Brun's kappa = 2 combinatorial sieve with (b, delta) = (2, 0.25) gives E_bound = 0.0186 < 0.5 and s_0 = 10.04 < 11, yielding g_2(M; A) <= K r^{11} (log r)^{14} with zero numerical DHR root-finding. Cited DHR f_2(5) > 0 sharpens this to r^5 (log r)^8.",
+              "title": "Theorem J2-Brun: Self-Contained g_2(M; A) << r^{11} (log r)^{14}"
+            },
+            "intermediate_artifacts": [],
+            "output": {},
+            "parameters": {
+              "transport": "stdio"
+            },
+            "random_seed": 20261215,
+            "timestamp": "2026-12-21T03:05:11.067569+00:00",
+            "verification_status": "CANDIDATE"
+          },
+          "statement_text": "For odd squarefree M with r = omega(M) >= 2 and any A in Z, Brun's kappa = 2 combinatorial sieve with (b, delta) = (2, 0.25) gives E_bound = 0.0186 < 0.5 and s_0 = 10.04 < 11, yielding g_2(M; A) <= K r^{11} (log r)^{14} with zero numerical DHR root-finding. Cited DHR f_2(5) > 0 sharpens this to r^5 (log r)^8.",
+          "structural_fingerprint": "b9cd840fc146a71e7df6f855bd7de3523af4e1aaa320215718766099c3088f5b",
+          "tier": "CANDIDATE_KNOWLEDGE",
+          "title": "Theorem J2-Brun: Self-Contained g_2(M; A) << r^{11} (log r)^{14}",
+          "updated_at": "2026-12-21T03:05:11.067682+00:00",
+          "verification_artifact_id": null,
+          "verification_status": "CANDIDATE",
+          "version": 1
+        }
+      }
+    }
+  },
+  {
+    "title": "Exact Survivor Theorem S(n) and Horn I-bis",
+    "tier": "CANDIDATE_KNOWLEDGE",
+    "ok": true,
+    "response": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"canonical_form\":\"|S(n)| = (N_n - 1 + 1_{4|n})/2 (Lean-verified surv_half_card_eq), zero set {1, 2, 3, 6} (surv_zero_small), N_n/n >= (C_2/2)(phi(n)/n)^2 (even) / C_2(phi(n)/n)^2 (odd). Horn I-bis: 2^{|Q_in|} 5^{|Q_ram|} <= N(N^2+4) (Lean-verified), forcing |Q_out| >> N^{1/5}/(log N)^{8/5} at CRT density ~ 2^{-r}.\",\"created\":true,\"created_at\":\"2026-12-21T03:05:11.069263+00:00\",\"domain\":\"number_theory\",\"id\":\"ki_3036ca56720f394d\",\"parent_version_id\":null,\"payload\":{\"proofgen_verified\":true,\"theorems\":[\"surv_half_card_eq\",\"surv_zero_small\",\"surv_nonempty_of_four_dvd\",\"one_sub_two_div_eq\",\"horn_one_bis_combined_bound\",\"legendre_split_of_dvd_P\"]},\"reproducibility\":{\"algorithm\":\"mcp_knowledge_store\",\"algorithm_version\":\"0.1.0\",\"duration_ms\":0.0,\"execution_environment\":{\"lean_version\":null,\"mathlib_available\":false,\"networkx_version\":\"not-applicable\",\"numpy_version\":\"not-applicable\",\"platform\":\"windows-x86_64\",\"python_version\":\"rust-native\",\"sandboxed\":true,\"scipy_version\":\"not-applicable\",\"sympy_version\":\"not-applicable\"},\"input\":{\"domain\":\"number_theory\",\"statement_text\":\"|S(n)| = (N_n - 1 + 1_{4|n})/2 (Lean-verified surv_half_card_eq), zero set {1, 2, 3, 6} (surv_zero_small), N_n/n >= (C_2/2)(phi(n)/n)^2 (even) / C_2(phi(n)/n)^2 (odd). Horn I-bis: 2^{|Q_in|} 5^{|Q_ram|} <= N(N^2+4) (Lean-verified), forcing |Q_out| >> N^{1/5}/(log N)^{8/5} at CRT density ~ 2^{-r}.\",\"title\":\"Exact Survivor Theorem S(n) and Horn I-bis\"},\"intermediate_artifacts\":[],\"output\":{},\"parameters\":{\"transport\":\"stdio\"},\"random_seed\":20261215,\"timestamp\":\"2026-12-21T03:05:11.069159+00:00\",\"verification_status\":\"CANDIDATE\"},\"statement_text\":\"|S(n)| = (N_n - 1 + 1_{4|n})/2 (Lean-verified surv_half_card_eq), zero set {1, 2, 3, 6} (surv_zero_small), N_n/n >= (C_2/2)(phi(n)/n)^2 (even) / C_2(phi(n)/n)^2 (odd). Horn I-bis: 2^{|Q_in|} 5^{|Q_ram|} <= N(N^2+4) (Lean-verified), forcing |Q_out| >> N^{1/5}/(log N)^{8/5} at CRT density ~ 2^{-r}.\",\"structural_fingerprint\":\"94ab0c13f6cb8d1a25ed8ef83c00ac2adc2f5afe38b1f200ed10c3df04084bf1\",\"tier\":\"CANDIDATE_KNOWLEDGE\",\"title\":\"Exact Survivor Theorem S(n) and Horn I-bis\",\"updated_at\":\"2026-12-21T03:05:11.069263+00:00\",\"verification_artifact_id\":null,\"verification_status\":\"CANDIDATE\",\"version\":1}",
+            "type": "text"
+          }
+        ],
+        "structuredContent": {
+          "canonical_form": "|S(n)| = (N_n - 1 + 1_{4|n})/2 (Lean-verified surv_half_card_eq), zero set {1, 2, 3, 6} (surv_zero_small), N_n/n >= (C_2/2)(phi(n)/n)^2 (even) / C_2(phi(n)/n)^2 (odd). Horn I-bis: 2^{|Q_in|} 5^{|Q_ram|} <= N(N^2+4) (Lean-verified), forcing |Q_out| >> N^{1/5}/(log N)^{8/5} at CRT density ~ 2^{-r}.",
+          "created": true,
+          "created_at": "2026-12-21T03:05:11.069263+00:00",
+          "domain": "number_theory",
+          "id": "ki_3036ca56720f394d",
+          "parent_version_id": null,
+          "payload": {
+            "proofgen_verified": true,
+            "theorems": [
+              "surv_half_card_eq",
+              "surv_zero_small",
+              "surv_nonempty_of_four_dvd",
+              "one_sub_two_div_eq",
+              "horn_one_bis_combined_bound",
+              "legendre_split_of_dvd_P"
+            ]
+          },
+          "reproducibility": {
+            "algorithm": "mcp_knowledge_store",
+            "algorithm_version": "0.1.0",
+            "duration_ms": 0.0,
+            "execution_environment": {
+              "lean_version": null,
+              "mathlib_available": false,
+              "networkx_version": "not-applicable",
+              "numpy_version": "not-applicable",
+              "platform": "windows-x86_64",
+              "python_version": "rust-native",
+              "sandboxed": true,
+              "scipy_version": "not-applicable",
+              "sympy_version": "not-applicable"
+            },
+            "input": {
+              "domain": "number_theory",
+              "statement_text": "|S(n)| = (N_n - 1 + 1_{4|n})/2 (Lean-verified surv_half_card_eq), zero set {1, 2, 3, 6} (surv_zero_small), N_n/n >= (C_2/2)(phi(n)/n)^2 (even) / C_2(phi(n)/n)^2 (odd). Horn I-bis: 2^{|Q_in|} 5^{|Q_ram|} <= N(N^2+4) (Lean-verified), forcing |Q_out| >> N^{1/5}/(log N)^{8/5} at CRT density ~ 2^{-r}.",
+              "title": "Exact Survivor Theorem S(n) and Horn I-bis"
+            },
+            "intermediate_artifacts": [],
+            "output": {},
+            "parameters": {
+              "transport": "stdio"
+            },
+            "random_seed": 20261215,
+            "timestamp": "2026-12-21T03:05:11.069159+00:00",
+            "verification_status": "CANDIDATE"
+          },
+          "statement_text": "|S(n)| = (N_n - 1 + 1_{4|n})/2 (Lean-verified surv_half_card_eq), zero set {1, 2, 3, 6} (surv_zero_small), N_n/n >= (C_2/2)(phi(n)/n)^2 (even) / C_2(phi(n)/n)^2 (odd). Horn I-bis: 2^{|Q_in|} 5^{|Q_ram|} <= N(N^2+4) (Lean-verified), forcing |Q_out| >> N^{1/5}/(log N)^{8/5} at CRT density ~ 2^{-r}.",
+          "structural_fingerprint": "94ab0c13f6cb8d1a25ed8ef83c00ac2adc2f5afe38b1f200ed10c3df04084bf1",
+          "tier": "CANDIDATE_KNOWLEDGE",
+          "title": "Exact Survivor Theorem S(n) and Horn I-bis",
+          "updated_at": "2026-12-21T03:05:11.069263+00:00",
+          "verification_artifact_id": null,
+          "verification_status": "CANDIDATE",
+          "version": 1
+        }
+      }
+    }
+  },
+  {
+    "title": "Post-BV Pair-Sieve Density Push (25.5%-29.27%)",
+    "tier": "CANDIDATE_KNOWLEDGE",
+    "ok": true,
+    "response": {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"canonical_form\":\"Pan/Chen BV-only Buchstab (4 -> 3.917/3.56, 25.5%-28.1%) and Wu 2004 BFI level 4/7 (3.416 -> 29.27%) remain CANDIDATE / CITATION_GAP pending exact verification of well-factorable weight uniformity over |b| <= (log X)^6, k_1 <= (log X)^2.\",\"created\":true,\"created_at\":\"2026-12-21T03:05:11.070755+00:00\",\"domain\":\"number_theory\",\"id\":\"ki_d17d6b869a89cc79\",\"parent_version_id\":null,\"payload\":{\"status\":\"CITATION_GAP\",\"wave\":8},\"reproducibility\":{\"algorithm\":\"mcp_knowledge_store\",\"algorithm_version\":\"0.1.0\",\"duration_ms\":0.0,\"execution_environment\":{\"lean_version\":null,\"mathlib_available\":false,\"networkx_version\":\"not-applicable\",\"numpy_version\":\"not-applicable\",\"platform\":\"windows-x86_64\",\"python_version\":\"rust-native\",\"sandboxed\":true,\"scipy_version\":\"not-applicable\",\"sympy_version\":\"not-applicable\"},\"input\":{\"domain\":\"number_theory\",\"statement_text\":\"Pan/Chen BV-only Buchstab (4 -> 3.917/3.56, 25.5%-28.1%) and Wu 2004 BFI level 4/7 (3.416 -> 29.27%) remain CANDIDATE / CITATION_GAP pending exact verification of well-factorable weight uniformity over |b| <= (log X)^6, k_1 <= (log X)^2.\",\"title\":\"Post-BV Pair-Sieve Density Push (25.5%-29.27%)\"},\"intermediate_artifacts\":[],\"output\":{},\"parameters\":{\"transport\":\"stdio\"},\"random_seed\":20261215,\"timestamp\":\"2026-12-21T03:05:11.070649+00:00\",\"verification_status\":\"CANDIDATE\"},\"statement_text\":\"Pan/Chen BV-only Buchstab (4 -> 3.917/3.56, 25.5%-28.1%) and Wu 2004 BFI level 4/7 (3.416 -> 29.27%) remain CANDIDATE / CITATION_GAP pending exact verification of well-factorable weight uniformity over |b| <= (log X)^6, k_1 <= (log X)^2.\",\"structural_fingerprint\":\"c090de494c67ed3c885305a255c3be3c71d23dadbe31c0e38f7cc5c001af5fcf\",\"tier\":\"CANDIDATE_KNOWLEDGE\",\"title\":\"Post-BV Pair-Sieve Density Push (25.5%-29.27%)\",\"updated_at\":\"2026-12-21T03:05:11.070755+00:00\",\"verification_artifact_id\":null,\"verification_status\":\"CANDIDATE\",\"version\":1}",
+            "type": "text"
+          }
+        ],
+        "structuredContent": {
+          "canonical_form": "Pan/Chen BV-only Buchstab (4 -> 3.917/3.56, 25.5%-28.1%) and Wu 2004 BFI level 4/7 (3.416 -> 29.27%) remain CANDIDATE / CITATION_GAP pending exact verification of well-factorable weight uniformity over |b| <= (log X)^6, k_1 <= (log X)^2.",
+          "created": true,
+          "created_at": "2026-12-21T03:05:11.070755+00:00",
+          "domain": "number_theory",
+          "id": "ki_d17d6b869a89cc79",
+          "parent_version_id": null,
+          "payload": {
+            "status": "CITATION_GAP",
+            "wave": 8
+          },
+          "reproducibility": {
+            "algorithm": "mcp_knowledge_store",
+            "algorithm_version": "0.1.0",
+            "duration_ms": 0.0,
+            "execution_environment": {
+              "lean_version": null,
+              "mathlib_available": false,
+              "networkx_version": "not-applicable",
+              "numpy_version": "not-applicable",
+              "platform": "windows-x86_64",
+              "python_version": "rust-native",
+              "sandboxed": true,
+              "scipy_version": "not-applicable",
+              "sympy_version": "not-applicable"
+            },
+            "input": {
+              "domain": "number_theory",
+              "statement_text": "Pan/Chen BV-only Buchstab (4 -> 3.917/3.56, 25.5%-28.1%) and Wu 2004 BFI level 4/7 (3.416 -> 29.27%) remain CANDIDATE / CITATION_GAP pending exact verification of well-factorable weight uniformity over |b| <= (log X)^6, k_1 <= (log X)^2.",
+              "title": "Post-BV Pair-Sieve Density Push (25.5%-29.27%)"
+            },
+            "intermediate_artifacts": [],
+            "output": {},
+            "parameters": {
+              "transport": "stdio"
+            },
+            "random_seed": 20261215,
+            "timestamp": "2026-12-21T03:05:11.070649+00:00",
+            "verification_status": "CANDIDATE"
+          },
+          "statement_text": "Pan/Chen BV-only Buchstab (4 -> 3.917/3.56, 25.5%-28.1%) and Wu 2004 BFI level 4/7 (3.416 -> 29.27%) remain CANDIDATE / CITATION_GAP pending exact verification of well-factorable weight uniformity over |b| <= (log X)^6, k_1 <= (log X)^2.",
+          "structural_fingerprint": "c090de494c67ed3c885305a255c3be3c71d23dadbe31c0e38f7cc5c001af5fcf",
+          "tier": "CANDIDATE_KNOWLEDGE",
+          "title": "Post-BV Pair-Sieve Density Push (25.5%-29.27%)",
+          "updated_at": "2026-12-21T03:05:11.070755+00:00",
+          "verification_artifact_id": null,
+          "verification_status": "CANDIDATE",
+          "version": 1
+        }
+      }
+    }
+  },
+  {
+    "title": "Exact Selberg Slope and Euler Product Checks (Waves 4-8)",
+    "tier": "EXPERIMENTAL_EVIDENCE",
+    "ok": true,
+    "response": {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"canonical_form\":\"Deterministic Python/SymPy checks: E[S] = 1.943587 (zeta(2)zeta(3)/zeta(6)=1.943596), E[g] = 5.339105, Var = 1.413376, c_6/c_0 = 190/147 = 1.292517; Selberg slope (G(160k)-G(40k))/log 4 = 0.757718 vs 1/(2 C_2) = 0.757389; S(n) formula verified 2 <= n <= 300; K-splitting valuation verified N = 30, 54.\",\"created\":true,\"created_at\":\"2026-12-21T03:05:11.072733+00:00\",\"domain\":\"number_theory\",\"id\":\"ki_32d3810d1b28e901\",\"parent_version_id\":null,\"payload\":{\"tool\":\"uv run --with sympy\",\"waves\":\"4-8\"},\"reproducibility\":{\"algorithm\":\"mcp_knowledge_store\",\"algorithm_version\":\"0.1.0\",\"duration_ms\":0.0,\"execution_environment\":{\"lean_version\":null,\"mathlib_available\":false,\"networkx_version\":\"not-applicable\",\"numpy_version\":\"not-applicable\",\"platform\":\"windows-x86_64\",\"python_version\":\"rust-native\",\"sandboxed\":true,\"scipy_version\":\"not-applicable\",\"sympy_version\":\"not-applicable\"},\"input\":{\"domain\":\"number_theory\",\"statement_text\":\"Deterministic Python/SymPy checks: E[S] = 1.943587 (zeta(2)zeta(3)/zeta(6)=1.943596), E[g] = 5.339105, Var = 1.413376, c_6/c_0 = 190/147 = 1.292517; Selberg slope (G(160k)-G(40k))/log 4 = 0.757718 vs 1/(2 C_2) = 0.757389; S(n) formula verified 2 <= n <= 300; K-splitting valuation verified N = 30, 54.\",\"title\":\"Exact Selberg Slope and Euler Product Checks (Waves 4-8)\"},\"intermediate_artifacts\":[],\"output\":{},\"parameters\":{\"transport\":\"stdio\"},\"random_seed\":20261215,\"timestamp\":\"2026-12-21T03:05:11.072594+00:00\",\"verification_status\":\"EXPERIMENTAL\"},\"statement_text\":\"Deterministic Python/SymPy checks: E[S] = 1.943587 (zeta(2)zeta(3)/zeta(6)=1.943596), E[g] = 5.339105, Var = 1.413376, c_6/c_0 = 190/147 = 1.292517; Selberg slope (G(160k)-G(40k))/log 4 = 0.757718 vs 1/(2 C_2) = 0.757389; S(n) formula verified 2 <= n <= 300; K-splitting valuation verified N = 30, 54.\",\"structural_fingerprint\":\"e54a3baf1021d64c51485da4406515a0573b1f0c96bc25086b30730de1397ccd\",\"tier\":\"EXPERIMENTAL_EVIDENCE\",\"title\":\"Exact Selberg Slope and Euler Product Checks (Waves 4-8)\",\"updated_at\":\"2026-12-21T03:05:11.072733+00:00\",\"verification_artifact_id\":null,\"verification_status\":\"EXPERIMENTAL\",\"version\":1}",
+            "type": "text"
+          }
+        ],
+        "structuredContent": {
+          "canonical_form": "Deterministic Python/SymPy checks: E[S] = 1.943587 (zeta(2)zeta(3)/zeta(6)=1.943596), E[g] = 5.339105, Var = 1.413376, c_6/c_0 = 190/147 = 1.292517; Selberg slope (G(160k)-G(40k))/log 4 = 0.757718 vs 1/(2 C_2) = 0.757389; S(n) formula verified 2 <= n <= 300; K-splitting valuation verified N = 30, 54.",
+          "created": true,
+          "created_at": "2026-12-21T03:05:11.072733+00:00",
+          "domain": "number_theory",
+          "id": "ki_32d3810d1b28e901",
+          "parent_version_id": null,
+          "payload": {
+            "tool": "uv run --with sympy",
+            "waves": "4-8"
+          },
+          "reproducibility": {
+            "algorithm": "mcp_knowledge_store",
+            "algorithm_version": "0.1.0",
+            "duration_ms": 0.0,
+            "execution_environment": {
+              "lean_version": null,
+              "mathlib_available": false,
+              "networkx_version": "not-applicable",
+              "numpy_version": "not-applicable",
+              "platform": "windows-x86_64",
+              "python_version": "rust-native",
+              "sandboxed": true,
+              "scipy_version": "not-applicable",
+              "sympy_version": "not-applicable"
+            },
+            "input": {
+              "domain": "number_theory",
+              "statement_text": "Deterministic Python/SymPy checks: E[S] = 1.943587 (zeta(2)zeta(3)/zeta(6)=1.943596), E[g] = 5.339105, Var = 1.413376, c_6/c_0 = 190/147 = 1.292517; Selberg slope (G(160k)-G(40k))/log 4 = 0.757718 vs 1/(2 C_2) = 0.757389; S(n) formula verified 2 <= n <= 300; K-splitting valuation verified N = 30, 54.",
+              "title": "Exact Selberg Slope and Euler Product Checks (Waves 4-8)"
+            },
+            "intermediate_artifacts": [],
+            "output": {},
+            "parameters": {
+              "transport": "stdio"
+            },
+            "random_seed": 20261215,
+            "timestamp": "2026-12-21T03:05:11.072594+00:00",
+            "verification_status": "EXPERIMENTAL"
+          },
+          "statement_text": "Deterministic Python/SymPy checks: E[S] = 1.943587 (zeta(2)zeta(3)/zeta(6)=1.943596), E[g] = 5.339105, Var = 1.413376, c_6/c_0 = 190/147 = 1.292517; Selberg slope (G(160k)-G(40k))/log 4 = 0.757718 vs 1/(2 C_2) = 0.757389; S(n) formula verified 2 <= n <= 300; K-splitting valuation verified N = 30, 54.",
+          "structural_fingerprint": "e54a3baf1021d64c51485da4406515a0573b1f0c96bc25086b30730de1397ccd",
+          "tier": "EXPERIMENTAL_EVIDENCE",
+          "title": "Exact Selberg Slope and Euler Product Checks (Waves 4-8)",
+          "updated_at": "2026-12-21T03:05:11.072733+00:00",
+          "verification_artifact_id": null,
+          "verification_status": "EXPERIMENTAL",
+          "version": 1
+        }
+      }
+    }
+  },
+  {
+    "title": "Refuted / Closed A109905 Approaches (Waves 1-8)",
+    "tier": "REJECTED_OR_INVALID_RESULTS",
+    "ok": true,
+    "response": {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"canonical_form\":\"Refuted or blocked routes: all-Z covering congruences (Theorem C), polynomial/residue-class factorization (Thm 4.1 + corrected 4.3), singular-series suppression, naive Chebyshev on M_n, Kanold 3^r for Horn I, Brun pure sieve for g_2 (loglog z <= log s fails as r -> inf), bare 2nd-moment swap (28/27), 2*3^b simultaneous {5,7,11,13} immunity, Var = sqrt(2) coincidence, divisibility closure (6|210, 30|210, a(210)>0), GRH/EH/Cramer alone for all large N.\",\"created\":true,\"created_at\":\"2026-12-21T03:05:11.074476+00:00\",\"domain\":\"number_theory\",\"id\":\"ki_cc2a7e629bd7411c\",\"parent_version_id\":null,\"payload\":{\"waves\":\"1-8\"},\"reproducibility\":{\"algorithm\":\"mcp_knowledge_store\",\"algorithm_version\":\"0.1.0\",\"duration_ms\":0.0,\"execution_environment\":{\"lean_version\":null,\"mathlib_available\":false,\"networkx_version\":\"not-applicable\",\"numpy_version\":\"not-applicable\",\"platform\":\"windows-x86_64\",\"python_version\":\"rust-native\",\"sandboxed\":true,\"scipy_version\":\"not-applicable\",\"sympy_version\":\"not-applicable\"},\"input\":{\"domain\":\"number_theory\",\"statement_text\":\"Refuted or blocked routes: all-Z covering congruences (Theorem C), polynomial/residue-class factorization (Thm 4.1 + corrected 4.3), singular-series suppression, naive Chebyshev on M_n, Kanold 3^r for Horn I, Brun pure sieve for g_2 (loglog z <= log s fails as r -> inf), bare 2nd-moment swap (28/27), 2*3^b simultaneous {5,7,11,13} immunity, Var = sqrt(2) coincidence, divisibility closure (6|210, 30|210, a(210)>0), GRH/EH/Cramer alone for all large N.\",\"title\":\"Refuted / Closed A109905 Approaches (Waves 1-8)\"},\"intermediate_artifacts\":[],\"output\":{},\"parameters\":{\"transport\":\"stdio\"},\"random_seed\":20261215,\"timestamp\":\"2026-12-21T03:05:11.074373+00:00\",\"verification_status\":\"REFUTED\"},\"statement_text\":\"Refuted or blocked routes: all-Z covering congruences (Theorem C), polynomial/residue-class factorization (Thm 4.1 + corrected 4.3), singular-series suppression, naive Chebyshev on M_n, Kanold 3^r for Horn I, Brun pure sieve for g_2 (loglog z <= log s fails as r -> inf), bare 2nd-moment swap (28/27), 2*3^b simultaneous {5,7,11,13} immunity, Var = sqrt(2) coincidence, divisibility closure (6|210, 30|210, a(210)>0), GRH/EH/Cramer alone for all large N.\",\"structural_fingerprint\":\"f3757f7b0ff1fbd8974d141cf7111b852baeac5bef0b46c6a4bbc067645a4f67\",\"tier\":\"REJECTED_OR_INVALID_RESULTS\",\"title\":\"Refuted / Closed A109905 Approaches (Waves 1-8)\",\"updated_at\":\"2026-12-21T03:05:11.074476+00:00\",\"verification_artifact_id\":null,\"verification_status\":\"REFUTED\",\"version\":1}",
+            "type": "text"
+          }
+        ],
+        "structuredContent": {
+          "canonical_form": "Refuted or blocked routes: all-Z covering congruences (Theorem C), polynomial/residue-class factorization (Thm 4.1 + corrected 4.3), singular-series suppression, naive Chebyshev on M_n, Kanold 3^r for Horn I, Brun pure sieve for g_2 (loglog z <= log s fails as r -> inf), bare 2nd-moment swap (28/27), 2*3^b simultaneous {5,7,11,13} immunity, Var = sqrt(2) coincidence, divisibility closure (6|210, 30|210, a(210)>0), GRH/EH/Cramer alone for all large N.",
+          "created": true,
+          "created_at": "2026-12-21T03:05:11.074476+00:00",
+          "domain": "number_theory",
+          "id": "ki_cc2a7e629bd7411c",
+          "parent_version_id": null,
+          "payload": {
+            "waves": "1-8"
+          },
+          "reproducibility": {
+            "algorithm": "mcp_knowledge_store",
+            "algorithm_version": "0.1.0",
+            "duration_ms": 0.0,
+            "execution_environment": {
+              "lean_version": null,
+              "mathlib_available": false,
+              "networkx_version": "not-applicable",
+              "numpy_version": "not-applicable",
+              "platform": "windows-x86_64",
+              "python_version": "rust-native",
+              "sandboxed": true,
+              "scipy_version": "not-applicable",
+              "sympy_version": "not-applicable"
+            },
+            "input": {
+              "domain": "number_theory",
+              "statement_text": "Refuted or blocked routes: all-Z covering congruences (Theorem C), polynomial/residue-class factorization (Thm 4.1 + corrected 4.3), singular-series suppression, naive Chebyshev on M_n, Kanold 3^r for Horn I, Brun pure sieve for g_2 (loglog z <= log s fails as r -> inf), bare 2nd-moment swap (28/27), 2*3^b simultaneous {5,7,11,13} immunity, Var = sqrt(2) coincidence, divisibility closure (6|210, 30|210, a(210)>0), GRH/EH/Cramer alone for all large N.",
+              "title": "Refuted / Closed A109905 Approaches (Waves 1-8)"
+            },
+            "intermediate_artifacts": [],
+            "output": {},
+            "parameters": {
+              "transport": "stdio"
+            },
+            "random_seed": 20261215,
+            "timestamp": "2026-12-21T03:05:11.074373+00:00",
+            "verification_status": "REFUTED"
+          },
+          "statement_text": "Refuted or blocked routes: all-Z covering congruences (Theorem C), polynomial/residue-class factorization (Thm 4.1 + corrected 4.3), singular-series suppression, naive Chebyshev on M_n, Kanold 3^r for Horn I, Brun pure sieve for g_2 (loglog z <= log s fails as r -> inf), bare 2nd-moment swap (28/27), 2*3^b simultaneous {5,7,11,13} immunity, Var = sqrt(2) coincidence, divisibility closure (6|210, 30|210, a(210)>0), GRH/EH/Cramer alone for all large N.",
+          "structural_fingerprint": "f3757f7b0ff1fbd8974d141cf7111b852baeac5bef0b46c6a4bbc067645a4f67",
+          "tier": "REJECTED_OR_INVALID_RESULTS",
+          "title": "Refuted / Closed A109905 Approaches (Waves 1-8)",
+          "updated_at": "2026-12-21T03:05:11.074476+00:00",
+          "verification_artifact_id": null,
+          "verification_status": "REFUTED",
+          "version": 1
+        }
+      }
+    }
+  }
+]

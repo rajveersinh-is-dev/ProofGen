@@ -531,4 +531,39 @@ theorem even_n_g2_eq {m k : ℕ} (hk : k ≤ m) :
   rw [hmul]
   omega
 
+open Classical in
+/-- For any prime `n ≥ 5`, `k = 2` survives all prime divisors of `n` (Wave 9):
+`P n 2 = 2 * n - 3`, which is not divisible by `n`, so `S(n)` is nonempty. -/
+theorem surv_nonempty_of_prime_ge_five {n : ℕ} (hn : n.Prime) (h5 : 5 ≤ n) :
+    ((Finset.Icc 1 (n / 2)).filter fun k =>
+      ∀ p ∈ Finset.Icc 1 n, p.Prime → p ∣ n → ¬ p ∣ P n k).Nonempty := by
+  refine ⟨2, ?_⟩
+  simp only [Finset.mem_filter, Finset.mem_Icc]
+  refine ⟨⟨by norm_num, by omega⟩, ?_⟩
+  intro p _ hpp hpn
+  have hpe : p = n := (Nat.prime_dvd_prime_iff_eq hpp hn).mp hpn
+  rw [hpe]
+  have hP2 : P n 2 = 2 * n - 3 := by unfold P; omega
+  rw [hP2]
+  intro hd
+  have h1 : n ∣ 2 * n := ⟨2, by ring⟩
+  have h3 : n ∣ 3 := by
+    have hsub := Nat.dvd_sub h1 hd
+    have heq : 2 * n - (2 * n - 3) = 3 := by omega
+    rwa [heq] at hsub
+  have := Nat.le_of_dvd (by decide) h3
+  omega
+
+open Classical in
+/-- For `n ≥ 2` with `¬ 4 ∣ n`, if at least `3` residues in `[0, n - 1]` survive all prime
+divisors of `n`, then `S(n)` is nonempty (Wave 9, immediate from `surv_half_card_eq`). -/
+theorem surv_two_mod_four_nonempty_of_card_ge_three {n : ℕ} (hn : 2 ≤ n) (h4 : ¬ 4 ∣ n)
+    (hcard : 3 ≤ ((Finset.range n).filter fun k =>
+      ∀ p ∈ Finset.Icc 1 n, p.Prime → p ∣ n → ¬ p ∣ P n k).card) :
+    ((Finset.Icc 1 (n / 2)).filter fun k =>
+      ∀ p ∈ Finset.Icc 1 n, p.Prime → p ∣ n → ¬ p ∣ P n k).Nonempty := by
+  have hsym := surv_half_card_eq hn
+  rw [ite_eq_right h4] at hsym
+  exact Finset.card_pos.mp (by omega)
+
 end ProofGen.A109905

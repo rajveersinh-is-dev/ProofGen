@@ -427,7 +427,8 @@ theorem totient_primorial_mul_split (Q m : ℕ) (h : Nat.Coprime Q m) :
   Nat.totient_mul h
 
 /-- Exact survivor-density factorization identity in `ℚ` (Wave 7):
-`1 - 2 / p = (1 - 1 / p)^2 * (1 - 1 / (p - 1)^2)`, linking `S(n)` to the twin-prime constant `C₂`. -/
+`1 - 2 / p = (1 - 1 / p)^2 * (1 - 1 / (p - 1)^2)`,
+linking `S(n)` to the twin-prime constant `C₂`. -/
 theorem one_sub_two_div_eq (p : ℚ) (hp0 : p ≠ 0) (hp1 : p ≠ 1) :
     (1 - 2 / p : ℚ) = (1 - 1 / p) ^ 2 * (1 - 1 / (p - 1) ^ 2) := by
   have h1 : p - 1 ≠ 0 := sub_ne_zero.mpr hp1
@@ -464,5 +465,53 @@ theorem pair_density_E_lt_nat (p z : ℕ) (hp : 3 ≤ p) (hz : z ≤ 2) :
     (1 + 1 / ((p : ℚ) * ((p : ℚ) - 1))) ^ 2 <
       1 + (3 * (p : ℚ) - (z : ℚ) - 2) / ((p : ℚ) * ((p : ℚ) - 1) ^ 2) :=
   pair_density_E_lt (p : ℚ) (z : ℚ) (by exact_mod_cast hp) (by exact_mod_cast hz)
+
+/-- For `m ≥ 2`, if `36 * (m - 1) + 1` is prime, then `0 < a (6 * m)` (Wave 9, at `k = 6`). -/
+theorem a_pos_of_six_mul_prime_sub {m : ℕ} (hm : 2 ≤ m)
+    (hp : (36 * (m - 1) + 1).Prime) : 0 < a (6 * m) := by
+  rw [a_pos_iff]
+  refine ⟨6, Finset.mem_Icc.mpr ⟨by norm_num, by omega⟩, ?_⟩
+  have h : P (6 * m) 6 = 36 * (m - 1) + 1 := by
+    unfold P
+    have : 6 * m - 6 = 6 * (m - 1) := by omega
+    rw [this]; ring
+  rwa [h]
+
+/-- Bernoulli inequality backing Lemma A of Theorem PD-1D-BV (Wave 9):
+`1 + 9 / (p - 1) ≤ (1 + 1 / (p - 1))^9` for all `p ≥ 2` in `ℚ`. -/
+theorem selberg_bernoulli_factor_le (p : ℚ) (hp : 2 ≤ p) :
+    1 + 9 / (p - 1) ≤ (1 + 1 / (p - 1)) ^ 9 := by
+  have hp1 : (0 : ℚ) < p - 1 := by linarith
+  have hx : (0 : ℚ) ≤ 1 / (p - 1) := div_nonneg (by norm_num) (le_of_lt hp1)
+  have hbern : ∀ n : ℕ, 1 + (n : ℚ) * (1 / (p - 1)) ≤ (1 + 1 / (p - 1)) ^ n := by
+    intro n
+    induction n with
+    | zero => simp
+    | succ k ih =>
+      rw [pow_succ, Nat.cast_succ]
+      have hmul : (1 + (k : ℚ) * (1 / (p - 1))) * (1 + 1 / (p - 1)) ≤
+          (1 + 1 / (p - 1)) ^ k * (1 + 1 / (p - 1)) :=
+        mul_le_mul_of_nonneg_right ih (by linarith)
+      have hstep : 1 + ((k : ℚ) + 1) * (1 / (p - 1)) ≤
+          (1 + (k : ℚ) * (1 / (p - 1))) * (1 + 1 / (p - 1)) := by
+        have hnn : (0 : ℚ) ≤ (k : ℚ) * (1 / (p - 1)) ^ 2 := by positivity
+        nlinarith
+      exact hstep.trans hmul
+  simpa [div_eq_mul_inv] using hbern 9
+
+/-- Super-multiplicativity of Euler's totient backing Lemma A of Theorem PD-1D-BV (Wave 9):
+`φ(a) * φ(b) ≤ φ(a * b)` for all `a, b : ℕ`. -/
+theorem phi_mul_ge_mul_phi (a b : ℕ) : a.totient * b.totient ≤ (a * b).totient := by
+  rcases Nat.eq_zero_or_pos a with rfl | ha
+  · simp
+  rcases Nat.eq_zero_or_pos b with rfl | hb
+  · simp
+  set g := Nat.gcd a b
+  have hg : 0 < g := Nat.gcd_pos_of_pos_left b ha
+  have htot_pos : 0 < g.totient := Nat.totient_pos.mpr hg
+  have htot_le : g.totient ≤ g := Nat.totient_le g
+  have hmul : g.totient * (a * b).totient = a.totient * b.totient * g := by
+    simpa [g, mul_comm, mul_left_comm, mul_assoc] using Nat.totient_gcd_mul_totient_mul a b
+  nlinarith
 
 end ProofGen.A109905
