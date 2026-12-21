@@ -5091,4 +5091,31 @@ theorem card_ram_hit_le_interval_bound {N q : ℕ} [Fact q.Prime] (hodd : q ≠ 
   rw [Nat.div_div_eq_div_mul] at hbound
   exact (Finset.card_le_card hsub).trans hbound
 
+/-- Exact degree-3 polynomial adjoint `q₂(s) = s³ - 6s² + 9s - 8/3` for the
+Diamond–Halberstam–Richert `κ = 2` sieve (Wave 34p). -/
+noncomputable def dhrQ2 (s : ℝ) : ℝ := s ^ 3 - 6 * s ^ 2 + 9 * s - 8 / 3
+
+/-- Exact differential-difference identity for the DHR `κ = 2` polynomial adjoint
+`q₂(s)`: `s · q₂'(s) - q₂(s) - 2 · q₂(s + 1) = 0` for all `s ∈ ℝ` (Wave 34p). -/
+theorem dhr_k2_q2_adjoint_identity (s : ℝ) :
+    s * (3 * s ^ 2 - 12 * s + 9) - dhrQ2 s - 2 * dhrQ2 (s + 1) = 0 := by
+  unfold dhrQ2
+  ring
+
+/-- `q₂(s)` is strictly positive for all `s ≥ 4` (in particular on `[β₂, ∞)` since
+`β₂ ≈ 4.266450`) (Wave 34p). -/
+theorem dhr_k2_q2_pos_of_ge_four {s : ℝ} (hs : 4 ≤ s) : 0 < dhrQ2 s := by
+  unfold dhrQ2
+  have ht : 0 ≤ s - 4 := by linarith
+  have heq : s ^ 3 - 6 * s ^ 2 + 9 * s - 8 / 3 =
+      (s - 4) ^ 3 + 6 * (s - 4) ^ 2 + 9 * (s - 4) + 4 / 3 := by ring
+  rw [heq]
+  nlinarith [sq_nonneg (s - 4)]
+
+/-- Exact conservation-law weight positivity: for `4 ≤ α` and `α - 1 ≤ s`,
+both `q₂(α) > 0` and `q₂(s + 1) > 0` (Wave 34p). -/
+theorem dhr_k2_q2_conservation_weights_pos {α s : ℝ} (hα : 4 ≤ α) (hs : α - 1 ≤ s) :
+    0 < dhrQ2 α ∧ 0 < dhrQ2 (s + 1) :=
+  ⟨dhr_k2_q2_pos_of_ge_four hα, dhr_k2_q2_pos_of_ge_four (by linarith)⟩
+
 end ProofGen.A109905

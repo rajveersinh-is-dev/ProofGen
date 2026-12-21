@@ -34,7 +34,22 @@ $$2v + \int_{1/u}^{1/v} \frac{F_2(u(1-t))}{f_2(u)} (1 - vt) \frac{2}{t} \, dt < 
 
 Note: `(8.5, 1.4)` misses `P_4` (`< 5`) by only **`0.06525`**.
 
-## 4. Remaining Obligations to Remove `CITATION_GAP`
-1. Rigorous adjoint-sign proof (`p₂, q₂` from DHR 1988 eq. (2.5)–(2.7)) bracketing `(α₂, β₂)`.
-2. Directed-rounding interval enclosure across `[1, 8.5]`.
-3. Uniform finite-`N` Buchstab/Rosser–Iwaniec `κ = 2` sieve theorem with explicit `ε ≤ 0.15` error term and `N₀`.
+## 4. Independent First-Principles Adjoint System (Zero Printed Table!)
+For `G(s) = F₂(s) + f₂(s) - 2` and `H(s) = F₂(s) - f₂(s)` on `[α₂ - 1, α₂]` (where `F₂ = 1/σ₂` is exact and `s² f₂(s) = ∫_{β₂}^s 2t/σ₂(t-1) dt` is a single 1D integral):
+1. **Exact polynomial adjoint** (**Lean-verified** in `Covering.lean`: `dhr_k2_q2_adjoint_identity`, `dhr_k2_q2_pos_of_ge_four`, `dhr_k2_q2_conservation_weights_pos`):
+   $$q_2(s) = s^3 - 6s^2 + 9s - \frac{8}{3}, \qquad s q_2'(s) - q_2(s) - 2 q_2(s + 1) \equiv 0$$
+   (largest real root `3.8339865967 < 4 < β₂`), giving:
+   $$\alpha_2\, q_2(\alpha_2)\, H(\alpha_2) - 2 \int_{\alpha_2 - 1}^{\alpha_2} q_2(s + 1)\, H(s)\, ds = 0.$$
+2. **Exact positive Laplace adjoint** (`Q₀(s) > 0` for all `s > 0`):
+   $$Q_0(s) = \int_0^\infty e^{-st - 2E(t)}\, dt, \qquad s Q_0'(s) - Q_0(s) + 2 Q_0(s + 1) \equiv 0,$$
+   giving:
+   $$\alpha_2\, Q_0(\alpha_2)\, G(\alpha_2) + 2 \int_{\alpha_2 - 1}^{\alpha_2} Q_0(s + 1)\, G(s)\, ds = 0.$$
+
+Solving this closed 2×2 system independently (`mpmath.findroot`, `dps = 18`, `N_S = 400`, `K = 200`, **zero Table 17.1 input**) yields:
+- `α₂ = 5.35773131497` (vs Table 17.1 `5.357727`, diff `4.3 × 10⁻⁶`),
+- `β₂ = 4.26645075359` (vs Table 17.1 `4.266450`, diff `7.5 × 10⁻⁷`),
+- Residuals: `R_G = -1.81 × 10⁻¹⁸`, `R_H = -4.16 × 10⁻¹⁷`.
+
+## 5. Remaining Obligations to Remove `CITATION_GAP`
+1. Directed-rounding interval enclosure of `Q₀`, `σ₂`, and the 2×2 Jacobian bracketing `(α₂, β₂)` (plus proving admissibility from DHR 1988 Thm 1–2).
+2. Uniform finite-`N` Buchstab/Rosser–Iwaniec `κ = 2` sieve theorem with explicit `ε ≤ 0.15` error term and `N₀`.

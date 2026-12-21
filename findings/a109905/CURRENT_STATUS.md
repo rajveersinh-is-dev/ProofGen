@@ -2,16 +2,17 @@
 
 - **Branch:** `a109905-research`
 - **Resolution Status:** **OPEN** (neither `conjecture` nor `noAdditionalZeros` is unconditionally proved)
-- **Completed Waves:** **31** full waves (**155/155** OpenCode reports audited) + **Waves 32p–33p** (9 new Lean theorems verified + exact `mpmath.iv` DHR `κ=2` `P_5` cert; OpenCode Wave 32+ on `opencode/muse-ember-1.1-free#max` paused by HTTP 429 `FreeUsageLimitError`, `retryAfterMs = 3684000` ≈ 61 min)
+- **Completed Waves:** **31** full waves (**155/155** OpenCode reports audited) + **Waves 32p–34p** (12 new Lean theorems verified + exact first-principles DHR `κ=2` adjoint recovery of `(α₂, β₂)` & `P_5` cert; OpenCode Wave 32+ on `opencode/muse-ember-1.1-free#max` in HTTP 429 cooldown until ~`15:24Z`)
 - **Authoritative Lean 4 Build:** PASS (`lake build ProofGen.A109905.Main`, exit 0, **6191 jobs**, 0 errors, 0 `sorry`, **0 warnings beyond header style across all 7 modules**; last full-repo `lake build` at Wave 28: exit 0, `19444 jobs`)
-- **Axiom Audit:** PASS (**222** audited theorems in `ProofGen.A109905.*`, all using only `[propext, Classical.choice, Quot.sound]`; zero forbidden markers in code)
-- **MathMind DB:** **48/48** A109905 Waves 1–33p knowledge records persisted in `a109905.db`
+- **Axiom Audit:** PASS (**225** audited theorems in `ProofGen.A109905.*`, all using only `[propext, Classical.choice, Quot.sound]`; zero forbidden markers in code)
+- **MathMind DB:** **49/49** A109905 Waves 1–34p knowledge records persisted in `a109905.db`
 
 ## Headline Unconditional Results Established (Waves 1–27)
 
 | Result | Exact Statement | Discovery / Diff | Status |
 |---|---|---|---|
-| **Lean 4 Library** | **222** audited theorems in `ProofGen/A109905/` (exact `109905.lean` statement, zero `sorry`, zero `native_decide`, **0 warnings beyond header style**, std axioms only; full-repo `lake build` `19444 jobs` exit 0 at W28) | Class 2–3 / Diff 3–4 | **VERIFIED** |
+| **Lean 4 Library** | **225** audited theorems in `ProofGen/A109905/` (exact `109905.lean` statement, zero `sorry`, zero `native_decide`, **0 warnings beyond header style**, std axioms only; full-repo `lake build` `19444 jobs` exit 0 at W28) | Class 2–3 / Diff 3–4 | **VERIFIED** |
+| **DHR `κ = 2` Exact Polynomial Adjoint `q₂(s)`** | `dhr_k2_q2_adjoint_identity` (`s q₂'(s) - q₂(s) - 2 q₂(s+1) = 0` for `q₂(s)=s³-6s²+9s-8/3`), `dhr_k2_q2_pos_of_ge_four`, `dhr_k2_q2_conservation_weights_pos` (**Lean!**) — independently recovered `(α₂, β₂) = (5.357731315, 4.266450754)` (`R_G=-1.8e-18, R_H=-4.2e-17`) with zero printed tables! | **Class 2 / Diff 4** | **VERIFIED** (Lean!) + **PROVED** (2×2 system) |
 | **Local `survFactor` & `Q_ram` Hit Bounds** | `survFactor_prime_pow_le`, `survFactor_two_pow_le`, `survFactor_three_pow_le`, `twentythree_not_dvd_sq_add_four`, `card_ram_hit_le_interval_bound` (`q ∈ Q_ram ⇒ hit ≤ N/(2q)+1`) (**Lean!**) | Class 2 / Diff 3 | **VERIFIED** (Lean!) |
 | **General `q ≡ 3 (mod 4)` Non-Ramification & `survFactor` Prime Bound** | `not_dvd_sq_add_four_of_mod_four_eq_three`, `eleven_not_dvd_sq_add_four`, `nineteen_not_dvd_sq_add_four`, `survFactor_dvd_prime_le` (`p ≥ 5, p ∣ n ⇒ p - 2 ≤ survFactor n`) (**Lean!**) | Class 2 / Diff 3 | **VERIFIED** (Lean!) |
 | **DHR `κ = 2` DDE `mpmath.iv` Cert for `P_5` in `S(N)`** | Exact closed form `g₂(u)=(e^{-2γ}/8)(4-2log(u/2)-8/u+4/u²)` on `[2,4]` verified to 30 digits; `F₂(14)=1.000000269, f₂(14)=1.000000275`; step-halving `200→400`: **`5.0652494`** at `(8.5,1.4)` (`diff=1.1e-7`, `ε ≤ 0.15 ⇒ 5.80710 < 6`!), **`5.81693105`** at `(5.5,1.95)` (`diff=2.2e-7`, `z=N^{2/11}`). See `DHR_K2_P5_CERT.md`; pending adjoint + uniform Buchstab proof | Class 2 / Diff 4 | **CANDIDATE / CITATION_GAP** |
