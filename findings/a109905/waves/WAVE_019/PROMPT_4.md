@@ -1,0 +1,11 @@
+Do NOT call any tools. Strictly OEIS A109905 ONLY (do not mention any other problem). Be concise (500-650 words).
+Write a sharp, proof-driven Programme B report for Project A109905 Wave 19 Agent 4:
+**Exact Cunningham/Period Structure of the `N = 2 * 3^{2t+1}` Family (Generalizing `N = 6` and `N = 54`!).**
+Notice BOTH `6 = 2 * 3^1` (`t = 0`) and `54 = 2 * 3^3` (`t = 1`) lie in the exact family `N_t = 2 * 3^{2t+1}`!
+Here `Q_in = {2, 3}`, `S(N_t) = {6j : 1 <= j <= (3^{2t} - 1)/2}`, `|S(N_t)| = (3^{2t} - 1)/2`, and:
+  `P_{N_t}(6j) = 36 j (3^{2t} - j) + 1`,   `N_t^2 + 4 = 4 (3^{4t+2} + 1)`.
+1. **Universal `5 in Q_ram` theorem (`PROVED`):** Prove `5 | 3^{4t+2} + 1` for ALL `t >= 0` (since `3^2 = 9 == -1 (mod 5)`, so `3^{4t+2} = 9^{2t+1} == (-1)^{2t+1} = -1 (mod 5)`!). Hence `5 | N_t^2 + 4` for ALL `t >= 0`, so `5 in Q_ram` ALWAYS (killing `j == ? (mod 5)`: compute the exact residue class of `j` mod `5` killed by `5`!).
+2. **Exact algebraic factorization of `3^{4t+2} + 1` (Aurifeuillean? Check!):**
+   `3^{4t+2} + 1 = (3^{2t+1})^2 + 1` is of the form `27^k`? No, **`3^{2(2t+1)} + 1`**: check `t = 0`: `10 = 2*5`; `t = 1`: `730 = 2*5*73`; `t = 2`: `59050 = 2*5^2*1181`! Does `3^{4t+2} + 1` admit an Aurifeuillean factorization? (No — Aurifeuillean for `b^n + 1` requires `b = 2, n == 2 (4)`, or `b = 3, n == 3 (6)`, i.e. `3^{6k+3} + 1` has `x^3 + 1` — WAIT: **`3^{4t+2} + 1 = 9^{2t+1} + 1` IS divisible by `9 + 1 = 10` for ALL `t >= 0`!!** Check `4t+2 = 2(2t+1)`: when `3 | (2t+1)`, i.e. `t == 1 (mod 3)`, `9^{2t+1} + 1` is divisible by `9^3 + 1 = 730 = 2*5*73` — **SO `73 in Q_ram` FOR ALL `t == 1 (mod 3)`!!** Check `t = 1`: `N = 54`, `73 | 2920`!).
+3. **Exact `Q_ram` & `Q_out` splitting behavior mod `q in {7, 11, 13, 17, 19}`:** Using `ord_q(81)` (since `3^{4t+2} = 9 * 81^t`), determine cleanly for each `q in {7, 11, 13, 17, 19}` the exact periodic table of `((3^{4t+2} + 1)/q)` as a function of `t (mod ord_q(81))` — and prove whether `N_t = 2 * 3^{2t+1}` is blocked or remains an open infinite candidate family!
+End with a 3-line summary.

@@ -2707,4 +2707,285 @@ theorem primorial_horn_one_bis {N : ℕ} (hN : 0 < N) {Q_in Q_ram : Finset ℕ}
       (Nat.prod_primeFactors_dvd (N ^ 2 + 4)))
   exact Nat.mul_le_mul h1 h2
 
+private lemma card_filter_mod_mul_coprime {a b : ℕ} (ha : 0 < a) (hb : 0 < b)
+    (hcop : Nat.Coprime a b) (P Q : ℕ → Prop) [DecidablePred P] [DecidablePred Q]
+    (hP : ∀ x y, x % a = y % a → (P x ↔ P y))
+    (hQ : ∀ x y, x % b = y % b → (Q x ↔ Q y)) :
+    ((Finset.range (a * b)).filter (fun k => P k ∧ Q k)).card =
+      ((Finset.range a).filter P).card * ((Finset.range b).filter Q).card := by
+  rw [← Finset.card_product]
+  refine Finset.card_bij (fun k _ => (k % a, k % b)) ?_ ?_ ?_
+  · intro k hk
+    simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_product] at hk ⊢
+    exact ⟨⟨Nat.mod_lt _ ha, (hP k (k % a) (Nat.mod_mod k a).symm).mp hk.2.1⟩,
+           ⟨Nat.mod_lt _ hb, (hQ k (k % b) (Nat.mod_mod k b).symm).mp hk.2.2⟩⟩
+  · intro k₁ hk₁ k₂ hk₂ heq
+    simp only [Finset.mem_filter, Finset.mem_range] at hk₁ hk₂
+    simp only [Prod.mk.injEq] at heq
+    have hmod_a : k₁ ≡ k₂ [MOD a] := heq.1
+    have hmod_b : k₁ ≡ k₂ [MOD b] := heq.2
+    have hmod_ab : k₁ ≡ k₂ [MOD a * b] :=
+      (Nat.modEq_and_modEq_iff_modEq_mul hcop).mp ⟨hmod_a, hmod_b⟩
+    exact hmod_ab.eq_of_lt_of_lt hk₁.1 hk₂.1
+  · intro ⟨u, v⟩ huv
+    simp only [Finset.mem_product, Finset.mem_filter, Finset.mem_range] at huv
+    obtain ⟨⟨hu, hPu⟩, ⟨hv, hQv⟩⟩ := huv
+    let x := Nat.chineseRemainder hcop u v
+    have hlt : x.val < a * b := Nat.chineseRemainder_lt_mul hcop u v ha.ne' hb.ne'
+    have hxa : x.val % a = u := by
+      calc x.val % a = u % a := x.property.1
+        _ = u := Nat.mod_eq_of_lt hu
+    have hxb : x.val % b = v := by
+      calc x.val % b = v % b := x.property.2
+        _ = v := Nat.mod_eq_of_lt hv
+    refine ⟨x.val, ?_, Prod.ext hxa hxb⟩
+    simp only [Finset.mem_filter, Finset.mem_range]
+    exact ⟨hlt, (hP u x.val (by rw [Nat.mod_eq_of_lt hu, hxa])).mp hPu,
+                (hQ v x.val (by rw [Nat.mod_eq_of_lt hv, hxb])).mp hQv⟩
+
+private lemma card_filter_prime_pow {p e : ℕ} (hp : p.Prime) (he : 1 ≤ e)
+    (P : ℕ → Prop) [DecidablePred P] (hP : ∀ x y, x % p = y % p → (P x ↔ P y)) :
+    ((Finset.range (p ^ e)).filter P).card = p ^ (e - 1) * ((Finset.range p).filter P).card := by
+  have hpe : p ^ e = p ^ (e - 1) * p := by
+    conv_lhs => rw [show e = (e - 1) + 1 by omega, pow_succ]
+  rw [← Finset.card_range (p ^ (e - 1)), ← Finset.card_product]
+  refine Finset.card_bij (fun k _ => (k / p, k % p)) ?_ ?_ ?_
+  · intro k hk
+    simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_product] at hk ⊢
+    refine ⟨?_, Nat.mod_lt _ hp.pos, (hP k (k % p) (Nat.mod_mod k p).symm).mp hk.2⟩
+    exact Nat.div_lt_of_lt_mul (by rw [mul_comm, ← hpe]; exact hk.1)
+  · intro k₁ _ k₂ _ heq
+    simp only [Prod.mk.injEq] at heq
+    have e1 := Nat.div_add_mod k₁ p
+    have e2 := Nat.div_add_mod k₂ p
+    rw [heq.1, heq.2] at e1
+    omega
+  · intro ⟨q, r⟩ hqr
+    simp only [Finset.mem_product, Finset.mem_range, Finset.mem_filter] at hqr
+    obtain ⟨hq, hr, hPr⟩ := hqr
+    refine ⟨p * q + r, ?_, ?_⟩
+    · simp only [Finset.mem_filter, Finset.mem_range]
+      refine ⟨?_, (hP r (p * q + r) (by
+        rw [Nat.add_comm, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hr])).mp hPr⟩
+      have h1 : p * q + r < p * (q + 1) := by rw [mul_add, mul_one]; omega
+      have h2 : p * (q + 1) ≤ p * p ^ (e - 1) := Nat.mul_le_mul_left p (by omega)
+      rw [mul_comm p (p ^ (e - 1)), ← hpe] at h2
+      omega
+    · refine Prod.ext ?_ ?_
+      · rw [Nat.mul_add_div hp.pos, Nat.div_eq_of_lt hr, add_zero]
+      · rw [Nat.add_comm, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hr]
+
+private lemma card_filter_mod_prime_ne {p : ℕ} (hp : p.Prime) :
+    ((Finset.range p).filter (fun k => if p = 2 then Even k else k % p ≠ 1 ∧ k % p ≠ p - 1)).card =
+      if p = 2 then 1 else p - 2 := by
+  split_ifs with hp2
+  · subst hp2
+    decide
+  · have hp3 : 3 ≤ p := by have := hp.two_le; omega
+    have hset : ((Finset.range p).filter (fun k => k % p ≠ 1 ∧ k % p ≠ p - 1)) =
+        ((Finset.range p).erase 1).erase (p - 1) := by
+      ext k
+      simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_erase]
+      constructor
+      · rintro ⟨hk, h1, h2⟩
+        rw [Nat.mod_eq_of_lt hk] at h1 h2
+        exact ⟨h2, h1, hk⟩
+      · rintro ⟨h2, h1, hk⟩
+        rw [Nat.mod_eq_of_lt hk]
+        exact ⟨hk, h1, h2⟩
+    rw [hset, Finset.card_erase_of_mem, Finset.card_erase_of_mem, Finset.card_range]
+    · omega
+    · simp only [Finset.mem_range]; omega
+    · simp only [Finset.mem_erase, Finset.mem_range]; omega
+
+open Classical in
+/-- Exact CRT equality `survFactor n = N_n` (Wave 19):
+for every `n ≥ 1`, the multiplicative product `survFactor n` equals the exact count
+of residues `k ∈ [0, n)` avoiding divisibility of `P n k` by every prime `p ∣ n`. -/
+theorem survFactor_eq_card_survivors {n : ℕ} (hn : 1 ≤ n) :
+    survFactor n =
+      ((Finset.range n).filter fun k =>
+        ∀ p ∈ Finset.Icc 1 n, p.Prime → p ∣ n → ¬ p ∣ P n k).card := by
+  let loc : ℕ → ℕ → Prop := fun p k =>
+    if p = 2 then Even k else k % p ≠ 1 ∧ k % p ≠ p - 1
+  have hloc_mod : ∀ p x y, p.Prime → x % p = y % p → (loc p x ↔ loc p y) := by
+    intro p x y hp hxy
+    simp only [loc]
+    split_ifs with hp2
+    · subst hp2; simp [even_iff_two_dvd, Nat.dvd_iff_mod_eq_zero, hxy]
+    · rw [hxy]
+  have hpred_iff : ∀ k ∈ Finset.range n,
+      (∀ p ∈ Finset.Icc 1 n, p.Prime → p ∣ n → ¬ p ∣ P n k) ↔
+      (∀ p ∈ n.primeFactors, loc p k) := by
+    intro k hk
+    have hkn : k ≤ n := le_of_lt (Finset.mem_range.mp hk)
+    constructor
+    · intro h p hp
+      have hpr := Nat.prime_of_mem_primeFactors hp
+      have hpd := Nat.dvd_of_mem_primeFactors hp
+      have hpl := Nat.le_of_dvd (by omega) hpd
+      exact (not_dvd_P_iff_survivor_of_prime_dvd hpr hpd hkn).mp
+        (h p (Finset.mem_Icc.mpr ⟨hpr.pos, hpl⟩) hpr hpd)
+    · intro h p _ hpr hpd
+      exact (not_dvd_P_iff_survivor_of_prime_dvd hpr hpd hkn).mpr
+        (h p (Nat.mem_primeFactors.mpr ⟨hpr, hpd, by omega⟩))
+  have hcard_eq :
+      ((Finset.range n).filter fun k =>
+        ∀ p ∈ Finset.Icc 1 n, p.Prime → p ∣ n → ¬ p ∣ P n k).card =
+      ((Finset.range n).filter fun k => ∀ p ∈ n.primeFactors, loc p k).card := by
+    congr 1; ext k
+    simp only [Finset.mem_filter]
+    exact and_congr_right fun hk => hpred_iff k hk
+  rw [hcard_eq]
+  have hcrt : ∀ (S : Finset ℕ), (∀ p ∈ S, p.Prime ∧ p ∣ n) →
+      ((Finset.range (∏ p ∈ S, p ^ n.factorization p)).filter
+        (fun k => ∀ p ∈ S, loc p k)).card =
+      ∏ p ∈ S, (if p = 2 then 2 ^ (n.factorization 2 - 1)
+                else p ^ (n.factorization p - 1) * (p - 2)) := by
+    intro S
+    induction S using Finset.induction_on with
+    | empty => intro _; simp
+    | @insert q T hqT ih =>
+      intro hS
+      have ⟨hqpr, hqdvd⟩ := hS q (Finset.mem_insert_self q T)
+      have hT : ∀ p ∈ T, p.Prime ∧ p ∣ n := fun p hp => hS p (Finset.mem_insert_of_mem hp)
+      have hqe : 1 ≤ n.factorization q :=
+        (Nat.Prime.dvd_iff_one_le_factorization hqpr (by omega)).mp hqdvd
+      have hcop : Nat.Coprime (q ^ n.factorization q) (∏ p ∈ T, p ^ n.factorization p) := by
+        refine Nat.Coprime.prod_right fun p hp => ?_
+        have hne : q ≠ p := fun heq => hqT (heq ▸ hp)
+        exact ((Nat.coprime_primes hqpr (hT p hp).1).mpr hne).pow _ _
+      have ha_pos : 0 < q ^ n.factorization q := pow_pos hqpr.pos _
+      have hb_pos : 0 < ∏ p ∈ T, p ^ n.factorization p :=
+        Finset.prod_pos fun p hp => pow_pos (hT p hp).1.pos _
+      rw [Finset.prod_insert hqT, Finset.prod_insert hqT]
+      have hceq : ((Finset.range (q ^ n.factorization q * ∏ p ∈ T, p ^ n.factorization p)).filter
+            (fun k => ∀ p ∈ insert q T, loc p k)) =
+          ((Finset.range (q ^ n.factorization q * ∏ p ∈ T, p ^ n.factorization p)).filter
+            (fun k => loc q k ∧ ∀ p ∈ T, loc p k)) := by
+        ext k; simp only [Finset.mem_filter, Finset.mem_insert, forall_eq_or_imp]
+      rw [hceq]
+      have hmodT : ∀ x y, x % (∏ p ∈ T, p ^ n.factorization p) =
+          y % (∏ p ∈ T, p ^ n.factorization p) →
+          ((∀ p ∈ T, loc p x) ↔ (∀ p ∈ T, loc p y)) := by
+        intro x y hxy
+        refine forall₂_congr fun p hp => ?_
+        have ⟨hpr, hpd⟩ := hT p hp
+        have hpe : 1 ≤ n.factorization p :=
+          (Nat.Prime.dvd_iff_one_le_factorization hpr (by omega)).mp hpd
+        have hpdvd : p ∣ ∏ r ∈ T, r ^ n.factorization r :=
+          (dvd_pow_self p (by omega)).trans (Finset.dvd_prod_of_mem _ hp)
+        refine hloc_mod p x y hpr ?_
+        have h1 : x % p = (x % ∏ r ∈ T, r ^ n.factorization r) % p :=
+          (Nat.mod_mod_of_dvd x hpdvd).symm
+        have h2 : y % p = (y % ∏ r ∈ T, r ^ n.factorization r) % p :=
+          (Nat.mod_mod_of_dvd y hpdvd).symm
+        rw [h1, h2, hxy]
+      have hmodq : ∀ x y, x % q ^ n.factorization q = y % q ^ n.factorization q →
+          (loc q x ↔ loc q y) := by
+        intro x y hxy
+        refine hloc_mod q x y hqpr ?_
+        have hqd : q ∣ q ^ n.factorization q := dvd_pow_self q (by omega)
+        rw [← Nat.mod_mod_of_dvd x hqd, ← Nat.mod_mod_of_dvd y hqd, hxy]
+      rw [card_filter_mod_mul_coprime ha_pos hb_pos hcop _ _ hmodq hmodT, ih hT,
+          card_filter_prime_pow hqpr hqe (loc q) (fun x y => hloc_mod q x y hqpr),
+          card_filter_mod_prime_ne hqpr]
+      split_ifs with hq2
+      · subst hq2; ring
+      · rfl
+  have hprod_eq : ∏ p ∈ n.primeFactors, p ^ n.factorization p = n := by
+    have := Nat.prod_factorization_pow_eq_self (n := n) (by omega)
+    rwa [Finsupp.prod, Nat.support_factorization] at this
+  have hcrt_n := hcrt n.primeFactors fun p hp =>
+    ⟨Nat.prime_of_mem_primeFactors hp, Nat.dvd_of_mem_primeFactors hp⟩
+  rw [hprod_eq] at hcrt_n
+  rw [hcrt_n]
+  unfold survFactor
+  by_cases h2 : 2 ∈ n.primeFactors
+  · have hd2 : 2 ∣ n := Nat.dvd_of_mem_primeFactors h2
+    rw [ite_eq_left hd2]
+    have hsplit := (Finset.mul_prod_erase n.primeFactors
+      (fun p => if p = 2 then 2 ^ (n.factorization 2 - 1)
+                else p ^ (n.factorization p - 1) * (p - 2)) h2).symm
+    rw [hsplit, ite_eq_left rfl]
+    congr 1
+    refine Finset.prod_congr rfl fun p hp => ?_
+    rw [ite_eq_right (Finset.ne_of_mem_erase hp)]
+  · have hnd2 : ¬ 2 ∣ n := fun hd => h2 (Nat.mem_primeFactors.mpr ⟨Nat.prime_two, hd, by omega⟩)
+    rw [ite_eq_right hnd2, one_mul, Finset.erase_eq_of_notMem h2]
+    refine Finset.prod_congr rfl fun p hp => ?_
+    have hp2 : p ≠ 2 := fun heq => h2 (heq ▸ hp)
+    rw [ite_eq_right hp2]
+
+open Classical in
+/-- Complete end-to-end unconditional lower bound on the actual survivor set `S(n)` (Wave 19):
+for every positive zero `n` of A109905 outside `{1, 6, 30, 54}`, `5 ≤ |S(n)|`. -/
+theorem no_zero_with_card_S_lt_five {n : ℕ} (hn0 : 0 < n) (hz : a n = 0)
+    (hnot : n ∉ ({1, 6, 30, 54} : Finset ℕ)) :
+    5 ≤ ((Finset.Icc 1 (n / 2)).filter fun k =>
+      ∀ p ∈ Finset.Icc 1 n, p.Prime → p ∣ n → ¬ p ∣ P n k).card := by
+  have hn2 : 2 ≤ n := by
+    by_contra hlt
+    have : n = 1 := by omega
+    subst this; exact hnot (by decide)
+  have hsym := surv_half_card_eq hn2
+  rw [← survFactor_eq_card_survivors hn0] at hsym
+  have hge := no_zero_with_surv_half_lt_five hn0 hz hnot
+  omega
+
+/-- Universal ramification at `q = 5` for the `N = 2 * 3^(2t+1)` family (Wave 19):
+generalizes `N = 6` (`t = 0`) and `N = 54` (`t = 1`). -/
+theorem two_mul_three_pow_odd_ram_five (t : ℕ) :
+    5 ∣ (2 * 3 ^ (2 * t + 1)) ^ 2 + 4 := by
+  rw [← ZMod.natCast_eq_zero_iff]
+  push_cast
+  have h9 : ((9 : ZMod 5)) = -1 := by decide
+  have h1 : (3 : ZMod 5) ^ (2 * t + 1) = (3 : ZMod 5) * (-1 : ZMod 5) ^ t := by
+    rw [pow_succ, pow_mul, show (3 : ZMod 5) ^ 2 = (9 : ZMod 5) by norm_num, h9]; ring
+  rw [mul_pow, h1]
+  have h2 : ((3 : ZMod 5) * (-1 : ZMod 5) ^ t) ^ 2 = (9 : ZMod 5) * ((-1 : ZMod 5) ^ 2) ^ t := by
+    rw [mul_pow, ← pow_mul, mul_comm t 2, pow_mul]; ring
+  rw [h2, h9]; norm_num
+
+/-- Universal ramification at `q = 73` for `N = 2 * 3^(6t+3)` (`t ≡ 1 mod 3`, incl. `N = 54`,
+Wave 19). -/
+theorem two_mul_three_pow_six_add_three_ram_seventy_three (t : ℕ) :
+    73 ∣ (2 * 3 ^ (6 * t + 3)) ^ 2 + 4 := by
+  rw [← ZMod.natCast_eq_zero_iff]
+  push_cast
+  have h729 : ((3 : ZMod 73)) ^ 6 = -1 := by decide
+  have h1 : (3 : ZMod 73) ^ (6 * t + 3) = (-1 : ZMod 73) ^ t * (3 : ZMod 73) ^ 3 := by
+    rw [pow_add, pow_mul, h729]
+  rw [mul_pow, h1, mul_pow, ← pow_mul, mul_comm t 2, pow_mul]
+  have hm1 : (-1 : ZMod 73) ^ 2 = 1 := by norm_num
+  rw [hm1, one_pow, one_mul]
+  decide
+
+/-- Exact residue class mod `5` killed by `5 ∈ Q_ram` on `S(2 * 3^(2t+1))` (Wave 19). -/
+theorem two_mul_three_pow_odd_ram_five_j (t j : ℕ) (hj : j ≤ 3 ^ (2 * t)) :
+    5 ∣ P (2 * 3 ^ (2 * t + 1)) (6 * j) ↔ j % 5 = (3 * 3 ^ (2 * t)) % 5 := by
+  have hmod : (j % 5 = (3 * 3 ^ (2 * t)) % 5) ↔ (j : ZMod 5) = ((3 * 3 ^ (2 * t) : ℕ) : ZMod 5) :=
+    (ZMod.natCast_eq_natCast_iff j (3 * 3 ^ (2 * t)) 5).symm
+  rw [← ZMod.natCast_eq_zero_iff, hmod]
+  unfold P
+  have h6j : 6 * j ≤ 2 * 3 ^ (2 * t + 1) := by
+    rw [pow_succ]; linarith
+  push_cast [Nat.cast_sub h6j]
+  have hcast : (2 * (3 : ZMod 5) ^ (2 * t + 1) - 6 * (j : ZMod 5)) =
+      6 * ((3 : ZMod 5) ^ (2 * t) - (j : ZMod 5)) := by
+    rw [pow_succ]; ring
+  rw [hcast]
+  have h36 : (6 : ZMod 5) * (6 : ZMod 5) = 1 := by decide
+  have hsq : (6 : ZMod 5) * (j : ZMod 5) * (6 * ((3 : ZMod 5) ^ (2 * t) - (j : ZMod 5))) + 1 =
+      (j : ZMod 5) * ((3 : ZMod 5) ^ (2 * t) - (j : ZMod 5)) + 1 := by
+    calc _ = (6 * 6 : ZMod 5) * ((j : ZMod 5) * ((3 : ZMod 5) ^ (2 * t) - (j : ZMod 5))) + 1 := by
+          ring
+      _ = _ := by rw [h36, one_mul]
+  rw [hsq]
+  have hpow : ((3 : ZMod 5) ^ (2 * t)) = 1 ∨ ((3 : ZMod 5) ^ (2 * t)) = -1 := by
+    rw [pow_mul, show (3 : ZMod 5) ^ 2 = -1 by decide]
+    exact neg_one_pow_eq_or (ZMod 5) t
+  have hdec : ∀ x a : ZMod 5, (a = 1 ∨ a = -1) → (x * (a - x) + 1 = 0 ↔ x = 3 * a) := by decide
+  rw [hdec (j : ZMod 5) ((3 : ZMod 5) ^ (2 * t)) hpow]
+
 end ProofGen.A109905

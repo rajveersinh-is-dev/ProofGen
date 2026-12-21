@@ -348,7 +348,7 @@ theorem surv_half_card_eq {n : ℕ} (hn : 2 ≤ n) :
   have h0 : pred 0 := by
     intro p _ hp _ hd
     unfold P at hd
-    simp at hd
+    simp only [zero_mul, zero_add, Nat.dvd_one] at hd
     exact hp.ne_one hd
   have hpart : S_all = insert 0 (S_half ∪ S_hi) := by
     ext k
