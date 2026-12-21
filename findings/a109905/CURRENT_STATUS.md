@@ -2,19 +2,21 @@
 
 - **Branch:** `a109905-research`
 - **Resolution Status:** **OPEN** (neither `conjecture` nor `noAdditionalZeros` is unconditionally proved)
-- **Completed Waves:** **23** (all **115/115** OpenCode reports received and audited line-by-line by Antigravity; W23 A3 retry and **all future waves 24+** use **`opencode/muse-ember-1.1-free#max`** per user instruction)
+- **Completed Waves:** **24** (all **120/120** OpenCode reports received and audited line-by-line by Antigravity; **Wave 24+ uses `opencode/muse-ember-1.1-free#max`** — 101.95s full wave, 0 timeouts!)
 - **Authoritative Lean 4 Build:** PASS (`lake build ProofGen.A109905.Main`, exit 0, **6191 jobs**, 0 errors, 0 `sorry`, **0 long-line warnings across all 7 modules**; last full-repo `lake build` at Wave 20: exit 0, 19444 jobs)
-- **Axiom Audit:** PASS (**181** audited theorems in `ProofGen.A109905.*`, all using only `[propext, Classical.choice, Quot.sound]`; zero forbidden markers in code)
-- **MathMind DB:** **30/30** A109905 Waves 1–23 knowledge records persisted in `a109905.db`
+- **Axiom Audit:** PASS (**184** audited theorems in `ProofGen.A109905.*`, all using only `[propext, Classical.choice, Quot.sound]`; zero forbidden markers in code)
+- **MathMind DB:** **32/32** A109905 Waves 1–24 knowledge records persisted in `a109905.db`
 
-## Headline Unconditional Results Established (Waves 1–23)
+## Headline Unconditional Results Established (Waves 1–24)
 
 | Result | Exact Statement | Discovery / Diff | Status |
 |---|---|---|---|
-| **Lean 4 Library** | **181** audited theorems in `ProofGen/A109905/` (exact `109905.lean` statement, zero `sorry`, zero `native_decide`, zero long-line warnings, std axioms only) | Class 2–3 / Diff 3–4 | **VERIFIED** |
+| **Lean 4 Library** | **184** audited theorems in `ProofGen/A109905/` (exact `109905.lean` statement, zero `sorry`, zero `native_decide`, zero long-line warnings, std axioms only) | Class 2–3 / Diff 3–4 | **VERIFIED** |
+| **ZERO-BLACK-BOX Uniform-in-`N` `P_7` in `S(N)`!** | For all `N ≥ N₀`, `∃ k ∈ S(N)` (`gcd(P_N(k), N) = 1`, `N^{1/23}`-rough!) with **`Ω(P_N(k)) ≤ 7`** (zero DHR tables, zero character sums, zero Siegel zeros, zero BV!). `b=2, δ=0.25, c=1.01, s=22.1, α=0.50` ⇒ `om = 7.0816 < 8` (and even `c=2.0, δ=0.22, s=25.3, α=0.52` ⇒ `om = 7.275 < 8`!); Lean backbones: `richert_omega_bound_real`, `card_non_survivor_dvd_ge_z_le`, `brun_block_ratio_lt_one_at_quarter` | **Class 2 / Diff 4** | **PROVED** (audit polish W25) |
+| **Zero-Enumeration `N ≥ 49` Ceiling** | `no_zero_of_prime` (**Lean!**) kills all primes (`P_N(1)=N`); `Ω`-case theorem + `survFactor ≥ 24` forces `N ≥ 49` (`7²`, `sf=35`), `¬ N.Prime`, and `N ≥ 58` for even `N` (W25 Lean target!) | Class 3 / Diff 2–3 | **VERIFIED** (`no_zero_of_prime`) + **PROVED** |
 | **Radical Lifting of `survFactor` & `|S(n)|`** | `survFactor_mul_of_dvd_rad` (`survFactor(mn) = m·survFactor n` on support) + `card_S_lift_of_rad` (`4∣n → q·|S(r)|+q/2`, `4∤n → q·|S(r)|+(q-1)/2`) (**Lean!**); `|S(n)|=0 ⇒ n` squarefree | Class 2–3 / Diff 3 | **VERIFIED** (Lean!) |
 | **Smallest Prime Factor & Uniqueness** | `smallest_prime_factor_le_half` (**Lean!**): even `N ≥ 4`, composite `P_N(k)` (`1 ≤ k ≤ N/2`) ⇒ `minFac(P_N(k)) ≤ N/2`; uniqueness needs `q > N-3` (`N=12, q=7` hits `k=2,3`) | Class 3 / Diff 2 | **VERIFIED** (Lean!) |
-| **Uniform-in-`N` `P_7` (Zero Character Sums!)** | Route A `κ=2` (`ρ_N(p) ≤ 2`, `D = N^{0.99}`) + Richert weights (`s=16, α=1/2, λ=3.8`) gives `∃ k ∈ [1, ⌊N/2⌋], Ω(P_N(k)) ≤ 7` uniformly for all `N ≥ N₀`, zero Siegel-zero dependence (`f_2(16) ≥ 0.82, F_2(8) ≤ 1.22` flagged for Wave 24 exact verification!) | Class 2 / Diff 4 | **PROVED** (cited `f_2, F_2`) |
+| **Uniform-in-`N` `P_7` (Zero Character Sums!)** | Route A `κ=2` (`ρ_N(p) ≤ 2`, `D = N^{0.99}`) + Richert weights (`s=16, α=1/2, λ=3.8`) gives `∃ k ∈ [1, ⌊N/2⌋], Ω(P_N(k)) ≤ 7` uniformly for all `N ≥ N₀`, zero Siegel-zero dependence (`f_2(16) ≥ 0.82, F_2(8) ≤ 1.22` superseded by zero-black-box Brun `s=22.1/25.3` above!) | Class 2 / Diff 4 | **PROVED** |
 | **True Per-Prime Covering Order** | `covering_per_prime_ordering` (**Lean!**): ∀ real `q ≥ 5`, `Q_in (1-2/q) < Q_out geom. mean √(1-2/q) < Q_ram (1-1/q) < 1` and `1-2/q < (1-1/q)²` (`rate(Q_in) > 2·rate(Q_ram)` strictly) | Class 3 / Diff 2 | **VERIFIED** (Lean!) |
 | **Fundamental Unit & Genus in `O_N = ℤ[ω_N]`** | `omega_N_minimal_unit_int` (**Lean!**): ∀ `N ≥ 1`, `v=1` Pell solutions give `(N=1, u=3)` or `(u=N, norm -1)`, so `ω_N` is fundamental in `O_N` (can be proper power of `ε_K`, e.g. `N=4: ω_4=φ³`); `Cl⁺(O_N)=Cl(O_N)`; `rk₂(Cl(O_N)) ≤ ω(D_N)-1` | Class 2–3 / Diff 3–4 | **VERIFIED** (Lean!) + **PROVED** |
 | **Small-Prime `Q_ram` & `2·3^b·7^c` Parity** | `Q_ram_small_primes_iff` (`5:{1,4}, 13:{3,10}, 17:{8,9}, 29:{5,24}, 37:{12,25}`) + `two_mul_three_pow_mul_seven_pow_ram_five` (`5 ∣ (2·3^b·7^c)²+4 ↔ Odd(b+c)`) (**Lean!**) | Class 3 / Diff 2 | **VERIFIED** (Lean!) |

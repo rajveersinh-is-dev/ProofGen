@@ -911,4 +911,65 @@ theorem covering_per_prime_ordering {q : ℝ} (hq : 5 ≤ q) :
   · have : 0 < 1 / q := div_pos one_pos hq0
     linarith
 
+/-- No prime `N` is a zero of OEIS A109905 (Wave 24). -/
+theorem no_zero_of_prime {N : ℕ} (hN : N.Prime) : a N ≠ 0 :=
+  (a_pos_of_prime hN).ne'
+
+/-- Pure real-algebra core of Richert's weighted sieve `Ω`-bound (Wave 24):
+if `L : List ℕ` consists of positive integers with `L.prod ≤ M`, `1 < y`, and
+`∑_{p ∈ L, p < y} (1 - log p / log y) < lam`, then `L.length < lam + log M / log y`. -/
+theorem richert_omega_bound_real (L : List ℕ) {y M lam : ℝ}
+    (hpos : ∀ p ∈ L, 0 < p) (hy : 1 < y)
+    (hM : ((L.prod : ℕ) : ℝ) ≤ M)
+    (hsum : ((L.filter fun (p : ℕ) => decide ((p : ℝ) < y)).map
+      fun (p : ℕ) => 1 - Real.log (p : ℝ) / Real.log y).sum < lam) :
+    (L.length : ℝ) < lam + Real.log M / Real.log y := by
+  have hlogy : 0 < Real.log y := Real.log_pos hy
+  have hfull_eq : ∀ (K : List ℕ), (∀ p ∈ K, 0 < p) →
+      (K.map fun (p : ℕ) => 1 - Real.log (p : ℝ) / Real.log y).sum =
+      (K.length : ℝ) - Real.log ((K.prod : ℕ) : ℝ) / Real.log y := by
+    intro K
+    induction K with
+    | nil => intro _; simp
+    | cons a t ih =>
+      intro hK
+      have ha : 0 < a := hK a (List.mem_cons_self ..)
+      have ht : ∀ p ∈ t, 0 < p := fun p hp => hK p (List.mem_cons_of_mem a hp)
+      have ht_prod : 0 < t.prod := List.prod_pos ht
+      have hlog : Real.log ((a * t.prod : ℕ) : ℝ) =
+          Real.log (a : ℝ) + Real.log ((t.prod : ℕ) : ℝ) := by
+        rw [Nat.cast_mul]
+        exact Real.log_mul (by exact_mod_cast ha.ne') (by exact_mod_cast ht_prod.ne')
+      simp only [List.map_cons, List.sum_cons, List.length_cons, List.prod_cons,
+        Nat.cast_add, Nat.cast_one, hlog, ih ht]
+      ring
+  have hfull_le : ∀ (K : List ℕ), (∀ p ∈ K, 0 < p) →
+      (K.map fun (p : ℕ) => 1 - Real.log (p : ℝ) / Real.log y).sum ≤
+      ((K.filter fun (p : ℕ) => decide ((p : ℝ) < y)).map
+        fun (p : ℕ) => 1 - Real.log (p : ℝ) / Real.log y).sum := by
+    intro K
+    induction K with
+    | nil => intro _; simp
+    | cons a t ih =>
+      intro hK
+      have ha : 0 < a := hK a (List.mem_cons_self ..)
+      have ht : ∀ p ∈ t, 0 < p := fun p hp => hK p (List.mem_cons_of_mem a hp)
+      by_cases hlt : (a : ℝ) < y
+      · simp only [List.map_cons, List.sum_cons, List.filter_cons, decide_eq_true hlt,
+          ↓reduceIte]
+        linarith [ih ht]
+      · simp only [List.map_cons, List.sum_cons, List.filter_cons, decide_eq_false hlt,
+          Bool.false_eq_true, ↓reduceIte]
+        have hge : y ≤ (a : ℝ) := le_of_not_gt hlt
+        have hlog_ge : Real.log y ≤ Real.log (a : ℝ) := Real.log_le_log (by linarith) hge
+        have hneg : 1 - Real.log (a : ℝ) / Real.log y ≤ 0 := by
+          have : 1 ≤ Real.log (a : ℝ) / Real.log y := (one_le_div hlogy).mpr hlog_ge
+          linarith
+        linarith [ih ht]
+  have hprod_pos : (0 : ℝ) < ((L.prod : ℕ) : ℝ) := by exact_mod_cast List.prod_pos hpos
+  have hlogM : Real.log ((L.prod : ℕ) : ℝ) ≤ Real.log M := Real.log_le_log hprod_pos hM
+  have hdiv : Real.log ((L.prod : ℕ) : ℝ) / Real.log y ≤ Real.log M / Real.log y :=
+    div_le_div_of_nonneg_right hlogM hlogy.le
+  linarith [hfull_eq L hpos, hfull_le L hpos]
+
 end ProofGen.A109905
