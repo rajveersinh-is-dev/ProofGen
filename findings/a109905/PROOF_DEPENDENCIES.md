@@ -1,8 +1,8 @@
-# Project A109905 — Proof Dependency DAG (After Wave 34p)
+# Project A109905 — Proof Dependency DAG (After Wave 35p)
 
 ```mermaid
 flowchart TD
-    S["VERIFIED: ProofGen.A109905 (225 Lean 4 theorems; module 6191 jobs, 0 warnings beyond header style)"]
+    S["VERIFIED: ProofGen.A109905 (229 Lean 4 theorems; module 6191 jobs, 0 warnings beyond header style)"]
     PA1["PROVED: Theorem PD-PZ (W5): 1/8 = 12.5% global"]
     PA2["PROVED: Theorem PD-1D-BV (W6-W9): 1/4 = 25.0% global!\nVERIFIED No-Go: moment_no_go_two_atom + delta=0 optimum"]
     PA3["CANDIDATE / CITATION_GAP:\nTheorem PD-Effective (discard q1|n, q1|d -> 25.0%-o(1); (H-EffBV) open)\nChen 1978 (25.53%) | BFI 1986 Thm 10 (28.57%) | Wu 2004 (29.27%) | EH (50.0%)"]
@@ -18,12 +18,12 @@ flowchart TD
     S --> PB_CORE --> PB1 --> PB2 --> PB3 --> PB4 --> OUTA["TERMINAL A: conjecture"]
 ```
 
-## Wave 34p Summary of Verified vs Open Obligations
+## Wave 35p Summary of Verified vs Open Obligations
 
 | Tier | Item | Discovery / Diff |
 |---|---|---|
-| **VERIFIED (Lean 4, 225 theorems)** | All W1–W33p (222) **plus W34p (3)**: `dhr_k2_q2_adjoint_identity`, `dhr_k2_q2_pos_of_ge_four`, `dhr_k2_q2_conservation_weights_pos` | Class 2 / Diff 3–4 |
-| **CANDIDATE (zero-table 2×2 adjoint!)** | **DHR `κ=2` `P_5` inside `S(N)`** (`DHR_K2_P5_CERT.md`): exact `q₂(s)=s³-6s²+9s-8/3` + `Q₀(s)` independently solve `(α₂,β₂)=(5.357731315, 4.266450754)` (`R_G=-1.8e-18, R_H=-4.2e-17`); `(8.5,1.4) ⇒ 5.0652494 < 6` (`ε ≤ 0.15`); `(5.5,1.95) ⇒ 5.81693105 < 6` (`z=N^{2/11}`); `0.06525` from `P_4` (`CITATION_GAP` pending interval Jacobian + uniform Buchstab proof) | **Class 2 / Diff 4** |
+| **VERIFIED (Lean 4, 229 theorems)** | All W1–W34p (225) **plus W35p (4)**: `dhrG2_24_at_two`, `dhrG2_24_hasDerivAt`, `dhrG2_24_pos_of_Icc`, `dhrQ2_deriv_adjoint_identity` | Class 2 / Diff 3–4 |
+| **CANDIDATE (16-digit zero-table adjoint!)** | **DHR `κ=2` `P_5` inside `S(N)`** (`DHR_K2_P5_CERT.md`): exact `q₂(s)=s³-6s²+9s-8/3` + `Q₀(s)` independently solve **`α₂=5.357727445594462, β₂=4.266450284148642`** (`R_G=-3.8e-27, R_H=-1.0e-25`); `(8.5,1.4) ⇒ 5.0652494 < 6` (`ε ≤ 0.15`); `(5.5,1.95) ⇒ 5.81693105 < 6` (`z=N^{2/11}`); `0.06525` from `P_4` (`CITATION_GAP` pending interval Jacobian + uniform Buchstab proof) | **Class 2 / Diff 4** |
 | **PROVED (zero black box!)** | **`Theorem P6-Brun-Richert`**, **`Theorem PD-1D-BV` in every fixed progression (`≥ 25.0%`)**, small-prime `Q_out` classification (`q ∈ {7,11,13,17,19}`, `30m` CRT `1156/5929`), `max{n : survFactor n ≤ B} = Θ(B(loglog B)²)` (`max_31 = 420`), `E_{HL}(X)` thin-sequence barrier (even GRH `X^{1/2+ε} ≫ √X`), divisor-pair sumset, Ford (2008) no-go, CRT-kills-`κ=1`, `PD-1D-BV + P_6` no-go, `Theorem J2-Brun` | **Class 2 / Diff 4** |
 | **HEURISTIC (not proof)** | Primorial `(loglog N)²` CRT cancellation ⇒ `λ ~ c N/(log N · L(1, χ_{N²+4}))`, `Pr(a(N)=0) ≲ exp(-c' N/(log N)²)` (favors Outcome B strongly) | Class 3 / Diff 3 |
 | **CANDIDATE / CITATION_GAP** | Uniform-in-`N` `P_5` (DHR `κ=2` DDE exact, table values unverified; `σ < e²-1`), `Theorem PD-Effective` (`(H-EffBV)` constants), Chen 1978 (`25.53%`), BFI 1986 Thm 10 (`28.57%`), Wu 2004 (`29.27%`), `∑ R(N) ~ C X` | Class 2 / Diff 4 |

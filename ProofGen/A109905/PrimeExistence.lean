@@ -4,6 +4,7 @@ public import ProofGen.A109905.Divisibility
 public import Mathlib.Data.Nat.Totient
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 /-!
@@ -1047,5 +1048,99 @@ theorem richert_ideal_min_eq {σ : ℝ} (hσ : 0 < σ) :
   have hs2 : s * α = σ + 1 := by dsimp [s, α]; field_simp [h1]
   refine ⟨hs1, hs2, ?_⟩
   rw [hs2]; dsimp [α]; field_simp [h1, h2]; ring
+
+/-- Exact closed form of the normalized Ankeny–Onishi function `g₂(u) = u⁻² σ₂(u)`
+on `[2, 4]` for dimension `κ = 2` (Wave 35p, with `c = e^{-2γ} / 8`). -/
+noncomputable def dhrG2_24 (c u : ℝ) : ℝ :=
+  c * (4 - 2 * Real.log (u / 2) - 8 / u + 4 / u ^ 2)
+
+/-- Continuity matching at `u = 2`: `g₂(2) = c` (Wave 35p). -/
+theorem dhrG2_24_at_two (c : ℝ) : dhrG2_24 c 2 = c := by
+  unfold dhrG2_24
+  norm_num
+
+/-- Exact Ankeny–Onishi DDE on `(0, ∞)` (in particular on `[2, 4]`):
+`g₂'(u) = -2 * (c * (u - 2)²) / u³` (Wave 35p). -/
+theorem dhrG2_24_hasDerivAt (c : ℝ) {u : ℝ} (hu : 0 < u) :
+    HasDerivAt (dhrG2_24 c) (-2 * (c * (u - 2) ^ 2) / u ^ 3) u := by
+  have hne : u ≠ 0 := hu.ne'
+  have hd_log : HasDerivAt (fun x : ℝ => Real.log (x / 2)) (1 / u) u := by
+    have h1 : HasDerivAt (fun x : ℝ => x / 2) (1 / 2) u := (hasDerivAt_id u).div_const 2
+    have h2 : HasDerivAt Real.log ((u / 2)⁻¹) (u / 2) := Real.hasDerivAt_log (by positivity)
+    have hcomp := h2.comp u h1
+    change HasDerivAt (fun x : ℝ => Real.log (x / 2)) ((u / 2)⁻¹ * (1 / 2)) u at hcomp
+    have heq : (u / 2)⁻¹ * (1 / 2) = 1 / u := by field_simp [hne]
+    rwa [heq] at hcomp
+  have hd_inv1 : HasDerivAt (fun x : ℝ => x⁻¹) (-(u ^ 2)⁻¹) u := hasDerivAt_inv hne
+  have hd_inv2 : HasDerivAt (fun x : ℝ => (x ^ 2)⁻¹) (-(2 * u) / (u ^ 2) ^ 2) u := by
+    have hpow : HasDerivAt (fun x : ℝ => x ^ 2) (2 * u) u := by
+      have hp := (hasDerivAt_id u).mul (hasDerivAt_id u)
+      convert hp using 1
+      · ext x; simp; ring
+      · simp; ring
+    exact hpow.inv (pow_ne_zero 2 hne)
+  have hd_inner : HasDerivAt
+      (fun x : ℝ => 4 - 2 * Real.log (x / 2) - 8 * x⁻¹ + 4 * (x ^ 2)⁻¹)
+      (0 - 2 * (1 / u) - 8 * (-(u ^ 2)⁻¹) + 4 * (-(2 * u) / (u ^ 2) ^ 2)) u :=
+    (((hasDerivAt_const u (4 : ℝ)).sub (hd_log.const_mul 2)).sub
+      (hd_inv1.const_mul 8)).add (hd_inv2.const_mul 4)
+  have hd_all := hd_inner.const_mul c
+  have hfun : (fun x : ℝ => c * (4 - 2 * Real.log (x / 2) - 8 * x⁻¹ + 4 * (x ^ 2)⁻¹)) =
+      dhrG2_24 c := by
+    ext x
+    unfold dhrG2_24
+    simp [div_eq_mul_inv]
+  rw [hfun] at hd_all
+  convert hd_all using 1
+  field_simp [hne]
+  ring
+
+/-- Strict positivity of `g₂(u)` on `[2, 4]` for `c > 0` (Wave 35p):
+since `g₂(u) ≥ c · (9/4 - 2 log 2) > 0` using `log(u/2) ≤ log 2 < 1` and
+`4 - 8/u + 4/u² = 4(1 - 1/u)² ≥ 1` on `[2, 4]`. -/
+theorem dhrG2_24_pos_of_Icc {c u : ℝ} (hc : 0 < c) (hu2 : 2 ≤ u) (hu4 : u ≤ 4) :
+    0 < dhrG2_24 c u := by
+  unfold dhrG2_24
+  have hu_pos : 0 < u := by linarith
+  have hlin : Real.log (u / 2) ≤ u / 2 - 1 := by
+    have := Real.log_le_sub_one_of_pos (show 0 < u / 2 by linarith)
+    linarith
+  have hrem : 0 < 4 - 2 * (u / 2 - 1) - 8 / u + 4 / u ^ 2 := by
+    have hfac : 4 - 2 * (u / 2 - 1) - 8 / u + 4 / u ^ 2 =
+        ((4 - u) * (u * (u - 2)) + 4) / u ^ 2 := by
+      field_simp [hu_pos.ne']; ring
+    have hge0 : 0 ≤ (4 - u) * (u * (u - 2)) :=
+      mul_nonneg (by linarith) (mul_nonneg (by linarith) (by linarith))
+    rw [hfac]
+    exact div_pos (by linarith) (by positivity)
+  have hinner : 0 < 4 - 2 * Real.log (u / 2) - 8 / u + 4 / u ^ 2 := by linarith
+  exact mul_pos hc hinner
+
+/-- Mathlib `deriv` form of the DHR `κ = 2` polynomial adjoint identity (Wave 35p):
+for `q₂(s) = s³ - 6s² + 9s - 8/3`, `s · deriv q₂ s - q₂ s - 2 · q₂ (s + 1) = 0`. -/
+theorem dhrQ2_deriv_adjoint_identity (s : ℝ) :
+    let q : ℝ → ℝ := fun x => x ^ 3 - 6 * x ^ 2 + 9 * x - 8 / 3
+    s * deriv q s - q s - 2 * q (s + 1) = 0 := by
+  intro q
+  have hderiv : HasDerivAt q (3 * s ^ 2 - 12 * s + 9) s := by
+    have hp2 : HasDerivAt (fun x : ℝ => x ^ 2) (2 * s) s := by
+      have h := (hasDerivAt_id s).mul (hasDerivAt_id s)
+      convert h using 1
+      · ext x; simp; ring
+      · simp; ring
+    have h1 : HasDerivAt (fun x : ℝ => x ^ 3) (3 * s ^ 2) s := by
+      have h := hp2.mul (hasDerivAt_id s)
+      convert h using 1
+      · ext x; simp; ring
+      · simp; ring
+    have h2 : HasDerivAt (fun x : ℝ => 6 * x ^ 2) (12 * s) s := by
+      convert hp2.const_mul 6 using 1; ring
+    have h3 : HasDerivAt (fun x : ℝ => 9 * x) 9 s := by
+      simpa using (hasDerivAt_id s).const_mul (9 : ℝ)
+    have h4 : HasDerivAt (fun _ : ℝ => (8 / 3 : ℝ)) 0 s := hasDerivAt_const s _
+    convert ((h1.sub h2).add h3).sub h4 using 1; ring
+  rw [hderiv.deriv]
+  dsimp [q]
+  ring
 
 end ProofGen.A109905

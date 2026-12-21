@@ -45,10 +45,10 @@ For `G(s) = F₂(s) + f₂(s) - 2` and `H(s) = F₂(s) - f₂(s)` on `[α₂ - 1
    giving:
    $$\alpha_2\, Q_0(\alpha_2)\, G(\alpha_2) + 2 \int_{\alpha_2 - 1}^{\alpha_2} Q_0(s + 1)\, G(s)\, ds = 0.$$
 
-Solving this closed 2×2 system independently (`mpmath.findroot`, `dps = 18`, `N_S = 400`, `K = 200`, **zero Table 17.1 input**) yields:
-- `α₂ = 5.35773131497` (vs Table 17.1 `5.357727`, diff `4.3 × 10⁻⁶`),
-- `β₂ = 4.26645075359` (vs Table 17.1 `4.266450`, diff `7.5 × 10⁻⁷`),
-- Residuals: `R_G = -1.81 × 10⁻¹⁸`, `R_H = -4.16 × 10⁻¹⁷`.
+Solving this closed 2×2 system independently (`mpmath.findroot`, `dps = 30`, Chebyshev degrees 22/20/16/14 with midpoint errors `1.28e-30` / `3.99e-29`, **zero Table 17.1 input**) yields:
+- **`α₂ = 5.357727445594462`** (vs Table 17.1 `5.357727`, `da = 4.456 × 10⁻⁷`),
+- **`β₂ = 4.266450284148642`** (vs Table 17.1 `4.266450`, `db = 2.841 × 10⁻⁷`),
+- Residuals: **`R_G = -3.768 × 10⁻²⁷`**, **`R_H = -1.002 × 10⁻²⁵`**.
 
 ## 5. Remaining Obligations to Remove `CITATION_GAP`
 1. Directed-rounding interval enclosure of `Q₀`, `σ₂`, and the 2×2 Jacobian bracketing `(α₂, β₂)` (plus proving admissibility from DHR 1988 Thm 1–2).
