@@ -2638,4 +2638,73 @@ theorem no_zero_with_survFactor_le_nine {n : ℕ} (hn0 : 0 < n) (hz : a n = 0)
   · exact hpos (k := 24) (by omega) (by omega) (by norm_num) hz
   · exact hpos (k := 12) (by omega) (by omega) (by norm_num) hz
 
+/-- Parity characterization of `survFactor n` (Wave 18):
+for every `n > 0`, `survFactor n` is even iff `4 ∣ n` (since every odd prime `p ≥ 3`
+contributes the odd integer `p^(v_p - 1) * (p - 2)`). -/
+theorem survFactor_even_iff_four_dvd {n : ℕ} (hn0 : 0 < n) :
+    Even (survFactor n) ↔ 4 ∣ n := by
+  have hodd_prod : Odd (∏ p ∈ n.primeFactors.erase 2, p ^ (n.factorization p - 1) * (p - 2)) := by
+    refine Finset.prod_induction _ Odd (fun _ _ ha hb => ha.mul hb) odd_one fun p hp => ?_
+    have hprime : p.Prime := Nat.prime_of_mem_primeFactors (Finset.mem_of_mem_erase hp)
+    have hp2 : p ≠ 2 := Finset.ne_of_mem_erase hp
+    have hodd_p : Odd p := hprime.odd_of_ne_two hp2
+    have hodd_sub : Odd (p - 2) := by
+      rcases hodd_p with ⟨t, ht⟩
+      have hp3 : 3 ≤ p := by have := hprime.two_le; omega
+      exact ⟨t - 1, by omega⟩
+    exact (hodd_p.pow).mul hodd_sub
+  unfold survFactor
+  rw [Nat.even_mul, eq_false (Nat.not_even_iff_odd.mpr hodd_prod), or_false]
+  constructor
+  · intro hev
+    split_ifs at hev with h2
+    · have hge1 : 1 ≤ n.factorization 2 - 1 := by
+        by_contra hlt
+        have h0 : n.factorization 2 - 1 = 0 := by omega
+        rw [h0, pow_zero] at hev
+        exact (by decide : ¬ Even 1) hev
+      have hge2 : 2 ≤ n.factorization 2 := by omega
+      have h4pow : (2 : ℕ) ^ 2 ∣ 2 ^ n.factorization 2 := Nat.pow_dvd_pow 2 hge2
+      exact h4pow.trans (Nat.ordProj_dvd n 2)
+    · exact ((by decide : ¬ Even 1) hev).elim
+  · intro h4
+    have h2 : 2 ∣ n := dvd_trans (by decide : 2 ∣ 4) h4
+    rw [ite_eq_left h2]
+    have hge2 : 2 ≤ n.factorization 2 := by
+      have := (Nat.Prime.pow_dvd_iff_le_factorization Nat.prime_two hn0.ne').mp
+        (show (2 : ℕ) ^ 2 ∣ n from h4)
+      exact this
+    have hne : n.factorization 2 - 1 ≠ 0 := by omega
+    exact even_iff_two_dvd.mpr (dvd_pow_self 2 hne)
+
+/-- End-to-end unconditional lower bound on the half-interval survivor count (Wave 18):
+every positive zero of A109905 outside `{1, 6, 30, 54}` has
+`(survFactor n - 1 + 1_{4 ∣ n}) / 2 ≥ 5`. -/
+theorem no_zero_with_surv_half_lt_five {n : ℕ} (hn0 : 0 < n) (hz : a n = 0)
+    (hnot : n ∉ ({1, 6, 30, 54} : Finset ℕ)) :
+    5 ≤ (survFactor n - 1 + if 4 ∣ n then 1 else 0) / 2 := by
+  have hge10 : 10 ≤ survFactor n := no_zero_with_survFactor_le_nine hn0 hz hnot
+  by_cases h4 : 4 ∣ n
+  · rw [ite_eq_left h4]; omega
+  · rw [ite_eq_right h4]
+    have hodd : ¬ Even (survFactor n) := by
+      rwa [survFactor_even_iff_four_dvd hn0]
+    have hne10 : survFactor n ≠ 10 := by
+      intro h10; apply hodd; rw [h10]; decide
+    omega
+
+/-- Primorial tightening of Horn I-bis (Wave 18):
+for any `Q_in ⊆ N.primeFactors` and `Q_ram ⊆ (N ^ 2 + 4).primeFactors` (`N > 0`),
+`(∏_{p ∈ Q_in} p) * (∏_{q ∈ Q_ram} q) ≤ N * (N ^ 2 + 4)`. -/
+theorem primorial_horn_one_bis {N : ℕ} (hN : 0 < N) {Q_in Q_ram : Finset ℕ}
+    (hin : Q_in ⊆ N.primeFactors) (hram : Q_ram ⊆ (N ^ 2 + 4).primeFactors) :
+    (∏ p ∈ Q_in, p) * (∏ q ∈ Q_ram, q) ≤ N * (N ^ 2 + 4) := by
+  have h1 : ∏ p ∈ Q_in, p ≤ N :=
+    Nat.le_of_dvd hN (Finset.prod_dvd_prod_of_subset _ _ _ hin |>.trans
+      (Nat.prod_primeFactors_dvd N))
+  have h2 : ∏ q ∈ Q_ram, q ≤ N ^ 2 + 4 :=
+    Nat.le_of_dvd (by omega) (Finset.prod_dvd_prod_of_subset _ _ _ hram |>.trans
+      (Nat.prod_primeFactors_dvd (N ^ 2 + 4)))
+  exact Nat.mul_le_mul h1 h2
+
 end ProofGen.A109905

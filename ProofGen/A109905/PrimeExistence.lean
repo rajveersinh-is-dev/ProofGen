@@ -760,4 +760,41 @@ theorem a_pos_of_witness {n k : ℕ} (hk1 : 1 ≤ k) (hk2 : 2 * k ≤ n)
   rw [a_pos_iff]
   exact ⟨k, Finset.mem_Icc.mpr ⟨hk1, by omega⟩, hp⟩
 
+/-- Exact odd-`m` 2-adic count for `p + j² = m² + 1` (Wave 18):
+for every odd `m : ℕ`, `#{j < m : Odd (m² + 1 - j²)} = (m - 1) / 2`. -/
+theorem even_n_two_adic_count {m : ℕ} (hm : Odd m) :
+    ((Finset.range m).filter (fun j => Odd (m ^ 2 + 1 - j ^ 2))).card = (m - 1) / 2 := by
+  have hm_eq : ∃ t, m = 2 * t + 1 := hm
+  obtain ⟨t, rfl⟩ := hm_eq
+  have hbij : ((Finset.range (2 * t + 1)).filter
+      (fun j => Odd ((2 * t + 1) ^ 2 + 1 - j ^ 2))) =
+      (Finset.range t).image (fun k => 2 * k + 1) := by
+    ext j
+    simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_image]
+    constructor
+    · rintro ⟨hj, hodd⟩
+      have hj_odd : Odd j := by
+        by_contra hnot
+        have hj_ev : Even j := Nat.not_odd_iff_even.mp hnot
+        obtain ⟨u, rfl⟩ := hj_ev
+        have hle : (u + u) ^ 2 ≤ (2 * t + 1) ^ 2 := Nat.pow_le_pow_left (by omega) 2
+        obtain ⟨v, hv⟩ := hodd
+        have : ((2 * t + 1) ^ 2 + 1 - (u + u) ^ 2) % 2 = 0 := by
+          zify [show (u + u) ^ 2 ≤ (2 * t + 1) ^ 2 + 1 by omega]
+          have he : ((2 * t + 1 : ℤ) ^ 2 + 1 - (↑u + ↑u) ^ 2) =
+              2 * (2 * ↑t ^ 2 + 2 * ↑t + 1 - 2 * ↑u ^ 2) := by ring
+          rw [he]; omega
+        omega
+      obtain ⟨k, rfl⟩ := hj_odd
+      exact ⟨k, by omega, rfl⟩
+    · rintro ⟨k, hk, rfl⟩
+      refine ⟨by omega, ?_⟩
+      refine ⟨(2 * t ^ 2 + 2 * t) - (2 * k ^ 2 + 2 * k), ?_⟩
+      have hle : (2 * k + 1) ^ 2 ≤ (2 * t + 1) ^ 2 := Nat.pow_le_pow_left (by omega) 2
+      have hk_le : 2 * k ^ 2 + 2 * k ≤ 2 * t ^ 2 + 2 * t := by nlinarith
+      zify [show (2 * k + 1) ^ 2 ≤ (2 * t + 1) ^ 2 + 1 by omega, hk_le]
+      ring
+  rw [hbij, Finset.card_image_of_injective _ (fun a b h => by omega), Finset.card_range]
+  omega
+
 end ProofGen.A109905
