@@ -4863,4 +4863,107 @@ theorem a_pos_iff_exists_sum_mul_prime {n : ℕ} :
     · have hnk : n - k = m := by omega
       simpa [P, hnk] using hp
 
+/-- Unbounded Hardy–Littlewood `p + r²` characterization of even A109905 zeros (Wave 31):
+for all `m ≥ 1`, `a (2m) = 0` iff `m² + 1` is not of the form `p + r²` for any prime `p`
+and natural number `r`. -/
+theorem a_even_eq_zero_iff_ne_prime_add_sq {m : ℕ} (hm : 1 ≤ m) :
+    a (2 * m) = 0 ↔ ∀ p r : ℕ, p.Prime → p + r ^ 2 ≠ m ^ 2 + 1 := by
+  rw [a_eq_zero_iff]
+  have hhalf : 2 * m / 2 = m := by omega
+  rw [hhalf]
+  constructor
+  · intro h p r hp heq
+    have hrm : r < m := by
+      by_contra hge
+      push Not at hge
+      have hsq : m ^ 2 ≤ r ^ 2 := Nat.pow_le_pow_left hge 2
+      have := hp.two_le
+      omega
+    have hk_mem : m - r ∈ Finset.Icc 1 m := Finset.mem_Icc.mpr ⟨by omega, by omega⟩
+    have hPk : P (2 * m) (m - r) = p := by
+      have hsub : 2 * m - (m - r) = m + r := by omega
+      unfold P
+      rw [hsub]
+      have hid : (m - r) * (m + r) + r ^ 2 = m ^ 2 := by
+        zify [show r ≤ m by omega]; ring
+      omega
+    exact h (m - r) hk_mem (hPk ▸ hp)
+  · intro h k hk hpk
+    have hk1 : 1 ≤ k := (Finset.mem_Icc.mp hk).1
+    have hkm : k ≤ m := (Finset.mem_Icc.mp hk).2
+    refine h (P (2 * m) k) (m - k) hpk ?_
+    have hsub : 2 * m - k = m + (m - k) := by omega
+    unfold P
+    rw [hsub]
+    zify [hkm]
+    ring
+
+/-- Centered parity-matched composite characterization of A109905 zeros (Wave 31):
+for all `n ≥ 2`, `a n = 0` iff `(n² + 4 - s²) / 4` is never prime for `s + 2 ≤ n` with
+`s % 2 = n % 2`. -/
+theorem a_zero_iff_forall_parity_composite {n : ℕ} (hn : 2 ≤ n) :
+    a n = 0 ↔ ∀ s : ℕ, s + 2 ≤ n → s % 2 = n % 2 →
+      ¬ ((n ^ 2 + 4 - s ^ 2) / 4).Prime := by
+  rw [a_eq_zero_iff]
+  constructor
+  · intro h s hs hpar hpr
+    set k : ℕ := (n - s) / 2
+    have h2k : 2 * k = n - s := by omega
+    have hk_mem : k ∈ Finset.Icc 1 (n / 2) := Finset.mem_Icc.mpr ⟨by omega, by omega⟩
+    have h4 : 4 * P n k = n ^ 2 + 4 - s ^ 2 := by
+      unfold P
+      have hsn : s ≤ n := by omega
+      have hsq : s ^ 2 ≤ n ^ 2 + 4 := by
+        have := Nat.pow_le_pow_left hsn 2; omega
+      zify [show k ≤ n by omega, hsq]
+      have h2kz : 2 * (k : ℤ) = (n : ℤ) - (s : ℤ) := by exact_mod_cast h2k
+      nlinarith [h2kz]
+    have heq : (n ^ 2 + 4 - s ^ 2) / 4 = P n k := by omega
+    exact h k hk_mem (heq ▸ hpr)
+  · intro h k hk hpr
+    have hk1 : 1 ≤ k := (Finset.mem_Icc.mp hk).1
+    have hk2 : k ≤ n / 2 := (Finset.mem_Icc.mp hk).2
+    set s : ℕ := n - 2 * k
+    have h4 : 4 * P n k = n ^ 2 + 4 - s ^ 2 := by
+      unfold P
+      have hsn : s ≤ n := by omega
+      have hsq : s ^ 2 ≤ n ^ 2 + 4 := by
+        have := Nat.pow_le_pow_left hsn 2; omega
+      zify [show k ≤ n by omega, hsq]
+      have hsz : (s : ℤ) = (n : ℤ) - 2 * (k : ℤ) := by
+        show ((n - 2 * k : ℕ) : ℤ) = (n : ℤ) - 2 * (k : ℤ)
+        rw [Nat.cast_sub (by omega)]; push_cast; ring
+      rw [hsz]; ring
+    have heq : (n ^ 2 + 4 - s ^ 2) / 4 = P n k := by omega
+    exact h s (by omega) (by omega) (heq.symm ▸ hpr)
+
+/-- `7` never ramifies for A109905 (Wave 31): `¬ (7 ∣ N² + 4)` for all `N`. -/
+theorem seven_not_dvd_sq_add_four (N : ℕ) : ¬ (7 ∣ N ^ 2 + 4) := by
+  have hm : N % 7 < 7 := Nat.mod_lt N (by norm_num)
+  have hpow : (N ^ 2 + 4) % 7 = ((N % 7) ^ 2 + 4) % 7 := by
+    simp [Nat.add_mod, Nat.pow_mod]
+  intro hd
+  have h0 : (N ^ 2 + 4) % 7 = 0 := Nat.mod_eq_zero_of_dvd hd
+  rw [hpow] at h0
+  interval_cases (N % 7) <;> norm_num at h0
+
+/-- Exact `Q_out` root characterization for `q = 7` (Wave 31):
+when `N % 7 = 2 ∨ N % 7 = 5`, `7 ∣ P N k` iff `(k % 7 ∈ {4, 5}, N % 7 = 2)` or
+`(k % 7 ∈ {2, 3}, N % 7 = 5)`. -/
+theorem seven_dvd_P_iff_of_mod_two_five {N k : ℕ} (hk : k ≤ N)
+    (hN : N % 7 = 2 ∨ N % 7 = 5) :
+    7 ∣ P N k ↔
+      ((k % 7 = 4 ∨ k % 7 = 5) ∧ N % 7 = 2) ∨
+      ((k % 7 = 2 ∨ k % 7 = 3) ∧ N % 7 = 5) := by
+  have hm : k % 7 < 7 := Nat.mod_lt k (by norm_num)
+  have hmod : P N k % 7 = ((k % 7) * ((N % 7 + 7 - k % 7) % 7) + 1) % 7 := by
+    unfold P
+    have hsub : (N - k) % 7 = (N % 7 + 7 - k % 7) % 7 := by omega
+    rw [Nat.add_mod, Nat.mul_mod, hsub]
+    simp [Nat.add_mod, Nat.mul_mod]
+  rw [Nat.dvd_iff_mod_eq_zero, hmod]
+  rcases hN with h2 | h5
+  · rw [h2]; interval_cases (k % 7) <;> norm_num
+  · rw [h5]; interval_cases (k % 7) <;> norm_num
+
 end ProofGen.A109905

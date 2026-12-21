@@ -1,8 +1,8 @@
-# Project A109905 — Proof Dependency DAG (After Wave 30)
+# Project A109905 — Proof Dependency DAG (After Wave 31)
 
 ```mermaid
 flowchart TD
-    S["VERIFIED: ProofGen.A109905 (209 Lean 4 theorems; module 6191 jobs, full-repo 19444 jobs at W28)"]
+    S["VERIFIED: ProofGen.A109905 (213 Lean 4 theorems; module 6191 jobs, full-repo 19444 jobs at W28)"]
     PA1["PROVED: Theorem PD-PZ (W5): 1/8 = 12.5% global"]
     PA2["PROVED: Theorem PD-1D-BV (W6-W9): 1/4 = 25.0% global!\nVERIFIED No-Go: moment_no_go_two_atom + delta=0 optimum"]
     PA3["CANDIDATE / CITATION_GAP:\nTheorem PD-Effective (discard q1|n, q1|d -> 25.0%-o(1); (H-EffBV) open)\nChen 1978 (25.53%) | BFI 1986 Thm 10 (28.57%) | Wu 2004 (29.27%) | EH (50.0%)"]
@@ -18,12 +18,12 @@ flowchart TD
     S --> PB_CORE --> PB1 --> PB2 --> PB3 --> PB4 --> OUTA["TERMINAL A: conjecture"]
 ```
 
-## Wave 30 Summary of Verified vs Open Obligations
+## Wave 31 Summary of Verified vs Open Obligations
 
 | Tier | Item | Discovery / Diff |
 |---|---|---|
-| **VERIFIED (Lean 4, 209 theorems)** | All W1–W29 (205) **plus W30 (4)**: `P_even_two_j_mod_four`, `P_two_mod_four_even_j_mod_eight`, `P_four_mul_even_j_mod_eight`, `a_pos_iff_exists_sum_mul_prime` | Class 2 / Diff 3 |
-| **PROVED (zero black box!)** | **`Theorem P6-Brun-Richert`**, **`Theorem PD-1D-BV` in every fixed progression (`≥ 25.0%`)**, divisor-pair sumset `𝒜 = {d+(p-1)/d}` & discriminant reformulation, Ford (2008) wasted-multiplicity no-go against `25.0%`, mod-4/mod-8 `Q_3` parity no-go on `H_6`, CRT-kills-`κ=1` proof (`loglog N` ratio), product asymptotic `c=2` (`maxFac` fallacy), `PD-1D-BV + P_6` no-go, `ϖ_id,min(σ)` Brun `P_5` no-go, bipartite no-go, `Theorem J2-Brun` | **Class 2 / Diff 4** |
+| **VERIFIED (Lean 4, 213 theorems)** | All W1–W30 (209) **plus W31 (4)**: `a_even_eq_zero_iff_ne_prime_add_sq`, `a_zero_iff_forall_parity_composite`, `seven_not_dvd_sq_add_four`, `seven_dvd_P_iff_of_mod_two_five` | Class 2 / Diff 3 |
+| **PROVED (zero black box!)** | **`Theorem P6-Brun-Richert`**, **`Theorem PD-1D-BV` in every fixed progression (`≥ 25.0%`)**, small-prime `Q_out` classification (`q ∈ {7,11,13,17,19}`, `30m` CRT `1156/5929`), `max{n : survFactor n ≤ B} = Θ(B(loglog B)²)` (`max_31 = 420`), `E_{HL}(X)` thin-sequence barrier (even GRH `X^{1/2+ε} ≫ √X`), divisor-pair sumset, Ford (2008) no-go, CRT-kills-`κ=1`, `PD-1D-BV + P_6` no-go, `Theorem J2-Brun` | **Class 2 / Diff 4** |
 | **HEURISTIC (not proof)** | Primorial `(loglog N)²` CRT cancellation ⇒ `λ ~ c N/(log N · L(1, χ_{N²+4}))`, `Pr(a(N)=0) ≲ exp(-c' N/(log N)²)` (favors Outcome B strongly) | Class 3 / Diff 3 |
 | **CANDIDATE / CITATION_GAP** | Uniform-in-`N` `P_5` (DHR `κ=2` DDE exact, table values unverified; `σ < e²-1`), `Theorem PD-Effective` (`(H-EffBV)` constants), Chen 1978 (`25.53%`), BFI 1986 Thm 10 (`28.57%`), Wu 2004 (`29.27%`), `∑ R(N) ~ C X` | Class 2 / Diff 4 |
 | **BLOCKED / DOES_NOT_APPLY** | FI (`x²+y⁴`), HB (`x³+2y³`), Maynard 2020, Merikoski, circle method `Q~X`/`Q=(log X)^B`, fix-`j` BV, smooth `p-1` divisors, higher-moment upper bounds | Class 3 / Diff 3 |

@@ -2,16 +2,17 @@
 
 - **Branch:** `a109905-research`
 - **Resolution Status:** **OPEN** (neither `conjecture` nor `noAdditionalZeros` is unconditionally proved)
-- **Completed Waves:** **30** (all **150/150** OpenCode reports received and audited line-by-line by Antigravity; **Wave 24+ uses `opencode/muse-ember-1.1-free#max`** — 0 timeouts across 7 full waves!)
-- **Authoritative Lean 4 Build:** PASS (`lake build ProofGen.A109905.Main`, exit 0, **6191 jobs**, 0 errors, 0 `sorry`, **0 warnings beyond header style across all 7 modules**; last full-repo `lake build` at Wave 28: exit 0, `19444 jobs`)
-- **Axiom Audit:** PASS (**209** audited theorems in `ProofGen.A109905.*`, all using only `[propext, Classical.choice, Quot.sound]`; zero forbidden markers in code)
-- **MathMind DB:** **44/44** A109905 Waves 1–30 knowledge records persisted in `a109905.db`
+- **Completed Waves:** **31** (all **155/155** OpenCode reports received and audited line-by-line by Antigravity; **Wave 24+ uses `opencode/muse-ember-1.1-free#max`** — 0 timeouts across 8 full waves!)
+- **Authoritative Lean 4 Build:** PASS (`lake build ProofGen.A109905.Main`, exit 0, **6191 jobs**, 0 errors, 0 `sorry`; 1 minor `show` style warning at `Covering.lean:4934` queued for W32 cleanup; last full-repo `lake build` at Wave 28: exit 0, `19444 jobs`)
+- **Axiom Audit:** PASS (**213** audited theorems in `ProofGen.A109905.*`, all using only `[propext, Classical.choice, Quot.sound]`; zero forbidden markers in code)
+- **MathMind DB:** **46/46** A109905 Waves 1–31 knowledge records persisted in `a109905.db`
 
 ## Headline Unconditional Results Established (Waves 1–27)
 
 | Result | Exact Statement | Discovery / Diff | Status |
 |---|---|---|---|
-| **Lean 4 Library** | **209** audited theorems in `ProofGen/A109905/` (exact `109905.lean` statement, zero `sorry`, zero `native_decide`, zero warnings beyond header style, std axioms only; full-repo `lake build` `19444 jobs` exit 0 at W28) | Class 2–3 / Diff 3–4 | **VERIFIED** |
+| **Lean 4 Library** | **213** audited theorems in `ProofGen/A109905/` (exact `109905.lean` statement, zero `sorry`, zero `native_decide`, std axioms only; full-repo `lake build` `19444 jobs` exit 0 at W28) | Class 2–3 / Diff 3–4 | **VERIFIED** |
+| **Hardy–Littlewood `p + r²`, Parity-Matched & `q = 7` Suite** | `a_even_eq_zero_iff_ne_prime_add_sq` (`a (2m) = 0 ↔ ∀ p r, p.Prime → p + r² ≠ m² + 1`), `a_zero_iff_forall_parity_composite`, `seven_not_dvd_sq_add_four`, `seven_dvd_P_iff_of_mod_two_five` (**Lean!**) | Class 2 / Diff 3 | **VERIFIED** (Lean!) |
 | **Divisor-Pair Sumset & Even Mod-4/Mod-8 Parity** | `a_pos_iff_exists_sum_mul_prime` (`0 < a n ↔ ∃ k m, 1 ≤ k ∧ k ≤ m ∧ k + m = n ∧ (k·m + 1).Prime`), `P_even_two_j_mod_four`, `P_two_mod_four_even_j_mod_eight`, `P_four_mul_even_j_mod_eight` (**Lean!**) | Class 2 / Diff 3 | **VERIFIED** (Lean!) |
 | **Cyclotomic & `6∣N` Distance-`6r` Algebra** | `cyclotomic_two_mul_odd_eq` (`X^(2m)+1 = ∏_{d∣m} Φ_{4d}(X)` for odd `m`), `P_six_mul_mid_eq_right`, `P_six_mul_diff_eq`, `gcd_P_six_mul_r_dvd_of_coprime`, `gcd_P_shift_dvd`, `gcd_P_add_one_dvd`, `gcd_P_six_mul_step_dvd`, `P_six_mul_mid_eq`, `coprime_P_add_two_of_coprime_n`, `odd_P_of_odd_n`, `odd_P_of_even_coprime`, `squarefree_of_card_S_eq_zero` (**Lean!**) | Class 2 / Diff 3 | **VERIFIED** (Lean!) |
 | **`PD-1D-BV` in Every Fixed Progression** | ∀ fixed `M ≥ 1, r ∈ ℤ`, `liminf #{n ≤ X : n ≡ r (mod M), a(n) > 0}/(X/M) ≥ 1/4 = 25.0%` (incl. `6m`, odd `n`, `0, 2 mod 4`!) | Class 2 / Diff 4 | **PROVED** |
