@@ -1143,4 +1143,47 @@ theorem dhrQ2_deriv_adjoint_identity (s : ℝ) :
   dsimp [q]
   ring
 
+/-- `dhrG2_24 c` is antitone (non-increasing) on `[2, 4]` for `c > 0` (Wave 36p),
+proved directly from `dhrG2_24_hasDerivAt` and the mean value theorem. -/
+theorem dhrG2_24_antitoneOn {c : ℝ} (hc : 0 < c) :
+    AntitoneOn (dhrG2_24 c) (Set.Icc 2 4) := by
+  refine antitoneOn_of_deriv_nonpos (convex_Icc 2 4) ?_ ?_ ?_
+  · intro u hu
+    exact (dhrG2_24_hasDerivAt c (by linarith [hu.1])).continuousAt.continuousWithinAt
+  · intro u hu
+    rw [interior_Icc] at hu
+    exact (dhrG2_24_hasDerivAt c (by linarith [hu.1])).differentiableAt.differentiableWithinAt
+  · intro u hu
+    rw [interior_Icc] at hu
+    have hu_pos : 0 < u := by linarith [hu.1]
+    rw [(dhrG2_24_hasDerivAt c hu_pos).deriv]
+    have hnum : 0 ≤ c * (u - 2) ^ 2 := mul_nonneg hc.le (sq_nonneg _)
+    have hden : 0 < u ^ 3 := pow_pos hu_pos 3
+    have : -2 * (c * (u - 2) ^ 2) / u ^ 3 ≤ 0 := by
+      apply div_nonpos_of_nonpos_of_nonneg _ hden.le
+      linarith
+    exact this
+
+/-- Exact Lean 4 proof of the `P_5` ideal & 1.20×-inflated Richert margin at
+`(u, v) = (8.5, 1.4)` (Wave 36p): since `I_dhr / I_ideal ≈ 1.1697 < 1.20`, even
+at `1.20×` inflation the bound is `< 5.15 < 6` (a `> 0.85` margin for `P_5`). -/
+theorem dhr_k2_richert_p5_margin :
+    2 * (14 / 10 : ℝ) +
+      (12 / 10 : ℝ) * (2 * (Real.log (85 / 14 : ℝ) - (1 - (14 / 85 : ℝ)))) < 5.15 := by
+  have hlog : Real.log (85 / 14 : ℝ) < (1.81 : ℝ) := by
+    have ht := Real.sum_le_exp_of_nonneg (by norm_num : (0 : ℝ) ≤ 1.81) 8
+    have hlt : (85 / 14 : ℝ) < Real.exp (1.81 : ℝ) := by
+      have hsum : (85 / 14 : ℝ) < ∑ i ∈ Finset.range 8, (1.81 : ℝ) ^ i / (i.factorial : ℝ) := by
+        simp [Finset.sum_range_succ, Nat.factorial]
+        norm_num
+      linarith
+    exact (Real.log_lt_iff_lt_exp (by norm_num)).mpr hlt
+  linarith
+
+/-- Sharpness corollary for `σ₂(u) = u² g₂(u)` on `[2, 4]`: strictly positive for `c > 0`
+(Wave 36p). -/
+theorem dhrSigma2_24_pos_of_Icc {c u : ℝ} (hc : 0 < c) (hu2 : 2 ≤ u) (hu4 : u ≤ 4) :
+    0 < u ^ 2 * dhrG2_24 c u :=
+  mul_pos (by positivity) (dhrG2_24_pos_of_Icc hc hu2 hu4)
+
 end ProofGen.A109905
