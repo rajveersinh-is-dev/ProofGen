@@ -251,4 +251,21 @@ theorem sum_legendreSym_n_sq_add_four (p : ℕ) [Fact p.Prime] (hodd : p ≠ 2) 
     mul_one] at hsum_eq
   linarith
 
+/-- Horn I elementary cardinality bound (Wave 4): if every `q ∈ Q` is prime and divides `N ≥ 1`,
+then `2 ^ Q.card ≤ N` (hence `|Q| ≤ log₂ N`). -/
+theorem horn_one_two_pow_card_le {N : ℕ} (hN : 1 ≤ N) (Q : Finset ℕ)
+    (hQ : ∀ q ∈ Q, q.Prime ∧ q ∣ N) : 2 ^ Q.card ≤ N := by
+  have hcop : ∀ q ∈ Q, ∀ r ∈ Q, q ≠ r → Nat.Coprime q r := fun q hq r hr hqr =>
+    (Nat.coprime_primes (hQ q hq).1 (hQ r hr).1).mpr hqr
+  have hdvd_prod : Q.prod id ∣ N := by
+    rw [← lcm_eq_prod_of_pairwise_coprime Q hcop]
+    exact Finset.lcm_dvd fun q hq => (hQ q hq).2
+  have hle_N : Q.prod id ≤ N := Nat.le_of_dvd (by omega) hdvd_prod
+  have h2le : 2 ^ Q.card ≤ Q.prod id := by
+    calc 2 ^ Q.card = Q.prod (fun _ => 2) := by simp
+      _ ≤ Q.prod id := by
+          gcongr with q hq
+          exact (hQ q hq).1.two_le
+  exact h2le.trans hle_N
+
 end ProofGen.A109905
