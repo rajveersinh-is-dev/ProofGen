@@ -3523,7 +3523,8 @@ private lemma surv23_combo (a b c d e f g h i : ℕ)
           (have : (a = 0 ∧ b = 0 ∧ c = 0) ∨ (a = 1 ∧ b = 0 ∧ c = 0) ∨
               (a = 0 ∧ b = 1 ∧ c = 0) ∨ (a = 1 ∧ b = 1 ∧ c = 0) := by
               interval_cases a <;> interval_cases b <;> interval_cases c <;> omega
-           rcases this with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;>
+           rcases this with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ |
+               ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;>
              norm_num at hge)
       simp only [Finset.mem_insert, Finset.mem_singleton] at hm ⊢; tauto
     simp only [Finset.mem_insert, Finset.mem_singleton] at hm' ⊢
@@ -3542,7 +3543,8 @@ private lemma surv23_combo (a b c d e f g h i : ℕ)
           (have : (a = 0 ∧ b = 0 ∧ c = 0) ∨ (a = 1 ∧ b = 0 ∧ c = 0) ∨
               (a = 0 ∧ b = 1 ∧ c = 0) ∨ (a = 1 ∧ b = 1 ∧ c = 0) := by
               interval_cases a <;> interval_cases b <;> interval_cases c <;> omega
-           rcases this with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;>
+           rcases this with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ |
+               ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;>
              norm_num at hge)
       simp only [Finset.mem_insert, Finset.mem_singleton] at hm ⊢; tauto
     simp only [Finset.mem_insert, Finset.mem_singleton] at hm' ⊢
@@ -3697,5 +3699,95 @@ theorem no_zero_with_card_S_lt_twelve {n : ℕ} (hn0 : 0 < n) (hz : a n = 0)
     have hodd : ¬ Even (survFactor n) := by rwa [survFactor_even_iff_four_dvd hn0]
     have hne24 : survFactor n ≠ 24 := fun h => hodd (by rw [h]; decide)
     omega
+
+/-- Fundamental unit minimality in the order `O_N = ℤ[ω_N]` (Wave 22): for every `N ≥ 1`,
+every positive solution `(u, v)` to `u^2 - (N^2 + 4) v^2 = ±4` with `v = 1` satisfies either
+`(N = 1 ∧ u = 3)` (i.e., `φ^2` of norm `+1`) or `(u = N ∧ u^2 - (N^2 + 4) v^2 = -4)`
+(i.e., `ω_N = (N + √(N^2 + 4))/2` of norm `-1`). Thus `ω_N` is the fundamental unit of `O_N`. -/
+theorem omega_N_minimal_unit_int {N : ℕ} (hN : 1 ≤ N) {u v : ℤ}
+    (hu : 0 < u) (hv : v = 1)
+    (heq : u ^ 2 - ((N : ℤ) ^ 2 + 4) * v ^ 2 = 4 ∨
+           u ^ 2 - ((N : ℤ) ^ 2 + 4) * v ^ 2 = -4) :
+    (N = 1 ∧ u = 3) ∨ (u = (N : ℤ) ∧ u ^ 2 - ((N : ℤ) ^ 2 + 4) * v ^ 2 = -4) := by
+  subst hv
+  rcases heq with hp | hm
+  · left
+    have hsq : u ^ 2 = (N : ℤ) ^ 2 + 8 := by linarith
+    by_cases h4 : 4 ≤ N
+    · have hgt : (N : ℤ) ^ 2 < u ^ 2 := by linarith
+      have hlt : u ^ 2 < ((N : ℤ) + 1) ^ 2 := by nlinarith
+      have h1 : (N : ℤ) < u := by nlinarith
+      have h2 : u < (N : ℤ) + 1 := by nlinarith
+      omega
+    · have hcases : N = 1 ∨ N = 2 ∨ N = 3 := by omega
+      rcases hcases with rfl | rfl | rfl
+      · refine ⟨rfl, ?_⟩; norm_num at hsq; nlinarith
+      · exfalso
+        norm_num at hsq
+        have : u = 3 ∨ u ≤ 2 ∨ 4 ≤ u := by omega
+        rcases this with rfl | hle | hge <;> nlinarith
+      · exfalso
+        norm_num at hsq
+        have : u = 4 ∨ u ≤ 3 ∨ 5 ≤ u := by omega
+        rcases this with rfl | hle | hge <;> nlinarith
+  · right
+    have hsq : u ^ 2 = (N : ℤ) ^ 2 := by linarith
+    have huN : u = (N : ℤ) := by nlinarith
+    exact ⟨huN, hm⟩
+
+/-- Exact ramification residue characterization for `q ∈ {5, 13, 17, 29, 37}` (Wave 22). -/
+theorem Q_ram_small_primes_iff (N : ℕ) :
+    (5 ∣ N ^ 2 + 4 ↔ N % 5 = 1 ∨ N % 5 = 4) ∧
+    (13 ∣ N ^ 2 + 4 ↔ N % 13 = 3 ∨ N % 13 = 10) ∧
+    (17 ∣ N ^ 2 + 4 ↔ N % 17 = 8 ∨ N % 17 = 9) ∧
+    (29 ∣ N ^ 2 + 4 ↔ N % 29 = 5 ∨ N % 29 = 24) ∧
+    (37 ∣ N ^ 2 + 4 ↔ N % 37 = 12 ∨ N % 37 = 25) := by
+  have hmod : ∀ q : ℕ, (q ∣ N ^ 2 + 4 ↔ ((N % q) ^ 2 + 4) % q = 0) := by
+    intro q
+    rw [Nat.dvd_iff_mod_eq_zero]
+    simp [Nat.add_mod, Nat.pow_mod]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · rw [hmod 5]; have h := Nat.mod_lt N (by norm_num : 0 < 5)
+    generalize N % 5 = r at h ⊢; interval_cases r <;> decide
+  · rw [hmod 13]; have h := Nat.mod_lt N (by norm_num : 0 < 13)
+    generalize N % 13 = r at h ⊢; interval_cases r <;> decide
+  · rw [hmod 17]; have h := Nat.mod_lt N (by norm_num : 0 < 17)
+    generalize N % 17 = r at h ⊢; interval_cases r <;> decide
+  · rw [hmod 29]; have h := Nat.mod_lt N (by norm_num : 0 < 29)
+    generalize N % 29 = r at h ⊢; interval_cases r <;> decide
+  · rw [hmod 37]; have h := Nat.mod_lt N (by norm_num : 0 < 37)
+    generalize N % 37 = r at h ⊢; interval_cases r <;> decide
+
+/-- Universal ramification parity for `N = 2 * 3^b * 7^c` at `q = 5` (Wave 22):
+`5 ∣ (2 * 3^b * 7^c)^2 + 4 ↔ Odd (b + c)`. -/
+theorem two_mul_three_pow_mul_seven_pow_ram_five (b c : ℕ) :
+    5 ∣ (2 * 3 ^ b * 7 ^ c) ^ 2 + 4 ↔ Odd (b + c) := by
+  rw [← ZMod.natCast_eq_zero_iff]
+  push_cast
+  have h7 : (7 : ZMod 5) = -3 := by decide
+  have h3sq : (3 : ZMod 5) ^ 2 = -1 := by decide
+  have h2eq : (2 : ZMod 5) = -3 := by decide
+  rw [h7, h2eq]
+  have hbase : (-3 : ZMod 5) * (3 : ZMod 5) ^ b * (-3 : ZMod 5) ^ c =
+      (-1 : ZMod 5) ^ (c + 1) * (3 : ZMod 5) ^ (b + c + 1) := by
+    rw [neg_eq_neg_one_mul (3 : ZMod 5), mul_pow, pow_add, pow_succ, pow_succ]
+    ring
+  rw [hbase, mul_pow]
+  have hm1sq : ((-1 : ZMod 5) ^ (c + 1)) ^ 2 = 1 := by
+    rw [← pow_mul, mul_comm, pow_mul]; norm_num
+  rw [hm1sq, one_mul, ← pow_mul, mul_comm (b + c + 1) 2, pow_mul, h3sq]
+  rcases Nat.even_or_odd (b + c) with hev | hod
+  · obtain ⟨t, ht⟩ := hev
+    rw [ht, show t + t + 1 = 2 * t + 1 by omega, pow_succ, pow_mul]
+    have hne : ¬ Odd (t + t) := Nat.not_odd_iff_even.mpr ⟨t, rfl⟩
+    simp only [hne, iff_false]
+    norm_num
+    decide
+  · obtain ⟨t, ht⟩ := hod
+    rw [ht, show 2 * t + 1 + 1 = 2 * (t + 1) by omega, pow_mul]
+    have hodd : Odd (2 * t + 1) := ⟨t, rfl⟩
+    simp only [hodd, iff_true]
+    norm_num
+    decide
 
 end ProofGen.A109905

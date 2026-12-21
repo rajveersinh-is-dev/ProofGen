@@ -1,0 +1,17 @@
+Do NOT call any tools. Strictly OEIS A109905 ONLY (do not mention any other problem). Be concise (500-650 words).
+Write an exciting, completely rigorous analytic/sieve number theory report for Project A109905 Wave 22 Agent 4:
+**Uniform-in-`N` Almost-Prime (`P_r`) Theorem for `P_N(k) = k(N - k) + 1` on `1 <= k <= floor(N/2)`!**
+For any large `N`, consider the set `A_N = {P_N(k) : 1 <= k <= floor(N/2)}`.
+- Size of elements: `M = max_{k} P_N(k) <= N^2 / 4 + 1` (so `log M = 2 log N + O(1)`).
+- Cardinality of sequence: `|A_N| = floor(N/2) = L` (so `log L = log N - log 2`).
+- Congruence count: for any squarefree `d` with `gcd(d, 2) = 1`, `#{k in [1, L] : d | P_N(k)} = (rho_N(d)/d) L + r_d`, where `|r_d| <= rho_N(d) <= 2^{omega(d)}`, and `rho_N(p) = 1 + chi_{N^2+4}(p)` for odd `p`.
+- Level of distribution in `L`: for **ANY** `D = L^{1 - eps} = N^{1 - eps}`, the remainder sum satisfies
+  `sum_{d <= D, d sqfree} |r_d| <= sum_{d <= D} 2^{omega(d)} << D log D << L^{1 - eps/2}`!
+  Notice this is **completely elementary and 100% UNIFORM in `N`** (zero Bombieri–Vinogradov, zero character sums needed for the remainder!).
+1. **Compute the exact sieve ratio `u = log M / log D`:** Since `M ~ N^2 / 4` and `D = N^{1 - eps}`, `u = 2 + 2 eps / (1 - eps) = 2 + O(eps)`.
+2. **Apply Richert's (1969) / Halberstam–Richert (Theorem 9.1 / 9.7) weighted sieve (linear sieve `kappa = 1`):**
+   With level `D = M^{alpha}` where `alpha = 1/2 - eps`, Richert's weighted sieve yields `P_r` whenever `r > 1/alpha - 1`? Wait — check the exact formula in Halberstam–Richert Ch. 9 (`g = deg(F) = 2`, `alpha = 1/2 - eps` gives `u = 2 + O(eps)`): for `u = 2` (linear sieve, `M = X^2, D = X^{1-eps}`), **does Richert's weighted sieve give `P_3` or `P_2`?** (Recall: `n^2 + 1` has `M = X^2, D = X^{1-eps}` and Richert 1969 proves `P_3` unconditionally, while Iwaniec 1978 needed his bilinear/half-dimensional sieve trick to reach `P_2`!! CHECK the exact constant `Lambda_r` in Halberstam–Richert Thm 9.7 for `g = 2`: `r = 2` requires `u < 2.139`? No, for `alpha = 1/2` (`theta = 1/2` in `X`), `n^2 + 1` gives `P_3` with Richert 1969 and `P_2` with Iwaniec 1978!).
+3. **CRITICAL UNIFORMITY CHECK — Siegel Zeros of `L(s, chi_{N^2+4})`!!**
+   The main term is proportional to `L * prod_{p < z} (1 - rho_N(p)/p)`. Because `rho_N(p) = 1 + chi_D(p)` depends on `N`, the Euler product is `≍ 1 / (L(1, chi_D) * log z)` (WAIT: check the sign! `prod_{p < z} (1 - (1+chi_D(p))/p) ~ c / (log z * L(1, chi_D))` — so by Siegel's theorem `L(1, chi_D) << (log D)`, wait: by `Pólya-Vinogradov`, `L(1, chi_D) << log D`, so `1/L(1, chi_D) >> 1/log N` — **NO Siegel-zero issue for the LOWER bound on `1/L(1, chi_D)`!!** Wait — what about the **UPPER** bound on `prod` in the error term `V(z)`? We need `V(z) >> 1 / (log N)^2` which is **totally elementary and effective**, AND we need `sum_{p < z} rho_N(p)/p` vs `sum_{p < z} 1/p` (`kappa = 1` vs `kappa = 2`!). **Check `sum_{p < z} chi_D(p)/p` carefully!** That depends on `L(1, chi_D)` from BELOW (`1/L(1, chi_D) <<_eps D^eps`) which is fine? Actually for the **sieve dimension `kappa = 1`**, `prod_{w <= p < z} (1 - rho_N(p)/p)^{-1} <= (log z / log w) * K` needs `prod_{w <= p < z} (1 - chi_D(p)/p)^{-1} <= K`!)
+   Audit this with 100% honesty and give the exact verdict on whether **`P_3` (or `P_2`) holds uniformly for ALL large `N` unconditionally!**
+End with a 3-line summary.

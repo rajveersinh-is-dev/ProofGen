@@ -562,7 +562,8 @@ theorem chi8_quad_pos (s : ℝ) (hs : 0 < s) (k : ℕ) :
   have hanti : StrictAntiOn g (Set.Ioi 0) := by
     refine strictAntiOn_of_deriv_neg (convex_Ioi 0) ?_ ?_
     · refine ContinuousOn.sub ?_ ?_
-      · exact fun x hx => (Real.continuousAt_rpow_const x (-s) (Or.inl (ne_of_gt hx))).continuousWithinAt
+      · exact fun x hx =>
+          (Real.continuousAt_rpow_const x (-s) (Or.inl (ne_of_gt hx))).continuousWithinAt
       · intro x hx
         have h2pos : 0 < x + 2 := by linarith [hx.out]
         exact (ContinuousAt.comp (f := fun t : ℝ => t + 2) (g := fun t : ℝ => t ^ (-s))
@@ -880,5 +881,34 @@ theorem even_n_two_adic_count {m : ℕ} (hm : Odd m) :
       ring
   rw [hbij, Finset.card_image_of_injective _ (fun a b h => by omega), Finset.card_range]
   omega
+
+/-- True per-prime covering ordering for Programme B (Wave 22): for every real `q ≥ 5`,
+minimizing survivors yields `Q_in (1 - 2/q) < Q_out geom. mean √(1 - 2/q) < Q_ram (1 - 1/q) < 1`,
+and `(1 - 2/q) < (1 - 1/q)^2` (so in log-survival per bit, `Q_in` beats `Q_ram` by strictly
+more than a factor of `2`). -/
+theorem covering_per_prime_ordering {q : ℝ} (hq : 5 ≤ q) :
+    1 - 2 / q < Real.sqrt (1 - 2 / q) ∧
+    Real.sqrt (1 - 2 / q) < 1 - 1 / q ∧
+    1 - 1 / q < 1 ∧
+    1 - 2 / q < (1 - 1 / q) ^ 2 := by
+  have hq0 : 0 < q := by linarith
+  have hpos : 0 < 1 - 2 / q := by
+    have : 2 / q < 1 := (div_lt_one hq0).mpr (by linarith)
+    linarith
+  have hlt1 : 1 - 2 / q < 1 := by
+    have : 0 < 2 / q := div_pos (by norm_num) hq0
+    linarith
+  have h1pos : 0 < 1 - 1 / q := by
+    have : 1 / q < 1 := (div_lt_one hq0).mpr (by linarith)
+    linarith
+  have hsq : 1 - 2 / q < (1 - 1 / q) ^ 2 := by
+    have : 0 < (1 / q) ^ 2 := sq_pos_of_pos (div_pos one_pos hq0)
+    linarith [show (1 - 1 / q) ^ 2 = 1 - 2 / q + (1 / q) ^ 2 by ring]
+  refine ⟨?_, ?_, ?_, hsq⟩
+  · have hmul : (1 - 2 / q) ^ 2 < 1 - 2 / q := by nlinarith
+    exact (Real.lt_sqrt hpos.le).mpr hmul
+  · exact (Real.sqrt_lt' h1pos).mpr hsq
+  · have : 0 < 1 / q := div_pos one_pos hq0
+    linarith
 
 end ProofGen.A109905
