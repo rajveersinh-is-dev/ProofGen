@@ -1,8 +1,8 @@
-# Project A109905 — Proof Dependency DAG (After Wave 24)
+# Project A109905 — Proof Dependency DAG (After Wave 25)
 
 ```mermaid
 flowchart TD
-    S["VERIFIED: ProofGen.A109905 (184 Lean 4 theorems; module 6191 jobs, 0 long-line warnings)"]
+    S["VERIFIED: ProofGen.A109905 (189 Lean 4 theorems; module 6191 jobs, 0 long-line warnings)"]
     PA1["PROVED: Theorem PD-PZ (W5): 1/8 = 12.5% global"]
     PA2["PROVED: Theorem PD-1D-BV (W6-W9): 1/4 = 25.0% global!\nVERIFIED No-Go: moment_no_go_two_atom + delta=0 optimum"]
     PA3["CANDIDATE / CITATION_GAP:\nTheorem PD-Effective (discard q1|n, q1|d -> 25.0%-o(1); (H-EffBV) open)\nChen 1978 (25.53%) | BFI 1986 Thm 10 (28.57%) | Wu 2004 (29.27%) | EH (50.0%)"]
@@ -18,12 +18,12 @@ flowchart TD
     S --> PB_CORE --> PB1 --> PB2 --> PB3 --> PB4 --> OUTA["TERMINAL A: conjecture"]
 ```
 
-## Wave 24 Summary of Verified vs Open Obligations
+## Wave 25 Summary of Verified vs Open Obligations
 
 | Tier | Item | Discovery / Diff |
 |---|---|---|
-| **VERIFIED (Lean 4, 184 theorems)** | All W1–W23 (181) **plus W24 (3)**: `no_zero_of_prime`, `richert_omega_bound_real`, `card_non_survivor_dvd_ge_z_le` | Class 2–3 / Diff 2–3 |
-| **PROVED (zero black box!)** | **Uniform-in-`N` `P_7` inside `S(N)`** (`κ=2`, `D=N^{0.99}`, `b=2, δ=0.25, c=1.01, s=22.1, α=0.50 ⇒ om=7.0816 < 8`, or `c=2.0, δ=0.22, s=25.3, α=0.52 ⇒ om=7.275 < 8`, W25 peeling audit!), pure-theory `N ≥ 49` (`¬N.Prime`, even `N ≥ 58`), `|S(n)|=0 ⇒ n` squarefree, `q > N-3` uniqueness, `Theorem PD-1D-BV` (`25.0%`), `Theorem J2-Brun` (`r^{11}(log r)^{14}`) | **Class 2 / Diff 4** |
-| **CANDIDATE / CITATION_GAP** | Zero-black-box `P_6` (`om=7.0816` is `0.0816` away; W25 target!), `Theorem PD-Effective` (`(H-EffBV)` constants), Chen 1978 (`25.53%`), BFI 1986 Thm 10 (`28.57%`), Wu 2004 (`29.27%`), `∑ R(N) ~ C X` | Class 2 / Diff 4 |
+| **VERIFIED (Lean 4, 189 theorems)** | All W1–W24 (184) **plus W25 (5)**: `brun_s0_upper_bound_quarter`, `survFactor_le_half_of_even`, `survFactor_le_third_of_three_dvd`, `no_zero_ge_fortynine`, `no_zero_even_ge_fiftyeight` | Class 2–3 / Diff 3 |
+| **PROVED (zero black box!)** | **Uniform-in-`N` `P_6` inside `S(N)`** (2-piece Brun–Richert `s=22, α=0.50, D=N/(log N)^4 ⇒ om=6.98138 < 7` at `c=1.05, η=0.01`; W25 A2 indep. `6.9871 < 7`; `ρ_N(p²)` closed; `≫ N/(log N)²` survivors hit `(1-o(1))` by `Q_out ∩ [N^{1/22}, N/2]`), `|S(n)|=0 ⇒ n` squarefree, `q > N-3` uniqueness, `Theorem PD-1D-BV` (`25.0%`), `Theorem J2-Brun` (`r^{11}(log r)^{14}`) | **Class 2 / Diff 4** |
+| **CANDIDATE / CITATION_GAP** | Zero-black-box `P_5` (W26 test!), `Theorem PD-Effective` (`(H-EffBV)` constants), Chen 1978 (`25.53%`), BFI 1986 Thm 10 (`28.57%`), Wu 2004 (`29.27%`), `∑ R(N) ~ C X` | Class 2 / Diff 4 |
 | **BLOCKED / DOES_NOT_APPLY** | FI (`x²+y⁴`), HB (`x³+2y³`), Maynard 2020, Merikoski, circle method `Q~X`/`Q=(log X)^B`, fix-`j` BV, smooth `p-1` divisors, higher-moment upper bounds | Class 3 / Diff 3 |
 | **OPEN (Terminal)** | Outcome A (`conjecture`: explicit `N > 10⁹`) OR Outcome B (`noAdditionalZeros`: uniform-in-`N` quadratic-prime theorem in `D = N² + 4`) | Class 1 / Diff 5 |

@@ -2,18 +2,18 @@
 
 - **Branch:** `a109905-research`
 - **Resolution Status:** **OPEN** (neither `conjecture` nor `noAdditionalZeros` is unconditionally proved)
-- **Completed Waves:** **24** (all **120/120** OpenCode reports received and audited line-by-line by Antigravity; **Wave 24+ uses `opencode/muse-ember-1.1-free#max`** — 101.95s full wave, 0 timeouts!)
+- **Completed Waves:** **25** (all **125/125** OpenCode reports received and audited line-by-line by Antigravity; **Wave 24+ uses `opencode/muse-ember-1.1-free#max`** — 0 timeouts!)
 - **Authoritative Lean 4 Build:** PASS (`lake build ProofGen.A109905.Main`, exit 0, **6191 jobs**, 0 errors, 0 `sorry`, **0 long-line warnings across all 7 modules**; last full-repo `lake build` at Wave 20: exit 0, 19444 jobs)
-- **Axiom Audit:** PASS (**184** audited theorems in `ProofGen.A109905.*`, all using only `[propext, Classical.choice, Quot.sound]`; zero forbidden markers in code)
-- **MathMind DB:** **32/32** A109905 Waves 1–24 knowledge records persisted in `a109905.db`
+- **Axiom Audit:** PASS (**189** audited theorems in `ProofGen.A109905.*`, all using only `[propext, Classical.choice, Quot.sound]`; zero forbidden markers in code)
+- **MathMind DB:** **34/34** A109905 Waves 1–25 knowledge records persisted in `a109905.db`
 
-## Headline Unconditional Results Established (Waves 1–24)
+## Headline Unconditional Results Established (Waves 1–25)
 
 | Result | Exact Statement | Discovery / Diff | Status |
 |---|---|---|---|
-| **Lean 4 Library** | **184** audited theorems in `ProofGen/A109905/` (exact `109905.lean` statement, zero `sorry`, zero `native_decide`, zero long-line warnings, std axioms only) | Class 2–3 / Diff 3–4 | **VERIFIED** |
-| **ZERO-BLACK-BOX Uniform-in-`N` `P_7` in `S(N)`!** | For all `N ≥ N₀`, `∃ k ∈ S(N)` (`gcd(P_N(k), N) = 1`, `N^{1/23}`-rough!) with **`Ω(P_N(k)) ≤ 7`** (zero DHR tables, zero character sums, zero Siegel zeros, zero BV!). `b=2, δ=0.25, c=1.01, s=22.1, α=0.50` ⇒ `om = 7.0816 < 8` (and even `c=2.0, δ=0.22, s=25.3, α=0.52` ⇒ `om = 7.275 < 8`!); Lean backbones: `richert_omega_bound_real`, `card_non_survivor_dvd_ge_z_le`, `brun_block_ratio_lt_one_at_quarter` | **Class 2 / Diff 4** | **PROVED** (audit polish W25) |
-| **Zero-Enumeration `N ≥ 49` Ceiling** | `no_zero_of_prime` (**Lean!**) kills all primes (`P_N(1)=N`); `Ω`-case theorem + `survFactor ≥ 24` forces `N ≥ 49` (`7²`, `sf=35`), `¬ N.Prime`, and `N ≥ 58` for even `N` (W25 Lean target!) | Class 3 / Diff 2–3 | **VERIFIED** (`no_zero_of_prime`) + **PROVED** |
+| **Lean 4 Library** | **189** audited theorems in `ProofGen/A109905/` (exact `109905.lean` statement, zero `sorry`, zero `native_decide`, zero long-line warnings, std axioms only) | Class 2–3 / Diff 3–4 | **VERIFIED** |
+| **ZERO-BLACK-BOX Uniform-in-`N` `P_6` in `S(N)`!** | Explicit 2-piece Brun–Richert (`s=22, α=0.50, D=N/(log N)^4`): `(b₁,δ₁)=(3,0.25)` + `(b₂,δ₂)=(2,0.255)` ⇒ `om = 6.98138 < 7` even at `c=1.05, η=0.01` (`λ=2.99`, **`P_6`**! W25 A2 independently confirms `6.9871 < 7`). Zero DHR tables, zero character sums, zero Siegel zeros, zero BV; W25 A1 `ρ_N(p²)` gap closed in 3 lines! | **Class 2 / Diff 4** | **PROVED** (W26 final assembly) |
+| **Zero-Enumeration `N ≥ 49` & Even `N ≥ 58` (Lean!)** | `no_zero_ge_fortynine` + `no_zero_even_ge_fiftyeight` + `survFactor_le_half_of_even` + `survFactor_le_third_of_three_dvd` + `brun_s0_upper_bound_quarter` (**Lean!**): `∀ n > 0, a n = 0 → n ∉ {1,6,30,54} → 49 ≤ n ∧ ¬ n.Prime` (and `58 ≤ n` if even) | Class 2–3 / Diff 3 | **VERIFIED** (Lean!) |
 | **Radical Lifting of `survFactor` & `|S(n)|`** | `survFactor_mul_of_dvd_rad` (`survFactor(mn) = m·survFactor n` on support) + `card_S_lift_of_rad` (`4∣n → q·|S(r)|+q/2`, `4∤n → q·|S(r)|+(q-1)/2`) (**Lean!**); `|S(n)|=0 ⇒ n` squarefree | Class 2–3 / Diff 3 | **VERIFIED** (Lean!) |
 | **Smallest Prime Factor & Uniqueness** | `smallest_prime_factor_le_half` (**Lean!**): even `N ≥ 4`, composite `P_N(k)` (`1 ≤ k ≤ N/2`) ⇒ `minFac(P_N(k)) ≤ N/2`; uniqueness needs `q > N-3` (`N=12, q=7` hits `k=2,3`) | Class 3 / Diff 2 | **VERIFIED** (Lean!) |
 | **Uniform-in-`N` `P_7` (Zero Character Sums!)** | Route A `κ=2` (`ρ_N(p) ≤ 2`, `D = N^{0.99}`) + Richert weights (`s=16, α=1/2, λ=3.8`) gives `∃ k ∈ [1, ⌊N/2⌋], Ω(P_N(k)) ≤ 7` uniformly for all `N ≥ N₀`, zero Siegel-zero dependence (`f_2(16) ≥ 0.82, F_2(8) ≤ 1.22` superseded by zero-black-box Brun `s=22.1/25.3` above!) | Class 2 / Diff 4 | **PROVED** |

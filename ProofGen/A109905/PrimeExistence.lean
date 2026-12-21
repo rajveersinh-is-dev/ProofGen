@@ -972,4 +972,20 @@ theorem richert_omega_bound_real (L : List ℕ) {y M lam : ℝ}
     div_le_div_of_nonneg_right hlogM hlogy.le
   linarith [hfull_eq L hpos, hfull_le L hpos]
 
+/-- Elementary upper-sieve limit bound for Brun's combinatorial sieve at `b = 2, δ = 1/4`
+(Wave 25): `2 * 2 + 2 / (exp (1 / 4) - 1) < 11.05`. -/
+theorem brun_s0_upper_bound_quarter :
+    (4 : ℝ) + 2 / (Real.exp (1 / 4 : ℝ) - 1) < (11.05 : ℝ) := by
+  have htaylor := Real.sum_le_exp_of_nonneg (x := (1 / 4 : ℝ)) (by norm_num) 4
+  have hge : (1 : ℝ) + 1 / 4 + 1 / 32 + 1 / 384 ≤ Real.exp (1 / 4 : ℝ) := by
+    have : ∑ i ∈ Finset.range 4, (1 / 4 : ℝ) ^ i / (i.factorial : ℝ) =
+        1 + 1 / 4 + 1 / 32 + 1 / 384 := by
+      simp [Finset.sum_range_succ, Nat.factorial]; norm_num
+    linarith
+  have hden : (109 : ℝ) / 384 ≤ Real.exp (1 / 4 : ℝ) - 1 := by linarith
+  have hdiv : 2 / (Real.exp (1 / 4 : ℝ) - 1) ≤ 2 / ((109 : ℝ) / 384) :=
+    div_le_div_of_nonneg_left (by norm_num) (by norm_num) hden
+  have hnum : 2 / ((109 : ℝ) / 384) < (7.05 : ℝ) := by norm_num
+  linarith
+
 end ProofGen.A109905
