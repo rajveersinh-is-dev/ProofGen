@@ -3,6 +3,8 @@ module
 public import ProofGen.A109905.Divisibility
 public import Mathlib.Data.Nat.Totient
 public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 /-!
 # OEIS A109905 — Prime-Forcing Theorems (Programme A)
@@ -533,5 +535,67 @@ theorem shifted_prime_centered_iff {n p u v : ℕ} (_hu : 1 ≤ u) (huv : u ≤ 
   · rintro ⟨hn, hfour⟩
     rw [← hn, hsub] at hfour
     exact ⟨hn, by omega⟩
+
+private lemma rpow_neg_strictAnti {a b s : ℝ} (ha : 0 < a) (hab : a < b) (hs : 0 < s) :
+    b ^ (-s) < a ^ (-s) := by
+  have hb : 0 < b := ha.trans hab
+  have hp : a ^ s < b ^ s := Real.rpow_lt_rpow ha.le hab hs
+  have hi := inv_lt_inv₀ (Real.rpow_pos_of_pos hb s) (Real.rpow_pos_of_pos ha s) |>.mpr hp
+  rwa [Real.rpow_neg ha.le, Real.rpow_neg hb.le]
+
+/-- Elementary positivity of every term pair in `L(s, χ₄)` for all `s > 0` (Wave 13–14):
+`(4k + 1)^{-s} - (4k + 3)^{-s} > 0`, closing the `q₁ = 4` case of `PD-Effective`. -/
+theorem chi4_pair_pos (s : ℝ) (hs : 0 < s) (k : ℕ) :
+    0 < ((4 * k + 1 : ℕ) : ℝ) ^ (-s) - ((4 * k + 3 : ℕ) : ℝ) ^ (-s) := by
+  have ha : 0 < ((4 * k + 1 : ℕ) : ℝ) := by positivity
+  have hab : ((4 * k + 1 : ℕ) : ℝ) < ((4 * k + 3 : ℕ) : ℝ) := by
+    exact_mod_cast (show 4 * k + 1 < 4 * k + 3 by omega)
+  linarith [rpow_neg_strictAnti ha hab hs]
+
+/-- Elementary positivity of every 4-term block in `L(s, χ₈)` for all `s > 0` (Wave 13–14):
+`((8k+1)^{-s} - (8k+3)^{-s}) - ((8k+5)^{-s} - (8k+7)^{-s}) > 0`, closing the `q₁ = 8`
+prerequisite of `PD-Effective` with zero numerical computation. -/
+theorem chi8_quad_pos (s : ℝ) (hs : 0 < s) (k : ℕ) :
+    0 < (((8 * k + 1 : ℕ) : ℝ) ^ (-s) - ((8 * k + 3 : ℕ) : ℝ) ^ (-s)) -
+      (((8 * k + 5 : ℕ) : ℝ) ^ (-s) - ((8 * k + 7 : ℕ) : ℝ) ^ (-s)) := by
+  let g : ℝ → ℝ := fun x => x ^ (-s) - (x + 2) ^ (-s)
+  have hanti : StrictAntiOn g (Set.Ioi 0) := by
+    refine strictAntiOn_of_deriv_neg (convex_Ioi 0) ?_ ?_
+    · refine ContinuousOn.sub ?_ ?_
+      · exact fun x hx => (Real.continuousAt_rpow_const x (-s) (Or.inl (ne_of_gt hx))).continuousWithinAt
+      · intro x hx
+        have h2pos : 0 < x + 2 := by linarith [hx.out]
+        exact (ContinuousAt.comp (f := fun t : ℝ => t + 2) (g := fun t : ℝ => t ^ (-s))
+          (Real.continuousAt_rpow_const (x + 2) (-s) (Or.inl (ne_of_gt h2pos)))
+          (continuousAt_id.add continuousAt_const)).continuousWithinAt
+    · intro x hx
+      rw [interior_Ioi] at hx
+      have h2pos : 0 < x + 2 := by linarith [hx.out]
+      have hd1 : HasDerivAt (fun t : ℝ => t ^ (-s)) ((-s) * x ^ (-s - 1)) x :=
+        Real.hasDerivAt_rpow_const (Or.inl (ne_of_gt hx))
+      have hd2 : HasDerivAt (fun t : ℝ => (t + 2) ^ (-s)) ((-s) * (x + 2) ^ (-s - 1)) x := by
+        have hadd : HasDerivAt (fun t : ℝ => t + 2) 1 x := (hasDerivAt_id x).add_const 2
+        have hpow : HasDerivAt (fun t : ℝ => t ^ (-s)) ((-s) * (x + 2) ^ (-s - 1)) (x + 2) :=
+          Real.hasDerivAt_rpow_const (Or.inl (ne_of_gt h2pos))
+        have hc := hpow.comp x hadd
+        simpa only [Function.comp_def, mul_one] using hc
+      have hdg : deriv g x = (-s) * (x ^ (-s - 1) - (x + 2) ^ (-s - 1)) := by
+        have hsub : HasDerivAt g ((-s) * x ^ (-s - 1) - (-s) * (x + 2) ^ (-s - 1)) x := by
+          exact hd1.sub hd2
+        rw [hsub.deriv]
+        ring
+      rw [hdg]
+      have hp : (x + 2) ^ (-(s + 1)) < x ^ (-(s + 1)) :=
+        rpow_neg_strictAnti hx (by linarith) (by linarith)
+      rw [show -s - 1 = -(s + 1) by ring]
+      exact mul_neg_of_neg_of_pos (by linarith) (sub_pos.mpr hp)
+  have hlt := hanti (show (0 : ℝ) < (8 * k + 1 : ℕ) by positivity)
+    (show (0 : ℝ) < (8 * k + 5 : ℕ) by positivity)
+    (by exact_mod_cast (show 8 * k + 1 < 8 * k + 5 by omega))
+  have h1 : (((8 * k + 1 : ℕ) : ℝ) + 2) = ((8 * k + 3 : ℕ) : ℝ) := by push_cast; ring
+  have h2 : (((8 * k + 5 : ℕ) : ℝ) + 2) = ((8 * k + 7 : ℕ) : ℝ) := by push_cast; ring
+  dsimp [g] at hlt
+  rw [h1, h2] at hlt
+  linarith
 
 end ProofGen.A109905
