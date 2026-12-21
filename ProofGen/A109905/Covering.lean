@@ -417,4 +417,75 @@ theorem a_zero_of_all_prime_dvd_lt {n : ℕ}
   obtain ⟨p, hpp, hpdvd, hplt⟩ := h k hk
   exact not_prime_of_dvd_of_lt hpp.one_lt hplt hpdvd hp
 
+/-- Exact rational upper bound for Brun's combinatorial sieve exponent `s₀`
+at `(b, δ) = (2, 1/4)` (Wave 10): using `41/32 = 1 + 1/4 + (1/4)²/2 ≤ exp(1/4)`,
+we have `(2 * 2 - 1) + 2 / (e_val - 1) ≤ 91 / 9 < 11` in pure `ℚ` arithmetic. -/
+theorem brun_s0_bound_rational {e_val : ℚ} (he : (41 : ℚ) / 32 ≤ e_val) :
+    (2 * 2 - 1 : ℚ) + 2 / (e_val - 1) < 11 := by
+  have he' : (9 : ℚ) / 32 ≤ e_val - 1 := by linarith
+  have hle : 2 / (e_val - 1) ≤ 2 / ((9 : ℚ) / 32) := by
+    gcongr
+  have hcalc : (3 : ℚ) + 2 / ((9 : ℚ) / 32) = (91 : ℚ) / 9 := by
+    norm_num
+  calc (2 * 2 - 1 : ℚ) + 2 / (e_val - 1)
+      = 3 + 2 / (e_val - 1) := by norm_num
+    _ ≤ 3 + 2 / ((9 : ℚ) / 32) := by linarith
+    _ = (91 : ℚ) / 9 := hcalc
+    _ < 11 := by norm_num
+
+/-- Exact squarefree divisor count backing Flag 2 of Theorem J2-Brun (Wave 10):
+for squarefree `d`, `τ(d) = 2 ^ ω(d)` identically (so `∑_{d ≤ D} 2^{ω(d)} = ∑_{d ≤ D} τ(d)`). -/
+theorem tau_eq_two_pow_card_primeFactors_of_squarefree {d : ℕ} (hd : Squarefree d) :
+    (Nat.divisors d).card = 2 ^ d.primeFactors.card := by
+  rw [Nat.card_divisors]
+  · have hfac : ∀ p ∈ d.primeFactors, d.factorization p = 1 := by
+      intro p hp
+      exact Nat.factorization_eq_one_of_squarefree hd (Nat.mem_primeFactors.mp hp).1
+        (Nat.mem_primeFactors.mp hp).2.1
+    rw [Finset.prod_congr rfl fun p hp => by rw [hfac p hp]]
+    simp
+  · exact hd.ne_zero
+
+/-- Disjointness and exhaustiveness of the Horn I / Horn I-bis / `Q_out` partition (Wave 10). -/
+theorem Q_disjoint_partition (N : ℕ) (Q : Finset ℕ) :
+    let Q_in := Q.filter (· ∣ N)
+    let Q_ram := Q.filter (fun q => q ∣ N ^ 2 + 4 ∧ ¬ q ∣ N)
+    let Q_out := Q.filter (fun q => ¬ q ∣ N ∧ ¬ q ∣ N ^ 2 + 4)
+    Disjoint Q_in Q_ram ∧ Disjoint Q_in Q_out ∧
+      Disjoint Q_ram Q_out ∧ Q_in ∪ (Q_ram ∪ Q_out) = Q := by
+  dsimp
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [Finset.disjoint_left]
+    intro q hq hq'
+    simp only [Finset.mem_filter] at hq hq'
+    exact hq'.2.2 hq.2
+  · rw [Finset.disjoint_left]
+    intro q hq hq'
+    simp only [Finset.mem_filter] at hq hq'
+    exact hq'.2.1 hq.2
+  · rw [Finset.disjoint_left]
+    intro q hq hq'
+    simp only [Finset.mem_filter] at hq hq'
+    exact hq'.2.2 hq.2.1
+  · ext q
+    simp only [Finset.mem_union, Finset.mem_filter]
+    constructor
+    · rintro (h | h | h) <;> exact h.1
+    · intro hq
+      by_cases h1 : q ∣ N
+      · exact Or.inl ⟨hq, h1⟩
+      · by_cases h2 : q ∣ N ^ 2 + 4
+        · exact Or.inr (Or.inl ⟨hq, h2, h1⟩)
+        · exact Or.inr (Or.inr ⟨hq, h1, h2⟩)
+
+/-- Upper bound `4 * P (2 * 3 ^ b) k ≤ 4 * 9 ^ b + 4` for `k ≤ 3 ^ b` (Wave 10). -/
+theorem P_two_mul_three_pow_four_mul_le {b k : ℕ} (hk3 : k ≤ 3 ^ b) :
+    4 * P (2 * 3 ^ b) k ≤ 4 * 9 ^ b + 4 := by
+  have h := four_mul_P_le (n := 2 * 3 ^ b) (k := k) (by omega)
+  have hsq : (2 * 3 ^ b) ^ 2 = 4 * 9 ^ b := by
+    calc (2 * 3 ^ b) ^ 2 = 4 * (3 ^ b) ^ 2 := by ring
+      _ = 4 * (3 ^ 2) ^ b := by rw [← pow_mul, mul_comm b 2, pow_mul]
+      _ = 4 * 9 ^ b := by norm_num
+  omega
+
 end ProofGen.A109905

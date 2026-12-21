@@ -336,6 +336,14 @@ theorem n_sq_add_four_eq_add_two_sq_sub_four_P_one {n : ℕ} (hn : 1 ≤ n) :
   rw [P_one_eq hn]
   ring
 
+/-- Odd-`n` representation (Wave 3 Agent 1 §3): for `k ≤ t`,
+`P (2 * t + 1) k + (t - k) * (t + 1 - k) = t * (t + 1) + 1`. -/
+theorem P_odd_eq_sub_mul_succ {t k : ℕ} (hk : k ≤ t) :
+    P (2 * t + 1) k + (t - k) * (t + 1 - k) = t * (t + 1) + 1 := by
+  unfold P
+  zify [hk, show k ≤ t + 1 by omega, show k ≤ 2 * t + 1 by omega]
+  ring
+
 /-- Corrected Agent 1 Theorem 4.3 (over `ℚ[X]`):
 if `g ^ 2 + 4 = q ^ 2` in `Polynomial ℚ`, then `g` must be constant (`g.natDegree = 0`).
 Note: unlike the original claim, infinitely many rational constants exist

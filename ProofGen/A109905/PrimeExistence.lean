@@ -514,4 +514,24 @@ theorem phi_mul_ge_mul_phi (a b : ℕ) : a.totient * b.totient ≤ (a * b).totie
     simpa [g, mul_comm, mul_left_comm, mul_assoc] using Nat.totient_gcd_mul_totient_mul a b
   nlinarith
 
+/-- Centered 3-variable shifted-prime equivalence (Wave 10):
+for `1 ≤ u ≤ v` and `1 ≤ p`,
+`u + v = n ∧ u * v = p - 1 ↔ u + v = n ∧ 4 * p = n ^ 2 + 4 - (v - u) ^ 2`. -/
+theorem shifted_prime_centered_iff {n p u v : ℕ} (_hu : 1 ≤ u) (huv : u ≤ v) (hp : 1 ≤ p) :
+    (u + v = n ∧ u * v = p - 1) ↔
+      (u + v = n ∧ 4 * p = n ^ 2 + 4 - (v - u) ^ 2) := by
+  have hdiff : (v - u) ^ 2 + 4 * (u * v) = (u + v) ^ 2 := by
+    nlinarith [Nat.sub_add_cancel huv]
+  have hsub : (u + v) ^ 2 + 4 - (v - u) ^ 2 = 4 * (u * v) + 4 := by
+    omega
+  constructor
+  · rintro ⟨hn, hmul⟩
+    have hp_eq : p = u * v + 1 := by omega
+    refine ⟨hn, ?_⟩
+    rw [hp_eq, ← hn, hsub]
+    ring
+  · rintro ⟨hn, hfour⟩
+    rw [← hn, hsub] at hfour
+    exact ⟨hn, by omega⟩
+
 end ProofGen.A109905
