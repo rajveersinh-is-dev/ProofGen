@@ -268,4 +268,198 @@ theorem card_dvd_P_le_two_of_gt_half {p n : ℕ} (hp : p.Prime) (hgt : n / 2 < p
   have e13 := sym k₁ k₃ h1a h1b h3a h3b hne31.symm h1c h3c
   omega
 
+/-- Exact prime-divisor survival characterization for `p ∣ n` (Wave 6):
+for any prime `p ∣ n` and `k ≤ n`, `p ∤ P n k` iff `k` is even (for `p = 2`)
+or `k % p ≠ 1 ∧ k % p ≠ p - 1` (for odd `p`). -/
+theorem not_dvd_P_iff_survivor_of_prime_dvd {p n k : ℕ} (hp : p.Prime) (hpn : p ∣ n) (hkn : k ≤ n) :
+    ¬ p ∣ P n k ↔ (if p = 2 then Even k else k % p ≠ 1 ∧ k % p ≠ p - 1) := by
+  have : Fact p.Prime := ⟨hp⟩
+  have hzmod_mul : ∀ a b : ZMod p, a * b = 0 ↔ a = 0 ∨ b = 0 := by
+    intro a b
+    constructor
+    · intro hab
+      have hcast : ((a.val * b.val : ℕ) : ZMod p) = 0 := by
+        push_cast
+        simpa [ZMod.natCast_zmod_val] using hab
+      have hd : p ∣ a.val * b.val := (ZMod.natCast_eq_zero_iff _ p).mp hcast
+      rcases hp.dvd_mul.mp hd with ha | hb
+      · left
+        have := (ZMod.natCast_eq_zero_iff a.val p).mpr ha
+        simpa [ZMod.natCast_zmod_val] using this
+      · right
+        have := (ZMod.natCast_eq_zero_iff b.val p).mpr hb
+        simpa [ZMod.natCast_zmod_val] using this
+    · rintro (rfl | rfl) <;> simp
+  have hcast : ((P n k : ℕ) : ZMod p) = 1 - (k : ZMod p) ^ 2 := by
+    unfold P
+    push_cast [hkn]
+    have hn0 : (n : ZMod p) = 0 := (ZMod.natCast_eq_zero_iff n p).mpr hpn
+    rw [hn0]
+    ring
+  rw [← ZMod.natCast_eq_zero_iff, hcast]
+  split_ifs with hp2
+  · subst hp2
+    have hiff : ¬ ((1 : ZMod 2) - (k : ZMod 2) ^ 2 = 0) ↔ (k : ZMod 2) = 0 := by
+      have hk : (k : ZMod 2) = 0 ∨ (k : ZMod 2) = 1 := by
+        have := ZMod.val_lt (k : ZMod 2)
+        have hval := (ZMod.natCast_zmod_val (k : ZMod 2)).symm
+        match h : (k : ZMod 2).val with
+        | 0 => left; rw [hval, h]; rfl
+        | 1 => right; rw [hval, h]; rfl
+        | m + 2 => omega
+      rcases hk with h | h <;> simp [h]
+    rw [hiff, ZMod.natCast_eq_zero_iff, even_iff_two_dvd]
+  · have hfac : (1 : ZMod p) - (k : ZMod p) ^ 2 = (1 - (k : ZMod p)) * (1 + (k : ZMod p)) := by
+      ring
+    rw [hfac, hzmod_mul, not_or]
+    have h1 : ¬ ((1 : ZMod p) - (k : ZMod p) = 0) ↔ k % p ≠ 1 := by
+      rw [sub_eq_zero, eq_comm]
+      have hne : ((1 : ℕ) : ZMod p) = (1 : ZMod p) := by simp
+      rw [← hne, ZMod.natCast_eq_natCast_iff]
+      simp [Nat.ModEq, Nat.mod_eq_of_lt hp.one_lt]
+    have h2 : ¬ ((1 : ZMod p) + (k : ZMod p) = 0) ↔ k % p ≠ p - 1 := by
+      have hsum : (1 : ZMod p) + (k : ZMod p) = 0 ↔ (k : ZMod p) = ((p - 1 : ℕ) : ZMod p) := by
+        have hp1 : ((p - 1 : ℕ) : ZMod p) = -1 := by
+          have h := Nat.sub_add_cancel hp.one_le
+          have h0 : ((p - 1 + 1 : ℕ) : ZMod p) = 0 := by rw [h]; simp
+          push_cast at h0
+          exact eq_neg_of_add_eq_zero_left h0
+        rw [hp1, add_comm]
+        exact add_eq_zero_iff_eq_neg
+      rw [hsum, ZMod.natCast_eq_natCast_iff]
+      have hlt : p - 1 < p := Nat.sub_lt hp.pos Nat.one_pos
+      simp [Nat.ModEq, Nat.mod_eq_of_lt hlt]
+    exact and_congr h1 h2
+
+open Classical in
+/-- Unified exact survivor-set symmetry for all `n ≥ 2` (Wave 6 Agent 4 corrected formula):
+`2 * |S(n)| + 1 = N_n + (if 4 ∣ n then 1 else 0)`.
+Notice `n = 12` gives `N_12 = 2`, `4 ∣ 12`, `|S(12)| = 1` (`S(12) = {6}`). -/
+theorem surv_half_card_eq {n : ℕ} (hn : 2 ≤ n) :
+    2 * ((Finset.Icc 1 (n / 2)).filter fun k =>
+      ∀ p ∈ Finset.Icc 1 n, p.Prime → p ∣ n → ¬ p ∣ P n k).card + 1 =
+      ((Finset.range n).filter fun k =>
+        ∀ p ∈ Finset.Icc 1 n, p.Prime → p ∣ n → ¬ p ∣ P n k).card +
+        if 4 ∣ n then 1 else 0 := by
+  set pred : ℕ → Prop := fun k => ∀ p ∈ Finset.Icc 1 n, p.Prime → p ∣ n → ¬ p ∣ P n k
+  set S_half := (Finset.Icc 1 (n / 2)).filter pred
+  set S_hi := (Finset.Icc (n / 2 + 1) (n - 1)).filter pred
+  set S_all := (Finset.range n).filter pred
+  have h0 : pred 0 := by
+    intro p _ hp _ hd
+    unfold P at hd
+    simp at hd
+    exact hp.ne_one hd
+  have hpart : S_all = insert 0 (S_half ∪ S_hi) := by
+    ext k
+    simp only [S_all, S_half, S_hi, Finset.mem_filter, Finset.mem_range,
+      Finset.mem_insert, Finset.mem_union, Finset.mem_Icc]
+    constructor
+    · rintro ⟨hk, hpk⟩
+      by_cases hz : k = 0
+      · exact Or.inl hz
+      · right
+        by_cases hle : k ≤ n / 2
+        · exact Or.inl ⟨⟨by omega, hle⟩, hpk⟩
+        · exact Or.inr ⟨⟨by omega, by omega⟩, hpk⟩
+    · rintro (rfl | ⟨⟨_, hk⟩, hpk⟩ | ⟨⟨_, hk⟩, hpk⟩)
+      · exact ⟨by omega, h0⟩
+      · exact ⟨by omega, hpk⟩
+      · exact ⟨by omega, hpk⟩
+  have h0_not : (0 : ℕ) ∉ S_half ∪ S_hi := by simp [S_half, S_hi]
+  have hdisj : Disjoint S_half S_hi := by
+    rw [Finset.disjoint_left]
+    intro k h1 h2
+    simp only [S_half, S_hi, Finset.mem_filter, Finset.mem_Icc] at h1 h2
+    omega
+  have hAll_card : S_all.card = 1 + S_half.card + S_hi.card := by
+    rw [hpart, Finset.card_insert_of_notMem h0_not, Finset.card_union_of_disjoint hdisj]
+    omega
+  have hSh : ((Finset.Icc 1 (n / 2)).filter fun k =>
+      ∀ p ∈ Finset.Icc 1 n, p.Prime → p ∣ n → ¬ p ∣ P n k) = S_half := by
+    ext k; simp [S_half, pred]
+  have hSa : ((Finset.range n).filter fun k =>
+      ∀ p ∈ Finset.Icc 1 n, p.Prime → p ∣ n → ¬ p ∣ P n k) = S_all := by
+    ext k; simp [S_all, pred]
+  rw [hSh, hSa]
+  by_cases hev : Even n
+  · obtain ⟨m, hm⟩ := hev
+    have hndiv : n = 2 * m := by omega
+    have hmid_mem : pred m ↔ 4 ∣ n := by
+      constructor
+      · intro hpm
+        have h2 : ¬ 2 ∣ P n m :=
+          hpm 2 (Finset.mem_Icc.mpr ⟨by omega, by omega⟩) Nat.prime_two (by omega)
+        have hevm : Even m := by
+          have := (not_dvd_P_iff_survivor_of_prime_dvd Nat.prime_two (by omega) (by omega)).mp h2
+          simpa using this
+        obtain ⟨t, ht⟩ := hevm
+        omega
+      · intro h4 p _ hp hpn
+        rw [not_dvd_P_iff_survivor_of_prime_dvd hp hpn (by omega)]
+        split_ifs with hp2
+        · obtain ⟨t, ht⟩ := h4
+          exact ⟨t, by omega⟩
+        · have hcop : Nat.Coprime p 2 :=
+            (Nat.coprime_primes hp Nat.prime_two).mpr hp2
+          have hpm : p ∣ m := hcop.dvd_of_dvd_mul_left (by rwa [← hndiv])
+          have hmod0 : m % p = 0 := Nat.mod_eq_zero_of_dvd hpm
+          have hp3 : 3 ≤ p := by have := hp.two_le; omega
+          omega
+    have hS_no_mid : S_hi.card = (S_half.erase m).card := by
+      refine Finset.card_bij (fun k _ => n - k) ?_ ?_ ?_
+      · intro k hk
+        simp only [S_hi, Finset.mem_erase, S_half, Finset.mem_filter, Finset.mem_Icc] at hk ⊢
+        refine ⟨by omega, ⟨by omega, by omega⟩, ?_⟩
+        intro p hpm hp hpn
+        have hsym : P n (n - k) = P n k := P_symm (by omega)
+        rw [hsym]
+        exact hk.2 p hpm hp hpn
+      · intro k₁ hk₁ k₂ hk₂ heq
+        simp only [S_hi, Finset.mem_filter, Finset.mem_Icc] at hk₁ hk₂
+        omega
+      · intro k hk
+        simp only [S_half, S_hi, Finset.mem_erase, Finset.mem_filter, Finset.mem_Icc] at hk ⊢
+        refine ⟨n - k, ⟨⟨by omega, by omega⟩, ?_⟩, by omega⟩
+        intro p hpm hp hpn
+        have hsym : P n (n - k) = P n k := P_symm (by omega)
+        rw [hsym]
+        exact hk.2.2 p hpm hp hpn
+    by_cases h4 : 4 ∣ n
+    · have hm_in : m ∈ S_half := by
+        simp only [S_half, Finset.mem_filter, Finset.mem_Icc]
+        exact ⟨⟨by omega, by omega⟩, hmid_mem.mpr h4⟩
+      have herase := Finset.card_erase_of_mem hm_in
+      rw [ite_eq_left h4, hAll_card, hS_no_mid, herase]
+      have hpos : 1 ≤ S_half.card := Finset.card_pos.mpr ⟨m, hm_in⟩
+      omega
+    · have hm_out : m ∉ S_half := by
+        simp only [S_half, Finset.mem_filter, Finset.mem_Icc]
+        intro h; exact h4 (hmid_mem.mp h.2)
+      rw [ite_eq_right h4, hAll_card, hS_no_mid, Finset.erase_eq_of_notMem hm_out]
+      omega
+  · have hnot4 : ¬ 4 ∣ n := fun h4 => hev (even_iff_two_dvd.mpr (dvd_trans (by decide : 2 ∣ 4) h4))
+    have hcard_hi : S_hi.card = S_half.card := by
+      refine Finset.card_bij (fun k _ => n - k) ?_ ?_ ?_
+      · intro k hk
+        simp only [S_hi, S_half, Finset.mem_filter, Finset.mem_Icc] at hk ⊢
+        refine ⟨⟨by omega, by omega⟩, ?_⟩
+        intro p hpm hp hpn
+        have hsym : P n (n - k) = P n k := P_symm (by omega)
+        rw [hsym]
+        exact hk.2 p hpm hp hpn
+      · intro k₁ hk₁ k₂ hk₂ heq
+        simp only [S_hi, Finset.mem_filter, Finset.mem_Icc] at hk₁ hk₂
+        omega
+      · intro k hk
+        simp only [S_half, S_hi, Finset.mem_filter, Finset.mem_Icc] at hk ⊢
+        have hne_half : 2 * k ≠ n := fun h => hev ⟨k, by omega⟩
+        refine ⟨n - k, ⟨⟨by omega, by omega⟩, ?_⟩, by omega⟩
+        intro p hpm hp hpn
+        have hsym : P n (n - k) = P n k := P_symm (by omega)
+        rw [hsym]
+        exact hk.2 p hpm hp hpn
+    rw [ite_eq_right hnot4, hAll_card, hcard_hi]
+    omega
+
 end ProofGen.A109905

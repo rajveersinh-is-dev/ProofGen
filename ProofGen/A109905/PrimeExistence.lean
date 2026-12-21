@@ -1,6 +1,7 @@
 module
 
 public import ProofGen.A109905.Divisibility
+public import Mathlib.Data.Nat.Totient
 
 /-!
 # OEIS A109905 — Prime-Forcing Theorems (Programme A)
@@ -392,5 +393,36 @@ theorem paley_zygmund_card_biUnion_ge {β : Type*} [DecidableEq β]
               Finset.sum_const, nsmul_eq_mul, ← Finset.mul_sum, ← Finset.sum_mul]
       _ = 2 * ((U.card : ℤ) * (∑ x ∈ U, f x ^ 2) - (∑ x ∈ U, f x) ^ 2) := by ring
   linarith
+
+/-- Exact linear-form elimination identity (Wave 6):
+for `p = P_n(k₁) = k₁(n - k₁) + 1`, we have `k₁ * P_n(k₂) = k₂ * p + (k₁ - k₂) * (1 + k₁ * k₂)`.
+Reduces `|A_{k₁} ∩ A_{k₂}|` to counting primes `p ≡ 1 (mod k₁)` with `(a p + b)/c` prime,
+enabling 1D Selberg + Bombieri–Vinogradov (`8 → 4`, global density `1/8 → 1/4 = 25%`). -/
+theorem linear_form_elim (k₁ k₂ n : ℤ) :
+    k₁ * (k₂ * (n - k₂) + 1) =
+      k₂ * (k₁ * (n - k₁) + 1) + (k₁ - k₂) * (1 + k₁ * k₂) := by
+  ring
+
+/-- Exact gcd identity for the eliminated linear form (Wave 6):
+`gcd(k₂, |(k₁ - k₂)(1 + k₁ k₂)|) = gcd(k₁, k₂)`. Dividing by `g = gcd(k₁, k₂)` makes
+`a = k₂/g` and `b = (k₁ - k₂)(1 + k₁ k₂)/g` coprime. -/
+theorem gcd_linear_form_elim (k₁ k₂ : ℕ) :
+    Nat.gcd k₂ (Int.natAbs ((k₁ - k₂ : ℤ) * (1 + (k₁ : ℤ) * (k₂ : ℤ)))) =
+      Nat.gcd k₁ k₂ := by
+  have h1 : Nat.gcd k₂ (Int.natAbs ((k₁ - k₂ : ℤ) * (1 + (k₁ : ℤ) * (k₂ : ℤ)))) =
+      Int.gcd (k₂ : ℤ) ((k₁ - k₂ : ℤ) * (1 + (k₁ : ℤ) * (k₂ : ℤ))) := by
+    rw [Int.gcd, Int.natAbs_natCast]
+  have h2 : Nat.gcd k₁ k₂ = Int.gcd (k₁ : ℤ) (k₂ : ℤ) := by
+    rw [Int.gcd, Int.natAbs_natCast, Int.natAbs_natCast]
+  have hX : ((k₁ - k₂ : ℤ) * (1 + (k₁ : ℤ) * (k₂ : ℤ))) =
+      (k₁ : ℤ) + ((k₁ : ℤ) ^ 2 - 1 - (k₁ : ℤ) * (k₂ : ℤ)) * (k₂ : ℤ) := by
+    ring
+  rw [h1, h2, hX, Int.gcd_add_mul_right_right, Int.gcd_comm]
+
+/-- Multiplicativity of Euler's totient for coprime primorial-index factorization (Wave 6):
+for `gcd(Q, m) = 1`, `(Q * m).totient = Q.totient * m.totient`. -/
+theorem totient_primorial_mul_split (Q m : ℕ) (h : Nat.Coprime Q m) :
+    (Q * m).totient = Q.totient * m.totient :=
+  Nat.totient_mul h
 
 end ProofGen.A109905
