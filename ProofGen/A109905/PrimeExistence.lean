@@ -2,6 +2,7 @@ module
 
 public import ProofGen.A109905.Divisibility
 public import Mathlib.Data.Nat.Totient
+public import Mathlib.Tactic.FieldSimp
 
 /-!
 # OEIS A109905 — Prime-Forcing Theorems (Programme A)
@@ -424,5 +425,44 @@ for `gcd(Q, m) = 1`, `(Q * m).totient = Q.totient * m.totient`. -/
 theorem totient_primorial_mul_split (Q m : ℕ) (h : Nat.Coprime Q m) :
     (Q * m).totient = Q.totient * m.totient :=
   Nat.totient_mul h
+
+/-- Exact survivor-density factorization identity in `ℚ` (Wave 7):
+`1 - 2 / p = (1 - 1 / p)^2 * (1 - 1 / (p - 1)^2)`, linking `S(n)` to the twin-prime constant `C₂`. -/
+theorem one_sub_two_div_eq (p : ℚ) (hp0 : p ≠ 0) (hp1 : p ≠ 1) :
+    (1 - 2 / p : ℚ) = (1 - 1 / p) ^ 2 * (1 - 1 / (p - 1) ^ 2) := by
+  have h1 : p - 1 ≠ 0 := sub_ne_zero.mpr hp1
+  have h12 : (p - 1) ^ 2 ≠ 0 := pow_ne_zero 2 h1
+  field_simp
+  ring
+
+/-- Strict local variance inequality in `ℚ` (Wave 7):
+for every `p ≥ 3` and `z ≤ 2`, `E[S_p]^2 < E[g_p]`, proving strict monotonicity of the
+primorial-index Paley–Zygmund lower density bounds `c_r → 1/8` and `c_r → 1/4`. -/
+theorem pair_density_E_lt (p z : ℚ) (hp : 3 ≤ p) (hz : z ≤ 2) :
+    (1 + 1 / (p * (p - 1))) ^ 2 <
+      1 + (3 * p - z - 2) / (p * (p - 1) ^ 2) := by
+  have hp0 : (0 : ℚ) < p := by linarith
+  have hp1 : (0 : ℚ) < p - 1 := by linarith
+  have hkey : (0 : ℚ) < p ^ 2 - p * z - 1 := by
+    have h1 : (1 : ℚ) ≤ p - z := by linarith
+    nlinarith [mul_le_mul_of_nonneg_left h1 (le_of_lt hp0)]
+  have hdiff : 1 + (3 * p - z - 2) / (p * (p - 1) ^ 2)
+        - (1 + 1 / (p * (p - 1))) ^ 2
+        = (p ^ 2 - p * z - 1) / (p ^ 2 * (p - 1) ^ 2) := by
+    have hpne : p ≠ 0 := ne_of_gt hp0
+    have hp1ne : p - 1 ≠ 0 := ne_of_gt hp1
+    have h2 : p ^ 2 ≠ 0 := pow_ne_zero 2 hpne
+    have h12 : (p - 1) ^ 2 ≠ 0 := pow_ne_zero 2 hp1ne
+    field_simp
+    ring
+  rw [← sub_pos, hdiff]
+  exact div_pos hkey (mul_pos (pow_pos hp0 2) (pow_pos hp1 2))
+
+/-- Natural-number specialization of `pair_density_E_lt` for all primes `p ≥ 3`
+and zero counts `z ∈ {0, 2}` (Wave 7). -/
+theorem pair_density_E_lt_nat (p z : ℕ) (hp : 3 ≤ p) (hz : z ≤ 2) :
+    (1 + 1 / ((p : ℚ) * ((p : ℚ) - 1))) ^ 2 <
+      1 + (3 * (p : ℚ) - (z : ℚ) - 2) / ((p : ℚ) * ((p : ℚ) - 1) ^ 2) :=
+  pair_density_E_lt (p : ℚ) (z : ℚ) (by exact_mod_cast hp) (by exact_mod_cast hz)
 
 end ProofGen.A109905

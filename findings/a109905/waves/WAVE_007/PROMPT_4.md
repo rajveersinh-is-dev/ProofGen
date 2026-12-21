@@ -1,0 +1,11 @@
+Do NOT call any tools. Strictly OEIS A109905 ONLY (do not mention any other problem). Be concise (500-650 words).
+Write a rigorous Markdown report for Project A109905 Wave 7 Agent 4:
+**Untested Global Structural Invariants of a Hypothetical Zero N > 54 (Programme B & noAdditionalZeros).**
+Step back from Waves 1-6 (which already proved: Theorem C, Horn I & I-bis 2^{|Q_in|} 5^{|Q_ram|} <= N(N^2+4), Theorem J2 |Q_out| >> N^{1/5}/(log N)^{8/5}, exact survivor |S(n)| = (N_n-1+1_{4|n})/2 >> n/(loglog n)^2, zero set {1,2,3,6}).
+Search for genuinely NEW algebraic/arithmetic obstructions on a hypothetical zero N > 54:
+1. **Gaussian integer factorization (even N = 2m):** P_{2m}(m - e) = m^2 + 1 - e^2. At e = 0, P_{2m}(m) = m^2 + 1 = (m + i)(m - i) in Z[i], and EVERY odd prime divisor q | m^2 + 1 splits in Z[i] (q == 1 mod 4). Does Z[i] / Eisenstein / quadratic field K = Q(sqrt(N^2+4)) norm structure force any global constraint on the product prod_{k=1}^{floor(N/2)} P_N(k) or on Q_out?
+2. **Negative-reciprocal coupling mod q:** If q | P_N(k), then k(N - k) == -1 (mod q), so k and N - k are negative reciprocals mod q, and (k, N-k) determines q | k(N-k)+1. Consider the multiplicative/additive energy or the exact valuation sum v_q(prod_{k=1}^{floor(N/2)} P_N(k))!
+   Compute the exact Legendre/Kummer-type valuation identity for v_q(prod_{k=1}^{N-1} P_N(k)) (or check if it gives a sharper bound than Chebyshev!).
+3. **Cross-zero / family constraints:** Suppose N is a zero. Can N have a large factor m such that a(N/m) = 0? No, 2*3 = 6 (zero), 2*15 = 30 (zero), 6*5 = 30 (zero), 6*9 = 54 (zero), 6*35 = 210 (NOT zero!). Prove whether ANY divisibility closure holds, OR exhibit explicit counterexamples (e.g., 6 | 210, 30 | 210, 6 | 12, etc.).
+4. **Conjecture assessment:** Given the heuristic E[#{zeros > 10^9}] ~ sum_{N > 10^9} exp(-N/(4 log N)), state honestly what single missing mathematical theorem would resolve Outcome B (noAdditionalZeros), and whether ANY untested angle looks promising for resolving A109905.
+End with a 3-line summary.

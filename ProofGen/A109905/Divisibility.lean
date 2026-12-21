@@ -462,4 +462,35 @@ theorem surv_half_card_eq {n : ℕ} (hn : 2 ≤ n) :
     rw [ite_eq_right hnot4, hAll_card, hcard_hi]
     omega
 
+/-- Negative-reciprocal coupling (Wave 7): if `q ∣ P n k` with `k ≤ n`, then
+`k` and `n - k` are negative reciprocals in `ZMod q`. -/
+theorem neg_recip_of_dvd_P {q n k : ℕ} (hk : k ≤ n) (hq : q ∣ P n k) :
+    (k : ZMod q) * ((n - k : ℕ) : ZMod q) = -1 := by
+  have h0 : ((P n k : ℕ) : ZMod q) = 0 := (ZMod.natCast_eq_zero_iff _ q).mpr hq
+  unfold P at h0
+  push_cast at h0
+  exact eq_neg_of_add_eq_zero_left h0
+
+/-- Exact small-`n` survivor classification (Wave 7):
+the survivor set `S(n)` is empty for `n ∈ {1, 2, 3, 6}` and nonempty for `n ∈ {4, 5, 12}`. -/
+theorem surv_zero_small :
+    ((Finset.Icc 1 (1 / 2)).filter fun k =>
+      ∀ p ∈ Finset.Icc 1 1, p.Prime → p ∣ 1 → ¬ p ∣ P 1 k) = ∅ ∧
+    ((Finset.Icc 1 (2 / 2)).filter fun k =>
+      ∀ p ∈ Finset.Icc 1 2, p.Prime → p ∣ 2 → ¬ p ∣ P 2 k) = ∅ ∧
+    ((Finset.Icc 1 (3 / 2)).filter fun k =>
+      ∀ p ∈ Finset.Icc 1 3, p.Prime → p ∣ 3 → ¬ p ∣ P 3 k) = ∅ ∧
+    ((Finset.Icc 1 (6 / 2)).filter fun k =>
+      ∀ p ∈ Finset.Icc 1 6, p.Prime → p ∣ 6 → ¬ p ∣ P 6 k) = ∅ ∧
+    ((Finset.Icc 1 (4 / 2)).filter fun k =>
+      ∀ p ∈ Finset.Icc 1 4, p.Prime → p ∣ 4 → ¬ p ∣ P 4 k).Nonempty ∧
+    ((Finset.Icc 1 (5 / 2)).filter fun k =>
+      ∀ p ∈ Finset.Icc 1 5, p.Prime → p ∣ 5 → ¬ p ∣ P 5 k).Nonempty ∧
+    ((Finset.Icc 1 (12 / 2)).filter fun k =>
+      ∀ p ∈ Finset.Icc 1 12, p.Prime → p ∣ 12 → ¬ p ∣ P 12 k).Nonempty := by
+  refine ⟨by decide, by decide, by decide, by decide, ?_, ?_, ?_⟩
+  · exact ⟨2, by decide⟩
+  · exact ⟨2, by decide⟩
+  · exact ⟨6, by decide⟩
+
 end ProofGen.A109905
