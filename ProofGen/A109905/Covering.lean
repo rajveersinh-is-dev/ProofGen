@@ -4600,4 +4600,64 @@ theorem squarefree_of_card_S_eq_zero {n : ℕ} (hn : 2 ≤ n)
   have hxp := Nat.prime_of_mem_primeFactors (Finset.mem_of_mem_erase hx)
   exact (Finset.ne_of_mem_erase hx) ((Nat.prime_dvd_prime_iff_eq hp hxp).mp hpx).symm
 
+/-- Exact `d = 1` resultant bound (Wave 28): `gcd(P N k, P N (k + 1)) ∣ N² + 3`
+for all `k + 1 ≤ N`, independent of `k`. -/
+theorem gcd_P_add_one_dvd {N k : ℕ} (hk : k + 1 ≤ N) :
+    Nat.gcd (P N k) (P N (k + 1)) ∣ N ^ 2 + 3 := by
+  have h := gcd_P_shift_dvd (N := N) (k := k) (d := 1) hk
+  have heq : ((1 : ℕ) : ℤ) ^ 2 * ((N : ℤ) ^ 2 + 4 - ((1 : ℕ) : ℤ) ^ 2) =
+      ((N ^ 2 + 3 : ℕ) : ℤ) := by push_cast; ring
+  rw [heq] at h
+  exact_mod_cast h
+
+/-- For even `N`, every value `P N k` coprime to `N` (in particular for `k ∈ S(N)`)
+is odd (Wave 28). -/
+theorem odd_P_of_even_coprime {N k : ℕ} (hN : Even N) (hcop : Nat.Coprime (P N k) N) :
+    Odd (P N k) := by
+  rw [← Nat.not_even_iff_odd, even_iff_two_dvd]
+  intro h2
+  have h2g : 2 ∣ Nat.gcd (P N k) N := Nat.dvd_gcd h2 (even_iff_two_dvd.mp hN)
+  rw [hcop.gcd_eq_one] at h2g
+  omega
+
+/-- Exact `6 ∣ N` step-`6` resultant bound (Wave 28): for `j + 1 ≤ t`, if `P (6t) (6j)` is
+coprime to `6t`, then `gcd(P (6t) (6j), P (6t) (6(j+1))) ∣ 9 t² - 8` (in `ℤ`). -/
+theorem gcd_P_six_mul_step_dvd {t j : ℕ} (hj : j + 1 ≤ t)
+    (hcop : Nat.Coprime (P (6 * t) (6 * j)) (6 * t)) :
+    ((Nat.gcd (P (6 * t) (6 * j)) (P (6 * t) (6 * (j + 1))) : ℕ) : ℤ) ∣
+      9 * (t : ℤ) ^ 2 - 8 := by
+  set g : ℕ := Nat.gcd (P (6 * t) (6 * j)) (P (6 * t) (6 * (j + 1)))
+  have hraw := gcd_P_shift_dvd (N := 6 * t) (k := 6 * j) (d := 6) (by omega)
+  have hrewrite : (6 * j + 6) = 6 * (j + 1) := by ring
+  rw [hrewrite] at hraw
+  have heq : ((6 : ℕ) : ℤ) ^ 2 * (((6 * t : ℕ) : ℤ) ^ 2 + 4 - ((6 : ℕ) : ℤ) ^ 2) =
+      (144 : ℤ) * (9 * (t : ℤ) ^ 2 - 8) := by push_cast; ring
+  rw [heq] at hraw
+  have hg_6t : Nat.Coprime g (6 * t) := hcop.coprime_dvd_left (Nat.gcd_dvd_left _ _)
+  have hg_2 : Nat.Coprime g 2 := hg_6t.coprime_dvd_right ⟨3 * t, by ring⟩
+  have hg_3 : Nat.Coprime g 3 := hg_6t.coprime_dvd_right ⟨2 * t, by ring⟩
+  have hg_144 : Nat.Coprime g 144 := by
+    have h16 : Nat.Coprime g 16 := by simpa using hg_2.pow_right 4
+    have h9 : Nat.Coprime g 9 := by simpa using hg_3.pow_right 2
+    simpa using h16.mul_right h9
+  have hcop_int : IsCoprime (g : ℤ) (144 : ℤ) :=
+    Int.isCoprime_iff_gcd_eq_one.mpr (by exact_mod_cast hg_144.gcd_eq_one)
+  exact hcop_int.dvd_of_dvd_mul_left hraw
+
+/-- Exact symmetry peak identity for `N = 6 * (2t + 1)` (Wave 28):
+both `k = 6t` and `k = 6(t + 1)` attain `9 * (2t + 1)² - 8` (matching `P_30(12) = 217`
+at `t = 2` and `P_54(24) = 721` at `t = 4`). -/
+theorem P_six_mul_mid_eq (t : ℕ) :
+    P (6 * (2 * t + 1)) (6 * t) = 9 * (2 * t + 1) ^ 2 - 8 ∧
+    P (6 * (2 * t + 1)) (6 * (t + 1)) = 9 * (2 * t + 1) ^ 2 - 8 := by
+  have h8 : 8 ≤ 9 * (2 * t + 1) ^ 2 := by
+    have : 1 ≤ (2 * t + 1) ^ 2 := Nat.one_le_pow _ _ (by omega); omega
+  constructor
+  · unfold P
+    have h1 : 6 * t ≤ 6 * (2 * t + 1) := by omega
+    zify [h1, h8]; ring
+  · unfold P
+    have h1 : 6 * (t + 1) ≤ 6 * (2 * t + 1) := by omega
+    zify [h1, h8]; ring
+
 end ProofGen.A109905

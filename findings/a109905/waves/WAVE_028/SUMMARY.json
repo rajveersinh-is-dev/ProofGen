@@ -1,0 +1,38 @@
+{
+  "wave": 28,
+  "model": "opencode/muse-ember-1.1-free#max",
+  "parallelism": 5,
+  "total_elapsed_s": 103.15,
+  "results": [
+    {
+      "agent": 1,
+      "exit": 0,
+      "elapsed_s": 65.13,
+      "bytes": 4754
+    },
+    {
+      "agent": 2,
+      "exit": 0,
+      "elapsed_s": 32.19,
+      "bytes": 3854
+    },
+    {
+      "agent": 3,
+      "exit": 0,
+      "elapsed_s": 40.67,
+      "bytes": 4697
+    },
+    {
+      "agent": 4,
+      "exit": 0,
+      "elapsed_s": 29.52,
+      "bytes": 4347
+    },
+    {
+      "agent": 5,
+      "exit": 0,
+      "elapsed_s": 103.15,
+      "bytes": 3579
+    }
+  ]
+}
