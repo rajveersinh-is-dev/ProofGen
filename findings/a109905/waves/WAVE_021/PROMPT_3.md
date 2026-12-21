@@ -1,0 +1,11 @@
+Do NOT call any tools. Strictly OEIS A109905 ONLY (do not mention any other problem). Be concise (500-650 words).
+Write a rigorous analytic number theory report for Project A109905 Wave 21 Agent 3:
+**Exact Hypothesis Audit of BFI (1986) Theorem 10 (`4/7 - eps`) and Chen (1978) (`7.8342`) on the A109905 Pair-Elimination Congruence.**
+Recall our `PD-1D-BV` route (which gives `liminf #{n <= X : a(n) > 0}/X >= 1/4 = 25.0%` unconditionally via Bombieri-Vinogradov level `1/2`):
+For fixed `k_1 = P_r# * m_1 <= (log X)^2` and `k_2 = P_r# * m_2 <= (log X)^2`, we have the exact linear elimination identity:
+`k_1 P_n(k_2) = k_2 p + (k_1 - k_2)(1 + k_1 k_2)` where `p = P_n(k_1) <= X`.
+So `d | P_n(k_2)` reduces to a congruence on primes `p == a (mod q)` with `a = -(k_2^{-1}) * (k_1 - k_2)(1 + k_1 k_2)` (after stripping `gcd(k_1, k_2)` and `gcd(d, k_1)`), where the modulus shift parameter is `|b| = |(k_1 - k_2)(1 + k_1 k_2)| <= (log X)^6`.
+1. **State the exact hypotheses of Bombieri-Friedlander-Iwaniec (1986, Acta Math.) Theorem 10** (`Q = x^{4/7 - eps}` for primes `p == a (mod q)` averaged over **well-factorable** weights `lambda_q` of level `Q`): carefully verify (a) fixed nonzero integer `a` with `gcd(a, q) = 1`, (b) dependence of the implied constant `C(A, a, eps)` on `|a|` (is it polynomial in `|a|`, uniform for `|a| <= (log x)^6`, or only fixed `a`?), (c) well-factorability of the linear-sieve upper/lower-bound weights (Iwaniec 1980), (d) coprimality condition `gcd(k_2, d) = 1` and `gcd(b, q) = 1`.
+2. **Audit Chen (1978) double-sieve (`8 -> 7.8342`, giving `25.53%`)**: does Chen's switching/Buchstab refinement require level `> 1/2`, or does it stay strictly inside Bombieri-Vinogradov `1/2 - eps`? What exact hypothesis must be verified for our varying shift `b = (k_1 - k_2)(1 + k_1 k_2)`?
+3. **Give an honest verdict (`PROVED` / `CITATION_GAP` / `BLOCKED`)** on whether `25.53%` (Chen BV-only) and `28.57%` (BFI Thm 10) hold unconditionally with our exact pair-sieve parameters, and explicitly note whether improving `25% -> 28.57%` or `29.27%` bridges any part of the gap to `100%` (Outcome B).
+End with a 3-line summary.

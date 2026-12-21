@@ -1,0 +1,11 @@
+Do NOT call any tools. Strictly OEIS A109905 ONLY (do not mention any other problem). Be concise (500-650 words).
+Write a sharp constructive/algebraic number theory report for Project A109905 Wave 21 Agent 4:
+**Narrow Class Group, Fundamental Unit Norm, and Genus Theory in `K = Q(sqrt(N^2 + 4))`.**
+Recall `4 P_N(k) = N^2 + 4 - (N - 2k)^2`, so with `omega_N = (N + sqrt(N^2 + 4))/2` (an algebraic integer satisfying `omega_N^2 - N omega_N - 1 = 0`, norm `N(omega_N) = -1`!):
+`P_N(k) = -Norm_{K/Q}(k - omega_N)` for all `k in Z`!
+1. **Fundamental unit check:** Since `N(omega_N) = -1` and `omega_N > 1` is in the order `O_N = Z[omega_N]` of discriminant `D_N = N^2 + 4`:
+   - Prove rigorously that **`omega_N` IS the fundamental unit of the order `O_N = Z[omega_N]`** for ALL `N >= 1`! (Check: the smallest unit `eps = (u + v sqrt(D_N))/2 > 1` with `u, v >= 1` integers has `v >= 1`, hence `eps >= (sqrt(D_N - 4) + sqrt(D_N))/2 = (N + sqrt(N^2+4))/2 = omega_N`! Wait — check `N(eps) = +1` case `u^2 - v^2 D_N = 4` vs `N(eps) = -1` case `u^2 - v^2 D_N = -4`: for `v = 1`, `u = N` gives `-4`, and `u^2 - D_N = 4` has `u^2 = N^2 + 8`, impossible for `N >= 2` (`(N+1)^2 = N^2 + 2N + 1 > N^2 + 8` for `N >= 4`; check `N=1,2,3` explicitly!).)
+   - What happens when `O_N` is NOT the maximal order `O_K` (i.e., `D_N = f^2 d_K` with `f > 1`, e.g., `N = 6 -> D = 40 = 4*10`, `f=2`!)? Can `omega_N` be a proper power of the fundamental unit of `O_K`? (Check `N=6`: `eps_10 = 3 + sqrt(10) = omega_6`! Check `N=1`: `D=5, omega_1 = phi`. Check `N=2`: `D=8, omega_2 = 1 + sqrt(2)`. Check `N=4`: `D=20 = 4*5, omega_4 = 2 + sqrt(5) = phi^3`! WHOA! `N = 4` has `omega_4 = phi^3`!!)
+2. **Narrow class group & genus theory consequence:** Because `N(omega_N) = -1`, prove that in the **order `O_N`**, the narrow class group equals the ordinary class group (`Cl^+(O_N) = Cl(O_N)`), and compute the exact **2-rank `rk_2(Cl(O_N))`** in terms of `|Q_ram(N)|` (specifically `omega(D_N) - 1`, distinguishing odd `N` vs even `N`!).
+3. **Consequence for `a(N) = 0`:** Explain rigorously what `a(N) = 0` asserts about the principal ideal class of `O_N` (no element `k - omega_N` with `1 <= k <= floor(N/2)` has prime norm) and prove whether genus theory / `h(D_N)` alone can force a prime in `1 <= k <= floor(N/2)` or produce a covering contradiction.
+End with a 3-line summary.

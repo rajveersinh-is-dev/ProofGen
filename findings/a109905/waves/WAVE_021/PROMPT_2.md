@@ -1,0 +1,11 @@
+Do NOT call any tools. Strictly OEIS A109905 ONLY (do not mention any other problem). Be concise (500-650 words).
+Write a rigorous Programme B report for Project A109905 Wave 21 Agent 2:
+**Optimal CRT Allocation Theorem: `Q_in` vs `Q_ram` vs `Q_out` Density-Per-Bit Inequality.**
+For a positive even integer `N` and any odd prime `q >= 5`:
+- Placing `q in Q_in` (`q | N`) imposes `1` residue condition on `N mod q`, costs `log q` in `log N`, and removes **2** residue classes of `k mod q` (`k == +/- 1`), giving survival factor `(q - 2) / q`.
+- Placing `q in Q_ram` (`q | N^2 + 4`, only possible when `q == 1 (mod 4)`) imposes `N mod q in {+/- r_q}` (2 residue choices, still costs `log q` in `log N` via CRT!), and removes **1** residue class of `k mod q` (`k == N/2`), giving survival factor `(q - 1) / q`.
+- Leaving `q in Q_out` costs `0` in `log N`, and removes `2` classes if `chi_D(q) = +1` (survival `(q - 2) / q`), or `0` if inert.
+1. **Prove the exact local optimality inequality:** For every odd prime `q >= 5`, `(q - 2)/q < (q - 1)/q`, and compare the **exact** marginal log-survival per log-modulus `(log(1 - 2/q)) / log q` vs `(log(1 - 1/q)) / log q` (ratio -> `2` as `q -> inf`).
+2. **Test the subtle mixed-CRT loophole:** Suppose we fix `N = M * P_r#` and choose `M` modulo `R = prod_{p_r < q <= B, q == 1 (4)} q` to force every `q | R` into `Q_ram(N)`. Prove whether the resulting survival ratio `|S(N)| * prod_{q | R} (1 - 1/q) * prod_{B < q <= N/2, split} (1 - 2/q)^{1/2}` is **strictly worse** or **strictly better** than just extending the primorial to `P_s#` of comparable size `N`! (Be careful about BOTH the `1/q` vs `2/q` saving AND the fact that `q | R` removes `q` from the `Q_out` split-prime product — exact comparison of `(1 - 1/q)` vs `(1 - 2/q)^{1/2}`!! WAIT: `(1 - 2/q)^{1/2} = 1 - 1/q - 1/(2q^2) - ... < 1 - 1/q`! Check this carefully!)
+3. **State cleanly the resulting Optimal Covering Family Theorem (heuristic/proved clearly separated!)**: Can ANY choice of `Q_ram` CRT constraints beat `P_r#` asymptotically, and by what exact factor?
+End with a 3-line summary.

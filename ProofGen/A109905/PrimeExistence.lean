@@ -685,6 +685,90 @@ theorem brun_stirling_lower (n : ℕ) :
     (n : ℝ) ^ n / (n.factorial : ℝ) ≤ Real.exp (n : ℝ) :=
   Real.pow_div_factorial_le_exp (n : ℝ) (Nat.cast_nonneg n) n
 
+/-- Analytic Brun block error envelope (Wave 21): combining
+`inv_prod_one_sub_le_exp_two_sum` and `brun_stirling_lower`, for any finite set `s`
+with weights `0 ≤ w q ≤ 1 / 2` and `∑ q ∈ s, w q ≤ δ`, and any `m ≥ 1`,
+`(∏ q ∈ s, (1 - w q))⁻¹ * ((∑ q ∈ s, w q) ^ m / m!) ≤ exp (2 * δ) * (exp 1 * δ / m) ^ m`. -/
+theorem brun_block_error_envelope {α : Type*} (s : Finset α) (w : α → ℝ) {δ : ℝ} {m : ℕ}
+    (hw : ∀ q ∈ s, 0 ≤ w q ∧ w q ≤ 1 / 2)
+    (hsum : ∑ q ∈ s, w q ≤ δ) (hm : 1 ≤ m) :
+    (∏ q ∈ s, (1 - w q))⁻¹ * ((∑ q ∈ s, w q) ^ m / (m.factorial : ℝ)) ≤
+      Real.exp (2 * δ) * (Real.exp 1 * δ / (m : ℝ)) ^ m := by
+  have hS0 : 0 ≤ ∑ q ∈ s, w q := Finset.sum_nonneg fun q hq => (hw q hq).1
+  have hδ0 : 0 ≤ δ := hS0.trans hsum
+  have hm_pos : (0 : ℝ) < (m : ℝ) := Nat.cast_pos.mpr (by omega)
+  have hfact_pos : (0 : ℝ) < (m.factorial : ℝ) := Nat.cast_pos.mpr (Nat.factorial_pos m)
+  have hprod_pos : 0 ≤ (∏ q ∈ s, (1 - w q))⁻¹ :=
+    inv_nonneg.mpr (Finset.prod_nonneg fun q hq => by linarith [(hw q hq).2])
+  have hinv_le : (∏ q ∈ s, (1 - w q))⁻¹ ≤ Real.exp (2 * δ) := by
+    calc (∏ q ∈ s, (1 - w q))⁻¹
+        ≤ Real.exp (2 * ∑ q ∈ s, w q) := inv_prod_one_sub_le_exp_two_sum s w hw
+      _ ≤ Real.exp (2 * δ) := Real.exp_le_exp.mpr (by linarith)
+  have hstirl : 1 / (m.factorial : ℝ) ≤ (Real.exp 1 / (m : ℝ)) ^ m := by
+    have h1 := brun_stirling_lower m
+    have hpow_pos : (0 : ℝ) < (m : ℝ) ^ m := pow_pos hm_pos m
+    have hexp_eq : Real.exp (m : ℝ) = (Real.exp 1) ^ m := by
+      rw [← Real.exp_nat_mul]; simp
+    rw [hexp_eq] at h1
+    rw [div_pow]
+    calc 1 / (m.factorial : ℝ)
+        = ((m : ℝ) ^ m / (m.factorial : ℝ)) / (m : ℝ) ^ m := by field_simp [hpow_pos.ne']
+      _ ≤ (Real.exp 1) ^ m / (m : ℝ) ^ m := div_le_div_of_nonneg_right h1 hpow_pos.le
+  have hterm_le : (∑ q ∈ s, w q) ^ m / (m.factorial : ℝ) ≤ (Real.exp 1 * δ / (m : ℝ)) ^ m := by
+    calc (∑ q ∈ s, w q) ^ m / (m.factorial : ℝ)
+        ≤ δ ^ m / (m.factorial : ℝ) :=
+          div_le_div_of_nonneg_right (pow_le_pow_left₀ hS0 hsum m) hfact_pos.le
+      _ = δ ^ m * (1 / (m.factorial : ℝ)) := by ring
+      _ ≤ δ ^ m * (Real.exp 1 / (m : ℝ)) ^ m :=
+          mul_le_mul_of_nonneg_left hstirl (pow_nonneg hδ0 m)
+      _ = (Real.exp 1 * δ / (m : ℝ)) ^ m := by
+          rw [← mul_pow]; congr 1; ring
+  have hterm_nonneg : 0 ≤ (∑ q ∈ s, w q) ^ m / (m.factorial : ℝ) :=
+    div_nonneg (pow_nonneg hS0 m) hfact_pos.le
+  exact mul_le_mul hinv_le hterm_le hterm_nonneg (Real.exp_pos _).le
+
+/-- Unconditional strict contraction of the Brun block error term at `δ = 1 / 4` (Wave 21):
+for any finite set `s` with `0 ≤ w q ≤ 1 / 2` (e.g., `w q = 2 / q` for primes `q ≥ 5`),
+`∑ q ∈ s, w q ≤ 1 / 4`, and any `k ≥ 1`,
+`(∏ q ∈ s, (1 - w q))⁻¹ * ((∑ q ∈ s, w q) ^ (2 * k) / (2 * k)!) < 1`. -/
+theorem brun_block_ratio_lt_one_at_quarter {α : Type*} (s : Finset α) (w : α → ℝ) {k : ℕ}
+    (hw : ∀ q ∈ s, 0 ≤ w q ∧ w q ≤ 1 / 2)
+    (hsum : ∑ q ∈ s, w q ≤ 1 / 4) (hk : 1 ≤ k) :
+    (∏ q ∈ s, (1 - w q))⁻¹ * ((∑ q ∈ s, w q) ^ (2 * k) / ((2 * k).factorial : ℝ)) < 1 := by
+  have henv := brun_block_error_envelope s w hw hsum (m := 2 * k) (by omega)
+  have hbase_pos : 0 ≤ Real.exp 1 * (1 / 4 : ℝ) / ((2 * k : ℕ) : ℝ) := by
+    positivity
+  have hbase_le : Real.exp 1 * (1 / 4 : ℝ) / ((2 * k : ℕ) : ℝ) ≤
+      Real.exp 1 * (1 / 4 : ℝ) / 2 := by
+    apply div_le_div_of_nonneg_left (by positivity) (by norm_num)
+    exact_mod_cast (show 2 ≤ 2 * k by omega)
+  have he4 : Real.exp 1 ≤ 4 := by
+    have h1 : (1 / 2 : ℝ) ≤ Real.exp (-(1 / 2 : ℝ)) := by
+      have := Real.add_one_le_exp (-(1 / 2 : ℝ)); linarith
+    have hmul : (1 / 2 : ℝ) * Real.exp (1 / 2 : ℝ) ≤ 1 := by
+      calc (1 / 2 : ℝ) * Real.exp (1 / 2 : ℝ)
+          ≤ Real.exp (-(1 / 2 : ℝ)) * Real.exp (1 / 2 : ℝ) :=
+            mul_le_mul_of_nonneg_right h1 (Real.exp_pos _).le
+        _ = Real.exp (-(1 / 2 : ℝ) + (1 / 2 : ℝ)) := (Real.exp_add _ _).symm
+        _ = 1 := by norm_num
+    have hsq : Real.exp (1 / 2 : ℝ) ^ 2 = Real.exp 1 := by
+      rw [← Real.exp_nat_mul]; norm_num
+    nlinarith [Real.exp_pos (1 / 2 : ℝ)]
+  have hle_one : Real.exp 1 * (1 / 4 : ℝ) / 2 ≤ 1 := by linarith
+  have hpow_le : (Real.exp 1 * (1 / 4 : ℝ) / ((2 * k : ℕ) : ℝ)) ^ (2 * k) ≤
+      (Real.exp 1 * (1 / 4 : ℝ) / 2) ^ 2 := by
+    calc (Real.exp 1 * (1 / 4 : ℝ) / ((2 * k : ℕ) : ℝ)) ^ (2 * k)
+        ≤ (Real.exp 1 * (1 / 4 : ℝ) / 2) ^ (2 * k) :=
+          pow_le_pow_left₀ hbase_pos hbase_le (2 * k)
+      _ ≤ (Real.exp 1 * (1 / 4 : ℝ) / 2) ^ 2 :=
+          pow_le_pow_of_le_one (by positivity) hle_one (by omega)
+  calc (∏ q ∈ s, (1 - w q))⁻¹ * ((∑ q ∈ s, w q) ^ (2 * k) / ((2 * k).factorial : ℝ))
+      ≤ Real.exp (2 * (1 / 4 : ℝ)) * (Real.exp 1 * (1 / 4 : ℝ) / ((2 * k : ℕ) : ℝ)) ^ (2 * k) :=
+        henv
+    _ ≤ Real.exp (2 * (1 / 4 : ℝ)) * (Real.exp 1 * (1 / 4 : ℝ) / 2) ^ 2 :=
+        mul_le_mul_of_nonneg_left hpow_le (Real.exp_pos _).le
+    _ < 1 := brun_exp_ratio_at_quarter_lt_one
+
 /-- Higher-Moment No-Go Theorem (Wave 16): for any `c₂ ≥ 1`, the two-atom law assigning
 mass `1 / c₂` to `c₂` and mass `1 - 1 / c₂` to `0` satisfies `E[Y] = 1`, `E[Y²] = c₂`,
 and `E[Y^k] = c₂^(k-1)` for all `k ≥ 1`. Consequently no finite family of upper bounds
