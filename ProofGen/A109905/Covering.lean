@@ -4795,4 +4795,72 @@ theorem cyclotomic_two_mul_odd_eq {m : ℕ} (hm : Odd m) :
           exact Finset.prod_image (fun a _ b _ hab => Nat.mul_left_cancel (by norm_num) hab)
   exact mul_left_cancel₀ hne key
 
+/-- Halving identity for `P (2m) (2j)` (Wave 30):
+for `j ≤ m`, `P (2m) (2j) = 4 * (j * (m - j)) + 1`. -/
+lemma P_two_mul_two_mul {m j : ℕ} (hj : j ≤ m) :
+    P (2 * m) (2 * j) = 4 * (j * (m - j)) + 1 := by
+  have h : 2 * m - 2 * j = 2 * (m - j) := by omega
+  unfold P
+  rw [h]
+  ring
+
+/-- For all `j ≤ m`, `P (2m) (2j) ≡ 1 (mod 4)` (Wave 30). -/
+theorem P_even_two_j_mod_four {m j : ℕ} (hj : j ≤ m) :
+    P (2 * m) (2 * j) % 4 = 1 := by
+  rw [P_two_mul_two_mul hj]
+  omega
+
+/-- For `N = 2m` with `m` odd (`N ≡ 2 mod 4`), `P (2m) (2j) ≡ 1 (mod 8)` for all `j ≤ m`
+(Wave 30). -/
+theorem P_two_mod_four_even_j_mod_eight {m j : ℕ} (hm : Odd m) (hj : j ≤ m) :
+    P (2 * m) (2 * j) % 8 = 1 := by
+  have hev : Even (j * (m - j)) := by
+    rcases Nat.even_or_odd j with hj' | hj'
+    · exact hj'.mul_right _
+    · obtain ⟨a, ha⟩ := hm
+      obtain ⟨b, hb⟩ := hj'
+      have hmj : Even (m - j) := ⟨a - b, by omega⟩
+      exact hmj.mul_left _
+  obtain ⟨t, ht⟩ := hev
+  rw [P_two_mul_two_mul hj, ht]
+  omega
+
+/-- For `N = 2m` with `m` even (`4 ∣ N`), `P (2m) (2j) % 8` is `1` when `j` is even and
+`5` when `j` is odd (Wave 30). -/
+theorem P_four_mul_even_j_mod_eight {m j : ℕ} (hm : Even m) (hj : j ≤ m) :
+    P (2 * m) (2 * j) % 8 = if Even j then 1 else 5 := by
+  by_cases hje : Even j
+  · rw [ite_eq_left hje, P_two_mul_two_mul hj]
+    obtain ⟨t, ht⟩ := hje.mul_right (m - j)
+    rw [ht]
+    omega
+  · rw [ite_eq_right hje, P_two_mul_two_mul hj]
+    obtain ⟨a, ha⟩ := hm
+    have hjo : Odd j := Nat.not_even_iff_odd.mp hje
+    obtain ⟨b, hb⟩ := hjo
+    have hodd : Odd (m - j) := ⟨a - b - 1, by omega⟩
+    obtain ⟨t, ht⟩ := (show Odd j from ⟨b, hb⟩).mul hodd
+    rw [ht]
+    omega
+
+/-- Exact divisor-pair sumset characterization of A109905 (Wave 30):
+`a n > 0` iff `n = k + m` for some `1 ≤ k ≤ m` with `k * m + 1` prime. -/
+theorem a_pos_iff_exists_sum_mul_prime {n : ℕ} :
+    0 < a n ↔ ∃ k m : ℕ, 1 ≤ k ∧ k ≤ m ∧ k + m = n ∧ Nat.Prime (k * m + 1) := by
+  constructor
+  · intro h
+    rw [a_pos_iff] at h
+    obtain ⟨k, hk, hkp⟩ := h
+    rw [Finset.mem_Icc] at hk
+    obtain ⟨hk1, hk2⟩ := hk
+    refine ⟨k, n - k, hk1, by omega, by omega, ?_⟩
+    simpa [P] using hkp
+  · rintro ⟨k, m, hk1, hkm, hsum, hp⟩
+    rw [a_pos_iff]
+    refine ⟨k, ?_, ?_⟩
+    · rw [Finset.mem_Icc]
+      exact ⟨hk1, by omega⟩
+    · have hnk : n - k = m := by omega
+      simpa [P, hnk] using hp
+
 end ProofGen.A109905
