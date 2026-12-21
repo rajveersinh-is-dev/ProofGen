@@ -3,6 +3,7 @@ module
 public import ProofGen.A109905.Divisibility
 public import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
 public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.NormNum.Prime
 
 /-!
 # OEIS A109905 — Constructive Composite Coverings (Programme B)
@@ -2416,5 +2417,225 @@ theorem survFactor_le_nine_imp_le_ninety (n : ℕ) (hn0 : 0 < n) (hn : survFacto
   · rw [e5, e7, e11]
     have h11 := hval_le (p := 11) (by decide) e11
     simpa using hbnd _ _ 9 hv2 hv3 (Or.inr (Or.inr (Or.inr rfl))) (by simpa using h11)
+
+/-- Exact 31-element classification of `n ≥ 1` with `survFactor n ≤ 9` (Wave 17). -/
+theorem survFactor_le_nine_mem_finset (n : ℕ) (hn0 : 0 < n) (hn : survFactor n ≤ 9) :
+    n ∈ ({1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 18,
+          20, 21, 22, 24, 27, 30, 33, 36, 42, 45, 48, 54, 60, 66, 90} : Finset ℕ) := by
+  obtain ⟨hp_le, hv2, hv3, hv5, hv7, hv11⟩ := N_surv_dvd_factor_bounds n hn
+  have hsub : n.primeFactors ⊆ {2, 3, 5, 7, 11} := by
+    intro p hp
+    have hprime : p.Prime := Nat.prime_of_mem_primeFactors hp
+    have hle := hp_le p hp
+    have hge := hprime.two_le
+    interval_cases p
+    · decide
+    · decide
+    · exfalso; exact absurd hprime (by decide)
+    · decide
+    · exfalso; exact absurd hprime (by decide)
+    · decide
+    · exfalso; exact absurd hprime (by decide)
+    · exfalso; exact absurd hprime (by decide)
+    · exfalso; exact absurd hprime (by decide)
+    · decide
+  have hn_eq : n = 2 ^ n.factorization 2 * 3 ^ n.factorization 3 *
+      5 ^ n.factorization 5 * 7 ^ n.factorization 7 * 11 ^ n.factorization 11 := by
+    have hprod := Nat.prod_factorization_pow_eq_self hn0.ne'
+    have hsup : n.factorization.support = n.primeFactors := Nat.support_factorization n
+    rw [Finsupp.prod, hsup] at hprod
+    have hext : ∏ p ∈ n.primeFactors, p ^ n.factorization p =
+        ∏ p ∈ ({2, 3, 5, 7, 11} : Finset ℕ), p ^ n.factorization p := by
+      refine Finset.prod_subset hsub fun p _ hp => ?_
+      have h0 : n.factorization p = 0 := by rwa [← Finsupp.notMem_support_iff, hsup]
+      simp [h0]
+    rw [hext] at hprod
+    rw [Finset.prod_insert (by decide), Finset.prod_insert (by decide),
+      Finset.prod_insert (by decide), Finset.prod_insert (by decide),
+      Finset.prod_singleton] at hprod
+    linarith [hprod]
+  have hodd_pair : ∀ p q : ℕ, p ∈ n.primeFactors → q ∈ n.primeFactors →
+      p ≠ 2 → q ≠ 2 → p ≠ q → (p - 2) * (q - 2) ≤ 9 := by
+    intro p q hp hq hp2 hq2 hpq
+    rw [survFactor_split_odd n p hp hp2] at hn
+    have hq_in : q ∈ (n.primeFactors.erase 2).erase p :=
+      Finset.mem_erase.mpr ⟨hpq.symm, Finset.mem_erase.mpr ⟨hq2, hq⟩⟩
+    have hrest := (Finset.mul_prod_erase ((n.primeFactors.erase 2).erase p)
+      (fun r => r ^ (n.factorization r - 1) * (r - 2)) hq_in).symm
+    rw [hrest] at hn
+    have h1 := one_le_survTwoPart n
+    have h2 := one_le_survOddProd n (((n.primeFactors.erase 2).erase p).erase q)
+      (fun r hr => (Finset.mem_erase.mp (Finset.mem_erase.mp hr).2).2)
+    have hpp : 1 ≤ p ^ (n.factorization p - 1) :=
+      Nat.one_le_pow _ _ (Nat.prime_of_mem_primeFactors hp).pos
+    have hqq : 1 ≤ q ^ (n.factorization q - 1) :=
+      Nat.one_le_pow _ _ (Nat.prime_of_mem_primeFactors hq).pos
+    exact le_trans (by
+      calc (p - 2) * (q - 2)
+          = 1 * (1 * (p - 2)) * ((1 * (q - 2)) * 1) := by ring
+        _ ≤ _ := Nat.mul_le_mul (Nat.mul_le_mul h1 (Nat.mul_le_mul_right _ hpp))
+            (Nat.mul_le_mul (Nat.mul_le_mul_right _ hqq) h2)) hn
+  have h23_le : ∀ {p : ℕ} (hp : p ∈ ({5, 7, 11} : Finset ℕ)),
+      n.factorization p ≠ 0 →
+      (if 2 ∣ n then 2 ^ (n.factorization 2 - 1) else 1) *
+        3 ^ (n.factorization 3 - 1) * (p - 2) ≤ 9 := by
+    intro p hp hfp
+    have hpm : p ∈ n.primeFactors := by
+      rw [← Nat.support_factorization, Finsupp.mem_support_iff]; exact hfp
+    have hp2 : p ≠ 2 := by fin_cases hp <;> norm_num
+    have hpp : 1 ≤ p ^ (n.factorization p - 1) :=
+      Nat.one_le_pow _ _ (Nat.prime_of_mem_primeFactors hpm).pos
+    rw [survFactor_split_odd n p hpm hp2] at hn
+    by_cases h3 : 3 ∈ n.primeFactors
+    · have h3m : 3 ∈ (n.primeFactors.erase 2).erase p :=
+        Finset.mem_erase.mpr ⟨by fin_cases hp <;> norm_num, Finset.mem_erase.mpr ⟨by norm_num, h3⟩⟩
+      have hrest := (Finset.mul_prod_erase ((n.primeFactors.erase 2).erase p)
+        (fun r => r ^ (n.factorization r - 1) * (r - 2)) h3m).symm
+      rw [hrest] at hn
+      have hrest1 := one_le_survOddProd n (((n.primeFactors.erase 2).erase p).erase 3)
+        (fun r hr => (Finset.mem_erase.mp (Finset.mem_erase.mp hr).2).2)
+      exact le_trans (by
+        calc (if 2 ∣ n then 2 ^ (n.factorization 2 - 1) else 1) *
+                3 ^ (n.factorization 3 - 1) * (p - 2)
+            = (if 2 ∣ n then 2 ^ (n.factorization 2 - 1) else 1) * (1 * (p - 2)) *
+                (3 ^ (n.factorization 3 - 1) * (3 - 2) * 1) := by ring
+          _ ≤ _ := Nat.mul_le_mul (Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ hpp))
+              (Nat.mul_le_mul_left _ hrest1)) hn
+    · have hnd3 : ¬ 3 ∣ n := fun hd => h3 (Nat.mem_primeFactors.mpr ⟨by decide, hd, hn0.ne'⟩)
+      rw [Nat.factorization_eq_zero_of_not_dvd hnd3]
+      have hrest1 := one_le_survOddProd n ((n.primeFactors.erase 2).erase p)
+        (fun r hr => (Finset.mem_erase.mp hr).2)
+      simp only [Nat.zero_sub, pow_zero, mul_one]
+      exact le_trans (by
+        calc (if 2 ∣ n then 2 ^ (n.factorization 2 - 1) else 1) * (p - 2)
+            = (if 2 ∣ n then 2 ^ (n.factorization 2 - 1) else 1) * (1 * (p - 2)) * 1 := by ring
+          _ ≤ _ := Nat.mul_le_mul (Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ hpp)) hrest1) hn
+  have h2_le_of_3 : (if 2 ∣ n then 2 ^ (n.factorization 2 - 1) else 1) *
+      3 ^ (n.factorization 3 - 1) ≤ 9 := by
+    by_cases h3 : 3 ∈ n.primeFactors
+    · rw [survFactor_split_odd n 3 h3 (by norm_num)] at hn
+      have hrest1 := one_le_survOddProd n ((n.primeFactors.erase 2).erase 3)
+        (fun r hr => (Finset.mem_erase.mp hr).2)
+      exact le_trans (by
+        calc (if 2 ∣ n then 2 ^ (n.factorization 2 - 1) else 1) * 3 ^ (n.factorization 3 - 1)
+            = (if 2 ∣ n then 2 ^ (n.factorization 2 - 1) else 1) *
+                (3 ^ (n.factorization 3 - 1) * (3 - 2)) * 1 := by ring
+          _ ≤ _ := Nat.mul_le_mul_left _ hrest1) hn
+    · have hnd3 : ¬ 3 ∣ n := fun hd => h3 (Nat.mem_primeFactors.mpr ⟨by decide, hd, hn0.ne'⟩)
+      rw [Nat.factorization_eq_zero_of_not_dvd hnd3]
+      unfold survFactor at hn
+      have hrest1 := one_le_survOddProd n (n.primeFactors.erase 2) (fun _ h => h)
+      simp only [Nat.zero_sub, pow_zero, mul_one]
+      exact le_trans (by
+        calc (if 2 ∣ n then 2 ^ (n.factorization 2 - 1) else 1)
+            = (if 2 ∣ n then 2 ^ (n.factorization 2 - 1) else 1) * 1 := by ring
+          _ ≤ _ := Nat.mul_le_mul_left _ hrest1) hn
+  have h2_iff : 2 ∣ n ↔ n.factorization 2 ≠ 0 :=
+    ⟨fun hd => by
+      rw [← Finsupp.mem_support_iff, Nat.support_factorization]
+      exact Nat.mem_primeFactors.mpr ⟨Nat.prime_two, hd, hn0.ne'⟩,
+     fun hne => Nat.dvd_of_mem_primeFactors (by
+      rw [← Nat.support_factorization, Finsupp.mem_support_iff]; exact hne)⟩
+  have he57 : n.factorization 5 = 0 ∨ n.factorization 7 = 0 := by
+    by_contra h; push Not at h
+    have := hodd_pair 5 7
+      (by rw [← Nat.support_factorization, Finsupp.mem_support_iff]; exact h.1)
+      (by rw [← Nat.support_factorization, Finsupp.mem_support_iff]; exact h.2)
+      (by norm_num) (by norm_num) (by norm_num)
+    omega
+  have he511 : n.factorization 5 = 0 ∨ n.factorization 11 = 0 := by
+    by_contra h; push Not at h
+    have := hodd_pair 5 11
+      (by rw [← Nat.support_factorization, Finsupp.mem_support_iff]; exact h.1)
+      (by rw [← Nat.support_factorization, Finsupp.mem_support_iff]; exact h.2)
+      (by norm_num) (by norm_num) (by norm_num)
+    omega
+  have he711 : n.factorization 7 = 0 ∨ n.factorization 11 = 0 := by
+    by_contra h; push Not at h
+    have := hodd_pair 7 11
+      (by rw [← Nat.support_factorization, Finsupp.mem_support_iff]; exact h.1)
+      (by rw [← Nat.support_factorization, Finsupp.mem_support_iff]; exact h.2)
+      (by norm_num) (by norm_num) (by norm_num)
+    omega
+  have hmem : ∀ (a b c : ℕ), a ≤ 4 → b ≤ 3 →
+      (c = 1 ∨ c = 3 ∨ c = 5 ∨ c = 9) →
+      (if a ≠ 0 then 2 ^ (a - 1) else 1) * 3 ^ (b - 1) * c ≤ 9 →
+      2 ^ a * 3 ^ b * (if c = 1 then 1 else c + 2) ∈
+        ({1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 18,
+          20, 21, 22, 24, 27, 30, 33, 36, 42, 45, 48, 54, 60, 66, 90} : Finset ℕ) := by
+    intro a b c ha hb hc
+    rcases hc with rfl | rfl | rfl | rfl <;>
+      interval_cases a <;> interval_cases b <;> decide
+  have hcase : n.factorization 5 = 0 ∧ n.factorization 7 = 0 ∧ n.factorization 11 = 0 ∨
+      n.factorization 5 = 1 ∧ n.factorization 7 = 0 ∧ n.factorization 11 = 0 ∨
+      n.factorization 5 = 0 ∧ n.factorization 7 = 1 ∧ n.factorization 11 = 0 ∨
+      n.factorization 5 = 0 ∧ n.factorization 7 = 0 ∧ n.factorization 11 = 1 := by
+    omega
+  have h23_nat : (if n.factorization 2 ≠ 0 then 2 ^ (n.factorization 2 - 1) else 1) *
+      3 ^ (n.factorization 3 - 1) ≤ 9 := by simpa [h2_iff] using h2_le_of_3
+  have hval_le : ∀ {p : ℕ}, p ∈ ({5, 7, 11} : Finset ℕ) → n.factorization p = 1 →
+      (if n.factorization 2 ≠ 0 then 2 ^ (n.factorization 2 - 1) else 1) *
+        3 ^ (n.factorization 3 - 1) * (p - 2) ≤ 9 := by
+    intro p hp hfp
+    have h := h23_le hp (by omega)
+    simpa [h2_iff] using h
+  rw [hn_eq]
+  rcases hcase with ⟨e5, e7, e11⟩ | ⟨e5, e7, e11⟩ | ⟨e5, e7, e11⟩ | ⟨e5, e7, e11⟩
+  · rw [e5, e7, e11]; simpa using hmem _ _ 1 hv2 hv3 (Or.inl rfl) (by simpa using h23_nat)
+  · rw [e5, e7, e11]
+    have h5 := hval_le (p := 5) (by decide) e5
+    simpa using hmem _ _ 3 hv2 hv3 (Or.inr (Or.inl rfl)) (by simpa using h5)
+  · rw [e5, e7, e11]
+    have h7 := hval_le (p := 7) (by decide) e7
+    simpa using hmem _ _ 5 hv2 hv3 (Or.inr (Or.inr (Or.inl rfl))) (by simpa using h7)
+  · rw [e5, e7, e11]
+    have h11 := hval_le (p := 11) (by decide) e11
+    simpa using hmem _ _ 9 hv2 hv3 (Or.inr (Or.inr (Or.inr rfl))) (by simpa using h11)
+
+/-- First unconditional infinite-family elimination in Lean 4 (Wave 17):
+every positive zero of A109905 outside `{1, 6, 30, 54}` satisfies `survFactor n ≥ 10`. -/
+theorem no_zero_with_survFactor_le_nine {n : ℕ} (hn0 : 0 < n) (hz : a n = 0)
+    (hnot : n ∉ ({1, 6, 30, 54} : Finset ℕ)) : 10 ≤ survFactor n := by
+  by_contra hlt
+  have hmem := survFactor_le_nine_mem_finset n hn0 (by omega)
+  have hpos : ∀ {m k : ℕ}, 1 ≤ k → 2 * k ≤ m → (k * (m - k) + 1).Prime → a m ≠ 0 := by
+    intro m k hk1 hk2 hp
+    have : 0 < a m := (a_pos_iff m).mpr ⟨k, Finset.mem_Icc.mpr ⟨hk1, by omega⟩, hp⟩
+    omega
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hmem
+  rcases hmem with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+      rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+      rfl | rfl | rfl | rfl | rfl
+  · exact hnot (by decide)
+  · exact hpos (k := 1) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 1) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 2) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 1) (by omega) (by omega) (by norm_num) hz
+  · exact hnot (by decide)
+  · exact hpos (k := 1) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 2) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 3) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 2) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 1) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 6) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 4) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 3) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 2) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 6) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 2) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 9) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 2) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 6) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 3) (by omega) (by omega) (by norm_num) hz
+  · exact hnot (by decide)
+  · exact hpos (k := 6) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 6) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 18) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 3) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 12) (by omega) (by omega) (by norm_num) hz
+  · exact hnot (by decide)
+  · exact hpos (k := 12) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 24) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 12) (by omega) (by omega) (by norm_num) hz
 
 end ProofGen.A109905

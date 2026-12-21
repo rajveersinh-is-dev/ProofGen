@@ -704,4 +704,60 @@ theorem moment_no_go_two_atom (c₂ : ℝ) (hc : 1 ≤ c₂) :
     rw [zero_pow hk0, mul_zero, add_zero, show k = k - 1 + 1 by omega, pow_succ]
     field_simp [hc0.ne']; simp
 
+/-- Exact even-index square-difference form (Wave 17):
+`P (2 * m) k = m² + 1 - (m - k)²` for all `k ≤ m`. -/
+theorem P_even_eq_sq_sub_sq {m k : ℕ} (hk : k ≤ m) :
+    P (2 * m) k = m ^ 2 + 1 - (m - k) ^ 2 := by
+  unfold P
+  have h1 : k * (2 * m - k) + (m - k) ^ 2 = m ^ 2 := by
+    zify [hk, show k ≤ 2 * m by omega]; ring
+  omega
+
+/-- Exact `p + j² = m² + 1` reformulation of `a (2 * m) = 0` (Wave 17):
+for all `m ≥ 1`, `a (2 * m) = 0` iff no `m² + 1 - j²` (`0 ≤ j < m`) is prime. -/
+theorem a_even_eq_zero_iff {m : ℕ} (_hm : 1 ≤ m) :
+    a (2 * m) = 0 ↔ ∀ j ∈ Finset.range m, ¬ (m ^ 2 + 1 - j ^ 2).Prime := by
+  rw [a_eq_zero_iff]
+  have hhalf : 2 * m / 2 = m := by omega
+  rw [hhalf]
+  constructor
+  · intro h j hj
+    have hjm : j < m := Finset.mem_range.mp hj
+    have hk_mem : m - j ∈ Finset.Icc 1 m := Finset.mem_Icc.mpr ⟨by omega, by omega⟩
+    have heq : P (2 * m) (m - j) = m ^ 2 + 1 - j ^ 2 := by
+      rw [P_even_eq_sq_sub_sq (by omega : m - j ≤ m)]
+      have : m - (m - j) = j := by omega
+      rw [this]
+    simpa [heq] using h (m - j) hk_mem
+  · intro h k hk
+    have ⟨hk1, hkm⟩ := Finset.mem_Icc.mp hk
+    rw [P_even_eq_sq_sub_sq hkm]
+    exact h (m - k) (Finset.mem_range.mpr (by omega))
+
+/-- Exact Hardy–Littlewood `p + j² = m² + 1` local singular-series factor identity (Wave 17):
+for `p ≥ 3`, `(1 - 2/p) / (1 - 1/p) = 1 - 1/(p - 1) = (p - 2)/(p - 1) ≥ 1 - 2/p`. -/
+theorem singular_series_factor_eq {p : ℚ} (hp : 3 ≤ p) :
+    ((1 - 2 / p) / (1 - 1 / p) = 1 - 1 / (p - 1)) ∧
+    (1 - 1 / (p - 1) = (p - 2) / (p - 1)) ∧
+    (1 - 2 / p ≤ 1 - 1 / (p - 1)) := by
+  have hp0 : p ≠ 0 := by linarith
+  have hp1 : p - 1 ≠ 0 := by linarith
+  have h1p : 1 - 1 / p ≠ 0 := by
+    intro h; have : 1 / p = 1 := by linarith
+    have : (1 : ℚ) = p := by field_simp [hp0] at this; exact this
+    linarith
+  refine ⟨?_, ?_, ?_⟩
+  · field_simp [hp0, hp1, h1p]; ring
+  · field_simp [hp1]; ring
+  · have hpos : 0 < p * (p - 1) := by nlinarith
+    have hdiff : (1 - 1 / (p - 1)) - (1 - 2 / p) = (p - 2) / (p * (p - 1)) := by
+      field_simp [hp0, hp1]; ring
+    linarith [div_nonneg (show (0 : ℚ) ≤ p - 2 by linarith) hpos.le]
+
+/-- Reusable witness helper for `0 < a n` (Wave 17). -/
+theorem a_pos_of_witness {n k : ℕ} (hk1 : 1 ≤ k) (hk2 : 2 * k ≤ n)
+    (hp : (k * (n - k) + 1).Prime) : 0 < a n := by
+  rw [a_pos_iff]
+  exact ⟨k, Finset.mem_Icc.mpr ⟨hk1, by omega⟩, hp⟩
+
 end ProofGen.A109905
