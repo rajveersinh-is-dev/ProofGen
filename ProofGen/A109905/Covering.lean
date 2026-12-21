@@ -2111,4 +2111,310 @@ theorem Q_out_prime_ge_seven {q n k : ℕ} (hq : q.Prime) (hk : k ≤ n)
   · have : ∀ a b : ZMod 5, b * (a - b) + 1 = 0 → a = 0 ∨ a ^ 2 + 4 = 0 := by decide
     exact (this (n : ZMod 5) (k : ZMod 5) hz).elim hn0 hd0
 
+/-- Norm form of `a - b * ε` in `ℚ(√(N² + 4))` where `ε = (N + √(N² + 4)) / 2` (Wave 16). -/
+def quadNorm (N a b : ℤ) : ℤ := a ^ 2 - a * b * N - b ^ 2
+
+/-- Specialization to `b = 1` recovers `-P_N(a)` identically (Wave 16). -/
+theorem quadNorm_one (N a : ℤ) : quadNorm N a 1 = -(a * (N - a) + 1) := by
+  unfold quadNorm; ring
+
+/-- Multiplication by the fundamental unit `ε` (`N(ε) = -1`) maps `(a, b) ↦ (-b, b*N - a)`
+and negates the norm (Wave 16). -/
+theorem quadNorm_step (N a b : ℤ) :
+    quadNorm N (-b) (b * N - a) = -quadNorm N a b := by
+  unfold quadNorm; ring
+
+/-- Associate `b`-coefficient recurrence and gcd invariance (Wave 16, auditing W15 A1):
+`b₂ = N * b₁ + b₀` and `gcd(b₀, b₁) = gcd(a₀, b₀)` (so always `1` for prime elements). -/
+theorem quadNorm_b_recurrence_and_gcd (N a₀ b₀ : ℤ) :
+    ((b₀ * N - a₀) * N - (-b₀) = N * (b₀ * N - a₀) + b₀) ∧
+    Int.gcd b₀ (b₀ * N - a₀) = Int.gcd a₀ b₀ := by
+  refine ⟨by ring, ?_⟩
+  have h1 : b₀ * N - a₀ = -a₀ + b₀ * N := by ring
+  rw [h1, Int.gcd_add_mul_left_right, Int.gcd_neg, Int.gcd_comm]
+
+/-- Exact multiplicative survivor factor `N_n = n ∏_{p ∣ n} (1 - ν_p / p)` (Wave 16). -/
+def survFactor (n : ℕ) : ℕ :=
+  (if 2 ∣ n then 2 ^ (n.factorization 2 - 1) else 1) *
+    ∏ p ∈ n.primeFactors.erase 2, p ^ (n.factorization p - 1) * (p - 2)
+
+private lemma one_le_survTwoPart (n : ℕ) :
+    1 ≤ (if 2 ∣ n then 2 ^ (n.factorization 2 - 1) else 1) := by
+  split_ifs with h
+  · exact Nat.one_le_pow _ _ (by norm_num)
+  · exact le_rfl
+
+private lemma one_le_survOddProd (n : ℕ) (S : Finset ℕ) (hS : S ⊆ n.primeFactors.erase 2) :
+    1 ≤ ∏ q ∈ S, q ^ (n.factorization q - 1) * (q - 2) := by
+  refine Finset.one_le_prod fun q hq => ?_
+  have hqp : q.Prime := Nat.prime_of_mem_primeFactors (Finset.mem_of_mem_erase (hS hq))
+  have hq2 : q ≠ 2 := Finset.ne_of_mem_erase (hS hq)
+  have hb : 1 ≤ q - 2 := by have := hqp.two_le; omega
+  exact Nat.one_le_iff_ne_zero.mpr (Nat.mul_ne_zero (pow_ne_zero _ hqp.ne_zero) (by omega))
+
+private lemma survFactor_split_odd (n p : ℕ) (hp : p ∈ n.primeFactors) (hp2 : p ≠ 2) :
+    survFactor n = (if 2 ∣ n then 2 ^ (n.factorization 2 - 1) else 1) *
+      (p ^ (n.factorization p - 1) * (p - 2)) *
+      ∏ q ∈ (n.primeFactors.erase 2).erase p, q ^ (n.factorization q - 1) * (q - 2) := by
+  unfold survFactor
+  have hmem : p ∈ n.primeFactors.erase 2 := Finset.mem_erase.mpr ⟨hp2, hp⟩
+  have hprod := (Finset.mul_prod_erase (n.primeFactors.erase 2)
+    (fun q => q ^ (n.factorization q - 1) * (q - 2)) hmem).symm
+  rw [hprod]; ring
+
+private lemma survOdd_term_le_survFactor (n p : ℕ) (hp : p ∈ n.primeFactors) (hp2 : p ≠ 2) :
+    p ^ (n.factorization p - 1) * (p - 2) ≤ survFactor n := by
+  rw [survFactor_split_odd n p hp hp2]
+  have h1 := one_le_survTwoPart n
+  have h2 := one_le_survOddProd n ((n.primeFactors.erase 2).erase p)
+    (fun q hq => (Finset.mem_erase.mp hq).2)
+  calc p ^ (n.factorization p - 1) * (p - 2)
+      = 1 * (p ^ (n.factorization p - 1) * (p - 2)) * 1 := by ring
+    _ ≤ (if 2 ∣ n then 2 ^ (n.factorization 2 - 1) else 1) *
+          (p ^ (n.factorization p - 1) * (p - 2)) *
+          ∏ q ∈ (n.primeFactors.erase 2).erase p, q ^ (n.factorization q - 1) * (q - 2) :=
+        Nat.mul_le_mul (Nat.mul_le_mul_right _ h1) h2
+
+/-- Unconditional prime and valuation bounds for `survFactor n ≤ 9` (Wave 16):
+every prime dividing `n` is `≤ 11`, with `v₂ ≤ 4, v₃ ≤ 3, v₅ ≤ 1, v₇ ≤ 1, v₁₁ ≤ 1`. -/
+theorem N_surv_dvd_factor_bounds (n : ℕ) (hn : survFactor n ≤ 9) :
+    (∀ p ∈ n.primeFactors, p ≤ 11) ∧ n.factorization 2 ≤ 4 ∧
+    n.factorization 3 ≤ 3 ∧ n.factorization 5 ≤ 1 ∧
+    n.factorization 7 ≤ 1 ∧ n.factorization 11 ≤ 1 := by
+  by_cases h0 : n = 0
+  · subst h0; simp
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro p hp
+    by_cases hp2 : p = 2
+    · omega
+    · have hle := (survOdd_term_le_survFactor n p hp hp2).trans hn
+      have hqp : p.Prime := Nat.prime_of_mem_primeFactors hp
+      have h1 : 1 ≤ p ^ (n.factorization p - 1) := Nat.one_le_pow _ _ hqp.pos
+      have : p - 2 ≤ 9 := le_trans (by nlinarith) hle
+      omega
+  · by_cases h2 : 2 ∈ n.primeFactors
+    · have hd2 : 2 ∣ n := Nat.dvd_of_mem_primeFactors h2
+      have hprod1 := one_le_survOddProd n (n.primeFactors.erase 2) (fun _ h => h)
+      have hle : 2 ^ (n.factorization 2 - 1) ≤ 9 := by
+        unfold survFactor at hn
+        rw [ite_eq_left hd2] at hn
+        exact le_trans (by
+          calc 2 ^ (n.factorization 2 - 1) = 2 ^ (n.factorization 2 - 1) * 1 := by ring
+            _ ≤ _ := Nat.mul_le_mul_left _ hprod1) hn
+      by_contra hgt
+      have hge : 4 ≤ n.factorization 2 - 1 := by omega
+      have h16 : 2 ^ 4 ≤ 2 ^ (n.factorization 2 - 1) := Nat.pow_le_pow_right (by norm_num) hge
+      omega
+    · have hnd : ¬ 2 ∣ n := fun hd => h2 (Nat.mem_primeFactors.mpr ⟨Nat.prime_two, hd, h0⟩)
+      rw [Nat.factorization_eq_zero_of_not_dvd hnd]; omega
+  · by_cases h3 : 3 ∈ n.primeFactors
+    · have hle := (survOdd_term_le_survFactor n 3 h3 (by norm_num)).trans hn
+      by_contra hgt
+      have hge : 3 ≤ n.factorization 3 - 1 := by omega
+      have h27 : 3 ^ 3 ≤ 3 ^ (n.factorization 3 - 1) := Nat.pow_le_pow_right (by norm_num) hge
+      omega
+    · have hnd : ¬ 3 ∣ n := fun hd => h3 (Nat.mem_primeFactors.mpr ⟨by decide, hd, h0⟩)
+      rw [Nat.factorization_eq_zero_of_not_dvd hnd]; omega
+  · by_cases h5 : 5 ∈ n.primeFactors
+    · have hle := (survOdd_term_le_survFactor n 5 h5 (by norm_num)).trans hn
+      by_contra hgt
+      have hge : 1 ≤ n.factorization 5 - 1 := by omega
+      have h5p : 5 ^ 1 ≤ 5 ^ (n.factorization 5 - 1) := Nat.pow_le_pow_right (by norm_num) hge
+      omega
+    · have hnd : ¬ 5 ∣ n := fun hd => h5 (Nat.mem_primeFactors.mpr ⟨by decide, hd, h0⟩)
+      rw [Nat.factorization_eq_zero_of_not_dvd hnd]; omega
+  · by_cases h7 : 7 ∈ n.primeFactors
+    · have hle := (survOdd_term_le_survFactor n 7 h7 (by norm_num)).trans hn
+      by_contra hgt
+      have hge : 1 ≤ n.factorization 7 - 1 := by omega
+      have h7p : 7 ^ 1 ≤ 7 ^ (n.factorization 7 - 1) := Nat.pow_le_pow_right (by norm_num) hge
+      omega
+    · have hnd : ¬ 7 ∣ n := fun hd => h7 (Nat.mem_primeFactors.mpr ⟨by decide, hd, h0⟩)
+      rw [Nat.factorization_eq_zero_of_not_dvd hnd]; omega
+  · by_cases h11 : 11 ∈ n.primeFactors
+    · have hle := (survOdd_term_le_survFactor n 11 h11 (by norm_num)).trans hn
+      by_contra hgt
+      have hge : 1 ≤ n.factorization 11 - 1 := by omega
+      have h11p : 11 ^ 1 ≤ 11 ^ (n.factorization 11 - 1) := Nat.pow_le_pow_right (by norm_num) hge
+      omega
+    · have hnd : ¬ 11 ∣ n := fun hd => h11 (Nat.mem_primeFactors.mpr ⟨by decide, hd, h0⟩)
+      rw [Nat.factorization_eq_zero_of_not_dvd hnd]; omega
+
+/-- Unconditional upper bound `n ≤ 90` for all `n ≥ 1` with `survFactor n ≤ 9` (Wave 16):
+combined with the 31-element classification of `n ≤ 90`, every additional zero of A109905
+outside `{1, 6, 30, 54}` satisfies `survFactor N ≥ 10` (equivalently `|S(N)| ≥ 5`). -/
+theorem survFactor_le_nine_imp_le_ninety (n : ℕ) (hn0 : 0 < n) (hn : survFactor n ≤ 9) :
+    n ≤ 90 := by
+  obtain ⟨hp_le, hv2, hv3, hv5, hv7, hv11⟩ := N_surv_dvd_factor_bounds n hn
+  have hsub : n.primeFactors ⊆ {2, 3, 5, 7, 11} := by
+    intro p hp
+    have hprime : p.Prime := Nat.prime_of_mem_primeFactors hp
+    have hle := hp_le p hp
+    have hge := hprime.two_le
+    interval_cases p
+    · decide
+    · decide
+    · exfalso; exact absurd hprime (by decide)
+    · decide
+    · exfalso; exact absurd hprime (by decide)
+    · decide
+    · exfalso; exact absurd hprime (by decide)
+    · exfalso; exact absurd hprime (by decide)
+    · exfalso; exact absurd hprime (by decide)
+    · decide
+  have hn_eq : n = 2 ^ n.factorization 2 * 3 ^ n.factorization 3 *
+      5 ^ n.factorization 5 * 7 ^ n.factorization 7 * 11 ^ n.factorization 11 := by
+    have hprod := Nat.prod_factorization_pow_eq_self hn0.ne'
+    have hsup : n.factorization.support = n.primeFactors := Nat.support_factorization n
+    rw [Finsupp.prod, hsup] at hprod
+    have hext : ∏ p ∈ n.primeFactors, p ^ n.factorization p =
+        ∏ p ∈ ({2, 3, 5, 7, 11} : Finset ℕ), p ^ n.factorization p := by
+      refine Finset.prod_subset hsub fun p _ hp => ?_
+      have h0 : n.factorization p = 0 := by
+        rwa [← Finsupp.notMem_support_iff, hsup]
+      simp [h0]
+    rw [hext] at hprod
+    rw [Finset.prod_insert (by decide), Finset.prod_insert (by decide),
+      Finset.prod_insert (by decide), Finset.prod_insert (by decide),
+      Finset.prod_singleton] at hprod
+    linarith [hprod]
+  have hodd_pair : ∀ p q : ℕ, p ∈ n.primeFactors → q ∈ n.primeFactors →
+      p ≠ 2 → q ≠ 2 → p ≠ q → (p - 2) * (q - 2) ≤ 9 := by
+    intro p q hp hq hp2 hq2 hpq
+    rw [survFactor_split_odd n p hp hp2] at hn
+    have hq_in : q ∈ (n.primeFactors.erase 2).erase p :=
+      Finset.mem_erase.mpr ⟨hpq.symm, Finset.mem_erase.mpr ⟨hq2, hq⟩⟩
+    have hrest := (Finset.mul_prod_erase ((n.primeFactors.erase 2).erase p)
+      (fun r => r ^ (n.factorization r - 1) * (r - 2)) hq_in).symm
+    rw [hrest] at hn
+    have h1 := one_le_survTwoPart n
+    have h2 := one_le_survOddProd n (((n.primeFactors.erase 2).erase p).erase q)
+      (fun r hr => (Finset.mem_erase.mp (Finset.mem_erase.mp hr).2).2)
+    have hpp : 1 ≤ p ^ (n.factorization p - 1) :=
+      Nat.one_le_pow _ _ (Nat.prime_of_mem_primeFactors hp).pos
+    have hqq : 1 ≤ q ^ (n.factorization q - 1) :=
+      Nat.one_le_pow _ _ (Nat.prime_of_mem_primeFactors hq).pos
+    exact le_trans (by
+      calc (p - 2) * (q - 2)
+          = 1 * (1 * (p - 2)) * ((1 * (q - 2)) * 1) := by ring
+        _ ≤ _ := Nat.mul_le_mul (Nat.mul_le_mul h1 (Nat.mul_le_mul_right _ hpp))
+            (Nat.mul_le_mul (Nat.mul_le_mul_right _ hqq) h2)) hn
+  have he57 : n.factorization 5 = 0 ∨ n.factorization 7 = 0 := by
+    by_contra h; push Not at h
+    have h5 : 5 ∈ n.primeFactors := by
+      rw [← Nat.support_factorization, Finsupp.mem_support_iff]; exact h.1
+    have h7 : 7 ∈ n.primeFactors := by
+      rw [← Nat.support_factorization, Finsupp.mem_support_iff]; exact h.2
+    have := hodd_pair 5 7 h5 h7 (by norm_num) (by norm_num) (by norm_num)
+    omega
+  have he511 : n.factorization 5 = 0 ∨ n.factorization 11 = 0 := by
+    by_contra h; push Not at h
+    have h5 : 5 ∈ n.primeFactors := by
+      rw [← Nat.support_factorization, Finsupp.mem_support_iff]; exact h.1
+    have h11 : 11 ∈ n.primeFactors := by
+      rw [← Nat.support_factorization, Finsupp.mem_support_iff]; exact h.2
+    have := hodd_pair 5 11 h5 h11 (by norm_num) (by norm_num) (by norm_num)
+    omega
+  have he711 : n.factorization 7 = 0 ∨ n.factorization 11 = 0 := by
+    by_contra h; push Not at h
+    have h7 : 7 ∈ n.primeFactors := by
+      rw [← Nat.support_factorization, Finsupp.mem_support_iff]; exact h.1
+    have h11 : 11 ∈ n.primeFactors := by
+      rw [← Nat.support_factorization, Finsupp.mem_support_iff]; exact h.2
+    have := hodd_pair 7 11 h7 h11 (by norm_num) (by norm_num) (by norm_num)
+    omega
+  have h23_le : ∀ {p : ℕ} (hp : p ∈ ({5, 7, 11} : Finset ℕ)),
+      n.factorization p ≠ 0 →
+      (if 2 ∣ n then 2 ^ (n.factorization 2 - 1) else 1) *
+        3 ^ (n.factorization 3 - 1) * (p - 2) ≤ 9 := by
+    intro p hp hfp
+    have hpm : p ∈ n.primeFactors := by
+      rw [← Nat.support_factorization, Finsupp.mem_support_iff]; exact hfp
+    have hp2 : p ≠ 2 := by fin_cases hp <;> norm_num
+    have hpp : 1 ≤ p ^ (n.factorization p - 1) :=
+      Nat.one_le_pow _ _ (Nat.prime_of_mem_primeFactors hpm).pos
+    rw [survFactor_split_odd n p hpm hp2] at hn
+    by_cases h3 : 3 ∈ n.primeFactors
+    · have h3m : 3 ∈ (n.primeFactors.erase 2).erase p :=
+        Finset.mem_erase.mpr ⟨by fin_cases hp <;> norm_num, Finset.mem_erase.mpr ⟨by norm_num, h3⟩⟩
+      have hrest := (Finset.mul_prod_erase ((n.primeFactors.erase 2).erase p)
+        (fun r => r ^ (n.factorization r - 1) * (r - 2)) h3m).symm
+      rw [hrest] at hn
+      have hrest1 := one_le_survOddProd n (((n.primeFactors.erase 2).erase p).erase 3)
+        (fun r hr => (Finset.mem_erase.mp (Finset.mem_erase.mp hr).2).2)
+      exact le_trans (by
+        calc (if 2 ∣ n then 2 ^ (n.factorization 2 - 1) else 1) *
+                3 ^ (n.factorization 3 - 1) * (p - 2)
+            = (if 2 ∣ n then 2 ^ (n.factorization 2 - 1) else 1) * (1 * (p - 2)) *
+                (3 ^ (n.factorization 3 - 1) * (3 - 2) * 1) := by ring
+          _ ≤ _ := Nat.mul_le_mul (Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ hpp))
+              (Nat.mul_le_mul_left _ hrest1)) hn
+    · have hnd3 : ¬ 3 ∣ n := fun hd => h3 (Nat.mem_primeFactors.mpr ⟨by decide, hd, hn0.ne'⟩)
+      rw [Nat.factorization_eq_zero_of_not_dvd hnd3]
+      have hrest1 := one_le_survOddProd n ((n.primeFactors.erase 2).erase p)
+        (fun r hr => (Finset.mem_erase.mp hr).2)
+      simp only [Nat.zero_sub, pow_zero, mul_one]
+      exact le_trans (by
+        calc (if 2 ∣ n then 2 ^ (n.factorization 2 - 1) else 1) * (p - 2)
+            = (if 2 ∣ n then 2 ^ (n.factorization 2 - 1) else 1) * (1 * (p - 2)) * 1 := by ring
+          _ ≤ _ := Nat.mul_le_mul (Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ hpp)) hrest1) hn
+  have h2_le_of_3 : (if 2 ∣ n then 2 ^ (n.factorization 2 - 1) else 1) *
+      3 ^ (n.factorization 3 - 1) ≤ 9 := by
+    by_cases h3 : 3 ∈ n.primeFactors
+    · rw [survFactor_split_odd n 3 h3 (by norm_num)] at hn
+      have hrest1 := one_le_survOddProd n ((n.primeFactors.erase 2).erase 3)
+        (fun r hr => (Finset.mem_erase.mp hr).2)
+      exact le_trans (by
+        calc (if 2 ∣ n then 2 ^ (n.factorization 2 - 1) else 1) * 3 ^ (n.factorization 3 - 1)
+            = (if 2 ∣ n then 2 ^ (n.factorization 2 - 1) else 1) *
+                (3 ^ (n.factorization 3 - 1) * (3 - 2)) * 1 := by ring
+          _ ≤ _ := Nat.mul_le_mul_left _ hrest1) hn
+    · have hnd3 : ¬ 3 ∣ n := fun hd => h3 (Nat.mem_primeFactors.mpr ⟨by decide, hd, hn0.ne'⟩)
+      rw [Nat.factorization_eq_zero_of_not_dvd hnd3]
+      unfold survFactor at hn
+      have hrest1 := one_le_survOddProd n (n.primeFactors.erase 2) (fun _ h => h)
+      simp only [Nat.zero_sub, pow_zero, mul_one]
+      exact le_trans (by
+        calc (if 2 ∣ n then 2 ^ (n.factorization 2 - 1) else 1)
+            = (if 2 ∣ n then 2 ^ (n.factorization 2 - 1) else 1) * 1 := by ring
+          _ ≤ _ := Nat.mul_le_mul_left _ hrest1) hn
+  have h2_iff : 2 ∣ n ↔ n.factorization 2 ≠ 0 :=
+    ⟨fun hd => by
+      rw [← Finsupp.mem_support_iff, Nat.support_factorization]
+      exact Nat.mem_primeFactors.mpr ⟨Nat.prime_two, hd, hn0.ne'⟩,
+     fun hne => Nat.dvd_of_mem_primeFactors (by
+      rw [← Nat.support_factorization, Finsupp.mem_support_iff]; exact hne)⟩
+  have hval_le : ∀ {p : ℕ}, p ∈ ({5, 7, 11} : Finset ℕ) → n.factorization p = 1 →
+      (if n.factorization 2 ≠ 0 then 2 ^ (n.factorization 2 - 1) else 1) *
+        3 ^ (n.factorization 3 - 1) * (p - 2) ≤ 9 := by
+    intro p hp hfp
+    have h := h23_le hp (by omega)
+    simpa [h2_iff] using h
+  have h23_nat : (if n.factorization 2 ≠ 0 then 2 ^ (n.factorization 2 - 1) else 1) *
+      3 ^ (n.factorization 3 - 1) ≤ 9 := by simpa [h2_iff] using h2_le_of_3
+  rw [hn_eq]
+  have hcase : n.factorization 5 = 0 ∧ n.factorization 7 = 0 ∧ n.factorization 11 = 0 ∨
+      n.factorization 5 = 1 ∧ n.factorization 7 = 0 ∧ n.factorization 11 = 0 ∨
+      n.factorization 5 = 0 ∧ n.factorization 7 = 1 ∧ n.factorization 11 = 0 ∨
+      n.factorization 5 = 0 ∧ n.factorization 7 = 0 ∧ n.factorization 11 = 1 := by
+    omega
+  have hbnd : ∀ (a b c : ℕ), a ≤ 4 → b ≤ 3 →
+      (c = 1 ∨ c = 3 ∨ c = 5 ∨ c = 9) →
+      (if a ≠ 0 then 2 ^ (a - 1) else 1) * 3 ^ (b - 1) * c ≤ 9 →
+      2 ^ a * 3 ^ b * (if c = 1 then 1 else c + 2) ≤ 90 := by
+    intro a b c ha hb hc
+    rcases hc with rfl | rfl | rfl | rfl <;>
+      interval_cases a <;> interval_cases b <;> decide
+  rcases hcase with ⟨e5, e7, e11⟩ | ⟨e5, e7, e11⟩ | ⟨e5, e7, e11⟩ | ⟨e5, e7, e11⟩
+  · rw [e5, e7, e11]; simpa using hbnd _ _ 1 hv2 hv3 (Or.inl rfl) (by simpa using h23_nat)
+  · rw [e5, e7, e11]
+    have h5 := hval_le (p := 5) (by decide) e5
+    simpa using hbnd _ _ 3 hv2 hv3 (Or.inr (Or.inl rfl)) (by simpa using h5)
+  · rw [e5, e7, e11]
+    have h7 := hval_le (p := 7) (by decide) e7
+    simpa using hbnd _ _ 5 hv2 hv3 (Or.inr (Or.inr (Or.inl rfl))) (by simpa using h7)
+  · rw [e5, e7, e11]
+    have h11 := hval_le (p := 11) (by decide) e11
+    simpa using hbnd _ _ 9 hv2 hv3 (Or.inr (Or.inr (Or.inr rfl))) (by simpa using h11)
+
 end ProofGen.A109905

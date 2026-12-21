@@ -1,0 +1,11 @@
+Do NOT call any tools. Strictly OEIS A109905 ONLY (do not mention any other problem). Be concise (500-650 words).
+Write a rigorous, proof-driven Markdown report for Project A109905 Wave 16 Agent 1:
+**Exact Ideal-Norm Counting & Small-Prime Obstruction in `K = Q(sqrt(N^2+4))`.**
+We proved in Wave 15: `eps = (N + sqrt(N^2+4))/2` has `N(eps) = -1`, `Cl+(K) = Cl(K)`, `N(k - eps) = -P_N(k)`, and exact narrow class numbers for the known zeros: `h(5)=1 (N=1)`, `h(40)=2 (N=6)`, `h(904)=8 (N=30)`, `h(2920)=12 (N=54)`.
+Also note our Wave 15 audit correction: for a prime element `pi = a_0 - b_0*eps`, `gcd(b_0, b_1) = gcd(a_0, b_0) = 1` always (NOT `> 1`).
+Now prove rigorously:
+1. **Trivial `|b_m| >= 2` forcing for `q < N`:** Since `P_N(k) = k(N-k)+1 >= N` for all `k in [1, N-1]`, NO principal split prime `q < N` can ever equal `P_N(k)`. Therefore every prime `q < N` dividing some `P_N(k)` (in particular ALL `q in Q_small = {q in Q_out : q <= N/2}`) satisfies `min_m |b_m| >= 2` automatically!
+2. **Range `[N, N^2/4 + 1]` and the exact `a(N) = 0` criterion in `O_K`:** Prove cleanly that `a(N) = 0` iff NO prime ideal `q_frak` of norm `q in [N, N^2/4 + 1]` is principal with a generator `k - eps` for `k in [1, floor(N/2)]` (equivalently, every `q_frak` of norm `q in [N, N^2/4+1]` is either non-principal OR has `min_m |b_m| >= 2` OR has `|a_m| > floor(N/2)` when `|b_m| = 1` — wait: check the associate symmetry between `k` and `N - k`!).
+3. **Count split primes vs principal `|b| = 1` elements in `[N, N^2/4 + 1]`:** For `a - b*eps` with `|b| = 1` and `|N(a - b*eps)| <= N^2/4 + 1`, show the exact count of lattice points with `|b| = 1` is `Theta(N)` (only `floor(N/2)` values up to symmetry!), whereas the number of ALL split prime ideals of norm `<= N^2/4 + 1` is `Theta(N^2 / log N)`, and the number of ALL algebraic integers (up to associates) of norm `<= N^2/4 + 1` in `O_K` is `Theta(N^2 / log N)` (Wait: regulator `R = log eps ~ log N`!).
+   Compute the exact ratio `(count of |b|=1 norms) / (count of principal prime ideals of norm <= N^2/4+1)` and note how it relates to `h(D)` (`h(D) << N log N` by convexity / `N^{1+eps}` by Siegel). Label every claim `PROVED`, `CANDIDATE`, or `OPEN`.
+End with a 3-line summary.

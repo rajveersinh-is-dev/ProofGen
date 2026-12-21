@@ -680,4 +680,28 @@ theorem brun_exp_ratio_at_quarter_lt_one :
     nlinarith
   nlinarith [sq_nonneg (Real.exp 1 * (1 / 4 : ℝ) / 2)]
 
+/-- Elementary Stirling lower bound (Wave 16): `n^n / n! ≤ exp(n)` for all `n : ℕ`. -/
+theorem brun_stirling_lower (n : ℕ) :
+    (n : ℝ) ^ n / (n.factorial : ℝ) ≤ Real.exp (n : ℝ) :=
+  Real.pow_div_factorial_le_exp (n : ℝ) (Nat.cast_nonneg n) n
+
+/-- Higher-Moment No-Go Theorem (Wave 16): for any `c₂ ≥ 1`, the two-atom law assigning
+mass `1 / c₂` to `c₂` and mass `1 - 1 / c₂` to `0` satisfies `E[Y] = 1`, `E[Y²] = c₂`,
+and `E[Y^k] = c₂^(k-1)` for all `k ≥ 1`. Consequently no finite family of upper bounds
+`E[Y^k] ≤ c_k` with `c_k ≥ c₂^(k-1)` can improve on Paley–Zygmund's `1 / c₂`. -/
+theorem moment_no_go_two_atom (c₂ : ℝ) (hc : 1 ≤ c₂) :
+    (1 / c₂ + (1 - 1 / c₂) = 1) ∧
+    (0 ≤ 1 / c₂ ∧ 1 / c₂ ≤ 1) ∧
+    (1 / c₂ * c₂ + (1 - 1 / c₂) * 0 = 1) ∧
+    (1 / c₂ * c₂ ^ 2 + (1 - 1 / c₂) * 0 ^ 2 = c₂) ∧
+    (∀ k : ℕ, 1 ≤ k → 1 / c₂ * c₂ ^ k + (1 - 1 / c₂) * 0 ^ k = c₂ ^ (k - 1)) := by
+  have hc0 : 0 < c₂ := by linarith
+  refine ⟨by ring, ⟨div_nonneg zero_le_one hc0.le, (div_le_one hc0).mpr hc⟩, ?_, ?_, ?_⟩
+  · field_simp [hc0.ne']; ring
+  · field_simp [hc0.ne']; ring
+  · intro k hk
+    have hk0 : k ≠ 0 := by omega
+    rw [zero_pow hk0, mul_zero, add_zero, show k = k - 1 + 1 by omega, pow_succ]
+    field_simp [hc0.ne']; simp
+
 end ProofGen.A109905
