@@ -30,6 +30,14 @@ theorem a_pos_of_four_mul_sub_fifteen_prime {n : ℕ} (hn : 8 ≤ n) (hp : (4 * 
   have h : P n 4 = 4 * n - 15 := by unfold P; omega
   rwa [h]
 
+/-- If `n ≥ 10` and `5 * n - 24` is prime, then `P n 5 = 5 * n - 24` is prime, so `0 < a n`. -/
+theorem a_pos_of_five_mul_sub_twenty_four_prime {n : ℕ} (hn : 10 ≤ n) (hp : (5 * n - 24).Prime) :
+    0 < a n := by
+  rw [a_pos_iff]
+  refine ⟨5, Finset.mem_Icc.mpr ⟨by omega, by omega⟩, ?_⟩
+  have h : P n 5 = 5 * n - 24 := by unfold P; omega
+  rwa [h]
+
 /-- Shifted-prime divisor-pair bridge (Wave 2, Programme A):
 `0 < a n` iff some prime `p` factors as `p - 1 = u * v` with `1 ≤ u ≤ v`, `u + v = n`. -/
 theorem a_pos_iff_exists_shifted_prime_factorization (n : ℕ) :
@@ -81,5 +89,308 @@ theorem det_pair_linear_forms_ne_zero {k₁ k₂ : ℕ} (h12 : k₁ < k₂) :
   have h1 : (k₁ : ℤ) - (k₂ : ℤ) < 0 := by omega
   have h2 : (0 : ℤ) < 1 + (k₁ : ℤ) * (k₂ : ℤ) := by positivity
   exact ne_of_lt (mul_neg_of_neg_of_pos h1 h2)
+
+/-- Determinant identity for the `n = 6 * m` subfamily linear forms
+`L₁(m) = 36 j₁ m + (1 - 36 j₁^2)` and `L₂(m) = 36 j₂ m + (1 - 36 j₂^2)`. -/
+theorem det_pair_six_mul (j₁ j₂ : ℤ) :
+    (36 * j₁) * (1 - 36 * j₂ ^ 2) - (36 * j₂) * (1 - 36 * j₁ ^ 2) =
+    36 * (j₁ - j₂) * (1 + 36 * j₁ * j₂) := by
+  ring
+
+/-- `Nat.Coprime (36 * j) ((36 * j)^2 - 1)` for `j ≥ 1`, enabling Siegel–Walfisz on `n = 6 * m`. -/
+theorem coprime_thirty_six_mul_sq_sub_one {j : ℕ} (hj : 1 ≤ j) :
+    Nat.Coprime (36 * j) ((36 * j) ^ 2 - 1) :=
+  coprime_k_sq_sub_one (by omega)
+
+/-- Combinatorial Bonferroni lower bound (backbone of Theorem PD):
+for any finite set `s : Finset ℕ` and family `A : ℕ → Finset β`,
+`∑ k ∈ s, (A k).card - ∑_{k₁ < k₂ in s} (A k₁ ∩ A k₂).card ≤ (s.biUnion A).card`. -/
+theorem bonferroni_card_biUnion_ge {β : Type*} [DecidableEq β]
+    (s : Finset ℕ) (A : ℕ → Finset β) :
+    (∑ k ∈ s, ((A k).card : ℤ)) -
+      (∑ p ∈ s.offDiag.filter (fun p => p.1 < p.2), ((A p.1 ∩ A p.2).card : ℤ)) ≤
+      ((s.biUnion A).card : ℤ) := by
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert a t ha ih =>
+    have hunion : ((insert a t).biUnion A).card =
+        (A a).card + (t.biUnion A).card - (A a ∩ t.biUnion A).card := by
+      rw [Finset.biUnion_insert]
+      have h := Finset.card_union_add_card_inter (A a) (t.biUnion A)
+      omega
+    have hsub : (A a ∩ t.biUnion A).card ≤ ∑ k ∈ t, (A a ∩ A k).card := by
+      rw [Finset.inter_biUnion]
+      exact Finset.card_biUnion_le
+    have hoff : ∑ p ∈ (insert a t).offDiag.filter (fun p => p.1 < p.2), ((A p.1 ∩ A p.2).card : ℤ) =
+        (∑ k ∈ t, ((A a ∩ A k).card : ℤ)) +
+        ∑ p ∈ t.offDiag.filter (fun p => p.1 < p.2), ((A p.1 ∩ A p.2).card : ℤ) := by
+      have hpart : (insert a t).offDiag.filter (fun p => p.1 < p.2) =
+          (t.filter (a < ·)).image (fun b => (a, b)) ∪
+          (t.filter (· < a)).image (fun b => (b, a)) ∪
+          t.offDiag.filter (fun p => p.1 < p.2) := by
+        ext ⟨x, y⟩
+        simp only [Finset.mem_filter, Finset.mem_offDiag, Finset.mem_insert,
+          Finset.mem_union, Finset.mem_image, Prod.mk.injEq]
+        constructor
+        · rintro ⟨⟨rfl | hx, rfl | hy, hne⟩, hlt⟩
+          · exact absurd rfl hne
+          · exact Or.inl (Or.inl ⟨y, ⟨hy, hlt⟩, rfl, rfl⟩)
+          · exact Or.inl (Or.inr ⟨x, ⟨hx, hlt⟩, rfl, rfl⟩)
+          · exact Or.inr ⟨⟨hx, hy, hne⟩, hlt⟩
+        · rintro ((⟨b, ⟨hb, hlt⟩, rfl, rfl⟩ | ⟨b, ⟨hb, hlt⟩, rfl, rfl⟩) | ⟨⟨hx, hy, hne⟩, hlt⟩)
+          · exact ⟨⟨Or.inl rfl, Or.inr hb, ne_of_lt hlt⟩, hlt⟩
+          · exact ⟨⟨Or.inr hb, Or.inl rfl, ne_of_lt hlt⟩, hlt⟩
+          · exact ⟨⟨Or.inr hx, Or.inr hy, hne⟩, hlt⟩
+      have hdisj1 : Disjoint ((t.filter (a < ·)).image (fun b => (a, b)))
+          ((t.filter (· < a)).image (fun b => (b, a))) := by
+        rw [Finset.disjoint_left]
+        rintro ⟨x, y⟩ h1 h2
+        simp only [Finset.mem_image, Finset.mem_filter, Prod.mk.injEq] at h1 h2
+        rcases h1 with ⟨b1, ⟨_, hlt1⟩, rfl, rfl⟩
+        rcases h2 with ⟨b2, ⟨_, hlt2⟩, hb2, _⟩
+        omega
+      have hdisj2 : Disjoint (((t.filter (a < ·)).image (fun b => (a, b))) ∪
+          ((t.filter (· < a)).image (fun b => (b, a))))
+          (t.offDiag.filter (fun p => p.1 < p.2)) := by
+        rw [Finset.disjoint_left]
+        rintro ⟨x, y⟩ h1 h2
+        simp only [Finset.mem_union, Finset.mem_image, Finset.mem_filter,
+          Finset.mem_offDiag, Prod.mk.injEq] at h1 h2
+        rcases h1 with ⟨b, _, rfl, rfl⟩ | ⟨b, _, rfl, rfl⟩
+        · exact ha h2.1.1
+        · exact ha h2.1.2.1
+      rw [hpart, Finset.sum_union hdisj2, Finset.sum_union hdisj1]
+      have hinj1 : Set.InjOn (fun b => (a, b)) (t.filter (a < ·) : Set ℕ) :=
+        fun _ _ _ _ h => (Prod.mk.inj h).2
+      have hinj2 : Set.InjOn (fun b => (b, a)) (t.filter (· < a) : Set ℕ) :=
+        fun _ _ _ _ h => (Prod.mk.inj h).1
+      rw [Finset.sum_image hinj1, Finset.sum_image hinj2]
+      have hsum_t : ∑ k ∈ t, ((A a ∩ A k).card : ℤ) =
+          (∑ b ∈ t.filter (a < ·), ((A a ∩ A b).card : ℤ)) +
+          (∑ b ∈ t.filter (· < a), ((A b ∩ A a).card : ℤ)) := by
+        have hsplit : t = t.filter (a < ·) ∪ t.filter (· < a) := by
+          ext b
+          simp only [Finset.mem_union, Finset.mem_filter]
+          constructor
+          · intro hb
+            have hne : b ≠ a := fun h => ha (h ▸ hb)
+            rcases lt_or_gt_of_ne hne with h | h
+            · exact Or.inr ⟨hb, h⟩
+            · exact Or.inl ⟨hb, h⟩
+          · rintro (⟨hb, _⟩ | ⟨hb, _⟩) <;> exact hb
+        have hd : Disjoint (t.filter (a < ·)) (t.filter (· < a)) := by
+          rw [Finset.disjoint_left]
+          intro b h1 h2
+          simp only [Finset.mem_filter] at h1 h2
+          omega
+        conv_lhs => rw [hsplit]
+        rw [Finset.sum_union hd]
+        congr 1
+        refine Finset.sum_congr rfl fun b _ => ?_
+        rw [Finset.inter_comm]
+      rw [← hsum_t]
+    rw [Finset.sum_insert ha, hoff]
+    have hunion_z : (((insert a t).biUnion A).card : ℤ) =
+        ((A a).card : ℤ) + ((t.biUnion A).card : ℤ) - ((A a ∩ t.biUnion A).card : ℤ) := by
+      have hle : (A a ∩ t.biUnion A).card ≤ (A a).card + (t.biUnion A).card := by
+        have := Finset.card_le_card (Finset.inter_subset_left (s₁ := A a) (s₂ := t.biUnion A))
+        omega
+      rw [hunion]; push_cast [hle]; ring
+    have hsub_z : ((A a ∩ t.biUnion A).card : ℤ) ≤ ∑ k ∈ t, ((A a ∩ A k).card : ℤ) := by
+      exact_mod_cast hsub
+    omega
+
+private lemma offDiag_lt_insert_sum {β : Type*} [DecidableEq β]
+    (a : ℕ) (t : Finset ℕ) (ha : a ∉ t) (A : ℕ → Finset β) :
+    ∑ p ∈ (insert a t).offDiag.filter (fun p => p.1 < p.2), ((A p.1 ∩ A p.2).card : ℤ) =
+      (∑ k ∈ t, ((A a ∩ A k).card : ℤ)) +
+      ∑ p ∈ t.offDiag.filter (fun p => p.1 < p.2), ((A p.1 ∩ A p.2).card : ℤ) := by
+  have hpart : (insert a t).offDiag.filter (fun p => p.1 < p.2) =
+      (t.filter (a < ·)).image (fun b => (a, b)) ∪
+      (t.filter (· < a)).image (fun b => (b, a)) ∪
+      t.offDiag.filter (fun p => p.1 < p.2) := by
+    ext ⟨x, y⟩
+    simp only [Finset.mem_filter, Finset.mem_offDiag, Finset.mem_insert,
+      Finset.mem_union, Finset.mem_image, Prod.mk.injEq]
+    constructor
+    · rintro ⟨⟨rfl | hx, rfl | hy, hne⟩, hlt⟩
+      · exact absurd rfl hne
+      · exact Or.inl (Or.inl ⟨y, ⟨hy, hlt⟩, rfl, rfl⟩)
+      · exact Or.inl (Or.inr ⟨x, ⟨hx, hlt⟩, rfl, rfl⟩)
+      · exact Or.inr ⟨⟨hx, hy, hne⟩, hlt⟩
+    · rintro ((⟨b, ⟨hb, hlt⟩, rfl, rfl⟩ | ⟨b, ⟨hb, hlt⟩, rfl, rfl⟩) | ⟨⟨hx, hy, hne⟩, hlt⟩)
+      · exact ⟨⟨Or.inl rfl, Or.inr hb, ne_of_lt hlt⟩, hlt⟩
+      · exact ⟨⟨Or.inr hb, Or.inl rfl, ne_of_lt hlt⟩, hlt⟩
+      · exact ⟨⟨Or.inr hx, Or.inr hy, hne⟩, hlt⟩
+  have hdisj1 : Disjoint ((t.filter (a < ·)).image (fun b => (a, b)))
+      ((t.filter (· < a)).image (fun b => (b, a))) := by
+    rw [Finset.disjoint_left]
+    rintro ⟨x, y⟩ h1 h2
+    simp only [Finset.mem_image, Finset.mem_filter, Prod.mk.injEq] at h1 h2
+    rcases h1 with ⟨b1, ⟨_, hlt1⟩, rfl, rfl⟩
+    rcases h2 with ⟨b2, ⟨_, hlt2⟩, hb2, _⟩
+    omega
+  have hdisj2 : Disjoint (((t.filter (a < ·)).image (fun b => (a, b))) ∪
+      ((t.filter (· < a)).image (fun b => (b, a))))
+      (t.offDiag.filter (fun p => p.1 < p.2)) := by
+    rw [Finset.disjoint_left]
+    rintro ⟨x, y⟩ h1 h2
+    simp only [Finset.mem_union, Finset.mem_image, Finset.mem_filter,
+      Finset.mem_offDiag, Prod.mk.injEq] at h1 h2
+    rcases h1 with ⟨b, _, rfl, rfl⟩ | ⟨b, _, rfl, rfl⟩
+    · exact ha h2.1.1
+    · exact ha h2.1.2.1
+  rw [hpart, Finset.sum_union hdisj2, Finset.sum_union hdisj1]
+  have hinj1 : Set.InjOn (fun b => (a, b)) (t.filter (a < ·) : Set ℕ) :=
+    fun _ _ _ _ h => (Prod.mk.inj h).2
+  have hinj2 : Set.InjOn (fun b => (b, a)) (t.filter (· < a) : Set ℕ) :=
+    fun _ _ _ _ h => (Prod.mk.inj h).1
+  rw [Finset.sum_image hinj1, Finset.sum_image hinj2]
+  have hsum_t : ∑ k ∈ t, ((A a ∩ A k).card : ℤ) =
+      (∑ b ∈ t.filter (a < ·), ((A a ∩ A b).card : ℤ)) +
+      (∑ b ∈ t.filter (· < a), ((A b ∩ A a).card : ℤ)) := by
+    have hsplit : t = t.filter (a < ·) ∪ t.filter (· < a) := by
+      ext b
+      simp only [Finset.mem_union, Finset.mem_filter]
+      constructor
+      · intro hb
+        have hne : b ≠ a := fun h => ha (h ▸ hb)
+        rcases lt_or_gt_of_ne hne with h | h
+        · exact Or.inr ⟨hb, h⟩
+        · exact Or.inl ⟨hb, h⟩
+      · rintro (⟨hb, _⟩ | ⟨hb, _⟩) <;> exact hb
+    have hd : Disjoint (t.filter (a < ·)) (t.filter (· < a)) := by
+      rw [Finset.disjoint_left]
+      intro b h1 h2
+      simp only [Finset.mem_filter] at h1 h2
+      omega
+    conv_lhs => rw [hsplit]
+    rw [Finset.sum_union hd]
+    congr 1
+    refine Finset.sum_congr rfl fun b _ => ?_
+    rw [Finset.inter_comm]
+  rw [← hsum_t]
+
+private lemma sum_fiber_eq_card_sum {β : Type*} [DecidableEq β]
+    (s : Finset ℕ) (A : ℕ → Finset β) :
+    ∑ x ∈ s.biUnion A, ((s.filter (fun k => x ∈ A k)).card : ℤ) =
+      ∑ k ∈ s, ((A k).card : ℤ) := by
+  simp only [Finset.card_filter, Nat.cast_sum, Nat.cast_ite, Nat.cast_one, Nat.cast_zero]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun k hk => ?_
+  rw [Finset.sum_ite_mem,
+      Finset.inter_eq_right.mpr (Finset.subset_biUnion_of_mem A hk)]
+  simp
+
+private lemma sum_sq_fiber_eq {β : Type*} [DecidableEq β]
+    (s : Finset ℕ) (A : ℕ → Finset β) :
+    ∑ x ∈ s.biUnion A, ((s.filter (fun k => x ∈ A k)).card : ℤ) ^ 2 =
+      (∑ k ∈ s, ((A k).card : ℤ)) +
+      2 * ∑ p ∈ s.offDiag.filter (fun p => p.1 < p.2), ((A p.1 ∩ A p.2).card : ℤ) := by
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert a t ha ih =>
+    have hsplit_union : ∀ g : β → ℤ, (∀ x ∉ t.biUnion A, g x = 0) →
+        ∑ x ∈ (insert a t).biUnion A, g x = ∑ x ∈ t.biUnion A, g x := by
+      intro g hg
+      rw [Finset.biUnion_insert]
+      exact (Finset.sum_subset Finset.subset_union_right fun x _ hx => hg x hx).symm
+    have hfiber : ∀ x : β, ((insert a t).filter (fun k => x ∈ A k)).card =
+        (if x ∈ A a then 1 else 0) + (t.filter (fun k => x ∈ A k)).card := by
+      intro x
+      rw [Finset.filter_insert]
+      split_ifs with hx
+      · rw [Finset.card_insert_of_notMem]
+        · omega
+        · simp [ha]
+      · simp
+    have hsq : ∀ x : β, (((insert a t).filter (fun k => x ∈ A k)).card : ℤ) ^ 2 =
+        (if x ∈ A a then (1 : ℤ) else 0) +
+        ((t.filter (fun k => x ∈ A k)).card : ℤ) ^ 2 +
+        2 * (if x ∈ A a then ((t.filter (fun k => x ∈ A k)).card : ℤ) else 0) := by
+      intro x
+      rw [hfiber x]
+      split_ifs <;> push_cast <;> ring
+    simp_rw [hsq]
+    rw [Finset.sum_add_distrib, Finset.sum_add_distrib, ← Finset.mul_sum]
+    have hterm1 : ∑ x ∈ (insert a t).biUnion A, (if x ∈ A a then (1 : ℤ) else 0) =
+        ((A a).card : ℤ) := by
+      rw [Finset.sum_ite_mem, Finset.biUnion_insert,
+          Finset.inter_eq_right.mpr Finset.subset_union_left]
+      simp
+    have hterm2 : ∑ x ∈ (insert a t).biUnion A, ((t.filter (fun k => x ∈ A k)).card : ℤ) ^ 2 =
+        ∑ x ∈ t.biUnion A, ((t.filter (fun k => x ∈ A k)).card : ℤ) ^ 2 := by
+      refine hsplit_union _ fun x hx => ?_
+      have hfilt : t.filter (fun k => x ∈ A k) = ∅ := by
+        rw [Finset.filter_eq_empty_iff]
+        intro k hk hxk
+        exact hx (Finset.mem_biUnion.mpr ⟨k, hk, hxk⟩)
+      simp [hfilt]
+    have hterm3 : ∑ x ∈ (insert a t).biUnion A,
+          (if x ∈ A a then ((t.filter (fun k => x ∈ A k)).card : ℤ) else 0) =
+        ∑ k ∈ t, ((A a ∩ A k).card : ℤ) := by
+      calc ∑ x ∈ (insert a t).biUnion A,
+              (if x ∈ A a then ((t.filter (fun k => x ∈ A k)).card : ℤ) else 0)
+          = ∑ x ∈ t.biUnion A,
+              (if x ∈ A a then ((t.filter (fun k => x ∈ A k)).card : ℤ) else 0) := by
+            refine hsplit_union _ fun x hx => ?_
+            have hfilt : t.filter (fun k => x ∈ A k) = ∅ := by
+              rw [Finset.filter_eq_empty_iff]
+              intro k hk hxk
+              exact hx (Finset.mem_biUnion.mpr ⟨k, hk, hxk⟩)
+            simp [hfilt]
+        _ = ∑ x ∈ t.biUnion A, ∑ k ∈ t, (if x ∈ A a ∩ A k then (1 : ℤ) else 0) := by
+            refine Finset.sum_congr rfl fun x _ => ?_
+            by_cases hxa : x ∈ A a
+            · rw [ite_eq_left hxa, Finset.card_filter, Nat.cast_sum]
+              refine Finset.sum_congr rfl fun k _ => ?_
+              by_cases hxk : x ∈ A k <;> simp [hxa, hxk]
+            · simp [hxa]
+        _ = ∑ k ∈ t, ∑ x ∈ t.biUnion A, (if x ∈ A a ∩ A k then (1 : ℤ) else 0) :=
+            Finset.sum_comm
+        _ = ∑ k ∈ t, ((A a ∩ A k).card : ℤ) := by
+            refine Finset.sum_congr rfl fun k hk => ?_
+            rw [Finset.sum_ite_mem,
+                Finset.inter_eq_right.mpr
+                  (Finset.inter_subset_right.trans (Finset.subset_biUnion_of_mem A hk))]
+            simp
+    rw [hterm1, hterm2, hterm3, ih, Finset.sum_insert ha, offDiag_lt_insert_sum a t ha A]
+    ring
+
+/-- Combinatorial Paley–Zygmund (Cauchy–Schwarz) lower bound (Wave 5 upgrade of Theorem PD):
+for any finite set `s : Finset ℕ` and family `A : ℕ → Finset β`,
+`(∑ k ∈ s, |A k|)² ≤ |⋃_{k ∈ s} A k| · (∑ k ∈ s, |A k| + 2 ∑_{k₁ < k₂ in s} |A k₁ ∩ A k₂|)`. -/
+theorem paley_zygmund_card_biUnion_ge {β : Type*} [DecidableEq β]
+    (s : Finset ℕ) (A : ℕ → Finset β) :
+    (∑ k ∈ s, ((A k).card : ℤ)) ^ 2 ≤
+      ((s.biUnion A).card : ℤ) *
+        ((∑ k ∈ s, ((A k).card : ℤ)) +
+          2 * ∑ p ∈ s.offDiag.filter (fun p => p.1 < p.2), ((A p.1 ∩ A p.2).card : ℤ)) := by
+  set U : Finset β := s.biUnion A
+  set f : β → ℤ := fun x => ((s.filter (fun k => x ∈ A k)).card : ℤ)
+  have h1 : ∑ x ∈ U, f x = ∑ k ∈ s, ((A k).card : ℤ) := sum_fiber_eq_card_sum s A
+  have h2 : ∑ x ∈ U, f x ^ 2 =
+      (∑ k ∈ s, ((A k).card : ℤ)) +
+      2 * ∑ p ∈ s.offDiag.filter (fun p => p.1 < p.2), ((A p.1 ∩ A p.2).card : ℤ) :=
+    sum_sq_fiber_eq s A
+  rw [← h2, ← h1]
+  have hnn : 0 ≤ ∑ x ∈ U, ∑ y ∈ U, (f x - f y) ^ 2 :=
+    Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _
+  have hexp : ∑ x ∈ U, ∑ y ∈ U, (f x - f y) ^ 2 =
+      2 * ((U.card : ℤ) * (∑ x ∈ U, f x ^ 2) - (∑ x ∈ U, f x) ^ 2) := by
+    calc ∑ x ∈ U, ∑ y ∈ U, (f x - f y) ^ 2
+        = ∑ x ∈ U, ∑ y ∈ U, (f x ^ 2 + f y ^ 2 - 2 * (f x * f y)) := by
+            refine Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
+      _ = ∑ x ∈ U, ((U.card : ℤ) * f x ^ 2 + (∑ y ∈ U, f y ^ 2) -
+            2 * (f x * ∑ y ∈ U, f y)) := by
+            refine Finset.sum_congr rfl fun x _ => ?_
+            rw [Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul,
+              ← Finset.mul_sum, ← Finset.mul_sum]
+      _ = (U.card : ℤ) * (∑ x ∈ U, f x ^ 2) + (U.card : ℤ) * (∑ y ∈ U, f y ^ 2) -
+            2 * ((∑ x ∈ U, f x) * (∑ y ∈ U, f y)) := by
+            rw [Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum,
+              Finset.sum_const, nsmul_eq_mul, ← Finset.mul_sum, ← Finset.sum_mul]
+      _ = 2 * ((U.card : ℤ) * (∑ x ∈ U, f x ^ 2) - (∑ x ∈ U, f x) ^ 2) := by ring
+  linarith
 
 end ProofGen.A109905

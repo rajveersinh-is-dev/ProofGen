@@ -268,4 +268,130 @@ theorem horn_one_two_pow_card_le {N : ℕ} (hN : 1 ≤ N) (Q : Finset ℕ)
           exact (hQ q hq).1.two_le
   exact h2le.trans hle_N
 
+/-- Ramified prime classification (Wave 5, Horn I-bis): every prime `q` dividing `N^2 + 4`
+with `¬ q ∣ N` satisfies `q % 4 = 1` and `5 ≤ q` (so neither `2` nor `3` can lie in `Q_ram`). -/
+theorem Q_ram_prime_ge_five {q N : ℕ} (hq : q.Prime)
+    (hdiv : q ∣ N ^ 2 + 4) (hndiv : ¬ q ∣ N) : q % 4 = 1 ∧ 5 ≤ q := by
+  have : Fact q.Prime := ⟨hq⟩
+  have hq2 : q ≠ 2 := by
+    rintro rfl
+    have h2N2 : 2 ∣ N ^ 2 := (Nat.dvd_add_left (by norm_num : 2 ∣ 4)).mp hdiv
+    exact hndiv (Nat.Prime.dvd_of_dvd_pow Nat.prime_two h2N2)
+  have h2ne : (2 : ZMod q) ≠ 0 := by
+    intro h
+    have hd : q ∣ 2 := (ZMod.natCast_eq_zero_iff 2 q).mp h
+    have hle : q ≤ 2 := Nat.le_of_dvd (by decide) hd
+    have hge : 2 ≤ q := hq.two_le
+    exact hq2 (by omega)
+  have hN2 : (N : ZMod q) ^ 2 = -4 := by
+    have hd : ((N ^ 2 + 4 : ℕ) : ZMod q) = 0 := (ZMod.natCast_eq_zero_iff _ q).mpr hdiv
+    push_cast at hd
+    linear_combination hd
+  have hsq : IsSquare (-1 : ZMod q) := by
+    refine ⟨(N : ZMod q) * (2 : ZMod q)⁻¹, ?_⟩
+    have h2inv : (2 : ZMod q) * (2 : ZMod q)⁻¹ = 1 := mul_inv_cancel₀ h2ne
+    have hsq2 : ((2 : ZMod q)⁻¹) ^ 2 * 4 = 1 := by
+      calc ((2 : ZMod q)⁻¹) ^ 2 * 4 = ((2 : ZMod q) * (2 : ZMod q)⁻¹) ^ 2 := by ring
+        _ = 1 := by rw [h2inv]; norm_num
+    calc (-1 : ZMod q) = (-4 : ZMod q) * ((2 : ZMod q)⁻¹) ^ 2 := by
+          rw [show (-4 : ZMod q) * ((2 : ZMod q)⁻¹) ^ 2 = -(((2 : ZMod q)⁻¹) ^ 2 * 4) by ring,
+            hsq2]
+      _ = (N : ZMod q) ^ 2 * ((2 : ZMod q)⁻¹) ^ 2 := by rw [hN2]
+      _ = ((N : ZMod q) * (2 : ZMod q)⁻¹) * ((N : ZMod q) * (2 : ZMod q)⁻¹) := by ring
+  have hne3 : q % 4 ≠ 3 := (ZMod.exists_sq_eq_neg_one_iff (p := q)).mp (by
+    obtain ⟨x, hx⟩ := hsq
+    exact ⟨x, hx.trans (by ring)⟩)
+  have hodd : q % 2 = 1 := by
+    have := hq.eq_two_or_odd.resolve_left hq2
+    omega
+  have hmod4 : q % 4 = 1 := by omega
+  have hge5 : 5 ≤ q := by
+    have := hq.two_le
+    omega
+  exact ⟨hmod4, hge5⟩
+
+/-- Horn I-bis cardinality bound (Wave 5): every prime in `Q_ram` dividing `N^2 + 4`
+without dividing `N` is at least `5`, so `5 ^ Q_ram.card ≤ N^2 + 4`. -/
+theorem horn_one_bis_bound {N : ℕ} (Q_ram : Finset ℕ)
+    (hQ : ∀ q ∈ Q_ram, q.Prime ∧ q ∣ N ^ 2 + 4 ∧ ¬ q ∣ N) :
+    5 ^ Q_ram.card ≤ N ^ 2 + 4 := by
+  have hcop : ∀ q ∈ Q_ram, ∀ r ∈ Q_ram, q ≠ r → Nat.Coprime q r := fun q hq r hr hqr =>
+    (Nat.coprime_primes (hQ q hq).1 (hQ r hr).1).mpr hqr
+  have hdvd_prod : Q_ram.prod id ∣ N ^ 2 + 4 := by
+    rw [← lcm_eq_prod_of_pairwise_coprime Q_ram hcop]
+    exact Finset.lcm_dvd fun q hq => (hQ q hq).2.1
+  have hle_N : Q_ram.prod id ≤ N ^ 2 + 4 := Nat.le_of_dvd (by positivity) hdvd_prod
+  have h5le : 5 ^ Q_ram.card ≤ Q_ram.prod id := by
+    calc 5 ^ Q_ram.card = Q_ram.prod (fun _ => 5) := by simp
+      _ ≤ Q_ram.prod id := by
+          gcongr with q hq
+          exact (Q_ram_prime_ge_five (hQ q hq).1 (hQ q hq).2.1 (hQ q hq).2.2).2
+  exact h5le.trans hle_N
+
+/-- Combined Horn I + Horn I-bis bound (Wave 5):
+`2 ^ |Q_in| * 5 ^ |Q_ram| ≤ N * (N^2 + 4)`, so `|Q_in| + |Q_ram| ≤ (1 + 2/log₂ 5) log₂ N + o(1)`. -/
+theorem horn_one_bis_combined_bound {N : ℕ} (hN : 1 ≤ N) (Q_in Q_ram : Finset ℕ)
+    (hin : ∀ q ∈ Q_in, q.Prime ∧ q ∣ N)
+    (hram : ∀ q ∈ Q_ram, q.Prime ∧ q ∣ N ^ 2 + 4 ∧ ¬ q ∣ N) :
+    2 ^ Q_in.card * 5 ^ Q_ram.card ≤ N * (N ^ 2 + 4) :=
+  Nat.mul_le_mul (horn_one_two_pow_card_le hN Q_in hin) (horn_one_bis_bound Q_ram hram)
+
+/-- At most 2 square roots mod any prime `p` (Wave 5): the quadratic residue class count
+in `g₂(M; A)` is bounded by `2` per prime. -/
+theorem S_two_class_density_le (p : ℕ) [Fact p.Prime] (A : ℤ) :
+    (Finset.univ.filter (fun x : ZMod p => x ^ 2 = (A : ZMod p))).card ≤ 2 := by
+  classical
+  set S : Finset (ZMod p) := Finset.univ.filter (fun x => x ^ 2 = (A : ZMod p))
+  by_cases hne : S.Nonempty
+  · obtain ⟨r, hr⟩ := hne
+    have hsub : S ⊆ ({r, -r} : Finset (ZMod p)) := by
+      intro y hy
+      simp only [S, Finset.mem_filter, Finset.mem_univ, true_and] at hr hy
+      have hfac : (y - r) * (y + r) = 0 := by
+        calc (y - r) * (y + r) = y ^ 2 - r ^ 2 := by ring
+          _ = 0 := by rw [hy, hr, sub_self]
+      rcases mul_eq_zero.mp hfac with h | h
+      · simp [sub_eq_zero.mp h]
+      · have : y = -r := by linear_combination h
+        simp [this]
+    calc S.card ≤ ({r, -r} : Finset (ZMod p)).card := Finset.card_le_card hsub
+      _ ≤ 2 := Finset.card_le_two
+  · simp [Finset.not_nonempty_iff_eq_empty.mp hne]
+
+/-- Exact odd-`N` shift identity into `g₂` (Wave 5 Agent 2 audit):
+for `N = 2*m + 1`, odd prime `q`, `2 * c = 1` in `ZMod q`, and `4 * A = N^2 + 4` in `ZMod q`,
+`q ∣ P N k` iff `((m - k : ZMod q) + c)^2 = A`. -/
+theorem odd_n_g2_shift_iff {q m k : ℕ} [Fact q.Prime] (hodd : q ≠ 2) (hk : k ≤ m)
+    {c A : ZMod q} (hc : 2 * c = 1) (hA : 4 * A = ((2 * m + 1 : ℕ) : ZMod q) ^ 2 + 4) :
+    q ∣ P (2 * m + 1) k ↔ (((m - k : ℕ) : ZMod q) + c) ^ 2 = A := by
+  have hp : q.Prime := Fact.out
+  have h2ne : (2 : ZMod q) ≠ 0 := by
+    intro hz
+    have hd : q ∣ 2 := (ZMod.natCast_eq_zero_iff 2 q).mp hz
+    have hle : q ≤ 2 := Nat.le_of_dvd (by decide) hd
+    have hge : 2 ≤ q := hp.two_le
+    exact hodd (by omega)
+  have h4ne : (4 : ZMod q) ≠ 0 := by
+    rw [show (4 : ZMod q) = 2 * 2 by norm_num]
+    exact mul_ne_zero h2ne h2ne
+  rw [dvd_P_iff_zmod_sq hp hodd (show k ≤ 2 * m + 1 by omega)]
+  have hlin : (2 : ZMod q) * (((m - k : ℕ) : ZMod q) + c) =
+      ((2 * m + 1 : ℕ) : ZMod q) - 2 * (k : ZMod q) := by
+    push_cast [hk]
+    linear_combination hc
+  constructor
+  · intro h
+    apply mul_left_cancel₀ h4ne
+    calc (4 : ZMod q) * (((m - k : ℕ) : ZMod q) + c) ^ 2
+        = ((2 : ZMod q) * (((m - k : ℕ) : ZMod q) + c)) ^ 2 := by ring
+      _ = (((2 * m + 1 : ℕ) : ZMod q) - 2 * (k : ZMod q)) ^ 2 := by rw [hlin]
+      _ = ((2 * m + 1 : ℕ) : ZMod q) ^ 2 + 4 := by simpa [pow_two] using h
+      _ = 4 * A := hA.symm
+  · intro h
+    calc (((2 * m + 1 : ℕ) : ZMod q) - 2 * (k : ZMod q)) ^ 2
+        = ((2 : ZMod q) * (((m - k : ℕ) : ZMod q) + c)) ^ 2 := by rw [hlin]
+      _ = 4 * (((m - k : ℕ) : ZMod q) + c) ^ 2 := by ring
+      _ = 4 * A := by rw [h]
+      _ = ((2 * m + 1 : ℕ) : ZMod q) ^ 2 + 4 := hA
+
 end ProofGen.A109905
