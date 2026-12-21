@@ -5,6 +5,7 @@ public import Mathlib.Data.Nat.Totient
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 /-!
@@ -1185,5 +1186,57 @@ theorem dhr_k2_richert_p5_margin :
 theorem dhrSigma2_24_pos_of_Icc {c u : ℝ} (hc : 0 < c) (hu2 : 2 ≤ u) (hu4 : u ≤ 4) :
     0 < u ^ 2 * dhrG2_24 c u :=
   mul_pos (by positivity) (dhrG2_24_pos_of_Icc hc hu2 hu4)
+
+/-- Exact closed-form evaluation at `u = 4`: `g₂(4) = c · (9/4 - 2 log 2)` (Wave 37p). -/
+theorem dhrG2_24_at_four (c : ℝ) :
+    dhrG2_24 c 4 = c * (9 / 4 - 2 * Real.log 2) := by
+  unfold dhrG2_24
+  rw [show (4 : ℝ) / 2 = 2 by norm_num]
+  ring
+
+/-- Tight enclosure of `g₂(u)` across `[2, 4]` for `c > 0` (Wave 37p):
+`c · (9/4 - 2 log 2) ≤ g₂(u) ≤ c`, directly from `dhrG2_24_antitoneOn`. -/
+theorem dhrG2_24_mem_Icc {c u : ℝ} (hc : 0 < c) (hu2 : 2 ≤ u) (hu4 : u ≤ 4) :
+    c * (9 / 4 - 2 * Real.log 2) ≤ dhrG2_24 c u ∧ dhrG2_24 c u ≤ c := by
+  have hanti := dhrG2_24_antitoneOn hc
+  have hlo : dhrG2_24 c 4 ≤ dhrG2_24 c u :=
+    hanti ⟨hu2, hu4⟩ ⟨by norm_num, by norm_num⟩ hu4
+  have hhi : dhrG2_24 c u ≤ dhrG2_24 c 2 :=
+    hanti ⟨by norm_num, by norm_num⟩ ⟨hu2, hu4⟩ hu2
+  rw [dhrG2_24_at_four] at hlo
+  rw [dhrG2_24_at_two] at hhi
+  exact ⟨hlo, hhi⟩
+
+/-- Explicit upper bound `σ₂(4) = 16 · g₂(4) < 0.545` whenever `0 < c < 0.03941`
+(since `c = e^{-2γ} / 8 ≈ 0.0394046`), hence `1 / σ₂(4) > 1.834` (Wave 37p). -/
+theorem dhr_k2_sigma2_at_four_lt {c : ℝ} (hc : 0 < c) (hcu : c < 0.03941) :
+    16 * dhrG2_24 c 4 < 0.545 := by
+  rw [dhrG2_24_at_four]
+  have hlog2 : (0.6931471803 : ℝ) < Real.log 2 := Real.log_two_gt_d9
+  have hinner_lt : 9 / 4 - 2 * Real.log 2 < (0.86371 : ℝ) := by linarith
+  have hinner_pos : 0 < 9 / 4 - 2 * Real.log 2 := by
+    have hlog2_lt : Real.log 2 < (1 : ℝ) := by
+      have hexp : (2 : ℝ) < Real.exp 1 := by
+        linarith [Real.add_one_lt_exp (by norm_num : (1 : ℝ) ≠ 0)]
+      exact (Real.log_lt_iff_lt_exp (by norm_num)).mpr hexp
+    linarith
+  nlinarith
+
+/-- Exact Lean 4 proof of the `P_5` `2.60×`-inflated Richert margin at
+`(u, v) = (5.5, 1.95)` (`z = N^{2/11}`, 4× larger exponent than Brun `P_6`!) (Wave 37p):
+since true `I_dhr / I_ideal ≈ 2.44841 < 2.60`, the bound is `< 5.96 < 6`. -/
+theorem dhr_k2_richert_p5_at_55_195_margin :
+    2 * (195 / 100 : ℝ) +
+      (26 / 10 : ℝ) * (2 * (Real.log (550 / 195 : ℝ) - (1 - (195 / 550 : ℝ)))) < 5.96 := by
+  have hlog : Real.log (550 / 195 : ℝ) < (1.04 : ℝ) := by
+    have ht := Real.sum_le_exp_of_nonneg (by norm_num : (0 : ℝ) ≤ 1.04) 6
+    have hlt : (550 / 195 : ℝ) < Real.exp (1.04 : ℝ) := by
+      have hsum : (550 / 195 : ℝ) <
+          ∑ i ∈ Finset.range 6, (1.04 : ℝ) ^ i / (i.factorial : ℝ) := by
+        simp [Finset.sum_range_succ, Nat.factorial]
+        norm_num
+      linarith
+    exact (Real.log_lt_iff_lt_exp (by norm_num)).mpr hlt
+  linarith
 
 end ProofGen.A109905
