@@ -1,8 +1,8 @@
-# Project A109905 — Proof Dependency DAG (After Wave 22)
+# Project A109905 — Proof Dependency DAG (After Wave 23)
 
 ```mermaid
 flowchart TD
-    S["VERIFIED: ProofGen.A109905 (178 Lean 4 theorems; module 6191 jobs, 0 long-line warnings)"]
+    S["VERIFIED: ProofGen.A109905 (181 Lean 4 theorems; module 6191 jobs, 0 long-line warnings)"]
     PA1["PROVED: Theorem PD-PZ (W5): 1/8 = 12.5% global"]
     PA2["PROVED: Theorem PD-1D-BV (W6-W9): 1/4 = 25.0% global!\nVERIFIED No-Go: moment_no_go_two_atom + delta=0 optimum"]
     PA3["CANDIDATE / CITATION_GAP:\nTheorem PD-Effective (discard q1|n, q1|d -> 25.0%-o(1); (H-EffBV) open)\nChen 1978 (25.53%) | BFI 1986 Thm 10 (28.57%) | Wu 2004 (29.27%) | EH (50.0%)"]
@@ -18,12 +18,12 @@ flowchart TD
     S --> PB_CORE --> PB1 --> PB2 --> PB3 --> PB4 --> OUTA["TERMINAL A: conjecture"]
 ```
 
-## Wave 22 Summary of Verified vs Open Obligations
+## Wave 23 Summary of Verified vs Open Obligations
 
 | Tier | Item | Discovery / Diff |
 |---|---|---|
-| **VERIFIED (Lean 4, 178 theorems)** | All W1–W21 (174) **plus W22 (4)**: `covering_per_prime_ordering`, `omega_N_minimal_unit_int`, `Q_ram_small_primes_iff`, `two_mul_three_pow_mul_seven_pow_ram_five` | Class 2–3 / Diff 2–3 |
-| **PROVED (prose + Lean backbones)** | Cyclotomic/Zsigmondy `|Q_ram(2·p^{2t+1})| ≥ τ(2t+1)`, `O_N` genus bound `rk₂ ≤ ω(D_N)-1`, `Q_in < √Q_out < Q_ram` per-prime covering order + `N_N = (N/rad N) N_{rad N}`, Cross-family margin (`P_r#`: `0.2081/(log N loglog N)`), `Theorem PD-1D-BV` (`25.0%`), `Theorem J2-Brun` (`r^{11}(log r)^{14}`), `𝔖(m²+1) ≍ 1/L(1,χ_d)` | Class 2–3 / Diff 3–4 |
-| **CANDIDATE / CITATION_GAP** | Uniform-in-`N` `P_r(P_N(k))` (`P_3` gap: `z ≪ √D_N`, PV insufficient; Wave 23 target!), `Theorem PD-Effective` (`(H-EffBV)` constants), Chen 1978 (`25.53%`), BFI 1986 Thm 10 (`28.57%`: `k₂ p ≡ -b mod q` dispersion ok, printed-thm gap), Wu 2004 (`29.27%`), `∑ R(N) ~ C X` | Class 2 / Diff 4 |
+| **VERIFIED (Lean 4, 181 theorems)** | All W1–W22 (178) **plus W23 (3)**: `survFactor_mul_of_dvd_rad`, `card_S_lift_of_rad`, `smallest_prime_factor_le_half` | Class 2–3 / Diff 2–3 |
+| **PROVED (prose + Lean backbones)** | Uniform-in-`N` `P_7` (`κ=2`, `D=N^{0.99}`, `s=16, α=1/2, λ=3.8`, zero character sums; `f_2(16), F_2(8)` flagged for W24 self-contained proof!), `|S(n)|=0 ⇒ n` squarefree, `N ≥ 29` (even `N ≥ 58`) pure theoretical lower bound, `q > N-3` uniqueness (`N=12, q=7` refutes `q > N/2`), `Theorem PD-1D-BV` (`25.0%`), `Theorem J2-Brun` (`r^{11}(log r)^{14}`) | Class 2–3 / Diff 3–4 |
+| **CANDIDATE / CITATION_GAP** | Uniform-in-`N` `P_5`/`P_6` (DHR `f_2, F_2` exact check in W24!), `Theorem PD-Effective` (`(H-EffBV)` constants), Chen 1978 (`25.53%`), BFI 1986 Thm 10 (`28.57%`), Wu 2004 (`29.27%`), `∑ R(N) ~ C X` | Class 2 / Diff 4 |
 | **BLOCKED / DOES_NOT_APPLY** | FI (`x²+y⁴`), HB (`x³+2y³`), Maynard 2020, Merikoski, circle method `Q~X`/`Q=(log X)^B`, fix-`j` BV, smooth `p-1` divisors, higher-moment upper bounds | Class 3 / Diff 3 |
 | **OPEN (Terminal)** | Outcome A (`conjecture`: explicit `N > 10⁹`) OR Outcome B (`noAdditionalZeros`: uniform-in-`N` quadratic-prime theorem in `D = N² + 4`) | Class 1 / Diff 5 |

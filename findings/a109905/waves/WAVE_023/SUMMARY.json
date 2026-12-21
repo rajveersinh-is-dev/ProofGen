@@ -1,0 +1,41 @@
+{
+  "wave": 23,
+  "model": "subquadratic/subq-savant-1.4#high",
+  "parallelism": 5,
+  "total_elapsed_s": 360.05,
+  "results": [
+    {
+      "agent": 1,
+      "exit": 0,
+      "elapsed_s": 71.9,
+      "bytes": 3615
+    },
+    {
+      "agent": 2,
+      "exit": 0,
+      "elapsed_s": 71.15,
+      "bytes": 3030
+    },
+    {
+      "agent": 3,
+      "exit": 0,
+      "elapsed_s": 360.04,
+      "bytes": 4684,
+      "retry": true,
+      "retry_model": "opencode/muse-ember-1.1-free#max",
+      "retry_elapsed_s": 60.81
+    },
+    {
+      "agent": 4,
+      "exit": 0,
+      "elapsed_s": 111.91,
+      "bytes": 3157
+    },
+    {
+      "agent": 5,
+      "exit": 0,
+      "elapsed_s": 74.08,
+      "bytes": 3996
+    }
+  ]
+}

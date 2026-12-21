@@ -3790,4 +3790,210 @@ theorem two_mul_three_pow_mul_seven_pow_ram_five (b c : ℕ) :
     norm_num
     decide
 
+/-- Exact radical-lifting multiplicativity of `survFactor` (Wave 23):
+for any `m, n ≥ 1` such that every prime factor of `m` divides `n`,
+`survFactor (m * n) = m * survFactor n`. -/
+theorem survFactor_mul_of_dvd_rad {m n : ℕ} (hm : 1 ≤ m) (hn : 1 ≤ n)
+    (hdvd : ∀ p ∈ m.primeFactors, p ∣ n) :
+    survFactor (m * n) = m * survFactor n := by
+  have hm0 : m ≠ 0 := by omega
+  have hn0 : n ≠ 0 := by omega
+  have hsub : m.primeFactors ⊆ n.primeFactors := fun p hp =>
+    Nat.mem_primeFactors.mpr ⟨Nat.prime_of_mem_primeFactors hp, hdvd p hp, hn0⟩
+  have hpf : (m * n).primeFactors = n.primeFactors := by
+    rw [Nat.primeFactors_mul hm0 hn0, Finset.union_eq_right.mpr hsub]
+  have h2_iff : 2 ∣ m * n ↔ 2 ∣ n := by
+    constructor
+    · intro h
+      rcases Nat.prime_two.dvd_mul.mp h with h2m | h2n
+      · exact hdvd 2 (Nat.mem_primeFactors.mpr ⟨Nat.prime_two, h2m, hm0⟩)
+      · exact h2n
+    · intro h; exact dvd_mul_of_dvd_right h m
+  have hfac : ∀ p, (m * n).factorization p = m.factorization p + n.factorization p := by
+    intro p; exact congrArg (fun f => f p) (Nat.factorization_mul hm0 hn0)
+  have hm_prod : ∏ p ∈ n.primeFactors, p ^ m.factorization p = m := by
+    have hsup : m.factorization.support = m.primeFactors := Nat.support_factorization m
+    have hext : ∏ p ∈ m.primeFactors, p ^ m.factorization p =
+        ∏ p ∈ n.primeFactors, p ^ m.factorization p := by
+      refine Finset.prod_subset hsub fun p _ hp => ?_
+      have h0 : m.factorization p = 0 := by rwa [← Finsupp.notMem_support_iff, hsup]
+      simp [h0]
+    rw [← hext, ← hsup]
+    simpa [Finsupp.prod] using Nat.prod_factorization_pow_eq_self hm0
+  have h2_split : (if 2 ∣ m * n then 2 ^ ((m * n).factorization 2 - 1) else 1) =
+      2 ^ m.factorization 2 * (if 2 ∣ n then 2 ^ (n.factorization 2 - 1) else 1) := by
+    by_cases h2n : 2 ∣ n
+    · have h2mn : 2 ∣ m * n := h2_iff.mpr h2n
+      rw [ite_eq_left h2mn, ite_eq_left h2n, hfac 2]
+      have hpos : 1 ≤ n.factorization 2 := by
+        have hmem : 2 ∈ n.primeFactors := Nat.mem_primeFactors.mpr ⟨Nat.prime_two, h2n, hn0⟩
+        rw [← Nat.support_factorization n, Finsupp.mem_support_iff] at hmem
+        omega
+      rw [show m.factorization 2 + n.factorization 2 - 1 =
+            m.factorization 2 + (n.factorization 2 - 1) by omega, pow_add]
+    · have h2mn : ¬ 2 ∣ m * n := fun h => h2n (h2_iff.mp h)
+      rw [ite_eq_right h2mn, ite_eq_right h2n, mul_one]
+      have h0 : m.factorization 2 = 0 := by
+        by_contra hne
+        have hmem : 2 ∈ m.primeFactors := by
+          rw [← Nat.support_factorization m, Finsupp.mem_support_iff]; exact hne
+        exact h2n (hdvd 2 hmem)
+      simp [h0]
+  have hodd_split :
+      ∏ p ∈ n.primeFactors.erase 2, p ^ ((m * n).factorization p - 1) * (p - 2) =
+      (∏ p ∈ n.primeFactors.erase 2, p ^ m.factorization p) *
+        ∏ p ∈ n.primeFactors.erase 2, p ^ (n.factorization p - 1) * (p - 2) := by
+    rw [← Finset.prod_mul_distrib]
+    refine Finset.prod_congr rfl fun p hp => ?_
+    have hmem : p ∈ n.primeFactors := Finset.mem_of_mem_erase hp
+    have hpos : 1 ≤ n.factorization p := by
+      rw [← Nat.support_factorization n, Finsupp.mem_support_iff] at hmem; omega
+    rw [hfac p, show m.factorization p + n.factorization p - 1 =
+          m.factorization p + (n.factorization p - 1) by omega, pow_add]
+    ring
+  have hm_split : 2 ^ m.factorization 2 *
+      ∏ p ∈ n.primeFactors.erase 2, p ^ m.factorization p = m := by
+    by_cases h2n : 2 ∈ n.primeFactors
+    · rw [Finset.mul_prod_erase n.primeFactors (fun p => p ^ m.factorization p) h2n, hm_prod]
+    · have h0 : m.factorization 2 = 0 := by
+        by_contra hne
+        have hmem : 2 ∈ m.primeFactors := by
+          rw [← Nat.support_factorization m, Finsupp.mem_support_iff]; exact hne
+        exact h2n (hsub hmem)
+      rw [Finset.erase_eq_of_notMem h2n, h0, pow_zero, one_mul, hm_prod]
+  unfold survFactor
+  rw [hpf, h2_split, hodd_split]
+  calc (2 ^ m.factorization 2 * (if 2 ∣ n then 2 ^ (n.factorization 2 - 1) else 1)) *
+          ((∏ p ∈ n.primeFactors.erase 2, p ^ m.factorization p) *
+            ∏ p ∈ n.primeFactors.erase 2, p ^ (n.factorization p - 1) * (p - 2))
+      = (2 ^ m.factorization 2 * ∏ p ∈ n.primeFactors.erase 2, p ^ m.factorization p) *
+          ((if 2 ∣ n then 2 ^ (n.factorization 2 - 1) else 1) *
+            ∏ p ∈ n.primeFactors.erase 2, p ^ (n.factorization p - 1) * (p - 2)) := by ring
+    _ = m * ((if 2 ∣ n then 2 ^ (n.factorization 2 - 1) else 1) *
+          ∏ p ∈ n.primeFactors.erase 2, p ^ (n.factorization p - 1) * (p - 2)) := by
+        rw [hm_split]
+
+open Classical in
+/-- Exact `|S(n)|` radical-lifting formula (Wave 23): writing `r = rad n = ∏ p ∈ n.primeFactors, p`
+and `q = n / r`, for all `n ≥ 2`:
+- if `4 ∣ n`, then `|S(n)| = q * |S(r)| + q / 2`;
+- if `¬ 4 ∣ n`, then `|S(n)| = q * |S(r)| + (q - 1) / 2`.
+(Corrects W22 A2's `|S(54)| = 9 * |S(6)|` claim: `|S(54)| = 9 * 0 + 4 = 4`.) -/
+theorem card_S_lift_of_rad {n : ℕ} (hn : 2 ≤ n) :
+    let r := ∏ p ∈ n.primeFactors, p
+    let q := n / r
+    let S := fun m => ((Finset.Icc 1 (m / 2)).filter fun k =>
+      ∀ p ∈ Finset.Icc 1 m, p.Prime → p ∣ m → ¬ p ∣ P m k).card
+    (4 ∣ n → S n = q * S r + q / 2) ∧
+    (¬ 4 ∣ n → S n = q * S r + (q - 1) / 2) := by
+  intro r q S
+  have hn0 : 0 < n := by omega
+  have hr_dvd : r ∣ n := by
+    change (∏ p ∈ n.primeFactors, p) ∣ n
+    have hprod := Nat.prod_factorization_pow_eq_self hn0.ne'
+    rw [Finsupp.prod, Nat.support_factorization n] at hprod
+    conv_rhs => rw [← hprod]
+    refine Finset.prod_dvd_prod_of_dvd (fun x : ℕ => x)
+      (fun p => p ^ n.factorization p) fun p hp => ?_
+    have hpos : 1 ≤ n.factorization p := by
+      rw [← Nat.support_factorization n, Finsupp.mem_support_iff] at hp; omega
+    exact ⟨p ^ (n.factorization p - 1), by
+      rw [← pow_succ', show n.factorization p - 1 + 1 = n.factorization p by omega]⟩
+  have hr_pos : 0 < r := Finset.prod_pos fun p hp => (Nat.prime_of_mem_primeFactors hp).pos
+  have hr_ge2 : 2 ≤ r := by
+    obtain ⟨p, hp⟩ := Nat.exists_prime_and_dvd (by omega : n ≠ 1)
+    have hmem : p ∈ n.primeFactors := Nat.mem_primeFactors.mpr ⟨hp.1, hp.2, hn0.ne'⟩
+    have hle : p ≤ r := Nat.le_of_dvd hr_pos (Finset.dvd_prod_of_mem (fun x : ℕ => x) hmem)
+    have := hp.1.two_le; omega
+  have hqn : q * r = n := Nat.div_mul_cancel hr_dvd
+  have hq_pos : 1 ≤ q := Nat.div_pos (Nat.le_of_dvd hn0 hr_dvd) hr_pos
+  have hq_dvd_r : ∀ p ∈ q.primeFactors, p ∣ r := fun p hp => by
+    have hpn : p ∣ n := by
+      rw [← hqn]; exact dvd_mul_of_dvd_left (Nat.dvd_of_mem_primeFactors hp) r
+    exact Finset.dvd_prod_of_mem (fun x : ℕ => x)
+      (Nat.mem_primeFactors.mpr ⟨Nat.prime_of_mem_primeFactors hp, hpn, hn0.ne'⟩)
+  have hsf : survFactor n = q * survFactor r := by
+    conv_lhs => rw [← hqn]
+    exact survFactor_mul_of_dvd_rad hq_pos (by omega) hq_dvd_r
+  have h4_not_r : ¬ 4 ∣ r := by
+    intro h4r
+    have h2_mem : 2 ∈ n.primeFactors := Nat.mem_primeFactors.mpr
+      ⟨Nat.prime_two, dvd_trans (dvd_trans (by decide : 2 ∣ 4) h4r) hr_dvd, hn0.ne'⟩
+    have hr_split : r = 2 * ∏ p ∈ n.primeFactors.erase 2, p :=
+      (Finset.mul_prod_erase n.primeFactors (fun x : ℕ => x) h2_mem).symm
+    rw [hr_split] at h4r
+    have h2_prod : 2 ∣ ∏ p ∈ n.primeFactors.erase 2, p := by omega
+    obtain ⟨p, hp, h2p⟩ := Prime.exists_mem_finset_dvd Nat.prime_two.prime h2_prod
+    have hpp := Nat.prime_of_mem_primeFactors (Finset.mem_of_mem_erase hp)
+    have hne := Finset.ne_of_mem_erase hp
+    exact hne ((Nat.prime_dvd_prime_iff_eq Nat.prime_two hpp).mp h2p).symm
+  have hSn := surv_half_card_eq hn
+  have hSr := surv_half_card_eq hr_ge2
+  rw [← survFactor_eq_card_survivors hn0] at hSn
+  rw [← survFactor_eq_card_survivors (by omega : 0 < r)] at hSr
+  rw [ite_eq_right h4_not_r] at hSr
+  have hSr_odd : ¬ Even (survFactor r) := by rwa [survFactor_even_iff_four_dvd (by omega : 0 < r)]
+  change (4 ∣ n → _ = q * _ + q / 2) ∧ (¬ 4 ∣ n → _ = q * _ + (q - 1) / 2)
+  constructor
+  · intro h4n
+    rw [ite_eq_left h4n, hsf] at hSn
+    have hq_even : 2 ∣ q := by
+      by_contra hnq
+      have hcop4 : Nat.Coprime 4 q := by
+        simpa using (Nat.prime_two.coprime_iff_not_dvd.mpr hnq).pow_left 2
+      exact h4_not_r (hcop4.dvd_of_dvd_mul_left (by rwa [hqn]))
+    obtain ⟨t, ht⟩ := hq_even
+    obtain ⟨s, hs⟩ := Nat.not_even_iff_odd.mp hSr_odd
+    rw [ht, hs] at hSn
+    rw [hs] at hSr
+    have hSr' : 2 * S r + 1 = 2 * s + 1 + 0 := by convert hSr
+    have hSn' : 2 * S n + 1 = 2 * t * (2 * s + 1) + 1 := by convert hSn
+    have hSr_eq : S r = s := by omega
+    have hSn_eq : S n = 2 * t * s + t := by nlinarith
+    rw [ht, hSr_eq, hSn_eq]; omega
+  · intro h4n
+    rw [ite_eq_right h4n, hsf] at hSn
+    have hq_odd : Odd q := by
+      by_contra hnotodd
+      have h2q : 2 ∣ q := even_iff_two_dvd.mp (Nat.not_odd_iff_even.mp hnotodd)
+      have h2n : 2 ∣ n := by rw [← hqn]; exact dvd_mul_of_dvd_left h2q r
+      have h2r : 2 ∣ r := Finset.dvd_prod_of_mem (fun x : ℕ => x)
+        (Nat.mem_primeFactors.mpr ⟨Nat.prime_two, h2n, hn0.ne'⟩)
+      exact h4n (by rw [← hqn]; exact mul_dvd_mul h2q h2r)
+    obtain ⟨t, ht⟩ := hq_odd
+    obtain ⟨s, hs⟩ := Nat.not_even_iff_odd.mp hSr_odd
+    rw [ht, hs] at hSn
+    rw [hs] at hSr
+    have hSr' : 2 * S r + 1 = 2 * s + 1 + 0 := by convert hSr
+    have hSn' : 2 * S n + 1 = (2 * t + 1) * (2 * s + 1) + 0 := by convert hSn
+    have hSr_eq : S r = s := by omega
+    have hSn_eq : S n = (2 * t + 1) * s + t := by nlinarith
+    rw [ht, hSr_eq, hSn_eq]; omega
+
+/-- Smallest prime factor bound for composite values of `P N k` (Wave 23):
+for every even `N ≥ 4` and `1 ≤ k ≤ N / 2`, if `P N k` is not prime, then
+`(P N k).minFac ≤ N / 2`. -/
+theorem smallest_prime_factor_le_half {N k : ℕ} (hN : 4 ≤ N) (hN_even : Even N)
+    (hk1 : 1 ≤ k) (hk2 : k ≤ N / 2) (hnp : ¬ (P N k).Prime) :
+    (P N k).minFac ≤ N / 2 := by
+  obtain ⟨m, rfl⟩ := hN_even
+  have hm : 2 ≤ m := by omega
+  have hhalf : (m + m) / 2 = m := by omega
+  rw [hhalf] at hk2 ⊢
+  have hP_ge2 : 2 ≤ P (m + m) k := by
+    unfold P
+    have : 1 ≤ k * (m + m - k) := Nat.mul_pos (by omega) (by omega)
+    omega
+  have hsq : (P (m + m) k).minFac ^ 2 ≤ P (m + m) k := by
+    simpa [sq] using Nat.minFac_sq_le_self (by omega) hnp
+  have hP_le : P (m + m) k ≤ m ^ 2 + 1 := by
+    unfold P
+    have hk_le : k ≤ m := hk2
+    zify [show k ≤ m + m by omega]
+    nlinarith [sq_nonneg ((m : ℤ) - (k : ℤ))]
+  by_contra hgt
+  have hge : m + 1 ≤ (P (m + m) k).minFac := by omega
+  have hpow : (m + 1) ^ 2 ≤ (P (m + m) k).minFac ^ 2 := Nat.pow_le_pow_left hge 2
+  nlinarith
+
 end ProofGen.A109905
