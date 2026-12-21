@@ -2988,4 +2988,350 @@ theorem two_mul_three_pow_odd_ram_five_j (t j : ℕ) (hj : j ≤ 3 ^ (2 * t)) :
   have hdec : ∀ x a : ZMod 5, (a = 1 ∨ a = -1) → (x * (a - x) + 1 = 0 ↔ x = 3 * a) := by decide
   rw [hdec (j : ZMod 5) ((3 : ZMod 5) ^ (2 * t)) hpow]
 
+private lemma val_le_of_not_dvd {n p : ℕ} (hn0 : 0 < n) (hp : p.Prime)
+    (hnp : p ∉ n.primeFactors) : n.factorization p = 0 :=
+  Nat.factorization_eq_zero_of_not_dvd fun hd =>
+    hnp (Nat.mem_primeFactors.mpr ⟨hp, hd, hn0.ne'⟩)
+
+/-- Unconditional prime and valuation bounds for `survFactor n ≤ 15` (Wave 20). -/
+theorem N_surv_dvd_factor_bounds_fifteen (n : ℕ) (hn : survFactor n ≤ 15) :
+    (∀ p ∈ n.primeFactors, p ≤ 17) ∧ n.factorization 2 ≤ 4 ∧
+    n.factorization 3 ≤ 3 ∧ n.factorization 5 ≤ 2 ∧
+    n.factorization 7 ≤ 1 ∧ n.factorization 11 ≤ 1 ∧
+    n.factorization 13 ≤ 1 ∧ n.factorization 17 ≤ 1 := by
+  by_cases h0 : n = 0
+  · subst h0; simp
+  have hn0 : 0 < n := Nat.pos_of_ne_zero h0
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro p hp
+    by_cases hp2 : p = 2
+    · omega
+    · have hle := (survOdd_term_le_survFactor n p hp hp2).trans hn
+      have h1 : 1 ≤ p ^ (n.factorization p - 1) :=
+        Nat.one_le_pow _ _ (Nat.prime_of_mem_primeFactors hp).pos
+      have : p - 2 ≤ 15 := le_trans (by nlinarith) hle
+      omega
+  · by_cases h2 : 2 ∈ n.primeFactors
+    · have hd2 : 2 ∣ n := Nat.dvd_of_mem_primeFactors h2
+      have hprod1 := one_le_survOddProd n (n.primeFactors.erase 2) (fun _ h => h)
+      have hle : 2 ^ (n.factorization 2 - 1) ≤ 15 := by
+        unfold survFactor at hn; rw [ite_eq_left hd2] at hn
+        exact le_trans (by
+          calc 2 ^ (n.factorization 2 - 1) = 2 ^ (n.factorization 2 - 1) * 1 := by ring
+            _ ≤ _ := Nat.mul_le_mul_left _ hprod1) hn
+      by_contra hgt
+      have h16 : 2 ^ 4 ≤ 2 ^ (n.factorization 2 - 1) :=
+        Nat.pow_le_pow_right (by norm_num) (by omega)
+      omega
+    · rw [val_le_of_not_dvd hn0 Nat.prime_two h2]; omega
+  · by_cases h3 : 3 ∈ n.primeFactors
+    · have hle := (survOdd_term_le_survFactor n 3 h3 (by norm_num)).trans hn
+      by_contra hgt
+      have h27 : 3 ^ 3 ≤ 3 ^ (n.factorization 3 - 1) :=
+        Nat.pow_le_pow_right (by norm_num) (by omega)
+      omega
+    · rw [val_le_of_not_dvd hn0 (by decide) h3]; omega
+  · by_cases h5 : 5 ∈ n.primeFactors
+    · have hle := (survOdd_term_le_survFactor n 5 h5 (by norm_num)).trans hn
+      by_contra hgt
+      have h25 : 5 ^ 2 ≤ 5 ^ (n.factorization 5 - 1) :=
+        Nat.pow_le_pow_right (by norm_num) (by omega)
+      omega
+    · rw [val_le_of_not_dvd hn0 (by decide) h5]; omega
+  · by_cases h7 : 7 ∈ n.primeFactors
+    · have hle := (survOdd_term_le_survFactor n 7 h7 (by norm_num)).trans hn
+      by_contra hgt
+      have h7p : 7 ^ 1 ≤ 7 ^ (n.factorization 7 - 1) :=
+        Nat.pow_le_pow_right (by norm_num) (by omega)
+      omega
+    · rw [val_le_of_not_dvd hn0 (by decide) h7]; omega
+  · by_cases h11 : 11 ∈ n.primeFactors
+    · have hle := (survOdd_term_le_survFactor n 11 h11 (by norm_num)).trans hn
+      by_contra hgt
+      have hp : 11 ^ 1 ≤ 11 ^ (n.factorization 11 - 1) :=
+        Nat.pow_le_pow_right (by norm_num) (by omega)
+      omega
+    · rw [val_le_of_not_dvd hn0 (by decide) h11]; omega
+  · by_cases h13 : 13 ∈ n.primeFactors
+    · have hle := (survOdd_term_le_survFactor n 13 h13 (by norm_num)).trans hn
+      by_contra hgt
+      have hp : 13 ^ 1 ≤ 13 ^ (n.factorization 13 - 1) :=
+        Nat.pow_le_pow_right (by norm_num) (by omega)
+      omega
+    · rw [val_le_of_not_dvd hn0 (by decide) h13]; omega
+  · by_cases h17 : 17 ∈ n.primeFactors
+    · have hle := (survOdd_term_le_survFactor n 17 h17 (by norm_num)).trans hn
+      by_contra hgt
+      have hp : 17 ^ 1 ≤ 17 ^ (n.factorization 17 - 1) :=
+        Nat.pow_le_pow_right (by norm_num) (by omega)
+      omega
+    · rw [val_le_of_not_dvd hn0 (by decide) h17]; omega
+
+private lemma surv_sf_low (a b c : ℕ) (ha : a ≤ 4) (hb : b ≤ 3) (hc : c ≤ 2)
+    (h10 : 10 ≤ (if a ≠ 0 then 2 ^ (a - 1) else 1) * 3 ^ (b - 1) *
+                (if c ≠ 0 then 5 ^ (c - 1) * 3 else 1))
+    (h15 : (if a ≠ 0 then 2 ^ (a - 1) else 1) * 3 ^ (b - 1) *
+           (if c ≠ 0 then 5 ^ (c - 1) * 3 else 1) ≤ 15) :
+    2 ^ a * 3 ^ b * 5 ^ c ∈ ({25, 40, 50, 72, 75, 120, 150} : Finset ℕ) := by
+  interval_cases a <;> interval_cases b <;> interval_cases c <;> revert h10 h15 <;> decide
+
+private lemma surv_sf_d1 (a b c : ℕ) (ha : a ≤ 4) (hb : b ≤ 3) (hc : c ≤ 2)
+    (h10 : 10 ≤ (if a ≠ 0 then 2 ^ (a - 1) else 1) * 3 ^ (b - 1) *
+                (if c ≠ 0 then 5 ^ (c - 1) * 3 else 1) * 5)
+    (h15 : (if a ≠ 0 then 2 ^ (a - 1) else 1) * 3 ^ (b - 1) *
+           (if c ≠ 0 then 5 ^ (c - 1) * 3 else 1) * 5 ≤ 15) :
+    2 ^ a * 3 ^ b * 5 ^ c * 7 ∈ ({28, 35, 63, 70, 84, 105, 126, 210} : Finset ℕ) := by
+  interval_cases a <;> interval_cases b <;> interval_cases c <;> revert h10 h15 <;> decide
+
+private lemma surv_sf_f1 (a b c : ℕ) (ha : a ≤ 4) (hb : b ≤ 3) (hc : c ≤ 2)
+    (h15 : (if a ≠ 0 then 2 ^ (a - 1) else 1) * 3 ^ (b - 1) *
+           (if c ≠ 0 then 5 ^ (c - 1) * 3 else 1) * 11 ≤ 15) :
+    2 ^ a * 3 ^ b * 5 ^ c * 13 ∈ ({13, 26, 39, 78} : Finset ℕ) := by
+  interval_cases a <;> interval_cases b <;> interval_cases c <;> revert h15 <;> decide
+
+private lemma surv_sf_g1 (a b c : ℕ) (ha : a ≤ 4) (hb : b ≤ 3) (hc : c ≤ 2)
+    (h15 : (if a ≠ 0 then 2 ^ (a - 1) else 1) * 3 ^ (b - 1) *
+           (if c ≠ 0 then 5 ^ (c - 1) * 3 else 1) * 15 ≤ 15) :
+    2 ^ a * 3 ^ b * 5 ^ c * 17 ∈ ({17, 34, 51, 102} : Finset ℕ) := by
+  interval_cases a <;> interval_cases b <;> interval_cases c <;> revert h15 <;> decide
+
+private lemma surv_sf_combo (a b c d e f g : ℕ)
+    (ha : a ≤ 4) (hb : b ≤ 3) (hc : c ≤ 2) (hd : d ≤ 1) (he : e ≤ 1) (hf : f ≤ 1) (hg : g ≤ 1)
+    (h10 : 10 ≤ (if a ≠ 0 then 2 ^ (a - 1) else 1) * 3 ^ (b - 1) *
+                (if c ≠ 0 then 5 ^ (c - 1) * 3 else 1) *
+                (if d ≠ 0 then 7 ^ (d - 1) * 5 else 1) *
+                (if e ≠ 0 then 11 ^ (e - 1) * 9 else 1) *
+                (if f ≠ 0 then 13 ^ (f - 1) * 11 else 1) *
+                (if g ≠ 0 then 17 ^ (g - 1) * 15 else 1))
+    (h15 : (if a ≠ 0 then 2 ^ (a - 1) else 1) * 3 ^ (b - 1) *
+           (if c ≠ 0 then 5 ^ (c - 1) * 3 else 1) *
+           (if d ≠ 0 then 7 ^ (d - 1) * 5 else 1) *
+           (if e ≠ 0 then 11 ^ (e - 1) * 9 else 1) *
+           (if f ≠ 0 then 13 ^ (f - 1) * 11 else 1) *
+           (if g ≠ 0 then 17 ^ (g - 1) * 15 else 1) ≤ 15) :
+    2 ^ a * 3 ^ b * 5 ^ c * 7 ^ d * 11 ^ e * 13 ^ f * 17 ^ g ∈
+      ({13, 17, 25, 26, 28, 34, 35, 39, 40, 50, 51, 63, 70, 72, 75, 78, 84,
+        102, 105, 120, 126, 150, 210} : Finset ℕ) := by
+  have h1p : ∀ x : ℕ, 1 ≤ (if x ≠ 0 then 2 ^ (x - 1) else 1) := fun x => by
+    split_ifs <;> [exact Nat.one_le_pow _ _ (by norm_num); exact le_rfl]
+  have h2p : 1 ≤ 3 ^ (b - 1) := Nat.one_le_pow _ _ (by norm_num)
+  have h3p : ∀ x : ℕ, 1 ≤ (if x ≠ 0 then 5 ^ (x - 1) * 3 else 1) := fun x => by
+    split_ifs <;> [exact Nat.mul_pos (pow_pos (by norm_num) _) (by norm_num); exact le_rfl]
+  have h4p : ∀ x : ℕ, 1 ≤ (if x ≠ 0 then 7 ^ (x - 1) * 5 else 1) := fun x => by
+    split_ifs <;> [exact Nat.mul_pos (pow_pos (by norm_num) _) (by norm_num); exact le_rfl]
+  have h5p : ∀ x : ℕ, 1 ≤ (if x ≠ 0 then 11 ^ (x - 1) * 9 else 1) := fun x => by
+    split_ifs <;> [exact Nat.mul_pos (pow_pos (by norm_num) _) (by norm_num); exact le_rfl]
+  have h6p : ∀ x : ℕ, 1 ≤ (if x ≠ 0 then 13 ^ (x - 1) * 11 else 1) := fun x => by
+    split_ifs <;> [exact Nat.mul_pos (pow_pos (by norm_num) _) (by norm_num); exact le_rfl]
+  have h7p : ∀ x : ℕ, 1 ≤ (if x ≠ 0 then 17 ^ (x - 1) * 15 else 1) := fun x => by
+    split_ifs <;> [exact Nat.mul_pos (pow_pos (by norm_num) _) (by norm_num); exact le_rfl]
+  have hsplit : (d = 0 ∧ e = 0 ∧ f = 0 ∧ g = 0) ∨
+      (d = 1 ∧ e = 0 ∧ f = 0 ∧ g = 0) ∨
+      (d = 0 ∧ e = 1 ∧ f = 0 ∧ g = 0) ∨
+      (d = 0 ∧ e = 0 ∧ f = 1 ∧ g = 0) ∨
+      (d = 0 ∧ e = 0 ∧ f = 0 ∧ g = 1) := by
+    by_contra h
+    have hge2 : (d = 1 ∧ e = 1) ∨ (d = 1 ∧ f = 1) ∨ (d = 1 ∧ g = 1) ∨
+        (e = 1 ∧ f = 1) ∨ (e = 1 ∧ g = 1) ∨ (f = 1 ∧ g = 1) := by omega
+    have hA := h1p a; have hC := h3p c; have hD := h4p d
+    have hE := h5p e; have hF := h6p f; have hG := h7p g
+    have hprod_ge : ∀ x y : ℕ, 1 ≤ x → 1 ≤ y → 1 ≤ x * y := fun _ _ hx hy => Nat.mul_le_mul hx hy
+    have hp12 : 1 ≤ (if a ≠ 0 then 2 ^ (a - 1) else 1) * 3 ^ (b - 1) := hprod_ge _ _ hA h2p
+    have hp123 := hprod_ge _ _ hp12 hC
+    have hmul7 : ∀ {x1 x2 x3 x4 x5 x6 x7 y1 y2 y3 y4 y5 y6 y7 : ℕ},
+        y1 ≤ x1 → y2 ≤ x2 → y3 ≤ x3 → y4 ≤ x4 → y5 ≤ x5 → y6 ≤ x6 → y7 ≤ x7 →
+        y1 * y2 * y3 * y4 * y5 * y6 * y7 ≤ x1 * x2 * x3 * x4 * x5 * x6 * x7 :=
+      fun h1 h2 h3 h4 h5 h6 h7 =>
+        Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul
+          (Nat.mul_le_mul (Nat.mul_le_mul h1 h2) h3) h4) h5) h6) h7
+    have h5d : 5 ≤ (if (1 : ℕ) ≠ 0 then 7 ^ (1 - 1) * 5 else 1) := by decide
+    have h9e : 9 ≤ (if (1 : ℕ) ≠ 0 then 11 ^ (1 - 1) * 9 else 1) := by decide
+    have h11f : 11 ≤ (if (1 : ℕ) ≠ 0 then 13 ^ (1 - 1) * 11 else 1) := by decide
+    have h15g : 15 ≤ (if (1 : ℕ) ≠ 0 then 17 ^ (1 - 1) * 15 else 1) := by decide
+    rcases hge2 with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
+        ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · have := hmul7 hA h2p hC h5d h9e hF hG; omega
+    · have := hmul7 hA h2p hC h5d hE h11f hG; omega
+    · have := hmul7 hA h2p hC h5d hE hF h15g; omega
+    · have := hmul7 hA h2p hC hD h9e h11f hG; omega
+    · have := hmul7 hA h2p hC hD h9e hF h15g; omega
+    · have := hmul7 hA h2p hC hD hE h11f h15g; omega
+  rcases hsplit with ⟨rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl⟩ |
+      ⟨rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl⟩
+  · have h10' : 10 ≤ (if a ≠ 0 then 2 ^ (a - 1) else 1) * 3 ^ (b - 1) *
+        (if c ≠ 0 then 5 ^ (c - 1) * 3 else 1) := by
+      simp only [ne_eq, not_true_eq_false, ite_false, mul_one] at h10; exact h10
+    have h15' : (if a ≠ 0 then 2 ^ (a - 1) else 1) * 3 ^ (b - 1) *
+        (if c ≠ 0 then 5 ^ (c - 1) * 3 else 1) ≤ 15 := by
+      simp only [ne_eq, not_true_eq_false, ite_false, mul_one] at h15; exact h15
+    have hm := surv_sf_low a b c ha hb hc h10' h15'
+    simp only [pow_zero, mul_one]
+    exact Finset.mem_of_subset (by decide : ({25, 40, 50, 72, 75, 120, 150} : Finset ℕ) ⊆ _) hm
+  · have h10' : 10 ≤ (if a ≠ 0 then 2 ^ (a - 1) else 1) * 3 ^ (b - 1) *
+        (if c ≠ 0 then 5 ^ (c - 1) * 3 else 1) * 5 := by
+      simp only [ne_eq, one_ne_zero, not_false_eq_true, not_true_eq_false, ite_true, ite_false,
+        Nat.sub_self, pow_zero, one_mul, mul_one] at h10; exact h10
+    have h15' : (if a ≠ 0 then 2 ^ (a - 1) else 1) * 3 ^ (b - 1) *
+        (if c ≠ 0 then 5 ^ (c - 1) * 3 else 1) * 5 ≤ 15 := by
+      simp only [ne_eq, one_ne_zero, not_false_eq_true, not_true_eq_false, ite_true, ite_false,
+        Nat.sub_self, pow_zero, one_mul, mul_one] at h15; exact h15
+    have hm := surv_sf_d1 a b c ha hb hc h10' h15'
+    simp only [pow_zero, pow_one, mul_one]
+    exact Finset.mem_of_subset (by decide : ({28, 35, 63, 70, 84, 105, 126, 210} : Finset ℕ) ⊆ _) hm
+  · have h10' : 10 ≤ (if a ≠ 0 then 2 ^ (a - 1) else 1) * 3 ^ (b - 1) *
+        (if c ≠ 0 then 5 ^ (c - 1) * 3 else 1) * 9 := by
+      simp only [ne_eq, one_ne_zero, not_false_eq_true, not_true_eq_false, ite_true, ite_false,
+        Nat.sub_self, pow_zero, one_mul, mul_one] at h10; exact h10
+    have h15' : (if a ≠ 0 then 2 ^ (a - 1) else 1) * 3 ^ (b - 1) *
+        (if c ≠ 0 then 5 ^ (c - 1) * 3 else 1) * 9 ≤ 15 := by
+      simp only [ne_eq, one_ne_zero, not_false_eq_true, not_true_eq_false, ite_true, ite_false,
+        Nat.sub_self, pow_zero, one_mul, mul_one] at h15; exact h15
+    omega
+  · have h15' : (if a ≠ 0 then 2 ^ (a - 1) else 1) * 3 ^ (b - 1) *
+        (if c ≠ 0 then 5 ^ (c - 1) * 3 else 1) * 11 ≤ 15 := by
+      simp only [ne_eq, one_ne_zero, not_false_eq_true, not_true_eq_false, ite_true, ite_false,
+        Nat.sub_self, pow_zero, one_mul, mul_one] at h15; exact h15
+    have hm := surv_sf_f1 a b c ha hb hc h15'
+    simp only [pow_zero, pow_one, mul_one]
+    exact Finset.mem_of_subset (by decide : ({13, 26, 39, 78} : Finset ℕ) ⊆ _) hm
+  · have h15' : (if a ≠ 0 then 2 ^ (a - 1) else 1) * 3 ^ (b - 1) *
+        (if c ≠ 0 then 5 ^ (c - 1) * 3 else 1) * 15 ≤ 15 := by
+      simp only [ne_eq, one_ne_zero, not_false_eq_true, not_true_eq_false, ite_true, ite_false,
+        Nat.sub_self, pow_zero, one_mul, mul_one] at h15; exact h15
+    have hm := surv_sf_g1 a b c ha hb hc h15'
+    simp only [pow_zero, pow_one, mul_one]
+    exact Finset.mem_of_subset (by decide : ({17, 34, 51, 102} : Finset ℕ) ⊆ _) hm
+
+/-- Upgrading unconditional elimination to `survFactor n ≤ 15` (Wave 20):
+every positive zero of A109905 outside `{1, 6, 30, 54}` satisfies `16 ≤ survFactor n`. -/
+theorem no_zero_with_survFactor_le_fifteen {n : ℕ} (hn0 : 0 < n) (hz : a n = 0)
+    (hnot : n ∉ ({1, 6, 30, 54} : Finset ℕ)) : 16 ≤ survFactor n := by
+  by_contra hlt
+  have h15 : survFactor n ≤ 15 := by omega
+  have h10 : 10 ≤ survFactor n := no_zero_with_survFactor_le_nine hn0 hz hnot
+  obtain ⟨hp_le, hv2, hv3, hv5, hv7, hv11, hv13, hv17⟩ := N_surv_dvd_factor_bounds_fifteen n h15
+  have hsub : n.primeFactors ⊆ {2, 3, 5, 7, 11, 13, 17} := by
+    intro p hp
+    have hprime := Nat.prime_of_mem_primeFactors hp
+    have hle := hp_le p hp
+    have hge := hprime.two_le
+    interval_cases p <;> first | decide | (exfalso; exact absurd hprime (by decide))
+  have hsup : n.factorization.support = n.primeFactors := Nat.support_factorization n
+  have hn_eq : n = 2 ^ n.factorization 2 * 3 ^ n.factorization 3 *
+      5 ^ n.factorization 5 * 7 ^ n.factorization 7 *
+      11 ^ n.factorization 11 * 13 ^ n.factorization 13 * 17 ^ n.factorization 17 := by
+    have hprod := Nat.prod_factorization_pow_eq_self hn0.ne'
+    rw [Finsupp.prod, hsup] at hprod
+    have hext : ∏ p ∈ n.primeFactors, p ^ n.factorization p =
+        ∏ p ∈ ({2, 3, 5, 7, 11, 13, 17} : Finset ℕ), p ^ n.factorization p := by
+      refine Finset.prod_subset hsub fun p _ hp => ?_
+      have h0 : n.factorization p = 0 := by rwa [← Finsupp.notMem_support_iff, hsup]
+      simp [h0]
+    rw [hext] at hprod
+    rw [Finset.prod_insert (by decide), Finset.prod_insert (by decide),
+      Finset.prod_insert (by decide), Finset.prod_insert (by decide),
+      Finset.prod_insert (by decide), Finset.prod_insert (by decide),
+      Finset.prod_singleton] at hprod
+    linarith [hprod]
+  have hsf_eq : survFactor n =
+      (if n.factorization 2 ≠ 0 then 2 ^ (n.factorization 2 - 1) else 1) *
+      3 ^ (n.factorization 3 - 1) *
+      (if n.factorization 5 ≠ 0 then 5 ^ (n.factorization 5 - 1) * 3 else 1) *
+      (if n.factorization 7 ≠ 0 then 7 ^ (n.factorization 7 - 1) * 5 else 1) *
+      (if n.factorization 11 ≠ 0 then 11 ^ (n.factorization 11 - 1) * 9 else 1) *
+      (if n.factorization 13 ≠ 0 then 13 ^ (n.factorization 13 - 1) * 11 else 1) *
+      (if n.factorization 17 ≠ 0 then 17 ^ (n.factorization 17 - 1) * 15 else 1) := by
+    unfold survFactor
+    have h2_iff : 2 ∣ n ↔ n.factorization 2 ≠ 0 :=
+      ⟨fun hd => by
+        rw [← Finsupp.mem_support_iff, hsup]
+        exact Nat.mem_primeFactors.mpr ⟨Nat.prime_two, hd, hn0.ne'⟩,
+       fun hne => Nat.dvd_of_mem_primeFactors (by
+        rw [← hsup, Finsupp.mem_support_iff]; exact hne)⟩
+    have hodd_sub : n.primeFactors.erase 2 ⊆ {3, 5, 7, 11, 13, 17} := by
+      intro p hp
+      have hm := hsub (Finset.mem_of_mem_erase hp)
+      have hne := Finset.ne_of_mem_erase hp
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hm ⊢
+      tauto
+    have hext : ∏ p ∈ n.primeFactors.erase 2, p ^ (n.factorization p - 1) * (p - 2) =
+        ∏ p ∈ ({3, 5, 7, 11, 13, 17} : Finset ℕ),
+          (if n.factorization p ≠ 0 then p ^ (n.factorization p - 1) * (p - 2) else 1) := by
+      rw [← Finset.prod_subset hodd_sub]
+      · refine Finset.prod_congr rfl fun p hp => ?_
+        have hne : n.factorization p ≠ 0 := by
+          rw [← Finsupp.mem_support_iff, hsup]; exact Finset.mem_of_mem_erase hp
+        rw [ite_eq_left hne]
+      · intro p hp hnotp
+        have hp2 : p ≠ 2 := by fin_cases hp <;> norm_num
+        have h0 : n.factorization p = 0 := by
+          by_contra hne
+          exact hnotp (Finset.mem_erase.mpr
+            ⟨hp2, by rw [← hsup, Finsupp.mem_support_iff]; exact hne⟩)
+        rw [ite_eq_right (not_not.mpr h0)]
+    rw [hext]
+    rw [Finset.prod_insert (by decide), Finset.prod_insert (by decide),
+      Finset.prod_insert (by decide), Finset.prod_insert (by decide),
+      Finset.prod_insert (by decide), Finset.prod_singleton]
+    have h3term : (if n.factorization 3 ≠ 0 then 3 ^ (n.factorization 3 - 1) * (3 - 2) else 1) =
+        3 ^ (n.factorization 3 - 1) := by
+      split_ifs with h3
+      · ring
+      · push Not at h3; simp [h3]
+    rw [h3term]; simp only [h2_iff]; ring
+  rw [hsf_eq] at h10 h15
+  have hmem := surv_sf_combo _ _ _ _ _ _ _ hv2 hv3 hv5 hv7 hv11 hv13 hv17 h10 h15
+  rw [← hn_eq] at hmem
+  have hpos : ∀ {m k : ℕ}, 1 ≤ k → 2 * k ≤ m → (k * (m - k) + 1).Prime → a m ≠ 0 := by
+    intro m k hk1 hk2 hp
+    have : 0 < a m := (a_pos_iff m).mpr ⟨k, Finset.mem_Icc.mpr ⟨hk1, by omega⟩, hp⟩
+    omega
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hmem
+  rcases hmem with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+      rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact hpos (k := 1) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 1) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 2) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 4) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 2) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 10) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 2) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 3) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 8) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 2) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 6) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 3) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 2) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 6) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 12) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 6) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 30) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 6) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 3) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 12) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 42) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 12) (by omega) (by omega) (by norm_num) hz
+  · exact hpos (k := 12) (by omega) (by omega) (by norm_num) hz
+
+open Classical in
+/-- Unconditional lower bound `8 ≤ |S(n)|` for every positive zero outside `{1, 6, 30, 54}`
+(Wave 20). -/
+theorem no_zero_with_card_S_lt_eight {n : ℕ} (hn0 : 0 < n) (hz : a n = 0)
+    (hnot : n ∉ ({1, 6, 30, 54} : Finset ℕ)) :
+    8 ≤ ((Finset.Icc 1 (n / 2)).filter fun k =>
+      ∀ p ∈ Finset.Icc 1 n, p.Prime → p ∣ n → ¬ p ∣ P n k).card := by
+  have hn2 : 2 ≤ n := by
+    by_contra hlt
+    have : n = 1 := by omega
+    subst this; exact hnot (by decide)
+  have hge16 : 16 ≤ survFactor n := no_zero_with_survFactor_le_fifteen hn0 hz hnot
+  have hsym := surv_half_card_eq hn2
+  rw [← survFactor_eq_card_survivors hn0] at hsym
+  by_cases h4 : 4 ∣ n
+  · rw [ite_eq_left h4] at hsym; omega
+  · rw [ite_eq_right h4] at hsym
+    have hodd : ¬ Even (survFactor n) := by rwa [survFactor_even_iff_four_dvd hn0]
+    have hne16 : survFactor n ≠ 16 := fun h => hodd (by rw [h]; decide)
+    omega
+
 end ProofGen.A109905

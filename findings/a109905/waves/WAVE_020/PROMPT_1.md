@@ -1,0 +1,8 @@
+Do NOT call any tools. Strictly OEIS A109905 ONLY (do not mention any other problem). Be concise (500-650 words).
+Write a sharp, rigorous Markdown report for Project A109905 Wave 20 Agent 1:
+**Completing `survFactor n <= 15` (`8 <= |S(n)|`) & Mapping the Next Threshold (`survFactor n <= 20`).**
+In Wave 19 we proved all 14 odd supports for `survFactor n <= 15`, giving `max n = 210` (at `P = {3, 5, 7}`), with **50** integers total (including the 4 known zeros `{1, 6, 30, 54}` and 46 non-zero integers).
+1. **Verify the exact `d_max` proof for `survFactor n <= 15` (`PROVED`):** Double-check every single row of the 14 odd supports (`∅, {3}, {5}, {3,5}, {7}, {3,7}, {11}, {3,11}, {13}, {3,13}, {17}, {3,17}, {5,7}, {3,5,7}`), paying special attention to `{3}` (`L = 15`: `d ∈ {1,2,3,4,6,8,9,12}`, max `12`, `n_max = 2*3*12 = 72` — check `2*3*15` impossible since `5 ∉ P`!) and `{3, 5}` (`L = 5`, `d ∈ {1,2,3,4,5}`, `n_max = 2*15*5 = 150`).
+2. **State the exact Lean 4 implication:** Once the 46 prime witnesses are verified in the kernel, `∀ n > 0, a n = 0 → n ∉ {1, 6, 30, 54} → 16 ≤ survFactor n` and (via our verified `survFactor_eq_card_survivors` + `surv_half_card_eq` + `survFactor_even_iff_four_dvd`) **`8 ≤ |S(n)|`**!
+3. **Preview the next threshold `survFactor n <= 20` (`|S(n)| <= 10`):** What is the largest odd prime allowed (`p - 2 <= 20 ==> p <= 19` since `21` composite), what new odd supports appear (`{19}, {3, 19}`), and what is the new `n_max`? (Check `P = {3, 5, 7}`: `A = 15`, `L = 20/15 < 2`, still `d = 1, n_max = 210`! Check `P = {3}`: `L = 20`, `d_max = 18 = 2*9`, `n_max = 6*18 = 108`; `P = {3, 5}`: `L = 20/3`, `d_max = 6 = 2*3`, `n_max = 30*6 = 180`!)
+End with a 3-line summary.
