@@ -16,10 +16,15 @@
 > **Erdős 479 is OPEN.** The notes under `erdos479/` are exploratory
 > (conditional reductions and partial transfers only); nothing there proves
 > the problem unconditionally.
+>
+> **OEIS A109905 is OPEN.** The notes under `a109905/` document 31 full
+> research waves (+ Waves 32p–36p) alongside **232** machine-checked Lean 4
+> theorems in `ProofGen/A109905/` (zero `sorry`, standard axioms only);
+> neither `conjecture` nor `noAdditionalZeros` is proved unconditionally.
 
 `findings/` collects exploratory notes, proof blueprints, counterexample hunts, and the
 scripts that generated them, organized per problem (`conjecture84/`,
-`conjecture199/`, `erdos479/`). Nothing in this directory is part of the Lean library: only
+`conjecture199/`, `erdos479/`, `a109905/`). Nothing in this directory is part of the Lean library: only
 `ProofGen/` is machine-checked by `lake build`. Several notes carry an `AUDIT NOTE` banner at
 the top; read it before trusting the historical text underneath.
 
@@ -140,6 +145,25 @@ set infinite unconditionally.
 | `findings/erdos479/trackF_analytic_dynamics.md` | Track F: analytic number theory / dynamical systems approach (`ProofGen/Erdos479/TrackFAnalyticDynamics.lean`); states explicitly that unconditional infinitude is not proved. | Exploratory; separation result only. |
 | `findings/erdos479/programmeE/neg6_lift_search.py` | Pure-stdout arithmetic search for the `k = −6` lift (`ord` computations, `2^1030 + 6` factorization, targeted prime search). No file I/O. | Exploratory computation, evidence only. |
 | `findings/erdos479/programmeE/quartic324_search.py` | Pure-stdout search for the `k = 324` quartic family (`q ∣ 4^p − 324` reciprocity checks). No file I/O. | Exploratory computation, evidence only. |
+
+---
+
+## OEIS A109905 — OPEN (`findings/a109905/`)
+
+Proof-driven research programme on OEIS A109905 (`P_n(k) = k(n - k) + 1`,
+`a(n) = sup{P_n(k) : 1 ≤ k ≤ ⌊n/2⌋, Prime(P_n(k))}`, known positive zeros
+`{1, 6, 30, 54}`): **232** audited Lean 4 theorems in `ProofGen/A109905/`
+(zero `sorry`, standard axioms only), 31 full research waves (155 reports) +
+Waves 32p–36p, and 51 MathMind knowledge records. A109905 remains **OPEN**.
+
+| File(s) | Content | Status |
+|---|---|---|
+| `findings/a109905/README.md` | Problem statement, formal outcomes (`conjecture` vs `noAdditionalZeros`), and file index. | Live index |
+| `findings/a109905/CURRENT_STATUS.md` | Headline verified theorems, analytic bounds (`PD-1D-BV`, `P_6`, `J2-Brun`, `12 ≤ \|S(N)\|`, `N ≥ 49`), and exact terminal frontier. | Live status |
+| `findings/a109905/PROOF_DEPENDENCIES.md` | Mermaid proof dependency DAG and verified-vs-open obligation ledger. | Live DAG |
+| `findings/a109905/RESEARCH_LEDGER.md` | Strict provenance ledger (`L001–L152`) separating `VERIFIED`, `PROVED`, `CANDIDATE`, `CITATION_GAP`, and `REJECTED`. | Live ledger |
+| `findings/a109905/DHR_K2_P5_CERT.md` | Exact closed form for `σ₂(u)` on `[2, 4]`, 16-digit zero-table adjoint recovery of DHR `κ=2` `(α₂, β₂)`, and `P_5` Richert certificate (`5.0652494 < 6`). | `CANDIDATE / CITATION_GAP` |
+| `findings/a109905/INITIAL_RESEARCH.md`, `findings/a109905/waves/WAVE_001..032/` | Baseline structural notes and five-agent wave reports (`WAVE_032` blocked on OpenCode HTTP 429). | Research archive |
 
 ---
 
