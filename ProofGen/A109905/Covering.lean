@@ -394,4 +394,27 @@ theorem odd_n_g2_shift_iff {q m k : ℕ} [Fact q.Prime] (hodd : q ≠ 2) (hk : k
       _ = 4 * A := by rw [h]
       _ = ((2 * m + 1 : ℕ) : ZMod q) ^ 2 + 4 := hA
 
+/-- Quadratic-field splitting theorem (Wave 7–8):
+every odd prime `q ∤ n^2 + 4` dividing `P n k` (for `k ≤ n`) splits in `ℚ(√(n^2 + 4))`,
+i.e. `legendreSym q (n^2 + 4) = 1`. -/
+theorem legendre_split_of_dvd_P {q n k : ℕ} [Fact q.Prime] (hodd : q ≠ 2) (hk : k ≤ n)
+    (hnsq : ((n ^ 2 + 4 : ℕ) : ZMod q) ≠ 0) (hd : q ∣ P n k) :
+    legendreSym q ((n ^ 2 + 4 : ℕ) : ℤ) = 1 := by
+  have hq : q.Prime := Fact.out
+  have hsq := (dvd_P_iff_zmod_sq hq hodd hk).mp hd
+  rw [legendreSym.eq_one_iff' q hnsq]
+  refine ⟨(n : ZMod q) - 2 * (k : ZMod q), ?_⟩
+  push_cast
+  simpa [pow_two] using hsq.symm
+
+/-- Sufficient compositeness certificate characterization (Wave 8):
+if every `P n k` (`1 ≤ k ≤ n / 2`) has a proper prime divisor `p < P n k`, then `a n = 0`. -/
+theorem a_zero_of_all_prime_dvd_lt {n : ℕ}
+    (h : ∀ k ∈ Finset.Icc 1 (n / 2), ∃ p : ℕ, p.Prime ∧ p ∣ P n k ∧ p < P n k) :
+    a n = 0 := by
+  rw [a_eq_zero_iff]
+  intro k hk hp
+  obtain ⟨p, hpp, hpdvd, hplt⟩ := h k hk
+  exact not_prime_of_dvd_of_lt hpp.one_lt hplt hpdvd hp
+
 end ProofGen.A109905

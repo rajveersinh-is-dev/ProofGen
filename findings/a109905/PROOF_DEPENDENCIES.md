@@ -2,46 +2,28 @@
 
 ```mermaid
 flowchart TD
-    S["VERIFIED: Statement.lean (101 theorems total)"]
-    PE["VERIFIED: PrimeExistence.lean\none_sub_two_div_eq, pair_density_E_lt_nat,\nlinear_form_elim, gcd_linear_form_elim, paley_zygmund"]
-    D["VERIFIED: Divisibility.lean\nsurv_half_card_eq, surv_zero_small, neg_recip_of_dvd_P"]
-    COV["VERIFIED: Covering.lean\nHorn I + I-bis, sum_legendreSym, odd_n_g2_shift_iff"]
-    S --> D --> PE
-    D --> COV
+    S["VERIFIED: ProofGen.A109905 (106 Lean theorems, std axioms only)"]
+    PA1["PROVED: Theorem PD-PZ (W5): 1/8 = 12.5% global"]
+    PA2["PROVED: Theorem PD-1D-BV (W6-W8): 1/4 = 25.0% global!"]
+    PA3["CANDIDATE: Pan/Chen BV-only 25.5%-28.1%"]
+    PA4["CITATION_GAP: Wu 2004 BFI 29.27% | EH: 50.0%"]
+    PA5["OPEN: Uniform Bateman-Horn / parity barrier"]
+    PB1["PROVED (self-contained): Brun comb. g_2 << r^{11}(log r)^{14}"]
+    PB2["PROVED (cited DHR f_2(5)>0): Theorem J2 g_2 << r^5(log r)^8"]
+    PB3["VERIFIED + PROVED: Horn I-bis + Exact S(n) + K-splitting"]
+    PB4["OPEN (W9 A4): Cyclotomic/Baker/smoothness invariants"]
+    PB5["OPEN: Explicit N > 10^9 + Lean certificate"]
 
-    subgraph PA["Programme A: Prime-Forcing (Target: noAdditionalZeros)"]
-        PA1["PROVED: Theorem PD-PZ (W5): 1/8 = 12.5% global"]
-        PA2["PROVED: Theorem PD-1D-BV (W6-W8): 1/4 = 25.0% global!"]
-        PA3["CANDIDATE (W8 A2): Pan/Chen 28.1%, Wu BFI 29.27%"]
-        PA4["OPEN (W8 A4): Conditional resolution map\n(GRH / EH / uniform Bateman-Horn)"]
-        PA1 --> PA2 --> PA3 --> PA4
-    end
-
-    subgraph PB["Programme B: Interval Covering (Target: conjecture)"]
-        PB1["PROVED (cited f_2(5)>0): Theorem J2\ng_2(M;A) <= K r^5 (log r)^8"]
-        PB2["OPEN (W8 A3): Self-contained Brun COMBINATORIAL\nsieve bound g_2(M;A) << r^{C_0}(log r)^{D_0}"]
-        PB3["VERIFIED + PROVED: Horn I-bis + Exact S(n)\n|Q_out| >> N^{1/5}/(log N)^{8/5}, |S(n)| >> n/(loglog n)^2"]
-        PB4["PROVED: Q(sqrt(N^2+4)) splitting & valuation\nv_q = (1+chi_D(q))v_q((N-1)!) + O(log_q(N^2/4))"]
-        PB5["OPEN: Explicit N > 10^9 + Lean certificate"]
-        PB1 --> PB3 --> PB4 --> PB5
-        PB2 --> PB1
-    end
-
-    PE --> PA1
-    PE --> PA2
-    COV --> PB1
-    COV --> PB3
-    D --> PB3
-    PA4 --> OUTB["TERMINAL B: noAdditionalZeros"]
-    PB5 --> OUTA["TERMINAL A: conjecture"]
+    S --> PA1 --> PA2 --> PA3 --> PA4 --> PA5 --> OUTB["TERMINAL B: noAdditionalZeros"]
+    S --> PB1 --> PB2 --> PB3 --> PB4 --> PB5 --> OUTA["TERMINAL A: conjecture"]
 ```
 
-## Wave 8 Active Unresolved Obligations
+## Wave 9 Active Unresolved Obligations
 
 | Node | Exact Statement | Owner |
 |---|---|---|
-| **PA2** | Final error-free writeup of **Theorem PD-1D-BV** (`ρ(q)=1/(q-1)`, `Y=k₁X`, `A=28`) | W8 Agent 1 |
-| **PA3** | Strict BFI `a₀` uniformity audit & Pan/Chen BV-only status (`25.0% → 28.1%–29.27%`) | W8 Agent 2 |
-| **PB2** | Self-contained **Brun combinatorial sieve** bound `g₂(M; A) ≪ r^{C₀}(log r)^{D₀}` (fixed `s₀`, valid `r → ∞`) | W8 Agent 3 |
-| **PA4** | Conditional resolution map (`GRH`, `EH`, `Cramér`, uniform Dickson / Bateman–Horn, `K`-unit) | W8 Agent 4 |
-| **LEAN** | `surv_nonempty_of_four_dvd`, `legendre_split_of_dvd_P`, `a_zero_of_all_prime_dvd_lt`, `P_six_mul_four_mul_le`, `even_n_g2_eq` | W8 Agent 5 |
+| **PB1** | Final line-by-line audit of self-contained Brun combinatorial sieve `g₂(M; A) ≪ r^{11}(log r)^{14}` (`p ∈ [C₁, z)`, `b=2, δ=0.25`) | W9 Agent 1 |
+| **PA3** | Explicit 1-step Buchstab upper bound on `p ≡ 1 (mod k₁), (ap+b)/c` using BV only (`4 → < 4`?) | W9 Agent 2 |
+| **PA2** | Self-contained proof of `∑_{d≤D} 9^{ω(d)}/φ(d) ≪ (log D)^9`, `E[S_p]²/E[g_p] → 1`, and exact `C_r` tail convergence | W9 Agent 3 |
+| **PB4** | Smoothness of `∏ P_N(k)`, Baker/Thue–Mahler constraints on `N²+4 = 4P_N(k)+(N-2k)²`, and global synthesis | W9 Agent 4 |
+| **LEAN** | `surv_nonempty_of_prime_ge_five`, `dvd_P_two_eq`, `a_pos_of_six_mul_prime`, `surv_card_mod_two_mul` | W9 Agent 5 |

@@ -464,7 +464,7 @@ theorem surv_half_card_eq {n : ℕ} (hn : 2 ≤ n) :
 
 /-- Negative-reciprocal coupling (Wave 7): if `q ∣ P n k` with `k ≤ n`, then
 `k` and `n - k` are negative reciprocals in `ZMod q`. -/
-theorem neg_recip_of_dvd_P {q n k : ℕ} (hk : k ≤ n) (hq : q ∣ P n k) :
+theorem neg_recip_of_dvd_P {q n k : ℕ} (_hk : k ≤ n) (hq : q ∣ P n k) :
     (k : ZMod q) * ((n - k : ℕ) : ZMod q) = -1 := by
   have h0 : ((P n k : ℕ) : ZMod q) = 0 := (ZMod.natCast_eq_zero_iff _ q).mpr hq
   unfold P at h0
@@ -492,5 +492,43 @@ theorem surv_zero_small :
   · exact ⟨2, by decide⟩
   · exact ⟨2, by decide⟩
   · exact ⟨6, by decide⟩
+
+open Classical in
+/-- Nonemptiness of the survivor set `S(n)` whenever `4 ∣ n` and `n ≥ 4` (Wave 8):
+immediate from `surv_half_card_eq` because `0` always survives in `[0, n - 1]`. -/
+theorem surv_nonempty_of_four_dvd {n : ℕ} (hn : 4 ≤ n) (h4 : 4 ∣ n) :
+    ((Finset.Icc 1 (n / 2)).filter fun k =>
+      ∀ p ∈ Finset.Icc 1 n, p.Prime → p ∣ n → ¬ p ∣ P n k).Nonempty := by
+  have hsym := surv_half_card_eq (by omega : 2 ≤ n)
+  rw [ite_eq_left h4] at hsym
+  have hpos_all : 1 ≤ ((Finset.range n).filter fun k =>
+      ∀ p ∈ Finset.Icc 1 n, p.Prime → p ∣ n → ¬ p ∣ P n k).card := by
+    refine Finset.card_pos.mpr ⟨0, ?_⟩
+    simp only [Finset.mem_filter, Finset.mem_range]
+    refine ⟨by omega, fun p _ hp _ hd => ?_⟩
+    unfold P at hd
+    rw [zero_mul, zero_add] at hd
+    exact hp.ne_one (Nat.dvd_one.mp hd)
+  exact Finset.card_pos.mp (by omega)
+
+/-- For `n = 6 * m`, `1 ≤ j ≤ m / 2`, we have `4 * P (6 * m) (6 * j) ≤ 36 * m ^ 2 + 4` (Wave 8). -/
+theorem P_six_mul_four_mul_le {m j : ℕ} (hj2 : j ≤ m / 2) :
+    4 * P (6 * m) (6 * j) ≤ 36 * m ^ 2 + 4 := by
+  have h := four_mul_P_le (n := 6 * m) (k := 6 * j) (by omega)
+  nlinarith
+
+/-- Even-`N` reduction identity into `g₂` (Wave 8):
+for `k ≤ m`, `P (2 * m) (m - k) = m ^ 2 + 1 - k ^ 2`. -/
+theorem even_n_g2_eq {m k : ℕ} (hk : k ≤ m) :
+    P (2 * m) (m - k) = m ^ 2 + 1 - k ^ 2 := by
+  unfold P
+  have hsub : 2 * m - (m - k) = m + k := by omega
+  rw [hsub]
+  have hk2 : k ^ 2 ≤ m ^ 2 := Nat.pow_le_pow_left hk 2
+  have hmul : (m - k) * (m + k) = m ^ 2 - k ^ 2 := by
+    zify [hk, hk2]
+    ring
+  rw [hmul]
+  omega
 
 end ProofGen.A109905
