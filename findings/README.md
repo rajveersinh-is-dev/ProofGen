@@ -18,7 +18,7 @@
 > the problem unconditionally.
 >
 > **OEIS A109905 is OPEN.** The notes under `a109905/` document 31 full
-> research waves (+ Waves 32p–36p) alongside **236** machine-checked Lean 4
+> research waves (+ Waves 32p–36p) alongside **240** machine-checked Lean 4
 > theorems in `ProofGen/A109905/` (zero `sorry`, standard axioms only);
 > neither `conjecture` nor `noAdditionalZeros` is proved unconditionally.
 
@@ -152,16 +152,16 @@ set infinite unconditionally.
 
 Proof-driven research programme on OEIS A109905 (`P_n(k) = k(n - k) + 1`,
 `a(n) = sup{P_n(k) : 1 ≤ k ≤ ⌊n/2⌋, Prime(P_n(k))}`, known positive zeros
-`{1, 6, 30, 54}`): **236** audited Lean 4 theorems in `ProofGen/A109905/`
+`{1, 6, 30, 54}`): **240** audited Lean 4 theorems in `ProofGen/A109905/`
 (zero `sorry`, standard axioms only), 31 full research waves (155 reports) +
-Waves 32p–37p, and 52 MathMind knowledge records. A109905 remains **OPEN**.
+Waves 32p–38p, and 53 MathMind knowledge records. A109905 remains **OPEN**.
 
 | File(s) | Content | Status |
 |---|---|---|
 | `findings/a109905/README.md` | Problem statement, formal outcomes (`conjecture` vs `noAdditionalZeros`), and file index. | Live index |
 | `findings/a109905/CURRENT_STATUS.md` | Headline verified theorems, analytic bounds (`PD-1D-BV`, `P_6`, `J2-Brun`, `12 ≤ \|S(N)\|`, `N ≥ 49`), and exact terminal frontier. | Live status |
 | `findings/a109905/PROOF_DEPENDENCIES.md` | Mermaid proof dependency DAG and verified-vs-open obligation ledger. | Live DAG |
-| `findings/a109905/RESEARCH_LEDGER.md` | Strict provenance ledger (`L001–L153`) separating `VERIFIED`, `PROVED`, `CANDIDATE`, `CITATION_GAP`, and `REJECTED`. | Live ledger |
+| `findings/a109905/RESEARCH_LEDGER.md` | Strict provenance ledger (`L001–L154`) separating `VERIFIED`, `PROVED`, `CANDIDATE`, `CITATION_GAP`, and `REJECTED`. | Live ledger |
 | `findings/a109905/DHR_K2_P5_CERT.md` | Exact closed form for `σ₂(u)` on `[2, 4]`, 16-digit zero-table adjoint recovery of DHR `κ=2` `(α₂, β₂)`, and `P_5` Richert certificate (`5.0652494 < 6`). | `CANDIDATE / CITATION_GAP` |
 | `findings/a109905/INITIAL_RESEARCH.md`, `findings/a109905/waves/WAVE_001..032/` | Baseline structural notes and five-agent wave reports (`WAVE_032` blocked on OpenCode HTTP 429). | Research archive |
 

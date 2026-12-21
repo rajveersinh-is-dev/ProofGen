@@ -5118,4 +5118,82 @@ theorem dhr_k2_q2_conservation_weights_pos {α s : ℝ} (hα : 4 ≤ α) (hs : �
     0 < dhrQ2 α ∧ 0 < dhrQ2 (s + 1) :=
   ⟨dhr_k2_q2_pos_of_ge_four hα, dhr_k2_q2_pos_of_ge_four (by linarith)⟩
 
+/-- Exact ramification characterization for odd primes (Wave 38p):
+an odd prime `q` divides `N² + 4` for some `N : ℕ` if and only if `q % 4 ≠ 3`
+(i.e. `q ≡ 1 (mod 4)`). -/
+theorem exists_dvd_sq_add_four_iff_mod_four_ne_three {q : ℕ} [Fact q.Prime] :
+    (∃ N : ℕ, q ∣ N ^ 2 + 4) ↔ q % 4 ≠ 3 := by
+  constructor
+  · rintro ⟨N, hN⟩ h3
+    exact not_dvd_sq_add_four_of_mod_four_eq_three h3 N hN
+  · intro hne
+    obtain ⟨r, hr⟩ := (ZMod.exists_sq_eq_neg_one_iff (p := q)).mpr hne
+    refine ⟨(2 * r).val, ?_⟩
+    have hz : (((2 * r).val ^ 2 + 4 : ℕ) : ZMod q) = 0 := by
+      push_cast
+      have hcast : ((2 * r).val : ZMod q) = 2 * r := ZMod.natCast_zmod_val (2 * r)
+      rw [hcast, mul_pow]
+      have hr2 : r ^ 2 = -1 := by simpa [pow_two] using hr.symm
+      rw [hr2]
+      ring
+    exact (ZMod.natCast_eq_zero_iff _ q).mp hz
+
+/-- Exact Vieta relations for distinct roots of `P N k ≡ 0 (mod q)` (Wave 38p):
+for any prime `q` and any two distinct `k₁, k₂ : ZMod q` with `k₁(N - k₁) + 1 = 0`
+and `k₂(N - k₂) + 1 = 0`, we have `k₁ + k₂ = N`, `k₁ * k₂ = -1`, `k₁ ≠ 0`, and `k₂ ≠ 0`. -/
+theorem vieta_roots_mod_prime {q : ℕ} [Fact q.Prime] (N : ZMod q)
+    {k₁ k₂ : ZMod q} (hne : k₁ ≠ k₂)
+    (h1 : k₁ * (N - k₁) + 1 = 0) (h2 : k₂ * (N - k₂) + 1 = 0) :
+    k₁ + k₂ = N ∧ k₁ * k₂ = -1 ∧ k₁ ≠ 0 ∧ k₂ ≠ 0 := by
+  have hdiff : (k₁ - k₂) * (N - k₁ - k₂) = 0 := by linear_combination h1 - h2
+  have hsum : k₁ + k₂ = N := by
+    have h0 := (mul_eq_zero.mp hdiff).resolve_left (sub_ne_zero.mpr hne)
+    linear_combination -h0
+  have hprod : k₁ * k₂ = -1 := by
+    have e : k₁ * (N - k₁) = k₁ * k₂ := by rw [← hsum]; ring
+    linear_combination h1 - e
+  have hk1 : k₁ ≠ 0 := by
+    intro hz; rw [hz, zero_mul] at hprod; exact one_ne_zero (by linear_combination hprod)
+  have hk2 : k₂ ≠ 0 := by
+    intro hz; rw [hz, mul_zero] at hprod; exact one_ne_zero (by linear_combination hprod)
+  exact ⟨hsum, hprod, hk1, hk2⟩
+
+/-- Exact `Q_in` divisibility criterion for `q = 5` on `N = 30 * m` (Wave 38p):
+for `k ≤ 30 * m`, `5 ∣ P (30 * m) k ↔ k % 5 = 1 ∨ k % 5 = 4`. -/
+theorem five_dvd_P_thirty_mul_iff {m k : ℕ} (hk : k ≤ 30 * m) :
+    5 ∣ P (30 * m) k ↔ k % 5 = 1 ∨ k % 5 = 4 := by
+  have hdvd : 5 ∣ P (30 * m) k ↔ (P (30 * m) k : ZMod 5) = 0 :=
+    (ZMod.natCast_eq_zero_iff (P (30 * m) k) 5).symm
+  have hcast : (P (30 * m) k : ZMod 5) = 1 - (k : ZMod 5) ^ 2 := by
+    unfold P
+    rw [Nat.cast_add, Nat.cast_mul, Nat.cast_sub hk]
+    have h30 : ((30 * m : ℕ) : ZMod 5) = 0 :=
+      (ZMod.natCast_eq_zero_iff (30 * m) 5).mpr ⟨6 * m, by ring⟩
+    push_cast at h30 ⊢
+    rw [h30]; ring
+  rw [hdvd, hcast]
+  have hm : k % 5 < 5 := Nat.mod_lt k (by norm_num)
+  have hmod : (k : ZMod 5) = ((k % 5 : ℕ) : ZMod 5) := (ZMod.natCast_mod k 5).symm
+  rw [hmod]
+  interval_cases (k % 5) <;> decide
+
+/-- Exact `Q_out` root table for `q = 11` (Wave 38p):
+for `k ≤ N`, when `N % 11 = 1 ∨ N % 11 = 4 ∨ N % 11 = 7 ∨ N % 11 = 10`,
+`11 ∣ P N k` holds on the exact pairs `{4,8}`, `{6,9}`, `{2,5}`, `{3,7}` respectively. -/
+theorem eleven_dvd_P_iff_of_Q_out {N k : ℕ} (hk : k ≤ N)
+    (hN : N % 11 = 1 ∨ N % 11 = 4 ∨ N % 11 = 7 ∨ N % 11 = 10) :
+    11 ∣ P N k ↔
+      (N % 11 = 1 ∧ (k % 11 = 4 ∨ k % 11 = 8)) ∨
+      (N % 11 = 4 ∧ (k % 11 = 6 ∨ k % 11 = 9)) ∨
+      (N % 11 = 7 ∧ (k % 11 = 2 ∨ k % 11 = 5)) ∨
+      (N % 11 = 10 ∧ (k % 11 = 3 ∨ k % 11 = 7)) := by
+  have hdvd : 11 ∣ P N k ↔ (P N k : ZMod 11) = 0 :=
+    (ZMod.natCast_eq_zero_iff (P N k) 11).symm
+  have hcast : (P N k : ZMod 11) =
+      (k : ZMod 11) * ((N : ZMod 11) - (k : ZMod 11)) + 1 := by
+    unfold P; rw [Nat.cast_add, Nat.cast_mul, Nat.cast_sub hk]; norm_num
+  rw [hdvd, hcast, ← ZMod.natCast_mod k 11, ← ZMod.natCast_mod N 11]
+  have hm : k % 11 < 11 := Nat.mod_lt k (by norm_num)
+  rcases hN with h | h | h | h <;> rw [h] <;> interval_cases (k % 11) <;> decide
+
 end ProofGen.A109905
