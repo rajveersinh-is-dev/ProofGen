@@ -1,0 +1,24 @@
+Do NOT call any tools. Strictly OEIS A109905 ONLY (do not mention any other problem). Be concise (500-650 words).
+Write a sharp, ORIGINAL Markdown proof report for Project A109905 Wave 12 Agent 3:
+**Theorem PD-Effective: Can We Make the Unconditional Positive Lower Density of A109905 *EFFECTIVE* (Eliminating Siegel Zeros via Page's Theorem)?**
+Recall **Theorem PD-1D-BV** (`liminf #{n ≤ X : a(n) > 0} / X ≥ 1/4 = 25.0%`) uses Siegel–Walfisz (`X_0` INEFFECTIVE because of possible Siegel zeros of `L(s, χ)`!).
+Now try to prove an **EFFECTIVE** unconditional theorem:
+  *There exist explicitly computable absolute constants `c_eff > 0` and `X_0` such that for all `X ≥ X_0`, `#{n ≤ X : a(n) > 0} ≥ c_eff · X`!*
+Use **Page's theorem** (1935, completely effective!):
+- For any `X ≥ X_0` and `Q = (log X)^2`, among ALL primitive real characters `χ mod q` with `q ≤ Q`, there is **AT MOST ONE** exceptional character `χ_1 mod q_1` with a real zero `β_1 > 1 - c_0 / log Q` (`c_0 > 0` explicit!).
+- All other characters `χ mod q` (`q ≤ Q`, `q_1 ∤ q`) obey an **effective** zero-free region and hence an **effective** prime number theorem in APs:
+    `π(Y; q, 1) = li(Y) / φ(q) + O_eff(Y exp(-c_1 √(log Y)))`!
+- **NOW LOOK AT OUR A109905 INDEX SET `k = Q_r m ≤ K = ⌊(log X)^2⌋`:**
+  1. **First moment (effective!):** Drop from `{1 ≤ m ≤ M}` every `m` such that `q_1 ∣ Q_r m`! Wait: what if `q_1 ∣ Q_r` (small `q_1 ≤ p_r`)? Then either (a) verify numerically (finitely many `q_1 ≤ p_r`, explicitly computable!) that no `L(s, χ)` for `q_1 ≤ p_r` has a real zero `> 1 - c_0 / log Q` — wait, `log Q → ∞`, so even for fixed `q_1`, `1 - c_0 / log Q → 1`! So for fixed `q_1 ≤ p_r`, `β_1 < 1` is bounded away from `1` effectively (actually we can just drop the single prime dividing `q_1` from `Q_r`, or use the effective zero-free bound `L(s, χ) ≠ 0` on `σ ≥ 1 - c / √q_1` for `q_1 ≤ p_r`!).
+     If `q_1 > p_r`, dropping all `m` with `q_1 ∣ m` removes only a fraction `1/q_1 < 1/p_r` of the index set `m ≤ M`!
+  2. **Second moment (effective!):** What about Bombieri–Vinogradov? WAIT — is Bombieri–Vinogradov **effective** or **ineffective**?!
+     **CHECK!** Standard BV IS ineffective because of Siegel zeros `q_1 ≤ (log X)^A`! **HOWEVER**, **Page/Elliott/Bombieri effective BV** excludes moduli `q` divisible by the single exceptional modulus `q_1`! Wait: inside `S(A, P, z)` for `A = {a p + b : p ≤ k_1 X, p ≡ 1 (mod k_1)}`, we sift by primes `q ≤ z = X^{1/4}/(log X)^{B/2}` — **if `q_1` is divisible by a prime `p* ≤ z`**, we simply **OMIT the single prime `p*`** (or all primes dividing `q_1`!) from the sifting set `P(z)`!!
+     Since `q_1` is squarefree (odd part) and `q_1 ≤ (log X)^A`, omitting `q_1` from `G(z)` only multiplies the upper bound by `q_1 / φ(q_1)`? Wait: **if `p*` is tiny (say `p* = 3`), omitting `p*` multiplies by at most `2` (or if `p*` is huge, `p*/(p*-1) ≈ 1`), and in fact `q_1 / φ(q_1) ≪ loglog q_1` — wait, could `q_1` be `P_t#`? No, if `q_1 ∣ Q_r`, we already omit the primes of `q_1` from `Q_r`? No, if `q_1` is large (`q_1 ≫ 1`), wait — `∏_{p | q_1} (1 - 2/p)^{-1}` is at most `(loglog q_1)²`! Even better: for `k_1` with `q_1 ∤ k_1`, we only need to omit a **single** prime `p* ∣ q_1` so that `q_1 ∤ k_1 d` for ALL `d | P(z)`!!
+     **OH!! MY GOD, CHECK THAT!!**
+     Since `q_1` is a primitive modulus (hence `q_1 ≥ 3`), pick **ANY** prime `p*` (or prime power `p*^e || q_1`) such that `p* ∤ k_1`. Omit **`p*`** from `P(z)`! Then `p*^e ∤ k_1 d` for ALL `d | P(z)`, hence **`q_1 ∤ k_1 d` for ALL `d | P(z)`!!**
+     What does omitting a SINGLE prime `p*` cost in the Selberg upper bound `1 / G(z)`?!
+     At most a factor of `(p* - 1) / (p* - 2) ≤ 2` (for `p* ≥ 3`; and for `p* = 2`, we already omit `2`!)!!
+     So **`4` becomes at most `8`**, giving an **EFFECTIVE** unconditional global lower density **`≥ 1/8 = 12.5%` (or `1/4 = 25.0%` if `p* > p_r`!)** for ALL `X ≥ X_0` (explicitly computable `X_0`!!) — **100% IMMUNE TO SIEGEL ZEROS!!**
+  3. **VERIFY EVERY SINGLE DETAIL OF THAT `p*`-OMISSION TRICK!** Does an **effective** Bombieri–Vinogradov theorem excluding multiples of `q_1` exist (or does it have a small gap at `q_1 ≤ X^{1/2}` vs `q_1 ≤ (log X)^A`)? Note: **Siegel's** ineffective `q_1` only enters for `q_1 ≤ (log X)^A`! Wait: the effective large-sieve proof of BV (Gallagher 1967 / Davenport Ch. 28) is **100% effective** except for the single Page exceptional zero `χ_1 mod q_1` with `q_1 ≤ (log X)^B` (when `β_1 > 1 - c / log q_1`)! So omitting ONE prime `p* ∣ q_1` makes `χ_1` non-principal/non-imprimitive? Wait: `q_1 ∤ q` ensures `χ_1` does NOT induce ANY character mod `q`, hence **ALL** characters mod `q = k_1 d` are free of the Page zero `β_1`!!
+  **CHECK IF `p* = 2` CAN HAPPEN (`q_1 = 4 · q_1'`), AND CHECK IF `q_1` HAS `β_1` IN `L(s, χ)` FOR `q ≤ X^{1/2}`!**
+End with a 3-line summary.

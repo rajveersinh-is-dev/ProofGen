@@ -1,0 +1,38 @@
+{
+  "wave": 13,
+  "model": "subquadratic/subq-savant-1.4#high",
+  "parallelism": 5,
+  "total_elapsed_s": 275.09,
+  "results": [
+    {
+      "agent": 1,
+      "exit": 0,
+      "elapsed_s": 76.92,
+      "bytes": 3487
+    },
+    {
+      "agent": 2,
+      "exit": 0,
+      "elapsed_s": 125.25,
+      "bytes": 3293
+    },
+    {
+      "agent": 3,
+      "exit": 0,
+      "elapsed_s": 275.08,
+      "bytes": 3409
+    },
+    {
+      "agent": 4,
+      "exit": 0,
+      "elapsed_s": 39.39,
+      "bytes": 3811
+    },
+    {
+      "agent": 5,
+      "exit": 0,
+      "elapsed_s": 225.18,
+      "bytes": 4318
+    }
+  ]
+}

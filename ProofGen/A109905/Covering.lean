@@ -2,6 +2,7 @@ module
 
 public import ProofGen.A109905.Divisibility
 public import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+public import Mathlib.Tactic.FieldSimp
 
 /-!
 # OEIS A109905 — Constructive Composite Coverings (Programme B)
@@ -487,5 +488,927 @@ theorem P_two_mul_three_pow_four_mul_le {b k : ℕ} (hk3 : k ≤ 3 ^ b) :
       _ = 4 * (3 ^ 2) ^ b := by rw [← pow_mul, mul_comm b 2, pow_mul]
       _ = 4 * 9 ^ b := by norm_num
   omega
+
+/-- Exact alternating binomial identity backing the zero-black-box Brun combinatorial sieve
+(Wave 10–11): for `1 ≤ K ≤ m`,
+`∑_{j=K}^{m} (-1)^{j - K} * C(m, j) = C(m - 1, K - 1)`. -/
+theorem brun_binom_alternating_sum {m K : ℕ} (hK : 1 ≤ K) (hm : K ≤ m) :
+    ∑ j ∈ Finset.Icc K m, (-1 : ℤ) ^ (j - K) * (Nat.choose m j : ℤ) =
+      (Nat.choose (m - 1) (K - 1) : ℤ) := by
+  obtain ⟨r, rfl⟩ := Nat.exists_eq_add_of_le' hK
+  obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_le hm
+  -- Now K = r + 1 and m = r + 1 + t.
+  have hcast : ∀ n' : ℕ, ∑ j ∈ Finset.Icc (r + 1) (n' + 1),
+      (-1 : ℤ) ^ (j - (r + 1)) * (Nat.choose (n' + 1) j : ℤ) =
+      ∑ j ∈ Finset.Icc (r + 1) (n' + 1),
+        (if j = 0 then (0 : ℤ) else (-1 : ℤ) ^ (j - (r + 1)) * (Nat.choose n' (j - 1) : ℤ)) +
+      ∑ j ∈ Finset.Icc (r + 1) (n' + 1),
+        (-1 : ℤ) ^ (j - (r + 1)) * (Nat.choose n' j : ℤ) := by
+    intro n'
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun j hj => ?_
+    have hj1 : r + 1 ≤ j := (Finset.mem_Icc.mp hj).1
+    rw [ite_eq_right (by omega : j ≠ 0)]
+    cases j with
+    | zero => omega
+    | succ j' =>
+      simp only [Nat.add_sub_cancel, Nat.choose_succ_succ]
+      push_cast
+      ring
+  have htele : ∀ n : ℕ, r + 1 ≤ n →
+      ∑ j ∈ Finset.Icc (r + 1) n, (-1 : ℤ) ^ (j - (r + 1)) * (Nat.choose n j : ℤ) =
+        (Nat.choose (n - 1) r : ℤ) := by
+    intro n hn
+    obtain ⟨n', rfl⟩ := Nat.exists_eq_add_of_le' (show 1 ≤ n by omega)
+    rw [Nat.add_sub_cancel, hcast n']
+    have h1 : ∑ j ∈ Finset.Icc (r + 1) (n' + 1),
+        (if j = 0 then (0 : ℤ) else (-1 : ℤ) ^ (j - (r + 1)) * (Nat.choose n' (j - 1) : ℤ)) =
+        ∑ i ∈ Finset.Icc r n', (-1 : ℤ) ^ (i - r) * (Nat.choose n' i : ℤ) := by
+      refine Finset.sum_bij (fun j _ => j - 1) ?_ ?_ ?_ ?_
+      · intro j hj
+        rw [Finset.mem_Icc] at hj ⊢
+        omega
+      · intro j₁ hj₁ j₂ hj₂ heq
+        rw [Finset.mem_Icc] at hj₁ hj₂
+        omega
+      · intro i hi
+        rw [Finset.mem_Icc] at hi
+        exact ⟨i + 1, Finset.mem_Icc.mpr ⟨by omega, by omega⟩, by omega⟩
+      · intro j hj
+        have hj1 : r + 1 ≤ j := (Finset.mem_Icc.mp hj).1
+        rw [ite_eq_right (by omega : j ≠ 0)]
+        have : j - (r + 1) = j - 1 - r := by omega
+        rw [this]
+    rw [h1]
+    have hpop : ∑ i ∈ Finset.Icc r n', (-1 : ℤ) ^ (i - r) * (Nat.choose n' i : ℤ) =
+        (Nat.choose n' r : ℤ) +
+          ∑ i ∈ Finset.Icc (r + 1) n', (-1 : ℤ) ^ (i - r) * (Nat.choose n' i : ℤ) := by
+      have hpart : Finset.Icc r n' = insert r (Finset.Icc (r + 1) n') := by
+        ext i; simp only [Finset.mem_Icc, Finset.mem_insert]; omega
+      have hnot : r ∉ Finset.Icc (r + 1) n' := by simp
+      rw [hpart, Finset.sum_insert hnot]
+      simp
+    have hneg : ∑ i ∈ Finset.Icc (r + 1) n', (-1 : ℤ) ^ (i - r) * (Nat.choose n' i : ℤ) =
+        - ∑ i ∈ Finset.Icc (r + 1) n', (-1 : ℤ) ^ (i - (r + 1)) * (Nat.choose n' i : ℤ) := by
+      rw [← Finset.sum_neg_distrib]
+      refine Finset.sum_congr rfl fun i hi => ?_
+      have hi1 : r + 1 ≤ i := (Finset.mem_Icc.mp hi).1
+      have : i - r = (i - (r + 1)) + 1 := by omega
+      rw [this, pow_succ]
+      ring
+    have hdrop : ∑ j ∈ Finset.Icc (r + 1) (n' + 1),
+        (-1 : ℤ) ^ (j - (r + 1)) * (Nat.choose n' j : ℤ) =
+        ∑ j ∈ Finset.Icc (r + 1) n', (-1 : ℤ) ^ (j - (r + 1)) * (Nat.choose n' j : ℤ) := by
+      symm
+      refine Finset.sum_subset (Finset.Icc_subset_Icc_right (Nat.le_succ n')) fun j hj hnot => ?_
+      rw [Finset.mem_Icc] at hj hnot
+      have hjeq : j = n' + 1 := by omega
+      rw [hjeq, Nat.choose_eq_zero_of_lt (Nat.lt_succ_self n')]
+      simp
+    rw [hpop, hneg, hdrop]
+    ring
+  simpa [Nat.add_sub_cancel] using htele (r + 1 + t) (by omega)
+
+/-- Upper bound companion to `brun_binom_alternating_sum` (Wave 11):
+for `1 ≤ K ≤ m`, `C(m - 1, K - 1) ≤ C(m, K)`. -/
+theorem brun_binom_alternating_le {m K : ℕ} (hK : 1 ≤ K) (hm : K ≤ m) :
+    (Nat.choose (m - 1) (K - 1) : ℤ) ≤ (Nat.choose m K : ℤ) := by
+  obtain ⟨r, rfl⟩ := Nat.exists_eq_add_of_le' hK
+  obtain ⟨m', rfl⟩ := Nat.exists_eq_add_of_le' (show 1 ≤ m by omega)
+  simp only [Nat.add_sub_cancel, Nat.choose_succ_succ]
+  omega
+
+/-- Single-block Brun lower-bound Möbius nonnegativity (Wave 11):
+for any finite set `P` and `K ≥ 1`,
+`0 ≤ ∑_{T ⊆ P, |T| ≥ K} (-1)^{|T| - K}`. -/
+theorem brun_single_block_mobius_nonneg {α : Type*}
+    (P : Finset α) {K : ℕ} (hK : 1 ≤ K) :
+    0 ≤ ∑ T ∈ P.powerset.filter (fun T => K ≤ T.card), (-1 : ℤ) ^ (T.card - K) := by
+  classical
+  by_cases hle : K ≤ P.card
+  · have hgroup : ∑ T ∈ P.powerset.filter (fun T => K ≤ T.card), (-1 : ℤ) ^ (T.card - K) =
+        ∑ j ∈ Finset.Icc K P.card, (-1 : ℤ) ^ (j - K) * (Nat.choose P.card j : ℤ) := by
+      have hbi : P.powerset.filter (fun T => K ≤ T.card) =
+          (Finset.Icc K P.card).biUnion fun j => P.powersetCard j := by
+        ext T
+        simp only [Finset.mem_filter, Finset.mem_powerset, Finset.mem_biUnion,
+          Finset.mem_Icc, Finset.mem_powersetCard]
+        constructor
+        · rintro ⟨hsub, hcard⟩
+          exact ⟨T.card, ⟨hcard, Finset.card_le_card hsub⟩, hsub, rfl⟩
+        · rintro ⟨j, ⟨hKj, _⟩, hsub, rfl⟩
+          exact ⟨hsub, hKj⟩
+      have hdisj : Set.PairwiseDisjoint (Finset.Icc K P.card : Set ℕ) fun j => P.powersetCard j := by
+        intro j₁ _ j₂ _ hne
+        change Disjoint (P.powersetCard j₁) (P.powersetCard j₂)
+        rw [Finset.disjoint_left]
+        intro T h1 h2
+        exact hne ((Finset.mem_powersetCard.mp h1).2.symm.trans (Finset.mem_powersetCard.mp h2).2)
+      rw [hbi, Finset.sum_biUnion hdisj]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      have hcongr : ∑ T ∈ P.powersetCard j, (-1 : ℤ) ^ (T.card - K) =
+          ∑ _T ∈ P.powersetCard j, (-1 : ℤ) ^ (j - K) :=
+        Finset.sum_congr rfl fun T hT => by rw [(Finset.mem_powersetCard.mp hT).2]
+      rw [hcongr, Finset.sum_const, Finset.card_powersetCard, nsmul_eq_mul, mul_comm]
+    rw [hgroup, brun_binom_alternating_sum hK hle]
+    positivity
+  · have hemp : P.powerset.filter (fun T => K ≤ T.card) = ∅ := by
+      rw [Finset.filter_eq_empty_iff]
+      intro T hT
+      have := Finset.card_le_card (Finset.mem_powerset.mp hT)
+      omega
+    simp [hemp]
+
+/-- Exact rational upper bound for Brun's combinatorial sieve exponent `s₀`
+at `(b, δ) = (3, 1/4)` (Wave 11): `5 + 2 / (e_val - 1) ≤ 109 / 9 < 13`. -/
+theorem brun_s0_bound_rational_b3 {e_val : ℚ} (he : (41 : ℚ) / 32 ≤ e_val) :
+    (2 * 3 - 1 : ℚ) + 2 / (e_val - 1) < 13 := by
+  have he' : (9 : ℚ) / 32 ≤ e_val - 1 := by linarith
+  have hle : 2 / (e_val - 1) ≤ 2 / ((9 : ℚ) / 32) := by
+    gcongr
+  have hcalc : (5 : ℚ) + 2 / ((9 : ℚ) / 32) = (109 : ℚ) / 9 := by
+    norm_num
+  calc (2 * 3 - 1 : ℚ) + 2 / (e_val - 1)
+      = 5 + 2 / (e_val - 1) := by norm_num
+    _ ≤ 5 + 2 / ((9 : ℚ) / 32) := by linarith
+    _ = (109 : ℚ) / 9 := hcalc
+    _ < 13 := by norm_num
+
+/-- Exact block-decomposition remainder bound backing Flag 2 of Theorem J2-Brun (Wave 11):
+for `L = (L / d) * d + (L % d)` with `0 < d`, `0 ≤ ρ`, `0 ≤ c ≤ ρ`,
+`|((L / d) * ρ + c) - ρ * L / d| ≤ ρ`. -/
+theorem interval_block_rem_abs_le {L d rho c : ℤ}
+    (hd : 0 < d) (hrho : 0 ≤ rho) (hc0 : 0 ≤ c) (hc : c ≤ rho) :
+    |(((L / d) * rho + c : ℤ) : ℚ) - (rho : ℚ) * (L : ℚ) / (d : ℚ)| ≤ (rho : ℚ) := by
+  have hd_q : (0 : ℚ) < (d : ℚ) := by exact_mod_cast hd
+  have hrho_q : (0 : ℚ) ≤ (rho : ℚ) := by exact_mod_cast hrho
+  have hc0_q : (0 : ℚ) ≤ (c : ℚ) := by exact_mod_cast hc0
+  have hc_q : (c : ℚ) ≤ (rho : ℚ) := by exact_mod_cast hc
+  have hdiv : L = d * (L / d) + L % d := (Int.mul_ediv_add_emod L d).symm
+  have hrem0 : 0 ≤ L % d := Int.emod_nonneg L (ne_of_gt hd)
+  have hremlt : L % d < d := Int.emod_lt_of_pos L hd
+  have hrem0_q : (0 : ℚ) ≤ ((L % d : ℤ) : ℚ) := by exact_mod_cast hrem0
+  have hremlt_q : ((L % d : ℤ) : ℚ) ≤ (d : ℚ) := by exact_mod_cast hremlt.le
+  have hL_q : (L : ℚ) = (d : ℚ) * ((L / d : ℤ) : ℚ) + ((L % d : ℤ) : ℚ) := by
+    exact_mod_cast hdiv
+  have hdiff : (((L / d) * rho + c : ℤ) : ℚ) - (rho : ℚ) * (L : ℚ) / (d : ℚ) =
+      (c : ℚ) - (rho : ℚ) * (((L % d : ℤ) : ℚ) / (d : ℚ)) := by
+    push_cast
+    rw [hL_q]
+    have hdne : (d : ℚ) ≠ 0 := ne_of_gt hd_q
+    field_simp
+    ring
+  rw [hdiff, abs_le]
+  have hf0 : (0 : ℚ) ≤ ((L % d : ℤ) : ℚ) / (d : ℚ) := div_nonneg hrem0_q hd_q.le
+  have hf1 : ((L % d : ℤ) : ℚ) / (d : ℚ) ≤ 1 := (div_le_one hd_q).mpr hremlt_q
+  constructor <;> nlinarith
+
+open Classical in
+private lemma sum_powerset_neg_one_pow_card_eq {α : Type*} (S : Finset α) :
+    ∑ T ∈ S.powerset, (-1 : ℤ) ^ T.card = if S = ∅ then 1 else 0 := by
+  induction S using Finset.induction_on with
+  | empty => simp
+  | insert a t ha ih =>
+    have hne : insert a t ≠ ∅ := Finset.insert_ne_empty a t
+    rw [ite_eq_right hne, Finset.powerset_insert]
+    have hdisj : Disjoint t.powerset (t.powerset.image (insert a)) := by
+      rw [Finset.disjoint_left]
+      intro T h1 h2
+      rw [Finset.mem_image] at h2
+      obtain ⟨U, _, rfl⟩ := h2
+      exact ha (Finset.mem_powerset.mp h1 (Finset.mem_insert_self a U))
+    rw [Finset.sum_union hdisj]
+    have hinj : Set.InjOn (insert a) (t.powerset : Set (Finset α)) := by
+      intro U hU V hV heq
+      have haU : a ∉ U := fun h => ha (Finset.mem_powerset.mp hU h)
+      have haV : a ∉ V := fun h => ha (Finset.mem_powerset.mp hV h)
+      have := congrArg (fun s => s.erase a) heq
+      simpa [Finset.erase_insert haU, Finset.erase_insert haV] using this
+    rw [Finset.sum_image hinj]
+    have hneg : ∑ U ∈ t.powerset, (-1 : ℤ) ^ (insert a U).card =
+        - ∑ U ∈ t.powerset, (-1 : ℤ) ^ U.card := by
+      rw [← Finset.sum_neg_distrib]
+      refine Finset.sum_congr rfl fun U hU => ?_
+      have haU : a ∉ U := fun h => ha (Finset.mem_powerset.mp hU h)
+      rw [Finset.card_insert_of_notMem haU, pow_succ]
+      ring
+    rw [hneg]
+    ring
+
+open Classical in
+/-- Full multi-block Brun combinatorial lower-bound Möbius inequality (Wave 12):
+for any pairwise disjoint finite sets `P : Fin J → Finset α`, `b ≥ 1`, and
+`S ⊆ ⋃ j, P j`, defining `χ⁻(T) := ∀ j, ∑_{i ≤ j} |T ∩ P i| ≤ 2b - 1 + 2j`, we have
+`∑_{T ⊆ S, χ⁻(T)} (-1)^{|T|} ≤ 1_{S = ∅}`. -/
+theorem brun_multi_block_mobius_le {α : Type*} {J : ℕ}
+    (P : Fin J → Finset α)
+    (hdisj : ∀ i j : Fin J, i ≠ j → Disjoint (P i) (P j))
+    {b : ℕ} (hb : 1 ≤ b)
+    (S : Finset α) (hS : S ⊆ Finset.univ.biUnion P) :
+    ∑ T ∈ S.powerset.filter (fun T =>
+        ∀ j : Fin J, (∑ i ∈ Finset.univ.filter (· ≤ j), (T ∩ P i).card) ≤
+          2 * b - 1 + 2 * j.val),
+      (-1 : ℤ) ^ T.card ≤ if S = ∅ then 1 else 0 := by
+  classical
+  set pref : Finset α → Fin J → ℕ :=
+    fun T j => ∑ i ∈ Finset.univ.filter (· ≤ j), (T ∩ P i).card
+  set thresh : Fin J → ℕ := fun j => 2 * b - 1 + 2 * j.val
+  set chi : Finset α → Prop := fun T => ∀ j : Fin J, pref T j ≤ thresh j
+  change ∑ T ∈ S.powerset.filter chi, (-1 : ℤ) ^ T.card ≤ if S = ∅ then 1 else 0
+  by_cases hSe : S = ∅
+  · subst hSe
+    rw [ite_eq_left rfl, Finset.powerset_empty]
+    have hmem : chi ∅ := fun j => by simp [pref, thresh]
+    rw [Finset.filter_singleton, ite_eq_left hmem]
+    simp
+  · rw [ite_eq_right hSe]
+    have htot : ∑ T ∈ S.powerset, (-1 : ℤ) ^ T.card = 0 := by
+      rw [sum_powerset_neg_one_pow_card_eq, ite_eq_right hSe]
+    have hsplit := Finset.sum_filter_add_sum_filter_not S.powerset chi
+      (fun T => (-1 : ℤ) ^ T.card)
+    rw [htot] at hsplit
+    have hsuff : 0 ≤ ∑ T ∈ S.powerset.filter (fun T => ¬ chi T), (-1 : ℤ) ^ T.card := by
+      let fail : Fin J → Finset (Finset α) := fun j =>
+        S.powerset.filter fun T => (∀ i : Fin J, i < j → pref T i ≤ thresh i) ∧ thresh j < pref T j
+      have hcov : S.powerset.filter (fun T => ¬ chi T) = Finset.univ.biUnion fail := by
+        ext T
+        simp only [Finset.mem_filter, Finset.mem_powerset, Finset.mem_biUnion, Finset.mem_univ,
+          true_and, fail]
+        constructor
+        · rintro ⟨hTS, hnot⟩
+          have hex : ∃ j : Fin J, thresh j < pref T j := by
+            by_contra hall
+            push Not at hall
+            exact hnot hall
+          let j0 := Finset.min' (Finset.univ.filter fun j : Fin J => thresh j < pref T j) (by
+            obtain ⟨j, hj⟩ := hex
+            exact ⟨j, Finset.mem_filter.mpr ⟨Finset.mem_univ j, hj⟩⟩)
+          have hj0_mem : j0 ∈ Finset.univ.filter fun j : Fin J => thresh j < pref T j :=
+            Finset.min'_mem _ _
+          have hj0_gt : thresh j0 < pref T j0 := (Finset.mem_filter.mp hj0_mem).2
+          have hj0_min : ∀ i : Fin J, i < j0 → pref T i ≤ thresh i := by
+            intro i hi
+            by_contra hgt
+            push Not at hgt
+            have himem : i ∈ Finset.univ.filter fun j : Fin J => thresh j < pref T j :=
+              Finset.mem_filter.mpr ⟨Finset.mem_univ i, hgt⟩
+            exact not_lt_of_ge (Finset.min'_le _ i himem) hi
+          exact ⟨j0, hTS, hj0_min, hj0_gt⟩
+        · rintro ⟨j, hTS, _, hgt⟩
+          exact ⟨hTS, fun hall => not_lt_of_ge (hall j) hgt⟩
+      have hpwd : Set.PairwiseDisjoint (Finset.univ : Finset (Fin J)) fail := by
+        intro j₁ _ j₂ _ hne
+        change Disjoint (fail j₁) (fail j₂)
+        rw [Finset.disjoint_left]
+        intro T h1 h2
+        simp only [fail, Finset.mem_filter] at h1 h2
+        rcases lt_or_gt_of_ne hne with hlt | hlt
+        · exact not_lt_of_ge (h2.2.1 j₁ hlt) h1.2.2
+        · exact not_lt_of_ge (h1.2.1 j₂ hlt) h2.2.2
+      rw [hcov, Finset.sum_biUnion hpwd]
+      refine Finset.sum_nonneg fun j _ => ?_
+      -- Partition S into S_lt, S_eq, S_gt relative to j.
+      let S_lt := S ∩ (Finset.univ.filter (· < j)).biUnion P
+      let S_eq := S ∩ P j
+      let S_gt := S ∩ (Finset.univ.filter (j < ·)).biUnion P
+      have hcard_inter_lt : ∀ (A : Finset α) (i : Fin J), A ⊆ S_lt →
+          j ≤ i → (A ∩ P i).card = 0 := by
+        intro A i hA hji
+        rw [Finset.card_eq_zero, Finset.eq_empty_iff_forall_notMem]
+        intro x hx
+        have h1 : x ∈ S_lt := hA (Finset.mem_inter.mp hx).1
+        have h2 : x ∈ P i := (Finset.mem_inter.mp hx).2
+        simp only [S_lt, Finset.mem_inter, Finset.mem_biUnion, Finset.mem_filter,
+          Finset.mem_univ, true_and] at h1
+        obtain ⟨_, k, hkj, hxk⟩ := h1
+        exact Finset.disjoint_left.mp (hdisj k i (ne_of_lt (lt_of_lt_of_le hkj hji))) hxk h2
+      have hcard_inter_eq : ∀ (B : Finset α) (i : Fin J), B ⊆ S_eq →
+          i ≠ j → (B ∩ P i).card = 0 := by
+        intro B i hB hne
+        rw [Finset.card_eq_zero, Finset.eq_empty_iff_forall_notMem]
+        intro x hx
+        have h1 : x ∈ P j := (Finset.mem_inter.mp (hB (Finset.mem_inter.mp hx).1)).2
+        have h2 : x ∈ P i := (Finset.mem_inter.mp hx).2
+        exact Finset.disjoint_left.mp (hdisj j i hne.symm) h1 h2
+      have hcard_inter_gt : ∀ (C : Finset α) (i : Fin J), C ⊆ S_gt →
+          i ≤ j → (C ∩ P i).card = 0 := by
+        intro C i hC hij
+        rw [Finset.card_eq_zero, Finset.eq_empty_iff_forall_notMem]
+        intro x hx
+        have h1 : x ∈ S_gt := hC (Finset.mem_inter.mp hx).1
+        have h2 : x ∈ P i := (Finset.mem_inter.mp hx).2
+        simp only [S_gt, Finset.mem_inter, Finset.mem_biUnion, Finset.mem_filter,
+          Finset.mem_univ, true_and] at h1
+        obtain ⟨_, k, hjk, hxk⟩ := h1
+        exact Finset.disjoint_left.mp (hdisj k i (ne_of_gt (lt_of_le_of_lt hij hjk))) hxk h2
+      have hd_le : Disjoint S_lt S_eq := by
+        rw [Finset.disjoint_left]
+        intro x h1 h2
+        simp only [S_lt, S_eq, Finset.mem_inter, Finset.mem_biUnion, Finset.mem_filter,
+          Finset.mem_univ, true_and] at h1 h2
+        obtain ⟨_, k, hkj, hxk⟩ := h1
+        exact Finset.disjoint_left.mp (hdisj k j (ne_of_lt hkj)) hxk h2.2
+      have hd_lg : Disjoint S_lt S_gt := by
+        rw [Finset.disjoint_left]
+        intro x h1 h2
+        simp only [S_lt, S_gt, Finset.mem_inter, Finset.mem_biUnion, Finset.mem_filter,
+          Finset.mem_univ, true_and] at h1 h2
+        obtain ⟨_, k, hkj, hxk⟩ := h1
+        obtain ⟨_, l, hjl, hxl⟩ := h2
+        exact Finset.disjoint_left.mp (hdisj k l (ne_of_lt (lt_trans hkj hjl))) hxk hxl
+      have hd_eg : Disjoint S_eq S_gt := by
+        rw [Finset.disjoint_left]
+        intro x h1 h2
+        simp only [S_eq, S_gt, Finset.mem_inter, Finset.mem_biUnion, Finset.mem_filter,
+          Finset.mem_univ, true_and] at h1 h2
+        obtain ⟨_, l, hjl, hxl⟩ := h2
+        exact Finset.disjoint_left.mp (hdisj j l (ne_of_lt hjl)) h1.2 hxl
+      have hSpart : S = S_lt ∪ (S_eq ∪ S_gt) := by
+        ext x
+        simp only [S_lt, S_eq, S_gt, Finset.mem_union, Finset.mem_inter, Finset.mem_biUnion,
+          Finset.mem_filter, Finset.mem_univ, true_and]
+        constructor
+        · intro hx
+          obtain ⟨i, _, hxi⟩ := Finset.mem_biUnion.mp (hS hx)
+          rcases lt_trichotomy i j with h | rfl | h
+          · exact Or.inl ⟨hx, i, h, hxi⟩
+          · exact Or.inr (Or.inl ⟨hx, hxi⟩)
+          · exact Or.inr (Or.inr ⟨hx, i, h, hxi⟩)
+        · rintro (⟨hx, _⟩ | ⟨hx, _⟩ | ⟨hx, _⟩) <;> exact hx
+      have hpref_lt_eq_card : ∀ A : Finset α, A ⊆ S_lt →
+          ∑ i ∈ Finset.univ.filter (· < j), (A ∩ P i).card = A.card := by
+        intro A hA
+        have hdisj_fam : Set.PairwiseDisjoint (Finset.univ.filter (· < j) : Set (Fin J))
+            (fun i => A ∩ P i) := by
+          intro i₁ _ i₂ _ hne
+          change Disjoint (A ∩ P i₁) (A ∩ P i₂)
+          exact (hdisj i₁ i₂ hne).mono Finset.inter_subset_right Finset.inter_subset_right
+        rw [← Finset.card_biUnion hdisj_fam]
+        congr 1
+        ext x
+        simp only [Finset.mem_biUnion, Finset.mem_filter, Finset.mem_univ, true_and,
+          Finset.mem_inter]
+        constructor
+        · rintro ⟨_, _, hx, _⟩; exact hx
+        · intro hx
+          have hxl := hA hx
+          simp only [S_lt, Finset.mem_inter, Finset.mem_biUnion, Finset.mem_filter,
+            Finset.mem_univ, true_and] at hxl
+          obtain ⟨_, i, hij, hxi⟩ := hxl
+          exact ⟨i, hij, hx, hxi⟩
+      have hpref_union_lt : ∀ (A B C : Finset α) (i : Fin J),
+          A ⊆ S_lt → B ⊆ S_eq → C ⊆ S_gt → i < j →
+          pref (A ∪ (B ∪ C)) i = pref A i := by
+        intro A B C i hA hB hC hij
+        refine Finset.sum_congr rfl fun k hk => ?_
+        have hki : k ≤ i := (Finset.mem_filter.mp hk).2
+        have hkj : k < j := lt_of_le_of_lt hki hij
+        have hBe : B ∩ P k = ∅ :=
+          Finset.card_eq_zero.mp (hcard_inter_eq B k hB (ne_of_lt hkj))
+        have hCe : C ∩ P k = ∅ :=
+          Finset.card_eq_zero.mp (hcard_inter_gt C k hC hkj.le)
+        rw [Finset.union_inter_distrib_right, Finset.union_inter_distrib_right, hBe, hCe]
+        simp
+      have hpref_union_j : ∀ (A B C : Finset α),
+          A ⊆ S_lt → B ⊆ S_eq → C ⊆ S_gt →
+          pref (A ∪ (B ∪ C)) j = A.card + B.card := by
+        intro A B C hA hB hC
+        have hsplit_j : Finset.univ.filter (· ≤ j) =
+            insert j (Finset.univ.filter (· < j)) := by
+          ext i; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert]
+          exact le_iff_eq_or_lt
+        have hnotj : j ∉ Finset.univ.filter (· < j) := by simp
+        simp only [pref]
+        rw [hsplit_j, Finset.sum_insert hnotj]
+        have hterm_j : ((A ∪ (B ∪ C)) ∩ P j).card = B.card := by
+          have hAe : A ∩ P j = ∅ :=
+            Finset.card_eq_zero.mp (hcard_inter_lt A j hA le_rfl)
+          have hCe : C ∩ P j = ∅ :=
+            Finset.card_eq_zero.mp (hcard_inter_gt C j hC le_rfl)
+          have hBeq : B ∩ P j = B :=
+            Finset.inter_eq_left.mpr (hB.trans Finset.inter_subset_right)
+          rw [Finset.union_inter_distrib_right, Finset.union_inter_distrib_right, hAe, hCe, hBeq]
+          simp
+        have hterm_lt : ∑ i ∈ Finset.univ.filter (· < j), ((A ∪ (B ∪ C)) ∩ P i).card = A.card := by
+          rw [← hpref_lt_eq_card A hA]
+          refine Finset.sum_congr rfl fun i hi => ?_
+          have hij : i < j := (Finset.mem_filter.mp hi).2
+          have hBe : B ∩ P i = ∅ :=
+            Finset.card_eq_zero.mp (hcard_inter_eq B i hB (ne_of_lt hij))
+          have hCe : C ∩ P i = ∅ :=
+            Finset.card_eq_zero.mp (hcard_inter_gt C i hC hij.le)
+          rw [Finset.union_inter_distrib_right, Finset.union_inter_distrib_right, hBe, hCe]
+          simp
+        rw [hterm_j, hterm_lt, add_comm]
+      let goodLt := S_lt.powerset.filter fun A => ∀ i : Fin J, i < j → pref A i ≤ thresh i
+      let K_of : Finset α → ℕ := fun A => thresh j + 1 - A.card
+      let triples := goodLt.sigma fun A =>
+        (S_eq.powerset.filter fun B => K_of A ≤ B.card) ×ˢ S_gt.powerset
+      have hbij : ∑ T ∈ fail j, (-1 : ℤ) ^ T.card =
+          ∑ x ∈ triples, (-1 : ℤ) ^ (x.1.card + x.2.1.card + x.2.2.card) := by
+        symm
+        refine Finset.sum_bij (fun x _ => x.1 ∪ (x.2.1 ∪ x.2.2)) ?_ ?_ ?_ ?_
+        · intro x hx
+          simp only [triples, Finset.mem_sigma, Finset.mem_product, goodLt,
+            Finset.mem_filter, Finset.mem_powerset] at hx
+          obtain ⟨⟨hA, hgood⟩, ⟨hB, hK⟩, hC⟩ := hx
+          refine Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr ?_, ?_, ?_⟩
+          · rw [hSpart]
+            exact Finset.union_subset_union hA (Finset.union_subset_union hB hC)
+          · intro i hij
+            rw [hpref_union_lt x.1 x.2.1 x.2.2 i hA hB hC hij]
+            exact hgood i hij
+          · rw [hpref_union_j x.1 x.2.1 x.2.2 hA hB hC]
+            dsimp [K_of] at hK
+            omega
+        · intro x₁ hx₁ x₂ hx₂ heq
+          simp only [triples, Finset.mem_sigma, Finset.mem_product, goodLt,
+            Finset.mem_filter, Finset.mem_powerset] at hx₁ hx₂
+          have hA_eq : x₁.1 = x₂.1 := by
+            have := congrArg (· ∩ S_lt) heq
+            have h1 : (x₁.1 ∪ (x₁.2.1 ∪ x₁.2.2)) ∩ S_lt = x₁.1 := by
+              rw [Finset.union_inter_distrib_right, Finset.union_inter_distrib_right,
+                Finset.inter_eq_left.mpr hx₁.1.1,
+                Finset.disjoint_iff_inter_eq_empty.mp (hd_le.symm.mono_left hx₁.2.1.1),
+                Finset.disjoint_iff_inter_eq_empty.mp (hd_lg.symm.mono_left hx₁.2.2)]
+              simp
+            have h2 : (x₂.1 ∪ (x₂.2.1 ∪ x₂.2.2)) ∩ S_lt = x₂.1 := by
+              rw [Finset.union_inter_distrib_right, Finset.union_inter_distrib_right,
+                Finset.inter_eq_left.mpr hx₂.1.1,
+                Finset.disjoint_iff_inter_eq_empty.mp (hd_le.symm.mono_left hx₂.2.1.1),
+                Finset.disjoint_iff_inter_eq_empty.mp (hd_lg.symm.mono_left hx₂.2.2)]
+              simp
+            simpa [h1, h2] using this
+          have hB_eq : x₁.2.1 = x₂.2.1 := by
+            have := congrArg (· ∩ S_eq) heq
+            have h1 : (x₁.1 ∪ (x₁.2.1 ∪ x₁.2.2)) ∩ S_eq = x₁.2.1 := by
+              rw [Finset.union_inter_distrib_right, Finset.union_inter_distrib_right,
+                Finset.disjoint_iff_inter_eq_empty.mp (hd_le.mono_left hx₁.1.1),
+                Finset.inter_eq_left.mpr hx₁.2.1.1,
+                Finset.disjoint_iff_inter_eq_empty.mp (hd_eg.symm.mono_left hx₁.2.2)]
+              simp
+            have h2 : (x₂.1 ∪ (x₂.2.1 ∪ x₂.2.2)) ∩ S_eq = x₂.2.1 := by
+              rw [Finset.union_inter_distrib_right, Finset.union_inter_distrib_right,
+                Finset.disjoint_iff_inter_eq_empty.mp (hd_le.mono_left hx₂.1.1),
+                Finset.inter_eq_left.mpr hx₂.2.1.1,
+                Finset.disjoint_iff_inter_eq_empty.mp (hd_eg.symm.mono_left hx₂.2.2)]
+              simp
+            simpa [h1, h2] using this
+          have hC_eq : x₁.2.2 = x₂.2.2 := by
+            have := congrArg (· ∩ S_gt) heq
+            have h1 : (x₁.1 ∪ (x₁.2.1 ∪ x₁.2.2)) ∩ S_gt = x₁.2.2 := by
+              rw [Finset.union_inter_distrib_right, Finset.union_inter_distrib_right,
+                Finset.disjoint_iff_inter_eq_empty.mp (hd_lg.mono_left hx₁.1.1),
+                Finset.disjoint_iff_inter_eq_empty.mp (hd_eg.mono_left hx₁.2.1.1),
+                Finset.inter_eq_left.mpr hx₁.2.2]
+              simp
+            have h2 : (x₂.1 ∪ (x₂.2.1 ∪ x₂.2.2)) ∩ S_gt = x₂.2.2 := by
+              rw [Finset.union_inter_distrib_right, Finset.union_inter_distrib_right,
+                Finset.disjoint_iff_inter_eq_empty.mp (hd_lg.mono_left hx₂.1.1),
+                Finset.disjoint_iff_inter_eq_empty.mp (hd_eg.mono_left hx₂.2.1.1),
+                Finset.inter_eq_left.mpr hx₂.2.2]
+              simp
+            simpa [h1, h2] using this
+          rcases x₁ with ⟨a1, b1, c1⟩; rcases x₂ with ⟨a2, b2, c2⟩
+          dsimp at hA_eq hB_eq hC_eq
+          subst hA_eq; subst hB_eq; subst hC_eq; rfl
+        · intro T hT
+          simp only [fail, Finset.mem_filter, Finset.mem_powerset] at hT
+          obtain ⟨hTS, hlt_ok, hj_gt⟩ := hT
+          let A := T ∩ S_lt
+          let B := T ∩ S_eq
+          let C := T ∩ S_gt
+          have hA : A ⊆ S_lt := Finset.inter_subset_right
+          have hB : B ⊆ S_eq := Finset.inter_subset_right
+          have hC : C ⊆ S_gt := Finset.inter_subset_right
+          have hT_eq : A ∪ (B ∪ C) = T := by
+            dsimp [A, B, C]
+            rw [← Finset.inter_union_distrib_left, ← Finset.inter_union_distrib_left, ← hSpart]
+            exact Finset.inter_eq_left.mpr hTS
+          refine ⟨⟨A, (B, C)⟩, ?_, hT_eq⟩
+          simp only [triples, Finset.mem_sigma, Finset.mem_product, goodLt,
+            Finset.mem_filter, Finset.mem_powerset]
+          refine ⟨⟨hA, ?_⟩, ⟨hB, ?_⟩, hC⟩
+          · intro i hij
+            rw [← hpref_union_lt A B C i hA hB hC hij, hT_eq]
+            exact hlt_ok i hij
+          · rw [← hT_eq, hpref_union_j A B C hA hB hC] at hj_gt
+            dsimp [K_of]
+            omega
+        · intro x hx
+          simp only [triples, Finset.mem_sigma, Finset.mem_product, goodLt,
+            Finset.mem_filter, Finset.mem_powerset] at hx
+          obtain ⟨⟨hA, _⟩, ⟨hB, _⟩, hC⟩ := hx
+          have h1 : Disjoint x.1 (x.2.1 ∪ x.2.2) :=
+            Finset.disjoint_union_right.mpr
+              ⟨hd_le.mono hA hB, hd_lg.mono hA hC⟩
+          have h2 : Disjoint x.2.1 x.2.2 := hd_eg.mono hB hC
+          rw [Finset.card_union_of_disjoint h1, Finset.card_union_of_disjoint h2, add_assoc]
+      rw [hbij, Finset.sum_sigma]
+      refine Finset.sum_nonneg fun A hA => ?_
+      have hA_sub : A ⊆ S_lt := Finset.mem_powerset.mp (Finset.mem_filter.mp hA).1
+      have hA_le_t : A.card ≤ thresh j - 1 := by
+        by_cases hj0 : j.val = 0
+        · have hSlt_e : S_lt = ∅ := by
+            rw [Finset.eq_empty_iff_forall_notMem]
+            intro x hx
+            simp only [S_lt, Finset.mem_inter, Finset.mem_biUnion, Finset.mem_filter,
+              Finset.mem_univ, true_and] at hx
+            obtain ⟨_, i, hij, _⟩ := hx
+            exact not_lt_of_ge (by omega : j.val ≤ i.val) hij
+          have hAe : A = ∅ := Finset.subset_empty.mp (hSlt_e ▸ hA_sub)
+          rw [hAe]
+          simp
+        · let jm : Fin J := ⟨j.val - 1, by omega⟩
+          have hjm_lt : jm < j := by change j.val - 1 < j.val; omega
+          have hgood := (Finset.mem_filter.mp hA).2 jm hjm_lt
+          have hcard_eq : pref A jm = A.card := by
+            have hsub : Finset.univ.filter (· ≤ jm) = Finset.univ.filter (· < j) := by
+              ext i
+              simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+              change i.val ≤ j.val - 1 ↔ i.val < j.val
+              omega
+            simp only [pref, hsub]
+            exact hpref_lt_eq_card A hA_sub
+          rw [hcard_eq] at hgood
+          dsimp [thresh, jm] at hgood ⊢
+          omega
+      have hK_pos : 1 ≤ K_of A := by
+        dsimp [K_of, thresh] at hA_le_t ⊢
+        omega
+      have hK_le : A.card ≤ thresh j + 1 := by
+        dsimp [thresh] at hA_le_t ⊢
+        omega
+      have hfact : ∑ p ∈ (S_eq.powerset.filter fun B => K_of A ≤ B.card) ×ˢ S_gt.powerset,
+            (-1 : ℤ) ^ (A.card + p.1.card + p.2.card) =
+          (∑ C ∈ S_gt.powerset, (-1 : ℤ) ^ C.card) *
+          (∑ B ∈ S_eq.powerset.filter fun B => K_of A ≤ B.card, (-1 : ℤ) ^ (B.card - K_of A)) := by
+        rw [Finset.sum_product, Finset.mul_sum]
+        refine Finset.sum_congr rfl fun B hB => ?_
+        have hKB : K_of A ≤ B.card := (Finset.mem_filter.mp hB).2
+        have hsign : ∀ C : Finset α,
+            (-1 : ℤ) ^ (A.card + B.card + C.card) =
+              (-1 : ℤ) ^ C.card * (-1 : ℤ) ^ (B.card - K_of A) := by
+          intro C
+          have hexp : A.card + B.card + C.card =
+              (2 * (b + j.val)) + C.card + (B.card - K_of A) := by
+            dsimp [K_of, thresh] at hKB hK_le ⊢
+            omega
+          rw [hexp, pow_add, pow_add]
+          have heven : (-1 : ℤ) ^ (2 * (b + j.val)) = 1 := by
+            rw [pow_mul]; norm_num
+          rw [heven, one_mul]
+        simp_rw [hsign, ← Finset.sum_mul]
+      rw [hfact, sum_powerset_neg_one_pow_card_eq]
+      refine mul_nonneg (by split_ifs <;> norm_num) ?_
+      exact brun_single_block_mobius_nonneg S_eq hK_pos
+    linarith
+
+/-- Single-prime omission cost for Theorem PD-Effective (Wave 12):
+omitting any single odd prime `p ≥ 3` from `G(z)` multiplies `1 / G(z)` by at most `2`. -/
+theorem effective_omission_cost_le_two (p : ℕ) (hp : 3 ≤ p) :
+    ((p : ℚ) - 1) / ((p : ℚ) - 2) ≤ 2 := by
+  have hp2 : (0 : ℚ) < (p : ℚ) - 2 := by
+    have : (3 : ℚ) ≤ (p : ℚ) := by exact_mod_cast hp
+    linarith
+  rw [div_le_iff₀ hp2]
+  have : (3 : ℚ) ≤ (p : ℚ) := by exact_mod_cast hp
+  linarith
+
+/-- Effective unconditional density floor after omitting a single bad prime `p* ≥ 3`
+(Wave 12): `(1 / 4) * ((p* - 2) / (p* - 1)) ≥ 1 / 8`. -/
+theorem effective_density_bound_one_eighth (p : ℕ) (hp : 3 ≤ p) :
+    (1 : ℚ) / 8 ≤ (1 / 4) * (((p : ℚ) - 2) / ((p : ℚ) - 1)) := by
+  have h1 : (0 : ℚ) < (p : ℚ) - 1 := by
+    have : (3 : ℚ) ≤ (p : ℚ) := by exact_mod_cast hp
+    linarith
+  have hle : (1 : ℚ) / 2 ≤ ((p : ℚ) - 2) / ((p : ℚ) - 1) := by
+    rw [le_div_iff₀ h1]
+    have : (3 : ℚ) ≤ (p : ℚ) := by exact_mod_cast hp
+    linarith
+  linarith
+
+/-- Multi-exponent discriminant reduction mod `7` for `n = 2 * 3 ^ b * 5 ^ c` (Wave 12):
+`(2 * 3 ^ b * 5 ^ c) ^ 2 + 4 ≡ 4 * 2 ^ (b + 2 * c) + 4 [MOD 7]`. -/
+theorem pow_order_two_three_five_mod_seven (b c : ℕ) :
+    (2 * 3 ^ b * 5 ^ c) ^ 2 + 4 ≡ 4 * 2 ^ (b + 2 * c) + 4 [MOD 7] := by
+  rw [← ZMod.natCast_eq_natCast_iff]
+  push_cast
+  have h9 : (9 : ZMod 7) = 2 := by decide
+  have h25 : (25 : ZMod 7) = 2 ^ 2 := by decide
+  calc (2 * (3 : ZMod 7) ^ b * (5 : ZMod 7) ^ c) ^ 2 + 4
+      = 4 * ((3 : ZMod 7) ^ 2) ^ b * ((5 : ZMod 7) ^ 2) ^ c + 4 := by
+          rw [← pow_mul, ← pow_mul]
+          ring_nf
+    _ = 4 * (9 : ZMod 7) ^ b * (25 : ZMod 7) ^ c + 4 := by norm_num
+    _ = 4 * (2 : ZMod 7) ^ b * ((2 : ZMod 7) ^ 2) ^ c + 4 := by rw [h9, h25]
+    _ = 4 * (2 : ZMod 7) ^ (b + 2 * c) + 4 := by
+          rw [← pow_mul, mul_assoc, ← pow_add]
+
+open Classical in
+/-- Weighted single-block Brun lower-bound induction (Wave 12–13):
+for any finite set `R`, weights `0 ≤ p q ≤ 1`, and any `K : ℕ`,
+`0 ≤ T_K(R) ≤ e_K(R)`, where
+`T_K(R) = ∑_{B ⊆ R, |B| ≥ K} (-1)^{|B| - K} ∏_{q ∈ B} p q` and
+`e_K(R) = ∑_{B ⊆ R, |B| = K} ∏_{q ∈ B} p q`. -/
+theorem brun_weighted_single_block_bounds {α : Type*}
+    (R : Finset α) (p : α → ℚ) (hp : ∀ q ∈ R, 0 ≤ p q ∧ p q ≤ 1) (K : ℕ) :
+    0 ≤ (∑ B ∈ R.powerset.filter (fun B => K ≤ B.card),
+          (-1 : ℚ) ^ (B.card - K) * ∏ q ∈ B, p q) ∧
+    (∑ B ∈ R.powerset.filter (fun B => K ≤ B.card),
+          (-1 : ℚ) ^ (B.card - K) * ∏ q ∈ B, p q) ≤
+      ∑ B ∈ R.powerset.filter (fun B => B.card = K), ∏ q ∈ B, p q := by
+  let T : Finset α → ℕ → ℚ := fun s k =>
+    ∑ B ∈ s.powerset.filter (fun B => k ≤ B.card), (-1 : ℚ) ^ (B.card - k) * ∏ q ∈ B, p q
+  let E : Finset α → ℕ → ℚ := fun s k =>
+    ∑ B ∈ s.powerset.filter (fun B => B.card = k), ∏ q ∈ B, p q
+  change 0 ≤ T R K ∧ T R K ≤ E R K
+  have hT_zero : ∀ s : Finset α, (∀ q ∈ s, 0 ≤ p q ∧ p q ≤ 1) →
+      T s 0 = ∏ q ∈ s, (1 - p q) := by
+    intro s _hs
+    simp only [T, Nat.zero_le, Finset.filter_true, Nat.sub_zero]
+    induction s using Finset.induction_on with
+    | empty => simp
+    | insert a t ha ih =>
+      rw [Finset.prod_insert ha, Finset.powerset_insert]
+      have hdisj : Disjoint t.powerset (t.powerset.image (insert a)) := by
+        rw [Finset.disjoint_left]
+        intro B h1 h2
+        obtain ⟨U, _, rfl⟩ := Finset.mem_image.mp h2
+        exact ha (Finset.mem_powerset.mp h1 (Finset.mem_insert_self a U))
+      have hinj : Set.InjOn (insert a) (t.powerset : Set (Finset α)) := by
+        intro U hU V hV heq
+        have haU : a ∉ U := fun h => ha (Finset.mem_powerset.mp hU h)
+        have haV : a ∉ V := fun h => ha (Finset.mem_powerset.mp hV h)
+        simpa [Finset.erase_insert haU, Finset.erase_insert haV] using
+          congrArg (fun x => x.erase a) heq
+      rw [Finset.sum_union hdisj, Finset.sum_image hinj]
+      have himg : ∑ U ∈ t.powerset, (-1 : ℚ) ^ (insert a U).card * ∏ q ∈ insert a U, p q =
+          - p a * ∑ U ∈ t.powerset, (-1 : ℚ) ^ U.card * ∏ q ∈ U, p q := by
+        rw [Finset.mul_sum]
+        refine Finset.sum_congr rfl fun U hU => ?_
+        have haU : a ∉ U := fun h => ha (Finset.mem_powerset.mp hU h)
+        rw [Finset.card_insert_of_notMem haU, Finset.prod_insert haU, pow_succ]
+        ring
+      rw [himg, ih (fun q hq => _hs q (Finset.mem_insert_of_mem hq))]
+      ring
+  have hmain : ∀ s : Finset α, (∀ q ∈ s, 0 ≤ p q ∧ p q ≤ 1) →
+      ∀ k : ℕ, 0 ≤ T s k ∧ T s k ≤ E s k := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty =>
+      intro _ k
+      cases k with
+      | zero => simp [T, E, Finset.filter_singleton]
+      | succ k' => simp [T, E, Finset.filter_singleton]
+    | insert a t ha ih =>
+      intro hpt k
+      have hpa := hpt a (Finset.mem_insert_self a t)
+      have hpt' : ∀ q ∈ t, 0 ≤ p q ∧ p q ≤ 1 := fun q hq => hpt q (Finset.mem_insert_of_mem hq)
+      cases k with
+      | zero =>
+        rw [hT_zero (insert a t) hpt]
+        have hE0 : E (insert a t) 0 = 1 := by
+          have : (insert a t).powerset.filter (fun B => B.card = 0) = {∅} := by
+            ext B
+            simp only [Finset.mem_filter, Finset.mem_powerset, Finset.mem_singleton,
+              Finset.card_eq_zero]
+            exact ⟨fun h => h.2, fun h => ⟨h ▸ Finset.empty_subset _, h⟩⟩
+          dsimp [E]
+          rw [this, Finset.sum_singleton, Finset.prod_empty]
+        rw [hE0]
+        refine ⟨Finset.prod_nonneg fun q hq => by linarith [(hpt q hq).2], ?_⟩
+        have hprod_le : ∀ s : Finset α, (∀ q ∈ s, 0 ≤ p q ∧ p q ≤ 1) →
+            ∏ q ∈ s, (1 - p q) ≤ 1 := by
+          intro s
+          induction s using Finset.induction_on with
+          | empty => intro _; simp
+          | insert x u hx ihu =>
+            intro hxu
+            rw [Finset.prod_insert hx]
+            have hx0 := hxu x (Finset.mem_insert_self x u)
+            have hu_le := ihu (fun q hq => hxu q (Finset.mem_insert_of_mem hq))
+            have hu_nn : 0 ≤ ∏ q ∈ u, (1 - p q) :=
+              Finset.prod_nonneg fun q hq => by linarith [(hxu q (Finset.mem_insert_of_mem hq)).2]
+            nlinarith
+        exact hprod_le (insert a t) hpt
+      | succ k' =>
+        have hT_rec : T (insert a t) (k' + 1) = T t (k' + 1) + p a * T t k' := by
+          dsimp [T]
+          rw [Finset.powerset_insert, Finset.filter_union]
+          have hdisj : Disjoint (t.powerset.filter fun B => k' + 1 ≤ B.card)
+              ((t.powerset.image (insert a)).filter fun B => k' + 1 ≤ B.card) := by
+            rw [Finset.disjoint_left]
+            intro B h1 h2
+            have hB1 := (Finset.mem_filter.mp h1).1
+            have hB2 := (Finset.mem_filter.mp h2).1
+            obtain ⟨U, _, rfl⟩ := Finset.mem_image.mp hB2
+            exact ha (Finset.mem_powerset.mp hB1 (Finset.mem_insert_self a U))
+          rw [Finset.sum_union hdisj]
+          congr 1
+          have hfilt : (t.powerset.image (insert a)).filter (fun B => k' + 1 ≤ B.card) =
+              (t.powerset.filter (fun U => k' ≤ U.card)).image (insert a) := by
+            ext B
+            simp only [Finset.mem_filter, Finset.mem_image]
+            constructor
+            · rintro ⟨⟨U, hU, rfl⟩, hcard⟩
+              have haU : a ∉ U := fun h => ha (Finset.mem_powerset.mp hU h)
+              rw [Finset.card_insert_of_notMem haU] at hcard
+              exact ⟨U, ⟨hU, by omega⟩, rfl⟩
+            · rintro ⟨U, ⟨hU, hcard⟩, rfl⟩
+              have haU : a ∉ U := fun h => ha (Finset.mem_powerset.mp hU h)
+              refine ⟨⟨U, hU, rfl⟩, ?_⟩
+              rw [Finset.card_insert_of_notMem haU]
+              omega
+          have hinj : Set.InjOn (insert a)
+              ((t.powerset.filter fun U => k' ≤ U.card) : Set (Finset α)) := by
+            intro U hU V hV heq
+            have haU : a ∉ U := fun h => ha (Finset.mem_powerset.mp (Finset.mem_filter.mp hU).1 h)
+            have haV : a ∉ V := fun h => ha (Finset.mem_powerset.mp (Finset.mem_filter.mp hV).1 h)
+            simpa [Finset.erase_insert haU, Finset.erase_insert haV] using
+              congrArg (fun x => x.erase a) heq
+          rw [hfilt, Finset.sum_image hinj, Finset.mul_sum]
+          refine Finset.sum_congr rfl fun U hU => ?_
+          have haU : a ∉ U := fun h => ha (Finset.mem_powerset.mp (Finset.mem_filter.mp hU).1 h)
+          rw [Finset.card_insert_of_notMem haU, Finset.prod_insert haU,
+            show U.card + 1 - (k' + 1) = U.card - k' by omega]
+          ring
+        have hE_rec : E (insert a t) (k' + 1) = E t (k' + 1) + p a * E t k' := by
+          dsimp [E]
+          rw [Finset.powerset_insert, Finset.filter_union]
+          have hdisj : Disjoint (t.powerset.filter fun B => B.card = k' + 1)
+              ((t.powerset.image (insert a)).filter fun B => B.card = k' + 1) := by
+            rw [Finset.disjoint_left]
+            intro B h1 h2
+            have hB1 := (Finset.mem_filter.mp h1).1
+            have hB2 := (Finset.mem_filter.mp h2).1
+            obtain ⟨U, _, rfl⟩ := Finset.mem_image.mp hB2
+            exact ha (Finset.mem_powerset.mp hB1 (Finset.mem_insert_self a U))
+          rw [Finset.sum_union hdisj]
+          congr 1
+          have hfilt : (t.powerset.image (insert a)).filter (fun B => B.card = k' + 1) =
+              (t.powerset.filter (fun U => U.card = k')).image (insert a) := by
+            ext B
+            simp only [Finset.mem_filter, Finset.mem_image]
+            constructor
+            · rintro ⟨⟨U, hU, rfl⟩, hcard⟩
+              have haU : a ∉ U := fun h => ha (Finset.mem_powerset.mp hU h)
+              rw [Finset.card_insert_of_notMem haU] at hcard
+              exact ⟨U, ⟨hU, by omega⟩, rfl⟩
+            · rintro ⟨U, ⟨hU, hcard⟩, rfl⟩
+              have haU : a ∉ U := fun h => ha (Finset.mem_powerset.mp hU h)
+              refine ⟨⟨U, hU, rfl⟩, ?_⟩
+              rw [Finset.card_insert_of_notMem haU]
+              omega
+          have hinj : Set.InjOn (insert a)
+              ((t.powerset.filter fun U => U.card = k') : Set (Finset α)) := by
+            intro U hU V hV heq
+            have haU : a ∉ U := fun h => ha (Finset.mem_powerset.mp (Finset.mem_filter.mp hU).1 h)
+            have haV : a ∉ V := fun h => ha (Finset.mem_powerset.mp (Finset.mem_filter.mp hV).1 h)
+            simpa [Finset.erase_insert haU, Finset.erase_insert haV] using
+              congrArg (fun x => x.erase a) heq
+          rw [hfilt, Finset.sum_image hinj, Finset.mul_sum]
+          refine Finset.sum_congr rfl fun U hU => ?_
+          have haU : a ∉ U := fun h => ha (Finset.mem_powerset.mp (Finset.mem_filter.mp hU).1 h)
+          rw [Finset.prod_insert haU]
+        rw [hT_rec, hE_rec]
+        have ⟨h0_1, hle_1⟩ := ih hpt' (k' + 1)
+        have ⟨h0_0, hle_0⟩ := ih hpt' k'
+        constructor <;> nlinarith
+  exact hmain R hp K
+
+open Classical in
+/-- Elementary symmetric polynomial upper bound backing Theorem J2-Brun (Wave 13):
+for any finite set `R`, nonnegative weights `p : α → ℚ`, and `K : ℕ`,
+`K! * e_K(R) ≤ (∑_{q ∈ R} p q)^K`. -/
+theorem brun_esym_le_pow_div_fact {α : Type*}
+    (R : Finset α) (p : α → ℚ) (hp : ∀ q ∈ R, 0 ≤ p q) (K : ℕ) :
+    (Nat.factorial K : ℚ) *
+      (∑ B ∈ R.powerset.filter (fun B => B.card = K), ∏ q ∈ B, p q) ≤
+      (∑ q ∈ R, p q) ^ K := by
+  let E : Finset α → ℕ → ℚ := fun s k =>
+    ∑ B ∈ s.powerset.filter (fun B => B.card = k), ∏ q ∈ B, p q
+  change (Nat.factorial K : ℚ) * E R K ≤ (∑ q ∈ R, p q) ^ K
+  have hmain : ∀ s : Finset α, (∀ q ∈ s, 0 ≤ p q) →
+      ∀ k : ℕ, (Nat.factorial k : ℚ) * E s k ≤ (∑ q ∈ s, p q) ^ k := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty =>
+      intro _ k
+      cases k with
+      | zero => simp [E, Finset.filter_singleton]
+      | succ k' => simp [E, Finset.filter_singleton]
+    | insert a t ha ih =>
+      intro hpt k
+      have hpa : 0 ≤ p a := hpt a (Finset.mem_insert_self a t)
+      have hpt' : ∀ q ∈ t, 0 ≤ p q := fun q hq => hpt q (Finset.mem_insert_of_mem hq)
+      cases k with
+      | zero =>
+        have hE0 : E (insert a t) 0 = 1 := by
+          have : (insert a t).powerset.filter (fun B => B.card = 0) = {∅} := by
+            ext B
+            simp only [Finset.mem_filter, Finset.mem_powerset, Finset.mem_singleton,
+              Finset.card_eq_zero]
+            exact ⟨fun h => h.2, fun h => ⟨h ▸ Finset.empty_subset _, h⟩⟩
+          dsimp [E]
+          rw [this, Finset.sum_singleton, Finset.prod_empty]
+        simp [hE0]
+      | succ k' =>
+        have hE_rec : E (insert a t) (k' + 1) = E t (k' + 1) + p a * E t k' := by
+          dsimp [E]
+          rw [Finset.powerset_insert, Finset.filter_union]
+          have hdisj : Disjoint (t.powerset.filter fun B => B.card = k' + 1)
+              ((t.powerset.image (insert a)).filter fun B => B.card = k' + 1) := by
+            rw [Finset.disjoint_left]
+            intro B h1 h2
+            have hB1 := (Finset.mem_filter.mp h1).1
+            have hB2 := (Finset.mem_filter.mp h2).1
+            obtain ⟨U, _, rfl⟩ := Finset.mem_image.mp hB2
+            exact ha (Finset.mem_powerset.mp hB1 (Finset.mem_insert_self a U))
+          rw [Finset.sum_union hdisj]
+          congr 1
+          have hfilt : (t.powerset.image (insert a)).filter (fun B => B.card = k' + 1) =
+              (t.powerset.filter (fun U => U.card = k')).image (insert a) := by
+            ext B
+            simp only [Finset.mem_filter, Finset.mem_image]
+            constructor
+            · rintro ⟨⟨U, hU, rfl⟩, hcard⟩
+              have haU : a ∉ U := fun h => ha (Finset.mem_powerset.mp hU h)
+              rw [Finset.card_insert_of_notMem haU] at hcard
+              exact ⟨U, ⟨hU, by omega⟩, rfl⟩
+            · rintro ⟨U, ⟨hU, hcard⟩, rfl⟩
+              have haU : a ∉ U := fun h => ha (Finset.mem_powerset.mp hU h)
+              refine ⟨⟨U, hU, rfl⟩, ?_⟩
+              rw [Finset.card_insert_of_notMem haU]
+              omega
+          have hinj : Set.InjOn (insert a)
+              ((t.powerset.filter fun U => U.card = k') : Set (Finset α)) := by
+            intro U hU V hV heq
+            have haU : a ∉ U := fun h => ha (Finset.mem_powerset.mp (Finset.mem_filter.mp hU).1 h)
+            have haV : a ∉ V := fun h => ha (Finset.mem_powerset.mp (Finset.mem_filter.mp hV).1 h)
+            simpa [Finset.erase_insert haU, Finset.erase_insert haV] using
+              congrArg (fun x => x.erase a) heq
+          rw [hfilt, Finset.sum_image hinj, Finset.mul_sum]
+          refine Finset.sum_congr rfl fun U hU => ?_
+          have haU : a ∉ U := fun h => ha (Finset.mem_powerset.mp (Finset.mem_filter.mp hU).1 h)
+          rw [Finset.prod_insert haU]
+        rw [hE_rec, Finset.sum_insert ha]
+        set S := ∑ q ∈ t, p q
+        have hS0 : 0 ≤ S := Finset.sum_nonneg hpt'
+        have h1 := ih hpt' (k' + 1)
+        have h2 := ih hpt' k'
+        have hfac : ((k' + 1).factorial : ℚ) = ((k' : ℚ) + 1) * (k'.factorial : ℚ) := by
+          rw [Nat.factorial_succ]; push_cast; ring
+        have hbin : S ^ (k' + 1) + ((k' : ℚ) + 1) * p a * S ^ k' ≤ (p a + S) ^ (k' + 1) := by
+          have hsub : ({k' + 1, k'} : Finset ℕ) ⊆ Finset.range (k' + 2) := by
+            intro i hi
+            simp only [Finset.mem_insert, Finset.mem_singleton, Finset.mem_range] at hi ⊢
+            omega
+          have hne : k' + 1 ≠ k' := by omega
+          have hch1 : ((k' + 1).choose k' : ℚ) = (k' : ℚ) + 1 := by
+            rw [Nat.choose_succ_self_right]; push_cast; ring
+          have hch0 : ((k' + 1).choose (k' + 1) : ℚ) = 1 := by simp
+          have hle := Finset.sum_le_sum_of_subset_of_nonneg hsub
+            (f := fun m => S ^ m * p a ^ (k' + 1 - m) * ((k' + 1).choose m : ℚ))
+            (fun m _ _ => by positivity)
+          rw [Finset.sum_pair hne] at hle
+          have hsw : ∑ m ∈ Finset.range (k' + 2),
+              S ^ m * p a ^ (k' + 1 - m) * ((k' + 1).choose m : ℚ) =
+              (S + p a) ^ (k' + 1) := (add_pow S (p a) (k' + 1)).symm
+          rw [hsw, add_comm S (p a), hch1, hch0] at hle
+          simp only [Nat.sub_self, pow_zero, mul_one,
+            show k' + 1 - k' = 1 by omega, pow_one] at hle
+          linarith
+        calc ((k' + 1).factorial : ℚ) * (E t (k' + 1) + p a * E t k')
+            = ((k' + 1).factorial : ℚ) * E t (k' + 1) +
+                ((k' : ℚ) + 1) * p a * ((k'.factorial : ℚ) * E t k') := by
+              rw [hfac]; ring
+          _ ≤ S ^ (k' + 1) + ((k' : ℚ) + 1) * p a * S ^ k' := by
+              have hnn : 0 ≤ ((k' : ℚ) + 1) * p a := by positivity
+              nlinarith
+          _ ≤ (p a + S) ^ (k' + 1) := hbin
+  exact hmain R hp K
+
+/-- Small-`r` uniform closure inequality for Theorem J2-Brun (Wave 13):
+for `r ≤ r₀` with `V ≥ c > 0` and `L ≥ 2 · 3^{r₀} / c`, we have `(1/2) · L · c ≥ 3^{r₀}`. -/
+theorem effective_small_r_bound_ineq {r0 : ℕ} {c L : ℚ} (hc : 0 < c)
+    (hL : 2 * (3 ^ r0 : ℚ) / c ≤ L) :
+    (3 ^ r0 : ℚ) ≤ (1 / 2) * L * c := by
+  have h1 : 2 * (3 ^ r0 : ℚ) ≤ L * c := (div_le_iff₀ hc).mp hL
+  linarith
+
+/-- Multi-exponent discriminant reduction mod `13` for `n = 2 * 3 ^ b * 5 ^ c` (Wave 13):
+`(2 * 3 ^ b * 5 ^ c) ^ 2 + 4 ≡ 4 * 9 ^ b * 12 ^ c + 4 [MOD 13]`. -/
+theorem pow_order_two_three_five_mod_thirteen (b c : ℕ) :
+    (2 * 3 ^ b * 5 ^ c) ^ 2 + 4 ≡ 4 * 9 ^ b * 12 ^ c + 4 [MOD 13] := by
+  rw [← ZMod.natCast_eq_natCast_iff]
+  push_cast
+  have h25 : (25 : ZMod 13) = 12 := by decide
+  calc (2 * (3 : ZMod 13) ^ b * (5 : ZMod 13) ^ c) ^ 2 + 4
+      = 4 * ((3 : ZMod 13) ^ 2) ^ b * ((5 : ZMod 13) ^ 2) ^ c + 4 := by
+          rw [← pow_mul, ← pow_mul]
+          ring_nf
+    _ = 4 * (9 : ZMod 13) ^ b * (25 : ZMod 13) ^ c + 4 := by norm_num
+    _ = 4 * (9 : ZMod 13) ^ b * (12 : ZMod 13) ^ c + 4 := by rw [h25]
 
 end ProofGen.A109905
