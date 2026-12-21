@@ -2,16 +2,18 @@
 
 - **Branch:** `a109905-research`
 - **Resolution Status:** **OPEN** (neither `conjecture` nor `noAdditionalZeros` is unconditionally proved)
-- **Completed Waves:** **26** (all **130/130** OpenCode reports received and audited line-by-line by Antigravity; **Wave 24+ uses `opencode/muse-ember-1.1-free#max`** — 86.92s full wave, 0 timeouts!)
-- **Authoritative Lean 4 Build:** PASS (`lake build ProofGen.A109905.Main`, exit 0, **6191 jobs**, 0 errors, 0 `sorry`, **0 unused-variable & 0 long-line warnings across all 7 modules**; last full-repo `lake build` at Wave 20: exit 0, 19444 jobs)
-- **Axiom Audit:** PASS (**193** audited theorems in `ProofGen.A109905.*`, all using only `[propext, Classical.choice, Quot.sound]`; zero forbidden markers in code)
-- **MathMind DB:** **36/36** A109905 Waves 1–26 knowledge records persisted in `a109905.db`
+- **Completed Waves:** **27** (all **135/135** OpenCode reports received and audited line-by-line by Antigravity; **Wave 24+ uses `opencode/muse-ember-1.1-free#max`** — 0 timeouts across 4 full waves!)
+- **Authoritative Lean 4 Build:** PASS (`lake build ProofGen.A109905.Main`, exit 0, **6191 jobs**, 0 errors, 0 `sorry`, **0 warnings beyond header style across all 7 modules**; last full-repo `lake build` at Wave 20: exit 0, 19444 jobs)
+- **Axiom Audit:** PASS (**197** audited theorems in `ProofGen.A109905.*`, all using only `[propext, Classical.choice, Quot.sound]`; zero forbidden markers in code)
+- **MathMind DB:** **38/38** A109905 Waves 1–27 knowledge records persisted in `a109905.db`
 
-## Headline Unconditional Results Established (Waves 1–26)
+## Headline Unconditional Results Established (Waves 1–27)
 
 | Result | Exact Statement | Discovery / Diff | Status |
 |---|---|---|---|
-| **Lean 4 Library** | **193** audited theorems in `ProofGen/A109905/` (exact `109905.lean` statement, zero `sorry`, zero `native_decide`, zero warnings beyond header style, std axioms only) | Class 2–3 / Diff 3–4 | **VERIFIED** |
+| **Lean 4 Library** | **197** audited theorems in `ProofGen/A109905/` (exact `109905.lean` statement, zero `sorry`, zero `native_decide`, zero warnings beyond header style, std axioms only) | Class 2–3 / Diff 3–4 | **VERIFIED** |
+| **Resultant Divisibility & Distance-2 Coprimality** | `gcd_P_shift_dvd`, `coprime_P_add_two_of_coprime_n`, `odd_P_of_odd_n`, `squarefree_of_card_S_eq_zero` (**Lean!**): `gcd(P_N(k), P_N(k+d)) ∣ d²(N²+4-d²)`; `k ∈ S(N) ⇒ gcd(P_N(k), P_N(k+2)) = 1`; for `6 ∣ N`, `gcd(P_N(6j), P_N(6(j+1))) ∣ 9(N/6)²-8`; `|S(n)|=0 ⇒ Squarefree n` | Class 2 / Diff 3 | **VERIFIED** (Lean!) |
+| **`PD-1D-BV` in Every Fixed Progression** | ∀ fixed `M ≥ 1, r ∈ ℤ`, `liminf #{n ≤ X : n ≡ r (mod M), a(n) > 0}/(X/M) ≥ 1/4 = 25.0%` (incl. `6m`, odd `n`, `0, 2 mod 4`!) | Class 2 / Diff 4 | **PROVED** |
 | **ZERO-BLACK-BOX Uniform-in-`N` `P_6` in `S(N)`!** | `brun_p6_piecewise_numeric`, `not_dvd_P_sq_of_ram_simple`, `card_hit_le_sum_inv_bound`, `richert_omega_bound_real`, `card_non_survivor_dvd_ge_z_le` (**Lean!**): ∀ `N ≥ N₀`, `≥ c N/(log N)²` distinct `k ∈ S(N)` (`N^{1/22}`-rough) have **`Ω(P_N(k)) ≤ 6`**, forcing `∑_{q ∈ Q_out ∩ [z, N/2]} 1/q ≫ 1/(log N)²` & `|Q_out ∩ [z, N/2]| ≫ N^{1/22}/(log N)^{24/11}` | **Class 2 / Diff 4** | **PROVED** + **VERIFIED** (Lean backbones) |
 | **Richert Ideal Optimum & `P_5` Floor** | `richert_ideal_min_eq` (**Lean!**): `ϖ_id,min(σ) = 2 log(σ+1) + 2` at `α*=(σ+1)/(2σ+1), s*=2σ+1`. Brun (`σ ≥ 10.5`) gives floor `6.8847 > 6` (**`P_5` impossible** for plain Richert + Brun!); DHR (`σ ≈ 4.2665`) gives floor `5.3229` (error allowance `≤ 0.677`) | Class 2–3 / Diff 3 | **VERIFIED** (Lean!) + **PROVED** |
 | **Zero-Enumeration `N ≥ 49` & Even `N ≥ 58` (Lean!)** | `no_zero_ge_fortynine` + `no_zero_even_ge_fiftyeight` + `survFactor_le_half_of_even` + `survFactor_le_third_of_three_dvd` + `brun_s0_upper_bound_quarter` (**Lean!**): `∀ n > 0, a n = 0 → n ∉ {1,6,30,54} → 49 ≤ n ∧ ¬ n.Prime` (and `58 ≤ n` if even) | Class 2–3 / Diff 3 | **VERIFIED** (Lean!) |

@@ -4449,4 +4449,155 @@ theorem card_hit_le_sum_inv_bound {N z : ℕ} (_hz : 2 ≤ z)
     _ = 2 * (N : ℝ) * ∑ q ∈ Q, (1 : ℝ) / (q : ℝ) := by
         rw [Finset.mul_sum]
 
+/-- Every value `P N k` (`k ≤ N`) is odd when `N` is odd (Wave 27). -/
+theorem odd_P_of_odd_n {N k : ℕ} (hN : Odd N) (hk : k ≤ N) : Odd (P N k) := by
+  unfold P
+  have hev : Even (k * (N - k)) := by
+    rcases Nat.even_or_odd k with hk_ev | hk_od
+    · exact hk_ev.mul_right (N - k)
+    · have hsub_ev : Even (N - k) := by
+        obtain ⟨a, ha⟩ := hN
+        obtain ⟨b, hb⟩ := hk_od
+        refine ⟨a - b, by omega⟩
+      exact hsub_ev.mul_left k
+  obtain ⟨t, ht⟩ := hev
+  exact ⟨t, by omega⟩
+
+/-- Exact resultant divisibility for shifted values of `P N` (Wave 27):
+for all `k + d ≤ N`, `gcd(P N k, P N (k + d)) ∣ d² * (N² + 4 - d²)` (in `ℤ`). -/
+theorem gcd_P_shift_dvd {N k d : ℕ} (hkd : k + d ≤ N) :
+    ((Nat.gcd (P N k) (P N (k + d)) : ℕ) : ℤ) ∣
+      (d : ℤ) ^ 2 * ((N : ℤ) ^ 2 + 4 - (d : ℤ) ^ 2) := by
+  set g : ℕ := Nat.gcd (P N k) (P N (k + d))
+  have hk : k ≤ N := by omega
+  have h1 : (g : ℤ) ∣ (P N k : ℤ) := by exact_mod_cast Nat.gcd_dvd_left (P N k) (P N (k + d))
+  have h2 : (g : ℤ) ∣ (P N (k + d) : ℤ) := by exact_mod_cast Nat.gcd_dvd_right (P N k) (P N (k + d))
+  have hid : (4 : ℤ) * (d : ℤ) ^ 2 * (P N k : ℤ) +
+      ((P N (k + d) : ℤ) - (P N k : ℤ) + (d : ℤ) ^ 2) ^ 2 =
+      (d : ℤ) ^ 2 * ((N : ℤ) ^ 2 + 4) := by
+    unfold P; push_cast [hk, hkd]; ring
+  have hdiff : (g : ℤ) ∣ (P N (k + d) : ℤ) - (P N k : ℤ) := dvd_sub h2 h1
+  have hlin : (g : ℤ) ∣ ((P N (k + d) : ℤ) - (P N k : ℤ)) ^ 2 +
+      2 * (d : ℤ) ^ 2 * ((P N (k + d) : ℤ) - (P N k : ℤ)) :=
+    dvd_add (by simpa [pow_two] using dvd_mul_of_dvd_right hdiff _)
+      (dvd_mul_of_dvd_right hdiff _)
+  have h4d : (g : ℤ) ∣ (4 : ℤ) * (d : ℤ) ^ 2 * (P N k : ℤ) :=
+    dvd_mul_of_dvd_right h1 _
+  have hgoal_eq : (d : ℤ) ^ 2 * ((N : ℤ) ^ 2 + 4 - (d : ℤ) ^ 2) =
+      (4 : ℤ) * (d : ℤ) ^ 2 * (P N k : ℤ) +
+      (((P N (k + d) : ℤ) - (P N k : ℤ)) ^ 2 +
+        2 * (d : ℤ) ^ 2 * ((P N (k + d) : ℤ) - (P N k : ℤ))) := by
+    linarith [hid]
+  rw [hgoal_eq]
+  exact dvd_add h4d hlin
+
+/-- For every `N` and `k + 2 ≤ N`, if `P N k` is coprime to `N` (in particular for every
+`k ∈ S(N)`), then `P N k` and `P N (k + 2)` are always coprime (Wave 27). -/
+theorem coprime_P_add_two_of_coprime_n {N k : ℕ} (hk2 : k + 2 ≤ N)
+    (hcop : Nat.Coprime (P N k) N) :
+    Nat.Coprime (P N k) (P N (k + 2)) := by
+  have hdvd_int : ((Nat.gcd (P N k) (P N (k + 2)) : ℕ) : ℤ) ∣ 4 * (N : ℤ) ^ 2 := by
+    have h := gcd_P_shift_dvd (N := N) (k := k) (d := 2) hk2
+    have heq : ((2 : ℕ) : ℤ) ^ 2 * ((N : ℤ) ^ 2 + 4 - ((2 : ℕ) : ℤ) ^ 2) = 4 * (N : ℤ) ^ 2 := by
+      ring
+    rwa [heq] at h
+  have hdvd : Nat.gcd (P N k) (P N (k + 2)) ∣ 4 * N ^ 2 := by exact_mod_cast hdvd_int
+  have hcop_N : Nat.Coprime (Nat.gcd (P N k) (P N (k + 2))) N :=
+    hcop.coprime_dvd_left (Nat.gcd_dvd_left _ _)
+  have hcop_2 : Nat.Coprime (Nat.gcd (P N k) (P N (k + 2))) 2 := by
+    rcases Nat.even_or_odd N with hN_ev | hN_od
+    · exact hcop_N.coprime_dvd_right (even_iff_two_dvd.mp hN_ev)
+    · have hP_od : Odd (P N k) := odd_P_of_odd_n hN_od (by omega)
+      have hnot2 : ¬ 2 ∣ P N k := by
+        intro h2; exact (Nat.not_even_iff_odd.mpr hP_od) (even_iff_two_dvd.mpr h2)
+      exact ((Nat.prime_two.coprime_iff_not_dvd.mpr hnot2).symm).coprime_dvd_left
+        (Nat.gcd_dvd_left _ _)
+  have hcop_4N2 : Nat.Coprime (Nat.gcd (P N k) (P N (k + 2))) (4 * N ^ 2) := by
+    have h4 : Nat.Coprime (Nat.gcd (P N k) (P N (k + 2))) 4 := by
+      simpa using hcop_2.pow_right 2
+    exact h4.mul_right (hcop_N.pow_right 2)
+  have := hcop_4N2.gcd_eq_one
+  rwa [Nat.gcd_eq_left hdvd] at this
+
+open Classical in
+/-- Every integer `n ≥ 2` with empty survivor set `|S(n)| = 0` is squarefree (Wave 27). -/
+theorem squarefree_of_card_S_eq_zero {n : ℕ} (hn : 2 ≤ n)
+    (hzero : ((Finset.Icc 1 (n / 2)).filter fun k =>
+      ∀ p ∈ Finset.Icc 1 n, p.Prime → p ∣ n → ¬ p ∣ P n k).card = 0) :
+    Squarefree n := by
+  have hn0 : 0 < n := by omega
+  set r : ℕ := ∏ p ∈ n.primeFactors, p
+  set q : ℕ := n / r
+  have hr_dvd : r ∣ n := by
+    have hprod := Nat.prod_factorization_pow_eq_self hn0.ne'
+    rw [Finsupp.prod, Nat.support_factorization n] at hprod
+    conv_rhs => rw [← hprod]
+    refine Finset.prod_dvd_prod_of_dvd (fun x : ℕ => x)
+      (fun p => p ^ n.factorization p) fun p hp => ?_
+    have hpos : 1 ≤ n.factorization p := by
+      rw [← Nat.support_factorization n, Finsupp.mem_support_iff] at hp; omega
+    exact ⟨p ^ (n.factorization p - 1), by
+      rw [← pow_succ', show n.factorization p - 1 + 1 = n.factorization p by omega]⟩
+  have hr_pos : 0 < r := Finset.prod_pos fun p hp => (Nat.prime_of_mem_primeFactors hp).pos
+  have hqn : q * r = n := Nat.div_mul_cancel hr_dvd
+  have hq_pos : 1 ≤ q := Nat.div_pos (Nat.le_of_dvd hn0 hr_dvd) hr_pos
+  have hlift := card_S_lift_of_rad hn
+  have hSn0 : ((Finset.Icc 1 (n / 2)).filter fun k =>
+      ∀ p ∈ Finset.Icc 1 n, p.Prime → p ∣ n → ¬ p ∣ P n k).card = 0 := hzero
+  have hq_eq1 : q = 1 := by
+    by_cases h4 : 4 ∣ n
+    · have h := hlift.1 h4
+      have hq_even : 2 ∣ q := by
+        by_contra hnq
+        have hcop4 : Nat.Coprime 4 q := by
+          simpa using (Nat.prime_two.coprime_iff_not_dvd.mpr hnq).pow_left 2
+        have h4r : 4 ∣ r := hcop4.dvd_of_dvd_mul_left (by rwa [hqn])
+        have h2_mem : 2 ∈ n.primeFactors := Nat.mem_primeFactors.mpr
+          ⟨Nat.prime_two, dvd_trans (dvd_trans (by decide : 2 ∣ 4) h4r) hr_dvd, hn0.ne'⟩
+        have hr_split : r = 2 * ∏ p ∈ n.primeFactors.erase 2, p :=
+          (Finset.mul_prod_erase n.primeFactors (fun x : ℕ => x) h2_mem).symm
+        rw [hr_split] at h4r
+        have h2_prod : 2 ∣ ∏ p ∈ n.primeFactors.erase 2, p := by omega
+        obtain ⟨p, hp, h2p⟩ := Prime.exists_mem_finset_dvd Nat.prime_two.prime h2_prod
+        have hpp := Nat.prime_of_mem_primeFactors (Finset.mem_of_mem_erase hp)
+        exact (Finset.ne_of_mem_erase hp)
+          ((Nat.prime_dvd_prime_iff_eq Nat.prime_two hpp).mp h2p).symm
+      have hq2 : 2 ≤ q := Nat.le_of_dvd (by omega) hq_even
+      have h_eq : 0 = q * ((Finset.Icc 1 (r / 2)).filter fun k =>
+          ∀ p ∈ Finset.Icc 1 r, p.Prime → p ∣ r → ¬ p ∣ P r k).card + q / 2 := by
+        dsimp only at h
+        convert h using 1
+        · convert hSn0.symm
+        · congr 2; convert rfl
+      omega
+    · have h := hlift.2 h4
+      have hq_odd : Odd q := by
+        by_contra hno
+        have h2q : 2 ∣ q := even_iff_two_dvd.mp (Nat.not_odd_iff_even.mp hno)
+        have h2r : 2 ∣ r := Finset.dvd_prod_of_mem (fun x : ℕ => x)
+          (Nat.mem_primeFactors.mpr ⟨Nat.prime_two,
+            by rw [← hqn]; exact dvd_mul_of_dvd_left h2q r, hn0.ne'⟩)
+        exact h4 (by rw [← hqn]; exact mul_dvd_mul h2q h2r)
+      have h_eq : 0 = q * ((Finset.Icc 1 (r / 2)).filter fun k =>
+          ∀ p ∈ Finset.Icc 1 r, p.Prime → p ∣ r → ¬ p ∣ P r k).card + (q - 1) / 2 := by
+        dsimp only at h
+        convert h using 1
+        · convert hSn0.symm
+        · congr 2; convert rfl
+      obtain ⟨t, ht⟩ := hq_odd
+      omega
+  have hnr : n = r := by rw [← hqn, hq_eq1, one_mul]
+  rw [hnr, Nat.squarefree_iff_prime_squarefree]
+  intro p hp hpp
+  have hpr : p ∣ r := dvd_trans (dvd_mul_right p p) hpp
+  have hmem : p ∈ n.primeFactors := Nat.mem_primeFactors.mpr ⟨hp, by rwa [hnr], hn0.ne'⟩
+  have hr_split : r = p * ∏ x ∈ n.primeFactors.erase p, x :=
+    (Finset.mul_prod_erase n.primeFactors (fun x : ℕ => x) hmem).symm
+  rw [hr_split] at hpp
+  have hp_rest : p ∣ ∏ x ∈ n.primeFactors.erase p, x :=
+    (Nat.mul_dvd_mul_iff_left hp.pos).mp hpp
+  obtain ⟨x, hx, hpx⟩ := Prime.exists_mem_finset_dvd hp.prime hp_rest
+  have hxp := Nat.prime_of_mem_primeFactors (Finset.mem_of_mem_erase hx)
+  exact (Finset.ne_of_mem_erase hx) ((Nat.prime_dvd_prime_iff_eq hp hxp).mp hpx).symm
+
 end ProofGen.A109905
