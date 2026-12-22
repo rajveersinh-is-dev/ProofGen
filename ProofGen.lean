@@ -607,6 +607,15 @@ import ProofGen.A109905.PrimeExistence
 import ProofGen.A109905.Covering
 import ProofGen.A109905.Main
 
+-- ## MathOverflow Question 512339 (convolution uniformity defect inequality)
+import ProofGen.MO512339.Defs
+import ProofGen.MO512339.UnfairReduction
+import ProofGen.MO512339.AsymptoticUpperBound
+import ProofGen.MO512339.CaseN1
+import ProofGen.MO512339.CaseBinomial
+import ProofGen.MO512339.CaseN2
+import ProofGen.MO512339.Main
+
 /-!
 # ProofGen — Multi-Problem Formal Verification Root
 

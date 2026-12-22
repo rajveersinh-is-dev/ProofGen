@@ -167,6 +167,25 @@ Waves 32p–39p, and 54 MathMind knowledge records. A109905 remains **OPEN**.
 
 ---
 
+## MathOverflow Question 512339 — Partially solved (`findings/mo512339/`)
+
+Formalized partial results for Veronica Phan's convolution uniformity defect
+inequality (MO 512339, 2026-06-16): **35** audited principal Lean 4 theorems in
+`ProofGen/MO512339/` (zero `sorry`, zero `native_decide`, standard axioms only).
+General non-cyclic Question 1 ($n \ge 3$) remains open, as it implies the open
+unfair 0–1 polynomial conjecture.
+
+| File(s) | Content | Status |
+|---|---|---|
+| `findings/mo512339/README.md` | Problem overview, Theorems 1–4 summary, and reproduction commands. | Live index |
+| `findings/mo512339/manuscript.md` | Complete mathematical manuscript (Abstract + Sections 1–12). | Complete |
+| `findings/mo512339/research_dossier.md` | 7-candidate evaluation, literature background, and open-status verification. | Complete |
+| `findings/mo512339/research_log.md` | Chronological log (including failed hypotheses and Lean fixes). | Complete |
+| `findings/mo512339/verification_report.md` | Build, `#print axioms`, placeholder, and statement-correspondence audits. | Verified |
+| `findings/mo512339/audit.lean` | `#print axioms` script checking all 35 principal theorems in `ProofGen.MO512339`. | Audit script |
+
+---
+
 ## Root files
 
 | File | Content | Status |
