@@ -30,6 +30,9 @@ import ProofGen.Conjecture84.Conjecture84Main
 -- ## WOWII Conjecture 199 (tree(G) - 2 <= kappa(G) -> Hamiltonian path)
 import ProofGen.Conjecture199.Conjecture199
 
+-- ## WOWII Conjecture 111 (alpha(G) <= ceil(1 + |Nbar(S)| * (l(G) - 1)))
+import ProofGen.Conjecture111
+
 -- ## WOWII Conjecture 137 (4 / pathCoverNumber(Gᶜ) <= path(G))
 import ProofGen.Conjecture137
 
