@@ -30,6 +30,9 @@ import ProofGen.Conjecture84.Conjecture84Main
 -- ## WOWII Conjecture 199 (tree(G) - 2 <= kappa(G) -> Hamiltonian path)
 import ProofGen.Conjecture199.Conjecture199
 
+-- ## WOWII Conjecture 137 (4 / pathCoverNumber(Gᶜ) <= path(G))
+import ProofGen.Conjecture137
+
 -- ## Erdős Problem 479 (infinitude of {n >= 1 : 2^n == k (mod n)})
 import ProofGen.Erdos479.Statement
 import ProofGen.Erdos479.PrimeAdjoining
