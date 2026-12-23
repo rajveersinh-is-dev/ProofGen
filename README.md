@@ -38,6 +38,8 @@ ProofGen/
 │   ├── Basic.lean                 # Shared utilities across problems
 │   ├── Conjecture84/              # WOWII Conjecture 84 modules (Conjecture84*.lean)
 │   ├── Conjecture199/             # WOWII Conjecture 199 modules
+│   ├── Conjecture392e/            # WOWII Conjecture 392e refutation (20-vertex counterexample)
+│   ├── Conjecture395a/            # WOWII Conjecture 395a refutation (33-vertex counterexample)
 │   ├── A109905/                   # OEIS A109905 modules (232 audited theorems; OPEN)
 │   ├── MO512339/                  # MathOverflow 512339 modules (35 audited principal theorems; partially solved)
 │   ├── A182750/                   # OEIS A182750 modules (unconditional Lemmas 1–4 & q∈{2,3}; full theorem from Nagura & Dusart)
@@ -100,6 +102,16 @@ ProofGen/
 
 ### WOWII Conjecture 199 (`ProofGen.Conjecture199.Conjecture199`)
 - [Conjecture199.lean](./ProofGen/Conjecture199/Conjecture199.lean): `alpha_le_two_of_tree_le_three`, `hamPath_of_alpha_le_two`, `conjecture199_of_tree_le_three`, and `conjecture199_of_kappa_le_one`.
+
+### WOWII Conjecture 395a (`ProofGen.Conjecture395a`) - Refuted
+> For every connected graph $G$, $\gamma_2(G) \le |M| + \mu(G[V \setminus A_\delta]) + \mu(G[N(A_2)])$.
+> The explicit 33-vertex graph below violates the inequality: $\gamma_2(G) \ge 24$ while the right-hand side is at most $14 + 9 + 0 = 23$.
+
+- [Main.lean](./ProofGen/Conjecture395a/Main.lean): headline theorem `conjecture395a_false` and `#print axioms` audit for the refutation and supporting results.
+- [Core.lean](./ProofGen/Conjecture395a/Core.lean): explicit 33-vertex graph `C`, its adjacency table, degree table, and connectivity proof.
+- [Graph.lean](./ProofGen/Conjecture395a/Graph.lean): finite graph data `M`, `Ad`, `A2`, `NA2`, with cardinality, independence, and connectivity lemmas.
+- [Gamma2.lean](./ProofGen/Conjecture395a/Gamma2.lean): lower bound `gamma2_ge : 24 ≤ gamma2`.
+- [Matching.lean](./ProofGen/Conjecture395a/Matching.lean): matching-number bounds `mu1_le_nine` and `mu_na2_zero`.
 
 ### OEIS A109905 (`ProofGen.A109905`) — OPEN
 > Let $P_n(k) = k(n - k) + 1$ and $a(n) = \sup\{P_n(k) : 1 \le k \le \lfloor n/2 \rfloor,\, P_n(k)\text{ prime}\}$ (with $\sup\emptyset = 0$). Known positive zeros are $\{1, 6, 30, 54\}$. Does there exist $n > 0$ with $a(n) = 0$ and $n \notin \{1, 6, 30, 54\}$?
