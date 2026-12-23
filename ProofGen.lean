@@ -630,6 +630,10 @@ import ProofGen.KQD.Main
 -- ## Mira-Albanés Conjecture 6.6 (labelling-averaged matching polynomial)
 import ProofGen.MiraAlbanes66.Main
 
+-- ## Mira-Albanés Conjecture 6.6 (complete PDF proof: Theorem 1, Corollary 1, Lemma 6, Corollary 2)
+import ProofGen.MiraAlbanes.MainTheorem
+import ProofGen.MiraAlbanes.Interlacing
+
 /-!
 # ProofGen — Multi-Problem Formal Verification Root
 

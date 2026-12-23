@@ -14,6 +14,12 @@ Unconditional proof of Conjecture 6.6 of Jhon Jader Mira-Albanés (*On matching 
   - `theorem1_multivariate_real_stability` (Theorem 1)
   - `theorem2_mira_albanes_conj66` (Theorem 2 / Conjecture 6.6)
   - `prop12_root_enclosure` (Proposition 12 / max-degree root enclosure)
+- [`../../ProofGen/MiraAlbanes/MainTheorem.lean`](../../ProofGen/MiraAlbanes/MainTheorem.lean) and [`../../ProofGen/MiraAlbanes/Interlacing.lean`](../../ProofGen/MiraAlbanes/Interlacing.lean): complete modular Lean 4 formalization of the PDF proof, including:
+  - `theorem1_multivariate_real_stability` (Theorem 1)
+  - `corollary1_mira_albanes_conjecture_6_6` (Corollary 1)
+  - `vertex_deletion_herglotz` (Herglotz inequality for vertex deletion)
+  - `lemma6_interlacing` (Lemma 6 root-counting interlacing criterion)
+  - `corollary2_vertex_deletion_interlacing` and `corollary2_graph_vertex_deletion_interlacing` (Corollary 2 vertex-deletion root interlacing)
 - [`audit.lean`](audit.lean): `#print axioms` check for all principal theorems.
 
 ## Reproduce
@@ -21,5 +27,6 @@ Unconditional proof of Conjecture 6.6 of Jhon Jader Mira-Albanés (*On matching 
 ```bash
 export PATH="$HOME/.elan/bin:$PATH"
 lake build ProofGen.MiraAlbanes66.Main
+lake build ProofGen.MiraAlbanes.Interlacing
 lake env lean findings/mira_albanes_6_6/audit.lean
 ```
