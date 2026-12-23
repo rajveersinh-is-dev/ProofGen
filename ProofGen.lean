@@ -33,6 +33,9 @@ import ProofGen.Conjecture199.Conjecture199
 -- ## WOWII Conjecture 392e (REFUTED: a 20-vertex counterexample)
 import ProofGen.Conjecture392e
 
+-- ## WOWII Conjecture 395a (REFUTED: a 33-vertex counterexample)
+import ProofGen.Conjecture395a
+
 -- ## WOWII Conjecture 111 (alpha(G) <= ceil(1 + |Nbar(S)| * (l(G) - 1)))
 import ProofGen.Conjecture111
 
