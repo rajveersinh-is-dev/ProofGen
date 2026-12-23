@@ -186,6 +186,22 @@ unfair 0–1 polynomial conjecture.
 
 ---
 
+## OEIS A182750 — Proved (Lean-verified modulo Nagura & Dusart) (`findings/a182750/`)
+
+Complete proof of Jon E. Schoenfield's conjecture (Jun 01 2024): `a(n) > 0` for
+all nonsquarefree `n ≠ 4`. Lemmas 1–4 and the Bertrand case (`4 ∣ n ∨ 9 ∣ n`)
+are proved unconditionally in `ProofGen/A182750/`; the full conjecture is proved
+from explicit `NaguraHypothesis` and `DusartHypothesis` `Prop` hypotheses.
+
+| File(s) | Content | Status |
+|---|---|---|
+| `findings/a182750/README.md` | Problem overview, theorem inventory, and reproduction commands. | Live index |
+| `findings/a182750/proof.md` | Self-contained proof (Lemmas 1–5 + Main Theorem) and formalization fix note (`q > p` subcase). | Complete |
+| `findings/a182750/check_greedy.py` | Sanity check script verifying greedy construction for all nonsquarefree `8 ≤ n ≤ 5000`. | Verified |
+| `findings/a182750/audit.lean` | `#print axioms` audit script for all 12 principal theorems in `ProofGen.A182750`. | Audit script |
+
+---
+
 ## Root files
 
 | File | Content | Status |

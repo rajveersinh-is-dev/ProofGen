@@ -19,6 +19,7 @@ Every theorem in `ProofGen` is required to:
 | **Erdős Problem 479** | `ProofGen.Erdos479` ([Main.lean](./ProofGen/Erdos479/Main.lean)) | Exact `479.lean` binder equivalence, infinitude for $k \in \{0, -1, 2^i, -2^i : i \ge 1\}$ (`erdos_479_known_infinite`), universal non-triviality (`erdos_479_non_trivial`), complete $\omega_o(n) \le 1$ classification (`erdos_479_bounded_one_odd_prime_iff`), arbitrary-$r$ $\omega_o(n) = r$ for $k=-1$, elementary Aurifeuillean $\omega_o(n) = 2$ for $k=2$, two-prime growth barrier (`erdos_479_two_prime_growth_barrier`), multi-prime adjoining (`MultiPrime.lean`), and recurrences (`Recurrences.lean`) | Infinitude for fixed $k \notin \{0, -1, 2^i, -2^i : i \ge 1\}$ (e.g. $k = 3, -3, 5, 6$) |
 | **OEIS A109905** | `ProofGen.A109905` ([Main.lean](./ProofGen/A109905/Main.lean)) | **OPEN** — **244** audited Lean 4 theorems (zero `sorry`, zero `native_decide`, standard axioms only): exact `109905.lean` formalization, zero/prime/sumset/Hardy–Littlewood $p+r^2$/parity-matched characterizations, `no_zero_ge_fortynine`, `no_zero_even_ge_fiftyeight`, `no_zero_with_card_S_lt_twelve` ($12 \le \lvert S(n) \rvert$), `no_zero_of_prime`, `survFactor` lifting & prime bounds, `smallest_prime_factor_le_half`, resultant/shift coprimality (`gcd_P_shift_dvd`, `coprime_P_add_two_of_coprime_n`, `6∣N` distance-`6r`), `cyclotomic_two_mul_odd_eq`, `Q_ram` & `Q_out ≥ 7` / $q \equiv 3 \pmod 4$ non-ramification, `omega_N_minimal_unit_int`, `moment_no_go_two_atom`, Brun `P_6` & DHR $\kappa=2$ analytic backbones (`dhrG2_24_*`, `dhrQ2_*`), plus 31 full research waves (155 reports) + Waves 32p–39p | Terminal resolution: $\exists n > 0,\, a(n)=0 \land n \notin \{1,6,30,54\}$ vs. its negation |
 | **MO 512339** | `ProofGen.MO512339` ([Main.lean](./ProofGen/MO512339/Main.lean)) | **Partially solved** — **35** audited principal Lean 4 theorems (zero `sorry`, zero `native_decide`, standard axioms only): sharp non-cyclic `n = 1` constant `C1Star` (`4C³ - 59C² + 362C - 1251 = 0`, `8.4111 < C1Star < 8.4112`, `case_n1_ineq`, `case_n1_sharp`, `case_n1_eight`); sharp cyclic binomial bound `4 F(x) F(y) ≤ F_cyc(x * y)` for all `m ≥ 1` (`cyclic_binom_ineq`, `cyclic_binom_sharp`) and uniform non-cyclic `(1, m)` corollary (`noncyclic_one_m_ineq`); asymptotic upper bound `limsup C_n^* ≤ 1` (`asymptotic_upper_bound_eventually`); existence of `C₂ > 0` for non-cyclic `n = 2` (`case_n2_exists`, `unfair_deg2_of_defect_zero`); reduction to unfair 0–1 polynomial conjecture (`unfair_zero_one_of_defect_ineq`) | General non-cyclic Question 1 for `n ≥ 3` (implies the open unfair 0–1 polynomial conjecture) |
+| **OEIS A182750** | `ProofGen.A182750` ([Main.lean](./ProofGen/A182750/Main.lean)) | **Proved (Lean-verified modulo Nagura & Dusart)** — zero `sorry`, zero custom axioms: Lemmas 1–4 (`greedy_factorization`, `B_props`, `log_B_lt_half_n`, `targetX_bounds`) and `a_pos_of_sq_dvd_two_or_three` (`4 ∣ n ∨ 9 ∣ n`, `n ≠ 4`) proved **unconditionally** via Mathlib's Bertrand's postulate; full conjecture `a182750_of_nagura_dusart` proved from explicit `NaguraHypothesis` (1952) and `DusartHypothesis` (2018, Prop. 6.8) | Formalizing Nagura (1952) and Dusart (2018, Prop. 6.8) in Lean 4 |
 
 Problem discovery and scoring notes are tracked in [PROBLEM_SCORING.md](./erdos-479-research/PROBLEM_SCORING.md).
 
@@ -35,6 +36,7 @@ ProofGen/
 │   ├── Conjecture199/             # WOWII Conjecture 199 modules
 │   ├── A109905/                   # OEIS A109905 modules (232 audited theorems; OPEN)
 │   ├── MO512339/                  # MathOverflow 512339 modules (35 audited principal theorems; partially solved)
+│   ├── A182750/                   # OEIS A182750 modules (unconditional Lemmas 1–4 & q∈{2,3}; full theorem from Nagura & Dusart)
 │   ├── Conjecture84Rad5Ecc6LemmaM.lean # Legacy-path shim (tracked, 2 lines; re-exports Conjecture84/ copy)
 │   └── <NewProblem>/              # Recommended folder for new multi-file proofs
 ├── reports/                       # Report index (legacy Erdős 479 reports archived, see below)
@@ -114,6 +116,14 @@ ProofGen/
 - [CaseN2.lean](./ProofGen/MO512339/CaseN2.lean): Theorem 4 — existence of `C₂ > 0` for non-cyclic `n = 2` (`unfair_deg2_of_defect_zero`, `case_n2_exists`).
 - [Main.lean](./ProofGen/MO512339/Main.lean): Module barrel (**35** audited principal theorems, zero `sorry`, standard axioms only).
 - Research docs: [findings/mo512339/README.md](./findings/mo512339/README.md), [manuscript.md](./findings/mo512339/manuscript.md), [research_dossier.md](./findings/mo512339/research_dossier.md), [research_log.md](./findings/mo512339/research_log.md), [verification_report.md](./findings/mo512339/verification_report.md), and [audit.lean](./findings/mo512339/audit.lean).
+
+### OEIS A182750 (`ProofGen.A182750`)
+> `a(n) =` largest `n`-digit multiple of `n` with exactly `n` divisors (or `0` if none exists). Conjecture (Jon E. Schoenfield, 2024): `a(n) > 0` for all nonsquarefree `n ≠ 4`.
+
+- [Statement.lean](./ProofGen/A182750/Statement.lean): `isValid`, `a`, `A182750Conjecture`, `NaguraHypothesis`, `DusartHypothesis`, `eight_le_of_not_squarefree_ne_four`.
+- [Construction.lean](./ProofGen/A182750/Construction.lean): Unconditional `greedy_factorization` (Lemma 1, including repaired `q > p` subcase), `B_props` (Lemma 2), `log_B_lt_half_n` (Lemma 3), `targetX_bounds` (Lemma 4), unconditional Bertrand theorem `a_pos_of_sq_dvd_two_or_three` (`4 ∣ n ∨ 9 ∣ n`), and `a182750_of_nagura_dusart`.
+- [Main.lean](./ProofGen/A182750/Main.lean): Module barrel (**12** audited theorems, zero `sorry`, standard axioms only).
+- Research docs: [findings/a182750/README.md](./findings/a182750/README.md), [proof.md](./findings/a182750/proof.md), [check_greedy.py](./findings/a182750/check_greedy.py), and [audit.lean](./findings/a182750/audit.lean).
 
 ### Erdős Problem 479 (`ProofGen.Erdos479`)
 - [Statement.lean](./ProofGen/Erdos479/Statement.lean): Exact `479.lean` binder equivalence (`erdos479Statement_iff`), `zero_not_mem_solutionSet`, `solutionSet_eq_A`, and `mem_A_one_iff`.

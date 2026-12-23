@@ -616,6 +616,11 @@ import ProofGen.MO512339.CaseBinomial
 import ProofGen.MO512339.CaseN2
 import ProofGen.MO512339.Main
 
+-- ## OEIS A182750 (largest n-digit multiple of n with exactly n divisors)
+import ProofGen.A182750.Statement
+import ProofGen.A182750.Construction
+import ProofGen.A182750.Main
+
 /-!
 # ProofGen — Multi-Problem Formal Verification Root
 
