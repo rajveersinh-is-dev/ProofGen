@@ -202,6 +202,31 @@ from explicit `NaguraHypothesis` and `DusartHypothesis` `Prop` hypotheses.
 
 ---
 
+## e-KQD_p Counterexample (`p > 1`) — Refuted (`findings/kqd_counterexample/`)
+
+Counterexample disproving Naslidnyk–Chau–Briol–Muandet (ICML 2025, arXiv:2505.20433v1, Appendix C.5, Conjecture 1) for `p > 1` on both separated and connected domains. All **11** principal theorems are formalized unconditionally in `ProofGen/KQD/Main.lean` (zero `sorry`, standard axioms only).
+
+| File(s) | Content | Status |
+|---|---|---|
+| `findings/kqd_counterexample/README.md` | Problem overview, theorem inventory, and reproduction commands. | Live index |
+| `findings/kqd_counterexample/kqd_counterexample.pdf` | Original paper (*Failure of a Conjectured Finite-Sample Rate for Expected Kernel Quantile Discrepancies when `p > 1`*, Rajveersinh Pardeshi, 23 Dec 2026). | Archived PDF |
+| `findings/kqd_counterexample/audit.lean` | `#print axioms` audit script for all 11 principal theorems in `ProofGen.KQD`. | Audit script |
+
+---
+
+## Mira-Albanés Conjecture 6.6 — Proved (`findings/mira_albanes_6_6/`)
+
+Complete proof of real-rootedness of the labelling-averaged matching polynomial of every finite simple graph, plus the spectral-radius root enclosure `[-Δ(G), Δ(G)]`. Formalized via the self-contained discrete-grid averaging proof in `ProofGen/MiraAlbanes66/Main.lean` (**11** audited theorems, zero `sorry`, standard axioms only). Both archived papers are included; Corollary 1 (vertex-deletion interlacing) is present in the PDFs and not yet formalized in Lean 4.
+
+| File(s) | Content | Status |
+|---|---|---|
+| `findings/mira_albanes_6_6/README.md` | Problem overview, proof selection rationale, theorem inventory, and reproduction commands. | Live index |
+| `findings/mira_albanes_6_6/discrete_grid_proof.pdf` | Discrete-grid averaging proof (arXiv:2612.29742v1, 17 Dec 2026). | Archived PDF |
+| `findings/mira_albanes_6_6/asthana_2026_tensor_lift.pdf` | Tensor-lift proof + Proposition 12 root enclosure (Ayan Asthana, 23 Dec 2026). | Archived PDF |
+| `findings/mira_albanes_6_6/audit.lean` | `#print axioms` audit script for all 11 principal theorems in `ProofGen.MiraAlbanes66`. | Audit script |
+
+---
+
 ## Root files
 
 | File | Content | Status |

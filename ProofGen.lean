@@ -621,6 +621,12 @@ import ProofGen.A182750.Statement
 import ProofGen.A182750.Construction
 import ProofGen.A182750.Main
 
+-- ## Expected Kernel Quantile Discrepancy Counterexample (p > 1)
+import ProofGen.KQD.Main
+
+-- ## Mira-Albanés Conjecture 6.6 (labelling-averaged matching polynomial)
+import ProofGen.MiraAlbanes66.Main
+
 /-!
 # ProofGen — Multi-Problem Formal Verification Root
 

@@ -1,0 +1,13 @@
+import ProofGen.MiraAlbanes66.Main
+
+#print axioms ProofGen.MiraAlbanes66.hermLift_isHermitian
+#print axioms ProofGen.MiraAlbanes66.lemma1_hermitian_conj
+#print axioms ProofGen.MiraAlbanes66.lemma1_hermitian_det_ne_zero
+#print axioms ProofGen.MiraAlbanes66.lemma2_gridAvg_ne_zero
+#print axioms ProofGen.MiraAlbanes66.lemma3_tie_card_le
+#print axioms ProofGen.MiraAlbanes66.lemma3_injective_sum_eq
+#print axioms ProofGen.MiraAlbanes66.lemma4_cauchy_root_bound
+#print axioms ProofGen.MiraAlbanes66.lemma4_half_plane_persistence
+#print axioms ProofGen.MiraAlbanes66.theorem1_multivariate_real_stability
+#print axioms ProofGen.MiraAlbanes66.theorem2_mira_albanes_conj66
+#print axioms ProofGen.MiraAlbanes66.prop12_root_enclosure
