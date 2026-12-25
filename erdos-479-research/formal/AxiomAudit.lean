@@ -1,5 +1,6 @@
 import ProofGen.Erdos479.Main
 import ProofGen.Conjecture84.Conjecture84Main
+import ProofGen.Conjecture189.Proof
 import ProofGen.Conjecture199.Conjecture199
 
 #print axioms ProofGen.Erdos479.erdos479Statement_iff
@@ -28204,6 +28205,7 @@ import ProofGen.Conjecture199.Conjecture199
 -- [propext, Classical.choice, Quot.sound].
 #print axioms ProofGen.Conjecture84.conjecture84
 #print axioms ProofGen.Conjecture84.conjecture84_unconditional
+#print axioms ProofGen.Conjecture189.conjecture189
 #print axioms ProofGen.Conjecture199.conjecture199_of_tree_le_three
 #print axioms ProofGen.Conjecture199.conjecture199_of_kappa_le_one
 #print axioms ProofGen.Conjecture199.hamPath_of_alpha_le_two

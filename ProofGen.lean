@@ -27,6 +27,10 @@ import ProofGen.Conjecture84.Conjecture84TreeBound
 import ProofGen.Conjecture84.Conjecture84CutVertex
 import ProofGen.Conjecture84.Conjecture84Main
 
+-- ## WOWII Conjecture 189 (max distEven(v) <= 1 + sigma(G) -> Hamiltonian path)
+import ProofGen.Conjecture189.Defs
+import ProofGen.Conjecture189.Proof
+
 -- ## WOWII Conjecture 199 (tree(G) - 2 <= kappa(G) -> Hamiltonian path)
 import ProofGen.Conjecture199.Conjecture199
 
