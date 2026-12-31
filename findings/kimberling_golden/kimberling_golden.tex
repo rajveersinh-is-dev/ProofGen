@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\setlength{\emergencystretch}{3em}
+\sloppy
+
+\title{Unconditional Proof of Clark Kimberling's Complementary-Equation Golden Ratio Conjecture (OEIS A294532--A294565)}
+\author{Rajveersinh Pardeshi and Ayan Asthana\\ ProofGen Project}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Keywords:} complementary equations, Fibonacci sequences, golden ratio, Beatty sequences, Lean 4.
+
+\begin{abstract}
+We prove Clark Kimberling's 2017 conjecture asserting that every complementary sequence pair $(a,b)$ in OEIS A294532--A294565 (including both the $-3$ and $-2$ variants of A294565) satisfies $\lim_{n\to\infty} a(n)/a(n-1) = \varphi = (1+\sqrt{5})/2$. All 35 equations unify under a single four-parameter inhomogeneous Fibonacci recurrence $a(n)=a(n-1)+a(n-2)+c_1 b(n-1)+c_2 b(n-2)+d_1 n+d_0$ satisfying four elementary integer inequalities. We prove existence, uniqueness, a linear envelope on $b(k)$, an exact Fibonacci convolution formula, elementary binomial decay bounds, and convergence to $\varphi$ with zero gaps. The core theorems and admissibility of all 35 tuples are machine-verified in Lean~4 (\texttt{ProofGen.KimberlingGolden.Main}).
+\end{abstract}
+
+\section{Definitions and Main Result}
+
+\begin{definition}[Admissible tuples]
+A tuple $(c_1,c_2,d_1,d_0)\in\Z^4$ is \emph{admissible} if, setting $\alpha:=c_1+c_2+d_1$ and $\beta:=2c_1+c_2+d_0$, we have
+\[c_1\ge 0,\qquad c_1+c_2\ge 0,\qquad \alpha\ge 0,\qquad 2\alpha+\beta\ge 2.\]
+\end{definition}
+
+Let $F_0=0$, $F_1=1$, $F_m=F_{m-1}+F_{m-2}$ ($m\ge 2$) be the Fibonacci sequence, and let $\varphi=(1+\sqrt{5})/2$, $\psi=(1-\sqrt{5})/2$ be the roots of $t^2-t-1=0$, satisfying $\varphi>3/2>1$ and $|\psi|=\varphi^{-1}\in(0,2/3)$.
+
+\begin{lemma}[Uniform forcing lower bound]\label{lem:lb}
+If $(c_1,c_2,d_1,d_0)$ is admissible and $u_0<u_1<\dots<u_{n-1}$ are integers with $u_0=3$ and $n\ge 2$, then
+\[c_1 u_{n-1}+c_2 u_{n-2}+d_1 n+d_0 \ge 2.\]
+\end{lemma}
+\begin{proof}
+Strict monotonicity with $u_0=3$ gives $u_{n-2}\ge n+1$ and $u_{n-1}-u_{n-2}\ge 1$. Rewriting as $(c_1+c_2)u_{n-2}+c_1(u_{n-1}-u_{n-2})+d_1 n+d_0$ and applying $c_1+c_2\ge 0$, $c_1\ge 0$, $\alpha\ge 0$, and $n\ge 2$ yields $\ge \alpha n+\beta\ge 2\alpha+\beta\ge 2$.
+\end{proof}
+
+\begin{lemma}[Linear envelope]\label{lem:env}
+For the unique increasing complementary pair $(a,b)$ with $a(0)=1$, $a(1)=2$, $b(0)=3$ satisfying $a(n)=a(n-1)+a(n-2)+r(n)$ ($n\ge 2$), where $r(n)=c_1 b(n-1)+c_2 b(n-2)+d_1 n+d_0$:
+\begin{enumerate}[nosep]
+\item $a(2)\ge 5$, $a(n)\ge 2n+2$ for all $n\ge 3$, and $a(m)\ge 2m$ for all $m\ge 1$.
+\item $k+3\le b(k)\le 2k+4$ for all $k\ge 0$.
+\item $2\le r(n)\le M_1 n+M_0$ for all $n\ge 2$, where $M_1=2|c_1|+2|c_2|+|d_1|$ and $M_0=2|c_1|+|d_0|$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Part~(1) follows by induction from Lemma~\ref{lem:lb}. For~(2), $b(k)\ge k+3$ is immediate from $b(0)=3$ and strict monotonicity; for the upper bound, $\{1,\dots,b(k)\}$ partitions into $\{b(0),\dots,b(k)\}$ (size $k+1$) and $A\cap\{1,\dots,b(k)\}$, which has size at most $1+\lfloor b(k)/2\rfloor$ because $a(m)\ge 2m$ for $m\ge 1$. Thus $b(k)\le k+2+b(k)/2$, giving $b(k)\le 2k+4$. Part~(3) follows from~(2) and the triangle inequality.
+\end{proof}
+
+\begin{lemma}[Exact Fibonacci convolution]\label{lem:conv}
+For every integer $n\ge 1$,
+\[a(n)=F_{n+2}+\sum_{k=2}^{n} F_{n+1-k}\,r(k).\]
+\end{lemma}
+\begin{proof}
+Strong induction on $n$: $n=1$ gives $F_3=2=a(1)$; $n=2$ gives $F_4+F_1 r(2)=3+r(2)=a(2)$; for $n\ge 3$, add the formulas for $n-1$ and $n-2$ and apply $F_{m}+F_{m-1}=F_{m+1}$ term by term.
+\end{proof}
+
+\begin{theorem}[Golden ratio limit]\label{thm:main}
+For every admissible tuple $(c_1,c_2,d_1,d_0)\in\Z^4$, there exists a finite constant $C>0$ such that $\lim_{n\to\infty} a(n)/\varphi^n = C$, and consequently
+\[\lim_{n\to\infty}\frac{a(n)}{a(n-1)}=\varphi=\frac{1+\sqrt{5}}{2}.\]
+\end{theorem}
+\begin{proof}
+Substituting Binet's formula $F_m=(\varphi^m-\psi^m)/\sqrt{5}$ into Lemma~\ref{lem:conv} and dividing by $\varphi^n$ gives
+\[\frac{a(n)}{\varphi^n}=\frac{1}{\sqrt{5}}\left(\varphi^2-\frac{\psi^{n+2}}{\varphi^n}\right)+\frac{1}{\sqrt{5}}S_n-\frac{1}{\sqrt{5}}E_n,\]
+where $S_n=\sum_{k=2}^n \varphi^{1-k}r(k)$ and $E_n=\sum_{k=2}^n (\psi^{n+1-k}/\varphi^n)r(k)$.
+Since $\varphi>3/2$, the binomial theorem gives $\varphi^n>(n(n-1))/8$ for all $n\ge 2$, so $\varphi^{-n}\to 0$ and $n\varphi^{-n}\to 0$. Using Lemma~\ref{lem:env}(3) and $|\psi|=\varphi^{-1}$, we obtain $|\psi^{n+2}/\varphi^n|=\varphi^{-2n-2}\le \varphi^{-n}\to 0$ and
+\[|E_n|\le (M_1 n+M_0)\varphi^{-2n-1}\sum_{k=2}^n\varphi^k \le \varphi(M_1 n\varphi^{-n}+M_0\varphi^{-n})\to 0.\]
+Meanwhile $(S_n)$ is strictly increasing and bounded above by $\varphi\bigl(M_1\frac{\varphi^{-1}}{(1-\varphi^{-1})^2}+\frac{M_0}{1-\varphi^{-1}}\bigr)$ via the geometric and arithmetico-geometric sum bounds, so $S_n\to S>0$. Hence $a(n)/\varphi^n\to C=(\varphi^2+S)/\sqrt{5}>0$, and $a(n)/a(n-1)=\varphi\cdot\frac{a(n)/\varphi^n}{a(n-1)/\varphi^{n-1}}\to\varphi$.
+\end{proof}
+
+\begin{corollary}[OEIS A294532--A294565]
+All 35 parameter tuples in OEIS A294532--A294565 (including both the $-3$ and $-2$ forms of A294565) are admissible and therefore satisfy $\lim_{n\to\infty} a(n)/a(n-1)=\varphi$.
+\end{corollary}
+
+\section{Formal Verification}
+
+The Lean~4 module \texttt{ProofGen/KimberlingGolden/Main.lean} formalizes Lemma~\ref{lem:lb} (\texttt{lemma1\_forcing\_lb}), Lemma~\ref{lem:env}(2) (\texttt{lemma3\_b\_envelope}), Lemma~\ref{lem:conv} (\texttt{lemma4\_fib\_convolution}), the binomial decay and monotone convergence lemmas, Theorem~\ref{thm:main} (\texttt{theorem1\_golden\_ratio\_limit}), and kernel-checked admissibility of all 35 tuples (\texttt{kimberling\_all\_35\_admissible}), with zero \texttt{sorry}, zero \texttt{native\_decide}, and standard axioms only.
+
+\end{document}

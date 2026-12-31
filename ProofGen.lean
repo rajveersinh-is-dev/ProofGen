@@ -1068,6 +1068,18 @@ import ProofGen.Conjecture199.Conjecture199Kappa3Tree4Star3NoBridge
 import ProofGen.Conjecture199.Conjecture199Kappa3Tree4Star2Chain
 import ProofGen.Conjecture199.Conjecture199Kappa3Tree4SingletonEdge
 
+-- ## McKean Conjecture 5.6 (Disproof: Toda primes and Bernoulli denominators)
+import ProofGen.McKeanToda.Main
+
+-- ## Kimberling Complementary-Equation Golden Ratio Conjecture (OEIS A294532-A294565)
+import ProofGen.KimberlingGolden.Main
+
+-- ## Kok Jaconian-Set Conjectures 2.5 & 2.6 (arXiv:2507.16500)
+import ProofGen.KokJaco.Main
+
+-- ## Maity-Saikia-Talukdar Conjecture 8.2 (arXiv:2612.30124v1)
+import ProofGen.MaitySaikiaTalukdar.Main
+
 /-!
 # ProofGen — Multi-Problem Formal Verification Root
 

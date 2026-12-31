@@ -324,7 +324,7 @@ Explicit connected 33-vertex counterexample (hub, two isomorphic 9-vertex gadget
 
 ## MathOverflow 519892 — Solved (`findings/mo519892/`)
 
-Least positive multiplier for window sums of an integer-valued polynomial: $g(f)=\operatorname{lcm}_{m\le d}\Lambda_{m+1}/\gcd(\Lambda_{m+1},c_m)$, proved via the telescoping window identity, Vandermonde coefficient extraction, and $p$-adic sharpness. Lean: `MO519892.main` in `ProofGen/MO519892.lean` (zero `sorry`, standard axioms only).
+Least positive multiplier for window sums of an integer-valued polynomial: $g(f) = \mathrm{lcm}_{m \le d}\, \Lambda_{m+1} / \gcd(\Lambda_{m+1}, c_m)$, proved via the telescoping window identity, Vandermonde coefficient extraction, and $p$-adic sharpness. Lean: `MO519892.main` in `ProofGen/MO519892.lean` (zero `sorry`, standard axioms only).
 
 | File(s) | Content | Status |
 |---|---|---|
@@ -341,6 +341,50 @@ All six conjectures on the iterates of $a(n)=a(\lfloor n/2\rfloor)+a(\lceil n/2\
 |---|---|---|
 | `findings/a006165/README.md` | Problem overview, Lean inventory, honest scope, reproduction commands. | Live index |
 | `findings/a006165/a006165.pdf` | Research paper (Pardeshi & Asthana, 6 pp., Dec 2026); TeX source alongside. | Paper |
+
+---
+
+## McKean Conjecture 5.6 — Refuted (`findings/mckean_toda/`)
+
+Unconditional disproof of both parts of McKean (*Toda primes*, arXiv:2511.19744v1): `(d, a, m) = (1410, 23, 47)` refutes Part (i) and `(690, 11, 5)` refutes Part (ii) under both readings. Lean: `ProofGen.McKeanToda.Main` (`theorem1_part_i_disproof`, `theorem3_part_ii_disproof`).
+
+| File(s) | Content | Status |
+|---|---|---|
+| `findings/mckean_toda/README.md` | Counterexamples, exact characterization, artifacts. | Live index |
+| `findings/mckean_toda/mckean_toda.pdf` | Research paper (Pardeshi & Asthana, Dec 2026); TeX source alongside. | Paper |
+
+---
+
+## Kimberling Golden Ratio (OEIS A294532–A294565) — Proved (`findings/kimberling_golden/`)
+
+Unconditional proof that $a(n)/a(n-1) \to \varphi = (1+\sqrt{5})/2$ for all 35 complementary Fibonacci recurrence tuples in OEIS A294532–A294565 (including both `-3` and `-2` variants of A294565). Lean: `ProofGen.KimberlingGolden.Main` (`theorem1_golden_ratio_limit`, `kimberling_all_35_admissible`).
+
+| File(s) | Content | Status |
+|---|---|---|
+| `findings/kimberling_golden/README.md` | Summary, Lean inventory, artifacts. | Live index |
+| `findings/kimberling_golden/kimberling_golden.pdf` | Research paper (Pardeshi & Asthana, Dec 2026); TeX source alongside. | Paper |
+
+---
+
+## Kok Jaconian-Set Conjectures 2.5 & 2.6 — Proved (`findings/kok_jaco/`)
+
+Exact Wythoff/Beatty classification of the maximum-degree set `X(J_n(x))` of linear Jaco graphs (arXiv:2507.16500), confirming Conjectures 2.5(a), 2.5(c), 2.6 verbatim and clarifying the `t ≥ 2` vs `n ≥ 3` boundary in 2.5(b). Lean: `ProofGen.KokJaco.Main` (`floor_inv_jump_iff`, `crossover_eq_upperWythoff`, `con2_6_floor_identity`).
+
+| File(s) | Content | Status |
+|---|---|---|
+| `findings/kok_jaco/README.md` | Summary, Lean inventory, honest scope. | Live index |
+| `findings/kok_jaco/kok_jaco.pdf` | Research paper (Pardeshi & Asthana, Dec 2026); TeX source alongside. | Paper |
+
+---
+
+## Maity–Saikia–Talukdar Conjecture 8.2 — Proved (`findings/maity_saikia_talukdar/`)
+
+Unconditional proof of $\overline{t}(96n+20) \equiv 0 \pmod{1458}$ for all $n \ge 0$ (sharpening the conjectured modulus $729 = 3^6$ to the best-possible $1458 = 2 \cdot 3^6$). Lean: `ProofGen.MaitySaikiaTalukdar.Main` (`bottomRowsMod6_card`, `x0_cusp_orders`, `g_cusp0_order_j0`, `conjecture8_2_of_mmp_identity`).
+
+| File(s) | Content | Status |
+|---|---|---|
+| `findings/maity_saikia_talukdar/README.md` | Summary, honest scope, artifacts. | Live index |
+| `findings/maity_saikia_talukdar/maity_saikia_talukdar.pdf` | Research paper (Pardeshi & Asthana, Dec 2026); TeX source alongside. | Paper |
 
 ---
 
