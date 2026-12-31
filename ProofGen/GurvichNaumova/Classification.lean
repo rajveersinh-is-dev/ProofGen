@@ -1084,6 +1084,60 @@ lemma neg_balanced_interval {L : ℕ} {Bs : Finset (Finset ℤ)}
   rw [← neg_interval L]
   exact neg_balanced_partition h
 
+/-- Scaling a balanced block by a nonzero integer keeps it balanced. -/
+private lemma scale_balanced_block {c : ℤ} (hc : c ≠ 0) {A : Finset ℤ}
+    (hA : IsBalancedBlock A) :
+    IsBalancedBlock (A.image (fun z => c * z)) := by
+  rcases hA with rfl | ⟨hcard, hsum⟩
+  · left; simp
+  · right
+    have hinj : Set.InjOn (fun z : ℤ => c * z) (A : Set ℤ) := by
+      intro x _ y _ h; exact mul_left_cancel₀ hc h
+    constructor
+    · rw [Finset.card_image_of_injOn hinj, hcard]
+    · rw [Finset.sum_image hinj, ← Finset.mul_sum, hsum, mul_zero]
+
+/-- Scaling every element and every block by a nonzero integer preserves a
+    balanced partition of the correspondingly scaled ambient set. -/
+private lemma scale_balanced_partition {c : ℤ} (hc : c ≠ 0)
+    {S : Finset ℤ} {Bs : Finset (Finset ℤ)} (h : IsBalancedPartition S Bs) :
+    IsBalancedPartition (S.image (fun z => c * z))
+      (Bs.image (fun A => A.image (fun z => c * z))) := by
+  have hinjZ : Function.Injective (fun z : ℤ => c * z) :=
+    fun x y hxy => mul_left_cancel₀ hc hxy
+  refine ⟨?_, ?_, ?_⟩
+  · intro A hA
+    rcases Finset.mem_image.mp hA with ⟨B, hB, rfl⟩
+    exact scale_balanced_block hc (h.1 B hB)
+  · intro A hA C hC hne
+    rcases Finset.mem_image.mp hA with ⟨B, hB, rfl⟩
+    rcases Finset.mem_image.mp hC with ⟨D, hD, rfl⟩
+    have hBD : B ≠ D := by intro hEq; apply hne; rw [hEq]
+    have hdisj := h.2.1 B hB D hD hBD
+    rw [Finset.disjoint_left]
+    intro z hzA hzC
+    rcases Finset.mem_image.mp hzA with ⟨b, hb, rfl⟩
+    rcases Finset.mem_image.mp hzC with ⟨d, hd, hdz⟩
+    have hd_eq : d = b := hinjZ hdz
+    exact (Finset.disjoint_left.mp hdisj) hb (hd_eq ▸ hd)
+  · ext z
+    constructor
+    · intro hz
+      rcases Finset.mem_biUnion.mp hz with ⟨A, hA, hzA⟩
+      rcases Finset.mem_image.mp hA with ⟨B, hB, rfl⟩
+      rcases Finset.mem_image.mp hzA with ⟨b, hb, rfl⟩
+      exact Finset.mem_image.mpr ⟨b, balanced_part_subset h hB hb, rfl⟩
+    · intro hz
+      rcases Finset.mem_image.mp hz with ⟨b, hbS, rfl⟩
+      obtain ⟨B, hB, hbB⟩ := Finset.mem_biUnion.mp
+        (by rwa [h.2.2] : b ∈ Bs.biUnion id)
+      have hmem : B.image (fun z => c * z) ∈
+          Bs.image (fun A => A.image (fun z => c * z)) :=
+        Finset.mem_image.mpr ⟨B, hB, rfl⟩
+      have hbimg : c * b ∈ B.image (fun z => c * z) :=
+        Finset.mem_image.mpr ⟨b, hbB, rfl⟩
+      exact Finset.mem_biUnion.mpr ⟨B.image (fun z => c * z), hmem, hbimg⟩
+
 #print axioms ProofGen.GurvichNaumova.neg_balanced_interval
 
 
@@ -3879,5 +3933,64 @@ theorem b_ge_three {L : ℕ} (hL : 7 ≤ L) (hmod : L % 3 ≠ 2) : 3 ≤ b L := 
     exact three_le_b_of hbal1 hbal2 hbal3 h12ne h13 h23
 
 #print axioms ProofGen.GurvichNaumova.b_ge_three
+
+/-- `Sk k = {k+2, k+4, …, 3k}` has exactly `k` elements. -/
+private lemma Sk_card_gn (k : ℕ) : (Sk k).card = k := by
+  unfold Sk
+  have hdom : (Finset.Icc 1 k).card = k := by
+    have heq : Finset.Icc 1 k = (Finset.range k).image (fun t => t + 1) := by
+      ext x
+      simp only [Finset.mem_Icc, Finset.mem_image, Finset.mem_range]
+      constructor
+      · rintro ⟨h1, h2⟩
+        exact ⟨x - 1, by omega, by omega⟩
+      · rintro ⟨t, ht, rfl⟩
+        omega
+    rw [heq, Finset.card_image_of_injective _ (fun a b h => by omega), Finset.card_range]
+  have hinj : Set.InjOn (fun i : ℕ => k + 2 * i) (Finset.Icc 1 k) := by
+    intro i _ j _ h
+    have h2 : 2 * i = 2 * j := Nat.add_left_cancel h
+    exact Nat.mul_left_cancel (by norm_num) h2
+  rw [Finset.card_image_of_injOn hinj, hdom]
+
+/-- The even-case special block `{-2M, -(2M-2), 4M-2}` is a zero-sum triple. -/
+private lemma even_special_triple_block (M : ℕ) (hM : 1 ≤ M) :
+    IsBalancedBlock ({-2 * (M : ℤ), -((2 * M - 2 : ℕ) : ℤ), 4 * (M : ℤ) - 2} : Finset ℤ) := by
+  have e2 : ((2 * M - 2 : ℕ) : ℤ) = 2 * (M : ℤ) - 2 := by
+    rw [Nat.cast_sub (by omega : 2 ≤ 2 * M)]; push_cast; ring
+  rw [e2]
+  apply balancedBlock_of_triple
+  · intro h; linarith
+  · intro h; linarith
+  · intro h; linarith
+  · ring
+
+/-- Add one balanced block disjoint from the ambient set to a balanced partition. -/
+private lemma balancedPartition_insert_block {S : Finset ℤ}
+    {B : Finset (Finset ℤ)} {A : Finset ℤ}
+    (hB : IsBalancedPartition S B) (hA : IsBalancedBlock A)
+    (hAdisj : Disjoint A S) :
+    IsBalancedPartition (S ∪ A) (insert A B) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro C hC
+    rcases Finset.mem_insert.mp hC with rfl | hC
+    · exact hA
+    · exact hB.1 C hC
+  · intro C hC D hD hne
+    rcases Finset.mem_insert.mp hC with rfl | hCB
+    · rcases Finset.mem_insert.mp hD with rfl | hDB
+      · exact absurd rfl hne
+      · rw [Finset.disjoint_left]
+        intro z hzA hzD
+        exact (Finset.disjoint_left.mp hAdisj) hzA
+          (balanced_part_subset hB hDB hzD)
+    · rcases Finset.mem_insert.mp hD with rfl | hDB
+      · rw [Finset.disjoint_left]
+        intro z hzC hzA
+        exact (Finset.disjoint_left.mp hAdisj) hzA
+          (balanced_part_subset hB hCB hzC)
+      · exact hB.2.1 C hCB D hDB hne
+  · rw [Finset.biUnion_insert, hB.2.2]
+    exact Finset.union_comm A S
 
 end ProofGen.GurvichNaumova
