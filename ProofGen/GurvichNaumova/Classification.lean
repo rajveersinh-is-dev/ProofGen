@@ -4445,4 +4445,63 @@ theorem inv_config_odd_three (M : ℕ) (hM9 : 9 ≤ M) (hmod : M % 3 = 0) :
 
 #print axioms ProofGen.GurvichNaumova.inv_config_odd_three
 
+/-- The admissible triple `W_n = {T - 2j + 1, n - 1, n}` for `n = T + j`
+    (Gurvich–Naumova Lemma 5). -/
+private def Wn (T j : ℕ) : Finset ℕ :=
+  {T - 2 * j + 1, T + j - 1, T + j}
+
+/-- `3^(t+1) ≡ 3 (mod 6)` for every `t`. -/
+private lemma three_pow_succ_mod_six (t : ℕ) : 3 ^ (t + 1) % 6 = 3 := by
+  induction t with
+  | zero => norm_num
+  | succ t ih =>
+    rw [pow_succ, Nat.mul_mod, ih] <;> norm_num
+
+/-- Admissibility of `W_n` whenever `H(n)` is defined (Lemma 5, first paragraph):
+    `T ≥ 9`, `T - 2j + 1 ≥ 6`, the three elements are distinct, lie in `[1, T+j]`,
+    and sum to `3T`. -/
+private lemma Wn_admissible (T j t : ℕ) (ht : 1 ≤ t) (hT : T = 3 ^ t)
+    (hj2 : j % 3 = 2) (hj : 2 ≤ j) (h2j : 2 * j + 1 ≤ T) :
+    9 ≤ T ∧ 6 ≤ T - 2 * j + 1 ∧ Wn T j ⊆ Finset.Icc 1 (T + j) ∧
+    (Wn T j).card = 3 ∧ (Wn T j).sum id = 3 * T := by
+  obtain ⟨t', rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : t ≠ 0)
+  have hT6 : T % 6 = 3 := by rw [hT]; exact three_pow_succ_mod_six t'
+  have hjq : j = 3 * (j / 3) + 2 := by
+    have := Nat.mod_add_div j 3
+    omega
+  have h2j6 : (2 * j) % 6 = 4 := by
+    rw [hjq]
+    have : 2 * (3 * (j / 3) + 2) = 6 * (j / 3) + 4 := by ring
+    rw [this]
+    omega
+  have h2j1_6 : (2 * j + 1) % 6 = 5 := by omega
+  have hd6 : (T - (2 * j + 1)) % 6 = 4 := by
+    have hsplit : T = (T - (2 * j + 1)) + (2 * j + 1) := by omega
+    have : T % 6 = ((T - (2 * j + 1)) + (2 * j + 1)) % 6 := by rw [←hsplit]
+    rw [Nat.add_mod] at this
+    omega
+  have hd4 : 4 ≤ T - (2 * j + 1) := by omega
+  have hT5 : T ≥ 2 * j + 5 := by omega
+  have hT9 : 9 ≤ T := by omega
+  have ha6 : 6 ≤ T - 2 * j + 1 := by omega
+  have hne_ab : T - 2 * j + 1 ≠ T + j - 1 := by omega
+  have hne_ac : T - 2 * j + 1 ≠ T + j := by omega
+  have hne_bc : T + j - 1 ≠ T + j := by omega
+  refine ⟨hT9, ha6, ?_, ?_, ?_⟩
+  · intro x hx
+    simp only [Wn, Finset.mem_insert, Finset.mem_singleton] at hx
+    rcases hx with rfl | rfl | rfl <;> exact Finset.mem_Icc.mpr ⟨by omega, by omega⟩
+  · exact Finset.card_eq_three.mpr ⟨_, _, _, hne_ab, hne_ac, hne_bc, rfl⟩
+  · unfold Wn
+    rw [Finset.sum_insert (by simp [hne_ab, hne_ac]),
+        Finset.sum_insert (by simp [hne_bc]), Finset.sum_singleton]
+    simp only [id]
+    have h2jle : 2 * j ≤ T := by omega
+    have hTj1 : 1 ≤ T + j := by omega
+    apply Nat.cast_injective (R := ℤ)
+    push_cast [Nat.cast_sub h2jle, Nat.cast_sub hTj1]
+    ring
+
+#print axioms ProofGen.GurvichNaumova.Wn_admissible
+
 end ProofGen.GurvichNaumova
