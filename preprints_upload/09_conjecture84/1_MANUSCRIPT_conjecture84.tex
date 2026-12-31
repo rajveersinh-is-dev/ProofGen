@@ -1,0 +1,1065 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+
+\sloppy
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{definition}{Definition}[section]
+
+\newcommand{\tree}{\operatorname{tree}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ecc}{\operatorname{ecc}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\distG}{\operatorname{dist}_G}
+
+\title{The Tree--Radius Bound: An Unconditional Proof\\ of WOWII Conjecture 84}
+\author{Rajveersinh Pardeshi and Ayan Asthana\\ \small ``ProofGen Project''}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We prove Written on the Wall II Conjecture~84: for every finite simple
+connected graph $G$ with $\delta(G)>0$,
+\[
+  \tree(G)\ \ge\ \frac{2\rad(G)}{\delta(G)},
+\]
+where $\tree(G)$ is the largest number of vertices in an induced tree of
+$G$, $\rad(G)$ is the radius of $G$, and $\delta(G)$ is the minimum degree
+of $G$. The proof combines the bound $\tree(G)\ge 2\rad(G)-1$ of
+Erd\H{o}s--Saks--S\'os \cite{ess1986} (proof by Chung) with the stronger
+bound $\tree(G)\ge 2\rad(G)$ for graphs with a cut vertex
+\cite{gebendorfer}. The cases $\delta(G)\ge 2$ and $\rad(G)\le 1$ are
+elementary; the remaining case $\delta(G)=1$ is reduced to the cut-vertex
+bound and to trees.
+\end{abstract}
+
+\section{Introduction}
+
+Throughout, $G$ is a finite simple graph. For a vertex set $S$ write
+$G[S]$ for the subgraph induced by $S$, and write $d_G(x,y)$ for the
+distance between vertices $x$ and $y$ when they are joined by a path
+(and $d_G(x,y)=\infty$ otherwise). The \emph{eccentricity} of a vertex
+$v$ is $\ecc_G(v)=\max_y d_G(v,y)$, the \emph{radius} is
+$\rad(G)=\min_v\ecc_G(v)$, and the \emph{diameter} is
+$\diam(G)=\max_{x,y}d_G(x,y)$. Write $\delta(G)$ for the minimum degree.
+A vertex attaining the radius is a \emph{center}; a vertex attaining
+$\ecc_G(v)$ is a \emph{farthest vertex} from $v$. All maxima and minima
+below are attained, since $G$ is finite.
+
+Let $\tree(G)$ be the maximum order of an induced tree in $G$; thus
+$\tree(G)=\max\{|S|: G[S]\text{ is a tree}\}$. The set in question is
+nonempty (a single vertex induces a tree) and bounded by $|V(G)|$, so
+the maximum exists. A \emph{geodesic} is a path $x_0x_1\dots x_m$ with
+$m=d_G(x_0,x_m)$; Section~2 develops the metric properties of geodesics
+used repeatedly below. A vertex $c$ is a \emph{cut vertex} if $G-c$,
+the graph obtained by deleting $c$, is disconnected.
+
+Written on the Wall II, Conjecture~84 \cite{delavina} asserts that
+every finite simple connected graph $G$ with $\delta(G)>0$ satisfies
+\begin{equation}
+  \tree(G)\ \ge\ \frac{2\rad(G)}{\delta(G)}. \label{eq:main}
+\end{equation}
+When $\delta(G)=1$ this demands $\tree(G)\ge 2\rad(G)$; when
+$\delta(G)\ge 2$ it is weaker. Two bounds drive the argument. The
+first is the theorem of Erd\H{o}s--Saks--S\'os \cite{ess1986},
+Theorem~2.2, whose proof is due to Fan Chung:
+\begin{equation}
+  \tree(G)\ \ge\ 2\rad(G)-1 \label{eq:ess}
+\end{equation}
+for every connected $G$. The second is Gebendorfer's cut-vertex
+theorem \cite{gebendorfer}: if a connected graph $G$ has a cut vertex
+then
+\begin{equation}
+  \tree(G)\ \ge\ 2\rad(G). \label{eq:geb}
+\end{equation}
+Section~3 proves \eqref{eq:ess} by Chung's induction. Section~4 proves
+\eqref{eq:geb} by a minimal-counterexample argument. Section~5 treats
+the cases $\delta(G)\ge 2$ and $\rad(G)\le 1$ and the leaf argument for
+$\delta(G)=1$, and Section~6 assembles \eqref{eq:main}.
+
+\section{Preliminaries}
+
+\begin{definition}[Eccentricity, radius, diameter, $\tree$, cut vertex]
+Let $G$ be finite and connected. Then $\ecc_G(v)$, $\rad(G)$ and
+$\diam(G)$ are finite integers. Define
+$\tree(G)=\max\{|S|:G[S]\text{ is a tree}\}$. A vertex $v$ is a cut
+vertex of $G$ if $G-v$ is disconnected. More generally $G-S$ denotes
+the graph obtained from $G$ by deleting the vertices of $S$.
+\end{definition}
+
+\begin{lemma}[Distances along a geodesic] \label{lem:geo}
+Let $P=x_0x_1\dots x_m$ be a geodesic in $G$. Then for $0\le i\le j\le m$,
+\[
+  d_G(x_i,x_j)=j-i.
+\]
+In particular every subpath of a geodesic is a geodesic, and for every
+vertex $x_i$ on $P$,
+$d_G(x_0,x_i)+d_G(x_i,x_m)=d_G(x_0,x_m)$.
+\end{lemma}
+
+\begin{proof}
+The subpath from $x_i$ to $x_j$ has length $j-i$, so
+$d_G(x_i,x_j)\le j-i$. Conversely, by the triangle inequality and the
+lengths of the complementary subpaths,
+\[
+  m=d_G(x_0,x_m)\le d_G(x_0,x_i)+d_G(x_i,x_j)+d_G(x_j,x_m)
+  \le i+d_G(x_i,x_j)+(m-j),
+\]
+so $d_G(x_i,x_j)\ge j-i$. The last assertion is the case $j=m$ split at
+$i$, together with the case $i=0$.
+\end{proof}
+
+\begin{lemma}[A geodesic induces a tree] \label{lem:geotree}
+Let $P=x_0\dots x_m$ be a geodesic in $G$. Then $G[V(P)]$ is a tree
+with $m+1$ vertices. More generally, if $x_0\dots x_m$ are distinct
+vertices joined consecutively by edges and there is no edge between
+nonconsecutive vertices, then the induced subgraph on them is a tree
+with $m+1$ vertices.
+\end{lemma}
+
+\begin{proof}
+For a geodesic, Lemma~\ref{lem:geo} gives $d_G(x_i,x_j)=|i-j|$, so an
+edge between $x_i$ and $x_j$ forces $|i-j|=1$: the geodesic is
+chordless. In both cases the induced subgraph is connected (it
+contains the path) and has exactly the $m$ consecutive edges, hence
+$m+1$ vertices and $m$ edges. A finite connected graph with
+$|E|=|V|-1$ is a tree.
+\end{proof}
+
+\begin{lemma}[Monotonicity and the geodesic bound] \label{lem:mono}
+\begin{enumerate}[label=(\roman*)]
+\item If $S\subseteq V(G)$ and $G[S]$ is connected, then
+  $\tree(G[S])\le\tree(G)$, and $\rad(G)\le\diam(G)$.
+\item For connected nonempty $G$, $\rad(G)+1\le\tree(G)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) An induced tree of $G[S]$ on a set $T\subseteq S$ is an induced
+tree of $G$ on the same set $T$, so its order is at most $\tree(G)$.
+The radius is a minimum of eccentricities, each at most the diameter.
+(ii) Let $c$ be a center and $w$ a farthest vertex from $c$, so
+$d_G(c,w)=\ecc_G(c)=\rad(G)$. A geodesic from $c$ to $w$ has
+$\rad(G)+1$ vertices and induces a tree by Lemma~\ref{lem:geotree},
+proving the bound.
+\end{proof}
+
+\begin{lemma}[Attaching a leaf] \label{lem:leaf}
+Let $G[S]$ be a tree, let $x\notin S$ and $v\in S$ with $xv$ an edge,
+and suppose $x$ has no neighbor in $S$ other than $v$. Then
+$G[S\cup\{x\}]$ is a tree.
+\end{lemma}
+
+\begin{proof}
+$G[S\cup\{x\}]$ is connected (attach $x$ to the connected $G[S]$ at
+$v$) and has exactly one more edge than $G[S]$, namely $xv$, and one
+more vertex. A connected graph with $|E|=|V|-1$ is a tree.
+\end{proof}
+
+\begin{lemma}[Attaching a geodesic] \label{lem:attach}
+Let $G$ be connected, let $G[S]$ be a tree, and let $P$ be a geodesic
+from $u$ to $v$. Suppose $v\in S$, every vertex of $P$ lying in $S$
+equals $v$, and every edge from a vertex of $P$ different from $v$ to
+a vertex of $S$ ends at $v$. Then $G[V(P)\cup S]$ is a tree.
+\end{lemma}
+
+\begin{proof}
+Induction on the length $m$ of $P$. If $m=0$ then $P$ is the single
+vertex $v\in S$ and there is nothing to prove. Let $m\ge1$ and write
+$P=u\,n\,P'$, where $P'$ is the geodesic from $n$ to $v$ obtained by
+deleting the first edge. The hypotheses restrict to $P'$, so by
+induction $G[V(P')\cup S]$ is a tree. We show $u$ can be attached by
+Lemma~\ref{lem:leaf} at the vertex $n$. First $u\notin V(P')$, since a
+geodesic has distinct vertices. Also $u\notin S$: otherwise the first
+hypothesis gives $u=v$, but $v\in V(P')$ and $u\notin V(P')$. Next let
+$b\in V(P')\cup S$ be a neighbor of $u$. If $b\in S$, the second
+hypothesis (applied since $u\ne v$) gives $b=v\in V(P')$. So in all
+cases $b\in V(P')$ and $ub$ is an edge. By Lemma~\ref{lem:geo} applied
+to $P$ and to $P'$,
+$d_G(u,v)=1+d_G(n,v)$ and $d_G(n,b)+d_G(b,v)=d_G(n,v)$.
+The triangle inequality gives
+$1+d_G(n,v)=d_G(u,v)\le d_G(u,b)+d_G(b,v)=1+d_G(b,v)$,
+hence $d_G(n,b)=0$ and $b=n$. Thus $n$ is the unique neighbor of $u$
+in $V(P')\cup S$, and Lemma~\ref{lem:leaf} finishes the induction.
+\end{proof}
+
+\begin{lemma}[A non-cut vertex exists] \label{lem:noncut}
+Every finite connected graph with at least two vertices has a vertex
+$v_r$ such that $G-v_r$ is connected.
+\end{lemma}
+
+\begin{proof}
+Let $T$ be a spanning tree of $G$ and let $v_r$ be a leaf of $T$
+(a finite tree with at least two vertices has one: an endpoint of a
+longest path in $T$ has degree $1$ in $T$, for a further neighbor
+would extend the path or create a cycle). The tree $T-v_r$ is
+connected and spans $G-v_r$, so $G-v_r$ is connected.
+\end{proof}
+
+\begin{lemma}[Neighbor-closed sets] \label{lem:closed}
+Let $A\subseteq V(G)$ be such that every neighbor of a vertex of $A$
+lies in $A$. If $u\in A$ and $v$ is reachable from $u$ by a walk, then
+$v\in A$.
+\end{lemma}
+
+\begin{proof}
+Induction on the length of a walk from $u$ to $v$: the vertex after
+each step remains in $A$ by closedness.
+\end{proof}
+
+\section{The bound \texorpdfstring{$\tree(G)\ge 2\rad(G)-1$}{2 rad - 1}}
+
+This section proves \eqref{eq:ess}, the theorem of Erd\H{o}s--Saks--S\'os
+\cite{ess1986}, by Chung's argument.
+
+\begin{lemma}[Deleting one vertex drops the radius by at most one]
+\label{lem:drop1}
+Let $G$ be connected and nontrivial, and let $H=G-v$ be connected.
+Then $\rad(G)\le\rad(H)+1$.
+\end{lemma}
+
+\begin{proof}
+Let $c$ be a center of $H$. For $x\in V(H)$,
+$d_G(c,x)\le d_H(c,x)\le\rad(H)$, since an $H$-path is a $G$-path. The
+vertex $v$ has a neighbor $y$ in $H$ (as $G$ is connected and
+nontrivial), and $y\in V(H)$, so
+$d_G(c,v)\le d_G(c,y)+1\le\rad(H)+1$. Hence
+$\ecc_G(c)\le\rad(H)+1$ and $\rad(G)\le\ecc_G(c)\le\rad(H)+1$.
+\end{proof}
+
+\begin{lemma}[The radius-drop case] \label{lem:dropcase}
+Let $G$ be connected and nontrivial, let $v_r$ be a vertex with
+$H=G-v_r$ connected, and suppose $\rad(H)<\rad(G)$ and
+$2\le\rad(G)$. Then $\tree(G)\ge 2\rad(G)-1$.
+\end{lemma}
+
+\begin{proof}
+Write $r=\rad(G)$. By Lemma~\ref{lem:drop1},
+$\rad(G)\le\rad(H)+1$, so $\rad(H)=r-1$. Let $v_0$ be a center of $H$.
+
+\emph{Step 1: $d_G(v_0,v_r)=r$.} Let $y$ be a neighbor of $v_r$ in
+$H$. Then
+$d_G(v_0,v_r)\le d_G(v_0,y)+1\le d_H(v_0,y)+1\le\rad(H)+1=r$.
+Conversely let $z$ be a farthest vertex from $v_0$ in $G$, so
+$d_G(v_0,z)=\ecc_G(v_0)\ge r$. If $z\ne v_r$ then $z\in V(H)$ and
+$d_G(v_0,z)\le d_H(v_0,z)\le r-1$, a contradiction. Hence $z=v_r$ and
+$d_G(v_0,v_r)\ge r$.
+
+Let $q=q_0q_1\dots q_r$ be a geodesic from $v_0=q_0$ to $v_r=q_r$
+(length $r$). Let $w$ be a farthest vertex from $q_2$ in $G$; then
+$d_G(q_2,w)=\ecc_G(q_2)\ge\rad(G)=r$. Since
+$d_G(q_2,v_r)=r-2<r$ by Lemma~\ref{lem:geo}, $w\ne v_r$. Let
+$p=p_0p_1\dots p_s$ be a geodesic from $v_0=p_0$ to $w$.
+
+\emph{Step 2: the length of $p$.} Since $w\in V(H)$,
+$s=d_G(v_0,w)\le d_H(v_0,w)\le\rad(H)=r-1$. Also
+$r\le d_G(q_2,w)\le d_G(q_2,v_0)+d_G(v_0,w)=2+s$, so
+\begin{equation}
+  r-2\le s\le r-1. \label{eq:slen}
+\end{equation}
+
+\emph{Step 3: positive parts are disjoint.} For $j,k\ge1$ we cannot
+have $q_j=p_k$. Indeed, if $q_j=p_k$ then Lemma~\ref{lem:geo} gives
+$j=d_G(v_0,q_j)=d_G(v_0,p_k)=k$, and
+$d_G(p_j,w)=s-j$ by Lemma~\ref{lem:geo}. If $j=1$ then
+$r\le d_G(q_2,w)\le d_G(q_2,q_1)+d_G(q_1,w)=1+(s-1)=s\le r-1$,
+a contradiction. If $j\ge2$ then
+$r\le d_G(q_2,w)\le d_G(q_2,q_j)+d_G(q_j,w)=(j-2)+(s-j)=s-2\le r-3$,
+a contradiction.
+
+\emph{Step 4: cross edges.} If $j,k\ge1$ and $q_jp_k$ is an edge, then
+$j=k=1$ and $s=r-1$. Indeed, the triangle inequality through $v_0$
+gives $j\le k+1$ and $k\le j+1$. If $j\ge2$ then
+\begin{align*}
+r\le d_G(q_2,w)&\le d_G(q_2,q_j)+d_G(q_j,p_k)+d_G(p_k,w)\\
+&=(j-2)+1+(s-k)=s+(j-k-1)\le s\le r-1,
+\end{align*}
+using $k\ge j-1$, a contradiction; hence $j=1$. If $k\ge2$ then
+$k\le j+1=2$, so $k=2$, and
+$r\le d_G(q_2,w)\le d_G(q_2,q_1)+d_G(q_1,p_2)+d_G(p_2,w)
+=1+1+(s-2)=s\le r-1$, a contradiction; hence $k=1$. Finally
+$r\le d_G(q_2,w)\le d_G(q_2,q_1)+d_G(q_1,p_1)+d_G(p_1,w)
+=1+1+(s-1)=s+1$, so $s\ge r-1$, and $s=r-1$ by \eqref{eq:slen}.
+
+\emph{Step 5: the path.} We distinguish two cases.
+
+Suppose first that $q_1p_1$ is an edge and $s\ge1$. Consider the path
+\[
+  C:\quad q_r,q_{r-1},\dots,q_1,p_1,\dots,p_s.
+\]
+Its vertices are distinct by Step~3 and the fact that $q$ and $p$ are
+paths. We claim $C$ is chordless. An edge between two vertices of $C$
+either lies inside $\{q_1,\dots,q_r\}$, inside $\{p_1,\dots,p_s\}$, or
+crosses between them. In the first two cases Lemma~\ref{lem:geotree}
+applied to $q$ and $p$ shows the edge joins consecutive vertices of
+$q$ (resp.\ $p$), which are consecutive in $C$. In the crossing case
+Step~4 forces the endpoints to be $q_1,p_1$, consecutive in $C$ by
+construction. By Step~4, $s=r-1$, so $C$ has $r+s=2r-1$ vertices. By
+Lemma~\ref{lem:geotree}, $\tree(G)\ge 2r-1$.
+
+Suppose instead that $q_1p_1$ is not an edge, or $s=0$. Consider
+\[
+  C:\quad q_r,\dots,q_0=v_0=p_0,p_1,\dots,p_s.
+\]
+Again $C$ is a path with distinct vertices (Step~3). An edge between
+vertices of $C$ inside the $q$-segment or inside the $p$-segment joins
+consecutive vertices by Lemma~\ref{lem:geotree}. An edge between
+$q_j$ ($j\ge1$) and $p_k$ ($k\ge1$) would, by Step~4, give
+$q_1p_1$ an edge and $s=r-1\ge1$, contrary to the case assumption.
+Hence $C$ is chordless, with $r+s+1\ge r+(r-2)+1=2r-1$ vertices by
+\eqref{eq:slen}. Again $\tree(G)\ge 2r-1$ by Lemma~\ref{lem:geotree}.
+\end{proof}
+
+\begin{theorem}[Erd\H{o}s--Saks--S\'os \cite{ess1986}, Chung's proof]
+\label{thm:ess}
+For every finite connected simple graph $G$,
+$2\rad(G)-1\le\tree(G)$.
+\end{theorem}
+
+\begin{proof}
+Strong induction on $|V(G)|$. If $|V(G)|=1$ then $\rad(G)=0$ and
+$\tree(G)\ge1\ge 2\rad(G)-1$. Otherwise $G$ is nontrivial; choose a
+non-cut vertex $v_r$ by Lemma~\ref{lem:noncut} and put $H=G-v_r$,
+which is connected with $|V(H)|<|V(G)|$. By induction,
+$2\rad(H)-1\le\tree(H)\le\tree(G)$ (Lemma~\ref{lem:mono}(i)). If
+$\rad(G)\le\rad(H)$ we are done. Otherwise $\rad(H)<\rad(G)$. If
+$\rad(G)\le1$ then $2\rad(G)-1\le1\le\tree(G)$ (a singleton induces a
+tree). If $\rad(G)\ge2$, Lemma~\ref{lem:dropcase} gives the bound.
+\end{proof}
+
+\section{Gebendorfer's cut-vertex theorem}
+
+This section proves \eqref{eq:geb} \cite{gebendorfer}: a connected
+graph with a cut vertex $c$ satisfies $\tree(G)\ge 2\rad(G)$. The proof
+is by strong induction on $|V(G)|$, by contradiction from a minimal
+counterexample. We first isolate the ingredients.
+
+\begin{lemma}[Twice the radius bounds the order] \label{lem:twocard}
+For every finite connected $G$, $2\rad(G)\le |V(G)|$.
+\end{lemma}
+
+\begin{proof}
+If $\rad(G)=0$ this is clear. Let $r=\rad(G)\ge1$, let $c$ be a
+center, and let $a$ be a farthest vertex from $c$, so $d_G(c,a)=r$.
+Let $n$ be the second vertex on a geodesic from $c$ to $a$, and let
+$b$ be a farthest vertex from $n$; then $d_G(n,b)=\ecc_G(n)\ge r$.
+Let $P$ be a geodesic from $n$ to $a$ (length $r-1$) and $Q$ a
+geodesic from $c$ to $b$ (length $L=d_G(c,b)\le r$).
+
+The supports of $P$ and $Q$ are disjoint. Otherwise let $z$ lie on
+both. By Lemma~\ref{lem:geo},
+$d_G(n,z)+d_G(z,a)=r-1$ and $d_G(c,z)+d_G(z,b)=L$. The triangle
+inequalities $r=d_G(c,a)\le d_G(c,z)+d_G(z,a)$ and
+$r\le d_G(n,b)\le d_G(n,z)+d_G(z,b)$ sum to
+$2r\le (r-1)+L\le 2r-1$, impossible.
+
+Now $|V(P)|=r$ and $|V(Q)|=L+1$, disjoint, so
+$|V(G)|\ge r+L+1$. Also $r\le d_G(n,b)\le d_G(n,c)+d_G(c,b)=1+L$, so
+$L\ge r-1$ and $|V(G)|\ge 2r$.
+\end{proof}
+
+\begin{corollary}[Trees] \label{cor:tree}
+If $G$ is a tree then $2\rad(G)\le\tree(G)$.
+\end{corollary}
+
+\begin{proof}
+For a tree $\tree(G)=|V(G)|$, since $G$ itself is an induced tree and
+no induced subtree has more vertices than $G$. The bound follows from
+Lemma~\ref{lem:twocard}.
+\end{proof}
+
+\begin{lemma}[The neighbor of a geodesic's start] \label{lem:adjstart}
+Let $q$ be a geodesic from $c$ to $b$ and let $z\in V(q)$ with $cz$ an
+edge. Then $z$ is the second vertex of $q$.
+\end{lemma}
+
+\begin{proof}
+If $q$ has length $0$ then $b=c$ and $z=c$, contradicting that $cz$ is
+an edge. Otherwise let $n$ be the second vertex and $q'$ the tail
+geodesic from $n$ to $b$. Then $z\ne c$, so $z\in V(q')$, and by
+Lemma~\ref{lem:geo}, $d_G(n,z)+d_G(z,b)=d_G(n,b)$ while
+$d_G(c,b)=1+d_G(n,b)$. The triangle inequality gives
+$1+d_G(n,b)=d_G(c,b)\le d_G(c,z)+d_G(z,b)=1+d_G(b,z)$, so
+$d_G(n,z)=0$ and $z=n$.
+\end{proof}
+
+\begin{lemma}[A radius drop gives a center with a unique farthest
+vertex] \label{lem:dropwitness}
+Let $G$ be connected, let $x$ be a vertex with $H=G-x$ connected, and
+suppose $1\le\rad(G)$ and $\rad(H)\le\rad(G)-1$. Then there is a
+center $c$ of $G$, $c\ne x$, with $d_G(c,x)=\rad(G)$ and
+$d_G(c,z)\le\rad(G)-1$ for all $z\ne x$.
+\end{lemma}
+
+\begin{proof}
+Let $c$ be a center of $H$ (viewed as a vertex of $G$; $c\ne x$). For
+$z\ne x$,
+$d_G(c,z)\le d_H(c,z)\le\rad(H)\le\rad(G)-1$. Let $y$ be a neighbor of
+$x$; then $y\ne x$ and
+$d_G(c,x)\le d_G(c,y)+1\le\rad(G)$. Hence $\ecc_G(c)\le\rad(G)$, so
+$c$ is a center of $G$. A farthest vertex $z$ from $c$ in $G$ satisfies
+$d_G(c,z)=\rad(G)$; it cannot differ from $x$ (else the distance is
+at most $\rad(G)-1$), so $z=x$ and $d_G(c,x)=\rad(G)$.
+\end{proof}
+
+\subsection{Separation at a cut vertex}
+
+For a vertex $c$ and $a\ne c$ define the \emph{side} of $a$ at $c$ by
+\[
+  S(c,a)=\{c\}\cup\{z\ne c: z\text{ reachable from }a\text{ in }G-c\}.
+\]
+
+\begin{lemma}[Tails of geodesics in a deletion graph] \label{lem:tail}
+Let $p$ be a geodesic from $c$ to $a$ with $a\ne c$, and let
+$z\in V(p)$, $z\ne c$. Then $z$ and $a$ are reachable in $G-c$.
+\end{lemma}
+
+\begin{proof}
+The subpath of $p$ from $z$ to $a$ lies in $G-c$: a geodesic is a
+path, so $c$, occurring only as its first vertex, does not occur
+again.
+\end{proof}
+
+\begin{lemma}[Distances through a cut vertex] \label{lem:separated}
+Let $a,b\ne c$ be non-reachable in $G-c$, with $G$ connected. Then
+$d_G(a,b)=d_G(a,c)+d_G(c,b)$.
+\end{lemma}
+
+\begin{proof}
+Let $p$ be a geodesic from $a$ to $b$. If $c\notin V(p)$ then $p$
+lies in $G-c$, joining $a$ to $b$, a contradiction. Hence
+$c\in V(p)$ and Lemma~\ref{lem:geo} gives the equality.
+\end{proof}
+
+\begin{corollary}[Two branches at a cut vertex] \label{cor:branches}
+Let $G$ be connected and let $a,b\ne c$ be non-reachable in $G-c$.
+Then $d_G(c,a)+d_G(c,b)+1\le\tree(G)$.
+\end{corollary}
+
+\begin{proof}
+Let $p,q$ be geodesics from $c$ to $a$ and from $c$ to $b$. They meet
+only at $c$: a common vertex $z\ne c$ would, by Lemma~\ref{lem:tail},
+join $a$ to $b$ in $G-c$. There is no edge between $V(p)\setminus\{c\}$
+and $V(q)\setminus\{c\}$: such an edge, with Lemma~\ref{lem:tail} on
+both sides, also joins $a$ to $b$ in $G-c$. Reverse $p$ to a geodesic
+from $a$ to $c$ and attach it to the tree $G[V(q)]$
+(Lemma~\ref{lem:geotree}) via Lemma~\ref{lem:attach}: the hypotheses
+hold by the two observations. The union has
+$(d_G(c,a)+1)+(d_G(c,b)+1)-1$ vertices, proving the bound.
+\end{proof}
+
+\begin{lemma}[Radius does not decrease under domination]
+\label{lem:dominated}
+Let $G$ be connected and $S\subseteq V(G)$ with $G[S]$ connected.
+Suppose that for every $v\in S$ and every $z\notin S$ there is
+$w\in S$ with $d_G(v,z)\le d_G(v,w)$. Then
+$\rad(G)\le\rad(G[S])$.
+\end{lemma}
+
+\begin{proof}
+Let $v\in S$ be a center of $G[S]$ and let $z$ be a farthest vertex
+from $v$ in $G$. Then $\rad(G)\le d_G(v,z)$. If $z\in S$, then
+$d_G(v,z)\le d_{G[S]}(v,z)\le\rad(G[S])$, since a geodesic in $G[S]$
+is a walk in $G$. If $z\notin S$, choose $w\in S$ as in the hypothesis;
+then $d_G(v,z)\le d_G(v,w)\le d_{G[S]}(v,w)\le\rad(G[S])$.
+\end{proof}
+
+We now use a minimal-counterexample hypothesis. In the proof of
+Theorem~\ref{thm:geb} it will hold by strong induction:
+\[
+\tag*{$\ast$}
+\begin{minipage}{0.85\textwidth}
+every proper connected induced subgraph $G[S]$, $S\ne V(G)$, having a
+cut vertex satisfies $2\rad(G[S])\le\tree(G[S])$.
+\end{minipage}
+\]
+
+\begin{lemma}[Two-side reduction] \label{lem:twoside}
+Let $G$ be connected with $\rad(G)\ge2$ and $\tree(G)<2\rad(G)$,
+satisfying $(\ast)$. Let $c$ be a cut vertex. Then there exist
+$a,b\ne c$, non-reachable in $G-c$, and a geodesic $q$ from $c$ to
+$b$ such that
+\[
+  d_G(c,b)+2\le d_G(c,a)\qquad\text{and}\qquad
+  V(G)=S(c,a)\cup V(q).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $a$ be a farthest vertex from $c$, so
+$d_G(c,a)=\ecc_G(c)\ge\rad(G)$. Since $G-c$ is disconnected, some
+vertex of $G-c$ is not reachable from $a$ in $G-c$; choose such a $b$
+maximizing $d_G(c,b)$. By Corollary~\ref{cor:branches},
+$d_G(c,a)+d_G(c,b)+1\le\tree(G)<2\rad(G)\le2d_G(c,a)$, whence
+$d_G(c,b)+2\le d_G(c,a)$. Let $q$ be a geodesic from $c$ to $b$ and
+put $U=S(c,a)\cup V(q)$.
+
+$G[U]$ is connected: $G[S(c,a)]$ is connected (every vertex of the
+side is joined to $c$ by a geodesic from $c$ whose vertices after $c$
+remain reachable to $a$ in $G-c$, by Lemma~\ref{lem:tail}, hence lie
+in the side) and $G[V(q)]$ is connected, and they share $c$.
+Moreover $c$ is a cut vertex of $G[U]$: $a,b\in U$ are non-reachable
+in $G-c$, hence in $U-c$.
+
+Every vertex outside $U$ is dominated in the sense of
+Lemma~\ref{lem:dominated}. Let $v\in U$ and $z\notin U$. Then
+$z\ne c$ and $z$ is not reachable from $a$ in $G-c$ (else
+$z\in S(c,a)$), so by maximality of $b$, $d_G(c,z)\le d_G(c,b)$; also
+$d_G(c,z)\le d_G(c,a)$ since $a$ is farthest from $c$. If
+$v\in S(c,a)$, take $w=b$: if $v=c$ then
+$d_G(v,z)=d_G(c,z)\le d_G(c,b)=d_G(v,b)$; otherwise $v$ and $b$ are
+separated in $G-c$ (as $v$ reaches $a$ there and $b$ does not), so by
+Lemma~\ref{lem:separated},
+$d_G(v,b)=d_G(v,c)+d_G(c,b)$, while
+$d_G(v,z)\le d_G(v,c)+d_G(c,z)\le d_G(v,c)+d_G(c,b)$. If
+$v\notin S(c,a)$, then $v\in V(q)$ and $v\ne c$, and $v$ is separated
+from $a$ in $G-c$; taking $w=a$ gives the same estimate with $a$ in
+place of $b$.
+
+Hence $\rad(G)\le\rad(G[U])$ by Lemma~\ref{lem:dominated}. If
+$U\ne V(G)$ then $G[U]$ is a proper connected induced subgraph with a
+cut vertex, so $(\ast)$ gives
+$2\rad(G)\le2\rad(G[U])\le\tree(G[U])\le\tree(G)$ (Lemma~\ref{lem:mono}(i)),
+contradicting $\tree(G)<2\rad(G)$. Thus $U=V(G)$.
+\end{proof}
+
+\subsection{The maximal core}
+
+Call a set $K\subseteq V(G)$ \emph{deletion-connected} if $|K|\ge3$,
+$G[K]$ is connected, and $G[K]-x$ is connected for every $x\in K$.
+
+\begin{lemma}[Existence of a maximal core] \label{lem:core}
+If $G$ is not acyclic, there is a deletion-connected set $K$ of
+maximum cardinality among deletion-connected sets.
+\end{lemma}
+
+\begin{proof}
+A non-acyclic finite graph contains a cycle $C$: vertices
+$x_0,\dots,x_m=x_0$, $m\ge3$, distinct except at the ends. Its
+support $S$ has $|S|\ge3$ and $G[S]$ is connected. Deleting any
+$x\in S$ leaves the rest of the cycle, a path through all remaining
+vertices of $S$, so $G[S]-x$ is connected: $S$ is deletion-connected.
+The family of deletion-connected sets is nonempty and finite; take
+$K$ of maximum cardinality.
+\end{proof}
+
+\begin{lemma}[Paths between core vertices stay in the core]
+\label{lem:corepath}
+Let $K$ be a deletion-connected set of maximum cardinality, and let
+$p$ be a path between two distinct vertices $a,b\in K$. Then
+$V(p)\subseteq K$.
+\end{lemma}
+
+\begin{proof}
+Put $U=K\cup V(p)$. We show $U$ is deletion-connected; maximality then
+forces $U=K$. Connectedness of $G[U]$ is clear: $G[K]$ and $G[V(p)]$
+are connected and share $a$. Fix $x\in U$; we show $G[U]-x$ is
+connected by joining every vertex to a fixed $y\in K\setminus\{x\}$
+(exists as $|K|\ge3$).
+
+Between any two vertices of $K\setminus\{x\}$ there is a walk in $K$
+avoiding $x$: if $x\in K$ use connectedness of $G[K]-x$; if
+$x\notin K$ use connectedness of $G[K]$.
+
+Let $z\in U\setminus\{x\}$. If $z\in K$ we are done by the claim. If
+$z\in V(p)$, split $p$ at $z$ into the prefix $p_1$ from $a$ to $z$
+and the suffix $p_2$ from $z$ to $b$; they share only $z$ (a path has
+distinct vertices). If $x\notin V(p_1)$, join $y$ to $a$ in $K$
+avoiding $x$ (note $a\ne x$, as $a\in V(p_1)$) and follow $p_1$. If
+$x\in V(p_1)$, then $x\notin V(p_2)$ (else $x=z$, excluded), so
+$b\ne x$; join $y$ to $b$ in $K$ avoiding $x$ and follow $p_2$
+backwards from $b$ to $z$. In all cases $z$ is joined to $y$ in
+$G[U]-x$, so $G[U]-x$ is connected. Also $|U|\ge|K|\ge3$. By maximal
+cardinality $U=K$.
+\end{proof}
+
+\begin{lemma}[Unique attachment to the core] \label{lem:unique}
+Let $K$ be as in Lemma~\ref{lem:corepath}. Let $z,w\notin K$ be
+reachable from each other in $G-K$, and suppose $az$ and $bw$ are
+edges with $a,b\in K$. Then $a=b$.
+\end{lemma}
+
+\begin{proof}
+Take a path $p$ in $G-K$ from $z$ to $w$. Prepending $az$ and
+appending $bw$ gives a path from $a$ to $b$ (the vertices are distinct:
+$a,b\in K$ are outside $V(p)\subseteq V(G)\setminus K$, and $a\ne b$ by
+assumption for contradiction). If $a\ne b$, Lemma~\ref{lem:corepath}
+forces $V(p')\subseteq K$, but $z\in V(p')$ and $z\notin K$, a
+contradiction. Hence $a=b$.
+\end{proof}
+
+\begin{lemma}[Two neighbors in the core] \label{lem:twoneigh}
+Let $K$ be deletion-connected. Every $c\in K$ has two distinct
+neighbors in $K$.
+\end{lemma}
+
+\begin{proof}
+Work in $G[K]$. Pick $d\in K$, $d\ne c$ ($|K|\ge3$). A path in $G[K]$
+from $c$ to $d$ has a second vertex $u$ adjacent to $c$. Pick
+$e\in K$ distinct from $c$ and $u$. Since $G[K]-u$ is connected, $c$
+and $e$ are joined there by a path starting with an edge $cv$ with
+$v\ne u$. Then $u,v$ are two distinct neighbors of $c$ in $K$.
+\end{proof}
+
+\begin{lemma}[Outside attachment] \label{lem:outside}
+Let $G$ be connected, let $K$ be a deletion-connected set of maximum
+cardinality, and let $z\notin K$. Then there exist $c\in K$ and
+$w\notin K$ such that $z$ reaches $w$ in $G-K$, $cw$ is an edge, and
+for every $v\in K$ with $v\ne c$, $z$ does not reach $v$ in $G-c$.
+\end{lemma}
+
+\begin{proof}
+Let $C$ be the set of vertices outside $K$ reachable from $z$ in
+$G-K$; $C$ is nonempty and proper ($K$ is nonempty and disjoint from
+$C$). Take a path in $G$ from $z$ to a vertex of $K$ and let $cw$ be
+its first edge leaving $C$: $w\in C$, $c\notin C$, $cw$ an edge. If
+$c\notin K$ then $c$ reaches $z$ in $G-K$ via $w$, so $c\in C$, a
+contradiction; hence $c\in K$, and $z$ reaches $w$ in $G-K$ by
+definition of $C$.
+
+Suppose, for $v\in K$, $v\ne c$, that $z$ reaches $v$ in $G-c$ by a
+walk $W$. We show every vertex of $W$ lies in $C$, contradicting
+$v\in K$. It suffices that $C$ is closed under adjacency in $G-c$
+(Lemma~\ref{lem:closed}): let $u\in C$ and $ut$ an edge with $t\ne c$.
+If $t\notin K$ then $t$ reaches $z$ in $G-K$ through $u$, so $t\in C$.
+If $t\in K$, then $t\ne c$, $u$ and $w$ are reachable in $G-K$ (both
+in $C$), the edges are $tu$ and $cw$, and Lemma~\ref{lem:unique} gives
+$t=c$, a contradiction. Hence $t\in C$, and $v\in C$ follows, absurd.
+\end{proof}
+
+\begin{lemma}[The shallow geodesic meets the core only at its root]
+\label{lem:shallow}
+Let $G$ be connected, $K$ deletion-connected of maximum cardinality,
+$c\in K$ a cut vertex, and $a,b\ne c$ non-reachable in $G-c$ with a
+geodesic $q$ from $c$ to $b$ such that every vertex lies in
+$S(c,a)\cup V(q)$. Then every vertex of $K$ lies in $S(c,a)$, and
+$V(q)\cap K=\{c\}$.
+\end{lemma}
+
+\begin{proof}
+Vertices of $K\setminus\{c\}$ are pairwise reachable in $G-c$ (a path
+in $G[K]-c$). If some $z\in K$ lay outside $S(c,a)$, then $z\ne c$ and
+no neighbor $w$ of $c$ in $K$ lies in $S(c,a)$ either (else $z$ would
+reach $a$ in $G-c$ through $w$). By hypothesis such a $w$ lies on
+$q$, and Lemma~\ref{lem:adjstart} makes $w$ the second vertex of $q$.
+But $c$ has two distinct neighbors in $K$ by Lemma~\ref{lem:twoneigh},
+both forced to equal that second vertex: a contradiction. Hence
+$K\subseteq S(c,a)$.
+
+If $z\in V(q)\cap K$ with $z\ne c$, then $z\in S(c,a)$ by the above,
+so $a$ reaches $z$ in $G-c$; by Lemma~\ref{lem:tail} $z$ reaches $b$
+in $G-c$, joining $a$ to $b$ there, a contradiction. Hence
+$V(q)\cap K=\{c\}$.
+\end{proof}
+
+\subsection{Pendant geodesics at the core}
+
+For $c\in K$ we use a geodesic $P_c$ from $c$ to an endpoint
+$e_c$ (possibly of length $0$). The family satisfies:
+\begin{enumerate}[label=(P\arabic*)]
+\item $P_c$ is a geodesic from $c$ to $e_c$;
+\item $V(P_c)\cap K=\{c\}$;
+\item (\emph{closed tail}) if $z\in V(P_c)$, $z\ne c$, and $zw$ is an
+  edge, then $w\in V(P_c)$;
+\item (\emph{rest}) for $z\notin V(P_c)$, $z\ne c$, and $v\in
+  K\setminus\{c\}$, $z$ reaches $v$ in $G-c$;
+\item (\emph{depth gap}) if $|P_c|>0$ there is a vertex $a$ with
+  $d_G(c,a)\ge |P_c|+2$;
+\item (\emph{cover}) every vertex lies on some $P_c$.
+\end{enumerate}
+In addition we assume the \emph{deletion-center property}: for every
+$x$ with $G-x$ connected and having a cut vertex, there is a center
+$w$ of $G$ with $d_G(w,x)=\rad(G)$ and $d_G(w,z)\le\rad(G)-1$ for all
+$z\ne x$. Lemma~\ref{lem:dropwitness} yields this property from
+$(\ast)$ whenever $\rad(G)\ge1$ and $\tree(G)<2\rad(G)$, as shown in
+the proof of Theorem~\ref{thm:geb}. We also assume $1\le\rad(G)$ and
+that $G$ has a cut vertex.
+
+\begin{lemma}[Existence of the pendant family] \label{lem:family}
+Let $G$ be connected, $\rad(G)\ge2$, $\tree(G)<2\rad(G)$, satisfying
+$(\ast)$, and let $K$ be a deletion-connected set of maximum
+cardinality. Then a family $(P_c)_{c\in K}$ satisfying (P1)--(P6)
+exists.
+\end{lemma}
+
+\begin{proof}
+For $c\in K$: if $c$ is not a cut vertex take $P_c$ trivial (length
+$0$ at $c$); (P1)--(P3) and (P5) are vacuous or trivial, and (P4)
+holds since $G-c$ is connected. If $c$ is a cut vertex, apply
+Lemma~\ref{lem:twoside} to get $a,b,q$ and set $P_c=q$, $e_c=b$.
+(P1) is clear; (P2) is Lemma~\ref{lem:shallow}. For (P3), let
+$z\in V(q)$, $z\ne c$, with edge $zw$; if $w\notin V(q)$ then
+$w\in S(c,a)$ by the covering in Lemma~\ref{lem:twoside}, and $w\ne c$
+as $c\in V(q)$. In $G-c$, $w$ reaches $a$ (side), $z$ reaches $b$
+(Lemma~\ref{lem:tail}), and $wz$ is an edge, joining $a$ to $b$:
+a contradiction. For (P4), $z\notin V(q)$ lies in $S(c,a)$ and $v\in
+K\setminus\{c\}$ lies in $S(c,a)$ by Lemma~\ref{lem:shallow}, so $z$
+reaches $v$ in $G-c$ via $a$. (P5) is the gap in
+Lemma~\ref{lem:twoside} with witness $a$, since
+$|q|=d_G(c,b)$.
+
+For (P6), let $z$ be a vertex. If $z\in K$ then $z\in V(P_z)$. If
+$z\notin K$, Lemma~\ref{lem:outside} gives $c\in K$ such that $z$
+reaches no other core vertex in $G-c$. If $z\notin V(P_c)$, property
+(P4) for $c$ (with any $v\in K\setminus\{c\}$, which exists as
+$|K|\ge3$) makes $z$ reach $v$ in $G-c$, a contradiction. Hence
+$z\in V(P_c)$.
+\end{proof}
+
+From now on fix $G$, $K$ and $(P_c)$ as above, satisfying (P1)--(P6)
+and the deletion-center property.
+
+\begin{lemma}[Tails are separated] \label{lem:tailsep}
+Let $z\in V(P_c)$, $z\ne c$, and $v\notin V(P_c)$ with $v\ne c$. Then
+$z$ does not reach $v$ in $G-c$. Consequently (Lemma~\ref{lem:separated}),
+for $v\in K$ and $z\in V(P_c)$,
+$d_G(v,z)=d_G(v,c)+d_G(c,z)$, with the obvious interpretation if
+$v=c$ or $z=c$.
+\end{lemma}
+
+\begin{proof}
+The set $V(P_c)\setminus\{c\}$, as a subset of $V(G-c)$, is closed
+under adjacency in $G-c$ by (P3) (neighbors in $G-c$ are neighbors in
+$G$). By Lemma~\ref{lem:closed}, anything reachable from $z$ in $G-c$
+stays in it; $v$ is not in it, proving separation. The distance
+formula is Lemma~\ref{lem:separated}.
+\end{proof}
+
+\begin{lemma}[Disjoint supports] \label{lem:disjoint}
+For distinct $c,d\in K$, $V(P_c)\cap V(P_d)=\emptyset$. In particular
+the endpoints $e_c$ are distinct for distinct $c$ when the paths are
+positive (indeed whenever the endpoints lie on the respective
+supports).
+\end{lemma}
+
+\begin{proof}
+If $z\in V(P_c)\cap V(P_d)$, Lemma~\ref{lem:tailsep} applied both
+ways gives $d_G(d,c)=d_G(d,z)\le d_G(d,c)+d_G(c,z)$ and
+$d_G(c,z)=d_G(c,d)+d_G(d,z)$ (using symmetry), forcing
+$d_G(c,d)=0$, so $c=d$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Centers lie in the core] \label{lem:center}
+Every center of $G$ lies in $K$.
+\end{lemma}
+
+\begin{proof}
+Let $v$ be a center, $v\notin K$. By (P6), $v\in V(P_c)$ for some $c$,
+and $v\ne c$, so $|P_c|>0$ by (P1) and $d_G(c,v)>0$. By (P5) choose
+$a$ with $d_G(c,a)\ge|P_c|+2$, and let $f$ be a farthest vertex from
+$c$, so $d_G(c,f)=\ecc_G(c)\ge d_G(c,a)$. If $f\in V(P_c)$ then
+$d_G(c,f)\le|P_c|$ (Lemma~\ref{lem:geo} on $P_c$), impossible; hence
+$f\notin V(P_c)$ and $f\ne c$. By Lemma~\ref{lem:tailsep} and
+Lemma~\ref{lem:separated},
+$d_G(v,f)=d_G(v,c)+d_G(c,f)>d_G(c,f)\ge\rad(G)$,
+but $v$ is a center, so $d_G(v,f)\le\rad(G)$: a contradiction.
+\end{proof}
+
+\begin{lemma}[Positive endpoints are leaves] \label{lem:leafend}
+If $|P_c|>0$ then $e_c$ has degree $1$ in $G$, and $G-e_c$ is
+connected.
+\end{lemma}
+
+\begin{proof}
+Since $|P_c|>0$, $e_c\notin K$ by (P2) and $e_c\ne c$. Every neighbor
+$w$ of $e_c$ lies on $P_c$ by (P3). The reversed path is a geodesic
+from $e_c$ to $c$, so by Lemma~\ref{lem:adjstart} $w$ is its second
+vertex, the predecessor of $e_c$ on $P_c$. That predecessor is indeed
+a neighbor, so $e_c$ has degree $1$. Deleting a leaf from a connected
+graph with at least two vertices leaves it connected: a path between
+two remaining vertices cannot pass through $e_c$ in its interior (that
+would need two distinct neighbors) and can be trimmed if $e_c$ is an
+endpoint. Hence $G-e_c$ is connected.
+\end{proof}
+
+\begin{lemma}[Deleting a zero root] \label{lem:zerodel}
+If $|P_a|=0$ for $a\in K$, then $G-a$ is connected.
+\end{lemma}
+
+\begin{proof}
+Let $u$ be a neighbor of $a$ in $K$ (Lemma~\ref{lem:twoneigh}). We
+join every $z\ne a$ to $u$ in $G-a$. By (P6), $z\in V(P_d)$ for some
+$d$; $d\ne a$, else $z=a$ since $|P_a|=0$. A path in $G[K]-a$ from
+$u$ to $d$ (both different from $a$) followed by the prefix of $P_d$
+from $d$ to $z$ lies in $G-a$: the prefix meets $K$ only at $d$ by
+(P2), and $d\ne a$. Hence $G-a$ is connected.
+\end{proof}
+
+\begin{lemma}[A positive tail survives a deletion] \label{lem:cutdel}
+Let $x$ be a vertex, $c,v\in K$ distinct, $|P_c|>0$, $c\ne x$,
+$e_c\ne x$, $v\ne x$. Then $G-x$ has a cut vertex (namely $c$).
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:tailsep}, $e_c\in V(P_c)$, $e_c\ne c$, and
+$v\notin V(P_c)$ (as $v\in K$, $v\ne c$, by (P2)), so $e_c$ and $v$
+are non-reachable in $G-c$. Both differ from $x$ by assumption, so
+they remain non-reachable in $(G-x)-c$, whose paths are paths in
+$G-c$. Hence $c$ is a cut vertex of $G-x$.
+\end{proof}
+
+\begin{lemma}[All pendant lengths are positive] \label{lem:allpos}
+$|P_c|>0$ for every $c\in K$.
+\end{lemma}
+
+\begin{proof}
+First some $|P_c|>0$. Otherwise (P6) gives $K=V(G)$ (every $z$ lies on
+a length-$0$ path, so $z$ is its root), and then for the assumed cut
+vertex $x$ of $G$, $G-x=G[K]-x$ is connected, a contradiction.
+
+Next, positivity propagates across edges of $K$: if $ab$ is an edge
+of $G[K]$ (i.e.\ $a,b\in K$ adjacent in $G$), $|P_a|=0$ and
+$|P_b|>0$, we get a contradiction. Choose $v\in K$ distinct from $a$
+and $b$ ($|K|\ge3$). By Lemma~\ref{lem:zerodel}, $G-a$ is connected;
+by Lemma~\ref{lem:cutdel} with $x=a$, $c=b$ (note $e_b\notin K$, so
+$e_b\ne a$) $G-a$ has a cut vertex. The deletion-center property
+gives a center $w$ of $G$ with $d_G(w,a)=\rad(G)$ and
+$d_G(w,e_b)\le\rad(G)-1$. By Lemma~\ref{lem:center}, $w\in K$. By
+Lemma~\ref{lem:tailsep},
+$d_G(w,e_b)=d_G(w,b)+|P_b|$ (since $d_G(b,e_b)=|P_b|$ by (P1)). Also
+$d_G(w,b)\ge d_G(w,a)-d_G(a,b)=\rad(G)-1$. Hence
+$d_G(w,e_b)\ge\rad(G)$, a contradiction.
+
+The set $\{c\in K:|P_c|>0\}$ is nonempty and, by the preceding
+paragraph, closed under adjacency in the connected graph $G[K]$.
+By Lemma~\ref{lem:closed} it is all of $K$.
+\end{proof}
+
+\begin{lemma}[Comparison of adjacent lengths] \label{lem:lengthle}
+If $a,b\in K$ are adjacent in $G$, then $|P_b|\le|P_a|$.
+\end{lemma}
+
+\begin{proof}
+Choose $d\in K$ with $d\ne a$ ($|K|\ge2$). By Lemma~\ref{lem:leafend},
+$G-e_a$ is connected. By Lemma~\ref{lem:cutdel} with $x=e_a$, $c=d$,
+$v=a$ (using $|P_d|>0$, $d\ne e_a$ as $e_a\notin K$, $e_d\ne e_a$ by
+Lemma~\ref{lem:disjoint} as $d\ne a$, and $a\ne e_a$), $G-e_a$ has a
+cut vertex. The deletion-center property gives a center $w$ with
+$d_G(w,e_a)=\rad(G)$ and $d_G(w,e_b)\le\rad(G)-1$ (note $e_b\ne e_a$
+since $a\ne b$). By Lemma~\ref{lem:center}, $w\in K$. By
+Lemma~\ref{lem:tailsep},
+$d_G(w,e_a)=d_G(w,a)+|P_a|=\rad(G)$ and
+$d_G(w,e_b)=d_G(w,b)+|P_b|$. Since $d_G(w,b)\ge d_G(w,a)-1$ (as
+$d_G(a,b)=1$), we get
+$|P_b|\le\rad(G)-1-d_G(w,b)\le\rad(G)-d_G(w,a)=|P_a|$.
+\end{proof}
+
+\begin{corollary}[Common length] \label{cor:common}
+There is $L>0$ with $|P_c|=L$ for all $c\in K$.
+\end{corollary}
+
+\begin{proof}
+Lemma~\ref{lem:lengthle} applied in both directions shows adjacent
+vertices of $K$ have equal lengths. Fix $a\in K$; the set
+$\{c:|P_c|=|P_a|\}$ is nonempty and closed under adjacency in the
+connected graph $G[K]$, hence equals $K$ by Lemma~\ref{lem:closed}.
+Take $L=|P_a|>0$ by Lemma~\ref{lem:allpos}.
+\end{proof}
+
+\begin{lemma}[Radius through the core] \label{lem:radcore}
+With $L$ as in Corollary~\ref{cor:common},
+$\rad(G)\le\rad(G[K])+L$.
+\end{lemma}
+
+\begin{proof}
+Let $v\in K$ be a center of $G[K]$ and $z$ a farthest vertex from $v$
+in $G$. By (P6), $z\in V(P_c)$ for some $c\in K$. By
+Lemma~\ref{lem:tailsep} and (P1),
+$d_G(v,z)=d_G(v,c)+d_G(c,z)\le d_{G[K]}(v,c)+L\le\rad(G[K])+L$,
+using $d_G(c,z)\le|P_c|=L$ and $d_G(v,c)\le d_{G[K]}(v,c)$. Since
+$\rad(G)\le d_G(v,z)$, the bound follows.
+\end{proof}
+
+\begin{lemma}[Lifting an induced tree of the core] \label{lem:lift}
+Let $B\subseteq K$ with $G[B]$ a tree. Then
+$|B|\cdot(L+1)\le\tree(G)$, where $L$ is the common length.
+\end{lemma}
+
+\begin{proof}
+For $T\subseteq B$ let $U(T)=B\cup\bigcup_{c\in T}V(P_c)$. We claim
+$G[U(T)]$ is a tree, by induction on $|T|$. For $T=\emptyset$,
+$U(T)=B$ and this is the hypothesis. Let $c\in B\setminus T$ and
+assume the claim for $T$. Attach the reversed geodesic $P_c$
+(from $e_c$ to $c$) to $G[U(T)]$ via Lemma~\ref{lem:attach}: $c\in
+U(T)$; a vertex of $P_c$ in $U(T)$ lies in $B$ (hence equals $c$ by
+(P2)) or in some $V(P_d)$, $d\in T$ (hence gives $c=d$ by
+Lemma~\ref{lem:disjoint}, excluded); and a neighbor $w$ in $U(T)$ of
+a vertex $z\in V(P_c)$, $z\ne c$, lies in $V(P_c)$ by (P3), hence
+equals $c$ by the previous sentence. Thus $G[U(T\cup\{c\})]$ is a
+tree.
+
+For $T=B$, $U(B)=\bigcup_{c\in B}V(P_c)$ (each root lies on its own
+path). The supports are pairwise disjoint by Lemma~\ref{lem:disjoint}
+and each has $L+1$ vertices by (P1), so
+$|U(B)|=|B|(L+1)\le\tree(G)$.
+\end{proof}
+
+\begin{theorem}[Gebendorfer's cut-vertex theorem \cite{gebendorfer}]
+\label{thm:geb}
+Let $G$ be a finite connected nontrivial simple graph with a cut
+vertex. Then $2\rad(G)\le\tree(G)$.
+\end{theorem}
+
+\begin{proof}
+Strong induction on $|V(G)|$. If $\rad(G)\le1$ then
+Lemma~\ref{lem:mono}(ii) gives $\tree(G)\ge\rad(G)+1\ge2\rad(G)$
+(check $\rad(G)=0$ and $\rad(G)=1$ separately). If $G$ is a tree,
+Corollary~\ref{cor:tree} applies. Assume $\rad(G)\ge2$, $G$ is not a
+tree, and for contradiction $\tree(G)<2\rad(G)$.
+
+For every proper $S\subsetneq V(G)$ with $G[S]$ connected and having a
+cut vertex, $|S|<|V(G)|$, so the induction hypothesis gives
+$2\rad(G[S])\le\tree(G[S])$: property $(\ast)$ holds. Consequently
+the deletion-center property holds: if $G-x$ is connected and has a
+cut vertex, $(\ast)$ applied to $S=V(G)\setminus\{x\}$ and
+Lemma~\ref{lem:mono}(i) give
+$2\rad(G-x)\le\tree(G-x)\le\tree(G)<2\rad(G)$, i.e.\
+$\rad(G-x)\le\rad(G)-1$, and Lemma~\ref{lem:dropwitness} concludes.
+
+Since $G$ is connected and not a tree, $G$ is not acyclic. Let $K$
+be a deletion-connected set of maximum cardinality
+(Lemma~\ref{lem:core}). Lemma~\ref{lem:twoside} applies at every cut
+vertex of $K$ (using $\rad(G)\ge2$, $\tree(G)<2\rad(G)$ and $(\ast)$),
+so Lemma~\ref{lem:family} yields a pendant family
+$(P_c)_{c\in K}$ satisfying (P1)--(P6). All of the lemmas of this
+subsection apply; in particular, by Corollary~\ref{cor:common} there
+is $L>0$ with $|P_c|=L$ for all $c\in K$, and by Theorem~\ref{thm:ess}
+applied to $G[K]$,
+\begin{equation}
+  2\rad(G[K])\le\tree(G[K])+1,\qquad
+  \rad(G)\le\rad(G[K])+L \label{eq:corebounds}
+\end{equation}
+(Lemma~\ref{lem:radcore}).
+
+Choose $B\subseteq K$ with $G[B]$ a tree and $|B|=\tree(G[K])$ (the
+maximum is attained). Lemma~\ref{lem:lift} gives
+$\tree(G)\ge\tree(G[K])\cdot(L+1)$. Also $\tree(G[K])\ge2$: $G[K]$ is
+connected with $|K|\ge3$, hence has an edge, whose ends induce a
+$K_2$. Write $t=\tree(G[K])$. If $\rad(G[K])\le1$ then
+$\tree(G)\ge2(L+1)\ge2\rad(G)$ by \eqref{eq:corebounds}. If
+$\rad(G[K])\ge2$ then $t\ge2\rad(G[K])-1\ge3$ by \eqref{eq:corebounds},
+and
+$t(L+1)\ge t+1+2L\ge2\rad(G[K])+2L\ge2\rad(G)$,
+where the first inequality is $tL\ge2L+1$, true since $t\ge3$ and
+$L\ge1$, and the second is $2\rad(G[K])\le t+1$ from
+\eqref{eq:corebounds}. In both cases $\tree(G)\ge2\rad(G)$,
+contradicting the assumption. Hence no counterexample exists.
+\end{proof}
+
+\section{The remaining cases}
+
+\begin{lemma}[Case $\rad(G)\le1$] \label{lem:rad1}
+If $G$ is connected and nontrivial with $\delta(G)>0$ and
+$\rad(G)\le1$, then $2\rad(G)/\delta(G)\le\tree(G)$.
+\end{lemma}
+
+\begin{proof}
+Since $\delta(G)\ge1$, $2\rad(G)/\delta(G)\le2\rad(G)$. If
+$\rad(G)=0$ the left side is $0$. If $\rad(G)=1$ then
+$\tree(G)\ge2$ by Lemma~\ref{lem:mono}(ii) (a center joined to a
+farthest vertex spans an induced edge), and $2\rad(G)/\delta(G)\le2$.
+\end{proof}
+
+\begin{lemma}[Case $\delta(G)\ge2$] \label{lem:delta2}
+If $G$ is connected and nontrivial with $2\le\delta(G)$, then
+$2\rad(G)/\delta(G)\le\tree(G)$.
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{lem:mono}(ii) gives $\rad(G)\le\tree(G)$, and
+$2\rad(G)/\delta(G)\le\rad(G)$ since $\delta(G)\ge2$ and
+$\rad(G)\ge0$.
+\end{proof}
+
+\begin{lemma}[Leaf neighbors are cut vertices] \label{lem:leafcut}
+If $G$ is connected with $\delta(G)=1$ and $|V(G)|\ge3$, then $G$ has
+a cut vertex.
+\end{lemma}
+
+\begin{proof}
+Let $u$ have degree $\delta(G)=1$, with unique neighbor $v$, and pick
+$w\ne u,v$. In $G-v$, a path from $u$ to $w$ would begin with an edge
+from $u$ to a vertex other than $v$ (namely its second vertex), but
+$u$'s only neighbor is the deleted $v$: no such path exists. Hence
+$v$ is a cut vertex.
+\end{proof}
+
+\section{Assembly}
+
+\begin{theorem}[WOWII Conjecture 84 \cite{delavina}] \label{thm:main}
+For every finite simple connected graph $G$ with $\delta(G)>0$,
+\[
+  \tree(G)\ \ge\ \frac{2\rad(G)}{\delta(G)}
+  \qquad\text{in }\mathbb{R}.
+\]
+\end{theorem}
+
+\begin{proof}
+Since $\delta(G)>0$, $G$ is nontrivial (a single vertex has degree
+$0$), and $\delta(G)\ge1$ in $\mathbb{R}$ gives
+$2\rad(G)/\delta(G)\le2\rad(G)$. It therefore suffices, in the cases
+below except where noted, to prove $2\rad(G)\le\tree(G)$ in
+$\mathbb{N}$.
+
+If $\rad(G)\le1$, Lemma~\ref{lem:rad1} concludes directly.
+
+Assume $\rad(G)\ge2$.
+
+If $G$ has a cut vertex, Theorem~\ref{thm:geb} gives
+$2\rad(G)\le\tree(G)$, and the reduction above concludes.
+
+Otherwise, if $2\le\delta(G)$, Lemma~\ref{lem:delta2} concludes
+directly.
+
+Otherwise $\delta(G)=1$. If $G$ is a tree, Corollary~\ref{cor:tree}
+gives $2\rad(G)\le\tree(G)$ and the reduction concludes. If $G$ is
+not a tree, then $\diam(G)\ge\rad(G)\ge2$ (Lemma~\ref{lem:mono}(i)),
+so a diametral geodesic has at least $3$ distinct vertices and
+$|V(G)|\ge3$. By Lemma~\ref{lem:leafcut} $G$ has a cut vertex,
+contradicting the assumption of this branch.
+
+All cases are exhausted, proving \eqref{eq:main}.
+\end{proof}
+
+\section{Formal verification}
+
+The corresponding statement has also been verified in Lean~4: for
+every finite simple connected graph with positive minimum degree, the
+formal theorem gives $2\rad(G)/\delta(G)\le\tree(G)$ in $\mathbb{R}$.
+The verification uses only the standard axioms \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}, with no
+\texttt{sorry} and no added axioms.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{delavina}
+  E.~DeLaVina, \emph{Written on the Wall II, Conjectures of
+  Graffiti.pc}, Conjecture~84.
+
+\bibitem{ess1986}
+  P.~Erd\H{o}s, M.~Saks, and V.~T.~S\'os, \emph{Maximum Induced Trees
+  in Graphs}, Journal of Combinatorial Theory, Series B~41 (1986),
+  Theorem~2.2; the proof is due to Fan Chung.
+
+\bibitem{gebendorfer}
+  J.~J.~Gebendorfer, \emph{Induced trees in graphs with a cut vertex:
+  A proof of Written on the Wall II, Conjecture 84}, manuscript
+  (2026).
+\end{thebibliography}
+
+\end{document}

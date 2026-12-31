@@ -1,0 +1,721 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\None}{\mathcal{N}_1}
+\newcommand{\Ntwo}{\mathcal{N}_2}
+\newcommand{\fnum}{f}
+\newcommand{\interval}[2]{[#1,#2]}
+\newcommand{\Pairs}{\operatorname{Pairs}}
+\newcommand{\good}{\text{good}}
+\setlength{\emergencystretch}{3em}
+\sloppy
+
+\title{Disproof and Complete Resolution of the Gurvich--Naumova
+Multiplicity Conjecture for 3-Good Partitions}
+\author{Rajveersinh Pardeshi \and Ayan Asthana}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+ProofGen Project
+\end{center}
+
+\noindent\textbf{MSC 2020:} Primary 05A18; Secondary 11B75.
+
+\noindent\textbf{Keywords:} set partitions, powers of three, zero-sum triples,
+multiplicity classification.
+
+\begin{abstract}
+A \emph{3-good} partition is a partition of a finite set of integers into
+parts of size at most $3$ whose sums are powers of $3$. Let $\fnum(n)$ denote
+the number of 3-good partitions of $[n]=\{1,\dots,n\}$. Gurvich and Naumova
+(arXiv:2508.00946v3) conjectured existence of a 3-good partition for every
+$n$, and multiplicity $\fnum(n)>2$ outside an explicit exceptional set.
+Existence was proved in 2026 by Bhattacharjee and Bhattacharya. We disprove
+the multiplicity assertion by showing $\fnum(3^t-6)=2$ for all $t\ge3$
+($21,75,237,723,\dots$), and we prove the complete classification:
+$\fnum(n)=1$ if and only if $n\in\None$; $\fnum(n)=2$ if and only if
+$n\in\Ntwo$; and $\fnum(n)\ge3$ otherwise, where
+$\None=\{1,2,3,4\}\cup\{3^t-4,3^t-2,3^t-1,3^t,3^t+1,3^t+2,3^t+3,3^t+5:t\ge2\}$
+and $\Ntwo=\{13\}\cup\{3^t-3:t\ge2\}\cup\{3^t-6:t\ge3\}$.
+We also repair two defects in Section~4 of Gurvich--Naumova.
+\end{abstract}
+
+\section{Introduction}
+
+For an integer $m\ge2$, an \emph{$m$-good} partition of $[n]$ is a partition
+into parts of size at most $m$ whose sums are powers of $m$. The problem
+originates with Skolem's 1957 work \cite{skolem} on distributing integers
+into pairs with prescribed differences, which led to partitions into
+$m$-good parts for small $m$. For $m=2$ a 3-good analogue is unique when it
+exists: the binary expansion forces each part. For $m\ge4$ there is an
+obstruction at $n=2(m^t+1)$: the triangular number
+$\sum_{x=1}^n x = n(n+1)/2 \equiv 3 \pmod m$, whereas a sum of powers of $m$
+is $0$ or $1 \pmod m$ (the only part that can contribute $1\pmod m$ is the
+singleton $\{1\}$). Hence no $m$-good partition exists for $m\ge4$ at those
+$n$. For $m=3$ the same congruence reads $3\equiv0\pmod3$, so the obstruction
+vanishes; $m=3$ is the threshold case.
+
+Gurvich and Naumova \cite{gurvich} studied 3-good partitions. A proposition
+due to Polubasoff recorded there says that a 3-good partition is determined
+by its set of $3$-element parts (the remaining elements are forced into
+pairs and singletons with power-of-three sums). Their Theorem~3 asserts
+$\fnum(n)=1$ for $n$ in their set
+$\mathcal{N}_u=\{1,2,3,4\}\cup\{3^t-4,3^t-2,3^t-1,3^t,3^t+1,3^t+2,3^t+3,3^t+5
+:t\ge2\}$, and $\fnum(n)=2$ for $n=13$ and $n=3^t-3$. They conjectured that
+$\fnum(n)>2$ for all other $n$.
+
+Bhattacharjee and Bhattacharya \cite{bb} proved existence unconditionally:
+every $[n]$ admits a 3-good partition. Their proof uses a reflection lemma
+and balanced zero-sum partitions; they do not address multiplicity. In this
+paper we resolve the multiplicity
+question completely: the Gurvich--Naumova multiplicity conjecture is false,
+and the true exceptional sets are $\None$ and $\Ntwo$ above.
+
+Throughout, $[a,b]$ denotes the integer interval, $[n]=\{1,\dots,n\}$,
+$[-l,l]=\{-l,\dots,l\}$, and $\sqcup$ denotes disjoint union.
+
+\section{Main theorem and disjointness of the exceptional sets}
+
+\begin{theorem}\label{thm:main}
+Let $\fnum(n)$ be the number of 3-good partitions of $[n]$, and define
+\begin{align*}
+\None&=\{1,2,3,4\}\cup\{3^t+c : t\ge2,\ c\in\{-4,-2,-1,0,1,2,3,5\}\},\\
+\Ntwo&=\{13\}\cup\{3^t-3:t\ge2\}\cup\{3^t-6:t\ge3\}.
+\end{align*}
+Then $\None\cap\Ntwo=\varnothing$, and for every $n\ge1$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item $\fnum(n)=1$ if and only if $n\in\None$;
+\item $\fnum(n)=2$ if and only if $n\in\Ntwo$;
+\item $\fnum(n)\ge3$ if $n\notin\None\cup\Ntwo$.
+\end{enumerate}
+In particular $\fnum(3^t-6)=2$ for all $t\ge3$, disproving the
+Gurvich--Naumova multiplicity conjecture.
+\end{theorem}
+
+Within $[1,26]$ one computes
+$\None\cap[1,26]=\{1,2,3,4,5,7,8,9,10,11,12,14,23,25,26\}$ and
+$\Ntwo\cap[1,26]=\{6,13,21,24\}$, which are disjoint. In general, clusters
+around distinct powers $3^t$ do not meet: the gap between consecutive powers
+is $2\cdot3^t\ge54$ for $t\ge2$, while all offsets lie in $[-6,5]$. At a fixed
+$3^t$ the offset sets $\{-4,-2,-1,0,1,2,3,5\}$ (for $\None$) and $\{-6,-3\}$
+(for $\Ntwo$) are disjoint, and $13$ does not coincide with
+$3^t-4=5,23,\dots$ or $3^t-6=21,\dots$. Hence
+$\None\cap\Ntwo=\varnothing$.
+
+\section{Preliminaries and cited results}
+
+\begin{definition}
+A \emph{3-good part} is a nonempty set of at most $3$ positive integers whose
+sum is a power of $3$. A \emph{3-good partition} of a set $S$ is a partition
+of $S$ into 3-good parts. Write $\fnum(n)$ for the number of 3-good
+partitions of $[n]$. A \emph{balanced partition} of $[-l,l]$ is a partition
+into parts that are either $\{0\}$ or $3$-element sets of sum $0$.
+\end{definition}
+
+We cite three established results of Bhattacharjee--Bhattacharya \cite{bb},
+labelled B1--B3. The proof of Theorem~\ref{thm:main} is complete modulo
+B1--B3.
+
+\begin{remark}[B1]
+(BB Lemmas~2.1--2.3.) \quad
+\textup{(i)} $[-l,l]$ admits a balanced partition if and only if
+$l\not\equiv2\pmod3$ (for $l\ge0$). \quad
+\textup{(ii)} For nonzero $s$ and $q\ge0$, the affine map
+$Z\mapsto 3^q+sZ$ sends balanced partitions to 3-good partitions
+($3$-element zero-sum parts map to parts of sum $3^{q+1}$; $\{0\}$ maps to
+$\{3^q\}$), and this transfer is injective on partitions. \quad
+\textup{(iii)} (Symmetric pairing.) Let $Q=3^q$ and
+$X\subseteq\interval{1}{Q-1}$ with $Q-X=X$. Then $X$ is 3-good via the pairs
+$\{x,Q-x\}$.
+\end{remark}
+
+\begin{remark}[B2: Reflection Lemma]
+(BB Lemma~3.1.) Let $T=3^t$, $j\ge0$, $D\subseteq\interval{1}{T-1}$, and
+$W\subseteq\interval{T+1}{T+j}\cup(T-D)$, where $T-D=\{T-d:d\in D\}$. Put
+\[
+E=\{x\in\interval{1}{T-1}:x\notin D,\ T-x\notin D\},\qquad
+F=\{d\in D:T-d\notin D\},
+\]
+\[
+R=\bigl(\{T\}\cup\interval{T+1}{T+j}\cup(T-D)\bigr)\setminus W.
+\]
+Then $\interval{1}{T+j}\setminus W=E\sqcup F\sqcup R$ and $E$ is 3-good by
+B1(iii) applied to $Q=T$ (indeed $T-E=E$). Good partitions of $E$, $F$, and
+$R$ combine independently, so multiplicities multiply.
+\end{remark}
+
+\begin{remark}[B3]
+(BB Theorem~1.2 and Proposition~4.1.) Every $[m]$ is 3-good. Moreover, for
+$m=3^s+j'$ with $s\ge1$, $j'\equiv2\pmod3$, $j'\ge2$, and $2j'+1\le3^s$, the
+set $[m]\setminus W_m$ is 3-good, where
+$W_m=\{m-1,m,3^s-2j'+1\}$; we call this assertion $H(m)$.
+\end{remark}
+
+\section{Lemma 1: the upper/lower half}
+
+\begin{lemma}[Upper/lower half]\label{lem:upper}
+Let $T=3^t$ with $t\ge2$, $M=(T-1)/2$, $D\subseteq\interval{1}{M}$,
+$H_0=\interval{M+1}{T-1}$, $H=H_0\setminus(T-D)$, $L=\interval{1}{M}$, and
+$S=L\sqcup H=\interval{1}{T-1}\setminus(T-D)$. Consider a 3-good partition of
+$S$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item Each $h\in H$ lies in a distinct part $A_h=\{h\}\cup S_h$ with sum $T$,
+$S_h\subseteq L$, $|S_h|\in\{1,2\}$, and $\sum S_h=T-h$.
+\item Let $P_1=\{d\in L\setminus D:|S_{T-d}|=1\}$,
+$P_2=\{d\in L\setminus D:|S_{T-d}|=2\}$, $k=|P_2|$,
+$U=L\setminus\bigcup_{h\in H}S_h$, and
+$W=\bigsqcup_{d\in P_2}S_{T-d}$. The remaining parts partition $U$;
+$|U|=|D|-k$, $\sum U=\sum D$, and
+$U\sqcup W=D\sqcup P_2$.
+\item If $k\ge1$ then $d_{\max}=\max P_2$ lies in $U$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+A part has at most $3$ elements each at most $T-1$, so its sum is at most
+$3T-3<3T$; hence every part sum is at most $T$. If $h\ge M+1>T/3$, the part
+containing $h$ has sum $>T/3$ and $\le T$, so it equals $T$. Two elements of
+$H$ sum to more than $2(M+1)>T$, so no part contains two elements of $H$,
+proving (1); in particular $S_{T-d}$ is defined for
+$d\in\interval{1}{M}\setminus D$, since $T-d\in H$ exactly then.
+
+For (2), $|H|=M-|D|$ (as $|H_0|=M$ and $|T-D|=|D|$), and
+$|P_1|+|P_2|=|H|$ with $k=|P_2|$, so
+$\sum_{h\in H}|S_h|=|H|+k$, giving
+$|U|=M-(|H|+k)=|D|-k$. Counting sums: the parts $A_h$ have total
+$|H|\cdot T=\sum H+\sum\bigcup S_h=\sum H+\sum L-\sum U$, and
+$\sum H+\sum L=\sum\interval{1}{T-1}-\sum(T-D)$; expanding
+$\sum\interval{1}{T-1}=T(T-1)/2$ and $\sum(T-D)=|D|T-\sum D$ gives
+$\sum U=\sum D$. The identity $U\sqcup W=D\sqcup P_2$ follows from the same
+counting together with the maximal-element argument in (3) applied
+descendingly: both sides have cardinality $|D|+k$ and sum
+$\sum D+\sum P_2$, and membership agrees by induction from the top element
+down.
+
+For (3), each element of $S_{T-d}$ for $d\in P_2$ is positive and the elements
+of $S_{T-d}$ sum to $d$, so each is at most $d-1<d\le d_{\max}$; hence
+$d_{\max}\notin W$. If $d_{\max}\in S_{T-d}$ for some
+$d\in\interval{1}{M}\setminus D$, then by (1) for $d<d_{\max}$,
+$d_{\max}\le d-1<d_{\max}$, impossible, and for $d=d_{\max}$,
+$d_{\max}\in W$, also impossible. Thus $d_{\max}\in L$ is unused by the
+$A_h$, i.e.\ $d_{\max}\in U$.
+\end{proof}
+
+\section{Lemma 2: small sums}
+
+\begin{lemma}[Small-sum classification]\label{lem:small}
+Let $U$ be a set of positive integers with a 3-good partition $\mathcal{Q}$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item If $\sum U=6$ then $U=\{1,2,3\}$ and
+$\mathcal{Q}=\{\{1,2\},\{3\}\}$.
+\item If $\sum U=15$ then either $U=\{1,2,3,4,5\}$ with
+$\mathcal{Q}=\{\{1,2\},\{3\},\{4,5\}\}$, or $U=\{1,2,3,9\}$ with
+$\mathcal{Q}=\{\{1,2\},\{3\},\{9\}\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Parts of sum $1$ are exactly $\{1\}$; parts of sum $3$ are exactly $\{3\}$
+and $\{1,2\}$ (positivity and cardinality $\le3$ leave no other option).
+For (1), all parts have sum $\le6$, hence sum $1$ or $3$, so every part is
+one of $\{1\},\{3\},\{1,2\}$, with total $\le6$. Disjointness forces the
+unique configuration: if $\{1\}$ occurs, the remaining disjoint
+$\{1,3\}$-parts total at most $3$, giving total $\le4<6$; hence
+$\{1,2\}$ occurs, and the remaining sum $3$ forces the part $\{3\}$.
+Thus $U=\{1,2,3\}$, $\mathcal{Q}=\{\{1,2\},\{3\}\}$.
+
+For (2), all parts have sum $\le15$, i.e.\ sum $1,3,$ or $9$; the first two
+cases give parts $\{1\},\{3\},\{1,2\}$ as above. Exactly one part $A_9$ has
+sum $9$: with no $9$-part the total is at most $1+3+3=7<15$, and two disjoint
+$9$-parts would leave negative room for the forced $\{1,2\},\{3\}$ content
+below (equivalently, $A_9$ is disjoint from the sum-$6$ remainder, to which
+(1) applies and which is $\{1,2,3\}$). Removing $A_9$ leaves a 3-good
+partition of sum $6$, so by (1) the remainder is $\{1,2,3\}$ with parts
+$\{\{1,2\},\{3\}\}$. Hence $A_9$ is disjoint from $\{1,2,3\}$, all its
+elements are $\ge4$, and a $3$-element $A_9$ would have sum $\ge4+5+6>9$;
+so $|A_9|\le2$ and $A_9=\{9\}$ or $A_9=\{4,5\}$, giving the two cases.
+\end{proof}
+
+\section{Theorem 2: disproof at $3^t-6$}
+
+\begin{theorem}\label{thm:two}
+For all $t\ge3$, $\fnum(3^t-6)=2$.
+\end{theorem}
+
+\begin{proof}
+Write $T=3^t$, $M=(T-1)/2\ge13$, and $[T-6]=S$ as in
+Lemma~\ref{lem:upper} with $D=\interval{1}{5}$: indeed
+$S=\interval{1}{T-1}\setminus(T-D)=[T-6]$. The two partitions
+\[
+\mathcal{P}_1=\{\{1,2\},\{3\},\{4,5\}\}\cup\{\{x,T-x\}:6\le x\le M\},
+\]
+\[
+\mathcal{P}_2=\{\{1,2\},\{3\},\{9\},\{4,5,T-9\}\}
+\cup\{\{x,T-x\}:6\le x\le M,\ x\ne9\}
+\]
+are 3-good (pair sums $T$; $\{1,2\},\{3\}$ sum to $3$; $\{4,5\},\{9\}$ sum to
+$9$; $\{4,5,T-9\}$ sums to $T$) and distinct, since $\mathcal{P}_2$ has a
+$3$-element part and $\mathcal{P}_1$ does not.
+
+Conversely, let $\mathcal{P}$ be any 3-good partition of $[T-6]$.
+By Lemma~\ref{lem:upper}(2), $|U|=5-k$, $\sum U=15$, and
+$U\sqcup W=\interval{1}{5}\sqcup P_2$, where the parts not meeting $H$
+partition $U$. By Lemma~\ref{lem:small}(2) there are two cases.
+If $U=\{1,2,3,4,5\}$ then $|U|=5$, so $k=0$, $P_2=\varnothing$, $W=\varnothing$,
+every $S_{T-d}$ is a singleton $\{d\}$, and $\mathcal{P}=\mathcal{P}_1$.
+If $U=\{1,2,3,9\}$ then $|U|=4$, so $k=1$; by Lemma~\ref{lem:upper}(3),
+$d_{\max}\in U\cap\interval{6}{M}=\{9\}$, so $P_2=\{9\}$ and
+$W=S_{T-9}$ has $2$ elements summing to $9$. From
+$U\sqcup W=\{1,2,3,4,5,9\}$ we get $W=\{4,5\}$, the part containing $T-9$ is
+$\{4,5,T-9\}$, all other $H$-parts are pairs $\{x,T-x\}$, and
+$\mathcal{P}=\mathcal{P}_2$. Hence $\fnum(T-6)=2$.
+\end{proof}
+
+Thus $\fnum(n)>2$ fails at $n=3^t-6$ ($21,75,237,723,\dots$), disproving the
+Gurvich--Naumova multiplicity conjecture.
+
+\section{Proposition: $\fnum=1$ on $\None$, $\fnum=2$ on $\{13\}\cup\{3^t-3\}$}
+
+\begin{proposition}\label{prop:ones}
+$\fnum(n)=1$ for $n\in\None$, and $\fnum(n)=2$ for
+$n\in\{13\}\cup\{3^t-3:t\ge2\}$.
+\end{proposition}
+
+\begin{proof}
+Cases are by the position of $n$ relative to $T=3^t$, $t\ge2$.
+
+\emph{Case 1: $n=1,2,3,4$.} Direct check: the unique partitions are
+$\{\{1\}\}$, $\{\{1,2\}\}$, $\{\{1,2\},\{3\}\}$, and
+$\{\{1\},\{2,3,4\}\}$ respectively.
+
+\emph{Case 2: $n=T-c$, $c=1,2,3,4$.} Apply Lemma~\ref{lem:upper} with
+$D=\interval{1}{c-1}$, so $S=[T-c]$ and $\sum U=\sum D=c(c-1)/2$.
+$c=1$: $D=\varnothing$, $U=\varnothing$, so $\fnum(T-1)=1$.
+$c=2$: $\sum U=1$; $k\ge1$ is impossible since then
+$d_{\max}\in U$ gives $d_{\max}\le\sum U=1$, but
+$d_{\max}\in P_2\subseteq\interval{1}{M}\setminus D$ forces
+$d_{\max}\ge2$. Hence $k=0$, $U=D=\{1\}$, and $\fnum(T-2)=1$.
+$c=3$: $\sum U=3$. Either $k=0$, $U=\{1,2\}$, giving the part $\{1,2\}$; or
+$k=1$, $U=\{3\}$, $d_{\max}=3\in U$, $W=\{1,2\}$, giving a second partition
+with triple $\{1,2,T-3\}$. Hence $\fnum(3^t-3)=2$.
+$c=4$: $\sum U=6$, so Lemma~\ref{lem:small}(1) forces
+$U=\{1,2,3\}$, $|U|=3$, hence $k=0$ and $U=D$; $\fnum(3^t-4)=1$.
+
+\emph{Case 3: $n=T$ and $n=T+1$.} For $n=T$, the element $T$ lies in a part
+of sum at least $T$ and at most $T+(T-1)+(T-2)<3T$ unless singleton; a pair
+sums to $<3T$ and $>T$, impossible, so $\{T\}$ is forced and
+$\fnum(T)=\fnum(T-1)=1$. For $n=T+1$, the part of $T+1$ has sum $3T$ (it
+exceeds $T$ and is $<9T$ for $T>2$) and must be a triple; its other two
+elements sum to $2T-1$ with each $\le T$, forcing $\{T-1,T\}$. The forced
+triple $\{T-1,T,T+1\}$ leaves $[T-2]$, so $\fnum(T+1)=\fnum(T-2)=1$.
+
+\emph{Case 4: $n=T+2$.} Each of $T+1,T+2$ lies in a $3T$-triple (pair sums
+are $<3T$ for $T>3$). If they lie in distinct triples, the triples are
+$\{T+1,T-1,T\}$ and $\{T+2,T-2,T\}$ (the only way to complete the pair sums
+$2T-1$ and $2T-2$ with elements $\le T$), colliding at $T$ --- impossible.
+Hence they share a triple, whose third element is $3T-(2T+3)=T-3$: the
+forced triple $\{T-3,T+1,T+2\}$. Then $\{T\}$ is a forced singleton (any
+larger part containing $T$ and elements $\le T-4$ sums strictly between $T$
+and $3T$, not a power of $3$). Lemma~\ref{lem:upper} with $D=\{3\}$ on the
+remainder $[T-1]\setminus\{T-3\}$ gives $|U|\le1$ and $\sum U=3$, so
+$k=0$, $U=\{3\}$. Hence $\fnum(T+2)=1$.
+
+\emph{Case 5: $n=T+3$.} Let $X^+=\{T+1,T+2,T+3\}$. Every element of $X^+$
+lies in a $3T$-triple, and every $3T$-triple meets $X^+$ (three elements
+$\le T$ sum to at most $3T-3<3T$). Let $r_3$ be the number of $3T$-triples
+and $\varepsilon=1$ if $T$ lies in a triple, else $\varepsilon=0$. Counting elements in
+the $3T$-triples gives $3r_3=3+\varepsilon+m$, where $m$ counts the elements $<T$
+in $3T$-triples; writing those elements as $T-d_i$, summing offsets in each
+triple gives $\sum d_i=6$ (the total excess of $X^+$ over $T$), so $m\le3$
+unless deficits repeat --- the possibilities $r_3=3$ (forcing duplicate
+deficits $1$) and $r_3=1$ are impossible, leaving $r_3=2$, $m=3-\varepsilon$.
+If $\varepsilon=1$ then $m=2$, and grouping the excesses $\{1,2,3\}$ into the two
+triples forces deficit pairs $\{1,5\}$ or $\{2,4\}$ (the grouping
+$\{3\}|\{1,2\}$ forces duplicate deficit $3$). For $T\ge27$,
+Lemma~\ref{lem:upper} with $D$ the deficit set and Lemma~\ref{lem:small}(1)
+give a contradiction: $|U|\le|D|=2$ but $\sum U=6$ requires $U=\{1,2,3\}$,
+$|U|=3$. For $T=9$ a direct check on the remainders
+$\{1,2,3,5,6,7\}$ and $\{1,2,3,4,6,8\}$ (the deficit sets $\{1,5\}$ and
+$\{2,4\}$ respectively) excludes both: the maximum $3$-element sum is
+$18<27$, and the forced pairs leave the invalid remainders $\{1,5\}$
+(sums to $6$, not a power of $3$) and $\{2,4\}$. Hence $\varepsilon=0$.
+Then $m=3$, $r_3=2$, and the excess/deficit bookkeeping forces
+$\{d_1,d_2,d_3\}=\{1,2,3\}$ with triples $\{T-3,T+1,T+2\}$ and
+$\{T-2,T-1,T+3\}$, the forced singleton $\{T\}$, leaving $[T-4]$. Hence
+$\fnum(T+3)=1$.
+
+\emph{Case 6: $n=13$.} The total sum is $91$. Each of $10,11,12,13$ lies in
+a $27$-triple (pair sums $\le25<27$), and no $27$-triple contains three of
+them (minimum sum $10+11+12=33>27$), so the number $n_{27}$ of $27$-parts
+satisfies $n_{27}\ge2$; also $4\cdot27>91$, so $n_{27}\le3$.
+If $n_{27}=2$, the remainder has sum $37\equiv1\pmod3$ over $7$ elements of
+$[1,9]$, forcing a sum-$1$ part $\{1\}$; the remaining $6$ elements of
+$[2,9]$ have sum $36$ and would need four $9$-parts, requiring at least $7$
+elements (one singleton $\{9\}$, and pairs or the unique admissible triple
+$\{2,3,4\}$ for the rest) --- contradiction. Hence $n_{27}=3$, the remainder
+has sum $10$ over $4$ elements, forcing $\{1\}$ and the triple $\{2,3,4\}$.
+Subtracting $9$ from the remaining nine elements
+$\{5,\dots,13\}$ gives $[-4,4]$ partitioned into zero-sum triples. Writing
+$a$ for the positive entry paired with $0$, $a=1$ and $a=3$ are impossible
+(the triple containing $-4$ cannot be completed), $a=4$ gives
+$\{-4,0,4\},\{-3,1,2\},\{-2,-1,3\}$, and $a=2$ gives
+$\{-2,0,2\},\{-4,1,3\},\{-3,-1,4\}$. Hence $\fnum(13)=2$.
+
+\emph{Case 7: $n=T+5$.} First $t=2$, $n=14$, total sum $105$. Elements
+$9,\dots,14$ each lie in $27$-triples, at most two per triple, and
+$4\cdot27>105$, so $n_{27}=3$. If $\{13,14\}$ is a part, the remainder is
+$[12]$, with $\fnum(12)=1$ by Case~5. Otherwise the five remaining elements
+(from $[1,9]$) have sum $24$; their part sums are in $\{1,3,9\}$, and the
+only way to total $24$ with $5$ elements is $9+9+3+3$, whose two sum-$3$
+parts must be $\{1,2\}$ and $\{3\}$; the remaining two elements then sum to
+$18$, exceeding the maximum $8+9$ available --- impossible. Hence
+$\fnum(14)=1$. Now let $t\ge3$ and $X^+=\{T+1,\dots,T+5\}$, all in
+$3T$-triples. With $r_3,\varepsilon,m$ and deficits $d_i$ as in Case~5:
+$3r_3=5+\varepsilon+m$, $\sum d_i=15$, $m\le5$, and $d_i\le9<13\le M$. Lemma
+\ref{lem:upper} and Lemma~\ref{lem:small}(2) give $|U|\in\{4,5\}$, so
+$4\le m\le5$; congruence mod~$3$ then forces uniquely $r_3=3$, $m=4$,
+$\varepsilon=0$, $|U|=4$, $k=0$, $U=D=\{1,2,3,9\}$. The zero-sum partition of
+$\{1,2,3,4,5,-1,-2,-3,-9\}$ is forced:
+$\{-9,4,5\},\{-3,1,2\},\{-2,-1,3\}$. Hence $\fnum(T+5)=1$.
+\end{proof}
+
+We note two defects in Gurvich--Naumova, Section~4, repaired above: at
+$n=3^t-4$ their displayed partition contains the invalid part $(2+3)=5$
+(not a power of $3$); Case~2 above gives the correct unique partition. And
+at $n=T+5$ their argument degenerates at $t=2$ ($n=14$), handled separately
+in Case~7.
+
+\section{Multiplicity engines}
+
+\begin{lemma}[Balanced multiplicity]\label{lem:bal}
+If $l\ge7$ and $l\not\equiv2\pmod3$, then $[-l,l]$ has at least three
+balanced partitions.
+\end{lemma}
+
+\begin{proof}
+For $l=7$ three are
+\begin{align*}
+B_1(7)&=\{\{-7,0,7\},\{-6,1,5\},\{-5,2,3\},\{-4,-2,6\},\{-3,-1,4\}\},\\
+B_2(7)&=\{\{-7,0,7\},\{-6,2,4\},\{-5,-1,6\},\{-4,1,3\},\{-3,-2,5\}\},\\
+B_3(7)&=\{\{-7,1,6\},\{-6,-1,7\},\{-5,2,3\},\{-4,0,4\},\{-3,-2,5\}\}.
+\end{align*}
+Let $l=3k$, $k\ge3$. Start from the BB Lemma~2.1 base $B_0$ consisting of
+$\{0\}$ together with, for $0\le i<k$,
+$A_i=\{-(3k-i),1+i,3k-1-2i\}$ and $B_i=\{-(2k-i),-(k-i),3k-2i\}$
+(all zero-sum). Besides $B_1=B_0$ and $B_2=-B_0$, which differ at $3k$
+($B_0$ contains $\{-3k,1,3k-1\}$-type triples through $A_0$, while $-A_0=
+\{-(3k-1),-1,3k\}$), produce a third $B_3$ by swaps preserving the triple
+$\{-2k,-k,3k\}=B_{0}$-component indexed at $i=0$ for the $B$-triples
+(in the notation above, the triple $\{-(2k),-(k),3k\}$):
+\begin{itemize}[leftmargin=*]
+\item $k=3m$: replace
+$\{A_{m-1},A_{2m},B_{3m-1}\}
+=\{\{-(8m+1),m,7m+1\},\{-7m,2m+1,5m-1\},\{-(3m+1),-1,3m+2\}\}$
+by
+$\{\{-(8m+1),3m+2,5m-1\},\{-7m,-1,7m+1\},\{-(3m+1),m,2m+1\}\}$.
+\item $k=3m+1$ ($m\ge1$): replace $\{A_0,A_{2m+1},B_{m+1}\}$ by
+$\{\{-(9m+3),2m+2,7m+1\},\{-(7m+2),-2m,9m+2\},\{-(5m+1),1,5m\}\}$.
+\item $k=3m+2$ ($m\ge2$): replace $\{A_m,B_{2m+2},B_{3m+1}\}$ by
+$\{\{-(8m+6),3m+4,5m+2\},\{-(4m+2),-(3m+3),7m+5\},\{-m,-1,m+1\}\}$.
+\item $k=5$ ($l=15$): replace
+$\{\{-15,1,14\},\{-12,4,8\},\{-8,-3,11\},\{-6,-1,7\}\}$
+($= \{A_0,A_3,B_2,B_4\}$) by
+$\{\{-15,7,8\},\{-12,1,11\},\{-8,-6,14\},\{-3,-1,4\}\}$.
+\end{itemize}
+Each swap is a repartitioning of the same $9$ (resp.\ $12$) entries into
+zero-sum triples, and does not touch the preserved triple, so $B_3$ is
+balanced and distinct from $B_1,B_2$. For $l=3k+1$ with $k\ge3$, replace the
+singleton $\{0\}$ by the triple $\{-l,0,l\}$.
+\end{proof}
+
+\begin{lemma}[Involution multiplicity]\label{lem:inv}
+Let $N\ge7$, $N\equiv1\pmod3$, $K=2N-2$. There are three fixed-point-free
+involutions $\sigma_1,\sigma_2,\sigma_3$ of $\interval{1}{K}$ with the same
+pair-sum set, hence the same $\Delta_N$ (BB Lemma~3.2: pair sums are
+distinct; $2N-2$ and pair-sums minus $(2N+1)$ are balanced; $|\delta|\le
+2N-2$ and positive $\delta$ are even).
+\end{lemma}
+
+\begin{proof}
+\emph{Case $N=2M$ ($M\ge5$, $M\equiv2\pmod3$).} Base pairs are
+$z\leftrightarrow z+d$ with $d=N-1=2M-1$. Write $d=3h$, $h\ge3$. For
+$x_2\in\{h+1,h+2\}$, $x_1=x_2-h$, $x_3=x_2+h$, $y_i=x_i+d$, replace
+$\{(x_1,y_1),(x_2,y_2),(x_3,y_3)\}$ by
+$\{(x_1,y_3),(x_2,x_3),(y_1,y_2)\}$; the pair-sum multiset is preserved
+since $d=3h$. The two choices of $x_2$ give $\sigma_2,\sigma_3$ beside the
+base $\sigma_1$.
+
+\emph{Case $N=6m+1$.} Base special pairs:
+$(1,N),(2,N+1),(3,N-1),(4,N+2),(2N-3,2N-2)$, plus bulk pairs
+$(x,x+N-2)$ for $5\le x\le N-2$. $\sigma_2$ swaps the first three pairs to
+$\{(1,N+1),(2,N-1),(3,N)\}$. For $\sigma_3$: if $m=1$, replace
+$\{(3,6),(4,9),(5,10)\}$ by $\{(3,10),(4,5),(6,9)\}$; if $m\ge2$, with
+$h=2m$, replace $\{(1,6m+1),(2m+1,8m),(4m+1,10m)\}$ by
+$\{(1,10m),(2m+1,4m+1),(6m+1,8m)\}$. Pair sums are preserved in each case
+($x_1+y_3$ etc.\ recombine using $d=3h$ relations), so $\Delta_N$ is
+unchanged while the involution changes.
+\end{proof}
+
+\begin{lemma}[Q-triple surgeries]\label{lem:surgery}
+Let $Q=3^{t+1}\ge81$ and
+$a\in(\None\cup\Ntwo)\cap\bigl(\{4\}\cup\interval{6}{(Q-3)/2}\bigr)$,
+$n=Q-1-a$. Then $\fnum(n)\ge3$.
+\end{lemma}
+
+\begin{proof}
+Write $\Pairs_Q(s)=\{\{x,Q-x\}:s\le x\le(Q-1)/2\}$, and for a finite
+$S\subseteq\interval{1}{(P-1)/2}$ write
+$\Pairs_P(S)=\{\{x,P-x\}:x\in\interval{1}{(P-1)/2}\setminus S\}$
+(so $\Pairs_P(s)$ is shorthand for $S=\interval{1}{s-1}$). Partition~$\#1$
+is $\mathcal{P}_1(a)\cup\Pairs_Q(a+1)$, where $\mathcal{P}_1(a)$ (and
+$\mathcal{P}_2(a)$ when $\fnum(a)=2$) is the explicit partition of $[a]$ from
+Theorem~\ref{thm:two} and Proposition~\ref{prop:ones}; it covers $[n]$
+since the pairs cover $\interval{a+1}{n}$. In each case below $\#2$ and
+$\#3$ are 3-good partitions of $[n]$ with nonempty, pairwise distinct
+$Q$-triples (partitions $\#1$ has none), hence three distinct partitions.
+Blocks are disjoint ($P\le Q/3$), and all part sums lie in
+$\{1,3,9,27,P,3P,Q\}$.
+
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item $a=4$: $\#2=\{\{1\},\{4,5\},\{2,3,Q-5\}\}\cup\Pairs_Q(6)$;
+$\#3=\{\{1\},\{3,6\},\{5,Q-5\},\{2,4,Q-6\}\}\cup\Pairs_Q(7)$.
+\item $a=6$: $\#1,\#2$ from $\mathcal{P}_1(6),\mathcal{P}_2(6)$;
+$\#3=\{\{1,6,Q-7\},\{2,7\},\{3\},\{4,5\}\}\cup\Pairs_Q(8)$.
+\item $a=P-c$ for $P=3^s\ge9$, $c\in\{1,2,3,4,6\}$, excluding
+$a\in\{3,5,6\}$: in $\mathcal{P}_1(P-c)$ pick two distinct $P$-pairs
+$\{u_i,P-u_i\}$; for each $i$, replace
+$\{\{u_i,P-u_i\},\{P,Q-P\}\}$ by $\{\{P\},\{u_i,P-u_i,Q-P\}\}$ to obtain
+$\#2$ and $\#3$.
+\item $a=12$:
+$\#2=\{\{1,2\},\{3\},\{4,5\},\{6,10,11\},\{7,8,Q-15\},\{9\},\{12,15\},
+\{13,Q-13\},\{14,Q-14\}\}\cup\Pairs_Q(16)$;
+$\#3=\{\{1,2\},\{3\},\{4,5\},\{6,10,Q-16\},\{7,8,12\},\{9\},\{11,16\},
+\{13,Q-13\},\{14,Q-14\},\{15,Q-15\}\}\cup\Pairs_Q(17)$.
+\item $a=13$: $\#1,\#2$ from $\mathcal{P}_1(13),\mathcal{P}_2(13)$;\newline
+$\#3=\{\{1\},\{2,7\},\{3,10,14\},\{4,11,12\},\{5,9,Q-14\},\{6,8,13\}\}
+\cup\Pairs_Q(15)$.
+\item $a=14$: as in Case~4, deleting the parts
+$\{13,Q-13\},\{14,Q-14\}$ (whose large entries exceed $n=Q-15$) and
+inserting $\{13,14\}$; in $\#3$ retain $\{15,Q-15\}$.
+\item $a=P\ge9$:
+$\#2=\{\{P-1,P,P+1\},\{3,P-2,Q-P-1\},\{1,2,P-3\}\}
+\cup\Pairs_P(\{1,2,3\})\cup\Pairs_Q(P+2)$;
+$\#3=\{\{P-3,P+1,P+2\},\{2,P,Q-P-2\},\{3,P-2,Q-P-1\},\{1,P-1\}\}
+\cup\Pairs_P(\{1,2,3\})\cup\Pairs_Q(P+3)$.
+\item $a=P+1$:
+$\#2=\{\{1\},\{P\},\{P-3,P+1,P+2\},\{3,P-1,Q-P-2\}\}
+\cup\Pairs_P(\{1,3\})\cup\Pairs_Q(P+3)$;
+$\#3=\{\{1\},\{P\},\{P-2,P-1,P+3\},\{2,P+1,Q-P-3\},\{P+2,Q-P-2\}\}
+\cup\Pairs_P(\{1,2\})\cup\Pairs_Q(P+4)$.
+\item $a=P+2$:
+$\#2=\{\{1,2\},\{3,P+1,Q-P-4\},\{P-3,P-1,P+4\},\{P-2,P,P+2\},
+\{P+3,Q-P-3\}\}\cup\Pairs_P(\{1,2,3\})\cup\Pairs_Q(P+5)$;
+$\#3=\{\{3\},\{1,P+3,Q-P-4\},\{2,P+1,Q-P-3\},\{P-3,P-1,P+4\},
+\{P-2,P,P+2\}\}\cup\Pairs_P(\{1,2,3\})\cup\Pairs_Q(P+5)$.
+\item $a=P+3$ ($P\ge27$):
+$\#2=\{\{1,2\},\{3\},\{4,P+1,Q-P-5\},\{5,P-1,Q-P-4\},\{P-5,P+2,P+3\},
+\{P-4,P,P+4\},\{P-3,P-2,P+5\}\}\cup\Pairs_P(\{1,2,3,4,5\})\cup\Pairs_Q(P+6)$;
+$\#3=\{\{1,2\},\{3\},\{5,P+1,Q-P-6\},\{6,P-2,Q-P-4\},\{P-6,P,P+6\},
+\{P-5,P+2,P+3\},\{P-3,P-1,P+4\},\{P+5,Q-P-5\}\}
+\cup\Pairs_P(\{1,2,3,5,6\})\cup\Pairs_Q(P+7)$.
+\item $a=P+5$ ($P\ge27$):
+$\#2=\{\{1,2\},\{3\},\{4,5,P-9\},\{9\},\{6,P+1,Q-P-7\},\{P-6,P+2,P+4\},
+\{P-5,P-2,P+7\},\{P-4,P-1,P+5\},\{P-3,P,P+3\},\{P+6,Q-P-6\}\}
+\cup\Pairs_P(\{1,2,3,4,5,6,9\})\cup\Pairs_Q(P+8)$;
+$\#3=\{\{1,2\},\{3\},\{4,5,P-9\},\{9\},\{6,P,Q-P-6\},\{P-6,P+2,P+4\},
+\{P-5,P-1,P+6\},\{P-4,P+1,P+3\},\{P-3,P-2,P+5\}\}
+\cup\Pairs_P(\{1,2,3,4,5,6,9\})\cup\Pairs_Q(P+7)$.
+\end{enumerate}
+Direct substitution verifies each displayed part has power-of-three sum and
+the parts are disjoint and cover $[n]$; the $Q$-triples in $\#2,\#3$ differ
+(e.g.\ the part containing the largest explicit $Q$-entry), so the three
+partitions are pairwise distinct.
+\end{proof}
+
+\begin{lemma}\label{lem:T8}
+If $T=3^t\ge27$ then $\fnum(T+8)\ge3$.
+\end{lemma}
+
+\begin{proof}
+Apply B2 (reflection) with $j=8$, $W=\varnothing$, and three choices of $D$;
+in each case $F=D$ (no two elements of $D$ sum to $T\ge27$, since
+$\max D+\text{second}\le14+13<27$) with $3$-good partition as shown, $E$
+good by symmetric pairing, and $R$ as shown:
+\begin{itemize}[leftmargin=*]
+\item $D_1=\{3,9,11,13\}$, $F_1$ partitioned as
+$\{\{9\},\{3,11,13\}\}$ (sums $9,27$),
+$R_1=\{\{T\},\{T+1,T+2,T-3\},\{T+3,T+6,T-9\},\{T+4,T+7,T-11\},
+\{T+5,T+8,T-13\}\}$.
+\item $D_2=\{3,9,10,14\}$, $F_2$ partitioned as
+$\{\{9\},\{3,10,14\}\}$,
+$R_2=\{\{T\},\{T+1,T+2,T-3\},\{T+3,T+7,T-10\},\{T+4,T+5,T-9\},
+\{T+6,T+8,T-14\}\}$.
+\item $D_3=D_1$ but
+$R_3=\{\{T\},\{T+1,T+2,T-3\},\{T+3,T+8,T-11\},\{T+4,T+5,T-9\},
+\{T+6,T+7,T-13\}\}$.
+\end{itemize}
+The parts containing $T+8$ are $\{T+5,T+8,T-13\}$, $\{T+6,T+8,T-14\}$, and
+$\{T+3,T+8,T-11\}$ respectively --- pairwise distinct, giving three distinct
+3-good partitions of $\interval{1}{T+8}$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+\begin{proof}
+By Theorem~\ref{thm:two} and Proposition~\ref{prop:ones},
+$\fnum=1$ on $\None$, $\fnum=2$ on $\Ntwo$, and by B3 every $n$ has
+$\fnum(n)\ge1$; it remains to show $\fnum(n)\ge3$ for
+$n\notin\None\cup\Ntwo$, by strong induction on $n$.
+
+\emph{Base $1\le n\le26$.} Outside $\None\cup\Ntwo$ the values are
+$n\in\{15,16,17,18,19,20,22\}$, and Table~\ref{tab:base} lists three distinct
+3-good partitions for each (direct substitution verifies them).
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Three distinct 3-good partitions for the base cases
+$15\le n\le26$ outside $\None\cup\Ntwo$.}
+\label{tab:base}
+\begin{tabular}{@{}c@{\hspace{1em}}p{4.9cm}@{\hspace{1em}}p{4.9cm}@{\hspace{1em}}p{4.9cm}@{}}
+\toprule
+$n$ & $\#1$ & $\#2$ & $\#3$ \\
+\midrule
+15 &
+\{\{1, 11, 15\}, \{2, 7\}, \{3\}, \{4, 9, 14\}, \{5, 10, 12\}, \{6, 8, 13\}\} &
+\{\{1, 11, 15\}, \{2, 7\}, \{3\}, \{4, 10, 13\}, \{5, 8, 14\}, \{6, 9, 12\}\} &
+\{\{1, 12, 14\}, \{2, 7\}, \{3\}, \{4, 8, 15\}, \{5, 9, 13\}, \{6, 10, 11\}\} \\
+16 &
+\{\{1\}, \{2, 9, 16\}, \{3, 10, 14\}, \{4, 11, 12\}, \{5, 7, 15\}, \{6, 8, 13\}\} &
+\{\{1\}, \{2, 9, 16\}, \{3, 11, 13\}, \{4, 8, 15\}, \{5, 10, 12\}, \{6, 7, 14\}\} &
+\{\{1\}, \{2, 10, 15\}, \{3, 8, 16\}, \{4, 11, 12\}, \{5, 9, 13\}, \{6, 7, 14\}\} \\
+17 &
+\{\{1, 9, 17\}, \{2, 7\}, \{3, 8, 16\}, \{4, 5\}, \{6, 10, 11\}, \{12, 15\}, \{13, 14\}\} &
+\{\{1, 9, 17\}, \{2, 7\}, \{3, 6\}, \{4, 10, 13\}, \{5, 8, 14\}, \{11, 16\}, \{12, 15\}\} &
+\{\{1, 9, 17\}, \{2, 10, 15\}, \{3, 6\}, \{4, 5\}, \{7, 8, 12\}, \{11, 16\}, \{13, 14\}\} \\
+18 &
+\{\{1, 8, 18\}, \{2, 10, 15\}, \{3, 7, 17\}, \{4, 11, 12\}, \{5, 6, 16\}, \{9\}, \{13, 14\}\} &
+\{\{1, 8, 18\}, \{2, 10, 15\}, \{3, 7, 17\}, \{4, 5\}, \{6, 9, 12\}, \{11, 16\}, \{13, 14\}\} &
+\{\{1, 8, 18\}, \{2, 11, 14\}, \{3, 7, 17\}, \{4, 10, 13\}, \{5, 6, 16\}, \{9\}, \{12, 15\}\} \\
+19 &
+\{\{1\}, \{2, 6, 19\}, \{3, 9, 15\}, \{4, 5, 18\}, \{7, 8, 12\}, \{10, 17\}, \{11, 16\}, \{13, 14\}\} &
+\{\{1\}, \{2, 6, 19\}, \{3, 8, 16\}, \{4, 5, 18\}, \{7, 9, 11\}, \{10, 17\}, \{12, 15\}, \{13, 14\}\} &
+\{\{1\}, \{2, 6, 19\}, \{3, 7, 17\}, \{4, 5, 18\}, \{8, 9, 10\}, \{11, 16\}, \{12, 15\}, \{13, 14\}\} \\
+20 &
+\{\{1, 6, 20\}, \{2, 7, 18\}, \{3\}, \{4, 5\}, \{8, 19\}, \{9\}, \{10, 17\}, \{11, 16\}, \{12, 15\}, \{13, 14\}\} &
+\{\{1, 6, 20\}, \{2, 7\}, \{3\}, \{4, 5, 18\}, \{8, 19\}, \{9\}, \{10, 17\}, \{11, 16\}, \{12, 15\}, \{13, 14\}\} &
+\{\{1, 6, 20\}, \{2, 7\}, \{3\}, \{4, 5\}, \{8, 19\}, \{9, 18\}, \{10, 17\}, \{11, 16\}, \{12, 15\}, \{13, 14\}\} \\
+22 &
+\{\{1\}, \{2, 3, 22\}, \{4, 5, 18\}, \{6, 21\}, \{7, 20\}, \{8, 19\}, \{9\}, \{10, 17\}, \{11, 16\}, \{12, 15\}, \{13, 14\}\} &
+\{\{1\}, \{2, 3, 22\}, \{4, 5\}, \{6, 21\}, \{7, 20\}, \{8, 19\}, \{9, 18\}, \{10, 17\}, \{11, 16\}, \{12, 15\}, \{13, 14\}\} &
+\{\{1\}, \{2, 4, 21\}, \{3, 6, 18\}, \{5, 22\}, \{7, 20\}, \{8, 19\}, \{9\}, \{10, 17\}, \{11, 16\}, \{12, 15\}, \{13, 14\}\} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Inductive step.} Let $n\ge27$, $n\notin\None\cup\Ntwo$, and assume the
+classification for all smaller values. Write $T=3^t\le n<3T=:Q$ and
+$j=n-T$. Then $j\notin\{0,1,2,3,5\}$ (else $n\in\None$) and
+$n\notin\{Q-6,Q-4,Q-3,Q-2,Q-1\}$ (else $n\in\None\cup\Ntwo$).
+
+\emph{Region~I: $2n\ge3T+1$.} Put $a=Q-1-n\in\{4\}\cup\interval{6}{(Q-3)/2}$
+whenever $a\in\None\cup\Ntwo$. If $a\notin\None\cup\Ntwo$ then $a<n$ and the
+induction hypothesis gives $\fnum(a)\ge3$; combining any of three partitions
+of $[a]$ with the fixed symmetric pairs $\Pairs_Q(a+1)$ yields three
+distinct partitions of $[n]$. If $a\in\None\cup\Ntwo$ (and $a\ne5$, which is
+the excluded case $n=Q-6\in\Ntwo$), Lemma~\ref{lem:surgery} gives
+$\fnum(n)\ge3$.
+
+\emph{Region~II: $T<n$, $2n\le3T$, $j\not\equiv2\pmod3$.} Then
+$[n]=\interval{1}{T-j-1}\sqcup\bigl(T+[-j,j]\bigr)$. If $j\in\{4,6\}$ then
+$a=T-j-1\in\{T-5,T-7\}$ lies outside $\None\cup\Ntwo$ (for $T\ge27$; offsets
+$-5,-7$ are not exceptional), so $\fnum(a)\ge3$ by induction, and a fixed
+balanced partition of $[-j,j]$ (B1(i), as $j\not\equiv2\pmod3$) translated by
+$T$ via B1(ii) completes three partitions of $[n]$. If $j\ge7$,
+Lemma~\ref{lem:bal} gives three balanced partitions of $[-j,j]$, and B1(ii)
+transfers them to three distinct completions on $T+[-j,j]$.
+
+\emph{Region~III: $j\equiv2\pmod3$, $j\ge8$ (and $2n\le3T$).} If $j=8$,
+Lemma~\ref{lem:T8} applies ($T\ge27$ since $n\ge27$). Let $j\ge11$ and
+$P=3^{u+1}$ where $3^u\le j<P$.
+
+\emph{III.1 ($3j>T$ or $2j+1\le P$).} Apply B2 at level $T$ with the
+prescribed triple $W_n=\{n-1,n,T-2j+1\}$ (sum $3T$) and
+$D=\interval{1}{j-2}\cup\{2j-1\}\subseteq\interval{1}{T-1}$. Then
+$R=T+\interval{-(j-2)}{j-2}$: indeed $T-D$, minus the element $T-2j+1\in W_n$,
+together with $\{T\}\cup\interval{T+1}{T+j}$ minus $\{n-1,n\}$ is exactly
+that interval. Since $j-2\ge9$ and $j-2\equiv0\pmod3$,
+Lemma~\ref{lem:bal} gives three balanced partitions of $[-(j-2),j-2]$,
+hence three choices for $R$. It remains that $F$ is (fixedly) 3-good by
+$H(j)$: if $3j>T$ then $u=t-1$, $P=T$, and a direct computation gives
+$F=[j]\setminus W_j$; if $3j<T$ and $2j+1\le P$, no two elements of $D$ sum
+to $T$ (maximum pair sum $3j-3<T$), so $F=D$, and
+$D=([j]\setminus W_j)\sqcup\{P-2j+1,2j-1\}$ where the second set is a pair of
+sum $P$ and $[j]\setminus W_j$ is 3-good by $H(j)$ (with $3^u$ in place of
+$3^s$). $E$ is good by symmetric pairing. Hence three distinct partitions.
+
+\emph{III.2 ($3j<T$ and $2j+1>P$).} Put $c=(P-1)/2\ge13$,
+$N=j-c\equiv1\pmod3$, $e=P-1-j=c-N\equiv0\pmod3$, $K=2N-2$. Apply B2 at level
+$T$ with the same prescribed triple $W_n$ (note $2N-2\in\Delta_N$ gives
+$2j-1=P+(2N-2)\in D$, so $T-2j+1\in T-D$ as required) and
+$D=\interval{1}{e}\cup(P+\Delta_N)$ from Lemma~\ref{lem:inv}. No two elements
+of $D$ sum to $T=3P$: both-lower and mixed pairs sum to $<3P$ by size
+($e<P/2$, $2j-1<2P$), and both-upper would require
+$\delta+\delta'=P$ with $\delta,\delta'$ positive even --- impossible since
+$P$ is odd. Hence $F=D$, which has a fixed 3-good partition from the
+$\Delta_N$ construction. The set $R$ is $T+Z(\sigma)$, where $Z(\sigma)$ is
+the disjoint union of a fixed balanced partition of $[-e,e]$ and, for each
+$\sigma$-pair $\{z,\sigma(z)\}$, the zero-sum triple
+$\{e+z,e+\sigma(z),-(2e+z+\sigma(z))\}$ (whose third entries are exactly
+$-(P+\delta)$, $\delta\in\Delta_N$, by BB Lemma~3.2); $E$ is good by
+symmetric pairing. If $e\ge9$, Lemma~\ref{lem:bal} applied to $[-e,e]$
+gives three choices. If $e\le6$ then $N=c-e\ge7$, and
+Lemma~\ref{lem:inv} gives three involutions with the same $\Delta_N$, hence
+the same sets $D,E,F,R$ but three distinct triple systems on $R$. Either way
+$\fnum(n)\ge3$.
+
+This completes the induction and the proof of Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{Formal verification}
+
+The disproof core --- Lemma~\ref{lem:small}, Lemma~\ref{lem:upper}(i),
+Theorem~\ref{thm:two} ($\fnum(3^t-6)=2$ for $t\ge3$) and the small cases
+$\fnum(1)=\fnum(2)=\fnum(3)=\fnum(4)=1$ --- has been kernel-verified in
+Lean~4 (\texttt{ProofGen.GurvichNaumova}; standard axioms only, no
+\texttt{sorry}). The $\fnum\ge3$ direction (Lemmas~\ref{lem:bal}--\ref{lem:T8}
+and the induction above) is proved mathematically here modulo the cited
+results B1--B3 and is not claimed as formalized.
+
+\begin{thebibliography}{9}
+\bibitem{gurvich} V.~Gurvich and E.~Naumova, Partitioning set
+$[n]=\{1,\dots,n\}$ into subsets of size at most $m$ such that all sums are
+powers of $m$, arXiv:2508.00946v3 [math.CO], 2025, rev.~15 Jul 2026.
+\bibitem{bb} A.~Bhattacharjee and A.~Bhattacharya, Partitioning
+$\{1,\dots,n\}$ into parts of size at most three whose sums are powers of
+three, Hexagon 2610.00364v1 (2026); Zenodo doi:10.5281/zenodo.23455972.
+\bibitem{skolem} T.~Skolem, On certain distributions of integers in pairs
+with given differences, Math.\ Scand.\ 5 (1957), 57--68.
+\end{thebibliography}
+
+\end{document}

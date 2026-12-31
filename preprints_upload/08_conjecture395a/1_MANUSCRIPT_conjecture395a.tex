@@ -1,0 +1,478 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\gammaTwo}{\gamma_2}
+\newcommand{\muu}{\mu}
+\newcommand{\Ad}{\mathcal{A}_{\delta}}
+\newcommand{\Atwo}{\mathcal{A}_2}
+\newcommand{\NA}{\mathcal{N}(\Atwo)}
+\setlength{\emergencystretch}{3em}
+\sloppy
+
+\title{A Counterexample to WOWII Conjecture 395a}
+\author{Rajveersinh Pardeshi \and Ayan Asthana \\[2pt] {\small ProofGen Project}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{MSC 2020:} Primary 05C69; Secondary 05C70.
+
+\noindent\textbf{Keywords:} 2-domination, matching number, degree mode,
+counterexample.
+
+\begin{abstract}
+WOWII Conjecture~395a asserts that for every connected graph $G$,
+$\gamma_2(G)\le |M|+\mu(G[V\setminus\Ad])+\mu(G[\NA])$, where
+$\gamma_2$ is the 2-domination number, $M$ is the set of vertices whose
+degree is the smallest mode of the degree sequence, $\Ad$ is the set of
+minimum-degree vertices, $\Atwo$ is the set of degree-two vertices,
+$\NA$ is the open neighbourhood of $\Atwo$, and $\mu$ is the matching
+number. We disprove the conjecture by an explicit connected graph $C$
+on $33$ vertices: a hub, two $9$-vertex gadgets attached to the hub,
+and fourteen leaves attached to the hub. For $C$ we prove
+$\gamma_2(C)\ge 24$, whereas $|M|=14$,
+$\mu(C[V\setminus\Ad])\le 9$, and $\mu(C[\NA])=0$; hence the right-hand
+side is at most $23<24\le\gamma_2(C)$. Every step is verified directly
+from the adjacency table in Section~\ref{sec:construction}: degrees are
+counted from the edge list, and the lower bound on $\gamma_2$ is a
+short case analysis in each gadget, splitting only on how many vertices
+of three named triples lie in a 2-dominating set. Only the displayed
+one-sided bounds are needed; the exact values of $\gamma_2(C)$ and of
+$\mu(C[V\setminus\Ad])$ are not asserted.
+\end{abstract}
+
+\section{Introduction and definitions}
+
+\emph{Written on the Wall~II} (WOWII) \cite{wowii} lists
+Conjecture~395a in terms of 2-domination, the degree mode, and matching
+numbers. We state the conjecture with the definitions below and refute
+it.
+
+Let $G$ be a finite simple graph.
+
+\begin{definition}[2-domination]
+A set $D\subseteq V(G)$ is \emph{2-dominating} if every vertex
+$v\notin D$ has at least two neighbours in $D$:
+\[
+  \forall v\notin D,\qquad 2\le |\{\,u\in D : uv\in E(G)\,\}|.
+\]
+The \emph{2-domination number} $\gamma_2(G)$ is the minimum cardinality
+of a 2-dominating set; such a set exists, since $V(G)$ itself is
+2-dominating vacuously.
+\end{definition}
+
+\begin{definition}[Matching number]
+For a finite graph $H$, $\mu(H)$ is the largest number of pairwise
+vertex-disjoint edges of $H$.
+\end{definition}
+
+\begin{definition}[Degree mode and derived sets]
+Let $f(d)=|\{v:\deg v=d\}|$ be the degree-frequency function. The set
+$M$ of vertices whose degree is the smallest mode of the degree
+sequence is
+\[
+M=\Bigl\{\,v\ \Big|\ \forall u,\ f(\deg u)\le f(\deg v)\ \wedge\
+\bigl(f(\deg u)=f(\deg v)\Rightarrow \deg v\le\deg u\bigr)\Bigr\}.
+\]
+Thus $M$ consists of the vertices whose degree has maximal frequency,
+with the tie-break that their degree is smallest among degrees of
+maximal frequency. Let $\Ad=\{v:\deg v=\delta(G)\}$ be the
+minimum-degree set, let $\Atwo=\{v:\deg v=2\}$ be the set of
+degree-two vertices, and let $\NA=\bigcup_{u\in\Atwo} N(u)$ be its open
+neighbourhood.
+\end{definition}
+
+The conjectured inequality is:
+
+\begin{quote}
+\textbf{WOWII Conjecture 395a.}
+For every connected graph $G$,
+\begin{equation}\label{eq:395a}
+\gamma_2(G)\ \le\ |M|\;+\;\mu\bigl(G[V\setminus\Ad]\bigr)\;+\;
+\mu\bigl(G[\NA]\bigr).
+\end{equation}
+\end{quote}
+
+Our main result refutes \eqref{eq:395a} for the graph $C$ constructed
+in Section~\ref{sec:construction}.
+
+\begin{theorem}[Main theorem]\label{thm:main}
+There is a connected graph $C$ on $33$ vertices such that
+\[
+\gamma_2(C)\ge 24,\qquad |M|=14,\qquad
+\mu\bigl(C[V\setminus\Ad]\bigr)\le 9,\qquad \mu\bigl(C[\NA]\bigr)=0.
+\]
+Consequently
+\[
+|M|+\mu\bigl(C[V\setminus\Ad]\bigr)+\mu\bigl(C[\NA]\bigr)\le 23<24\le
+\gamma_2(C),
+\]
+so \eqref{eq:395a} fails for $C$.
+\end{theorem}
+
+The proof of Theorem~\ref{thm:main} is completed at the end of
+Section~\ref{sec:verification}, by combining
+Propositions~\ref{prop:connected}, \ref{prop:derived},
+\ref{prop:gamma}, \ref{prop:mu1}, and \ref{prop:muNA}.
+
+\section{The counterexample graph}\label{sec:construction}
+
+The vertex set of $C$ is $\{0,1,\dots,32\}$, partitioned as in
+Table~\ref{tab:partition}: a hub $0$, two $9$-vertex gadgets
+$B_1=\{1,\dots,9\}$ and $B_2=\{10,\dots,18\}$, and fourteen leaves
+$L=\{19,\dots,32\}$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lll}
+\toprule
+Part & Vertices & Role\\
+\midrule
+Hub & $\{0\}$ & adjacent to $9$, $18$, and every leaf\\
+First gadget & $B_1=\{1,\dots,9\}$ & template below; $9$ adjacent to hub\\
+Second gadget & $B_2=\{10,\dots,18\}$ & template shifted by $+9$; $18$ to hub\\
+Leaves & $L=\{19,\dots,32\}$ & degree-one neighbours of the hub\\
+\bottomrule
+\end{tabular}
+\caption{Vertex partition of the counterexample $C$.}
+\label{tab:partition}
+\end{table}
+
+\subsection{Edges}
+
+The graph $C$ has the following $40$ edges, and no others:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \emph{Hub edges} ($16$ edges):
+  $0\!-\!9$, $0\!-\!18$, and $0\!-\!\ell$ for every $\ell\in L$.
+\item \emph{First gadget} ($12$ internal edges):
+  \[
+  \begin{aligned}
+  &1\!-\!4,\ 1\!-\!5,\ 1\!-\!6,\quad
+  2\!-\!4,\ 2\!-\!5,\ 2\!-\!6,\quad 3\!-\!4,\ 3\!-\!5,\ 3\!-\!7,\\
+  &6\!-\!8,\quad 7\!-\!9,\quad 8\!-\!9.
+  \end{aligned}
+  \]
+\item \emph{Second gadget} ($12$ internal edges): the same list with
+  every vertex increased by $9$, i.e.\ $10\!-\!13$, $10\!-\!14$,
+  $10\!-\!15$, $11\!-\!13$, $11$--$14$, $11$--$15$, $12$--$13$,
+  $12$--$14$, $12$--$16$, $15$--$17$, $16$--$18$, $17$--$18$.
+\end{enumerate}
+There are no edges between $B_1$ and $B_2$, none between a gadget and
+$L$, and the hub is adjacent in a gadget only to its last vertex ($9$
+or $18$). We call that last vertex the \emph{articulation vertex} of
+the gadget: it is the unique gadget vertex with a neighbour outside
+the gadget, namely the hub. Every other gadget vertex has all its
+neighbours inside its own gadget.
+
+It is convenient to label a gadget in template order as
+$b_1,\dots,b_9$ (either $1,\dots,9$ or $10,\dots,18$). Its internal
+neighbourhoods, read directly from the edge list above, are:
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Vertex & Internal neighbours\\
+\midrule
+$b_1$ & $b_4,b_5,b_6$\\
+$b_2$ & $b_4,b_5,b_6$\\
+$b_3$ & $b_4,b_5,b_7$\\
+$b_4$ & $b_1,b_2,b_3$\\
+$b_5$ & $b_1,b_2,b_3$\\
+$b_6$ & $b_1,b_2,b_8$\\
+$b_7$ & $b_3,b_9$\\
+$b_8$ & $b_6,b_9$\\
+$b_9$ & $b_7,b_8$ \quad (plus the hub $0$ in $C$)\\
+\bottomrule
+\end{tabular}
+\end{center}
+All counting below is from this table and the leaf description; no
+further finite check is hidden.
+
+\subsection{Connectivity, degrees, and the derived sets}
+
+\begin{proposition}[Connectivity]\label{prop:connected}
+The graph $C$ is connected.
+\end{proposition}
+
+\begin{proof}
+Every vertex is joined to the hub $0$ by a path read from the edge
+list. Each leaf $\ell\in L$ is adjacent to $0$. In $B_1$, the paths
+$0\!-\!9\!-\!7\!-\!3\!-\!4$ reach $4$, and $4$ is adjacent to $1,2,5$,
+while $0\!-\!9\!-\!8\!-\!6$ reaches $6$; the vertices $7,8,9$ are reached
+directly along these paths. In $B_2$ the same template paths,
+$0\!-\!18\!-\!16\!-\!12\!-\!13$ reaching $10,11,14$ via $13$, and
+$0\!-\!18\!-\!17\!-\!15$, reach every vertex. Hence any two vertices
+are joined by a path through $0$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lll}
+\toprule
+Vertices & Degree & Count\\
+\midrule
+$0$ & $16$ & $1$\\
+$b_1,b_2,b_3,b_4,b_5,b_6,b_9$ in each gadget & $3$ & $7+7=14$\\
+$b_7,b_8$ in each gadget & $2$ & $2+2=4$\\
+$\ell\in L$ & $1$ & $14$\\
+\bottomrule
+\end{tabular}
+\caption{Degree table of $C$, counted from the edge list.}
+\label{tab:degrees}
+\end{table}
+
+\begin{proposition}[Derived sets for $C$]\label{prop:derived}
+For $C$: every degree is as in Table~\ref{tab:degrees};
+$\delta(C)=1$ and $\Ad=L$; $\Atwo=\{7,8,16,17\}$;
+$\NA=\{3,6,9,12,15,18\}$; and $M=L$, so $|M|=14$.
+\end{proposition}
+
+\begin{proof}
+Counting incident edges from the edge list: the hub $0$ is incident
+with its $16$ hub edges. In each gadget, $b_1,b_2,b_3,b_4,b_5,b_6$ have
+$3$ internal neighbours each; $b_7,b_8$ have $2$ internal neighbours
+each; and $b_9$ has $2$ internal neighbours plus the hub, hence degree
+$3$. Each leaf has the single neighbour $0$. This gives
+Table~\ref{tab:degrees}, whose counts sum to $1+14+4+14=33$, as they
+must. The degree frequencies are therefore
+\[
+f(1)=14,\qquad f(2)=4,\qquad f(3)=14,\qquad f(16)=1,
+\]
+and $f(d)=0$ for all other $d$.
+
+Since the smallest degree occurring is $1$, $\delta(C)=1$ and
+$\Ad=L$, the $14$ leaves. The degree-two vertices are $b_7,b_8$ in
+each gadget, i.e.\ $7,8,16,17$, so $\Atwo=\{7,8,16,17\}$. Their
+neighbourhoods are $N(7)=\{3,9\}$, $N(8)=\{6,9\}$, $N(16)=\{12,18\}$,
+$N(17)=\{15,18\}$, whose union is $\NA=\{3,6,9,12,15,18\}$.
+
+For $M$: the maximum frequency is $14$, attained by both degree $1$
+and degree $3$. A leaf $v$ satisfies the defining condition for $M$:
+for every $u$, $f(\deg u)\le 14=f(1)$, and if $f(\deg u)=14$ then
+$\deg u\in\{1,3\}$, so $\deg v=1\le\deg u$. A degree-$3$ vertex $v$
+fails the condition at a leaf $u$, since $f(\deg u)=f(\deg v)=14$ but
+$\deg v=3>1=\deg u$. A vertex of degree $2$ or $16$ fails the first
+clause at a leaf $u$, since $f(\deg u)=14$ exceeds its frequency.
+Hence $M=L$ and $|M|=14$.
+\end{proof}
+
+\section{Verification}\label{sec:verification}
+
+\subsection{The lower bound on the 2-domination number}
+
+\begin{lemma}[Leaves are forced]\label{lem:leaves}
+Every 2-dominating set $D$ of $C$ contains every leaf:
+$L\subseteq D$.
+\end{lemma}
+
+\begin{proof}
+A leaf $\ell$ has the single neighbour $0$. If $\ell\notin D$,
+2-domination would require two neighbours of $\ell$ in $D$, but
+$\ell$ has only one neighbour in total. Hence $\ell\in D$.
+\end{proof}
+
+\begin{lemma}[Gadget bound]\label{lem:gadget}
+Let $B=\{b_1,\dots,b_9\}$ be either gadget of $C$, with internal
+neighbourhoods as listed in Section~\ref{sec:construction}. If $D$ is
+2-dominating in $C$, then $|D\cap B|\ge5$.
+\end{lemma}
+
+\begin{proof}
+Write $X=\{b_1,b_2,b_3\}$, $Y=\{b_4,b_5,b_6\}$, and
+$Z=\{b_7,b_8,b_9\}$, and put
+$p=|D\cap X|$, $q=|D\cap Y|$, $r=|D\cap Z|$, so
+$|D\cap B|=p+q+r$. The argument uses the 2-domination condition only
+at $b_1,\dots,b_8$: these vertices have all neighbours inside $B$, so
+for $b_i\notin D$ ($i\le8$) at least two of its internal neighbours lie
+in $D$. The condition at the articulation vertex $b_9$ is not used,
+since one of its neighbours is the hub outside $B$. The proof splits
+on $p\in\{0,1,2,3\}$, then on $r$, and inside one subcase on which
+vertex of $Z$ lies in $D$ and on the pattern of $b_4,b_5$; every branch
+is counted below.
+
+\emph{Step 1: $p+q\ge3$.} Note $N(b_4)=N(b_5)=X$ and
+$N(b_1)=N(b_2)=Y$.
+\begin{itemize}[leftmargin=*]
+\item $p=0$: $b_4,b_5\notin D$ would need $p\ge2$, so $b_4,b_5\in D$;
+  also $b_6\notin D$ would need two of $b_1,b_2,b_8$ in $D$, but
+  $b_1,b_2\notin D$, so $b_6\in D$. Thus $q=3$.
+\item $p=1$: again $b_4,b_5\in D$ (else they would need $p\ge2$), so
+  $q\ge2$ and $p+q\ge3$.
+\item $p=2$: we show $q\ge1$. Otherwise $q=0$, and $b_1\notin D$ or
+  $b_2\notin D$ would need $q\ge2$; hence $b_1,b_2\in D$ and so
+  $b_3\notin D$. But $N(b_3)=\{b_4,b_5,b_7\}$ contains at most one
+  vertex of $D$ (namely possibly $b_7$), contradicting 2-domination
+  at $b_3$.
+\item $p=3$: $p+q\ge3$ trivially.
+\end{itemize}
+
+\emph{Step 2: the tail.} If $r\ge2$, then $|D\cap B|=p+q+r\ge3+2=5$
+by Step~1, and we are done. The case $r=0$ is impossible: $b_7\notin D$
+would require both its neighbours $b_3,b_9$ to lie in $D$, but
+$b_9\notin D$ since $r=0$, leaving at most one neighbour in $D$. It
+remains to treat $r=1$.
+
+Suppose $r=1$. If the unique vertex of $D\cap Z$ is $b_7$, then
+$b_8\notin D$ and $b_9\notin D$, so $b_8$ has at most one neighbour
+($b_6$) in $D$, contradicting 2-domination at $b_8$. Symmetrically, if
+the unique vertex is $b_8$, then $b_7\notin D$ has at most one
+neighbour ($b_3$) in $D$, a contradiction. Hence the unique tail
+vertex in $D$ is $b_9$, and $b_7,b_8\notin D$. Then 2-domination at
+$b_7$, whose neighbours are $b_3,b_9$, gives $b_3\in D$; and at $b_8$,
+whose neighbours are $b_6,b_9$, gives $b_6\in D$.
+
+We claim $p+q\ge4$ in this case, whence $|D\cap B|\ge5$. Suppose
+instead $p+q\le3$. Since $b_3,b_6\in D$, at most one of
+$b_1,b_2,b_4,b_5$ lies in $D$. Split on $b_4$ and $b_5$:
+\begin{itemize}[leftmargin=*]
+\item Both $b_4,b_5\in D$: this already puts two of
+  $\{b_1,b_2,b_4,b_5\}$ in $D$, contradicting ``at most one''.
+\item $b_4,b_5\notin D$: 2-domination at $b_4$ requires $p\ge2$; with
+  $b_3\in D$ this gives at least one of $b_1,b_2$ in $D$, and ``at most
+  one'' then forces exactly one of $b_1,b_2$ outside $D$. That vertex
+  has neighbours $b_4,b_5,b_6$, of which only $b_6$ lies in $D$ ---
+  one, not two --- a contradiction.
+\item Exactly one of $b_4,b_5$ lies in $D$: then $q\ge2$ (that vertex
+  together with $b_6$), so $p\le1$ under the supposition $p+q\le3$;
+  with $b_3\in D$ this gives $p=1$, i.e.\ $b_1,b_2\notin D$. The other
+  of $b_4,b_5$ is outside $D$ and its neighbourhood is exactly $X$,
+  meeting $D$ only in $b_3$ --- one neighbour, not two --- a
+  contradiction.
+\end{itemize}
+Thus $p+q\ge4$ when $r=1$, completing the proof.
+\end{proof}
+
+\begin{proposition}[Lower bound for $\gamma_2(C)$]\label{prop:gamma}
+$\gamma_2(C)\ge24$.
+\end{proposition}
+
+\begin{proof}
+Let $D$ be any 2-dominating set of $C$. By Lemma~\ref{lem:leaves},
+$L\subseteq D$ with $|L|=14$. By Lemma~\ref{lem:gadget} applied to
+each gadget, $|D\cap B_1|\ge5$ and $|D\cap B_2|\ge5$. The three sets
+$L$, $D\cap B_1$, and $D\cap B_2$ are pairwise disjoint, since $L$,
+$B_1$, and $B_2$ are pairwise disjoint parts of the vertex partition.
+Hence
+\[
+|D|\ \ge\ |L|+|D\cap B_1|+|D\cap B_2|\ \ge\ 14+5+5\ =\ 24.
+\]
+Since $D$ was arbitrary, the minimum cardinality of a 2-dominating
+set is at least $24$, i.e.\ $\gamma_2(C)\ge24$.
+\end{proof}
+
+\subsection{The first matching term}
+
+\begin{proposition}[The matching term over $V\setminus\Ad$]\label{prop:mu1}
+$\mu\bigl(C[V\setminus\Ad]\bigr)\le9$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:derived}, $\Ad=L$, so
+$V\setminus\Ad=\{0\}\cup B_1\cup B_2$ has $1+9+9=19$ vertices. A
+matching with $k$ edges uses $2k$ distinct vertices, so $2k\le19$ and
+$k\le9$. Hence every matching in $C[V\setminus\Ad]$ has at most $9$
+edges, i.e.\ $\mu(C[V\setminus\Ad])\le9$. No finer classification of
+the edges is needed for this bound.
+\end{proof}
+
+\subsection{The second matching term}
+
+\begin{proposition}[The matching term over $\NA$]\label{prop:muNA}
+$\mu\bigl(C[\NA]\bigr)=0$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:derived},
+$\NA=\{3,6,9,12,15,18\}$. This set is independent in $C$: from the
+edge list the neighbourhoods are
+\[
+\begin{aligned}
+N(3)&=\{4,5,7\}, & N(6)&=\{1,2,8\}, & N(9)&=\{0,7,8\},\\
+N(12)&=\{13,14,16\}, & N(15)&=\{10,11,17\}, & N(18)&=\{0,16,17\},
+\end{aligned}
+\]
+and none of these sets meets $\NA$. Hence $C[\NA]$ has no edges at
+all, its only matching is the empty matching, and
+$\mu(C[\NA])=0$.
+\end{proof}
+
+\subsection{Conclusion}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lll}
+\toprule
+Quantity & Value for $C$ & Status\\
+\midrule
+$\gamma_2(C)$ & $\ge24$ & lower bound (sufficient)\\
+$|M|$ & $14$ & exact\\
+$\mu(C[V\setminus\Ad])$ & $\le9$ & upper bound (sufficient)\\
+$\mu(C[\NA])$ & $0$ & exact\\
+\midrule
+Right-hand side of \eqref{eq:395a} & $\le14+9+0=23$ & $<24\le\gamma_2(C)$\\
+\bottomrule
+\end{tabular}
+\caption{The four quantities for $C$. Only the displayed one-sided
+bounds are needed; exact values of $\gamma_2(C)$ and of
+$\mu(C[V\setminus\Ad])$ are not claimed.}
+\label{tab:values}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The graph $C$ of Section~\ref{sec:construction} is connected by
+Proposition~\ref{prop:connected} and has $33$ vertices. By
+Proposition~\ref{prop:gamma}, $\gamma_2(C)\ge24$. By
+Proposition~\ref{prop:derived}, $|M|=14$. By
+Proposition~\ref{prop:mu1}, $\mu(C[V\setminus\Ad])\le9$, and by
+Proposition~\ref{prop:muNA}, $\mu(C[\NA])=0$. Therefore
+\[
+|M|+\mu\bigl(C[V\setminus\Ad]\bigr)+\mu\bigl(C[\NA]\bigr)
+\ \le\ 14+9+0\ =\ 23\ <\ 24\ \le\ \gamma_2(C),
+\]
+so \eqref{eq:395a} fails for $C$. Hence WOWII Conjecture~395a is
+false.
+\end{proof}
+
+\begin{remark}[Honest scope]
+The argument proves exactly the statements used above: $C$ is
+connected; $|M|=14$; $\gamma_2(C)\ge24$ (lower bound only); and
+$\mu(C[V\setminus\Ad])\le9$ (upper bound only), with
+$\mu(C[\NA])=0$. It does not determine the exact values of
+$\gamma_2(C)$ or of $\mu(C[V\setminus\Ad])$, and none is claimed.
+\end{remark}
+
+\section*{Formal verification}
+A machine-checked formalisation of this graph and of each bound above
+exists and was checked independently of this exposition; the proofs
+above do not rely on it and are complete from the adjacency table by
+the counting and case analysis given.
+
+\begin{thebibliography}{9}
+
+\bibitem{wowii}
+E.~DeLaVina, \emph{Written on the Wall~II} (WOWII), Conjecture~395a,
+Department of Mathematics and Statistics, University of
+Houston--Downtown.
+\newline\texttt{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html}
+
+\end{thebibliography}
+
+\end{document}

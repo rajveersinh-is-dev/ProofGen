@@ -1,0 +1,621 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\fall}[2]{#1^{\underline{#2}}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Wronsk}{\operatorname{Wronsk}}
+
+\title{Exact $p$-adic Valuations and Sharp Congruences for Wronskian Constants via Exterior Algebra and Interlacing Involutions}
+\author{Rajveersinh Pardeshi and Ayan Asthana\\ \small ProofGen Project}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For each $n\ge1$ the alternating differential-operator composition attached to
+functions $w_1,\dots,w_{2n}$ collapses to a scalar multiple of the Wronskian
+operator:
+\[
+\sum_{\sigma\in S_{2n}}(-1)^\sigma\,
+w_{\sigma(1)}\,\partial_x^n\cdots
+\;=\;c(n)\,\operatorname{Wronsk}(w)\,\partial_x^n ,
+\]
+where $c(n)\in\Z_{>0}$ is the integer sequence OEIS~A392714
+($1,2,90,586656,1915103977500,\dots$).  Write $S_{2n}$ for permutations written
+as orderings; the displayed ellipsis stands for the remaining alternating
+factors in the identity cited below as Theorem~(SK).
+Shah--Kiselev proved $v_p(c(p))\ge p-1$ for every prime $p$ and conjectured
+equality (Conjecture~8.6 of \cite{SKd}).  We prove equality for all primes
+$p\ge2$ and the sharp congruence law
+\[
+\frac{c(p)}{p^{\,p-1}}\;\equiv\;(-1)^{p(p+1)/2}\pmod p ,
+\]
+i.e.\ the residue is $1$ for $p=2$ and for $p\equiv3\pmod4$, and $-1$ for
+$p\equiv1\pmod4$.  The engine is a Generalized Window-Invariant Theorem: for
+any commutative ring $R$, any $F:\Z\to R$ with $F=0$ on negatives and $F=c$ on
+$\{0,\dots,n-1\}$ (arbitrary on $\ge n$),
+$\sum_{\tau\in\Psi_n}(-1)^{\inv\tau}\prod_k F(A_k(\tau))=c^{2n-1}$,
+where $\Psi_n$ and $A_k$ are defined in \S3.  We give two independent proofs
+of the window theorem: one by exterior algebra (essentially
+$\mathbf{1}_n\wedge\mathbf{1}_n=0$) and one by an interlacing involution using
+no exterior algebra.  As a corollary, $F=\mathbf{1}_{\ge0}$ recovers the
+Shah--Kiselev parity theorem
+$|\Phi_n^+|-|\Phi_n^-|=(-1)^{\,n-1}$ \cite{SKc}.
+\textit{Honesty statement.}  The mathematical argument is complete modulo
+Shah--Kiselev's established Theorem~2.2 (collapse to the Wronskian) and
+Claim~5.4 (the monomial formula), used below only in the combined form
+Theorem~(SK).
+\end{abstract}
+
+\section{Introduction}
+
+For smooth functions $w_1,w_2$ and $d=\partial_x$,
+\[
+[w_1d,\,w_2d]=(w_1w_2'-w_2w_1')\,d=\operatorname{Wronsk}(w_1,w_2)\,d :
+\]
+the commutator of two first-order operators is a Wronskian coefficient times
+$d$.  Higher alternating brackets, built from $2n$ first-order operators
+$w_i d$ by complete antisymmetrisation, generate $L_\infty$-type structures
+(Dzhumadil'daev~\cite{Dzh05}; Kiselev~\cite{Kis04,Kis25}).  Shah--Kiselev's
+alternating composition identity \cite{SKa,SKb,SKd} asserts that the full
+alternating composition collapses, for every $n$, to a scalar multiple of the
+Wronskian operator:
+\[
+\sum_{\sigma\in S_{2n}}(-1)^\sigma\,
+w_{\sigma(1)}\,\partial_x^n\cdots
+\;=\;c(n)\,\operatorname{Wronsk}(w)\,\partial_x^n ,
+\qquad c(n)\in\Z_{>0}.
+\]
+The constants begin
+\[
+c(1),c(2),c(3),c(4),c(5),\dots
+=1,\,2,\,90,\,586656,\,1915103977500,\dots
+\]
+and form OEIS~A392714 \cite{OEIS}.  Their growth satisfies
+$\log c(n)\sim 2n^2\log n-bn^2$ with an explicit admissible constant
+$b\ge 2.6744$ \cite{SKb}.
+
+This paper answers the $p$-adic question left open in \cite{SKd}: what is
+$v_p(c(p))$ exactly, and what is the unit part modulo $p$?  Our answer is
+Theorem~\ref{thm:valuation} below: $v_p(c(p))=p-1$ and
+$c(p)/p^{p-1}\equiv(-1)^{p(p+1)/2}\pmod p$ for every prime $p$.
+
+\section{Conjecture 8.6 and the literature}
+
+Shah--Kiselev's second paper on the sequence proves (their Theorem~8.5)
+$v_p(c(p))\ge p-1$ for every prime $p$, and conjectures equality
+(Conjecture~8.6) \cite{SKd}.  Equality was observed computationally for
+$p\in\{2,3,5,7,11,13,17,19\}$, but no general proof was available; the
+conjecture remained open both in arXiv:2611.39941v2 (18~December~2026)
+\cite{SKd} and in the OEIS entry (modified 24~December~2026) \cite{OEIS}.
+
+Separately, Shah--Kiselev proved a parity theorem for the signed count of
+late-growing permutations (Move~1/Move~2 argument) \cite{SKc}:
+$|\Phi_n^+|-|\Phi_n^-|=(-1)^{n-1}$, where $\Phi_n^\pm$ are the even/odd parts
+of $\Phi_n$ in \S3.  Independently, Shah's GitHub repository maintains an
+empirical four-state automaton for the subset-sum states occurring in the
+recursion, with count $F_{2n+1}$ ($F$ Fibonacci) and certificates for
+$n\le23$ \cite{Sha26}.  We credit that repository explicitly: it provides
+strong empirical evidence and certificates, but no general proof there; the
+general window invariance explaining the count $F_{2n+1}$ is proved here
+(Remark~\ref{rmk:fib}).
+
+Our contributions are:
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item the Generalized Window-Invariant Theorem (Theorem~\ref{thm:window}),
+  valid over any commutative ring and for arbitrary values of $F$ on
+  $\ge n$;
+\item two independent proofs of it: an exterior-algebra proof (\S5) and an
+  interlacing-involution proof using no exterior algebra (\S6);
+\item the exact valuation and sharp residue law for all primes
+  (Theorem~\ref{thm:valuation}), resolving Conjecture~8.6 modulo
+  Theorem~(SK);
+\item the parity corollary (Corollary~\ref{cor:parity}) and the Fibonacci
+  explanation of the empirical automaton count.
+\end{enumerate}
+
+\section{Preliminaries: the monomial formula and the window walks}
+
+Write $W_n=\prod_{k=0}^{2n-1}k!$ and, for $\sigma\in S_{2n}$ and
+$1\le k\le 2n-1$,
+\[
+E_k(\sigma)=\sum_{j=0}^{k-1}\bigl(\sigma(2n-j)-1\bigr)-(k-1)n .
+\]
+Let $m^{\underline n}=m(m-1)\cdots(m-n+1)$ be the falling factorial and
+\[
+\Phi_n=\{\sigma\in S_{2n}:E_k(\sigma)\ge n\ \text{for all }1\le k\le2n-1\}.
+\]
+
+\begin{theorem}[Shah--Kiselev (SK)]\label{thm:SK}
+Combining Theorem~2.2 (collapse to the Wronskian) and Claim~5.4 (the monomial
+formula) of \cite{SKd},
+\[
+c(n)\,W_n=\sum_{\sigma\in\Phi_n}(-1)^\sigma
+\prod_{k=1}^{2n-1}E_k(\sigma)^{\underline n}
+\qquad(n\ge1).
+\]
+\end{theorem}
+
+Throughout, the proof of our main theorem is complete \emph{modulo}
+Theorem~(SK); we assume no other unproved input.  The transport from
+permutations to walks is Lemma~\ref{lem:C4} below, proved here.
+
+Let $V_n=\{-(n-1),\dots,n-1\}$, $\Sigma(S)=\sum_{v\in S}v$ for
+$S\subseteq V_n$, and let $\Psi_n$ be the set of permutations
+$\tau=(x_1,\dots,x_{2n-1})$ of $V_n$ whose prefix sums
+$A_k(\tau)=x_1+\cdots+x_k$ satisfy $A_k(\tau)\ge0$ for all $k$.
+Write $\inv(\tau)$ for the inversion number relative to the natural order on
+$\Z$.
+
+\begin{lemma}[Bijection C.4]\label{lem:C4}
+The map $\sigma\mapsto\tau$, $x_k=\sigma(2n+1-k)-(n+1)$
+($1\le k\le2n-1$), is a bijection $\Phi_n\to\Psi_n$ with
+$E_k(\sigma)=n+A_k(\tau)$ for all $k$, and
+$(-1)^\sigma=(-1)^{\,n-1}(-1)^{\inv\tau}$.
+\end{lemma}
+
+\begin{proof}
+Since $\sum_{i=1}^{2n}(\sigma(i)-1)=\sum_{j=0}^{2n-1}j=n(2n-1)$,
+$E_{2n-1}(\sigma)=n-\bigl(\sigma(1)-1\bigr)$.  Membership in $\Phi_n$ forces
+$E_{2n-1}\ge n$, hence $\sigma(1)=1$ and $E_{2n-1}=n$.  Then
+$\sigma(2),\dots,\sigma(2n)$ is a permutation of $2,\dots,2n$, so
+$x_k=\sigma(2n+1-k)-(n+1)$ is a permutation of $V_n$, and reversing the order
+gives the inverse construction.  Moreover
+$E_k(\sigma)=\sum_{j=1}^{k}(x_j+n)-(k-1)n=n+A_k(\tau)$, so
+$E_k\ge n\iff A_k\ge0$; this is the bijection.  For signs, $\sigma(1)=1$
+contributes no inversions, and $\sigma(2),\dots,\sigma(2n)$ reversed is
+$\tau$ shifted by the constant $n+1$, which preserves all comparisons;
+reversal replaces inversions by non-inversions among the $\binom{2n-1}{2}$
+pairs, so
+$\inv(\sigma)=\binom{2n-1}{2}-\inv(\tau)=(2n-1)(n-1)-\inv\tau
+\equiv (n-1)-\inv\tau\pmod2$.
+\end{proof}
+
+\section{Main theorems}
+
+\begin{theorem}[Generalized Window-Invariant Theorem]\label{thm:window}
+Let $R$ be any commutative ring, $n\ge1$, $c\in R$, and $F:\Z\to R$ with
+$F(a)=0$ for $a<0$ and $F(a)=c$ for $0\le a\le n-1$ ($F$ arbitrary for
+$a\ge n$).  Then
+\[
+\sum_{\tau\in\Psi_n}(-1)^{\inv\tau}\prod_{k=1}^{2n-1}F\bigl(A_k(\tau)\bigr)
+=c^{\,2n-1}.
+\]
+\end{theorem}
+
+\begin{theorem}[Exact valuation and sharp residue]\label{thm:valuation}
+Modulo Theorem~\emph{(SK)}, for every prime $p\ge2$,
+$v_p\bigl(c(p)\bigr)=p-1$; precisely,
+$p^{\,p-1}\mid c(p)$, $p\nmid c(p)/p^{\,p-1}$, and
+\[
+\frac{c(p)}{p^{\,p-1}}\equiv(-1)^{p(p+1)/2}\pmod p .
+\]
+Hence the residue is $1\bmod p$ for $p=2$ and for $p\equiv3\pmod4$
+(including $p=3$), and $-1\bmod p$ for $p\equiv1\pmod4$.
+\end{theorem}
+
+\begin{corollary}[Parity]\label{cor:parity}
+$|\Phi_n^+|-|\Phi_n^-|=(-1)^{\,n-1}$, where $\Phi_n^\pm$ are the even/odd
+parts of $\Phi_n$.  In the prime notation of \cite{SKc}, the
+parity-odd count minus the parity-even count equals $(-1)^p$.
+\end{corollary}
+
+The two proofs of Theorem~\ref{thm:window} occupy \S5 and \S6;
+\S7 proves Theorem~\ref{thm:valuation} from it via Wilson-type lemmas;
+Corollary~\ref{cor:parity} is proved at the end of \S7.
+
+\section{Proof 1: exterior algebra}
+
+Fix $n$ and let $\Lambda(V_n)$ be the exterior algebra over $\Z$ (the same
+formulas then base-change to any commutative ring $R$), with basis
+$e_S=e_{s_1}\wedge\cdots\wedge e_{s_k}$ for $S=\{s_1<\cdots<s_k\}\subseteq V_n$.
+Write $\one_n=\sum_{v\in V_n}e_v$.  A direct basis computation gives
+$\one_n\wedge\one_n=0$ (the terms $e_v\wedge e_w+e_w\wedge e_v$ cancel in
+pairs; this holds over $\Z$ and hence in every characteristic, including
+$2$).
+
+For $F:\Z\to R$ define the $R$-linear operator $W_F$ on basis vectors by
+$W_F(1)=1$ (unit $1=e_\emptyset$) and $W_F(e_S)=F(\Sigma S)\,e_S$ for
+$S\ne\emptyset$.  Set $\Phi_0=1$ and $\Phi_r=W_F(\Phi_{r-1}\wedge\one_n)$;
+$\Phi_r$ is homogeneous of degree $r$.
+
+\begin{lemma}[C.5, permutation form]\label{lem:C5}
+The coefficient of $e_S$ in $\Phi_{|S|}$ is
+\[
+f_F(S)=\sum_{\tau\text{ ordering of }S}(-1)^{\inv\tau}
+\prod_{k=1}^{|S|}F(A_k(\tau))
+\]
+(empty product $=1$ if $S=\emptyset$).
+In particular the top coefficient $[e_{V_n}]\Phi_{2n-1}$ is the sum in
+Theorem~\ref{thm:window}, since $F=0$ on negatives kills every ordering
+with some $A_k<0$.
+\end{lemma}
+
+\begin{proof}
+Induction on $|S|$.  If $v\in S$ is the \emph{last} element of the ordering,
+the preceding ordering is an ordering of $S\setminus\{v\}$, and
+$e_{S\setminus\{v\}}\wedge e_v=(-1)^{\#\{t\in S:t>v\}}e_S$, because $e_v$
+must move left past exactly the elements $t>v$ to reach its increasing-order
+position.  Hence
+$f_F(S)=F(\Sigma S)\sum_{v\in S}(-1)^{\#\{t>v\}}f_F(S\setminus\{v\})$,
+which is precisely the inversion decomposition by last element.
+\end{proof}
+
+Define $\omega_n,\eta_n\in\Lambda(V_n)$ inductively by $\omega_1=1+e_0$,
+$\eta_1=0$, and, embedding $\Lambda(V_n)\hookrightarrow\Lambda(V_{n+1})$,
+\begin{align*}
+\omega_{n+1}&=\omega_n+\omega_n\wedge e_n\wedge e_{-n}+(1-\eta_n)\wedge e_n,\\
+\eta_{n+1}&=\eta_n+\omega_n\wedge e_{-n}.
+\end{align*}
+
+\begin{lemma}[C.6]\label{lem:C6}
+For every $n\ge1$:
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item $\omega_n\wedge\one_n=(\omega_n-1)+\eta_n$ and
+$\eta_n\wedge\one_n=\one_n-(\omega_n-1)-\eta_n$;
+\item the subset sums on $\supp\omega_n$ lie in $[0,n-1]$, and those on
+$\supp\eta_n$ lie in $[-(n-1),-1]$;
+\item $[e_\emptyset]\omega_n=[e_{V_n}]\omega_n=1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Base $n=1$: $V_1=\{0\}$, $\one_1=e_0$, $\omega_1=1+e_0$, $\eta_1=0$;
+$\omega_1\wedge e_0=e_0=(\omega_1-1)+\eta_1$ and
+$\eta_1\wedge\one_1=0=\one_1-(\omega_1-1)-\eta_1$.
+For the step, $\one_{n+1}=\one_n+e_n+e_{-n}$ under the embedding.  The
+degree-$2$ element $e_n\wedge e_{-n}$ commutes with everything, $e_n$
+anticommutes with $\one_n$ (as $e_n\wedge e_n=0$), and
+$e_{\pm n}\wedge e_{\pm n}=0$.  Expanding $\omega_{n+1}\wedge\one_{n+1}$ from
+the definitions, the $\pm\,\omega_n\wedge e_n$, $\pm\,e_n\wedge e_{-n}$ and
+$\pm\,\eta_n\wedge e_n\wedge e_{-n}$ terms cancel in pairs, leaving
+$(\omega_{n+1}-1)+\eta_{n+1}$.  The second identity follows by wedging the
+first with $\one_n$: the left side vanishes since $\one_n\wedge\one_n=0$,
+and $(\omega_n-1)\wedge\one_n=(\omega_n-1)+\eta_n-\one_n$, whence
+$\eta_n\wedge\one_n=\one_n-(\omega_n-1)-\eta_n$.
+
+(ii) Induction using $\Sigma(S\cup\{-n\})=\Sigma(S)-n$ and
+$\Sigma(S\cup\{n\})=\Sigma(S)+n$: the three blocks of $\omega_{n+1}$ have
+sums in $[0,n-1]$, $[0,n-1]$ (the shifts $+n$ and $-n$ cancel), and
+$\{n\}\cup[1,n-1]$ respectively, all inside $[0,n]$; the two blocks of
+$\eta_{n+1}$ have sums in $[-(n-1),-1]$ and $[-n,-1]$.
+
+(iii) Only the first block of $\omega_{n+1}$ contributes to $e_\emptyset$,
+with coefficient $1$ by induction.  Only
+$\omega_n\wedge e_n\wedge e_{-n}$ reaches the top degree $2n+1$; moving
+$e_{-n}$ left past the $2n$ factors of $e_{V_n}\wedge e_n$ contributes sign
+$(-1)^{2n}=+1$, so the top coefficient is $[e_{V_n}]\omega_n=1$.
+\end{proof}
+
+\emph{Completion of Proof~1.}  Write $\omega^{(r)},\eta^{(r)}$ for the
+degree-$r$ homogeneous components ($\eta^{(0)}=0$).  By Lemma~\ref{lem:C6}(i),
+$\omega^{(r-1)}\wedge\one_n=\omega^{(r)}+\eta^{(r)}$.  We claim
+$\Phi_r=c^r\omega^{(r)}$ by induction: true for $r=0$, and if
+$\Phi_{r-1}=c^{r-1}\omega^{(r-1)}$ then
+$\Phi_{r-1}\wedge\one_n=c^{r-1}\bigl(\omega^{(r)}+\eta^{(r)}\bigr)$.
+Applying $W_F$ multiplies $e_S$ by $F(\Sigma S)$; on $\supp\omega^{(r)}$
+$\Sigma S\in[0,n-1]$ so $F=c$, and on $\supp\eta^{(r)}$ $\Sigma S<0$ so
+$F=0$.  Hence $\Phi_r=c^r\omega^{(r)}$.  At $r=2n-1$,
+$[e_{V_n}]\Phi_{2n-1}=c^{2n-1}[e_{V_n}]\omega_n=c^{2n-1}$ by
+Lemma~\ref{lem:C6}(iii), proving Theorem~\ref{thm:window} via
+Lemma~\ref{lem:C5}.
+
+\begin{remark}[Fibonacci count]\label{rmk:fib}
+The supports of $\omega_n,\eta_n$ are disjoint (by the sum ranges), and the
+recursive definitions give disjoint block decompositions, so with
+$a_n=|\supp\omega_n|$, $b_n=|\supp\eta_n|$:
+$a_{n+1}=2a_n+1+b_n$, $b_{n+1}=b_n+a_n$ (the ``$+1$'' is the block
+$1\wedge e_n$).  With $a_1=2$, $b_1=0$ and Fibonacci numbers
+$F_1=F_2=1$, induction gives $a_n=F_{2n+1}$, $b_n=F_{2n}-1$.  This explains
+the count $F_{2n+1}$ observed empirically in Shah's four-state automaton
+\cite{Sha26}.
+\end{remark}
+
+\section{Proof 2: the interlacing involution}
+
+This proof is independent of \S5 and uses no exterior algebra.  For
+$S\subseteq V_n$ write $Y(S)=\{-x:x\in S,x<0\}=\{y_1<\cdots<y_r\}$ (positive
+magnitudes, $r$ of them) and $W(S)=\{x\in S:x\ge0\}=\{w_1<\cdots<w_q\}$.
+Define $\mathcal{L}_n$ by two interlacing types:
+\begin{itemize}[itemsep=1pt]
+\item \emph{even type} ($q=r$): $y_1\le w_1<y_2\le w_2<\cdots<y_r\le w_r$
+(including $S=\emptyset$);
+\item \emph{odd type} ($q=r+1$):
+$w_1<y_1\le w_2<\cdots<y_r\le w_{r+1}$.
+\end{itemize}
+Let $R(S)=\{s\in S:S\setminus\{s\}\in\mathcal{L}_n\}$ (removable elements).
+
+\begin{lemma}[C.7]\label{lem:C7}
+If $S\in\mathcal{L}_n$ then $0\le\Sigma(S)\le n-1$.
+\end{lemma}
+
+\begin{proof}
+Even type: $\Sigma(S)=\sum_t(w_t-y_t)\ge0$, and regrouping,
+$\Sigma(S)=w_r-y_1-\sum_{t<r}(y_{t+1}-w_t)\le (n-1)-1=n-2$.
+Odd type: $\Sigma(S)=w_1+\sum_t(w_{t+1}-y_t)\ge0$, and regrouping,
+$\Sigma(S)=w_{r+1}-\sum_t(y_t-w_t)\le n-1$.
+\end{proof}
+
+\begin{lemma}[C.8]\label{lem:C8}
+For nonempty $S\in\mathcal{L}_n$, $R(S)=\{s^*\}$ is a singleton:
+$s^*=w_1$ in odd type, $s^*=-y_1$ in even type.  Iterating removal of
+$s^*$ gives a unique walk $\pi(S)$: in even type
+$(w_r,-y_r,\dots,w_1,-y_1)$ with $\inv=r^2$; in odd type
+$(w_{r+1},-y_r,\dots,w_2,-y_1,w_1)$ with $\inv=r(r+1)$.  Also
+$V_n\in\mathcal{L}_n$ (odd type, $r=n-1$), with walk
+$\tau^*=(n-1,-(n-1),\dots,1,-1,0)$ and $\inv(\tau^*)=n(n-1)$, which is even.
+\end{lemma}
+
+\begin{proof}
+Removing an element changes $q-r$ by $\mp1$; landing in $\mathcal{L}_n$
+requires difference $0$ or $1$.
+
+\emph{Odd type.}  Removing a negative gives difference $2$, impossible, so a
+removable element lies in $W(S)$.  Removing $w_1$ leaves the even
+interlacing $y_t\le w_{t+1}<y_{t+1}$, which holds.  Removing $w_j$, $j\ge2$,
+leaves $w_1$ in place but even type would require $y_1\le w_1$, contradicting
+$w_1<y_1$.  Hence $s^*=w_1$ uniquely.
+
+\emph{Even type.}  Removing a nonnegative gives difference $-1$, impossible.
+Removing $-y_1$ leaves odd interlacing $w_1<y_2\le w_2<\cdots$, which holds.
+Removing $-y_j$, $j\ge2$, leaves $y_1$ in place but odd type would require
+$w_1<y_1$, contradicting $y_1\le w_1$.  Hence $s^*=-y_1$ uniquely.
+
+Inversions in $\pi(S)$: in even type each $w_t$ inverts with all $2t-1$
+elements to its right (smaller $w$'s and negatives) and each $-y_t$ with
+none, totalling $\sum_t(2t-1)=r^2$.  In odd type $w_{r+1}$ inverts with all
+$2r$ elements to its right, each $w_t$ ($2\le t\le r$) with $2t-2$, and
+$w_1,-y_t$ with none, totalling $2r+\sum_{t=2}^r(2t-2)=r(r+1)$.
+For $V_n$, $r=n-1$ gives $\inv=r(r+1)=n(n-1)$, even.
+\end{proof}
+
+\begin{lemma}[C.9]\label{lem:C9}
+If $S\notin\mathcal{L}_n$, $\Sigma(S)\ge0$, and $R(S)\ne\emptyset$, then
+$|R(S)|=2$, consisting of two adjacent (consecutive in $S$) elements of the
+same sign class.
+\end{lemma}
+
+\begin{proof}
+Since a removal must reach difference $0$ or $1$, $q-r\in\{-1,0,1,2\}$.
+Fix $s_0\in R(S)$.
+
+\emph{Case $q=r+2$.}  Only removal of a $w$ can work (difference $3$ after
+removing a negative); so $R(S)\subseteq W(S)$.  Use slots
+$I_0=[0,y_1-1]$, $I_t=[y_t,y_{t+1}-1]$ ($1\le t<r$), $I_r=[y_r,n-1]$
+(if $r=0$, $I_0=[0,n-1]$).  After removing $w$, odd interlacing holds iff
+every slot contains exactly one $w$.  Since $s_0$ is removable, the slot of
+$s_0$ contained exactly two $w$'s before removal, all others exactly one;
+those two consecutive $w_{m+1}<w_{m+2}$ are removable, and no other element
+is.
+
+\emph{Case $q=r+1$, $r\ge1$} (else $S\in\mathcal{L}_n$).  Again
+$R(S)\subseteq W(S)$, with the same slots.  After removing $w$, even
+interlacing holds iff $I_0$ is empty and $I_1,\dots,I_r$ contain exactly one
+$w$ each.  Here $s_0\notin I_0$ (otherwise $S$ itself would odd-interlace,
+i.e.\ lie in $\mathcal{L}_n$), so $I_0$ was already empty and the slot of
+$s_0$ held two consecutive $w$'s, $R(S)=\{w_m,w_{m+1}\}$.
+
+\emph{Case $q=r-1$.}  Now $R(S)$ consists of negatives (removing a $w$ gives
+difference $-2$).  Also $q\ge1$, for $q=0$ gives $\Sigma(S)=-y_1<0$; and
+$w_1\ge1$ in the slot picture below.  Put $w_0=0$ and
+$J_t=[w_{t-1}+1,w_t]$ ($1\le t\le q$), $J_{q+1}=[w_q+1,n-1]$.  After removing
+a negative, even interlacing holds iff $J_1,\dots,J_q$ contain exactly one
+$y$ each and $J_{q+1}$ is empty.  No $y_j$ lies in $J_{q+1}$: otherwise, using
+the interlacing of $S\setminus\{s_0\}$,
+$\Sigma(S)=-y_1-\sum_{t=1}^q(y_{t+1}-w_t)<0$, contradicting
+$\Sigma(S)\ge0$.  Hence the slot of $s_0$'s magnitude held exactly two $y$'s,
+and $R(S)=\{-y_{m+1},-y_m\}$ for some $m$.
+
+\emph{Case $q=r$.}  Again $R(S)$ consists of negatives ($r\ge1$ since
+$R(S)\ne\emptyset$).  With $J_1=[1,w_1]$ (empty if $w_1=0$),
+$J_t=[w_{t-1}+1,w_t]$ ($2\le t\le r$), $J_{r+1}=[w_r+1,n-1]$, odd interlacing
+after removal holds iff $J_1,J_{r+1}$ are empty and $J_2,\dots,J_r$ contain
+exactly one $y$ each.  No $y_j$ lies in $J_1$ (else $S$ would even-interlace,
+i.e.\ lie in $\mathcal{L}_n$), and none lies in $J_{r+1}$: otherwise the
+interlacing of $S\setminus\{s_0\}$ gives $w_t<y_t$ for all $t$, so
+$\Sigma(S)=\sum_t(w_t-y_t)\le -r<0$.  Hence some slot $J_m$, $2\le m\le r$,
+held two $y$'s and $R(S)=\{-y_m,-y_{m-1}\}$.
+\end{proof}
+
+\emph{Completion of Proof~2.}  Let $\tau\in\Psi_n\setminus\{\tau^*\}$ with
+prefix sets $S_k$.  Let $k$ be minimal with $S_k\notin\mathcal{L}_n$
+(exists, since $S_{2n-1}=V_n\in\mathcal{L}_n$ but the first step of $\tau$
+cannot already follow $\pi$ all the way unless $\tau=\tau^*$).  Then
+$x_k\in R(S_k)$, so by Lemma~\ref{lem:C9} $R(S_k)=\{x_k,x'_k\}$ with $x_k,x'_k$
+adjacent in $S_k$.  Define
+$\iota(\tau)=\bigl(\pi(S_k\setminus\{x'_k\}),\,x'_k,\,x_{k+1},\dots\bigr)$.
+
+(1) $\iota(\tau)\in\Psi_n$: its prefixes before $k$ lie in $\mathcal{L}_n$,
+hence have sums in $[0,n-1]$ by Lemma~\ref{lem:C7}; from $k$ on its prefix
+sets coincide with those of $\tau$, whose sums are $\ge0$.
+
+(2) $\iota$ is a fixed-point-free involution with the same minimal $k$:
+the first non-$\mathcal{L}_n$ prefix of $\iota(\tau)$ is again $S_k$, and
+swapping $x_k\leftrightarrow x'_k$ twice restores $\tau$.
+
+(3) Weights are preserved: for $i<k$ both walks have $\mathcal{L}_n$
+prefixes, so $F(A_i)=c$; at $i=k$ the prefix set is $S_k$ in both; for
+$i>k$ the prefix sets and orderings coincide.  Hence
+$\prod_iF(A_i)$ is identical for $\tau$ and $\iota(\tau)$ (this uses
+arbitrary values of $F$ at $\ge n$ consistently, since $A_k$ is unchanged).
+
+(4) $|\inv\tau-\inv\iota(\tau)|=1$: write $R_u=S_k\setminus\{x'_k\}$,
+$R_v=S_k\setminus\{x_k\}$; both lie in $\mathcal{L}_n$ with the same
+$(r,q)$ (the pair is drawn from one sign class), so
+$\inv\pi(R_u)=\inv\pi(R_v)$ by Lemma~\ref{lem:C8}.  In the inversion count,
+contributions from pairs meeting the common suffix cancel between the two
+walks (the indicators $[v>t]$ and $[u>t]$ differ exactly for suffix elements
+$t$ between $u$ and $v$, which cancel against the $k$-th-element/suffix
+contribution), and $\#\{t\in S_k\setminus\{u,v\}:t>u\}
+=\#\{t\in S_k\setminus\{u,v\}:t>v\}$ by adjacency in $S_k$, leaving exactly
+one extra inversion from the pair $\{u,v\}$ ordered one way versus the other.
+
+Thus paired terms have equal weight and opposite signs and cancel; the
+unpaired $\tau^*$ has sign $(-1)^{\inv\tau^*}=+1$ and weight $c^{2n-1}$.
+Therefore the sum in Theorem~\ref{thm:window} equals $c^{2n-1}$, with no
+exterior algebra used. \qed
+
+\section{Wilson lemmas and the exact valuation}
+
+\begin{lemma}[C.10]\label{lem:C10}
+Let $p$ be prime and $p\le m<p^2$.  Then
+$v_p\bigl(m^{\underline p}\bigr)=1$ and
+$m^{\underline p}/p\equiv-\lfloor m/p\rfloor\pmod p$.
+\end{lemma}
+
+\begin{proof}
+Write $m=qp+r$, $0\le r<p$; then $1\le q\le p-1$.  Among the $p$ consecutive
+factors $m,m-1,\dots,m-p+1$ the unique multiple of $p$ is $qp$, so the
+valuation is $1$.  Dividing by $p$ and reducing mod $p$, the remaining
+$p-1$ factors are congruent to $-1,-2,\dots,-(p-1)$ in some order, whose
+product is $(-1)^{p-1}(p-1)!\equiv-1\pmod p$ by Wilson's theorem
+(for $p=2$ both sides are $1\pmod2$).  Hence
+$m^{\underline p}/p\equiv q\cdot(-1)=-\lfloor m/p\rfloor\pmod p$.
+\end{proof}
+
+\begin{lemma}[C.11]\label{lem:C11}
+For prime $p$, $v_p(W_p)=p$ and
+$W_p/p^p\equiv(-1)^p(-1)^{p(p+1)/2}\pmod p$.
+\end{lemma}
+
+\begin{proof}
+Split $W_p=\prod_{k=0}^{2p-1}k!$ into $k<p$ and $k=p+j$, $0\le j\le p-1$.
+For $j\ge0$, $(p+j)!/p=(p-1)!\prod_{i=1}^{j}(p+i)\equiv -j!\pmod p$ by Wilson.
+Hence, mod $p$,
+$W_p/p^p\equiv\bigl(\prod_{k<p}k!\bigr)\bigl(\prod_{j<p}(-j!)\bigr)
+=(-1)^p\bigl(\prod_{k<p}k!\bigr)^2$,
+and $v_p(W_p)=p$ since each $(p+j)!$ contributes exactly one factor $p$.
+Pair $k$ with $p-1-k$: from
+$(p-1)!=k!\prod_{i=1}^{p-1-k}(p-i)$, i.e.\
+$(p-1)!\equiv(-1)^{p-1-k}k!(p-1-k)!\pmod p$, and $(p-1)!\equiv-1$ (Wilson),
+$k!(p-1-k)!\equiv(-1)^{p-k}\pmod p$.  Taking the product over
+$k=0,\dots,p-1$ (reindexing the second copy),
+$\bigl(\prod_{k<p}k!\bigr)^2\equiv(-1)^{\sum_{k=0}^{p-1}(p-k)}
+=(-1)^{p(p+1)/2}$, since $\sum_{m=1}^p m=p(p+1)/2$.  Combining gives the
+claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:valuation}]
+Apply Theorem~(SK) at $n=p$.  For $\sigma\in\Phi_p$ matched to
+$\tau\in\Psi_p$ by Lemma~\ref{lem:C4}, $E_k(\sigma)=p+A_k(\tau)$ with
+$0\le A_k(\tau)\le\sum_{j=1}^{p-1}j$, so
+$p\le E_k\le p+p(p-1)/2=p(p+1)/2<p^2$.  By Lemma~\ref{lem:C10} each falling
+factor has $v_p=1$ and
+$\fall{E_k}{p}/p\equiv-\lfloor E_k/p\rfloor
+=-\bigl(1+\lfloor A_k/p\rfloor\bigr)\pmod p$, using $A_k\ge0$.
+
+By \cite{SKd} (Theorem~8.5), $v_p(c(p))\ge p-1$; write the integer
+$S_p=c(p)/p^{p-1}$.  Dividing Theorem~(SK) by $p^{2p-1}$ gives
+$S_p\cdot\bigl(W_p/p^p\bigr)
+=\sum_\sigma(-1)^\sigma\prod_k\bigl(\fall{E_k}{p}/p\bigr)$.
+Modulo $p$ the right side is, transporting by Lemma~\ref{lem:C4} (sign
+$(-1)^{p-1}$) and using $2p-1$ factors each contributing a minus sign,
+\[
+(-1)^{p-1}\cdot(-1)^{2p-1}\sum_{\tau\in\Psi_p}(-1)^{\inv\tau}
+\prod_k\Bigl(1+\Bigl\lfloor\frac{A_k(\tau)}p\Bigr\rfloor\Bigr)
+=(-1)^p\sum_{\tau}(-1)^{\inv\tau}\prod_k F_p\bigl(A_k(\tau)\bigr),
+\]
+where $F_p(a)=1+\lfloor a/p\rfloor$ for $a\ge0$ and $F_p(a)=0$ for $a<0$
+(so $F_p$ satisfies the window hypotheses with $c=1$).  By
+Theorem~\ref{thm:window} the sum equals $1$.  Hence
+$S_p\cdot\bigl(W_p/p^p\bigr)\equiv(-1)^p\pmod p$.  Substituting
+Lemma~\ref{lem:C11} and cancelling the unit $(-1)^p$,
+$S_p\cdot(-1)^{p(p+1)/2}\equiv1\pmod p$, so
+$S_p\equiv(-1)^{p(p+1)/2}\pmod p$ (a sign is its own inverse).  In
+particular $p\nmid S_p$, i.e.\ $v_p(c(p))=p-1$ exactly.  (For $p=2$,
+$(-1)^{3}=-1\equiv1\pmod2$, as stated.)
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:parity}]
+Apply Theorem~\ref{thm:window} with $F=\mathbf{1}_{\ge0}$ and $c=1$:
+$\sum_{\tau\in\Psi_n}(-1)^{\inv\tau}=1$.  Transporting by
+Lemma~\ref{lem:C4}, $\sum_{\sigma\in\Phi_n}(-1)^\sigma=(-1)^{n-1}$, i.e.\
+$|\Phi_n^+|-|\Phi_n^-|=(-1)^{n-1}$; odd-minus-even is $(-1)^n$, which for
+prime $n=p$ is $(-1)^p$ as in \cite{SKc}.
+\end{proof}
+
+\section{Concluding remarks}
+
+Open problems.  (i) $v_q(c(n))$ for composite $n$ (e.g.\ $v_2(c(4))=5$):
+the window method is tailored to prime $n=p$ through Wilson's theorem.
+(ii) Auxiliary primes $q\ne p$: valuations $v_q(c(p))$ beyond the forced
+$q=p$ factor.
+
+\section{Formal verification}
+
+The subset-DP core of the window theorem, the exterior identity
+(Lemma~\ref{lem:C6}), the Wilson lemmas, and the valuation conclusion under
+Shah--Kiselev's monomial identity as an explicit hypothesis have been
+kernel-verified in Lean~4 (\texttt{ProofGen.ShahKiselev}; standard axioms
+only, no \texttt{sorry}). The differential-operator side, the
+list-permutation form of Lemma~C.5, and the walk-bijection transport are
+not formalized there; the mathematical proof above is complete modulo
+Theorem~(SK) as stated.
+
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{References}
+
+\bibitem[Dzh05]{Dzh05}
+A.~S.~Dzhumadil'daev, $n$-Lie structures generated by Wronskians,
+\emph{Siberian Mathematical Journal}~46 (2005); arXiv:math.RA/0202043.
+
+\bibitem[Kis04]{Kis04}
+A.~Kiselev, On the associative homotopy Lie algebras and the Wronskians,
+arXiv:math.RA/0410185 (2004).
+
+\bibitem[Kis25]{Kis25}
+A.~Kiselev, Wronskians as $n$-ary brackets in finite-dimensional analogues
+of $\mathfrak{sl}(2)$, \emph{Journal of Physics: Conference Series}~3152
+(2025) 012044.
+
+\bibitem[SKa]{SKa}
+K.~Shah and A.~Kiselev, The alternating compositions... with which constant?
+arXiv:2605.11137 (2026).
+
+\bibitem[SKb]{SKb}
+K.~Shah and A.~Kiselev, New integer sequence OEIS A392714 counts Wronskians:
+fast evaluation via late-growing permutations, arXiv:2610.08636 (2026).
+
+\bibitem[SKc]{SKc}
+K.~Shah and A.~Kiselev, The counts of parity-odd vs even late-growing
+permutations differ by $(-1)^p$, arXiv:2610.35779 (2026). [Title per
+arXiv: ``The counts of parity-odd vs even late-growing permutations in the
+group $S_{2p-1}$ differ by $(-1)^p$''.]
+
+\bibitem[SKd]{SKd}
+K.~Shah and A.~Kiselev, New integer sequence OEIS A392714 counts Wronskians,
+II. Computing within the permutation group algebra, arXiv:2611.39941v2
+(18~December~2026).
+
+\bibitem[OEIS]{OEIS}
+OEIS Foundation, A392714 (K.~Shah, 5~July~2026; modified 24~December~2026),
+\url{https://oeis.org/A392714}; A147681 cited therein.
+
+\bibitem[Sha26]{Sha26}
+K.~Shah, \texttt{wronskian-constant} GitHub repository,
+\texttt{tn-parity/README.md}, \url{https://github.com/kianshah/wronskian-constant} (2026).
+
+\end{thebibliography}
+
+\end{document}

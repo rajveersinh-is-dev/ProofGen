@@ -1,0 +1,362 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}{Lemma}[section]
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{remark}{Remark}[section]
+
+\newcommand{\Ls}{L_s}
+\setlength{\emergencystretch}{3em}
+
+\title{A Proof of WOWII Conjecture 179: Spanning Leaves,\\
+Bipartite Number, and Domination}
+\author{Rajveersinh Pardeshi and Ayan Asthana (``ProofGen Project'')}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every finite simple connected graph $G$ with $|V(G)|\ge 2$, we prove
+\[
+\Ls(G)+b(G)\ \ge\ \Delta(G)+i(G)+\max_v l(v)
+\ \ge\ \Delta(G)+\gamma(G)+\max_v l(v),
+\]
+where $\Ls(G)$ is the maximum number of leaves in a spanning tree of $G$,
+$b(G)$ is the maximum order of an induced bipartite subgraph, $\Delta(G)$ is
+the maximum degree, $\gamma(G)$ and $i(G)$ are the domination and independent
+domination numbers, and $l(v)$ is the independence number of the subgraph
+induced by the open neighbourhood $N(v)$.  Thus the second inequality is
+WOWII Conjecture~179, and we prove the stronger first inequality.  The proof
+adds a spanning-tree estimate $\Ls(G)\ge\Delta(G)$ and a bipartite-subgraph
+estimate $b(G)\ge i(G)+\max_v l(v)$.
+\end{abstract}
+
+\section{Introduction}
+
+Conjecture~179 of \emph{Written on the Wall II} \cite{WOWII} asserts that,
+for every finite simple connected graph $G$ with $|V(G)|\ge2$,
+\[
+\Ls(G)+b(G)\ \ge\ \Delta(G)+\gamma(G)+\max_v l(v).
+\]
+We prove this inequality, and indeed the stronger inequality in which
+$\gamma(G)$ is replaced by the independent domination number $i(G)$.
+The two ingredients are independent.  First, a star centred at a vertex of
+maximum degree is extended, without decreasing its number of leaves, to a
+spanning tree; this gives $\Ls(G)\ge\Delta(G)$.  Second, an independent
+dominating set through a vertex maximising $l(v)$ is disjoint from a maximum
+independent set in its neighbourhood, and the union of the two sets induces a
+bipartite subgraph; this gives $b(G)\ge i(G)+\max_v l(v)$.  Adding the two
+estimates gives the strengthened conclusion, and $\gamma(G)\le i(G)$ gives
+the conjecture as originally stated.
+
+\paragraph{Provenance.}
+The argument below follows the upstream proof attached to WOWII
+Conjecture~179 (Lemmas~1--4) \cite{upstream}; that proof has also been
+formalized in Lean in this repository.
+
+\section{Definitions and statement}
+\label{sec:definitions}
+
+Throughout, $G$ is a finite simple graph with vertex set $V=V(G)$.  For
+$v\in V$, the \emph{open neighbourhood} $N_G(v)$ is the set of neighbours of
+$v$; $\deg_G(v)=|N_G(v)|$, and $\Delta(G)=\max_v\deg_G(v)$.  A vertex of
+degree~$1$ is a \emph{leaf}.  A set of vertices is \emph{independent} if it
+contains no edge of $G$ with both ends in the set, and $\alpha(H)$ denotes
+the independence number of a graph $H$.  A set $D\subseteq V$ is
+\emph{dominating} if every vertex outside $D$ has a neighbour in $D$.  It is
+\emph{independent dominating} if it is both dominating and independent.  For
+$S\subseteq V$, $G[S]$ is the subgraph induced by $S$.
+
+\begin{definition}[Leaf numbers]
+For a finite graph $T$, let
+$\operatorname{leafCount}(T)=|\{v:\deg_T(v)=1\}|$.  The \emph{spanning-tree
+leaf number} of a connected graph $G$ is
+\[
+\Ls(G)=\max\{\operatorname{leafCount}(T):
+T\text{ is a spanning tree of }G\}.
+\]
+\end{definition}
+
+\begin{definition}[Bipartite number]
+The \emph{bipartite number} is
+\[
+b(G)=\max\{|S|: S\subseteq V,\ G[S]\text{ is bipartite}\}.
+\]
+Here bipartite means that the vertex set is partitioned into two parts with
+no edge inside either part.
+\end{definition}
+
+\begin{definition}[Domination numbers and local independence]
+The \emph{domination number} $\gamma(G)$ is the minimum cardinality of a
+dominating set.  The \emph{independent domination number} $i(G)$ is the
+minimum cardinality of an independent dominating set.  For $v\in V$, the
+\emph{local independence number} is
+\[
+l(v)=\alpha\bigl(G[N_G(v)]\bigr)
+ =\max\{|Y|:Y\subseteq N_G(v),\ Y\text{ independent}\},
+\]
+and we write $\max_v l(v)$ for the maximum over all $v\in V$.
+\end{definition}
+
+The relevant families are finite and nonempty (for $\Ls(G)$ this uses that a
+finite connected graph has a spanning tree), so every maximum and minimum
+above is attained.  We prove the following theorem.
+
+\begin{theorem}
+\label{thm:main}
+Let $G$ be a finite simple connected graph with $|V(G)|\ge2$.  Then
+\[
+\Ls(G)+b(G)\ \ge\
+\Delta(G)+i(G)+\max_v l(v)
+\ \ge\
+\Delta(G)+\gamma(G)+\max_v l(v).
+\]
+In particular, $G$ satisfies WOWII Conjecture~179.
+\end{theorem}
+
+\section{Lemmas}
+\label{sec:lemmas}
+
+\begin{lemma}
+\label{lemma:1}
+Every vertex $w$ of a finite graph $G$ lies in an independent dominating
+set.  More precisely, there is an independent dominating set $X$ with
+$w\in X$, $i(G)\le |X|$, and $X\cap N_G(w)=\varnothing$.
+\end{lemma}
+
+\begin{proof}
+Consider the independent sets containing $w$, and choose such a set $X$ of
+maximum cardinality.  This family is nonempty, since $\{w\}$ is independent:
+$G$ is simple, so there is no loop at $w$.
+
+We show that $X$ is dominating.  Suppose, for a contradiction, that some
+$v\notin X$ has no neighbour in $X$.  We claim that $X\cup\{v\}$ is
+independent.  Indeed, let $x,y$ be two distinct vertices of $X\cup\{v\}$.
+If both lie in $X$, they are non-adjacent by independence of $X$.  If one of
+them is $v$ and the other is $x\in X$, then $vx$ is not an edge, for
+otherwise $v$ would have a neighbour in $X$.  The remaining possibility
+$x=y=v$ is excluded since $x\ne y$.  Also $X\cup\{v\}$ still contains $w$,
+and $|X\cup\{v\}|=|X|+1>|X|$, contradicting the maximality of $X$.  Hence
+every $v\notin X$ has a neighbour in $X$, so $X$ is dominating, and therefore
+independent dominating.  Since $i(G)$ is the minimum size of an independent
+dominating set, $i(G)\le|X|$.
+
+Finally, if $y\in X\cap N_G(w)$, then $wy$ is an edge with $w,y\in X$,
+contradicting independence of $X$.  Thus $X\cap N_G(w)=\varnothing$.
+\end{proof}
+
+\begin{lemma}
+\label{lemma:2}
+For every nonempty finite graph $G$,
+\[
+b(G)\ \ge\ i(G)+\max_v l(v).
+\]
+\end{lemma}
+
+\begin{proof}
+Since $V$ is finite and nonempty, choose $w\in V$ such that
+$l(w)=\max_v l(v)$.  Apply Lemma~\ref{lemma:1} at $w$ to obtain an
+independent dominating set $X$ with $w\in X$ and $i(G)\le|X|$.
+
+By definition, $l(w)=\alpha(G[N_G(w)])$, attained by some independent set
+$Y\subseteq N_G(w)$ with $|Y|=l(w)=\max_v l(v)$; the family of such sets is
+finite and nonempty, since it contains $\varnothing$.
+
+The sets $X$ and $Y$ are disjoint.  Indeed, if $y\in X\cap Y$, then
+$y\in N_G(w)$ gives an edge $wy$ with $w,y\in X$, contradicting independence
+of $X$.  Let $S=X\cup Y$.  Then $|S|=|X|+|Y|$.
+
+The induced subgraph $G[S]$ is bipartite with parts $X$ and $Y$: $S$ is the
+disjoint union of $X$ and $Y$, there is no edge inside $X$ by independence of
+$X$, and there is no edge inside $Y$ by independence of $Y$.  Hence every
+edge of $G[S]$ has one end in each part, as required for bipartiteness.
+Therefore, by the definition of $b(G)$ as a maximum,
+\[
+b(G)\ge |S|=|X|+|Y|\ge i(G)+\max_v l(v),
+\]
+using $|X|\ge i(G)$ and $|Y|=\max_v l(v)$.
+\end{proof}
+
+For the next lemma, a \emph{tree on $S$} in $G$, where $S\subseteq V$ and
+$|S|\ge2$, is a spanning subgraph $F$ of $G$ all of whose edges have both
+ends in $S$ and whose restriction to $S$ is a tree.  Thus vertices outside
+$S$ are isolated in $F$; since their degree is $0$, they are not leaves, and
+the leaf count of $F$ is the number of vertices of $S$ of degree~$1$ in $F$.
+
+\begin{lemma}
+\label{lemma:3}
+Let $G$ be a finite connected graph, and let $F$ be a tree on a set $S$ with
+$|S|\ge2$, with all edges of $F$ in $G$.  Then there is a spanning tree $T$
+of $G$ such that
+\[
+\operatorname{leafCount}(F)\le\operatorname{leafCount}(T).
+\]
+\end{lemma}
+
+\begin{proof}
+We induct on the deficit $k=|V|-|S|$.  If $k=0$, then $S=V$ and $F$ itself
+is a spanning tree of $G$, so we may take $T=F$.  Now let $k\ge1$, so
+$S\ne V$, and assume the assertion for all smaller deficits.
+
+Choose $x\in S$ and $y\notin S$.  Since $G$ is connected, there is a path in
+$G$ from $x$ to $y$, say $x=v_0,v_1,\dots,v_n=y$ with $n\ge1$.  Let $j$ be
+the first index with $v_j\notin S$, and put $a=v_{j-1}$ and $b=v_j$.  Then
+$a\in S$, $b\notin S$, and $ab$ is an edge of $G$.
+
+Let $F'$ be obtained from $F$ by adding the edge $ab$, and let
+$S'=S\cup\{b\}$.  We first check that $F'$ is a tree on $S'$, with edges in
+$G$.  The old edges lie in $S\subseteq S'$ and in $G$, and the new edge $ab$
+has ends in $S'$ and lies in $G$.  It is connected on $S'$: any two vertices
+of $S$ are joined in $F$, hence in $F'$; and $b$ is joined to every vertex
+of $S$ by the edge $ba$ followed by its path in $F$ to $a$.  It is acyclic:
+a cycle in $F'$ not using $ab$ would be a cycle in $F$, while a cycle in
+$F'$ using $ab$ would, after deleting $ab$, give a path in $F$ from $a$ to
+$b$; but every walk in $F$ starting at $a$ stays inside $S$, because every
+edge of $F$ has both ends in $S$, so it cannot reach $b\notin S$: a
+contradiction.  Also $|S'|=|S|+1$, so the deficit of $F'$ is $k-1<k$.
+
+We next show that adding $ab$ does not decrease the leaf count.
+Only $a$ and $b$ change degree.  For $v\in S$ with $v\ne a$ we have
+$v\ne b$ and $\deg_{F'}(v)=\deg_F(v)$, since the new edge is not incident
+with $v$.  The vertex $b$ has degree~$1$ in $F'$: it has no neighbour in
+$F$, because every $F$-edge has both ends in $S$ and $b\notin S$, and its
+only new neighbour is $a$.  Also $\deg_{F'}(a)=\deg_F(a)+1$, since $b$ is a
+new neighbour of $a$, not previously adjacent to $a$ in $F$ because
+$b\notin S$.  In particular, if $a$ is a leaf of $F$ it ceases to be a leaf
+of $F'$, but then $b$ is a leaf of $F'$ in its place.
+
+Formally, define a map $\varphi$ on the leaves of $F$ by
+$\varphi(a)=b$ if $a$ is a leaf of $F$, and $\varphi(v)=v$ if $v$ is a leaf
+of $F$ with $v\ne a$.  This maps leaves of $F$ to leaves of $F'$.  Indeed, if
+$v=a$ is a leaf of $F$, then $\varphi(v)=b$, a leaf of $F'$ by the degree
+computation above.  If $v\ne a$ is a leaf of $F$, then $v\in S$ (a leaf has a
+neighbour, and every $F$-edge has both ends in $S$), so $v\ne b$; hence
+$\deg_{F'}(v)=\deg_F(v)=1$, and $\varphi(v)=v$ is a leaf of $F'$.
+The map $\varphi$ is injective: if $\varphi(u)=\varphi(v)$ for leaves
+$u,v$ of $F$, and one of them, say $u$, equals $a$, then
+$\varphi(u)=b$; since $b\notin S$, the other value $\varphi(v)$ cannot be a
+vertex of $S$, and as $\varphi(v)=v\in S$ when $v\ne a$, we must have
+$v=a$; if neither $u$ nor $v$ equals $a$, then $\varphi(u)=u$ and
+$\varphi(v)=v$, so $u=v$.  An injective map from the leaves of $F$ into the
+leaves of $F'$ gives
+$\operatorname{leafCount}(F)\le\operatorname{leafCount}(F')$.
+
+By the induction hypothesis applied to $F'$ on $S'$, there is a spanning
+tree $T$ of $G$ with
+$\operatorname{leafCount}(F')\le\operatorname{leafCount}(T)$.
+Chaining the two inequalities gives
+$\operatorname{leafCount}(F)\le\operatorname{leafCount}(T)$, as required.
+\end{proof}
+
+\begin{lemma}
+\label{lemma:4}
+For every finite simple connected graph $G$ with $|V(G)|\ge2$,
+\[
+\Ls(G)\ge\Delta(G).
+\]
+\end{lemma}
+
+\begin{proof}
+Choose a vertex $u$ of maximum degree, so $\deg_G(u)=\Delta(G)$.  Since $G$
+is connected and $|V|\ge2$, there is a path from $u$ to some other vertex;
+its first edge gives a neighbour of $u$.  Write $S=\{u\}\cup N_G(u)$; then
+$u$ and that neighbour are two distinct elements of $S$, so $|S|\ge2$
+(in fact $u\notin N_G(u)$, since $G$ is simple, so $|S|=\Delta(G)+1$).
+
+Let $K$ be the star centred at $u$ with vertex set $S$ and edges exactly
+$uy$ for $y\in N_G(u)$.  Every such edge is an edge of $G$, so $K$ is a
+subgraph of $G$ supported on $S$.  We show that $K$ is a tree on $S$.
+It is connected on $S$: every vertex of $S$ is either $u$ itself or adjacent
+in $K$ to $u$, so any two vertices of $S$ are joined by a path through $u$
+(of length $0$, $1$, or $2$).  It is acyclic: each neighbour $y\in N_G(u)$
+has degree exactly~$1$ in $K$, its only neighbour being $u$, since every
+edge of $K$ is $uz$ for some $z\in N_G(u)$ and $y\ne u$; hence $y$ lies on
+no cycle, a cycle vertex having two distinct neighbours in the cycle.
+But every edge of $K$ is of the form $uy$, so a cycle in $K$ would contain
+such an edge and hence its end $y$: a contradiction.  Thus $K$ is a tree
+on $S$, and $|S|\ge2$.
+
+Each $y\in N_G(u)$ is a leaf of $K$, and these are $|N_G(u)|=\Delta(G)$
+distinct leaves, so
+$\operatorname{leafCount}(K)\ge\Delta(G)$ (the centre $u$ may be an
+additional leaf when $\Delta(G)=1$, which only increases the count).  Since
+$G$ is connected, Lemma~\ref{lemma:3} extends $K$ to a spanning tree $T$ of
+$G$ with $\operatorname{leafCount}(T)\ge\operatorname{leafCount}(K)$.
+Therefore
+\[
+\Ls(G)\ge\operatorname{leafCount}(T)\ge\Delta(G),
+\]
+because $\Ls(G)$ is the maximum leaf count over all spanning trees.
+\end{proof}
+
+\section{Proof of the main theorem}
+\label{sec:assembly}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $G$ be finite, simple, and connected with $|V(G)|\ge2$.  By
+Lemma~\ref{lemma:4}, $\Ls(G)\ge\Delta(G)$.  Since $V$ is nonempty,
+Lemma~\ref{lemma:2} gives $b(G)\ge i(G)+\max_v l(v)$.  Adding the two
+inequalities yields
+\[
+\Ls(G)+b(G)\ \ge\ \Delta(G)+i(G)+\max_v l(v).
+\]
+
+It remains to compare $\gamma(G)$ and $i(G)$.  Lemma~\ref{lemma:1} supplies
+an independent dominating set, so the minimum defining $i(G)$ is attained:
+there is an independent dominating set $D$ with $|D|=i(G)$.  Such a set is
+dominating, and $\gamma(G)$ is the minimum size of a dominating set, so
+$\gamma(G)\le|D|=i(G)$.  Consequently
+\[
+\Ls(G)+b(G)\ \ge\ \Delta(G)+i(G)+\max_v l(v)
+\ \ge\ \Delta(G)+\gamma(G)+\max_v l(v),
+\]
+proving both inequalities of Theorem~\ref{thm:main}.
+\end{proof}
+
+The hypothesis $|V(G)|\ge2$ is used where a second vertex is needed: in
+Lemma~\ref{lemma:4} the connectedness and $|V(G)|\ge2$ give $u$ a neighbour,
+so the star is supported on at least two vertices and
+Lemma~\ref{lemma:3} applies; connectedness is also what produces, in
+Lemma~\ref{lemma:3}, the cross edge from $S$ to its complement.  Nonemptiness
+of $V$, already implied by $|V(G)|\ge2$, is used to choose a vertex maximising
+$l(v)$ in Lemma~\ref{lemma:2} and a vertex for Lemma~\ref{lemma:1} in the
+comparison $\gamma(G)\le i(G)$ above.
+
+\section{Formal verification}
+
+The inequalities proved above have also been formalized in Lean in this
+repository.  There the strengthened and original statements are proved
+unconditionally for finite simple connected graphs with at least two
+vertices, and an axiom audit reports dependence only on the standard Lean
+axioms, with no additional axioms.
+
+\phantomsection\label{sec:references}
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{9}
+
+\bibitem{WOWII}
+DeLaVina. \emph{Written on the Wall II}, Conjecture~179, August~8, 2005
+(see also West, REGS 2009).
+
+\bibitem{upstream}
+Upstream proof of WOWII Conjecture~179, Lemmas~1--4, in
+\emph{Open Mathematical Conjecture Resolution (3).pdf}, as attached to the
+conjecture.
+
+\end{thebibliography}
+
+\end{document}

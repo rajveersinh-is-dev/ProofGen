@@ -1,0 +1,574 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ak}[2]{a^{(#1)}(#2)}
+
+\title{Peter Bala's Six Conjectures on OEIS A006165}
+\author{Rajveersinh Pardeshi and Ayan Asthana ("ProofGen Project")}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $a$ be OEIS A006165, defined by $a(0)=a(1)=a(2)=1$ and
+$a(n)=a(\lfloor n/2\rfloor)+a(\lceil n/2\rceil)$ for $n\ge 3$.
+We prove Peter Bala's six conjectures on this sequence.
+The proof rests on an exact dyadic closed form: on each block
+$[2^m,2^{m+1}]$ the sequence first climbs with slope $1$ and then
+is constant, and the same ramp-and-plateau shape persists for every
+iterate $a^{(k)}$, with explicitly computable breakpoints.
+Placing $n$ in its dyadic block and tracking the nested expressions
+$n-a(n)$, $n-a^{(2)}(n)$, and their iterates through the adjacent
+blocks proves all six identities for every $n\ge 2$ (and every
+$k\ge 2$ in (vi)).  The restriction $k\ge 2$ in (vi) is sharp:
+it fails at $k=1$, $n=5$.
+\end{abstract}
+
+\section{Introduction}
+
+The sequence A006165 \cite{OEIS} is defined as follows.
+
+\begin{definition}
+Let $a\colon \NN_0\to\NN_0$ be defined by
+\[
+  a(0)=a(1)=a(2)=1,
+  \qquad
+  a(n)=a\!\left(\left\lfloor\frac n2\right\rfloor\right)
+      +a\!\left(\left\lceil\frac n2\right\rceil\right)
+  \quad (n\ge 3).
+\]
+Here $a(0)=1$ is an auxiliary convention making $a$ total and
+positive on all of $\NN_0$.  For $k\ge 0$ write $a^{(0)}(n)=n$ and
+$a^{(k+1)}(n)=a(a^{(k)}(n))$; thus $a^{(1)}=a$, $a^{(2)}(n)=a(a(n))$,
+and so on.
+\end{definition}
+
+Peter Bala's six conjectures, dated July 31, 2022 \cite{Bala},
+concern the following nested expressions.  All subtractions are
+ordinary integer subtractions; Lemma~\ref{lem:basic} below shows
+that every value subtracted is at most the quantity from which it
+is subtracted, so no truncated subtraction occurs.
+
+\begin{enumerate}[label=(\roman*)]
+\item $a(n)+a\bigl(n-a(n-a(n-a(n-a(n))))\bigr)=n$;
+\item $a\bigl(n-a(n-a(n-a(n)))\bigr)
+      =a\bigl(n-a(n-a(n-a(n-a(n-a(n)))))\bigr)$;
+\item $a^{(2)}(n)=a\bigl(n-a(n-a(n-a(n)))\bigr)$;
+\item $n-a(n)=a\bigl(n-a^{(2)}(n)\bigr)$;
+\item $a(n-a(n))
+      =a^{(2)}\bigl(n-a^{(2)}(n-a^{(2)}(n-a^{(2)}(n)))\bigr)$;
+\item for every $k\ge 2$,
+  $\ak{k}{\,n-\ak{k}{n}\,}
+   =\ak{k}{\,n-\ak{k}{\,n-\ak{k}{\,n-\ak{k}{n}\,}\,}\,}$.
+\end{enumerate}
+
+We prove (i)--(vi) for every $n\ge 2$, with $k\ge 2$ in (vi).
+The argument is uniform: first find a closed form for $a$ and
+for every iterate on dyadic blocks (\S2), then place $n$ in its
+block and follow each nested expression through the ramp and
+plateau regions (\S3).
+
+\section{Dyadic closed forms}
+
+Splitting even and odd arguments in the definition gives the
+basic recurrences.
+
+\begin{lemma}[Even and odd splitting]\label{lem:split}
+For $r\ge 2$, $a(2r)=2a(r)$.  For $r\ge 1$,
+$a(2r+1)=a(r)+a(r+1)$.
+\end{lemma}
+
+\begin{proof}
+For $r\ge 2$ we have $2r\ge 4\ge 3$, and
+$\lfloor 2r/2\rfloor=\lceil 2r/2\rceil=r$, so the defining
+recurrence gives $a(2r)=2a(r)$.  For $r\ge 1$ we have
+$2r+1\ge 3$, $\lfloor(2r+1)/2\rfloor=r$ and
+$\lceil(2r+1)/2\rceil=r+1$, so $a(2r+1)=a(r)+a(r+1)$.
+\end{proof}
+
+The key structural fact is that $a$ is a ramp followed by a
+plateau on each dyadic block.
+
+\begin{lemma}[Dyadic closed form]\label{lem:dyadic}
+For every $m\ge 1$ and every $n$ with $2^m\le n\le 2^{m+1}$,
+\begin{equation}\label{eq:dyadic}
+  a(n)=\min\bigl(n-2^{m-1},\,2^m\bigr).
+\end{equation}
+Equivalently, $a(n)=n-2^{m-1}$ for $2^m\le n\le 3\cdot 2^{m-1}$
+(the \emph{ramp}) and $a(n)=2^m$ for
+$3\cdot 2^{m-1}\le n\le 2^{m+1}$ (the \emph{plateau}).
+\end{lemma}
+
+\begin{proof}
+We induct on $m\ge 1$.  For $m=1$ the block is $\{2,3,4\}$,
+with $a(2)=1$, $a(3)=a(1)+a(2)=2$ and $a(4)=2a(2)=2$, while
+$\min(n-1,2)$ takes the values $1,2,2$; this verifies
+\eqref{eq:dyadic} for $m=1$.
+
+Now assume \eqref{eq:dyadic} for some $m\ge 1$ and let
+$2^{m+1}\le N\le 2^{m+2}$.  Write $r=\lfloor N/2\rfloor$; then
+$2^m\le r\le 2^{m+1}$, and also
+$2^m\le\lceil N/2\rceil\le 2^{m+1}$.  The induction hypothesis
+therefore applies to both $r$ and $\lceil N/2\rceil$:
+\[
+  a(r)=\min\bigl(r-2^{m-1},2^m\bigr),\qquad
+  a\!\left(\left\lceil\tfrac N2\right\rceil\right)
+   =\min\!\left(\left\lceil\tfrac N2\right\rceil-2^{m-1},2^m\right).
+\]
+We show $a(N)=\min(N-2^m,2^{m+1})$, which is
+\eqref{eq:dyadic} with $m$ replaced by $m+1$.
+
+\emph{Case $N=2r$ even.}  Since $r\ge 2^m\ge 2$,
+Lemma~\ref{lem:split} gives $a(N)=2a(r)$.  Hence, using
+$2\min(x,y)=\min(2x,2y)$,
+\[
+  a(N)=2\min\bigl(r-2^{m-1},2^m\bigr)
+      =\min\bigl(2r-2^m,\,2^{m+1}\bigr)
+      =\min\bigl(N-2^m,\,2^{m+1}\bigr).
+\]
+
+\emph{Case $N=2r+1$ odd.}  By Lemma~\ref{lem:split},
+$a(N)=a(r)+a(r+1)$.  Split according to the ramp--plateau
+threshold $3\cdot 2^m$ for the block $[2^{m+1},2^{m+2}]$.
+
+If $N\le 3\cdot 2^m$, then $r\le 3\cdot 2^{m-1}-1$ and
+$r+1\le 3\cdot 2^{m-1}$, so both $r$ and $r+1$ lie on the ramp
+of the block $[2^m,2^{m+1}]$: $a(r)=r-2^{m-1}$ and
+$a(r+1)=r+1-2^{m-1}$.  Thus
+$a(N)=2r+1-2^m=N-2^m$, and $N-2^m\le 2^{m+1}$, so
+$a(N)=\min(N-2^m,2^{m+1})$.
+
+If $N>3\cdot 2^m$, then $r\ge 3\cdot 2^{m-1}$ and
+$r+1>3\cdot 2^{m-1}$, so both $r$ and $r+1$ lie on the plateau
+of the block $[2^m,2^{m+1}]$: $a(r)=a(r+1)=2^m$.  Thus
+$a(N)=2^{m+1}$, and $N-2^m>2^{m+1}$, so again
+$a(N)=\min(N-2^m,2^{m+1})$.
+
+This completes the induction.  The ramp/plateau description is
+just the two cases of the minimum in \eqref{eq:dyadic}:
+$n-2^{m-1}\le 2^m$ exactly when $n\le 3\cdot 2^{m-1}$.
+\end{proof}
+
+\begin{lemma}[Basic properties]\label{lem:basic}
+\begin{enumerate}[label=(\alph*)]
+\item $a(n)\ge 1$ for all $n\ge 0$;
+\item $a$ is nondecreasing;
+\item $a(2^m)=2^{m-1}$ for $m\ge 1$;
+\item $a(n)\le n$ for $n\ge 1$, and $a(n)\le n-1$ for $n\ge 2$;
+\item for every $k\ge 0$, $a^{(k)}$ is nondecreasing,
+  $a^{(k)}(n)\ge 1$ for $n\ge 1$, $a^{(k)}(n)\le n$ for
+  $n\ge 1$, and $a^{(k)}(n)\le n-1$ for $k\ge 1$, $n\ge 2$;
+\item for every $k\ge 0$, $a^{(k+1)}(n)=a^{(k)}(a(n))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $n\le 2$ then $a(n)=1$.  If $n\ge 3$, choose $m\ge 1$
+with $2^m\le n\le 2^{m+1}$; then by Lemma~\ref{lem:dyadic},
+$a(n)=\min(n-2^{m-1},2^m)\ge 1$ since $n\ge 2^m=2\cdot 2^{m-1}$
+gives $n-2^{m-1}\ge 2^{m-1}\ge 1$.
+
+(b) For $n\le 1$ this is $a(0)=a(1)=a(2)=1$.  For $n\ge 2$,
+choose $m\ge 1$ with $2^m\le n<2^{m+1}$; then $n+1\le 2^{m+1}$,
+so both $n$ and $n+1$ lie in the same dyadic block and
+$a(n)=\min(n-2^{m-1},2^m)\le\min(n+1-2^{m-1},2^m)=a(n+1)$.
+
+(c) Lemma~\ref{lem:dyadic} at $n=2^m$ gives
+$\min(2^m-2^{m-1},2^m)=2^{m-1}$.
+
+(d) For $1\le n\le 2$ we have $a(n)=1\le n$, and for
+$n=2$, $a(n)=1\le n-1$.  For
+$n\ge 2$ in the block $[2^m,2^{m+1}]$,
+$a(n)\le n-2^{m-1}\le n-1$ by Lemma~\ref{lem:dyadic}, since
+$2^{m-1}\ge 1$.
+
+(e) Monotonicity and positivity of the iterates follow by
+induction on $k$ from (a), (b) and the definition
+$a^{(k+1)}=a\circ a^{(k)}$; also $a^{(k)}(n)\le n$ by induction
+using (d).  For $k\ge 1$ and $n\ge 2$, induct on $k$:
+$a(n)\le n-1$ by (d), and if $a^{(k-1)}(n)\le n-1$ with
+$a^{(k-1)}(n)\ge 1$, then
+$a^{(k)}(n)=a(a^{(k-1)}(n))\le a^{(k-1)}(n)\le n-1$ by (d).
+
+(f) For $k=0$ both sides are $a(n)$.  If the identity holds
+for $k$, then
+$a^{(k+2)}(n)=a(a^{(k+1)}(n))=a(a^{(k)}(a(n)))
+=a^{(k+1)}(a(n))$, proving it for $k+1$.
+\end{proof}
+
+The ramp-and-plateau shape persists under iteration.
+
+\begin{lemma}[Dyadic closed form for iterates]\label{lem:iter}
+\begin{enumerate}[label=(\alph*)]
+\item For $1\le k\le m$ and $2^m\le n\le 2^{m+1}$,
+\begin{equation}\label{eq:iter}
+  \ak{k}{n}=\min\bigl(n-2^m+2^{\,m-k},\,2^{\,m+1-k}\bigr).
+\end{equation}
+In particular, $\ak{k}{n}=n-2^m+2^{m-k}$ for
+$n\le 2^m+2^{m-k}$ (ramp), and $\ak{k}{n}=2^{m+1-k}$ for
+$n\ge 2^m+2^{m-k}$ (plateau), since $2^{m+1-k}=2\cdot 2^{m-k}$.
+Thus $\ak{k}{n}\in[2^{m-k},2^{m+1-k}]$ on this block: the
+minimum in \eqref{eq:iter} is at most $2^{m+1-k}$, and both
+of its terms are at least $2^{m-k}$.
+\item If $k\ge 1$ and $1\le n\le 2^k$, then $\ak{k}{n}=1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Induct on $k$.  For $k=1$,
+$n-2^m+2^{m-1}=n-2^{m-1}$ (as $2^m=2\cdot 2^{m-1}$) and
+$2^{m+1-1}=2^m$, so \eqref{eq:iter} is
+Lemma~\ref{lem:dyadic}.
+
+Assume \eqref{eq:iter} for some $k\ge 1$ and prove it for
+$k+1\le m$, so $k\le m-1$.  Put
+$n_0=2^m+2^{\,m-k-1}$.  Since $k\ge 1$,
+$n_0\le 2^m+2^{m-1}=3\cdot 2^{m-1}$, so $n_0$ and every
+$n\le n_0$ in $[2^m,2^{m+1}]$ lie on the ramp of $a$:
+$a(n)=n-2^{m-1}$.  By Lemma~\ref{lem:basic}(f),
+$\ak{k+1}{n}=\ak{k}{a(n)}$, and $a(n)$ lies in the preceding
+block $[2^{m-1},2^m]$ because $a$ is nondecreasing with
+$a(2^m)=2^{m-1}$ and $a(2^{m+1})=2^m$
+(Lemma~\ref{lem:basic}(b),(c)).  The induction hypothesis
+applied with block exponent $m-1$ gives
+\begin{align*}
+  \ak{k}{a(n)}
+  &=\min\bigl(a(n)-2^{m-1}+2^{\,m-1-k},\,2^{\,m-k}\bigr)\\
+  &=\min\bigl(n-2^m+2^{\,m-k-1},\,2^{\,m-k}\bigr),
+\end{align*}
+which is \eqref{eq:iter} for $k+1$.
+
+Now let $n\ge n_0$.  We evaluate $\ak{k+1}{\cdot}$ at the two
+endpoints $n_0$ and $2^{m+1}$ and use monotonicity to squeeze.
+At $n_0$: $a(n_0)=n_0-2^{m-1}$, and the induction hypothesis
+gives
+\[
+  \ak{k}{a(n_0)}
+  =\min\bigl(n_0-2^m+2^{\,m-k-1},\,2^{\,m-k}\bigr)
+  =\min\bigl(2^{\,m-k},\,2^{\,m-k}\bigr)=2^{\,m-k},
+\]
+since $n_0-2^m+2^{\,m-k-1}=2\cdot 2^{\,m-k-1}=2^{\,m-k}$.
+At $2^{m+1}$: $a(2^{m+1})=2^m$, and the induction hypothesis
+with block exponent $m$ at the left endpoint $2^m$ gives
+$\ak{k}{2^m}=\min(2^{\,m-k},2^{\,m+1-k})=2^{\,m-k}$.
+For $n_0\le n\le 2^{m+1}$, monotonicity of $\ak{k+1}{\cdot}$
+(Lemma~\ref{lem:basic}(e)) therefore yields
+$\ak{k+1}{n}=2^{\,m-k}$.  On the other hand, for $n\ge n_0$ the
+first term in \eqref{eq:iter} for $k+1$ satisfies
+$n-2^m+2^{\,m-k-1}\ge 2^{\,m-k}$, so the minimum is
+$2^{\,m-k}=2^{\,m+1-(k+1)}$.  This completes the induction.
+
+(b) Induct on $k$.  For $k=1$, $n\le 2$ gives $a(n)=1$.
+Assume the claim for $k\ge 1$ and let $n\le 2^{k+1}$.
+By Lemma~\ref{lem:basic}(f), $\ak{k+1}{n}=\ak{k}{a(n)}$.
+Since $a$ is nondecreasing and $a(2^{k+1})=2^k$
+(Lemma~\ref{lem:basic}(b),(c)), and $a(n)\ge 1$,
+the induction hypothesis gives $\ak{k}{a(n)}=1$.
+\end{proof}
+
+\begin{lemma}[Preceding-block plateau]\label{lem:plateau}
+Let $k\ge 2$, $k\le m$, and
+\[
+  (2^k-1)\,2^{\,m-k}\le x\le 2^k\cdot 2^{\,m-k}\;(=2^m).
+\]
+Then $\ak{k}{x}=2^{\,m-k}$.
+\end{lemma}
+
+\begin{proof}
+If $m=k$, the interval is $[2^k-1,2^k]$ and
+$2^{\,m-k}=1$; since $x\ge 1$, Lemma~\ref{lem:iter}(b) gives
+$\ak{k}{x}=1$.
+
+Suppose $m>k$.  Put $u=2^{\,m-1-k}$, so $2^{\,m-k}=2u$ and
+$2^{m-1}=2^k u$.  The lower bound on $x$ reads
+$x\ge (2^k-1)\cdot 2u$, and
+$(2^k-1)\cdot 2u\ge (2^k+1)u=2^{m-1}+u$ because
+$2^{k+1}-2\ge 2^k+1$ (equivalently $2^k\ge 3$, true as
+$k\ge 2$).  Hence $2^{m-1}\le x\le 2^m$, so $x$ lies in the
+block $[2^{m-1},2^m]$ and Lemma~\ref{lem:iter}(a) with
+$k\le m-1$ gives
+\[
+  \ak{k}{x}=\min\bigl(x-2^{m-1}+2^{\,m-1-k},\,2^{\,m-k}\bigr).
+\]
+But $x\ge 2^{m-1}+u$ gives
+$x-2^{m-1}+2^{\,m-1-k}\ge 2u=2^{\,m-k}$, so the minimum is
+$2^{\,m-k}$.
+\end{proof}
+
+\begin{remark}
+With $h=2^{\,m-k}$, Lemma~\ref{lem:plateau} says
+$\ak{k}{x}=h$ on $[2^m-h,2^m]$, since
+$(2^k-1)h=2^k h-h=2^m-h$.  This top plateau of the preceding
+block is the mechanism behind (vi).
+\end{remark}
+
+For (iii) and (iv) we rescale a pair of adjacent blocks by
+$q=2^{m-2}$.
+
+\begin{lemma}[Two-block formulas]\label{lem:twoblock}
+Let $n\ge 4$, choose $m\ge 2$ with $2^m\le n\le 2^{m+1}$, and
+put $q=2^{m-2}$.  Then $2^m=4q$, $2^{m-1}=2q$,
+$2^{m+1}=8q$ and $4q\le n\le 8q$.  Moreover:
+\begin{enumerate}[label=(\alph*)]
+\item $a(x)=x-q$ for $2q\le x\le 3q$, and $a(x)=2q$ for
+  $3q\le x\le 4q$;
+\item $a(x)=x-2q$ for $4q\le x\le 6q$, and $a(x)=4q$ for
+  $6q\le x\le 8q$;
+\item $a(n)=n-2q$ if $n\le 6q$, else $a(n)=4q$; and
+  $\ak{2}{n}=n-3q$ if $n\le 5q$, else $\ak{2}{n}=2q$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The power identities follow from $2^m=4\cdot 2^{m-2}$ and its
+neighbours.  Parts (a) and (b) are Lemma~\ref{lem:dyadic}
+applied on the blocks $[2^{m-1},2^m]=[2q,4q]$ (ramp threshold
+$3\cdot 2^{m-2}=3q$, plateau value $2^{m-1}=2q$) and
+$[2^m,2^{m+1}]=[4q,8q]$ (ramp threshold
+$3\cdot 2^{m-1}=6q$, plateau value $2^m=4q$).  Part (c) for
+$a(n)$ is (b) at $x=n$.  For $\ak{2}{n}$,
+Lemma~\ref{lem:iter}(a) with $k=2$ gives
+$\ak{2}{n}=\min(n-4q+q,2q)=\min(n-3q,2q)$, which is
+$n-3q$ for $n\le 5q$ and $2q$ for $n\ge 5q$.
+\end{proof}
+
+\section{Proofs of the six conjectures}
+
+We prove (iv) and (iii) directly from the closed forms, then
+derive (i), (ii), (vi), (v) from them and from
+Lemma~\ref{lem:plateau}.
+
+\begin{theorem}[Conjecture (iv)]
+For every $n\ge 2$,
+\[
+  n-a(n)=a\bigl(n-\ak{2}{n}\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+For $n=2$: $a(2)=1$, $\ak{2}{2}=a(1)=1$, so both sides equal
+$1$.  For $n=3$: $a(3)=2$, $\ak{2}{3}=a(2)=1$, so both sides
+equal $1$.  Let $n\ge 4$ and use Lemma~\ref{lem:twoblock}.
+
+If $n\le 5q$, then $a(n)=n-2q$ and $\ak{2}{n}=n-3q$, so
+$n-a(n)=2q$ while $n-\ak{2}{n}=3q$ and $a(3q)=2q$ by
+Lemma~\ref{lem:twoblock}(a).
+
+If $5q<n\le 6q$, then $a(n)=n-2q$ and $\ak{2}{n}=2q$, so
+$n-a(n)=2q$ while $n-\ak{2}{n}=n-2q\in[3q,4q]$ and
+$a(n-2q)=2q$ by Lemma~\ref{lem:twoblock}(a).
+
+If $n>6q$, then $a(n)=4q$ and $\ak{2}{n}=2q$, so
+$n-a(n)=n-4q$ while $n-\ak{2}{n}=n-2q\in[4q,6q]$ and, by
+Lemma~\ref{lem:twoblock}(b), $a(n-2q)=(n-2q)-2q=n-4q$.
+In each case the two sides agree.
+\end{proof}
+
+\begin{theorem}[Conjecture (iii)]
+For every $n\ge 2$,
+\[
+  \ak{2}{n}=a\bigl(n-a(n-a(n-a(n)))\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+Put $x_1=n-a(n)$, $x_2=n-a(x_1)$ and $x_3=n-a(x_2)$, so the
+right-hand side is $a(x_3)$.  For $n=2$ and $n=3$ one checks
+directly from $a(1)=a(2)=1$, $a(3)=2$ that
+$\ak{2}{n}=1$ and $a(x_3)=1$.  Let $n\ge 4$ and use
+Lemma~\ref{lem:twoblock}.  Recall
+$\ak{2}{n}=n-3q$ for $n\le 5q$ and $\ak{2}{n}=2q$ for
+$n>5q$.  We treat four ranges.
+
+\emph{Case $n\le 5q$.}  Then $a(n)=n-2q$, so $x_1=2q$;
+$a(x_1)=2q-q=q$ by Lemma~\ref{lem:twoblock}(a), so
+$x_2=n-q\in[3q,4q]$ and $a(x_2)=2q$ by
+Lemma~\ref{lem:twoblock}(a).  Hence $x_3=n-2q\in[2q,3q]$ and
+$a(x_3)=(n-2q)-q=n-3q=\ak{2}{n}$.
+
+\emph{Case $5q<n\le 6q$.}  Again $a(n)=n-2q$, $x_1=2q$ and
+$a(x_1)=q$, so $x_2=n-q\in(4q,5q]$.  By
+Lemma~\ref{lem:twoblock}(b), $a(x_2)=(n-q)-2q=n-3q$, so
+$x_3=3q$ and $a(x_3)=2q=\ak{2}{n}$ by
+Lemma~\ref{lem:twoblock}(a).
+
+\emph{Case $6q<n\le 7q$.}  Now $a(n)=4q$, so
+$x_1=n-4q\in(2q,3q]$ and $a(x_1)=(n-4q)-q=n-5q$ by
+Lemma~\ref{lem:twoblock}(a).  Hence $x_2=5q$ and
+$a(x_2)=5q-2q=3q$ by Lemma~\ref{lem:twoblock}(b), so
+$x_3=n-3q\in(3q,4q]$ and $a(x_3)=2q=\ak{2}{n}$ by
+Lemma~\ref{lem:twoblock}(a).
+
+\emph{Case $n>7q$.}  Again $a(n)=4q$, so
+$x_1=n-4q\in(3q,4q]$ and $a(x_1)=2q$ by
+Lemma~\ref{lem:twoblock}(a).  Hence $x_2=n-2q\in(5q,6q]$ and
+$a(x_2)=(n-2q)-2q=n-4q$ by Lemma~\ref{lem:twoblock}(b), so
+$x_3=4q$ and $a(x_3)=2q=\ak{2}{n}$.
+\end{proof}
+
+\begin{theorem}[Conjecture (i)]
+For every $n\ge 2$,
+\[
+  a(n)+a\bigl(n-a(n-a(n-a(n-a(n))))\bigr)=n.
+\]
+\end{theorem}
+
+\begin{proof}
+Put $x_1=n-a(n)$, $x_2=n-a(x_1)$, $x_3=n-a(x_2)$ and
+$x_4=n-a(x_3)$; the expression to evaluate is $a(n)+a(x_4)$.
+By Conjecture (iii), proved above, $a(x_3)=\ak{2}{n}$, so
+$x_4=n-\ak{2}{n}$.  By Conjecture (iv),
+$a(x_4)=a(n-\ak{2}{n})=n-a(n)$.  Therefore
+$a(n)+a(x_4)=a(n)+(n-a(n))=n$, using $a(n)\le n$ from
+Lemma~\ref{lem:basic}(d).
+\end{proof}
+
+\begin{theorem}[Conjecture (ii)]
+For every $n\ge 2$,
+\[
+  a\bigl(n-a(n-a(n-a(n)))\bigr)
+  =a\bigl(n-a(n-a(n-a(n-a(n-a(n)))))\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+With $x_1,x_2,x_3$ as in the proof of Conjecture (iii), put
+$x_4=n-a(x_3)$ and $x_5=n-a(x_4)$.  The left-hand side is
+$a(x_3)$ and the right-hand side is $a(x_5)$.  By
+Conjecture (i), $a(n)+a(x_4)=n$, so $a(x_4)=n-a(n)$ and
+$x_5=n-(n-a(n))=a(n)$ (using $a(n)\le n$).  Hence
+$a(x_5)=a(a(n))=\ak{2}{n}$.  By Conjecture (iii),
+$a(x_3)=\ak{2}{n}$ as well, and the two sides are equal.
+\end{proof}
+
+\begin{theorem}[Conjecture (vi)]
+For every $k\ge 2$ and every $n\ge 2$,
+\[
+  \ak{k}{\,n-\ak{k}{n}\,}
+  =\ak{k}{\,n-\ak{k}{\,n-\ak{k}{\,n-\ak{k}{n}\,}\,}\,}.
+\]
+\end{theorem}
+
+\begin{proof}
+Put $y_1=n-\ak{k}{n}$, $y_2=n-\ak{k}{y_1}$ and
+$y_3=n-\ak{k}{y_2}$; the claim is $\ak{k}{y_1}=\ak{k}{y_3}$.
+
+\emph{Case $n\le 2^k$.}  Lemma~\ref{lem:iter}(b) gives
+$\ak{k}{n}=1$, so $y_1=n-1$.  Since $k\ge 2$ and $n\ge 2$,
+$1\le n-1<2^k$, so Lemma~\ref{lem:iter}(b) again gives
+$\ak{k}{y_1}=1$.  Hence $y_2=n-1$ and
+$\ak{k}{y_2}=1$, so $y_3=n-1$ too, and both sides of the
+claim equal $1$.
+
+\emph{Case $n>2^k$.}  Choose $m$ with $2^m\le n\le 2^{m+1}$.
+Then $k\le m$: otherwise $2^{m+1}\le 2^k<n$, contradicting
+$n\le 2^{m+1}$.  Put $h=2^{\,m-k}$, so $2^k h=2^m$.  By
+Lemma~\ref{lem:plateau} and Lemma~\ref{lem:iter}(a) we shall
+use, for $x$ in the indicated ranges,
+\begin{align*}
+  \ak{k}{x}&=h &&(2^m-h\le x\le 2^m), \tag{P}\\
+  \ak{k}{x}&=x-2^m+h &&(2^m\le x\le 2^m+h), \tag{R}\\
+  \ak{k}{x}&=2h &&(2^m+h\le x\le 2^{m+1}). \tag{T}
+\end{align*}
+
+If $n\le 2^m+h$, then by (R) $\ak{k}{n}=n-2^m+h$, so
+$y_1=2^m-h$ and $\ak{k}{y_1}=h$ by (P).  Also
+$y_2=n-h\in[2^m-h,2^m]$, so $\ak{k}{y_2}=h$ by (P) and
+$y_3=n-h$.  Hence $\ak{k}{y_3}=h=\ak{k}{y_1}$.
+
+If $2^m+h<n\le 2^m+2h$, then by (T) $\ak{k}{n}=2h$, so
+$y_1=n-2h\in(2^m-h,2^m]$ and $\ak{k}{y_1}=h$ by (P).
+Moreover $y_2=n-h\in(2^m,2^m+h]$, so by (R)
+$\ak{k}{y_2}=(n-h)-2^m+h=n-2^m$ and $y_3=2^m$.
+By (P) at the right endpoint, $\ak{k}{y_3}=h=\ak{k}{y_1}$.
+
+If $2^m+2h<n\le 2^m+3h$, then $\ak{k}{n}=2h$ by (T), so
+$y_1=n-2h\in(2^m,2^m+h]$ and by (R)
+$\ak{k}{y_1}=(n-2h)-2^m+h=n-2^m-h$.  Hence
+$y_2=2^m+h$, and by (T) at the left endpoint
+$\ak{k}{y_2}=2h$ (note $2^m+h\le 2^{m+1}$ since
+$h\le 2^m$).  Thus $y_3=n-2h=y_1$, so
+$\ak{k}{y_3}=\ak{k}{y_1}$.
+
+If $n>2^m+3h$, then $\ak{k}{n}=2h$ by (T), so
+$y_1=n-2h$ with $2^m+h<y_1\le 2^{m+1}$; by (T)
+$\ak{k}{y_1}=2h$.  Hence $y_2=y_1$ and $\ak{k}{y_2}=2h$,
+so $y_3=y_1$ as well, and $\ak{k}{y_3}=\ak{k}{y_1}$.
+\end{proof}
+
+\begin{theorem}[Conjecture (v)]
+For every $n\ge 2$,
+\[
+  a(n-a(n))
+  =a^{(2)}\bigl(n-a^{(2)}(n-a^{(2)}(n-a^{(2)}(n)))\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+By Conjecture (iv), $n-a(n)=a(n-\ak{2}{n})$, so
+\[
+  a(n-a(n))=a\bigl(a(n-\ak{2}{n})\bigr)
+          =\ak{2}{\,n-\ak{2}{n}\,}.
+\]
+Conjecture (vi) with $k=2$, proved above, identifies the
+right-hand side with
+$\ak{2}{\,n-\ak{2}{\,n-\ak{2}{\,n-\ak{2}{n}\,}\,}\,}$,
+which is the right-hand side of (v).
+\end{proof}
+
+Finally, the hypothesis $k\ge 2$ in (vi) cannot be relaxed.
+
+\begin{proposition}[Sharpness of $k\ge 2$ in (vi)]\label{prop:sharp}
+Statement (vi) fails for $k=1$ at $n=5$.
+\end{proposition}
+
+\begin{proof}
+By the odd splitting rule,
+$a(5)=a(2)+a(3)=1+2=3$.  The left-hand side of (vi) at
+$k=1$, $n=5$ is
+$a(5-a(5))=a(2)=1$.  The right-hand side is computed from
+the inside out:
+\[
+  5-a(5)=2,\quad a(2)=1,\quad 5-1=4,\quad a(4)=2a(2)=2,
+  \quad 5-2=3,\quad a(3)=2.
+\]
+Thus the right-hand side equals $2\ne 1$, and (vi) at
+$k=1$, $n=5$ is false.
+\end{proof}
+
+\section*{Formal verification}
+The six statements and the supporting closed-form lemmas of
+\S2 also have companion formal proofs in the repository
+source files \texttt{ProofGen/A006165/Defs.lean} and
+\texttt{ProofGen/A006165/Proof.lean}.  The proofs above are
+self-contained and do not depend on that formalization.
+
+\begin{thebibliography}{9}
+\bibitem{OEIS} On-Line Encyclopedia of Integer Sequences,
+  sequence A006165.
+\bibitem{Bala} Peter Bala, conjectures (i)--(vi) on OEIS
+  A006165, July 31, 2022.
+\end{thebibliography}
+
+\end{document}

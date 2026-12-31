@@ -1,0 +1,429 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\NSbar}{\bar N(S)}
+\newcommand{\Gbar}{\bar G}
+\setlength{\emergencystretch}{3em}
+\sloppy
+
+\title{An Unconditional Proof of WOWII Conjecture 111: Independence Number Bounds via Complement Degrees}
+\author{Rajveersinh Pardeshi and Ayan Asthana\\ ProofGen Project}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Keywords:} independence number, complement graph, neighbourhood independence, average neighbourhood invariant.
+
+\begin{abstract}
+We prove WOWII Conjecture~111: for every finite simple connected graph $G$,
+\[
+\alpha(G)\le
+\left\lceil 1+|\bar N(S)|\bigl(l(G)-1\bigr)\right\rceil,
+\]
+where $\alpha(G)$ is the independence number, $S$ is the set of vertices of
+maximum degree in the complement $\bar G$, $\bar N(S)$ is the union of the
+open neighbourhoods in $\bar G$ of the vertices of $S$, and $l(G)$ is the
+average over all vertices $v$ of $\alpha(G[N(v)])$. The proof combines a
+deletion induction bounding the number of components of $G-v$ by
+$\alpha(G[N(v)])$, a double count against a maximum independent set, and a
+degree count in the complement. Stars $K_{1,n-1}$ show that the bound is sharp.
+\end{abstract}
+
+\section{Introduction}
+
+Written on the Wall~II (WOWII) is a list of conjectures in graph theory
+maintained at the University of Houston--Downtown \cite{wowii}. Conjecture~111
+of that list concerns the independence number of a connected graph, measured
+against two quantities: how large the neighbourhoods of vertices are, on
+average, in independence terms, and how much of the graph is seen from the
+vertices that are most attached in the complement.
+
+Throughout this paper $G$ is a finite simple graph, $n=|V(G)|$, and $N(v)$
+denotes the \emph{open} neighbourhood of a vertex $v$, so $v\notin N(v)$.
+For a vertex $v$ put
+\[
+l(v)=\alpha\bigl(G[N(v)]\bigr),
+\]
+the independence number of the subgraph induced by $N(v)$; this is the
+quantity called $l(v)$ in the WOWII catalogue. The average neighbourhood
+invariant is
+\[
+l(G)=\frac{1}{n}\sum_{v\in V(G)}l(v).
+\]
+Write $\bar G$ for the complement of $G$, let
+\[
+S=\bigl\{v\in V(G): d_{\bar G}(v)=\Delta(\bar G)\bigr\}
+\]
+be the set of vertices of maximum degree in the complement, and let
+\[
+\bar N(S)=\bigcup_{s\in S} N_{\bar G}(s)
+ =\bigl\{w\in V(G): \text{$w$ is adjacent in $\bar G$ to some $s\in S$}\bigr\},
+\]
+the union of the \emph{open} neighbourhoods in $\bar G$; in particular a
+vertex of $S$ belongs to $\bar N(S)$ only if it is $\bar G$-adjacent to a
+(possibly different) vertex of $S$, never merely by virtue of being in $S$.
+Put $m=|\bar N(S)|$ and let $\delta=\delta(G)$ be the minimum degree of $G$.
+Since $d_{\bar G}(v)=n-1-d_G(v)$ for every vertex $v$, the vertices of maximum
+$\bar G$-degree are exactly the vertices of minimum $G$-degree:
+\begin{equation}\label{eq:Smin}
+S=\{v\in V(G): d_G(v)=\delta\}.
+\end{equation}
+This identification is Lemma~\ref{lem:Schar} below.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be a finite simple connected graph, $S$ the set of vertices of
+maximum degree in $\bar G$, $\bar N(S)$ the union of their open neighbourhoods
+in $\bar G$, and $l(G)=\frac1n\sum_v\alpha(G[N(v)])$. Then
+\[
+\alpha(G)\le\Bigl\lceil 1+|\bar N(S)|\bigl(l(G)-1\bigr)\Bigr\rceil.
+\]
+\end{theorem}
+
+Sharpness on stars is Proposition~\ref{prop:stars}. The proof of
+Theorem~\ref{thm:main} is given in Section~\ref{sec:proof}, after the
+lemmas of Section~\ref{sec:lemmas} on which it rests.
+
+\section{Preliminary lemmas}\label{sec:lemmas}
+
+We say that a graph is \emph{path-connected} if every two of its vertices are
+joined by a path. For a graph $H$ and $x\in V(H)$ write
+$l_H(x)=\alpha(H[N_H(x)])$, so that $l_G$ is the function $l$ above.
+
+\begin{lemma}\label{lem:cardle}
+If $J\subseteq N(v)$ is independent in $G$ then $|J|\le l(v)$. In particular,
+if $n\ge2$ and $G$ is path-connected then $l(v)\ge1$ for every $v$.
+\end{lemma}
+
+\begin{proof}
+$J$ is an independent set in the induced subgraph $G[N(v)]$, so its size is at
+most $\alpha(G[N(v)])=l(v)$. If $n\ge2$ and any two vertices are joined by a
+path, then $v$ has a neighbour $z$, and the singleton $\{z\}$ is independent in
+$G[N(v)]$, so $l(v)\ge1$.
+\end{proof}
+
+\begin{lemma}\label{lem:mono}
+If $H=G[X]$ is an induced subgraph and $x\in X$, then
+$l_H(x)\le l_G(x)$.
+\end{lemma}
+
+\begin{proof}
+Every neighbour of $x$ in $H$ is a neighbour of $x$ in $G$ lying in $X$, i.e.\
+$N_H(x)\subseteq N_G(x)$ when both are viewed as subsets of $V(G)$. Moreover
+adjacency between two vertices of $N_H(x)$ is the same in $H$ and in $G$,
+since $H$ is induced. Hence an independent set in $H[N_H(x)]$ is, as a set of
+vertices of $G$, an independent set in $G[N_G(x)]$ of the same cardinality, and
+the inequality follows.
+\end{proof}
+
+\begin{lemma}\label{lem:comp}
+Let $H$ be path-connected and $v\in V(H)$. If $c(H-v)$ denotes the number of
+connected components of the induced subgraph $H-v=H[V(H)\setminus\{v\}]$, then
+\[
+c(H-v)\le l_H(v).
+\]
+\end{lemma}
+
+\begin{proof}
+For each component $C$ of $H-v$ choose $x\in C$ and a simple path in $H$ from
+$x$ to $v$. Its penultimate vertex $y\ne v$ is adjacent to $v$, and the initial
+segment of the path up to $y$ avoids $v$ (the path is simple) and connects $y$
+to $x$ in $H-v$, so $y\in C$ and $y\in N_H(v)$. Choosing one such
+representative $y_C$ per component gives $c(H-v)$ distinct vertices in
+$N_H(v)$. They are pairwise non-adjacent: an edge between $y_C$ and $y_{C'}$
+with $C\ne C'$ would put them in the same component of $H-v$. Hence
+$\{y_C\}$ is an independent subset of $N_H(v)$ and
+Lemma~\ref{lem:cardle} gives $c(H-v)\le l_H(v)$.
+\end{proof}
+
+\begin{lemma}\label{lem:aux}
+Let $H$ be a finite path-connected graph and $J\subseteq V(H)$ independent.
+Then
+\[
+|J|-1\le\sum_{x\in V(H)}\bigl(\max(l_H(x),1)-1\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+We use strong induction on $n_H=|V(H)|$, for all such $H$ and $J$
+simultaneously. If $n_H<2$ then $|J|\le1$, while every summand
+$\max(l_H(x),1)-1$ is nonnegative, so the inequality holds. Assume $n_H\ge2$.
+
+There is a vertex $v\notin J$: otherwise $J=V(H)$, and path-connectedness
+applied to two distinct vertices produces a path whose first edge lies inside
+$J$, contradicting independence.
+
+Delete $v$ and let $C_1,\dots,C_c$ be the components of $H-v$, where
+$c=c(H-v)$. Write $J_i=J\cap C_i$; since $v\notin J$,
+$\sum_i|J_i|=|J|$. Each $C_i$ has fewer than $n_H$ vertices and its induced
+subgraph is connected, hence path-connected, so the induction hypothesis gives
+\[
+|J_i|-1\le\sum_{x\in C_i}\bigl(\max(l_{C_i}(x),1)-1\bigr).
+\]
+By Lemma~\ref{lem:mono} applied twice,
+$l_{C_i}(x)\le l_{H-v}(x)\le l_H(x)$ for $x\in C_i$, and hence
+\[
+\sum_{x\ne v}\bigl(\max(l_H(x),1)-1\bigr)
+ \ge\sum_i\bigl(|J_i|-1\bigr)=|J|-c.
+\]
+At the deleted vertex, Lemma~\ref{lem:comp} gives
+$\max(l_H(v),1)-1\ge c-1$. Adding the two bounds yields
+$\sum_x\bigl(\max(l_H(x),1)-1\bigr)\ge|J|-1$, completing the induction.
+\end{proof}
+
+The truncation $\max(l(x),1)$ is not cosmetic: inside a component an isolated
+vertex has $l=0$, and without truncation the induction hypothesis for that
+component could be negative and useless. The truncation is removed only at
+the last step, for a connected graph on at least two vertices:
+
+\begin{lemma}\label{lem:excess}
+If $H$ is connected on at least two vertices and $J\subseteq V(H)$ is
+independent, then
+\[
+|J|-1\le\sum_{x\in V(H)}\bigl(l_H(x)-1\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:cardle}, $l_H(x)\ge1$ for every $x$, so the maximum in
+Lemma~\ref{lem:aux} is redundant and that lemma gives the claim.
+\end{proof}
+
+\begin{remark}\label{rem:spanning}
+Lemma~\ref{lem:aux} is proved by deletion induction rather than by averaging
+over a spanning tree. The shortcut sometimes suggested for spanning trees,
+namely $l_G(v)\ge d_T(v)$ for a spanning tree $T$ of $G$, is false in general:
+neighbours of $v$ in $T$ are independent in $T$ but need not be independent in
+$G$. For example, in the triangle on $\{a,b,c\}$ with spanning tree the path
+$a\!-\!b\!-\!c$, the middle vertex $b$ has $T$-degree~$2$, whereas
+$N_G(b)=\{a,c\}$ induces an edge, so $l_G(b)=1<2$. The deletion induction
+above avoids spanning trees entirely: the cost of deleting $v$ is paid for by
+the component bound $c(H-v)\le l_H(v)$.
+\end{remark}
+
+\begin{lemma}\label{lem:double}
+For a maximum independent set $I$ in a connected graph $G$ on $n\ge2$
+vertices,
+\[
+\sum_{u\in I} d(u)+\alpha(G)\le\sum_{v}l(v).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $a=\alpha(G)$, so $|I|=a$. For $v\notin I$, the set $N(v)\cap I$ is
+independent (as a subset of $I$) and contained in $N(v)$, so
+$|N(v)\cap I|\le l(v)$ by Lemma~\ref{lem:cardle}. For $v\in I$,
+$l(v)\ge1$ by Lemma~\ref{lem:cardle}. Summing,
+\[
+\sum_v l(v)\ge a+\sum_{v\notin I}|N(v)\cap I|.
+\]
+Count the pairs $(v,u)$ with $v\notin I$, $u\in I$, $uv$ an edge, from the
+$I$-side instead: as $I$ is independent, every neighbour of $u\in I$ lies
+outside $I$, so
+\[
+\sum_{v\notin I}|N(v)\cap I|
+ =\sum_{u\in I}\bigl|\{v\notin I: uv\in E(G)\}\bigr|
+ =\sum_{u\in I}d(u),
+\]
+which is the claim.
+\end{proof}
+
+Recall $S$ is the maximum-degree vertex set of $\bar G$, $m=|\bar N(S)|$, and
+$K=V\setminus\bar N(S)$ has $|K|=n-m$.
+
+\begin{lemma}\label{lem:Schar}
+$v\in S$ if and only if $d_G(v)=\delta(G)$.
+\end{lemma}
+
+\begin{proof}
+$d_{\bar G}(v)=n-1-d_G(v)$ and $\Delta(\bar G)=n-1-\delta(G)$, the latter
+because a vertex of minimum $G$-degree attains it and every other vertex has
+$\bar G$-degree at most $n-1-\delta(G)$. Equality
+$d_{\bar G}(v)=\Delta(\bar G)$ is therefore equivalent to $d_G(v)=\delta(G)$.
+\end{proof}
+
+\begin{lemma}\label{lem:K}
+$|K|\le\delta+1$.
+\end{lemma}
+
+\begin{proof}
+A vertex $u\notin\bar N(S)$ is not $\bar G$-adjacent to any $s\in S$; hence,
+for every $s\in S$, either $u=s$ or $us\in E(G)$, i.e.\
+$u\in N_G[s]$, the closed neighbourhood of $s$ in $G$. Thus
+$K\subseteq N_G[s]$ for any fixed $s\in S$ (such an $s$ exists, $S$ being the
+set of maximisers of a degree function on a nonempty finite set). By
+Lemma~\ref{lem:Schar}, $|N_G[s]|=d(s)+1=\delta+1$, so $|K|\le\delta+1$.
+\end{proof}
+
+\begin{lemma}\label{lem:degsum}
+With the notation above, for a maximum independent set $I$,
+\[
+\alpha(G)\,(n-m)-1\le\sum_{u\in I}d(u).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $a=\alpha(G)$, so $|I|=a$, and recall $|K|=n-m$ and $|K|\le\delta+1$ by
+Lemma~\ref{lem:K}. The set $S$ is nonempty.
+
+\emph{Case 1: $|K|\le\delta$.} Every $u\in I$ has $d(u)\ge\delta\ge|K|=n-m$,
+so $\sum_{u\in I}d(u)\ge a(n-m)\ge a(n-m)-1$.
+
+\emph{Case 2: $|K|=\delta+1$.} For every $s\in S$ we have
+$K\subseteq N_G[s]$ by the proof of Lemma~\ref{lem:K}, with
+$|N_G[s]|=d(s)+1=\delta+1=|K|$ by Lemma~\ref{lem:Schar}; a subset of a finite
+set with the same cardinality is the set itself, so $K=N_G[s]$ for all
+$s\in S$. It follows that $S$ is a clique in $G$: for distinct $s,s'\in S$ we
+have $s'\in N_G[s']=K=N_G[s]$, and $s'\ne s$ then forces $ss'\in E(G)$. Since
+$I$ is independent, $I$ contains at most one vertex of $S$. Vertices
+$u\in I\setminus S$ have $d(u)\ge\delta+1$ (their degree is at least $\delta$
+and, by Lemma~\ref{lem:Schar}, not equal to $\delta$), while the possible
+single vertex of $I\cap S$ has degree $\delta$. Hence, writing $n-m=\delta+1$,
+\[
+\sum_{u\in I}d(u)\ge (a-1)(\delta+1)+\delta=a(\delta+1)-1=a(n-m)-1,
+\]
+and if $I\cap S=\varnothing$ the sum is at least $a(\delta+1)$, which is
+stronger still.
+\end{proof}
+
+\begin{lemma}\label{lem:m}
+For a maximum independent set $I$ in $G$,
+$\alpha(G)-1\le m$, i.e.\ $\alpha(G)\le|\bar N(S)|+1$.
+\end{lemma}
+
+\begin{proof}
+Write $a=\alpha(G)$, so $|I|=a$. Pick $s\in S$ and any $u\in I$ (a maximum independent set in a nonempty graph
+is nonempty). Every other vertex of $I$ is non-adjacent in $G$ to $u$, hence
+$\bar G$-adjacent to $u$; so $I\setminus\{u\}\subseteq N_{\bar G}(u)$ and
+\[
+a-1\le d_{\bar G}(u)\le d_{\bar G}(s)=|N_{\bar G}(s)|\le|\bar N(S)|=m,
+\]
+using maximality of $d_{\bar G}(s)$ and $N_{\bar G}(s)\subseteq\bar N(S)$.
+\end{proof}
+
+\section{Proof of the main theorem}\label{sec:proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix a finite simple connected graph $G$ on $n$ vertices. Write
+$a=\alpha(G)$, $\Lambda=\sum_v l(v)$, and
+\[
+t=\Lambda-n=\sum_v\bigl(l(v)-1\bigr),
+\qquad\text{so}\qquad l(G)-1=\frac{t}{n}.
+\]
+Let $I$ be a maximum independent set, $|I|=a$. We prove four estimates and
+combine them:
+\begin{align}
+a-1&\le t, \label{eq:A}\\
+\sum_{u\in I} d(u)+a&\le\Lambda=t+n, \label{eq:B}\\
+a(n-m)-1&\le\sum_{u\in I} d(u), \label{eq:C}\\
+a-1&\le m. \label{eq:D}
+\end{align}
+Estimate \eqref{eq:A} is Lemma~\ref{lem:excess} applied with $J=I$ (for
+$n\ge2$), \eqref{eq:B} is Lemma~\ref{lem:double}, \eqref{eq:C} is
+Lemma~\ref{lem:degsum}, and \eqref{eq:D} is Lemma~\ref{lem:m}. The argument
+below first disposes of $n=1$, then derives the theorem from
+\eqref{eq:A}--\eqref{eq:D} for $n\ge2$.
+
+\emph{The case $n=1$.} Then $G$ is a single vertex, $a=1$, $\bar G$ has no
+edges, so $\bar N(S)=\varnothing$, $m=0$, and the right-hand side of
+Theorem~\ref{thm:main} is $\lceil1\rceil=1$. (Here $l(v)=0$, so the estimates
+below, which assume $n\ge2$, do not apply; this case is handled separately.)
+
+Henceforth let $n\ge2$, so $l(v)\ge1$ for all $v$ by Lemma~\ref{lem:cardle}
+and $l(G)\ge1$. From \eqref{eq:B} and \eqref{eq:C},
+$a(n-m)-1\le\sum_{u\in I}d(u)\le t+n-a$, which rearranges to the key
+inequality
+\begin{equation}\label{eq:key}
+am\ge (a-1)n-(t-a+1),
+\end{equation}
+with $t-a+1\ge0$ by \eqref{eq:A}.
+
+\emph{The case $a\le1$.} Then $m\ge0$ and $l(G)-1\ge0$, so
+$1+m(l(G)-1)\ge1$ and its ceiling is at least $1\ge a$.
+
+\emph{The case $a\ge2$.} For an integer $a$ and a real $z$,
+$a\le\lceil z\rceil$ if and only if $a-1<z$: indeed $\lceil z\rceil$ is the
+least integer $\ge z$, so $a\le\lceil z\rceil$ holds if and only if
+$\lceil z\rceil\le a-1$ fails, if and only if $z\le a-1$ fails. With
+$z=1+m\,t/n$ it therefore suffices to prove
+\begin{equation}\label{eq:goal}
+\frac{mt}{n}>a-2.
+\end{equation}
+
+If $t\ge n$, then $mt/n\ge m\ge a-1>a-2$ by \eqref{eq:D} (and $m\ge0$).
+
+If $t<n$, put $s=t-a+1$; by \eqref{eq:A}, $s\ge0$, and $t=(a-1)+s$. Multiply
+\eqref{eq:key} by $t\ge0$ and expand:
+\[
+amt\ge\bigl[(a-1)n-s\bigr]t
+ =(a-1)nt-st
+ =(a-1)^2n+s\bigl[(a-1)n-t\bigr].
+\]
+Since $a\ge2$ and $t<n$, $(a-1)n-t\ge n-t>0$; with $s\ge0$ the last term is
+nonnegative, so $amt\ge(a-1)^2n$. Moreover
+$(a-1)^2n-a(a-2)n=n>0$, whence $amt>a(a-2)n$, and dividing by $an>0$ gives
+\eqref{eq:goal}.
+
+In both subcases $1+mt/n>a-1$, so
+$\lceil1+m(l(G)-1)\rceil\ge a=\alpha(G)$, proving
+Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{Tightness on stars}\label{sec:stars}
+
+\begin{proposition}\label{prop:stars}
+For every $n\ge3$, the star $K_{1,n-1}$ attains equality in
+Theorem~\ref{thm:main}. Hence the ceiling bound cannot be improved uniformly
+over all connected graphs.
+\end{proposition}
+
+\begin{proof}
+Let $c$ be the centre and $L$ the set of $n-1$ leaves. The leaves are
+independent and no larger independent set exists, so
+$\alpha(K_{1,n-1})=n-1$. At the centre, $N(c)=L$ induces the empty graph, so
+$l(c)=n-1$; at a leaf, $N(\text{leaf})=\{c\}$, so $l(\text{leaf})=1$.
+Therefore
+\[
+l(G)=\frac{(n-1)+(n-1)\cdot1}{n}=\frac{2n-2}{n},
+\qquad l(G)-1=\frac{n-2}{n}.
+\]
+In $\bar G$ the centre is isolated and the leaves form a clique $K_{n-1}$;
+for $n\ge3$ the maximum complement degree $n-2$ is attained exactly at the
+leaves, so $S=L$, and $\bar N(S)=L$ (each leaf is $\bar G$-adjacent to the
+other leaves, and the centre to none), giving $m=n-1$. Thus
+\[
+1+m\bigl(l(G)-1\bigr)=1+(n-1)\frac{n-2}{n}=n-2+\frac{2}{n}.
+\]
+For $n\ge3$, $0<2/n<1$, so the ceiling is $n-1=\alpha(G)$.
+\end{proof}
+
+\section{Formal verification}
+The statement of Theorem~\ref{thm:main} has been kernel-verified in Lean~4.
+The verification uses only the standard axioms, with no sorry. The star
+example above is a direct computation.
+
+\begin{thebibliography}{9}
+
+\bibitem{wowii}
+Written on the Wall II, Conjecture~111. Department of Mathematics and
+Statistics, University of Houston--Downtown.
+\url{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html}
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,556 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\setlength{\emergencystretch}{3em}
+
+\newcommand{\PP}{\mathcal{P}}
+\newcommand{\tauFn}{\tau}
+
+\title{Proof of the OEIS A182750 Conjecture Modulo the Prime-Gap Theorems of Nagura and Dusart}
+
+\author{Rajveersinh Pardeshi and Ayan Asthana\\
+(\textquotedblleft ProofGen Project\textquotedblright)}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+For a positive integer $n$, let $a(n)$ be the largest $n$-digit multiple of
+$n$ having exactly $n$ positive divisors, with $a(n)=0$ if no such integer
+exists. The OEIS A182750 conjecture asserts that $a(n)>0$ for every
+nonsquarefree $n\ne4$. We prove this assertion modulo two published
+explicit prime-gap theorems, due to Nagura (1952) and Dusart (2018).
+For a prime $q$ with $q^{2}\mid n$ we construct an integer $B$ divisible by
+$n$, having exactly $n/q$ divisors and satisfying $\log B<n/2$. A suitable
+prime $r$ then gives an $n$-digit multiple $Br^{q-1}$ of $n$ with exactly
+$n$ divisors. Bertrand's postulate suffices when $q\in\{2,3\}$, Nagura's
+theorem when $q\le13$, and Dusart's theorem when $q\ge17$.
+\end{abstract}
+
+\section{Introduction}
+
+OEIS entry A182750~\cite{OEIS} defines, for a positive integer $n$,
+\[
+a(n)=\text{the largest multiple of $n$ with $n$ digits and exactly $n$
+divisors},
+\]
+with the convention $a(n)=0$ if no such number exists. The conjecture
+recorded there, due to Jon E. Schoenfield (June~1, 2024), is
+\[
+a(n)>0\qquad\text{for all nonsquarefree }n\ne4.
+\]
+Equivalently, for every positive integer $n\ne4$ that is not squarefree,
+there exists an integer $m$ satisfying
+\begin{equation}
+\label{eq:valid}
+10^{\,n-1}\le m<10^n,\qquad n\mid m,\qquad \tauFn(m)=n,
+\end{equation}
+where $\tauFn(m)$ denotes the number of positive divisors of $m$.
+
+The proof is constructive apart from a prime-existence step. Fix a
+nonsquarefree $n\ne4$ and a prime $q$ with $q^{2}\mid n$. We first build
+$B$ such that $n\mid B$ and $\tauFn(B)=n/q$. We then seek a prime $r\nmid B$
+in a short interval above $X=(10^{\,n-1}/B)^{1/(q-1)}$. For such an $r$,
+the number $m=Br^{q-1}$ has $n$ digits, is divisible by $n$, and has
+$\tauFn(B)\tauFn(r^{q-1})=(n/q)\cdot q=n$ divisors. Hence $a(n)>0$.
+The remaining task is entirely a matter of prime gaps: Bertrand's
+postulate suffices for $q\in\{2,3\}$, Nagura's theorem for $q\le13$, and
+Dusart's theorem for $q\ge17$.
+
+\section{Prime-gap theorems used}
+
+We use the following published theorems in exactly the forms stated.
+
+\begin{theorem}[Nagura, 1952]
+\label{thm:nagura}
+For every real $x\ge25$ there exists a prime $p$ such that
+\[
+x<p<\frac65\,x.
+\]
+\end{theorem}
+
+\begin{theorem}[Dusart, 2018, Proposition~6.8]
+\label{thm:dusart}
+For every real $x\ge396738$ there exists a prime $p$ such that
+\[
+x<p\le x\Bigl(1+\frac{1}{25(\log x)^{2}}\Bigr),
+\]
+where $\log$ is the natural logarithm.
+\end{theorem}
+
+The endpoint conventions matter: Nagura's interval is open on both sides,
+whereas Dusart's upper endpoint is non-strict.
+
+We also use Bertrand's postulate in the following standard form.
+
+\begin{theorem}[Bertrand's postulate]
+\label{thm:bertrand}
+For every integer $k\ge1$ there exists a prime $p$ with $k<p\le2k$.
+\end{theorem}
+
+\begin{proof}
+This is a classical theorem; see~\cite{Bertrand}.
+\end{proof}
+
+Throughout, $\log$ denotes the natural logarithm, and we use the standard
+numerical bounds
+\[
+\log2<0.70,\qquad \log3<1.10,\qquad \log10>2.3,\qquad \log25<5.4,
+\qquad e>2.71.
+\]
+
+\section{Definitions and elementary criteria}
+
+For a positive integer $m$ write $\tauFn(m)$ for the number of its positive
+divisors. If $m=\prod_p p^{\alpha_p}$ is the prime factorization of $m$,
+then $\tauFn(m)=\prod_p(\alpha_p+1)$.
+
+\begin{definition}
+A positive integer $m$ is called \emph{valid for $n$} if
+\[
+10^{\,n-1}\le m<10^n,\qquad n\mid m,\qquad \tauFn(m)=n.
+\]
+\end{definition}
+
+The set of valid multiples of $n$ is finite; $a(n)$ is its maximum, or $0$
+if it is empty.
+
+\begin{lemma}
+\label{lem:apos}
+For $n\ge1$,
+\[
+0<a(n)\quad\Longleftrightarrow\quad \text{there exists a valid multiple for }n.
+\]
+\end{lemma}
+
+\begin{proof}
+If no valid multiple exists, then $a(n)=0$ by definition. Conversely, if a
+valid multiple $m$ exists, the set of valid multiples is nonempty, so
+$a(n)$ is its maximum and $a(n)\ge m\ge10^{\,n-1}\ge1>0$.
+\end{proof}
+
+Thus, to prove $a(n)>0$, it suffices to exhibit one valid multiple.
+
+\begin{lemma}
+\label{lem:square}
+If $0<n$ and $n$ is not squarefree, there is a prime $q$ with $q^{2}\mid n$.
+\end{lemma}
+
+\begin{proof}
+Since $n$ is not squarefree, there is an integer $a>1$ with $a^{2}\mid n$.
+Let $q$ be any prime divisor of $a$. Then $q^{2}\mid a^{2}\mid n$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:eight}
+If $0<n$, $n$ is nonsquarefree, and $n\ne4$, then $8\le n$.
+\end{lemma}
+
+\begin{proof}
+Take a prime $q$ with $q^2\mid n$ by Lemma~\ref{lem:square}. If $q=2$, then
+$4\mid n$ and $n/4\ne1$ (otherwise $n=4$), so $n\ge8$. If $q\ge3$, then
+$9\mid n$ and $n\ge9$.
+\end{proof}
+
+Let $\PP$ denote the set of distinct prime divisors of $n$. For
+$p\in\PP$, let $e_p\ge1$ be the exponent of $p$ in $n$, so
+$n=\prod_{p\in\PP}p^{e_p}$.
+
+\begin{proposition}[Assembly]
+\label{prop:assembly}
+Let $q$ be prime with $q^{2}\mid n$, and let $0<B$ satisfy
+$n\mid B$, $\tauFn(B)=n/q$, and the set of prime divisors of $B$ equals
+$\PP$. Put $X=(10^{\,n-1}/B)^{1/(q-1)}$ (real power). If $r$ is prime with
+\[
+X<r<X\cdot10^{1/(q-1)}\qquad\text{and}\qquad n<X,
+\]
+then $m=Br^{q-1}$ is valid for $n$; in particular $0<a(n)$.
+\end{proposition}
+
+\begin{proof}
+Since $r>X>n$, the prime $r$ cannot divide $B$: a prime divisor of $B$
+lies in $\PP$ and hence divides $n$, so it is at most $n<r$. Thus
+$\gcd(B,r^{q-1})=1$ and
+\[
+\tauFn(m)=\tauFn(B)\,\tauFn(r^{q-1})=\frac{n}{q}\cdot q=n,
+\]
+using $q\mid n$, which follows from $q\mid q^{2}\mid n$. Also
+$X^{q-1}=10^{n-1}/B$, so $r>X$ gives $m>10^{n-1}$, and
+$\bigl(X\cdot10^{1/(q-1)}\bigr)^{q-1}=10^n/B$, so the upper bound on $r$
+gives $m<10^n$. Finally $n\mid B\mid m$. By Lemma~\ref{lem:apos},
+$0<a(n)$.
+\end{proof}
+
+It remains to construct $B$, to bound $X$, and to find $r$.
+
+\section{The greedy factorization}
+
+Fix $0<n$, $n\ne4$, a prime $q$ with $q^{2}\mid n$, and write $N=n/q$.
+Let $k=|\PP|$.
+
+\begin{lemma}[Lemma~1]
+\label{lem:greedy}
+There exist positive integers $f(p)$ for $p\in\PP$ such that
+\begin{enumerate}[label=(\roman*)]
+\item $\prod_{p\in\PP}f(p)=n/q$;
+\item $e_p+1\le f(p)$ for all $p\in\PP$;
+\item $p\le (n/q)/f(p)$ for all $p\in\PP$ with $p\ne q$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Consider the multiset of prime factors of $N$, counted with multiplicity.
+Since $N=n/q$, this multiset contains $e_p$ copies of each prime
+$p\in\PP$ with $p\ne q$, and $e_q-1$ copies of $q$; its product is $N$ and
+every element is at least $2$. Arrange these factors in nondecreasing
+order:
+\[
+a_1\le a_2\le\cdots\le a_L,\qquad \prod_i a_i=N,
+\]
+where $L=\sum_{p\ne q}e_p+(e_q-1)$.
+
+Process the primes in $\PP\setminus\{q\}$ in \emph{decreasing} order,
+$p_1>p_2>\cdots>p_s$ (where $s=k-1$). Inductively, let $R_0$ be the whole
+sorted list. Given the remaining suffix $R_{j-1}$, let the block for
+$p_j$ be the shortest prefix of $R_{j-1}$ whose product is at least
+$e_{p_j}+1$, and let $R_j$ be the remaining suffix. After all blocks have
+been taken, let $R$ be the final remainder. Define $f(p_j)$ to be the
+product of the block for $p_j$, and $f(q)$ to be the product of $R$
+(empty product $1$ if $R$ were empty, though we show below it is not).
+
+We claim the invariant
+\begin{equation}
+\label{eq:invariant}
+|R_{j-1}|\ge\sum_{t\ge j}e_{p_t}+(e_q-1)
+\end{equation}
+holds before the block for $p_j$ is taken. For $j=1$ this is equality by
+the description of $L$. Suppose it holds for $j$. Then $|R_{j-1}|\ge
+e_{p_j}$, so the first $e_{p_j}$ elements of $R_{j-1}$ exist; each is at
+least $2$, so their product is at least $2^{e_{p_j}}\ge e_{p_j}+1$
+(the inequality $2^e\ge e+1$ follows by induction on $e$). Hence a
+shortest prefix with product at least $e_{p_j}+1$ exists and has length
+at most $e_{p_j}$. Removing it preserves the invariant for $j+1$. In
+particular the remainder $R$ after all $s$ blocks satisfies
+$|R|\ge e_q-1\ge1$.
+
+The blocks and $R$ partition the sorted list, whose product is $N$; this
+proves~(i). By construction $f(p_j)\ge e_{p_j}+1$ for $p_j\ne q$, proving
+(ii) for $p\ne q$.
+
+For $p=q$: since $|R|\ge e_q-1$ and every element of $R$ is at least $2$,
+$f(q)\ge2^{e_q-1}$. If $e_q\ge3$, then $2^{e_q-1}\ge e_q+1$ (equality at
+$e_q=3$, and the gap only grows thereafter), so (ii) holds for $q$ too.
+Suppose instead $e_q=2$ and, for contradiction, $f(q)\le2$. Since
+$|R|\ge e_q-1=1$ and $f(q)\ge2^{|R|}$, we must have $|R|=1$ and $R=[2]$.
+Because the list is sorted and the blocks are consecutive segments
+preceding $R$, every element of every block is at most every element of
+$R$, hence at most $2$, hence equal to $2$. Thus every element of the
+whole list equals $2$. The list contains $q$ (one copy, since
+$e_q-1=1$), so $q=2$. It contains no other prime $p\in\PP$, for such a
+$p$ would occur in the list and equal $2=q$. Hence
+$\PP=\{2\}$ and $n=2^{e_q}=4$, contradicting the hypothesis. Therefore
+$f(q)\ge3=e_q+1$, proving (ii) for $q$ as well.
+
+It remains to prove~(iii). Fix $p\ne q$ and put
+$C_p=N/f(p)=\prod_{r\ne p}f(r)>0$ (the quotient is exact since $f(p)$
+occurs as a factor in the product~\textup{(i)}). We show $C_p\ge p$.
+We use the following observation: if a prime $r$ occurring in the sorted
+list lies outside the block for $p$ -- that is, in another block or in
+$R$ -- then $r$ divides the corresponding factor $f(s)$ with $s\ne p$
+(including $f(q)$ for $R$), hence $r\mid C_p$ and $C_p\ge r$.
+
+Let $B_p$ denote the block for $p$. Its length is at most $e_p$.
+
+\emph{Case 1: $B_p$ contains fewer than $e_p$ copies of $p$.} The whole
+list contains $e_p$ copies of $p$ (as $p\ne q$), so some copy of $p$ lies
+outside $B_p$. By the observation with $r=p$, $p\mid C_p$, so $C_p\ge p$.
+
+\emph{Case 2: $B_p$ contains all $e_p$ copies of $p$.} Since
+$|B_p|\le e_p$ and $B_p$ contains $e_p$ copies of $p$, we have
+$|B_p|=e_p$ and every element of $B_p$ equals $p$. Consequently, every
+prime $r>p$ occurring in the list lies outside $B_p$, so by the
+observation $r\mid C_p$ and $C_p\ge r>p$. We now split into subcases.
+
+If $p$ is not the largest prime in $\PP\setminus\{q\}$, let $b_0$ be that
+largest prime. Then $b_0>p$ and $b_0$ occurs in the list, so $C_p\ge b_0>p$.
+
+If $p$ is the largest prime $\ne q$, consider $q$, which occurs in the
+list. If $q>p$, then $q$ cannot lie in $B_p$ (every element of $B_p$ is
+$p\ne q$), so $q$ lies outside $B_p$ and $q\mid C_p$, giving $C_p\ge q>p$.
+This is the subcase in which $q>p$; for example with $n=18$, $q=3$ and
+$p=2$, the block for $2$ is $[2]$, the remainder is $[3]$, and indeed
+$C_2=3\ge2$. If instead $q<p$, then $p$ is processed first, so $B_p$ is a
+prefix of the sorted list and its first element is the smallest element
+$a_1$ of the whole list. Since every element of $B_p$ equals $p$,
+$a_1=p$; but $q$ occurs in the list, so $a_1\le q$, whence $p\le q$,
+contradicting $q<p$. Hence this subcase cannot occur.
+
+In all cases $C_p\ge p$, proving~(iii) and completing the proof.
+\end{proof}
+
+\begin{remark}
+The hypothesis $n\ne4$ is essential in the proof of~(ii) for $q$: when
+$n=4$ the remainder can be $[2]$ and $f(q)=2<e_q+1$.
+\end{remark}
+
+\section{The integer $B$ and its size}
+
+\begin{lemma}[Lemma~2]
+\label{lem:B}
+With $f$ as in Lemma~\ref{lem:greedy}, let
+$B=\prod_{p\in\PP}p^{\,f(p)-1}$. Then
+\[
+n\mid B,\qquad \tauFn(B)=\frac{n}{q},\qquad
+\text{the prime divisors of $B$ are exactly }\PP,\qquad 0<B.
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:greedy}(ii), $f(p)-1\ge e_p$ for every $p\in\PP$, so
+$p^{e_p}\mid p^{f(p)-1}$ for all $p$, giving $n\mid B$; also
+$f(p)-1\ge e_p\ge1$, so the primes dividing $B$ are exactly those in
+$\PP$. The exponent of $p$ in $B$ is $f(p)-1$, hence
+$\tauFn(B)=\prod_{p\in\PP}f(p)=n/q$ by Lemma~\ref{lem:greedy}(i).
+\end{proof}
+
+\begin{lemma}[Lemma~3]
+\label{lem:logB}
+Under the hypotheses of Lemma~\ref{lem:greedy},
+$\log B<n/2$.
+\end{lemma}
+
+\begin{proof}
+Let $k=|\PP|$ and $C_p=N/f(p)$ as before. Since
+$\log B=\sum_{p\in\PP}(f(p)-1)\log p$ and $n=q\,f(p)C_p$,
+\[
+\frac{(f(p)-1)\log p}{n}
+=\frac{f(p)-1}{f(p)}\cdot\frac{\log p}{qC_p}
+<\frac{\log p}{qC_p}\qquad(p\in\PP).
+\]
+We bound the sum of the right-hand terms by separating $p=q$.
+
+For $p=q$: $C_q=\prod_{p\ne q}f(p)\ge2^{k-1}$, since each factor is at
+least $2$ by Lemma~\ref{lem:greedy}(ii). Also $\log q/q\le1/e<0.37$:
+indeed $\log x\le x/e$ for $x>0$, from $\log t\le t-1$ applied to
+$t=x/e$, and $1/e<0.37$ since $e>2.71$. Hence the $q$-term is
+$<0.37/2^{k-1}$ (with value $<0.37$ when $k=1$).
+
+For $p\ne q$ (assume $k\ge2$): we have $C_p\ge\max(p,K)$ where
+$K=3\cdot2^{k-2}$. Indeed $C_p\ge p$ by Lemma~\ref{lem:greedy}(iii), and
+$C_p=f(q)\prod_{r\in\PP\setminus\{q,p\}}f(r)\ge3\cdot2^{k-2}=K$ because
+$f(q)\ge e_q+1\ge3$ and each of the $k-2$ remaining factors is at least
+$2$. Consequently $\log p/C_p\le\log K/K$: if $p\le K$, use
+$\log p\le\log K$ and $C_p\ge K$; if $p>K$, use $C_p\ge p$ and the fact
+that $\log x/x$ is decreasing for $x\ge K\ge3>e$. To see the latter,
+let $x\ge K$. From $\log(x/K)\le x/K-1$ we get
+$\log x\le\log K+x/K-1$, and
+$\log K+x/K-1\le x(\log K)/K$ is equivalent to
+$(x-K)(\log K-1)\ge0$, which holds since $x\ge K$ and
+$\log K\ge\log3>1$. Since $1/q\le1/2$, each $p\ne q$ term is at most
+$\log K/(2K)$, and there are $k-1$ such terms. Thus, with
+$h(k)=(k-1)\log(3\cdot2^{k-2})/(6\cdot2^{k-2})$,
+\[
+\frac{\log B}{n}<\frac{0.37}{2^{k-1}}+h(k).
+\]
+For $k=1$ this is $<0.37$. For $k=2,3,4$ we check directly using
+$\log2<0.70$ and $\log3<1.10$: for $k=2$ the bound is
+$0.37/2+\log3/6<0.37$; for $k=3$ it is
+$0.37/4+(\log3+\log2)/6<0.40$; for $k=4$ it is
+$0.37/8+(\log3+2\log2)/8<0.36$.
+
+For $k\ge5$, $h$ is nonincreasing: indeed, for $k\ge5$,
+\[
+\frac{h(k+1)}{h(k)}
+=\frac{k}{k-1}\cdot\frac12\cdot
+\frac{\log(3\cdot2^{k-1})}{\log(3\cdot2^{k-2})}
+\le\frac54\cdot\frac12\cdot\frac{11}{9}=\frac{55}{72}<1,
+\]
+where $k/(k-1)\le5/4$ and the last factor equals
+$1+\log2/\log(3\cdot2^{k-2})\le1+\log2/\log24\le11/9$
+(the final inequality is $9\log2\le2\log24$, i.e.\ $2^{9}=512\le576=24^{2}$).
+Hence $h(k)\le h(5)$ for $k\ge5$, and
+$h(5)=\log24/12=(\log3+3\log2)/12<0.27$, while
+$0.37/2^{k-1}\le0.37/16<0.024$. In all cases $(\log B)/n<1/2$.
+\end{proof}
+
+\section{Bounds for the target $X$}
+
+Define $X=(10^{\,n-1}/B)^{1/(q-1)}$ as a real power. Then
+$\log X=\bigl((n-1)\log10-\log B\bigr)/(q-1)$.
+
+\begin{lemma}[Lemma~4]
+\label{lem:target}
+Assume $8\le n$, $0<B$, $q$ prime, $q^{2}\mid n$, and $\log B<n/2$. Then
+\begin{enumerate}[label=(\roman*)]
+\item $n<X$;
+\item $q\le13\ \Longrightarrow\ 25\le X$;
+\item $17\le q\ \Longrightarrow\ 1.8q<\log X$ and $30.6\le\log X$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Using $\log10>2.3$ and $\log B<n/2$,
+\begin{equation}
+\label{eq:logX}
+\log X>\frac{(n-1)\log10-n/2}{q-1}>\frac{1.8n-2.3}{q-1}.
+\end{equation}
+
+\emph{Auxiliary bound.} If $q\ge3$ then $1.8q<\log X$: since $n\ge q^{2}$,
+\eqref{eq:logX} gives $\log X>(1.8q^{2}-2.3)/(q-1)$, and
+$(1.8q^{2}-2.3)/(q-1)>1.8q$ because $1.8q>2.3$.
+
+(i) Put $t=\sqrt n\ge\sqrt8>2.8$. Since $q^{2}\mid n$, $q\le t$, so by
+\eqref{eq:logX} and monotonicity in the denominator (the numerator
+$1.8n-2.3$ is positive),
+$\log X\ge(1.8t^{2}-2.3)/(t-1)\ge1.8t+1.5$ (the last step is
+$0.3t\ge0.8$, true since $t>2.8$). But $\log n=2\log t<0.74t$, since
+$\log t/t\le1/e<0.37$. Hence $\log X>\log n$, i.e.\ $X>n$.
+
+(ii) If $q=2$, \eqref{eq:logX} gives $\log X>1.8\cdot8-2.3=12.1$, while
+$\log25<5.4$. If $3\le q\le13$, the auxiliary bound gives
+$\log X>1.8q\ge5.4>\log25$. Either way $X\ge25$.
+
+(iii) For $q\ge17$, the auxiliary bound gives $1.8q<\log X$, and
+$1.8q\ge1.8\cdot17=30.6$.
+\end{proof}
+
+\section{Suitable primes}
+
+\begin{lemma}
+\label{lem:bertrand}
+If $X\ge2$ and $q\in\{2,3\}$, there is a prime $r$ with
+$X<r<X\cdot10^{1/(q-1)}$.
+\end{lemma}
+
+\begin{proof}
+Apply Theorem~\ref{thm:bertrand} to $k=\lfloor X\rfloor\ge2$ to get a
+prime $k<r\le2k$. Then $X<k+1\le r$ and $r\le2X$. Moreover
+$2<10^{1/(q-1)}$: for $q=2$ this is $2<10$, and for $q=3$ it is
+$2<\sqrt{10}$, i.e.\ $2^{2}<10$. Hence $r<X\cdot10^{1/(q-1)}$.
+\end{proof}
+
+\begin{theorem}[Case $4\mid n$ or $9\mid n$]
+\label{thm:bertrandcase}
+For every positive $n\ne4$ with $4\mid n$ or $9\mid n$, $a(n)>0$.
+\end{theorem}
+
+\begin{proof}
+Take $q=2$ if $4\mid n$ and $q=3$ if $9\mid n$; then $q^{2}\mid n$.
+Lemmas~\ref{lem:greedy},~\ref{lem:B},~\ref{lem:logB} and~\ref{lem:target}
+supply $B$ and give $X>n\ge8$ by Lemma~\ref{lem:eight} (note $n$ is
+nonsquarefree, since $q^{2}\mid n$). Lemma~\ref{lem:bertrand} supplies
+$r$, and Proposition~\ref{prop:assembly} concludes. The only prime-gap
+input beyond the construction is Bertrand's postulate,
+Theorem~\ref{thm:bertrand}.
+\end{proof}
+
+\begin{lemma}
+\label{lem:suitable}
+Assume Theorems~\ref{thm:nagura} and~\ref{thm:dusart}. Let $q$ be prime,
+$0<X$, $q\le13\Rightarrow25\le X$, and
+$17\le q\Rightarrow1.8q<\log X\wedge30.6\le\log X$. Then there is a prime
+$r$ with $X<r<X\cdot10^{1/(q-1)}$.
+\end{lemma}
+
+\begin{proof}
+Since $q$ is prime, either $q\le13$ or $q\ge17$ (the integers $14,15,16$
+are not prime).
+
+\emph{Case $q\le13$.} Then $X\ge25$, so Theorem~\ref{thm:nagura} gives a
+prime $r$ with $X<r<6X/5$. As $q-1\le12$,
+$(6/5)^{q-1}\le(6/5)^{12}<10$: indeed
+$(6/5)^4=1296/625<2.08$ and $2.08^{3}=8.998912<9<10$. Hence
+$6/5<10^{1/(q-1)}$, for otherwise raising to the power $q-1$ would give
+$(6/5)^{q-1}\ge10$. Thus $r<X\cdot10^{1/(q-1)}$.
+
+\emph{Case $q\ge17$.} Then $\log X\ge30.6>20$, so
+$X>e^{20}>2^{20}=1048576>396738$, using $e>2$. Theorem~\ref{thm:dusart}
+gives a prime $r$ with
+$X<r\le X\bigl(1+\tfrac{1}{25(\log X)^{2}}\bigr)$.
+We show
+$1+\frac{1}{25(\log X)^{2}}<10^{1/(q-1)}$.
+The right side equals $\exp(\log10/(q-1))>1+\frac{2.3}{q-1}$, using
+$e^{t}>1+t$ for $t>0$ and $\log10>2.3$. The left increment satisfies
+$\frac{1}{25(\log X)^{2}}<\frac{1}{81q^{2}}\le\frac{2.3}{q-1}$,
+because $\log X>1.8q$ gives $25(\log X)^{2}>81q^{2}$, and
+$q-1\le186.3\,q^{2}$ is clear. Hence $r$ lies in the required interval.
+\end{proof}
+
+\section{Main proof}
+
+\begin{theorem}
+\label{thm:main}
+Assuming Theorems~\ref{thm:nagura} and~\ref{thm:dusart}, $a(n)>0$ for
+every nonsquarefree positive integer $n\ne4$.
+\end{theorem}
+
+\begin{proof}
+Let $n$ be nonsquarefree, $0<n$, $n\ne4$. Choose a prime $q$ with
+$q^{2}\mid n$ (Lemma~\ref{lem:square}); then $n\ge8$ by
+Lemma~\ref{lem:eight}. Apply Lemma~\ref{lem:greedy} to get $f$,
+Lemma~\ref{lem:B} to form $B$, Lemma~\ref{lem:logB} for $\log B<n/2$, and
+Lemma~\ref{lem:target} for the bounds on $X$. Lemma~\ref{lem:suitable}
+supplies the prime $r$, and Proposition~\ref{prop:assembly} gives a valid
+$m=Br^{q-1}$, hence $a(n)>0$.
+\end{proof}
+
+\begin{remark}[Scope]
+Theorem~\ref{thm:main} is the complete mathematical proof of the
+conjecture modulo the two published prime-gap theorems of
+Theorems~\ref{thm:nagura} and~\ref{thm:dusart}. The case
+$4\mid n$ or $9\mid n$ (Theorem~\ref{thm:bertrandcase}) requires only
+Bertrand's postulate.
+\end{remark}
+
+\section{Formal verification}
+
+The argument, apart from Theorems~\ref{thm:nagura} and~\ref{thm:dusart}
+and Bertrand's postulate, has been machine-checked. The checked
+development builds without errors, contains no incomplete proof
+obligations, and an audit reports only the standard foundational axioms.
+It proves the conditional main theorem from Theorems~\ref{thm:nagura}
+and~\ref{thm:dusart}, and the case $q\in\{2,3\}$ from Bertrand's postulate.
+
+\begin{thebibliography}{9}
+
+\bibitem{OEIS}
+OEIS Foundation, OEIS A182750: largest multiple of $n$ with $n$ digits
+and exactly $n$ divisors. Conjecture attributed to Jon E. Schoenfield,
+June~1, 2024. \url{https://oeis.org/A182750}.
+
+\bibitem{Nagura1952}
+Nagura (1952).
+For every real $x\ge25$ there is a prime $p$ with $x<p<6x/5$.
+
+\bibitem{Dusart2018}
+Dusart (2018), Proposition~6.8.
+For every real $x\ge396738$ there is a prime $p$ with
+$x<p\le x\bigl(1+1/(25(\log x)^{2})\bigr)$.
+
+\bibitem{Bertrand}
+Bertrand's postulate: for every integer $k\ge1$ there is a prime $p$ with
+$k<p\le2k$.
+
+\end{thebibliography}
+
+\end{document}

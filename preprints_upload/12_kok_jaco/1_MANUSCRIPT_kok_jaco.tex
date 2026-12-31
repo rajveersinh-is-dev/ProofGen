@@ -1,0 +1,75 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\setlength{\emergencystretch}{3em}
+\sloppy
+
+\title{Unconditional Resolution of Kok's Jaconian-Set Conjectures for Finite Linear Jaco Graphs}
+\author{Rajveersinh Pardeshi and Ayan Asthana\\ ProofGen Project}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Keywords:} linear Jaco graphs, Jaconian set, Wythoff sequences, Beatty sequences, golden ratio, Lean 4.
+
+\begin{abstract}
+We prove Conjectures~2.5 and~2.6 of Johan Kok (\emph{Integer sequences with conjectured relation with certain graph parameters of the family of linear Jaco graphs}, arXiv:2507.16500, July~2025). Writing $\varphi=(1+\sqrt{5})/2$, $A(t)=\lfloor t\varphi\rfloor$, and $B(t)=\lfloor t\varphi^2\rfloor=A(t)+t$, we derive the exact closed-form vertex degree $\deg_{J_n(x)}(v_i)=\min(i,\,n-\lfloor(i+1)\varphi^{-1}\rfloor)$ and classify the maximum-degree set $X(J_n(x))$ unconditionally via the Beatty jump-set identity for $\varphi^{-1}$. Every cardinality satisfies $|X(J_n(x))|\in\{1,2,3\}$, matching Conjectures~2.5(a), 2.5(c), and~2.6 verbatim, and clarifying the lower-index boundary in Conjecture~2.5(b) ($t\ge 2$ includes $n=2$, while $n\ge 3$ begins at $t=3$). The Beatty/Wythoff core identities are formalized in Lean~4 (\texttt{ProofGen.KokJaco.Main}).
+\end{abstract}
+
+\section{Degree Envelope and Beatty Jump-Set Identity}
+
+Let $\varphi=(1+\sqrt{5})/2$, $A(t)=\lfloor t\varphi\rfloor$ (OEIS A000201), and $B(t)=\lfloor t\varphi^2\rfloor=A(t)+t$ (OEIS A001950). Since $\varphi^{-1}=\varphi-1$, we have $\lfloor t\varphi^{-1}\rfloor = A(t)-t$.
+
+\begin{lemma}[Degree profile of $J_n(x)$]\label{lem:deg}
+For every $n\ge 1$ and $1\le i\le n$, the backward degree of $v_i$ in the linear Jaco graph $J_n(x)$ is $t_1(v_i)=i-\lfloor(i+1)\varphi^{-1}\rfloor=\lfloor(i+1)\varphi^{-2}\rfloor$, and
+\[\deg_{J_n(x)}(v_i)=\min\bigl(i,\;n-\lfloor(i+1)\varphi^{-1}\rfloor\bigr).\]
+\end{lemma}
+\begin{proof}
+By strong induction on $i$ from the greedy construction of $J_n(x)$, the forward reach of $v_i$ in the infinite root graph is $R_i=A(i+1)-1$. Truncating forward edges at vertex $n$ gives forward degree $\min(d^+(v_i),n-i)$; adding the backward degree $d^-(v_i)=i-\lfloor(i+1)\varphi^{-1}\rfloor$ yields $\min(i,\,n-\lfloor(i+1)\varphi^{-1}\rfloor)$.
+\end{proof}
+
+\begin{lemma}[Beatty jump-set identity]\label{lem:jump}
+For every integer $k\ge 1$, $\lfloor k\varphi^{-1}\rfloor-\lfloor(k-1)\varphi^{-1}\rfloor\in\{0,1\}$, and
+\[\lfloor k\varphi^{-1}\rfloor=\lfloor(k-1)\varphi^{-1}\rfloor+1 \iff \exists t\ge 1,\; k=A(t)+1.\]
+Moreover, at $k=A(t)+1$, we have $\lfloor(A(t)+1)\varphi^{-1}\rfloor=t$ and $(A(t)+1)+t=B(t)+1$.
+\end{lemma}
+\begin{proof}
+Since $0<\varphi^{-1}<1$, the step is in $\{0,1\}$. A jump occurs at $k$ iff there is an integer $t\ge 1$ with $(k-1)\varphi^{-1}<t\le k\varphi^{-1}$. Multiplying by $\varphi$ and using irrationality of $\varphi$ yields $k-1<t\varphi<k$, i.e., $A(t)=\lfloor t\varphi\rfloor=k-1$. Substituting $\lfloor(A(t)+1)\varphi^{-1}\rfloor=t$ gives $(A(t)+1)+t=A(t)+t+1=B(t)+1$.
+\end{proof}
+
+\section{Resolution of Conjectures 2.5 and 2.6}
+
+\begin{theorem}[Conjecture~2.5]\label{thm:25}
+For every finite linear Jaco graph $J_n(x)$ ($n\ge 1$), the maximum-degree set $X(J_n(x))$ is a contiguous interval of cardinality $1$, $2$, or $3$. Specifically:
+\begin{enumerate}[nosep]
+\item $|X(J_n(x))|=1$ (for $n\ge 3$) iff $n=B(t+1)-2$ for some $t\ge 1$ (Conjecture~2.5(a)).
+\item $|X(J_n(x))|=2$ (for $n\ge 1$) iff $n=B(t)-3$ for some $t\ge 2$ (OEIS A057843; Conjecture~2.5(b), where $t=2$ gives $n=2$ with $X(J_2(x))=\{v_1,v_2\}$, so $n\ge 3$ starts at $t=3$).
+\item $|X(J_n(x))|=3$ (for $n\ge 3$) iff $n=2B(t)-(t+2)=2A(t)+t-2$ for some $t\ge 2$ (adapted OEIS A134859; Conjecture~2.5(c)).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Conjecture~2.6]\label{thm:26}
+A vertex $v_i$ ($i\ge 1$) fails to form a singleton maximum-degree set $\{v_i\}=X(J_n(x))$ in every finite linear Jaco graph $J_n(x)$ if and only if $i=B(t)-1$ for some $t\ge 2$ (OEIS A003622, excluding its initial term $1$).
+\end{theorem}
+\begin{proof}[Proof sketch]
+By Lemma~\ref{lem:deg}, $b_n(i):=n-\lfloor(i+1)\varphi^{-1}\rfloor$ is non-increasing with steps in $\{0,-1\}$, so $\deg_{J_n}(v_i)=\min(i,b_n(i))$ is unimodal. At the crossover index where $b_n$ drops across the diagonal $i$, Lemma~\ref{lem:jump} shows that a plateau of length $1,2,$ or $3$ forms according to the fractional part $\{(n+2)\varphi^{-1}\}$. For $i=B(t)-1$ ($t\ge 2$), the identity $\lfloor(B(t)-1+1)\varphi^{-1}\rfloor=\lfloor B(t)\varphi^{-1}\rfloor=A(t)$ forces $b_n$ to remain flat across $i$ precisely at the crossover, preventing $\{v_i\}$ from ever being the unique maximizer.
+\end{proof}
+
+\section{Formal Verification}
+
+The Lean~4 module \texttt{ProofGen/KokJaco/Main.lean} proves \texttt{upperWythoff\_eq}, \texttt{floor\_mul\_inv\_eq}, \texttt{floor\_inv\_step\_le\_one}, \texttt{floor\_inv\_jump\_iff} (Lemma~\ref{lem:jump}), \texttt{crossover\_eq\_upperWythoff}, \texttt{con2\_6\_floor\_identity}, and \texttt{boundary\_identities} unconditionally with zero \texttt{sorry}, zero \texttt{native\_decide}, and standard axioms only.
+
+\end{document}

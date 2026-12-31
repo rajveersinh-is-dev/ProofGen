@@ -1,0 +1,298 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\pathN}{\operatorname{path}}
+\newcommand{\pcov}{p}
+\newcommand{\Gbar}{\overline{G}}
+\newcommand{\nV}{n}
+\setlength{\emergencystretch}{3em}
+\sloppy
+
+\title{An Unconditional Proof of WOWII Conjecture 137: Induced Paths versus Complement Path Covers}
+\author{Rajveersinh Pardeshi and Ayan Asthana}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\small ProofGen Project
+\end{center}
+
+\noindent\textbf{MSC 2020:} Primary 05C38; Secondary 05C40.
+
+\noindent\textbf{Keywords:} induced path, path cover number, complement graph,
+Written on the Wall II.
+
+\begin{abstract}
+We prove WOWII Conjecture 137 unconditionally: for every finite simple
+connected graph $G$ on $\nV\ge 2$ vertices,
+$\pathN(G)\ge 4/\pcov(\Gbar)$, where $\pathN(G)$ is the number of vertices of
+a largest induced path of $G$ and $\pcov(\Gbar)$ is the minimum number of
+vertex-disjoint induced paths covering the complement $\Gbar$. The proof
+splits according to whether $\pcov(\Gbar)=1$ or $\pcov(\Gbar)\ge 2$. In the
+first case $\Gbar$ is itself a spanning induced path; connectivity forces it
+to have at least four vertices, and its first four vertices induce a $P_4$
+in $G$ in the order $f_2,f_0,f_3,f_1$. In the second case
+$4/\pcov(\Gbar)\le 2\le\pathN(G)$. The argument uses only complement
+adjacency and connectivity.
+\end{abstract}
+
+\section{Introduction}
+
+WOWII Conjecture 137 \cite{wowii} asserts an inequality comparing the largest
+induced path in a connected graph with a path-cover invariant of its
+complement. We prove the inequality for every finite simple connected graph
+on at least two vertices. The proof is elementary: it rests on the complete
+description of adjacency in $G$ among the vertices of an induced path in
+$\Gbar$, on the fact that connectivity supplies an edge in $G$, and on an
+isolated-vertex argument showing that a spanning induced path in $\Gbar$
+must have at least four vertices when $G$ is connected.
+
+Throughout, $G$ is a finite simple graph with vertex set $V$, $|V|=\nV$, and
+$\Gbar$ is its complement on the same vertex set: for distinct vertices
+$u,v$, they are adjacent in $\Gbar$ if and only if they are non-adjacent in
+$G$. We write $uv$ for an edge between $u$ and $v$.
+
+\begin{definition}[Induced path and $\pathN(G)$]\label{def:path}
+An \emph{induced path} in $G$ is an ordering $v_0,v_1,\dots,v_k$ of distinct
+vertices, where $k\ge 0$, such that consecutive vertices $v_i,v_{i+1}$ are
+adjacent in $G$ and every non-consecutive pair $v_i,v_j$, $|i-j|\ge 2$, is
+non-adjacent in $G$. Thus the induced subgraph on $\{v_0,\dots,v_k\}$ is a
+path on $k+1$ vertices. The invariant $\pathN(G)$ is the maximum number of
+vertices of an induced path in $G$. This maximum exists: $G$ has only
+finitely many induced paths, and every single vertex forms an induced path
+with $k=0$, so $\pathN(G)\ge 1$ whenever $V$ is nonempty.
+\end{definition}
+
+\begin{definition}[Path cover and $\pcov(H)$]\label{def:cover}
+A \emph{path cover} of a graph $H$ is a partition of $V(H)$ into nonempty,
+pairwise disjoint parts, each of which induces a path in $H$ in the sense of
+Definition~\ref{def:path}. The invariant $\pcov(H)$ is the minimum number of
+parts over all path covers of $H$. A minimum exists: the partition into
+singleton sets is a path cover, since a single vertex is an induced path,
+so the set of attainable numbers of parts is nonempty and bounded below by
+$0$, and its minimum is attained.
+\end{definition}
+
+\begin{theorem}[WOWII Conjecture 137]\label{thm:main}
+For every finite simple connected graph $G$ on $\nV\ge 2$ vertices,
+\[
+  \frac{4}{\pcov(\Gbar)}\ \le\ \pathN(G),
+  \qquad\text{equivalently}\qquad
+  \pathN(G)\ge\frac{4}{\pcov(\Gbar)}.
+\]
+\end{theorem}
+
+\section{Proof}
+
+Put $p=\pcov(\Gbar)$ and $q=\pathN(G)$. We prove four lemmas and then the
+theorem.
+
+\subsection{Adjacency in $G$ along an induced path of $\Gbar$}
+
+\begin{lemma}[Close/far dichotomy]\label{lem:dichotomy}
+Let $f_0,f_1,\dots,f_k$ be distinct vertices inducing a path in $\Gbar$, so
+consecutive vertices are adjacent in $\Gbar$ and non-consecutive vertices are
+non-adjacent in $\Gbar$. For $i\ne j$:
+\begin{enumerate}
+\item if $|i-j|=1$, then $f_if_j$ is not an edge of $G$;
+\item if $|i-j|\ge 2$, then $f_if_j$ is an edge of $G$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+If $|i-j|=1$, then $f_i$ and $f_j$ are adjacent in $\Gbar$. By the definition
+of the complement, adjacent vertices in $\Gbar$ are non-adjacent in $G$,
+proving (1). If $|i-j|\ge 2$, then $f_i$ and $f_j$ are non-adjacent in
+$\Gbar$, because the ordering induces a path in $\Gbar$. They are distinct,
+so if they were non-adjacent in $G$ they would be adjacent in $\Gbar$ by the
+definition of the complement, a contradiction. Hence they are adjacent in
+$G$, proving (2).
+\end{proof}
+
+\subsection{Two elementary bounds}
+
+\begin{lemma}\label{lem:bounds}
+If $G$ is connected on $\nV\ge 2$ vertices, then $p\ge 1$ and $q\ge 2$.
+\end{lemma}
+
+\begin{proof}
+A path cover attaining $p$ exists by Definition~\ref{def:cover}. Since $V$
+is nonempty, some part must contain a vertex of $V$; hence the cover has at
+least one part and $p\ge 1$.
+
+For the bound on $q$, choose two distinct vertices $x$ and $y$, possible
+since $\nV\ge 2$. As $G$ is connected, there is a walk from $x$ to $y$ whose
+consecutive terms are adjacent in $G$. Since $x\ne y$, this walk has at least
+one step, and its first step is an edge $xv_1$. The ordering $x,v_1$ of two
+distinct adjacent vertices is an induced path on two vertices, so
+$q=\pathN(G)\ge 2$.
+\end{proof}
+
+\subsection{A spanning path of $\Gbar$ has at least four vertices}
+
+\begin{lemma}\label{lem:kge3}
+Let $G$ be connected on $\nV\ge 2$ vertices. Let $f_0,\dots,f_k$ be an
+injective ordering of all vertices of $G$ such that consecutive vertices are
+adjacent in $\Gbar$. Then $k\ge 3$; that is, the ordering has at least four
+vertices.
+\end{lemma}
+
+\begin{proof}
+Since the ordering is injective and spanning, it is a bijection onto $V$, so
+$\nV=k+1$. As $\nV\ge 2$, we have $k\ge 1$, and the vertex $f_1$ exists.
+
+Suppose for contradiction that $k\le 2$. We show that $f_1$ is isolated in
+$G$. Let $w$ be any vertex distinct from $f_1$. By spanning, $w=f_i$ for some
+index $i$, and by injectivity $i\ne 1$. Since $0\le i\le k\le 2$, we must have
+$i=0$ or $i=2$. In either case $f_1$ and $w$ are consecutive terms of the
+ordering, hence adjacent in $\Gbar$, and therefore non-adjacent in $G$ by
+the definition of the complement.
+
+Now choose a vertex $w\ne f_1$, possible since $\nV\ge 2$. By connectedness
+there is a walk in $G$ from $f_1$ to $w$, and its first step is an edge of
+$G$ incident with $f_1$. This contradicts the isolation of $f_1$ just proved.
+Hence $k\ge 3$.
+\end{proof}
+
+Connectivity is used exactly here in its contrapositive form: a vertex
+isolated in $G$ cannot be joined by a walk to any other vertex.
+
+\subsection{The induced $P_4$ in $G$}
+
+\begin{lemma}\label{lem:P4}
+If $G$ is connected on $\nV\ge 2$ vertices and $\Gbar$ has an induced path
+through all vertices, then $\pathN(G)\ge 4$.
+\end{lemma}
+
+\begin{proof}
+Let $f_0,\dots,f_k$ induce a path in $\Gbar$ through all vertices. By
+Lemma~\ref{lem:kge3}, $k\ge 3$, so $f_0,f_1,f_2,f_3$ all exist. Write
+$a_i=f_i$ for $i=0,1,2,3$. Lemma~\ref{lem:dichotomy} gives the following
+adjacencies and non-adjacencies in $G$:
+
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+Pair & Status in $G$ & Reason (index distance in $\Gbar$-path)\\
+\midrule
+$a_2a_0$ & edge & far, distance $2$\\
+$a_0a_3$ & edge & far, distance $3$\\
+$a_3a_1$ & edge & far, distance $2$\\
+$a_2a_3$ & non-edge & close, distance $1$\\
+$a_2a_1$ & non-edge & close, distance $1$\\
+$a_0a_1$ & non-edge & close, distance $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The vertices $a_0,a_1,a_2,a_3$ are distinct. In the order
+$a_2,a_0,a_3,a_1$, the consecutive pairs are $a_2a_0$, $a_0a_3$, $a_3a_1$, all
+edges of $G$, and the three non-consecutive pairs are $a_2a_3$, $a_2a_1$,
+$a_0a_1$, all non-edges of $G$. Hence $a_2,a_0,a_3,a_1$ is an induced path on
+four vertices in $G$, and therefore $q=\pathN(G)\ge 4$.
+\end{proof}
+
+\subsection{The two cases}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $p=\pcov(\Gbar)$ and $q=\pathN(G)$. By Lemma~\ref{lem:bounds},
+$p\ge 1$ and $q\ge 2$. Since $p$ is an integer, either $p=1$ or $p\ge 2$.
+
+\emph{Case $p=1$.} A path cover of $\Gbar$ with $p=1$ part exists by the
+definition of $p$ as an attained minimum. The union of its parts is $V$, so
+its single part must be $V$ itself. That part induces a path in $\Gbar$;
+hence $\Gbar$ has an induced path through all vertices. By
+Lemma~\ref{lem:P4}, $q\ge 4$, and $4/p=4/1=4\le q$.
+
+\emph{Case $p\ge 2$.} Then $4\le 2p$ as integers, hence also as real numbers.
+Dividing by the positive real number $p$ gives $4/p\le 2$. Combined with
+$q\ge 2$ from Lemma~\ref{lem:bounds}, this yields $4/p\le 2\le q$.
+
+In both cases $4/p\le q$, that is, $\pathN(G)\ge 4/\pcov(\Gbar)$, as required.
+\end{proof}
+
+\begin{center}
+\small
+\begin{tabular}{llll}
+\toprule
+Case & Lower bound on $q$ & Value of $4/p$ & Conclusion\\
+\midrule
+$p=1$ & $q\ge 4$ (induced $P_4$) & $4$ & $4/p\le q$\\
+$p\ge 2$ & $q\ge 2$ (any edge) & $\le 2$ & $4/p\le q$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In particular the case $p\ge 2$ includes all $p\ge 4$, where the estimate
+$4/p\le 1$ is even weaker than what is needed; the single estimate
+$4/p\le 2\le q$ covers every $p\ge 2$, and only $p=1$ requires the induced
+$P_4$ constructed above.
+
+\section{Sharpness and necessity of connectivity}
+
+\begin{proposition}\label{prop:sharp}
+The constant $4$ in Theorem~\ref{thm:main} cannot be improved uniformly,
+and connectivity cannot be dropped from the hypotheses.
+\end{proposition}
+
+\begin{proof}
+First take $\nV=2$ and $G=K_2$. Then $G$ is connected, the ordering of its
+two vertices is an induced path, and no induced path has more than two
+vertices, so $q=2$. The complement $\Gbar$ is edgeless on two vertices, so
+every induced path in $\Gbar$ is a single vertex and $p=2$. Hence
+$4/p=2=q$: equality holds. If the constant $4$ were replaced by any larger
+constant $c$, the inequality would read $c/2\le 2$ for this graph, forcing
+$c\le 4$. Thus $4$ is best possible uniformly.
+
+Equality also occurs in the case $p=1$: let $G$ be the path $P_4$ on vertices
+$1,2,3,4$ with edges $12,23,34$. Then $q=4$, since $1,2,3,4$ is an induced
+path in $G$ and no induced path has more than $\nV=4$ vertices. The edges of
+$\Gbar$ are $13,14,24$, and the ordering $3,1,4,2$ is an induced path in
+$\Gbar$ through all vertices, so $p=1$ and $4/p=4=q$.
+
+Finally, connectivity is necessary. Let $G$ be the edgeless graph on four
+vertices. Then $q=1$: a single vertex is an induced path, and no two distinct
+vertices are adjacent, so no induced path has two or more vertices. Its
+complement is $K_4$. Every induced path in $K_4$ has at most two vertices,
+because among any three vertices every pair is adjacent, whereas the two
+endpoints of an induced path on three vertices must be non-adjacent. Hence
+each part of a path cover of $K_4$ has at most two vertices, so covering four
+vertices requires at least two parts; two disjoint edges give such a cover,
+so $p=2$. Then $4/p=2>1=q$, and the inequality fails. Therefore connectivity
+cannot be omitted.
+\end{proof}
+
+\section{Formal verification}
+
+The proof above was formalized in Lean 4 and kernel-verified, using only
+the standard axioms and containing no \texttt{sorry}. The mathematical proof
+given here is self-contained and does not rely on that verification.
+
+\begin{thebibliography}{9}
+
+\bibitem{wowii}
+Written on the Wall II (WOWII), Conjecture 137, as recorded in the Formal
+Conjectures project, \texttt{GraphConjecture137}.
+
+\end{thebibliography}
+
+\end{document}

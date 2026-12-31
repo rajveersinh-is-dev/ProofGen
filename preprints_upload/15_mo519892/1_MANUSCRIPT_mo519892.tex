@@ -1,0 +1,633 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Bin}[2]{\binom{#1}{#2}}
+\newcommand{\vp}{v_p}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\setlength{\emergencystretch}{3em}
+\sloppy
+
+\title{The Least Multiplier for Window Sums of an Integer-Valued Polynomial}
+\author{Rajveersinh Pardeshi and Ayan Asthana\\ ProofGen Project}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Keywords:} integer-valued polynomial, Mahler expansion, window sum,
+prime valuation, least common multiple.
+
+\begin{abstract}
+Let $f(k)=\sum_{m=0}^{d}c_m\binom{k}{m}$ with $c_m\in\Z$, and let
+$V(a,L)=\sum_{k=a+1}^{a+L}f(k)$ be a sum over a window of length $L\ge1$
+starting after $a\ge0$. Write $\Lam_r=\operatorname{lcm}(1,\dots,r)$ and
+\[
+g(f)=\operatorname{lcm}_{0\le m\le d}
+\frac{\Lam_{m+1}}{\gcd(\Lam_{m+1},|c_m|)}.
+\]
+We prove that $g(f)$ is the least positive integer $g$ such that
+$L\mid gV(a,L)$ for all $a\ge0$ and $L\ge1$. The proof is $p$-adic.
+A telescoping identity reduces the window sum to a difference of binomial
+coefficients; a Vandermonde expansion then exhibits $V(a,L)$, for fixed $L$,
+as a $\Z$-linear combination of $\binom{a+1}{r}$, $0\le r\le d$, with explicit
+coefficients $\beta_r(L)$. The estimate that
+$p^{\max(0,\,\vp(L)-\vp(\Lam_{m+1}))}\mid\binom{L}{j}$ for $1\le j\le m+1$,
+which comes from $L\mid j\binom{L}{j}$, gives sufficiency. For sharpness,
+if $m$ is the least index attaining the maximal $p$-exponent in $g(f)$ and
+$L=p^{\vp(\Lam_{m+1})}$, then a suitable coefficient $\beta_r(L)$ has exact
+$p$-valuation $\vp(c_m)$; since the shifted binomial coefficients
+$\binom{a+1}{r}$ are linearly independent over $\Z$ in the strong sense that
+divisibility for all $a$ forces divisibility of every coefficient, some
+window sum has exact valuation forcing the full $p$-part of $g(f)$ into any
+working multiplier.
+\end{abstract}
+
+\section{Introduction}
+
+The question addressed here is MathOverflow~519892 \cite{mo519892}, which asks
+for a formula, for a general integer-valued polynomial, for the least positive
+multiplier making every window sum divisible by the length of the window.
+For pure powers $f(k)=k^j$ this is the denominator problem treated by
+Kellner and Sondow \cite{ks1,ks2}; the formula proved here is for arbitrary
+$f$ in the binomial basis, and the proof does not use the pure-power results.
+
+Throughout, $d\ge0$ is fixed and $c_0,\dots,c_d\in\Z$. For an integer
+$k\ge0$ put
+\[
+f(k)=\sum_{m=0}^{d}c_m\Bin{k}{m},
+\qquad
+V(a,L)=\sum_{k=a+1}^{a+L}f(k)=\sum_{i=0}^{L-1}f(a+1+i),
+\]
+for $a\ge0$ and $L\ge1$. The binomial coefficient $\Bin{n}{k}$ for
+$n,k\in\N$ is $0$ if $k>n$ and is the usual positive integer otherwise.
+As a polynomial we also use $\Bin{X}{m}=X(X-1)\cdots(X-m+1)/m!$ for $m\ge1$
+and $\Bin{X}{0}=1$; for a nonnegative integer $k$ this agrees with
+$\Bin{k}{m}$.
+
+For $r\ge1$ let $\Lam_r=\operatorname{lcm}(1,\dots,r)$, with
+$\Lam_1=1$, and adopt the empty-lcm convention $\Lam_0=1$ when $r=0$ is
+mentioned. For $r\ge1$ and $c\in\Z$ define
+\[
+D_r(c)=\frac{\Lam_r}{\gcd(\Lam_r,|c|)}.
+\]
+The quotient is an exact integer quotient because the gcd divides
+$\Lam_r$. If $c=0$ then $\gcd(\Lam_r,0)=\Lam_r$, so $D_r(0)=1$. The
+candidate multiplier is
+\begin{equation}\label{eq:g}
+g(f)=\operatorname{lcm}_{0\le m\le d} D_{m+1}(c_m).
+\end{equation}
+Each $D_{m+1}(c_m)\ge1$, so $g(f)\ge1$.
+
+\begin{theorem}\label{thm:main}
+With the notation above, $g(f)$ is the least positive integer $g$ such that
+\begin{equation}\label{eq:property}
+L\mid gV(a,L)\qquad\text{for all }a\ge0,\ L\ge1.
+\end{equation}
+In other words, $g(f)$ satisfies \eqref{eq:property}, and every positive
+integer $h$ satisfying \eqref{eq:property} is divisible by $g(f)$.
+\end{theorem}
+
+The proof occupies Sections~\ref{sec:mahler}--\ref{sec:sharp}: a Mahler
+expansion lemma, the $p$-adic valuation of $\Lam_r$, telescoping and the
+$\beta$-expansion, coefficient extraction, sufficiency, and sharpness.
+
+\section{The Mahler expansion}\label{sec:mahler}
+
+\begin{lemma}\label{lem:mahler}
+Let $F\in\Q[X]$ have degree at most $d$. Then there are unique
+$a_0,\dots,a_d\in\Q$ with
+\[
+F(X)=\sum_{m=0}^{d}a_m\Bin{X}{m}.
+\]
+Moreover $a_m=(\Delta^m F)(0)$, where $\Delta F(X)=F(X+1)-F(X)$. In
+particular, if $F$ takes integer values at all nonnegative integers, then
+every $a_m$ is an integer.
+\end{lemma}
+
+\begin{proof}
+The polynomials $\Bin{X}{m}$, $0\le m\le d$, have distinct degrees
+$0,1,\dots,d$, hence are linearly independent over $\Q$; there are $d+1$ of
+them in the $(d+1)$-dimensional space of polynomials of degree at most $d$,
+so they form a basis and the coefficients $a_m$ exist and are unique.
+
+For $m\ge1$, Pascal's rule for nonnegative integer arguments, extended to
+polynomials because two polynomials agreeing at infinitely many integers
+are identical, gives the polynomial identity
+\[
+\Delta\Bin{X}{m}=\Bin{X+1}{m}-\Bin{X}{m}=\Bin{X}{m-1},
+\]
+while $\Delta\Bin{X}{0}=\Delta 1=0$. Iterating, for $j,m\ge0$,
+\[
+\Delta^m\Bin{X}{j}=
+\begin{cases}
+\Bin{X}{j-m}, & j\ge m,\\
+0, & j<m.
+\end{cases}
+\]
+Evaluating at $X=0$ and using $\Bin{0}{t}=1$ if $t=0$ and $=0$ if $t>0$ gives
+$(\Delta^m\Bin{X}{j})(0)=\delta_{mj}$, the Kronecker delta. Applying
+$\Delta^m$ to $F=\sum_j a_j\Bin{X}{j}$, using linearity, and evaluating at
+$0$ therefore yields $a_m=(\Delta^mF)(0)$.
+
+If $F$ is integer-valued at nonnegative integers, then $\Delta F$ is also
+integer-valued there, since $(\Delta F)(k)=F(k+1)-F(k)\in\Z$; iterating,
+$\Delta^mF$ is integer-valued at nonnegative integers. Hence
+$a_m=(\Delta^mF)(0)\in\Z$.
+\end{proof}
+
+Thus every integer-valued polynomial of degree at most $d$ has a unique
+expansion as above with $c_m\in\Z$; indices beyond the actual degree have
+coefficient $0$. The case $d=0$ is the constant case $f(k)=c_0$, for which
+\eqref{eq:g} gives $g(f)=D_1(c_0)=1$ because $\Lam_1=1$.
+
+\section{Prime valuations of \texorpdfstring{$\Lam_r$}{Lambda-r} and of \texorpdfstring{$D_r(c)$}{D-r(c)}}\label{sec:lambda}
+
+For a prime $p$ and a nonzero integer $x$, write $\vp(x)$ for the exponent
+of $p$ in $|x|$; for $x=0$ we never use $\vp(x)$. For positive integers
+$x,y$ with $y\ne0$, $x\mid y$ if and only if $\vp(x)\le\vp(y)$ for every
+prime $p$; this is the comparison of prime factorizations and will be used
+repeatedly without further comment.
+
+\begin{lemma}\label{lem:lambda-fac}
+For prime $p$ and $r\ge1$,
+\[
+\vp(\Lam_r)=\max\{\,j\ge0 : p^j\le r\,\}.
+\]
+\end{lemma}
+
+\begin{proof}
+By definition $\Lam_r$ is the least common multiple of $1,\dots,r$, so its
+$p$-exponent is the maximum of the $p$-exponents of $1,\dots,r$. If
+$p^j\mid x$ for some $x\le r$ with $x\ge1$, then $p^j\le x\le r$, so every
+exponent occurring is at most $E:=\max\{j:p^j\le r\}$. Conversely
+$p^E\le r$ and $p^E$ is itself one of the integers $1,\dots,r$ (for $r\ge1$,
+$E$ is well defined since $p^0=1\le r$), and its $p$-exponent is exactly
+$E$. Hence the maximum is $E$.
+\end{proof}
+
+\begin{corollary}\label{cor:j-le}
+If $p$ is prime and $1\le j\le r$, then
+$\vp(j)\le\vp(\Lam_r)$.
+\end{corollary}
+
+\begin{proof}
+$p^{\vp(j)}\mid j$, so $p^{\vp(j)}\le j\le r$; by
+Lemma~\ref{lem:lambda-fac}, $\vp(j)$ is one of the integers over which the
+maximum defining $\vp(\Lam_r)$ is taken, hence is at most that maximum.
+\end{proof}
+
+\begin{lemma}\label{lem:coeffdiv-fac}
+Let $p$ be prime, $r\ge1$, and $c\in\Z$. If $c\ne0$ then
+\[
+\vp(D_r(c))=\max\bigl(0,\ \vp(\Lam_r)-\vp(c)\bigr).
+\]
+If $c=0$ then $D_r(c)=1$ and $\vp(D_r(c))=0$. Consequently, for $c\ne0$,
+\begin{equation}\label{eq:E-le}
+\vp(\Lam_r)\le \vp(D_r(c))+\vp(c),
+\end{equation}
+and for every prime $p$,
+\begin{equation}\label{eq:g-fac}
+\vp(g(f))=\max_{0\le m\le d}\vp(D_{m+1}(c_m)).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $c=0$, $\gcd(\Lam_r,0)=\Lam_r$ gives $D_r(0)=1$. Let $c\ne0$, and write
+$E=\vp(\Lam_r)$ and $v=\vp(c)$. The $p$-exponent of a gcd is the minimum of
+the $p$-exponents, so $\vp(\gcd(\Lam_r,|c|))=\min(E,v)$. Since
+$D_r(c)=\Lam_r/\gcd(\Lam_r,|c|)$ is an exact quotient of positive integers,
+its $p$-exponent is $E-\min(E,v)=\max(0,E-v)$.
+
+For \eqref{eq:E-le}: if $E\le v$ then $\vp(D_r(c))=0$ and
+$E\le v\le v+\vp(D_r(c))$; if $E>v$ then $\vp(D_r(c))=E-v$ and equality
+holds in \eqref{eq:E-le}.
+
+Finally \eqref{eq:g} expresses $g(f)$ as a least common multiple, and the
+$p$-exponent of a least common multiple of finitely many positive integers
+is the maximum of their $p$-exponents. This is \eqref{eq:g-fac}.
+\end{proof}
+
+\section{Telescoping and the \texorpdfstring{$\beta$}{beta}-expansion}\label{sec:beta}
+
+\begin{lemma}[hockey-stick window identity]\label{lem:hockey}
+For $a,L,m\ge0$,
+\[
+\sum_{i=0}^{L-1}\Bin{a+1+i}{m}
+=\Bin{a+L+1}{m+1}-\Bin{a+1}{m+1}.
+\]
+\end{lemma}
+
+\begin{proof}
+Induction on $L$. For $L=0$ both sides are $0$. Assume the identity for
+$L$ and add the term $i=L$, namely $\Bin{a+1+L}{m}$. By Pascal's rule,
+\[
+\Bin{a+L+2}{m+1}=\Bin{a+L+1}{m}+\Bin{a+L+1}{m+1},
+\]
+so $\Bin{a+1+L}{m}=\Bin{a+L+2}{m+1}-\Bin{a+L+1}{m+1}$. Adding this to the
+induction hypothesis telescopes to
+$\Bin{a+L+2}{m+1}-\Bin{a+1}{m+1}$, which is the claim for $L+1$ since
+$a+(L+1)+1=a+L+2$.
+\end{proof}
+
+\begin{corollary}\label{cor:tele}
+For all $a\ge0$ and $L\ge0$,
+\[
+V(a,L)=\sum_{m=0}^{d}c_m\Bigl(\Bin{a+L+1}{m+1}-\Bin{a+1}{m+1}\Bigr).
+\]
+\end{corollary}
+
+\begin{proof}
+Insert the definition of $f$ into $V(a,L)=\sum_{i=0}^{L-1}f(a+1+i)$,
+interchange the two finite sums over $i$ and $m$, factor out $c_m$, and
+apply Lemma~\ref{lem:hockey} to the inner sum over $i$.
+\end{proof}
+
+We next expand the same difference in a basis adapted to the left endpoint
+$b=a+1$.
+
+\begin{lemma}[Vandermonde difference]\label{lem:vandermonde-diff}
+For $b,L,r\ge0$,
+\begin{equation}\label{eq:diff1}
+\Bin{b+L}{r}-\Bin{b}{r}
+=\sum_{i=0}^{r-1}\Bin{L}{i+1}\Bin{b}{r-i-1},
+\end{equation}
+and, by reindexing $s=r-i-1$,
+\begin{equation}\label{eq:diff2}
+\Bin{b+L}{r}-\Bin{b}{r}
+=\sum_{s=0}^{r-1}\Bin{L}{r-s}\Bin{b}{s}.
+\end{equation}
+Empty sums (when $r=0$) are $0$, in agreement with both sides.
+\end{lemma}
+
+\begin{proof}
+Vandermonde's identity
+$\Bin{b+L}{r}=\sum_{i=0}^{r}\Bin{L}{i}\Bin{b}{r-i}$ holds by counting
+$r$-element subsets of a disjoint union of an $L$-element set and a
+$b$-element set according to how many elements lie in the first set. The
+term $i=0$ is $\Bin{b}{r}$; subtracting it leaves the sum over
+$1\le i\le r$, which after writing $i$ as $i'+1$ with $0\le i'\le r-1$ is
+\eqref{eq:diff1}. Substituting $s=r-i'-1$, which reverses the range of
+summation, gives \eqref{eq:diff2}.
+\end{proof}
+
+For fixed $L$ and $0\le r\le d$ define
+\begin{equation}\label{eq:beta}
+\beta_r(L)=\sum_{m=r}^{d}c_m\Bin{L}{m+1-r},
+\end{equation}
+and set $\beta_r(L)=0$ for $r>d$ (an empty sum). These integers are the
+coefficients in the following expansion.
+
+\begin{lemma}[$\beta$-expansion]\label{lem:beta-expansion}
+For all $a\ge0$ and $L\ge0$,
+\begin{equation}\label{eq:beta-expansion}
+V(a,L)=\sum_{r=0}^{d}\beta_r(L)\Bin{a+1}{r}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Start from Corollary~\ref{cor:tele} and put $b=a+1$, so $a+L+1=b+L$. For
+each $m$, apply \eqref{eq:diff2} with $r$ replaced by $m+1$:
+\[
+\Bin{b+L}{m+1}-\Bin{b}{m+1}
+=\sum_{r=0}^{m}\Bin{L}{m+1-r}\Bin{b}{r},
+\]
+noting that $r$ ranges over $0,\dots,m$ because the upper limit is
+$(m+1)-1=m$. Hence
+\[
+V(a,L)=\sum_{m=0}^{d}c_m\sum_{r=0}^{m}\Bin{L}{m+1-r}\Bin{a+1}{r}.
+\]
+Interchanging the finite sums, the coefficient of $\Bin{a+1}{r}$ collects
+exactly those $m$ with $r\le m\le d$, namely
+$\sum_{m=r}^{d}c_m\Bin{L}{m+1-r}=\beta_r(L)$ by \eqref{eq:beta}; indices
+$r>d$ do not occur.
+\end{proof}
+
+\section{Extracting coefficients from divisibility}\label{sec:extract}
+
+\begin{lemma}\label{lem:extract}
+Let $t\ge1$ and $\gamma_0,\dots,\gamma_d\in\Z$. If
+$t\mid\sum_{r=0}^{d}\gamma_r\Bin{a}{r}$ for every $a\ge0$, then
+$t\mid\gamma_r$ for every $0\le r\le d$.
+\end{lemma}
+
+\begin{proof}
+Strong induction on $r$. Fix $r\le d$ and assume $t\mid\gamma_s$ for all
+$s<r$. Evaluate the hypothesis at $a=r$. Terms with $s>r$ vanish because
+$\Bin{r}{s}=0$; the term $s=r$ is $\gamma_r\Bin{r}{r}=\gamma_r$; terms with
+$s<r$ are divisible by $t$ by the induction hypothesis. Since the whole
+sum is divisible by $t$, subtracting the terms with $s<r$ shows
+$t\mid\gamma_r$. The base case $r=0$ is the same argument at $a=0$ with an
+empty sum of earlier terms.
+\end{proof}
+
+\begin{corollary}\label{cor:extract-shifted}
+Let $t\ge1$ and $\beta_0,\dots,\beta_d\in\Z$. If
+$t\mid\sum_{r=0}^{d}\beta_r\Bin{a+1}{r}$ for every $a\ge0$, then
+$t\mid\beta_r$ for every $0\le r\le d$.
+\end{corollary}
+
+\begin{proof}
+Pascal's rule gives $\Bin{a+1}{r}=\Bin{a}{r}+\Bin{a}{r-1}$ for $r\ge1$,
+and $\Bin{a+1}{0}=\Bin{a}{0}=1$. Therefore
+\[
+\sum_{r=0}^{d}\beta_r\Bin{a+1}{r}
+=\sum_{s=0}^{d}\gamma_s\Bin{a}{s},
+\qquad
+\gamma_s=\beta_s+\begin{cases}\beta_{s+1},&s<d,\\0,&s=d,\end{cases}
+\]
+where for $s=0$ the two contributions are from $r=0$ and from $r=1$ in the
+Pascal expansion (with the second absent if $d=0$). By hypothesis the left
+side is divisible by $t$ for all $a$, so Lemma~\ref{lem:extract} gives
+$t\mid\gamma_s$ for all $s\le d$.
+
+Now descend from $s=d$: $\gamma_d=\beta_d$, so $t\mid\beta_d$. If
+$t\mid\beta_{s+1}$ for some $s<d$, then from
+$t\mid\gamma_s=\beta_s+\beta_{s+1}$ we get $t\mid\beta_s$. Downward
+induction on $s$ gives $t\mid\beta_s$ for all $s$.
+\end{proof}
+
+\section{Sufficiency}\label{sec:suff}
+
+\begin{lemma}\label{lem:L-dvd}
+For $L\ge1$ and $1\le j\le L$,
+\[
+L\mid j\Bin{L}{j}.
+\]
+\end{lemma}
+
+\begin{proof}
+By the factorial formula for binomial coefficients,
+\[
+j\Bin{L}{j}
+=j\cdot\frac{L!}{j!(L-j)!}
+=L\cdot\frac{(L-1)!}{(j-1)!(L-j)!}
+=L\Bin{L-1}{j-1}.
+\]
+Hence $j\Bin{L}{j}$ is $L$ times the integer $\Bin{L-1}{j-1}$, so
+$L\mid j\Bin{L}{j}$.
+\end{proof}
+
+An exponent such as $\vp(L)-\vp(\Lam_{m+1})$ below is read as the truncated
+difference $\max(0,\vp(L)-\vp(\Lam_{m+1}))$.
+
+\begin{lemma}\label{lem:pow-dvd-choose}
+Let $p$ be prime, $L\ge1$, and $1\le j\le m+1$ for some $m\ge0$. Then
+\[
+p^{\max(0,\,\vp(L)-\vp(\Lam_{m+1}))}\ \Big|\ \Bin{L}{j}
+\quad\text{in }\Z.
+\]
+\end{lemma}
+
+\begin{proof}
+If $j>L$ then $\Bin{L}{j}=0$ and the claim is trivial. Assume $j\le L$, so
+$\Bin{L}{j}\ne0$. Lemma~\ref{lem:L-dvd} gives $L\mid j\Bin{L}{j}$ with both
+factors nonzero, hence
+$\vp(L)\le\vp(j)+\vp\!\left(\Bin{L}{j}\right)$. By
+Corollary~\ref{cor:j-le} applied with $r=m+1$ (using $j\le m+1$),
+$\vp(j)\le\vp(\Lam_{m+1})$. Writing $A=\vp(L)$ and
+$E=\vp(\Lam_{m+1})$, we get $A\le E+\vp(\Bin{L}{j})$, i.e.
+$\max(0,A-E)\le\vp(\Bin{L}{j})$. Therefore the stated prime power divides
+$\Bin{L}{j}$ in $\N$, hence in $\Z$.
+\end{proof}
+
+\begin{lemma}\label{lem:pow-dvd-diff}
+Let $p$ be prime, $a\ge0$, $L\ge1$, and $m\ge0$. Then
+\[
+p^{\max(0,\,\vp(L)-\vp(\Lam_{m+1}))}
+\ \Big|\
+\Bin{a+L+1}{m+1}-\Bin{a+1}{m+1}
+\quad\text{in }\Z.
+\]
+\end{lemma}
+
+\begin{proof}
+Put $b=a+1$. By \eqref{eq:diff1} with $r=m+1$,
+\[
+\Bin{b+L}{m+1}-\Bin{b}{m+1}
+=\sum_{i=0}^{m}\Bin{L}{i+1}\Bin{b}{m-i},
+\]
+and $b+L=a+L+1$. In each term $j=i+1$ satisfies $1\le j\le m+1$, so by
+Lemma~\ref{lem:pow-dvd-choose} the prime power divides $\Bin{L}{j}$, hence
+divides the whole term $\Bin{L}{j}\Bin{b}{m-i}$. A sum of integers each
+divisible by the prime power is divisible by it.
+\end{proof}
+
+\begin{lemma}[core estimate]\label{lem:core}
+For every prime $p$, $a\ge0$, and $L\ge1$,
+\[
+p^{\max(0,\,\vp(L)-\vp(g(f)))}\ \Big|\ V(a,L)\quad\text{in }\Z.
+\]
+\end{lemma}
+
+\begin{proof}
+By Corollary~\ref{cor:tele}, $V(a,L)=\sum_{m=0}^{d}c_mS_m(a,L)$ where
+$S_m(a,L)=\Bin{a+L+1}{m+1}-\Bin{a+1}{m+1}$. Fix $m$. If $c_m=0$ the term
+is $0$. Assume $c_m\ne0$, and abbreviate
+$A=\vp(L)$, $E=\vp(\Lam_{m+1})$, $v=\vp(c_m)$, and $e=\vp(g(f))$.
+
+By \eqref{eq:g-fac}, $\vp(D_{m+1}(c_m))\le e$, since the maximum over all
+indices is at least the term at $m$. By Lemma~\ref{lem:coeffdiv-fac},
+$\vp(D_{m+1}(c_m))=\max(0,E-v)$, so \eqref{eq:E-le} gives $E\le e+v$.
+
+By Lemma~\ref{lem:pow-dvd-diff}, $p^{\max(0,A-E)}\mid S_m(a,L)$, and
+$p^v\mid c_m$ in $\Z$ by the definition of $v=\vp(c_m)$ for $c_m\ne0$.
+Hence $p^{\,v+\max(0,A-E)}\mid c_mS_m(a,L)$. The exponent comparison
+\[
+\max(0,A-e)\le v+\max(0,A-E)
+\]
+holds: if $A\le e$ the left side is $0$; otherwise it is $A-e$, and
+$E\le e+v$ rearranges to $A-e\le (A-E)+v\le\max(0,A-E)+v$. Thus
+$p^{\max(0,A-e)}\mid c_mS_m(a,L)$ for every $m$, and summing over $m$ gives
+the claim, since $e=\vp(g(f))$.
+\end{proof}
+
+\begin{theorem}[sufficiency]\label{thm:suff}
+For all $a\ge0$ and $L\ge1$, $L\mid g(f)V(a,L)$ in $\Z$.
+\end{theorem}
+
+\begin{proof}
+If $V(a,L)=0$ there is nothing to prove. Otherwise put
+$W=|V(a,L)|>0$. Fix a prime $p$ and write $A=\vp(L)$, $e=\vp(g(f))$. By
+Lemma~\ref{lem:core}, $p^{\max(0,A-e)}\mid V(a,L)$ in $\Z$, hence this
+prime power divides $W$ in $\N$, so $\max(0,A-e)\le\vp(W)$. Therefore
+$A\le e+\vp(W)=\vp(g(f)W)=\vp(g(f)|V(a,L)|)$. This holds for every prime
+$p$, so $L\mid g(f)W$ in $\N$ by comparison of prime factorizations, and
+hence $L\mid g(f)V(a,L)$ in $\Z$ since $L$ and $g(f)$ are positive. The
+case $L=1$ is included: then $\vp(L)=0$ for all $p$ and the divisibility is
+automatic.
+\end{proof}
+
+\section{Sharpness}\label{sec:sharp}
+
+The sufficiency proof shows that every $p$-part of $L$ beyond
+$\vp(g(f))$ must already divide $V(a,L)$, uniformly in $a$. We now exhibit,
+for each prime $p$, a window length for which the $p$-valuation of the
+window sum is exactly the predicted bound, forcing the $p$-part of
+$g(f)$ into any working multiplier.
+
+\begin{lemma}[exact valuation of a $\beta$-coefficient]\label{lem:beta-exact}
+Let $p$ be prime, $m\le d$, and $c_m\ne0$. Put
+$E=\vp(\Lam_{m+1})$ and $v=\vp(c_m)$, and assume $v\le E$. Put $e=E-v$
+(so $e=\vp(D_{m+1}(c_m))$ by Lemma~\ref{lem:coeffdiv-fac}). Suppose that for every
+$m'<m$ either $c_{m'}=0$ or
+\begin{equation}\label{eq:minhyp}
+\vp(\Lam_{m'+1})<e+\vp(c_{m'}).
+\end{equation}
+Set $L=p^E$ and $r=m+1-L$. Then $\beta_r(L)\ne0$ and
+$\vp(\beta_r(L))=v$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:lambda-fac}, $E=\max\{j:p^j\le m+1\}$, so
+$L=p^E\le m+1$; also $L\ge1$, hence $r=m+1-L$ satisfies $0\le r\le m\le d$,
+and $\vp(L)=E$. By \eqref{eq:beta},
+\[
+\beta_r(L)=\sum_{m'=r}^{d}c_{m'}\Bin{L}{m'+1-r},
+\]
+with $m$ occurring in the range since $r\le m\le d$. For $m'=m$ the lower
+index is $m+1-r=L$, so $\Bin{L}{L}=1$ and that term equals $c_m$. We show
+every other term is divisible by $p^{v+1}$ in $\Z$.
+
+Fix $m'$ with $r\le m'\le d$ and $m'\ne m$.
+
+\emph{Term zero.} If $c_{m'}=0$ the term is $0$. If $m'>m$ then
+$m'+1-r>m+1-r=L$, so $\Bin{L}{m'+1-r}=0$ and the term is again $0$.
+
+\emph{The case $m'<m$.} Assume $c_{m'}\ne0$ and write
+$E'=\vp(\Lam_{m'+1})$ and $v'=\vp(c_{m'})$. By \eqref{eq:minhyp},
+$E'<e+v'=E-v+v'$. Let $j=m'+1-r$. Since $m'\ge r$, $j\ge1$; since
+$m'<m$, $j<m+1-r=L$, in particular $j\le L$; and since $r\ge0$,
+$j\le m'+1$. Lemma~\ref{lem:pow-dvd-choose} applied to $\Bin{L}{j}$ with
+$\vp(L)=E$ gives $p^{\max(0,E-E')}\mid\Bin{L}{j}$ in $\Z$ (here
+$\Bin{L}{j}\ne0$ because $1\le j\le L$). Also $p^{v'}\mid c_{m'}$. Hence
+$p^{\,v'+\max(0,E-E')}\mid c_{m'}\Bin{L}{j}$. Moreover
+\[
+v'+\max(0,E-E')\ \ge\ v'+E-E'\ >\ v'+E-(E-v+v')\ =\ v,
+\]
+where the first inequality uses $\max(0,E-E')\ge E-E'$ and the strict
+inequality is \eqref{eq:minhyp} rewritten using $e=E-v$. The exponent is
+an integer exceeding $v$, hence is at least $v+1$, and $p^{v+1}$ divides
+this term.
+
+Consequently
+\[
+\beta_r(L)-c_m=\sum_{\substack{r\le m'\le d\\ m'\ne m}}
+c_{m'}\Bin{L}{m'+1-r}
+\]
+is divisible by $p^{v+1}$. Since $p^v\mid c_m$ and
+$p^{v+1}\nmid c_m$ by exactness of $v=\vp(c_m)$, we conclude
+$p^v\mid\beta_r(L)$ (as $c_m$ plus a multiple of $p^{v+1}$, hence of
+$p^v$) and $p^{v+1}\nmid\beta_r(L)$ (otherwise
+$p^{v+1}\mid c_m=\beta_r(L)-(\beta_r(L)-c_m)$). In particular
+$\beta_r(L)\ne0$ and $\vp(\beta_r(L))=v$.
+\end{proof}
+
+\begin{theorem}[necessity]\label{thm:necessity}
+Let $h\ge1$ satisfy $L\mid hV(a,L)$ in $\Z$ for all $a\ge0$ and $L\ge1$.
+Then $g(f)\mid h$. In particular each $D_{m+1}(c_m)$ divides $h$, since
+$D_{m+1}(c_m)\mid g(f)$ by the definition of the least common multiple.
+\end{theorem}
+
+\begin{proof}
+Both $g(f)$ and $h$ are positive, so it suffices to show
+$\vp(g(f))\le\vp(h)$ for every prime $p$. Fix $p$ and put
+$e=\vp(g(f))$. If $e=0$ there is nothing to show. Assume $e>0$.
+
+By \eqref{eq:g-fac}, $e=\max_{0\le m\le d}\vp(D_{m+1}(c_m))$, a maximum
+over a nonempty finite set. Choose the least $m$ attaining it:
+$\vp(D_{m+1}(c_m))=e$. Then $c_m\ne0$, for $c_m=0$ would give
+$D_{m+1}(c_m)=1$ and $e=0$, contrary to assumption. Write
+$E=\vp(\Lam_{m+1})$ and $v=\vp(c_m)$; by Lemma~\ref{lem:coeffdiv-fac},
+$e=\max(0,E-v)>0$, so $E=e+v$.
+
+We verify the minimality hypothesis \eqref{eq:minhyp} for this $m$. Let
+$m'<m$. If $c_{m'}=0$ there is nothing to check. Otherwise write
+$E'=\vp(\Lam_{m'+1})$ and $v'=\vp(c_{m'})$. Since $m'<m$ does not attain
+the maximum $e$ (minimality of $m$), $\vp(D_{m'+1}(c_{m'}))<e$ as well as
+$\le e$. If $E'\le v'$ then $E'\le v'<e+v'$ because $e>0$. If $E'>v'$ then
+$\vp(D_{m'+1}(c_{m'}))=E'-v'<e$, so $E'<e+v'$. Thus \eqref{eq:minhyp}
+holds in all cases.
+
+Apply Lemma~\ref{lem:beta-exact} with $L=p^E$ and $r=m+1-L$: the
+coefficient $\beta_r(L)$ is nonzero and $\vp(\beta_r(L))=v$.
+
+Next, $p^v\mid V(a,L)$ for every $a$. Indeed, Lemma~\ref{lem:core} gives
+$p^{\max(0,\vp(L)-e)}\mid V(a,L)$, and $\vp(L)=E=e+v$, so the exponent is
+$v$.
+
+There exists $a$ with $p^{v+1}\nmid V(a,L)$. Otherwise
+$p^{v+1}\mid V(a,L)$ for all $a$; by Lemma~\ref{lem:beta-expansion},
+$V(a,L)=\sum_{s=0}^{d}\beta_s(L)\Bin{a+1}{s}$ for all $a$, and
+Corollary~\ref{cor:extract-shifted} with $t=p^{v+1}$ would give
+$p^{v+1}\mid\beta_s(L)$ for all $s$, including $s=r$, contradicting
+$\vp(\beta_r(L))=v$.
+
+Fix such an $a$ and put $W=|V(a,L)|$. Then $W\ne0$ (a zero window sum
+would be divisible by $p^{v+1}$), $p^v\mid W$, and
+$p^{v+1}\nmid W$; hence $\vp(W)=v$. The hypothesis on $h$ at this $a$ and
+this $L$ gives $L\mid hW$ in $\N$. Comparing $p$-exponents,
+$E=\vp(L)\le\vp(h)+\vp(W)=\vp(h)+v$. Since $E=e+v$, this yields
+$e\le\vp(h)$, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+$g(f)$ is positive, and Theorem~\ref{thm:suff} shows it satisfies
+\eqref{eq:property}. If $h$ is any positive integer satisfying
+\eqref{eq:property}, Theorem~\ref{thm:necessity} gives $g(f)\mid h$,
+hence $g(f)\le h$. Therefore $g(f)$ is the least positive integer with
+property \eqref{eq:property}. This includes the edge cases: if all
+$c_m=0$ then $g(f)=1$ and $V\equiv0$; if $d=0$ then $g(f)=D_1(c_0)=1$ and
+$V(a,L)=c_0L$ is divisible by $L$; and terms with $c_m=0$ contribute
+$D_{m+1}(0)=1$ to the least common multiple and $0$ to every window sum.
+\end{proof}
+
+\section{Formal verification}
+The main theorem has been kernel-verified in Lean~4; the verification uses
+only the standard axioms, with no sorry. The mathematical argument above
+is self-contained and does not depend on that check.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{mo519892}
+MathOverflow question 519892, \emph{Is this generalization of
+Kellner--Sondow's power-sum denominator formula to arbitrary
+integer-valued polynomials known?}
+\url{https://mathoverflow.net/questions/519892}
+
+\bibitem{ks1}
+Kellner, B.~C.\ and Sondow, J., \emph{Power-sum denominators}, American
+Mathematical Monthly 124 (2017), 695--709. arXiv:1705.03857.
+
+\bibitem{ks2}
+Kellner, B.~C.\ and Sondow, J., \emph{The denominators of power sums of
+arithmetic progressions}. arXiv:1705.05331.
+
+\bibitem{bazso}
+Bazs\'o, A.\ and Mez\H{o}, I., \emph{On the coefficients of power sums of
+arithmetic progressions}. arXiv:1501.01843.
+
+\end{thebibliography}
+
+\end{document}

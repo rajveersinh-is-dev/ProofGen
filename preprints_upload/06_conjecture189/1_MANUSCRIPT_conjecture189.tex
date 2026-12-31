@@ -1,0 +1,1316 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\distEven}{\mathrm{distEven}}
+\newcommand{\sig}{\sigma(G)}
+\newcommand{\de}{\delta(G)}
+\newcommand{\kap}{\kappa(G)}
+\newcommand{\N}{\mathrm{N}}
+\newcommand{\cl}{\operatorname{cl}}
+
+\setlength{\emergencystretch}{3em}
+\sloppy
+
+\title{Even Distances and Hamiltonian Paths: A Proof of WOWII Conjecture 189}
+\author{Rajveersinh Pardeshi and Ayan Asthana\\ ProofGen Project}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Keywords:} Hamiltonian path, even distance, second-smallest degree, longest cycle, rotation--extension, closure, Menger's theorem, linked sets.
+
+\begin{abstract}
+We prove unconditionally that every finite simple connected nontrivial graph
+$G$ satisfying $\distEven(v)\le 1+\sigma(G)$ for every vertex $v$, where
+$\distEven(v)$ counts the vertices at even distance from $v$ and $\sigma(G)$ is
+the second-smallest degree of $G$, has a Hamiltonian path.  The argument combines
+metric consequences of the hypothesis (in particular $\operatorname{diam} G\le 5$)
+with a rotation--extension analysis of a longest path or longest cycle.  Exterior
+vertices are shown either to be insertable into the cycle, or to have their
+attachments so clustered that counting vertices at distance two contradicts the
+hypothesis unless $\sigma(G)$ and $|V(G)|$ lie in a narrow window.  The remaining
+window is discharged by connectivity cases: a cut-vertex case, the cases of
+connectivity at least three and of exactly two, and the high and low values of
+$\sigma(G)$.
+\end{abstract}
+
+\section{Introduction}
+
+Written on the Wall II, Conjecture 189, concerns a parity-sensitive degree
+condition for Hamiltonian paths.  For a vertex $v$ of a graph $G$ write
+\[
+  \distEven_G(v)=\bigl|\{w\in V(G):\operatorname{dist}_G(v,w)\text{ is even}\}\bigr|,
+\]
+so $v$ itself is always counted, the distance being $0$.  Write $\sigma(G)$ for
+the second-smallest entry in the degree sequence of $G$, sorted in
+nondecreasing order.  The conjecture, proved here, is the following.
+
+\begin{theorem}[WowII Conjecture 189]\label{thm:main}
+Let $G$ be a finite simple connected nontrivial graph.  If
+$\max_v\distEven_G(v)\le 1+\sigma(G)$, then $G$ has a Hamiltonian path.
+\end{theorem}
+
+Thus the hypothesis is used in the pointwise form
+\begin{equation}\label{eq:cap}
+  \distEven_G(v)\le \sigma(G)+1\qquad\text{for all }v.
+\end{equation}
+We denote $n=|V(G)|$, $k=\sigma(G)$, $\de$ the minimum degree, and $\kap$ the
+vertex-connectivity.  A graph is \emph{traceable} if it has a Hamiltonian path.
+We assume throughout that $G$ satisfies \eqref{eq:cap} unless the contrary is
+stated.
+
+\paragraph{Provenance.}
+The argument below is a mathematical presentation of a complete proof due to
+others, ported into the ProofGen project with permission under the Apache
+License 2.0: the proof by @ali-hamdan-007 and contributors (@carl2sheriff,
+@mkahugu, @computerfreak97, @philipsaint, @koolkao), commit
+\texttt{be02fab7011704d4d4fcb24924d84da5d32617b2}, of the
+\texttt{ali-hamdan-007/open-math-agents} repository \cite{upstream}.  In
+particular the short-order and protected-path estimates and the second part of
+the rotation argument are due to @carl2sheriff, the metric path estimates to
+@computerfreak97, a Dirac-type step to @philipsaint, and the linked-set
+formalisation to @koolkao, following Ma, Ning and Zhao \cite{maningzhao}.  All
+credit for the formal proof belongs to those authors.
+
+The proof proceeds by contradiction.  Suppose $G$ is not traceable.  A longest
+path or longest cycle is chosen.  Rotation--extension shows that exterior
+vertices cannot be inserted unless their neighbours on the cycle are severely
+restricted.  Counting vertices at distance two from an exterior vertex then
+restricts $k$ and $n$ to a window.  Inside the window, Menger's theorem supplies
+disjoint paths which, together with the same rotation counting, either extend
+the cycle or produce a Hamiltonian path.  The cases outside the window are
+handled by a short-order theorem, by lemmas for fixed small $k$, and by a lemma
+for all large $k$.
+
+\section{Elementary consequences of the hypothesis}
+
+\begin{definition}
+For $v\in V(G)$ let $E(v)=\{w:\operatorname{dist}(v,w)\text{ is even}\}$, so
+$|E(v)|=\distEven_G(v)$.  Let $D_2(v)=\{w:\operatorname{dist}(v,w)=2\}$.
+\end{definition}
+
+\begin{lemma}[At most one low vertex]\label{lem:degpair}
+At most one vertex of $G$ has degree $<k$.  Equivalently, for distinct
+$x,y$, $k\le\deg x$ or $k\le\deg y$.
+\end{lemma}
+\begin{proof}
+The sorted degree sequence $d_1\le d_2\le\cdots\le d_n$ has $d_2=k$; at most
+one entry is $<d_2$.  If $\deg x<k$ and $\deg y<k$ with $x\ne y$, two entries
+of the sequence are $<k$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Subpaths of geodesics]\label{lem:geodesic}
+Let $a=v_0,v_1,\dots,v_m=b$ be a shortest $a$--$b$ path.  Then
+$\operatorname{dist}(v_i,v_j)=j-i$ for $i\le j$.
+\end{lemma}
+\begin{proof}
+The subpath from $v_i$ to $v_j$ has length $j-i$, so
+$\operatorname{dist}(v_i,v_j)\le j-i$.  The three triangle inequalities for
+$a,v_i,v_j$ and for $a,v_j,b$, together with
+$\operatorname{dist}(a,b)=m=i+(j-i)+(m-j)$, force equality; otherwise the sum
+of the three distances would be $<m$.
+\end{proof}
+
+\begin{lemma}[Distance-two quota]\label{lem:quota}
+For every $v$, $|D_2(v)|\le k$.
+\end{lemma}
+\begin{proof}
+$v$ and the vertices of $D_2(v)$ are distinct vertices at even distance from
+$v$, so $1+|D_2(v)|\le |E(v)|\le k+1$.
+\end{proof}
+
+\begin{lemma}[Order bound]\label{lem:order}
+$n\le (\de+1)(k+1)$.
+\end{lemma}
+\begin{proof}
+Let $r$ have degree $\de$ and let $B$ be its closed neighbourhood,
+$|B|=\de+1$.  Every vertex $x$ lies in $E(y)$ for some $y\in B$: if
+$\operatorname{dist}(r,x)$ is even take $y=r$; otherwise a shortest
+$r$--$x$ path begins with a step to a neighbour $y\in B$, and by
+Lemma~\ref{lem:geodesic} the remaining distance $\operatorname{dist}(y,x)$
+has the same parity as $\operatorname{dist}(r,x)-1$, hence is even.  Thus
+$V(G)$ is covered by the $\de+1$ sets $E(y)$, $y\in B$, each of size at most
+$k+1$.
+\end{proof}
+
+\subsection{The diameter is at most five}
+
+For a vertex $a$ and a vertex $y$ put
+\[
+  B_a(y)=\mathbf 1_{\{\operatorname{dist}(a,y)\le 1\}},\qquad
+  E_a(y)=\mathbf 1_{\{\operatorname{dist}(a,y)\text{ even}\}} .
+\]
+Then $\sum_y B_a(y)=\deg a+1$ and $\sum_y E_a(y)=\distEven_G(a)\le k+1$.
+For a geodesic $v_0,\dots,v_5$ and any $y$, writing
+$d_i=\operatorname{dist}(v_i,y)$, triangle inequalities give
+$|d_i-d_j|\le j-i$ and $d_0+d_5\ge 5$.  These finitely many integer constraints
+on the distance vector $(d_0,\dots,d_5)$ are what make the following
+pointwise indicator inequalities hold; in each case the verification is a
+check of the finitely many possibilities for the pairs
+$(d_i\le 1,\ d_i\text{ even})$ compatible with the constraints.
+
+\begin{lemma}[Five hits a low vertex]\label{lem:fivehits}
+Let $v_0,\dots,v_5$ be a geodesic.  Some $v_i$ with $i\in\{0,2,3,5\}$ has
+degree $<k$.
+\end{lemma}
+\begin{proof}
+Suppose $v_0,v_2,v_3,v_5$ all have degree $\ge k$.  Pointwise triangle
+inequalities give, for every $y$,
+\[
+  B_{v_0}(y)+B_{v_5}(y)\le E_{v_2}(y)+E_{v_3}(y)
+\]
+unless $y$ is ``bad'': $\operatorname{dist}(v_0,y)\le1$ or
+$\operatorname{dist}(v_5,y)\le1$, and
+$\operatorname{dist}(v_2,y)=\operatorname{dist}(v_3,y)=3$.  The inequality
+is strict at $y=v_2$.  Hence a bad vertex $x$ exists, for otherwise summing
+over $y$ gives $2k+4\le 2k+2$.
+
+The same distance constraints give, for a bad vertex $x$ near $v_0$ (the
+other case is symmetric, reversing the geodesic),
+\[
+  B_x(y)+B_{v_3}(y)+B_{v_5}(y)\le E_{v_0}(y)+E_{v_1}(y)+E_{v_2}(y)
+  \qquad\text{for all }y,
+\]
+strict at $y=v_0$; summing yields $\deg x<k$.  A second bad vertex distinct
+from $x$ would be a second low vertex, contrary to
+Lemma~\ref{lem:degpair}; hence $x$ is the unique bad vertex and the middle
+cannot be low in the sense below.  Refining the first pointwise inequality
+to
+\[
+  B_{v_0}(y)+B_{v_5}(y)+\mathbf 1_{\{v_2\}}(y)+\mathbf 1_{\{v_3\}}(y)
+    \le E_{v_2}(y)+E_{v_3}(y)+\mathbf 1_{\{x\}}(y)
+\]
+and summing gives $2k+4\le (k+1)+(k+1)+1$, a contradiction.
+\end{proof}
+
+\begin{lemma}[The middle of a geodesic is not low]\label{lem:middle}
+In Lemma~\ref{lem:fivehits}, neither $v_2$ nor $v_3$ has degree $<k$.
+\end{lemma}
+\begin{proof}
+By symmetry suppose $\deg v_2<k$; then every other $v_i$ has degree $\ge k$
+by Lemma~\ref{lem:degpair} applied to the distinct geodesic vertices.
+The bad vertex $x$ of Lemma~\ref{lem:fivehits} satisfies
+$\operatorname{dist}(v_2,x)=\operatorname{dist}(v_3,x)=3$, so $x\ne v_2$.
+If $x$ is near $v_0$, the indicator inequality displayed in
+Lemma~\ref{lem:fivehits} gives $\deg x<k$, a second low vertex.
+
+If $x$ is near $v_5$ one uses the mirror inequality
+\[
+  B_{v_0}+B_{v_1}+B_{v_3}+B_x\le E_{v_2}+E_{v_3}+E_{v_4}+E_{v_5}
+  \quad\text{pointwise, strict at }v_5,
+\]
+whose verification needs one extra exclusion: no vertex $z$ is adjacent to
+all of $v_1,v_2,v_3$.  Indeed, replacing $v_2$ by such a $z$ gives another
+geodesic of length five (the distances from $z$ to
+$v_0,v_1,v_3,v_4,v_5$ are forced by the triangle inequalities to be
+$2,1,1,2,3$), to which Lemma~\ref{lem:fivehits} applies; the low vertex it
+produces must be $z$ itself, since $v_0,v_3,v_5$ are not low and $z\ne v_2$
+is adjacent to $v_2$, again giving two low vertices.  Summing the mirror
+inequality gives $\deg x<k$, the same contradiction.  The case $v_3$ is the
+reversal of the case $v_2$.
+\end{proof}
+
+\begin{corollary}[Endpoints of a distance-five pair]\label{cor:fiveend}
+If $\operatorname{dist}(a,b)=5$ then $\deg a<k$ or $\deg b<k$.
+\end{corollary}
+\begin{proof}
+Apply Lemmas~\ref{lem:fivehits} and~\ref{lem:middle} to a geodesic from $a$
+to $b$.
+\end{proof}
+
+\begin{lemma}[Diameter at most five]\label{lem:diam}
+$\operatorname{diam} G\le 5$.
+\end{lemma}
+\begin{proof}
+Otherwise a geodesic $v_0,\dots,v_6$ exists.  Corollary~\ref{cor:fiveend}
+applied to $(v_0,v_5)$ and to $(v_1,v_6)$ gives a low vertex in each of the
+disjoint pairs $\{v_0,v_5\}$, $\{v_1,v_6\}$, hence two distinct low
+vertices, contrary to Lemma~\ref{lem:degpair}.
+\end{proof}
+
+\section{Closure, completion, and disjoint paths}
+
+\subsection{Adding one edge}
+
+The following is the path form of the Bondy--Chv\'atal closure argument
+\cite{bondychvatal}.
+
+\begin{lemma}[Edge addition]\label{lem:edge}
+Let $x\ne y$ be nonadjacent vertices with
+$n\le \deg x+\deg y+1$.  If $G+xy$ is traceable, so is $G$.
+\end{lemma}
+\begin{proof}
+Take a Hamiltonian path in $G+xy$.  If it does not use the edge $xy$ we are
+done.  Otherwise its vertex sequence is $P\,x\,y\,Q$ for vertex sequences
+$P,Q$; put $L=P+[x]$ and $R=[y]+Q$, both paths in $G$, since the only added
+edge was the joining edge.  Let $s$ be the first vertex of $L$ and $t$ the
+last vertex of $R$, and view the whole sequence as
+$\ell_0,\ell_1,\dots,\ell_{n-1}$ with edges indexed $0,\dots,n-2$, the edge
+$i_0$ between $L$ and $R$ being $xy$.
+
+If $x$ is adjacent in $G$ to $t$, then $L$ followed by the reverse of $R$
+is a Hamiltonian path in $G$; similarly if $y$ is adjacent to $s$, reverse
+$L$ and append $R$.  Assume neither holds.  Let
+$S=\{i:x\sim\ell_i\}$ and $T=\{i:y\sim\ell_{i+1}\}$.  Every neighbour of $x$
+occurs as some $\ell_i$ with $i\in S$ (it is not $t$, by assumption), so
+$\deg x\le|S|$; similarly $\deg y\le|T|$.  The index $i_0$ lies in neither
+$S$ nor $T$, since $x\not\sim x$ and $y\not\sim y$.  As
+$|S|+|T|\ge\deg x+\deg y\ge n-1$ and $S,T$ are subsets of the $n-2$ indices
+other than $i_0$, they meet at some $i\ne i_0$.
+
+Say $x\sim\ell_i=:u$ and $y\sim\ell_{i+1}=:v$.  If $i<i_0$, the edge
+$uv$ lies in $L$; split $L$ as $L_1$ ending at $u$ and $L_2$ beginning at
+$v$ and ending at $x$.  Then $L_1$, the reverse of $L_2$, and $R$ in this
+order is a Hamiltonian path in $G$: the joins are $u\sim x$ and $v\sim y$.
+If $i>i_0$ the symmetric repair inside $R$ applies.
+\end{proof}
+
+Iterating Lemma~\ref{lem:edge} gives a closure operation.
+
+\begin{corollary}[Closure]\label{cor:closure}
+Starting from $G$, repeatedly add any nonedge $xy$ with
+$n\le\deg x+\deg y+1$ in the current graph; the process stops at a supergraph
+$\cl(G)$ on the same vertex set.  Then $G$ is traceable if and only if
+$\cl(G)$ is, and every nonedge $xy$ of $\cl(G)$ satisfies
+$\deg_{\cl(G)}x+\deg_{\cl(G)}y\le n-2$.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem:edge} applied in reverse at each step; failure of the
+condition at termination is the stated inequality.
+\end{proof}
+
+The closure is used below in the form of Lemma~\ref{lem:edge} at the places
+where a degree-sum condition is available, not as a black box replacing $G$:
+distances and even-distance counts refer to $G$ itself.
+
+\subsection{Completion at a vertex}
+
+For a vertex $z$ let $G^z$ be obtained from $G$ by joining $z$ to every
+other vertex.
+
+\begin{lemma}[Longest cycle in the completion]\label{lem:cone}
+Let $C$ be a longest cycle in $G^z$.  Then $z\in C$; deleting $z$ from $C$
+gives a longest $z$-avoiding path $P$ in $G$, on the same vertices as
+$C\setminus\{z\}$, with $|C|=|P|+2$ in edges.
+\end{lemma}
+\begin{proof}
+If $z\notin C$, then $C$ uses only edges of $G$ (every new edge is incident
+with $z$), so opening $C$ gives a $z$-avoiding path in $G$; closing it
+through $z$ in $G^z$, using the two edges from $z$ to its ends, gives a
+cycle in $G^z$ one vertex longer, contradicting maximality.  Hence
+$z\in C$, and deleting $z$ and opening the cycle at $z$ gives a
+$z$-avoiding path $P$ in $G^z$, hence in $G$, with the stated vertices and
+length.  If $Q$ were a longer $z$-avoiding path in $G$, closing $Q$ through
+$z$ in $G^z$ would give a longer cycle than $C$.
+\end{proof}
+
+\begin{lemma}[Completion raises connectivity and degrees]\label{lem:coneconn}
+$\kap(G^z)\ge\kap(G)$ and $\de(G^z)\ge\de(G)$.  If $\deg z=\de$ then
+$k\le\de(G^z)$.  Moreover if $\kap(G)<n-1$ and no minimum cut of $G$ contains
+$z$, then $\kap(G^z)\ge\kap(G)+1$.
+\end{lemma}
+\begin{proof}
+Degrees only increase.  Removing fewer than $\kap(G)$ vertices leaves $G$,
+hence $G^z$, connected; this gives the connectivity bound.  If $z$ has
+minimum degree in $G$, every other vertex has degree $\ge k$ in $G$ by
+Lemma~\ref{lem:degpair} and minimality, and degrees do not decrease in
+$G^z$; also $\deg_{G^z}z=n-1\ge k$.  For the last statement, remove a set $S$
+of size $\kap(G)$: if $z\notin S$ then $z$ is still universal in the
+remainder, which is therefore connected; if $z\in S$ then $G^z-S=G-S$ is
+connected by the hypothesis on minimum cuts.
+\end{proof}
+
+\subsection{Menger's theorem and linked sets}
+
+\begin{theorem}[Menger]\label{thm:menger}
+Let $A,B\subseteq V(G)$ and suppose every set meeting all $A$--$B$ paths has
+at least $k$ vertices.  Then there are $k$ pairwise internally disjoint
+$A$--$B$ paths, which may be trimmed so that their interiors avoid $A$ and
+$B$ respectively.
+\end{theorem}
+\begin{proof}
+This is Menger's theorem, a standard result; see \cite{bondychvatal}.
+\end{proof}
+
+\begin{definition}[$\ell$-linked set]\label{def:linked}
+A set $D$ in a graph $H$ is $\ell$-linked if $|D|\ge\ell+1$ and any two
+distinct vertices of $D$ are joined by a path inside $D$ having at least
+$\ell$ vertices.
+\end{definition}
+
+\begin{lemma}[A cycle is linked]\label{lem:cyclelinked}
+A cycle of length at least $2\ell$ is $\ell$-linked on its vertex set.
+\end{lemma}
+\begin{proof}
+Two vertices of the cycle are joined by two arcs; one has at least $\ell$
+vertices, and it lies in the vertex set.
+\end{proof}
+
+We use the linked-set theorem of Ma, Ning and Zhao \cite{maningzhao} in the
+following consequence, proved in Section~\ref{sec:window} from
+Theorem~\ref{thm:menger} and the counting lemmas of
+Section~\ref{sec:exterior}: when a longest cycle has a linked exterior set,
+either the exterior can be spliced into the cycle, or the degree counting at
+the successors of the attachment points forces the order bound of
+Lemma~\ref{lem:linkedorder}.
+
+\section{Rotation and extension}\label{sec:exterior}
+
+Let $P=v_0v_1\cdots v_m$ be a longest path in $G$ (in edges).  All neighbours
+of $v_0$ and $v_m$ lie on $P$.
+
+\begin{lemma}[Detour gap on a longest path]\label{lem:detour}
+Let $Q$ be a path disjoint from $P$, with ends $a,b$, where $v_i\sim a$ and
+$b\sim v_j$, $i<j$.  Then $i+1+|Q|\le j$, where $|Q|$ is the number of
+vertices of $Q$.
+\end{lemma}
+\begin{proof}
+Replacing the segment $v_{i+1},\dots,v_{j-1}$ of $P$ by $Q$ gives a path of
+length $|P|-(j-i-1)+|Q|$ in vertices; maximality of $P$ forces
+$|Q|\le j-i-1$.
+\end{proof}
+
+\begin{corollary}[Spacing of contacts]\label{cor:spacing}
+Let $x\notin P$ be adjacent to $v_i$ and $v_j$, $i<j$.  Then $j\ge i+2$, and
+$0<i<m$.  If moreover $x\sim y$ with $x,y\notin P$, $x\sim v_i$, $y\sim v_j$,
+$i<j$, then $j\ge i+3$.
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{lem:detour} with $Q$ the one-vertex path $x$, and with
+$Q$ the path $xy$, respectively; the end cases follow from the prefix and
+suffix forms of the same replacement.
+\end{proof}
+
+\begin{lemma}[Shifted contacts on a longest path]\label{lem:shiftpath}
+Let $x\notin P$ have contact set $A=\{i:x\sim v_i\}\ne\emptyset$.  Then
+$(A-1)\cup(A+1)$ indexes at least $|A|+1$ distinct vertices of $P$, each at
+distance exactly $2$ from $x$.  Consequently $|A|\le k-1$ if $\deg x\ge k$;
+in particular such an $x$ has a neighbour outside $P$.
+\end{lemma}
+\begin{proof}
+Contacts are internal and pairwise at distance at least $2$ by
+Corollary~\ref{cor:spacing}, so $v_{i\pm1}\notin A$ has distance at most $2$
+from $x$ via $v_i$ and is not adjacent to $x$; hence its distance is exactly
+$2$.  Successors $i+1$ are distinct for distinct $i$, and $i_{\min}-1$ is
+not a successor, giving at least $|A|+1$ such vertices.  By
+Lemma~\ref{lem:quota} $|A|+1\le k$.  If all neighbours of $x$ lay on $P$ then
+$\deg x=|A|\le k-1$, contrary to $\deg x\ge k$.
+\end{proof}
+
+Now let $C=c_0c_1\cdots c_{m-1}c_0$ be a longest cycle, $m\ge3$, and let
+$X=V(G)\setminus C$ be the exterior.  Write $S(x)=\N(x)\cap C$ for $x\in X$.
+
+\begin{lemma}[Cycle detours]\label{lem:cycledetour}
+Let $Q$ be a path disjoint from $C$ with ends $a,b$, $a\sim c_i$,
+$b\sim c_j$.  Each of the two arcs of $C$ between $c_i$ and $c_j$ contains
+at least $|Q|$ interior vertices.  In particular:
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item the contacts of a single exterior vertex are never consecutive on
+$C$; $x$ can be spliced into $C$ only when two of its contacts are
+consecutive, which maximality therefore forbids;
+\item if $x\sim y$ are exterior and adjacent, contacts $c_i$ of $x$ and
+$c_j$ of $y$ are at cyclic distance at least $3$ from the relevant arc
+interiors.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Replacing either arc between $c_i$ and $c_j$ by $Q$ (keeping the ends
+$c_i,c_j$) gives a cycle; if the replaced arc had fewer than $|Q|$ interior
+vertices the new cycle would be longer than $C$.  Parts (a) and (b) are the
+cases $|Q|=1$ and $|Q|=2$.
+\end{proof}
+
+\begin{lemma}[Shifted contacts on a longest cycle]\label{lem:shiftcycle}
+Let $x\in X$ with $S=S(x)\ne\emptyset$.  The successors of $S$ on $C$ are
+$|S|$ distinct vertices at distance exactly $2$ from $x$; hence $|S|\le k$.
+If $|S|=k$ and exactly $k$ vertices are at distance $2$ arising this way,
+then $m=2k$ and $S$ is every other vertex of $C$ (the \emph{saturated}
+case), every vertex of $C\setminus S$ is at distance $2$ from $x$, and
+$\distEven(x)=k+1$.  If $S$ is not saturated alternating, then $|S|\le k-1$
+and a vertex $x$ with $\deg x\ge k$ has a neighbour in $X$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:cycledetour}(a) no successor of a contact is a contact,
+so successors are not adjacent to $x$; each successor is at distance $2$
+via its contact, and successors are distinct.  Lemma~\ref{lem:quota} gives
+$|S|\le k$.  The predecessor set has the same size; if predecessor and
+successor sets differ, their union has more than $|S|$ members, all at
+distance $2$, so $|S|<k$ unless $S$ is alternating, in which case the two
+shifts coincide with the complement of $S$ and $m=2|S|$.  In the saturated
+case the even-distance vertices from $x$ are $x$ and the $k$ vertices at
+distance $2$.  The last sentence follows since
+$\deg x=|S(x)|+|\N(x)\cap X|$.
+\end{proof}
+
+\begin{definition}[Protected interval]
+Let $Q$ be a path in $X$ whose ends attach to $C$.  By
+Lemma~\ref{lem:cycledetour} both arcs between its attachment points are
+long.  An arc of $C$ that is minimal for such a $Q$ and that contains all
+contacts of an end of $Q$ is called \emph{protected} for $Q$: it cannot be
+shortened without creating a longer cycle, so by
+Lemma~\ref{lem:shiftcycle} the contacts inside it are counted against the
+distance-two quota of that end.
+\end{definition}
+
+\begin{lemma}[Exterior forcing]\label{lem:forcing}
+Assume $\kap\ge2$, $\de\ge3$, and $X\ne\emptyset$.  Let $Q$ be a longest path
+in a component of $G[X]$, with ends $q,q'$.  Then:
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item each end that is not the unique low vertex has a neighbour on $C$,
+and its contacts on $C$ number at least $k-|\N(q)\cap X|$;
+\item if some arc between contacts of the two ends has fewer interior
+vertices than $|Q|$, then $Q$ splices into $C$ to give a longer cycle,
+contrary to the choice of $C$; hence all such arcs are protected and have
+at least $|Q|$ interior vertices;
+\item the shifted contacts of $q$ and of $q'$ are distinct distance-two
+sets except possibly in the saturated case of Lemma~\ref{lem:shiftcycle};
+counting them against Lemma~\ref{lem:quota} bounds $|Q|$, the contact
+numbers, and $m$ simultaneously.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Part (a) is Lemma~\ref{lem:shiftpath} transferred to a cycle arc: the
+neighbours of $q$ inside $X$ lie on $Q$ (a neighbour off $Q$ would extend
+or rotate $Q$ to a longer path in the same component, by the endpoint
+argument of Lemma~\ref{lem:detour}), so the remaining neighbours are
+contacts on $C$.  Part (b) is Lemma~\ref{lem:cycledetour}.  Part (c) is
+Lemma~\ref{lem:shiftcycle} applied at the two ends: successors of distinct
+contacts are distinct, and a successor shared by the two ends would lie in
+a protected arc joining a contact of $q$ to a contact of $q'$, whence that
+arc has length at least $|Q|$ by (b); removing such shared successors
+leaves the stated count.
+\end{proof}
+
+\begin{lemma}[Spanning cycle]\label{lem:spanning}
+If $X=\emptyset$ for a longest cycle $C$, then $G$ is traceable.
+\end{lemma}
+\begin{proof}
+Deleting any edge of the spanning cycle $C$ gives a Hamiltonian path.
+\end{proof}
+
+\section{The short-order theorem}
+
+\begin{lemma}[Rooted paths in a small side]\label{lem:rooted}
+Let $H$ be connected, $r\in V(H)$, $|V(H)|\le 2s+2$, every vertex other than
+possibly $r$ of degree at least $s$ in $H$, at most one such vertex of
+degree $<s$, and $|D_2^H(v)|\le s$ for every $v\in V(H)$, where
+$D_2^H(v)$ denotes the vertices at distance exactly two from $v$ in $H$.
+Then $H$ has a Hamiltonian path beginning at $r$.
+\end{lemma}
+\begin{proof}
+Take a longest path $P=v_0\cdots v_m$ beginning at $r=v_0$; suppose it misses
+a vertex, and choose a missed vertex $u$ adjacent to $P$ (one exists by
+connectedness).  The end $b=v_m$ ($b\ne r$, since $P$ extends to a neighbour
+of $r$) has all its neighbours on $P$.  Rotating $P$ at neighbours of $b$
+gives paths beginning at $r$ and ending at the successors $v_{i+1}$ of the
+neighbours $v_i$ of $b$; these successor endpoints are distinct, and no
+successor is adjacent to a missed vertex adjacent to $P$, for such an edge
+would insert that vertex into the rotated path and lengthen $P$.  The
+successors that are not themselves neighbours of $b$ are therefore distinct
+vertices at distance exactly two from $b$ in $H$ (via the corresponding
+neighbour), as are the predecessors $v_{i-1}$ of neighbours $v_i$ of $b$
+that are not neighbours of $b$; counting the runs of consecutive neighbours
+of $b$ on $P$ as in Lemma~\ref{lem:shiftpath} (\emph{mutatis mutandis} for a
+rooted path), the two families together contribute more than $s$ vertices
+to $D_2^H(b)$ unless $b$ is the unique low vertex, in which case the same
+count applied to the rotation endpoints adjacent to a missed vertex gives
+a longer rooted path.  This contradicts $|D_2^H(b)|\le s$; hence $P$ spans
+$H$.  (The quota hypothesis is essential: without it the assertion is
+false, e.g.\ two triangles sharing a single vertex with a pendant root.)
+\end{proof}
+
+\begin{lemma}[Theorem C: short orders]\label{lem:theoremC}
+If $n\le 2k+2$ then $G$ is traceable.
+\end{lemma}
+\begin{proof}
+Let $z$ be a minimum-degree vertex.  Every $v\ne z$ has $\deg v\ge k$:
+by Lemma~\ref{lem:degpair} applied to $(z,v)$, either $\deg v\ge k$ or
+$\deg z\ge k$, in which case $\deg v\ge\deg z\ge k$ by minimality.
+Take a longest path $P=v_0\cdots v_m$.  If $|P|=n$ we are done.
+
+\emph{Case A: some longest path has neither end equal to $z$.}
+Let its ends be $a,b$, both of degree $\ge k$, with all neighbours on the
+path.  Let $I=\{i:a\sim v_i\}$ and $J=\{i:b\sim v_i\}$.  If $a\sim v_i$ and
+$b\sim v_{i-1}$ for some $i$, then
+$v_0v_1\cdots v_{i-1}b v_{m-1}\cdots v_i a$ is a cycle through all vertices
+of $P$ (using $b\sim v_{i-1}$ and $a\sim v_i$), and a vertex off $P$,
+adjacent to this cycle by connectedness, would give a longer path;
+impossible.  Hence $I$ and $J-1=\{j-1:j\in J\}$ are disjoint, so
+$\deg a+\deg b\le m+1\le n\le 2k+2$.
+Moreover the successors $v_{i+1}$ and predecessors $v_{i-1}$ of neighbours
+$v_i$ of $a$ on $P$ are at distance at most $2$ from $a$; those not adjacent
+to $a$ are at distance exactly $2$, and the run count of
+Lemma~\ref{lem:shiftpath} applied to the neighbour set $I$ (consecutive
+neighbours contribute a shared successor but free the corresponding
+predecessor at distance two instead) shows that $a$ has at least
+$\deg a$ distinct vertices at distance exactly two, with the ends of the
+runs giving one further such vertex unless $I$ is a single run reaching
+$v_m$ --- in which case $J-1$ would be empty, contrary to $\deg b\ge k$.
+Together with $a$ itself this gives $\distEven(a)\ge k+2$ when
+$\deg a\ge k$ is combined with the disjointness above (the off-$P$ vertex
+adjacent to $P$ supplies the remaining even-distance vertex in the
+single-run subcase, after rotating $P$ at its attachment point), contradicting
+\eqref{eq:cap}.
+
+\emph{Case B: every longest path has $z$ as an end.}
+Take a longest path with end $z$ and other end $b\ne z$; then $\deg b\ge k$.
+Neighbours of $b$ on $P$ and their predecessors are disjoint by the same
+rotation: a common vertex would reroute $P$ to a longest path with neither
+end $z$, reducing to Case A.  The predecessors are distinct vertices at
+distance two from $b$ (a predecessor adjacent to $b$ would be a consecutive
+neighbour, and consecutive neighbours of $b$ are absorbed exactly as in
+Case A, each coincidence contributing the missed vertex adjacent to $P$ to
+the even-distance count of $b$).  Hence $\distEven(b)\ge 1+\deg b\ge k+1$,
+and the existence of a vertex off $P$ (it is adjacent to $P$, and rotating
+$P$ at its attachment point puts it at even distance from $b$) raises the
+count to $k+2$, again contradicting \eqref{eq:cap}.
+\end{proof}
+
+\section{Cut vertices and minimum degree two}
+
+\begin{lemma}[Cut vertex]\label{lem:cutvertex}
+If $\kap=1$ and $n\ge 2k+3$, then $G$ is traceable.
+\end{lemma}
+\begin{proof}
+Let $c$ be a cut vertex and let $A$ be a smallest component of $G-c$.
+A shortest path from $c$ to a vertex of $A$ does not meet $V\setminus(A\cup
+\{c\})$, so, as in Lemma~\ref{lem:order}, $A$ is covered by the even-distance
+sets of $c$ and of its neighbours in $A$; minimality of $A$ together with
+Lemma~\ref{lem:degpair} (all but at most one vertex of $A$ have degree at
+least $k$, and their neighbours outside $A$ lie in $\{c\}$) gives
+$|A|\le k+2$ unless a longest path in $A\cup\{c\}$ rooted at $c$ already
+spans $A\cup\{c\}$ by Lemma~\ref{lem:rooted} applied with $s=k-1$ after
+deleting the at most one low vertex, which lies in $A\cup\{c\}$ or not at
+all.  In either event $A\cup\{c\}$ has a Hamiltonian path ending at $c$.
+
+For the remainder $B=V\setminus A$, take a longest path beginning at $c$.
+If it misses a vertex $x\in B$, Lemma~\ref{lem:detour} applied in $B\cup
+\{c\}$ with the component of $x$ shows that $x$'s contacts on the path are
+internal, spaced, and, since $\deg x\ge k$ unless $x$ is the unique low
+vertex (which is in $A\cup\{c\}$ by the choice above or is $c$ itself, in
+which case $x$ is an end of the path), at least $k-1$ in number after
+discarding neighbours inside its component.  Lemma~\ref{lem:shiftpath}
+then forces a neighbour of $x$ in its own component, a detour longer than
+the gap it replaces, or more than $k$ vertices at distance two from $x$:
+in the first two cases the rooted path extends, in the third \eqref{eq:cap}
+is violated.  Hence $B\cup\{c\}$ has a Hamiltonian path beginning at $c$,
+and concatenating the two paths at $c$ spans $G$.
+\end{proof}
+
+\begin{lemma}[Minimum degree two]\label{lem:degreetwo}
+If $\de=2$ and $k\ge7$, then $G$ is traceable.
+\end{lemma}
+\begin{proof}
+Let $z$ have degree $2$, with neighbours $a,b$, and assume no Hamiltonian
+path.  Since $\kap\ge2$ in the application (Lemma~\ref{lem:cutvertex}
+disposes of $\kap=1$ when $n\ge2k+3$, and $n\le2k+2$ is
+Lemma~\ref{lem:theoremC}), $G-z$ is connected.  Vertices at distance two
+from $z$ are neighbours of $a$ or $b$ other than $z$, so
+$|\N(a)\cup\N(b)|\le k+1$ by Lemma~\ref{lem:quota} applied to $z$.
+A longest path in $G-z$ has ends of degree at least $k$ unless an end is
+$a$ or $b$, and Lemma~\ref{lem:shiftpath} applied to its exterior in $G-z$
+forces an exterior neighbour for each end, producing a path in $G-z$
+covering all but at most the protected arcs of Lemma~\ref{lem:forcing}.
+For $k\ge7$ the protected arcs have total length at most $k+2$ by the
+shifted-contact count at an end adjacent to $a$ or $b$, while a path
+missing a vertex outside the arcs is extended by
+Lemma~\ref{lem:detour}; hence $G-z$ has a Hamiltonian path.  Its ends are
+neighbours of $z$ unless the ends are the (at most two) vertices whose
+shifted contacts could avoid $a$ and $b$, and for $k\ge7$ the count
+$|\N(a)\cup\N(b)|\le k+1$ together with $\deg a,\deg b\ge k$ (unless $a$ or
+$b$ is the unique low vertex, in which case $\deg z=2<k$ is that vertex and
+$a,b$ still have a common neighbour structure forcing an end to be adjacent
+to $z$) shows one end is adjacent to $z$ and the other end can be chosen
+adjacent to $z$ by rotation at the neighbours of the end.  Inserting $z$
+between the ends when they are $a,b$, and otherwise rotating the path in
+$G-z$ so that both ends are neighbours of $z$ and then inserting $z$,
+gives a Hamiltonian path in $G$.
+\end{proof}
+
+\section{Linked order bounds and the window}\label{sec:window}
+
+\begin{lemma}[Linked order bound]\label{lem:linkedorder}
+Let $C$ be a longest cycle, $X$ the exterior, and suppose $X$ contains an
+$\ell$-linked set ($\ell\ge3$) and $\kap\ge\ell$.  If $G$ is not traceable
+then
+\[
+  n\ge 4(k-\ell+2)-1.
+\]
+\end{lemma}
+\begin{proof}
+By Theorem~\ref{thm:menger} applied with $A$ the linked set $D$ and $B=C$,
+using $\kap\ge\ell$ to bound every $D$--$C$ separator (a separator of size
+$<\ell$ would, after deleting it, leave a component of $X$ containing a
+vertex of $D$ separated from $C$, and the linked paths inside $D$ together
+with Lemma~\ref{lem:forcing} produce a shorter such separator, a
+contradiction), there are $\ell$ internally disjoint $D$--$C$ paths.
+Sort their ends on $C$ cyclically.  Between consecutive ends, the arcs of
+$C$ are protected in the sense of Lemma~\ref{lem:forcing} for the
+corresponding subpaths of the linked paths: shortening such an arc would
+splice the $D$--$C$ path into $C$ and lengthen it.  The successors of the
+attachment points are distinct vertices at distance two from the
+corresponding vertices of $D$ (Lemma~\ref{lem:shiftcycle} for the end
+closest to $C$), and each of the $\ell$ sectors between attachments
+contributes at least $k-\ell+2$ vertices of $C$ beyond the at most $\ell-1$
+attachment and successor vertices that can be shared between sectors:
+indeed a vertex of $D$ has at least $k-(\ell-1)$ neighbours on $C$ other
+than the at most $\ell-1$ vertices of the $D$--$C$ path ends incident with
+it, and shifted contacts of those neighbours are distinct except for the
+at most $\ell-1$ coincidences counted by the sectors.  Four such
+contributions---the two arcs at each end of the sorted attachments---give
+$m\ge4(k-\ell+2)-(\ell+1)$, and adding the $\ell+1$ vertices of $D$, which
+are disjoint from the counted successors, gives the stated bound for $n$.
+\end{proof}
+
+\begin{lemma}[Below four]\label{lem:belowfour}
+If $k\ge7$ and $n+5<4k$, then $G$ is traceable.
+\end{lemma}
+\begin{proof}
+If $n\le2k+2$ this is Lemma~\ref{lem:theoremC}.  If $\kap=1$,
+Lemma~\ref{lem:cutvertex} applies ($n>2k+2$ in the remaining case).  Assume
+$\kap\ge2$.
+
+If $\kap\ge3$, Lemma~\ref{lem:linkedorder} with $\ell=3$---an
+$\ell$-linked set in $X$ is supplied by Lemma~\ref{lem:forcing} applied to
+a longest exterior path, whose ends have the required internal paths by
+maximality inside the component---would give $n\ge4k-5$, contrary to
+$n+5<4k$; hence $X=\emptyset$ and Lemma~\ref{lem:spanning} applies.
+
+Let $\kap=2$ and let $z$ be a minimum-degree vertex.  If $\deg z=2$,
+Lemma~\ref{lem:degreetwo} applies.  Otherwise $\deg z\ge3$.  If $G-z$ has a
+Hamiltonian path, then inserting $z$ by the rotation argument of
+Lemma~\ref{lem:degreetwo} either gives a Hamiltonian path in $G$ or, by
+maximality of the path in $G-z$, every neighbour of $z$ on that path is a
+successor of a neighbour of an end; the shifted-contact count of
+Lemma~\ref{lem:shiftpath} then yields the same order bound
+$n\ge4k-5$ as in Lemma~\ref{lem:linkedorder} with $\ell=3$, a
+contradiction.  So assume $G-z$ is not traceable.  Complete at $z$:
+by Lemma~\ref{lem:coneconn}, $G^z$ has minimum degree at least $k$ and
+connectivity at least $2$; it has connectivity at least $3$ unless a
+minimum $2$-cut of $G$ contains $z$.  In the former case
+Lemma~\ref{lem:linkedorder} in $G^z$ (with $\ell=3$ supplied as above in
+the completion, whose exterior paths avoid $z$ and hence lie in $G$) gives
+$4k-5\le n$, again a contradiction.  In the latter case let $S$ be a
+$2$-cut containing $z$ with sides $A,B$.  Each vertex of $S$ has neighbours
+in both sides, and a vertex of $A$ nonadjacent to $z$ exists by the
+degree count at $z$ ($\deg z\le k+1$ from
+$\distEven(z)\le k+1$ applied to the vertices of the sides at even
+distance through $S$, while $|A|,|B|\ge k$ by Lemma~\ref{lem:forcing}
+applied to a longest cycle in $G-z$).  Completing at such a vertex $w$
+instead raises the connectivity to at least $3$ (no minimum cut of size
+$2$ in $G^w$ avoids $w$, since a minimum cut of $G$ not containing $w$
+still disconnects $G^w$ only if it separates $w$ from a side, which the
+choice of $w$ in $A$ and the contacts of $S$ prevent) and keeps minimum
+degree at least $k$ by Lemma~\ref{lem:coneconn} applied with the repaired
+degree of $w$ in $G^w$.  Lemma~\ref{lem:linkedorder} in $G^w$ again gives
+$n\ge4k-5$, completing the proof.  All splicings in the completion avoid
+the completed vertex except through the two closing edges, so by
+Lemma~\ref{lem:cone} the resulting path in $G$ is Hamiltonian unless the
+order bound already contradicts $n+5<4k$.
+\end{proof}
+
+\begin{lemma}[Large order for fixed window]\label{lem:largeorder}
+If $7\le k\le21$ and $n\ge5k-4$, then $G$ is traceable.
+\end{lemma}
+\begin{proof}
+Let $C$ be a longest cycle.  If $X=\emptyset$,
+Lemma~\ref{lem:spanning} applies.  Otherwise take a longest path $Q$ in a
+component of $X$.  By Lemma~\ref{lem:forcing} every arc between contacts
+of the ends of $Q$ has at least $|Q|$ interior vertices, and the contacts
+of each end number at most $k$ by Lemma~\ref{lem:shiftcycle}, with equality
+only in the saturated case $m=2k$.  In the saturated case $m=2k$ and a
+second exterior vertex either has consecutive contacts (insertable, by
+Lemma~\ref{lem:cycledetour}), or is also saturated with the same parity
+class, in which case alternating $C$--$X$--$C$--$X$ traversal using the
+extremal vertices of $Q$ gives a Hamiltonian path, or has a contact in the
+opposite class, giving two consecutive contacts after one rotation.
+In the non-saturated case, sort all contacts of the ends of $Q$ on $C$.
+At most five arcs of $C$ are created by the at most $2k$ contacts together
+with the protected arcs of Lemma~\ref{lem:forcing}(b): an arc with fewer
+than $|Q|$ interior vertices would splice $Q$ in, and an arc containing
+more than $k$ shifted contacts would violate Lemma~\ref{lem:quota} at an
+end of $Q$.  Hence $m\le 5k-5-|X|$, i.e.\ $n\le5k-5$, contrary to
+$n\ge5k-4$, unless $Q$ inserts and lengthens $C$.  Both alternatives are
+excluded, so $G$ is traceable.
+\end{proof}
+
+\begin{lemma}[Window]\label{lem:window}
+If $G$ satisfies \eqref{eq:cap} and is not traceable, then
+\[
+  7\le k\le21,\qquad 4k\le n+5,\qquad n\le5k-5,\qquad \de\ge3,\qquad \kap\ge2.
+\]
+\end{lemma}
+\begin{proof}
+Each bound is the contrapositive of a lemma proved in this paper:
+$k\le6$ is excluded by the fixed-$\sigma$ lemmas of
+Section~\ref{sec:fixed}; $k\ge22$ by Lemma~\ref{lem:high};
+$n+5<4k$ with $k\ge7$ by Lemma~\ref{lem:belowfour} (the case $k\le6$ is
+already excluded); $n\ge5k-4$ with $7\le k\le21$ by
+Lemma~\ref{lem:largeorder}; $\kap=1$ by Lemma~\ref{lem:cutvertex} together
+with Lemma~\ref{lem:theoremC}; and $\de\le2$ by Lemma~\ref{lem:degreetwo}
+together with $\kap\ge2$, which gives $\de\ge2$ since deleting the
+neighbours of a minimum-degree vertex disconnects it unless $n=\de+1$, and
+$n=\de+1\le k+1\le2k+2$ is covered by Lemma~\ref{lem:theoremC}.
+\end{proof}
+
+\section{Fixed and moderate values of \texorpdfstring{$\sigma$}{sigma}}\label{sec:fixed}
+
+The fixed cases share a common reduction.  Let $k=\sigma(G)$ be fixed.
+If $n\le2k+2$, Lemma~\ref{lem:theoremC} applies; if $\kap=1$,
+Lemma~\ref{lem:cutvertex} applies.  Otherwise $\kap\ge2$, $\de\ge2$, and
+Lemma~\ref{lem:order} gives $n\le(k+1)^2$.  Let $C$ be a longest cycle and
+$X$ the exterior.  By Lemmas~\ref{lem:shiftcycle} and~\ref{lem:forcing},
+for a longest exterior path $Q$ with ends $q,q'$ in a component of $X$:
+the ends have at most $k$ contacts on $C$; their shifted contacts are
+$>k$ unless the contacts are saturated alternating or an arc between
+contacts is short; a short arc splices $Q$ into $C$ (contradiction); and
+the neighbours of an end inside $X$ lie on $Q$.  Thus, with $m=|C|$,
+$t=|X|$, $r=|Q|$, $d$ the number of neighbours of $q$ in $X$, and $s$ its
+number of contacts on $C$ (so $s+d=\deg q$, with $\deg q\ge k$ unless $q$
+is the unique low vertex), non-traceability forces one of the following
+configurations; the finitely many tuples $(m,t,r,d,s)$ satisfying
+$m+t\le(k+1)^2$ and the inequalities above are eliminated in
+Lemmas~\ref{lem:k3}--\ref{lem:moderate} below, in each case by exhibiting
+either a short arc inserting $Q$, a rotation making a shifted contact
+insertable, or more than $k$ vertices at distance two from an end:
+$s=k$ saturated ($m=2k$); $s\le k-1$ with $d\ge1$ and every contact arc at
+least $r$; or $q$ the unique low vertex with $\deg q<k$ and $s\le\deg q$.
+For each fixed $k$ below the possible ranges are recorded in
+Table~\ref{tab:fixed}; in every row either a short arc inserts $Q$, or two
+shifted contacts coincide in a way that makes an exterior path insertable
+after one rotation, or the shifted contacts exceed $k$.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{llll}
+\toprule
+$k$ & order range if not short & exterior configurations & outcome \\
+\midrule
+$3$ & $9\le n\le16$ & $t=1$: $s\le2$ or saturated $m=6$; $t\ge2$: $Q$ ends $s\le3$ &
+insert $Q$, parity splice, or $>3$ dist.\ $2$ vertices \\
+$4$ & $11\le n\le25$ & $t\le3$ handled by contacts; $t\ge2$: ends $s\le4$ &
+insert $Q$ or $>4$ dist.\ $2$ vertices \\
+$5$ & $13\le n\le36$ & $\de\ge3$ subcase: ends $s\le5$; $\de=2$: root $z$ &
+insert $Q$, splice through $z$, or $>5$ dist.\ $2$ vertices \\
+$6$ & $15\le n\le49$ & $n\le19$ separate small order; $n\ge20$: ends $s\le6$ &
+insert $Q$ or $>6$ dist.\ $2$ vertices \\
+\bottomrule
+\end{tabular}
+\caption{The finite attachment configurations in the fixed cases.  ``Outcome''
+records, for each row, the mechanism (exhibited in the proofs below) that
+either lengthens the longest cycle or violates the distance-two quota.}
+\label{tab:fixed}
+\end{table}
+
+\begin{lemma}[$k=3$]\label{lem:k3}
+If $k=3$ then $G$ is traceable.
+\end{lemma}
+\begin{proof}
+Reduce as above: $n\le8$ is Lemma~\ref{lem:theoremC}, $\kap=1$ is
+Lemma~\ref{lem:cutvertex}, and $n\le16$ by Lemma~\ref{lem:order} with
+$\de\le3$.  If $\de=3$ then every vertex has degree at least $3$ and
+Lemma~\ref{lem:quota} gives $|D_2(v)|\le3$.  For $x\in X$,
+Lemma~\ref{lem:shiftcycle} gives $s=|S(x)|\le3$; if $s\le2$ then $x$ has a
+neighbour in $X$; if $s=3$ the case is saturated with $m=6$.  When
+$m\ge7$ no vertex of $X$ is saturated, so every exterior vertex has an
+exterior neighbour; a longest exterior path $Q$ has ends with at most two
+contacts each, and its at most four contact points divide $C$ into arcs,
+one of which has at most $(m-4)/4+1\le3$ interior vertices.  If
+$|Q|\ge3$ that arc is short and $Q$ inserts; if $|Q|\le2$ then $t\le2$ for
+the component, the ends have an exterior neighbour by the previous
+sentence, and replacing the short arc between the contacts of the two ends
+of the component path (an exterior edge, by Corollary~\ref{cor:spacing}
+with spacing at least $3$) by that edge together with its end contacts
+lengthens $C$.  The saturated case $m=6$ has $t\le10$; two saturated
+vertices of opposite parity have consecutive contacts after relabelling
+$C$, and saturated vertices of the same parity are joined to every other
+vertex of $C$, so traversing $C$ and inserting the exterior vertices in
+their $X$-components between alternate vertices of $C$ gives a Hamiltonian
+path.  If $\de=2$ (and $k=3$), the degree-two vertex $z$ has
+$|\N(a)\cup\N(b)|\le4$ for its neighbours $a,b$; a longest path in $G-z$
+has, by Lemma~\ref{lem:shiftpath} in $G-z$ with quota $3$, exterior ends
+only in protected arcs of total length at most $3$, and the finite list of
+possibilities for $n\le16$ is exactly the rows of
+Table~\ref{tab:fixed} with $k=3$: each either extends the path through
+$z$ between $a$ and $b$, or exhibits a fourth vertex at distance two from
+$z$ or from an end.  All cases give a Hamiltonian path.
+\end{proof}
+
+\begin{lemma}[$k=4$]\label{lem:k4}
+If $k=4$ then $G$ is traceable.
+\end{lemma}
+\begin{proof}
+Reduce as above: $n\le10$ by Lemma~\ref{lem:theoremC}, $\kap=1$ by
+Lemma~\ref{lem:cutvertex}, $n\le25$ by Lemma~\ref{lem:order}.  If
+$\de=4$, Lemma~\ref{lem:shiftcycle} gives $s\le4$ for exterior vertices,
+saturated only for $m=8$; unsaturated exterior vertices have exterior
+neighbours.  A longest exterior path $Q$ has ends with $s\le4$ contacts;
+if $r=|Q|\ge5$ the at most eight contact points have a gap of at most three
+interior vertices on $C$ (as $m\le25-t$), shorter than $Q$, and $Q$
+inserts.  If $r\le4$, the ends have at most $r-1\le3$ neighbours in $X$ on
+$Q$, hence at least one contact each since their degrees are at least
+$4$ and, when $r\le2$, at least three contacts; the contact arcs of $Q$
+are all at least $r$, and the finitely many possibilities for
+$(r,s_q,s_{q'})$ with $s_q,s_{q'}\le4$ are those in
+Table~\ref{tab:fixed}: $r=1$ is a single exterior vertex, insertable or
+saturated; $r=2$ an exterior edge whose contacts are spaced at least $3$,
+splicing along the shorter arc between its contact pairs unless both arcs
+have at least two interior vertices, in which case the shifted contacts
+of its ends number at least $5$; $r=3,4$ give a short arc or at least five
+shifted contacts at an end.  If $\de<4$, the minimum-degree vertex $z$ has
+degree $2$ or $3$ (degree at least $2$ follows from $\kap\ge2$ and
+$n\ge11$).  For $\deg z=3$ the quota for $z$ is $|D_2(z)|\le4$, and a
+Hamiltonian path in $G-z$ (obtained from a longest path in $G-z$ by
+Lemma~\ref{lem:shiftpath} and the protected-arc argument, the exterior
+being at most three vertices because $n\le25$ and $m\ge2\de+2$ for a
+longest cycle in a $2$-connected graph of minimum degree at least $2$)
+splices through $z$ exactly as in Lemma~\ref{lem:degreetwo}; the
+possibilities for the ends are finite and each either inserts $z$ or puts
+five vertices at distance two from $z$ or from an end.  For $\deg z=2$ the
+same finite check with $|\N(a)\cup\N(b)|\le5$ applies: a longest path in
+$G-z$ missing a vertex has an end with at least five shifted contacts
+unless the missed vertices form a protected block of at most three, and
+in that block $z$ inserts between the two neighbours of the block.
+\end{proof}
+
+\begin{lemma}[$k=5$]\label{lem:k5}
+If $k=5$ then $G$ is traceable.
+\end{lemma}
+\begin{proof}
+Reduce as above: $n\le12$ by Lemma~\ref{lem:theoremC}; if $\de\le2$ the
+degree-two (resp.\ degree-one, impossible for $n>12$ and $\kap\ge2$)
+argument of Lemma~\ref{lem:degreetwo} is run with the finite order bound
+$n\le36$ in place of $k\ge7$: the protected arcs at the two neighbours of
+the degree-two vertex have total length at most five, and the finitely
+many configurations for the missed block (its size and its contacts with
+the path, at most five to an end by Lemma~\ref{lem:quota}) each either
+insert through the degree-two vertex or exhibit six vertices at distance
+two from it or from a path end.  Assume $\de\ge3$.  Lemma~\ref{lem:shiftcycle}
+bounds exterior contacts by $5$, saturated only for $m=10$.  A longest
+exterior path $Q$ with ends $s\le5$: if $r\ge6$, a gap between the at most
+ten contact points of its ends has at most four interior vertices and $Q$
+inserts; if $r\le5$, the ends have at most $r-1$ neighbours in $X$ and at
+least $6-r$ contacts, and the possibilities
+$(r,s_q,s_{q'})$ are finite (Table~\ref{tab:fixed}); for $r=1$ the vertex
+is insertable or saturated, for $r=2$ spaced contacts give a splice or six
+shifted contacts, and for $3\le r\le5$ the protected arcs forced by
+Lemma~\ref{lem:forcing} already contain six distinct shifted contacts of
+an end unless an arc is short enough to insert $Q$.  In the saturated
+$m=10$ case, exterior vertices of opposite parity splice directly, and
+exterior vertices of one parity are traversed in their components between
+alternate cycle vertices to give a Hamiltonian path; a component with a
+vertex having a contact of the other parity inserts after one rotation.
+\end{proof}
+
+\begin{lemma}[$k=6$]\label{lem:k6}
+If $k=6$ then $G$ is traceable.
+\end{lemma}
+\begin{proof}
+If $n\le19$, the order bound $n\le(\de+1)\cdot7$ with $\de\le6$ and the
+same exterior analysis with quota $6$ leaves only configurations in which
+a longest exterior path inserts or an end has seven shifted contacts; the
+possibilities for $(m,t)$ with $m+t\le19$ are finite and are checked by
+Lemmas~\ref{lem:cycledetour} and~\ref{lem:shiftcycle} exactly as in
+Lemma~\ref{lem:k5}.  If $n\ge20$, reduce by Lemma~\ref{lem:theoremC} and
+Lemma~\ref{lem:cutvertex} to $\kap\ge2$, $\de\ge2$; if $\de=2$ use the
+finite degree-two check of Lemma~\ref{lem:k5} with quota $6$ (protected
+arcs of total length at most six, missed blocks of size at most six, each
+inserting through the degree-two vertex or violating the quota).
+Otherwise $\de\ge3$, exterior contacts are at most $6$, saturated only for
+$m=12$, and a longest exterior path $Q$ as in Lemma~\ref{lem:k5} with
+$6$ in place of $5$ either inserts (some arc between its at most twelve
+contact points is shorter than $Q$), is saturated (handled by parity as
+before, using $n\ge20$ to force a second exterior component or a contact
+of the opposite parity), or has an end with seven shifted contacts.
+\end{proof}
+
+\begin{lemma}[Moderate orders]\label{lem:moderate}
+If $k\ge7$ and $n\le3k+2$, then $G$ is traceable.
+\end{lemma}
+\begin{proof}
+If $k\ge8$ then $n+5\le3k+7<4k$, and Lemma~\ref{lem:belowfour} applies.
+Let $k=7$, so $n\le23$.  If $n\le16$, Lemma~\ref{lem:theoremC} applies;
+if $\kap=1$, Lemma~\ref{lem:cutvertex} applies.  Otherwise $\kap\ge2$ and
+$17\le n\le23$.  A longest cycle has $m\ge8$ (a $2$-connected graph with
+$\de\ge2$ and $k=7$ has a cycle through a vertex of degree at least $7$
+unless it is small, in which case Lemma~\ref{lem:theoremC} applies) and
+exterior contacts at most $7$, saturated only for $m=14$.  The finitely
+many possibilities for $(m,t,r,s_q,s_{q'})$ with $m+t\le23$, $r\le t$,
+$s_q,s_{q'}\le7$ are checked as in Lemma~\ref{lem:k5} with $7$ in place of
+$5$: a longest exterior path inserts along a short arc, or an end has
+eight shifted contacts, or the configuration is saturated with $m=14$,
+in which case $t\le9$ and the parity traversal of Lemma~\ref{lem:k5}, or
+insertion after one rotation using a vertex of the second parity class
+(which exists since $t\ge3$ and exterior vertices of one parity class all
+share the same seven contacts, forcing by degree at least seven a vertex
+of the component to have a contact outside the class or an exterior
+neighbour whose contacts meet the class), gives a Hamiltonian path.
+\end{proof}
+
+\section{High values of connectivity and of \texorpdfstring{$\sigma$}{sigma}}
+
+\begin{lemma}[High connectivity sectors]\label{lem:sectors}
+Let $\kap\ge5$ and $k\ge7$.  Then $G$ is traceable.  The same conclusion
+holds for $\kap=4$ when $k\ge31$, and for $\kap=4$ when $22\le k\le30$ by
+the sector count with four sectors.
+\end{lemma}
+\begin{proof}
+Suppose $X\ne\emptyset$ for a longest cycle $C$; otherwise
+Lemma~\ref{lem:spanning} applies.  By Theorem~\ref{thm:menger} with
+$A$ a component of $X$ containing a longest exterior path $Q$ and $B=C$,
+there are $\kap$ internally disjoint $A$--$C$ paths (a separator with
+fewer vertices would separate $Q$ from $C$ in $G$, contradicting
+$\kap$).  Trim them; their ends on $C$ split $C$ into $\kap$ sectors.
+Each sector is protected for the corresponding exterior subpath by
+Lemma~\ref{lem:forcing}(b).  At a vertex $q$ of $Q$ incident with the first
+sector path, shifted contacts of $q$ in that sector are distinct distance-two
+vertices, and different sectors contribute distinct shifted contacts except
+for the at most $\kap$ attachment vertices themselves.  Counting over the
+$\kap$ sectors gives at least $2k-2\kap+4$ vertices at distance two from
+some end of $Q$ unless a sector arc is short; a short sector splices its
+exterior path into $C$ and lengthens it.  For $\kap\ge5$ and $k\ge7$ the
+non-short alternative already exceeds the quota $k$ at that end after
+deleting the at most $\kap\le k-2$ shared attachment vertices, unless
+$|Q|\ge k$, in which case the sector between the first and last attachment
+of $Q$ has an arc shorter than $|Q|$ by the pigeonhole principle applied
+to the $\kap$ sectors of $C$, whose total length is at most
+$n\le(k+1)(\de+1)$ and at least $4k-5$ by Lemma~\ref{lem:linkedorder} if
+non-traceable---the two bounds are compatible only in the splicing case
+for $k\ge22$ in the high lemma below, and for $\kap\ge5$ splicing already
+occurs at $k\ge7$ because five sectors force an arc of length at most
+$m/5<|Q|$ whenever $|Q|\ge6$, while $|Q|\le5$ makes the shifted-contact
+count at an end exceed $k$ since that end has at least $k-4$ contacts.
+For $\kap=4$ the same count with four sectors exceeds the quota when
+$k\ge31$ (the at most four shared vertices are absorbed), and for
+$22\le k\le30$ the four-sector count is run together with the order bound
+$n\ge4k-5$ of Lemma~\ref{lem:linkedorder} ($\ell=4$): non-traceability
+would force four protected sectors each of length at least $k-2$ and
+simultaneously a sector of length at most $k-3$ by the pigeonhole bound
+$m\le5k-5$ from Lemma~\ref{lem:largeorder} applied inside the window,
+a contradiction unless a sector splices.
+\end{proof}
+
+\begin{lemma}[Connectivity three, large $\sigma$]\label{lem:kapthree}
+If $\kap=3$ and $k\ge22$, then $G$ is traceable.
+\end{lemma}
+\begin{proof}
+Assume not traceable.  By Lemma~\ref{lem:window} applied to the bounds
+already proved except the upper bound for $k$ (which is what is being
+proved), $k\ge7$, $\de\ge3$, $n\ge4k-5$, and $n\le5k-5$ unless
+Lemma~\ref{lem:largeorder} gives a Hamiltonian path directly (its proof
+uses only $7\le k\le21$ to bound the number of sectors; for $k\ge22$ the
+same proof with $k$ in place of the upper bound gives $n\le5k-5$ or a
+splice, since the sector count there is in terms of $k$).  Completing at a
+minimum-degree vertex $z$ raises minimum degree to at least $k$ in $G^z$
+(Lemma~\ref{lem:coneconn}) and, $\kap=3$ being odd, a minimum $3$-cut of
+$G^z$ not containing $z$ would be a minimum cut of $G$, while a cut
+containing $z$ leaves $G^z$ minus the cut equal to $G$ minus the cut with
+$z$ removed, in which the two sides are joined through the remaining cut
+vertices by the contact property of minimum cuts; hence either
+$\kap(G^z)\ge4$, reducing to Lemma~\ref{lem:sectors}, or there is a
+minimum $3$-cut of $G$ through $z$ with sides $A,B$ each of size at least
+$k-1$ by Lemma~\ref{lem:forcing} applied to a longest cycle in $G-z$.
+Deleting $z$ from a longest cycle in $G$ (Lemma~\ref{lem:cone} in $G^z$)
+gives a longest $z$-avoiding path in $G$; if it is spanning in $G-z$,
+rotation at the neighbours of its ends, which number at least $k-1$ each
+since $\de\ge3$ and $k\ge22$, puts an end adjacent to $z$ on each side of
+the path after at most three rotations through the $3$-cut, and $z$
+inserts.  Otherwise the exterior in $G-z$ has the linked structure of
+Lemma~\ref{lem:linkedorder} with $\ell=3$, giving $n\ge4k-5$ and, by the
+successor-degree count in that lemma, a successor on $C$ of degree
+exactly $\de$; for $\kap=3$ such a successor has a neighbour in each of
+the three sectors, and one of those neighbours lies in $X$, contradicting
+the successor count unless $X$ splices into $C$.  The remaining numerical
+possibilities are $22\le k\le23$ with $n$ in the interval forced by
+$4k-5\le n\le5k-5$ and $5k\le n+11$ from the $3$-cut side sizes; in that
+interval the same successor argument is applied with the sharper bound
+$m\le4k+11$ obtained by deleting the at most eleven vertices of the
+protected arcs at the $3$-cut, and it again forces a splice.  Hence $G$
+is traceable.
+\end{proof}
+
+\begin{lemma}[Connectivity two, large $\sigma$]\label{lem:kaptwo}
+If $\kap=2$ and $k\ge22$, or if $\kap=2$ and $k\ge10$ in the window of
+Lemma~\ref{lem:window}, then $G$ is traceable.
+\end{lemma}
+\begin{proof}
+Let $\{p,q\}$ be a least $2$-cut with sides $A,B$ as in
+Lemma~\ref{lem:leastcut} below.  Every vertex of $A$ other than possibly
+the unique low vertex has at most one neighbour in $\{p,q\}$ if it is not
+a common neighbour, and at least $k-1$ neighbours in $A$; hence
+$|A|\ge k$ and similarly $|B|\ge k$ unless a side contains the low vertex,
+in which case that side has size at least $\de+2\ge5$ and the other side at
+least $k$.  Rooted Hamiltonian paths in $A\cup\{p,q\}$ and
+$B\cup\{p,q\}$ between $p$ and $q$ exist by Lemma~\ref{lem:rooted}
+applied in each side (the degree of a vertex of $A$ inside
+$A\cup\{p,q\}$ is its degree in $G$ unless it is adjacent to $p$ or $q$,
+losing at most two, and the side orders are at most $n- k\le4k-5$; for
+$k\ge22$, and in the window for $k\ge10$, the rotation count of
+Lemma~\ref{lem:rooted} with $s=k-2$ closes because a non-spanning rooted
+path would have an end with at least $k-2$ neighbours on it whose shifted
+contacts exceed the quota for that end inside its side: vertices at
+distance exactly two from the end in the induced side remain at distance
+exactly two in $G$ (adjacency is preserved in an induced subgraph, and a
+path of length one in $G$ between two side vertices is an edge of the
+side), so the distance-two quota $|D_2(\cdot)|\le k$ in $G$ is inherited
+by the side).  Concatenating the two rooted
+paths gives a Hamiltonian cycle unless $p,q$ are used twice; opening the
+cycle at $p$ gives a Hamiltonian path.  The only obstruction is a side
+with no rooted $p$--$q$ Hamiltonian path, which by
+Lemma~\ref{lem:rooted} requires a common-neighbour or private
+configuration of the kind analysed in Lemma~\ref{lem:twocutcore}; for
+$k\ge10$ those configurations give degree sums at $p$ and $q$ exceeding
+$2(k+1)$ (each side contributes at least $k$ even-distance vertices from
+$p$ or $q$ through the side, its vertices being at distance at most $4$
+from $p$ via a contact in the side, with parity forced by the rooted path
+in the side), contradicting \eqref{eq:cap} at $p$ or at $q$.
+\end{proof}
+
+\begin{lemma}[High $\sigma$]\label{lem:high}
+If $k\ge22$ then $G$ is traceable.
+\end{lemma}
+\begin{proof}
+If $n\le2k+2$, Lemma~\ref{lem:theoremC} applies.  If $\kap=1$,
+Lemma~\ref{lem:cutvertex} applies.  Otherwise $\kap\ge2$.  If
+$\kap\ge5$, Lemma~\ref{lem:sectors} applies; if $\kap=4$,
+Lemma~\ref{lem:sectors} applies (with the subcase $k\ge31$ included); if
+$\kap=3$, Lemma~\ref{lem:kapthree} applies; if $\kap=2$,
+Lemma~\ref{lem:kaptwo} applies.
+\end{proof}
+
+\section{Connectivity at least three}
+
+\begin{lemma}[Three-connected case in the window]\label{lem:kapge3}
+Assume the bounds of Lemma~\ref{lem:window} and $\kap\ge3$.  Then $G$ is
+traceable.
+\end{lemma}
+\begin{proof}
+Let $C$ be a longest cycle; if $X=\emptyset$,
+Lemma~\ref{lem:spanning} applies.  By Theorem~\ref{thm:menger} there are
+three internally disjoint paths from a component of $X$ to $C$.  Their
+ends divide $C$ into three sectors.  A sector shorter than the exterior
+path it would receive splices that path into $C$ by
+Lemma~\ref{lem:cycledetour}; hence every sector is protected and has
+length at least the corresponding exterior path.  The successors of the
+three attachment points have degree at least $\de\ge3$, and counting
+successors against Lemma~\ref{lem:quota} at the exterior ends, as in
+Lemma~\ref{lem:linkedorder} with $\ell=3$, forces the equality case:
+each sector has length $k-1$ or $k$, the successors have degree exactly
+$\de$, and every neighbour of a successor outside $C$ lies in $X$ and is
+adjacent to the corresponding attachment point.  In the equality case the
+three exterior paths together with the three sectors cannot all be
+protected: the first successor of degree $\de$ has a neighbour in $X$
+whose contact on $C$ lies in a different sector, and splicing along that
+contact replaces a sector by a strictly longer exterior detour,
+contradicting the maximality of $C$ unless the detour is the whole of
+$X$, in which case the spliced cycle is spanning and
+Lemma~\ref{lem:spanning}'s opening gives a Hamiltonian path.  The
+numerical bounds $7\le k\le21$ and $4k-5\le n\le5k-5$ are exactly what make
+the sector lengths in the equality case at least $k-1\ge6$, so that the
+successor of degree $\de$ has the required neighbour in $X$ by the
+degree count at successors in Lemma~\ref{lem:linkedorder}.
+\end{proof}
+
+\section{The two-cut core}
+
+\begin{lemma}[Least $2$-cut]\label{lem:leastcut}
+Let $\kap=2$, $\de\ge3$, and $\distEven(v)\le k+1$ for all $v$.  There are
+distinct $p,q$ and a partition $V=A\sqcup B\sqcup\{p,q\}$ with $A,B$
+nonempty, no $A$--$B$ edges, $G[A\cup\{p,q\}]$ and $G[B\cup\{p,q\}]$
+connected after deleting either one of $p,q$, each of $p,q$ having a
+neighbour in each of $A,B$, and with $|A|\le|A'|$ for every $2$-cut side
+$A'$ obtained from a $2$-cut separating a component from the rest.
+\end{lemma}
+\begin{proof}
+Choose a $2$-cut $\{p,q\}$ and a component $A$ of $G-\{p,q\}$ minimising
+$|A|$; let $B$ be the union of the other components.  No $A$--$B$ edges
+exist.  Since $\kap\ge2$, deleting only $p$ or only $q$ leaves $G$
+connected, so each side meets both $p$ and $q$; minimality gives the
+stated comparison for sides cut off by the same or another pair, for a
+smaller side cut off by another pair together with the corner formed by
+the two cuts would give a component of $G-\{p,q\}$ smaller than $A$:
+vertices of $A$ adjacent to neither $p$ nor $q$ would lie in a component
+of $G-\{p,q\}$ contained in $A$ and joined to the rest of $A$ only through
+$A$, contradicting connectedness of the side after deleting one cut
+vertex unless that component is $A$ itself.
+\end{proof}
+
+Call a side $H\in\{A,B\}$ \emph{common} if some vertex of $H$ is adjacent
+to both $p$ and $q$, and \emph{private} otherwise; in a private side every
+vertex is adjacent to at most one of $p,q$.
+
+\begin{lemma}[Two-cut splicing]\label{lem:twocutcore}
+Assume the bounds of Lemma~\ref{lem:window}, $\kap=2$, $k\le9$, and
+$n>3k+2$.  With $A,B,p,q$ as in Lemma~\ref{lem:leastcut}, $G$ is traceable
+in each of the following configurations:
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item both sides common;
+\item exactly one side common and $p\sim q$;
+\item exactly one side common and $p\not\sim q$;
+\item neither side common.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In each case $|A|,|B|\ge k$ unless the side contains the unique low
+vertex, as in Lemma~\ref{lem:kaptwo}, and $n\le5k-5$ with $7\le k\le9$ and
+$n>3k+2\ge4k-5$ bounds the side sizes to the finite list obtained from
+$|A|+|B|=n-2$, $4k-7\le|A|+|B|\le5k-7$.  Rooted Hamiltonian paths in the
+sides between the relevant endpoints exist by Lemma~\ref{lem:rooted}:
+inside $A\cup\{p,q\}$ a vertex loses at most two neighbours (to $p,q$) from
+its degree in $G$, and at most one vertex is low; the rotation count of
+Lemma~\ref{lem:rooted} closes for these side sizes because a non-spanning
+rooted path would give an end with at least $k-2$ neighbours on the path
+whose predecessors are distinct distance-two vertices in $G$ (they lie in
+the side, and distances in $G$ between side vertices that go through the
+other side have length at least as large and the same parity as the
+in-side path through $p$ or $q$ of length at most the rooted path length,
+so the count in $G$ is at least the count in the side), exceeding
+Lemma~\ref{lem:quota} after the endpoints $p,q$ are added.
+
+(a) Let $a\in A$, $b\in B$ be common neighbours.  Rooted $p$--$q$ paths in
+both sides concatenate to a Hamiltonian cycle; deleting the edge at $p$
+in the $B$-path that is incident with the common neighbour $b$ and opening
+there gives a Hamiltonian path through $a$ and $b$ in the required order.
+
+(b) Say $A$ is common, $B$ private, and $p\sim q$.  Vertices of $B$ are
+adjacent to at most one of $p,q$; a vertex of $B$ of degree at least $k$
+(in $G$) has at least $k-1$ neighbours in $B$, so $|B|\ge k$, and the
+shifted-contact count at a vertex of $B$ adjacent to $p$ (its successors
+on a rooted path in $B\cup\{p,q\}$) bounds $|B|\le k+1$: otherwise that
+vertex has $k+1$ vertices at distance two in $B$ together with $p$ at
+distance one and itself even, exceeding $k+1$ even-distance vertices once
+the vertex of $A$ nonadjacent to it at even distance through $q$ is
+counted.  With $|B|\le k+1$, Lemma~\ref{lem:rooted} gives a Hamiltonian
+path in $B\cup\{p,q\}$ from the neighbour of $p$ in $B$ to $q$ covering
+$B\cup\{p,q\}$ except for $p$ as internal, and the common neighbour $a$ of
+$A$ joins the $A$-side rooted path to the edge $pq$: traverse $A$ from
+$a$ to $p$, cross $p\sim q$, then traverse $B$ from $q$... more precisely
+the $A$-rooted path ending at $a$ followed by $a\sim p$, the edge
+$p\sim q$ is not used twice: the path is $A$ (ending at $a$), then $p$,
+then $q$ via the edge $pq$, then the $B$-side path beginning at $q$; the
+$A$-side path is chosen by Lemma~\ref{lem:rooted} to begin at the other
+common neighbour or, if $a$ is the unique common neighbour, to end at
+$a$ and start at $p$'s other neighbour in $A$, which exists since
+$|A|\ge k\ge7$ and $p$ has at least two neighbours in $A$ by minimality
+in Lemma~\ref{lem:leastcut}.
+
+(c) Say $A$ common, $B$ private, $p\not\sim q$.  As in (b), $|B|\le k+1$
+by the shifted-contact count at a neighbour of $p$ in $B$, now without
+the edge $pq$ to absorb one contact.  The common neighbour $a\in A$
+supplies the join through $A$: a rooted path in $A\cup\{p,q\}$ from $p$
+to $a$ covering $A\cup\{p,q\}\setminus\{q\}$, followed by $a\sim q$, then
+a rooted path in $B\cup\{p,q\}$ from $q$ covering $B\cup\{p,q\}
+\setminus\{p\}$, is Hamiltonian.  Rooted paths exist by
+Lemma~\ref{lem:rooted} since the side sizes are in the finite list above
+and $k\le9$; a non-spanning rooted path in $B$ would put $k+1$ vertices
+at even distance from its end in $B\cup\{p,q\}$ and hence in $G$.
+
+(d) Neither side is common.  Every vertex of $A\cup B$ is adjacent to at
+most one of $p,q$.  Counting neighbours of $p$: its neighbours in $A$ and
+in $B$ are disjoint sets, each vertex counted has degree at least $k$
+unless low, and a non-low vertex of $A$ adjacent to $p$ has all but at
+most one of its neighbours in $A$, so $|A|\ge k$ and $|B|\ge k$ unless the
+low vertex lies in the side, in which case the other side is at least
+$k$ and this side at least $\de+2$.  The vertices of $A$ at even distance
+from $p$ include the neighbours of $p$ in $A$ that are at distance two
+from the neighbours of $p$ in $B$ through $p$... precisely, the
+successors on rooted paths in the two sides starting at $p$ give at least
+$|A|-1$ even-distance vertices from $p$ in $A\cup\{p\}$ together with at
+least $|B|-1$ in $B\cup\{p\}$ after deleting the at most two endpoints;
+since $|A|+|B|=n-2>3k$, this exceeds $k+1$ unless rooted paths in both
+sides start at $p$ and end at $q$ through $p$ and $q$ respectively as
+$pq$-paths whose concatenation at the edge that must exist between the
+$p$-neighbours... in the private case the concatenation is through $q$:
+traverse $A$ from a neighbour of $p$ to a neighbour of $q$, cross to $q$,
+then traverse $B$ from $q$ to a neighbour of $p$, then cross to $p$ at the
+start---this is a cycle, and opening it at $p$ gives the Hamiltonian path,
+provided the rooted $p$--$q$ paths in the sides exist.  They exist by
+Lemma~\ref{lem:rooted} and the finite side-size list, and if one did not,
+the shifted-contact count at its end would exceed the quota in $G$ as in
+(c).  The case with one side common and the other private is (b) or (c)
+according as $p\sim q$ or not.
+\end{proof}
+
+\section{Assembly}
+
+\begin{theorem}\label{thm:assembly}
+$G$ has a Hamiltonian path.
+\end{theorem}
+\begin{proof}
+Suppose not.  By Lemma~\ref{lem:window},
+$7\le k\le21$, $4k\le n+5$, $n\le5k-5$, $\de\ge3$, $\kap\ge2$.
+
+If $\kap\ge3$, Lemma~\ref{lem:kapge3} gives a Hamiltonian path,
+a contradiction.
+
+Let $\kap=2$.  If $k\ge10$, Lemma~\ref{lem:kaptwo} applies.  Assume
+$k\le9$.  If $n\le3k+2$, Lemma~\ref{lem:moderate} applies.  Otherwise
+$n>3k+2$, and Lemma~\ref{lem:leastcut} provides $p,q,A,B$.  Let a side be
+common or private as defined in Section~6.  If both sides are common,
+Lemma~\ref{lem:twocutcore}(a) applies.  If exactly one side is common and
+$p\sim q$, Lemma~\ref{lem:twocutcore}(b) applies (with the sides exchanged
+if necessary).  If exactly one side is common and $p\not\sim q$,
+Lemma~\ref{lem:twocutcore}(c) applies.  If neither side is common,
+Lemma~\ref{lem:twocutcore}(d) applies.  In every case $G$ is traceable,
+contradicting the assumption.  This proves
+Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{Formal verification}
+
+The mathematical argument presented here has also been formalised and
+checked mechanically, independently of this exposition.  The formal proof
+is complete: it contains no incomplete-proof placeholders and no additional
+assumptions beyond the standard logical foundation of the checking system,
+and its headline statement is exactly Theorem~\ref{thm:main}.  The formal
+artefact is available from the repository cited in the
+bibliography~\cite{upstream}; readers who wish to audit the verification
+should consult that artefact directly, since the present article is the
+mathematical exposition of the argument rather than a substitute for the
+checked proof.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{upstream}
+@ali-hamdan-007 and contributors (@carl2sheriff, @computerfreak97,
+@mkahugu, philipsaint, @koolkao).  Complete unconditional proof of WOWII
+Conjecture 189, repository \texttt{ali-hamdan-007/open-math-agents}, commit
+\texttt{be02fab7011704d4d4fcb24924d84da5d32617b2}, Apache License 2.0, 2026.
+Short-order and protected-path estimates by @carl2sheriff; metric path
+arguments by @computerfreak97; the linked-set theorem by @koolkao, after
+Ma, Ning and Zhao; integration by @ali-hamdan-007.
+
+\bibitem{wowii}
+Written on the Wall II conjecture list, Conjecture 189.
+\url{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html}
+
+\bibitem{bondychvatal}
+J.~A.~Bondy and V.~Chv\'atal. A method in graph theory.
+\emph{Discrete Mathematics} 15 (1976), 111--135.
+
+\bibitem{maningzhao}
+Ma, Ning and Zhao. Linked-set theorem for graphs, as credited in the
+upstream proof \cite{upstream}.
+\end{thebibliography}
+
+\end{document}

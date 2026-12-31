@@ -1,0 +1,495 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\gammaTwo}{\gamma_2}
+\newcommand{\NA}{\,N(A_2)}
+\setlength{\emergencystretch}{3em}
+\sloppy
+
+\title{A Counterexample to WOWII Conjecture 392e}
+\author{Rajveersinh Pardeshi and Ayan Asthana\\ (ProofGen Project)}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Keywords:} 2-domination, matching number, WOWII Conjecture~392e,
+counterexample.
+
+\begin{abstract}
+Written on the Wall II Conjecture~392e asserts that every connected graph $G$
+satisfies
+$\gammaTwo(G)\le \mu(G)+\mu(G[N(A_2)])+|A_\delta|$,
+where $\gammaTwo$ is the 2-domination number, $\mu$ is the matching number,
+$A_2$ is the set of degree-two vertices, $N(A_2)$ is its neighbour set, and
+$A_\delta$ is the set of minimum-degree vertices. We give an explicit
+connected graph $C$ on $20$ vertices for which
+$\gammaTwo(C)=11$ while
+$\mu(C)+\mu(C[N(A_2)])+|A_\delta|=9+0+1=10$.
+Hence the conjectured inequality fails. The lower bound
+$\gammaTwo(C)\ge 11$ is proved by a short case analysis, with ten leaves,
+showing that every 2-dominating set meets each of the two nine-vertex blocks
+of $C$ in at least five vertices and contains the leaf of $C$. The same block
+argument applied to a family $\mathcal F_k$ with $k$ blocks gives
+$\gammaTwo(\mathcal F_k)=5k+1$ and right-hand side $4k+2$, so equality holds
+for $k=1$ and the inequality fails for every $k\ge 2$.
+\end{abstract}
+
+\section{Introduction}
+
+Written on the Wall II (WOWII) is a list of graph-theoretic conjectures
+maintained at the University of Houston--Downtown \cite{wowii}. Conjecture~392e
+asks whether the cost of 2-domination can be bounded by two matching numbers
+and a count of minimum-degree vertices. The conjecture asserts:
+
+\begin{quote}
+For every connected graph $G$,
+\begin{equation}\label{eq:conj}
+\gammaTwo(G)\ \le\ \mu(G)\ +\ \mu\bigl(G[N(A_2)]\bigr)\ +\ |A_\delta|.
+\end{equation}
+\end{quote}
+
+We refute \eqref{eq:conj} by an explicit connected graph $C$ on $20$ vertices.
+Write $d(v)$ for the degree of $v$. The terms in \eqref{eq:conj} are as follows.
+
+\begin{definition}[2-domination]
+A set $D\subseteq V(G)$ is \emph{2-dominating} if every vertex outside $D$ has
+at least two neighbours in $D$:
+\[
+  v\notin D\ \Longrightarrow\ |N(v)\cap D|\ge 2.
+\]
+No condition is imposed on vertices inside $D$. The \emph{2-domination number}
+is $\gammaTwo(G)=\min\{|D|:D\text{ 2-dominating}\}$.
+\end{definition}
+
+\begin{definition}[Matching number]
+$\mu(G)$ is the largest number of pairwise vertex-disjoint edges of $G$.
+\end{definition}
+
+\begin{definition}[The sets $A_2$, $A_\delta$, $N(A_2)$]
+\[
+A_2=\{v:d(v)=2\},\qquad
+A_\delta=\{v:d(v)\le d(w)\text{ for every }w\},\qquad
+N(A_2)=\bigcup_{u\in A_2} N(u).
+\]
+Thus $N(A_2)$ is the union of the open neighbourhoods of the degree-two
+vertices, and $G[N(A_2)]$ is the subgraph induced by these vertices.
+\end{definition}
+
+\section{The counterexample graph}
+
+It is convenient first to describe a single nine-vertex block. A \emph{block}
+has vertices $(a,b,c,d,e,f,g,h,i)$ and the twelve internal edges
+\[
+ac,\ ad,\ bc,\ bd,\qquad ef,\ fg,\ gh,\ hi,\qquad ea,\ eb,\ ic,\ id.
+\]
+Thus $\{a,b\}$ and $\{c,d\}$ induce a $K_{2,2}$; $e$ is joined to $a,b,f$;
+$i$ is joined to $c,d,h$; and $e\!-\!f\!-\!g\!-\!h\!-\!i$ is a path. The vertex
+$g$ is distinguished as the \emph{articulation} of the block. Inside the block
+the neighbourhoods are
+\[
+\begin{aligned}
+N(a)=N(b)&=\{c,d,e\}, & N(c)=N(d)&=\{a,b,i\},\\
+N(e)&=\{a,b,f\}, & N(i)&=\{c,d,h\},\\
+N(f)&=\{e,g\}, & N(h)&=\{g,i\}, & N(g)\cap B&=\{f,h\}.
+\end{aligned}
+\]
+
+The graph $C$ has vertex set $\{0,1,\dots,19\}$. Vertex $0$ is the \emph{hub}
+and vertex $1$ is a \emph{leaf} joined only to $0$. The remaining vertices form
+two blocks
+\[
+B_1=\{2,\dots,10\},\qquad B_2=\{11,\dots,19\},
+\]
+with block labels
+$(a,b,c,d,e,f,g,h,i)=(2,3,4,5,6,7,8,9,10)$ for $B_1$ and shifted by $9$ for
+$B_2$. Each articulation is joined to the hub: $8$ to $0$ in $B_1$ and $17$ to
+$0$ in $B_2$. There are no other edges between distinct parts. Hence $C$ has
+$12+12+3=27$ edges:
+\[
+\begin{aligned}
+B_1:&2\!-\!4,\,2\!-\!5,\,3\!-\!4,\,3\!-\!5,\;
+6\!-\!7,\,7\!-\!8,\,8\!-\!9,\,9\!-\!10,\;6\!-\!2,\,6\!-\!3,\,10\!-\!4,\,10\!-\!5,\\
+B_2:&11\!-\!13,\,11\!-\!14,\,12\!-\!13,\,12\!-\!14,\;
+15\!-\!16,\,16\!-\!17,\,17\!-\!18,\,18\!-\!19,\;
+15\!-\!11,\,15\!-\!12,\,19\!-\!13,\,19\!-\!14,\\
+\text{hub}:&8\!-\!0,\quad 17\!-\!0,\quad 0\!-\!1.
+\end{aligned}
+\]
+Table~\ref{tab:adj} is read off directly from this description.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}rlrl@{}}
+\toprule
+$v$ & $N(v)$ & $v$ & $N(v)$\\
+\midrule
+0 & 1, 8, 17   & 10 & 4, 5, 9\\
+1 & 0          & 11 & 13, 14, 15\\
+2 & 4, 5, 6    & 12 & 13, 14, 15\\
+3 & 4, 5, 6    & 13 & 11, 12, 19\\
+4 & 2, 3, 10   & 14 & 11, 12, 19\\
+5 & 2, 3, 10   & 15 & 11, 12, 16\\
+6 & 2, 3, 7    & 16 & 15, 17\\
+7 & 6, 8       & 17 & 0, 16, 18\\
+8 & 0, 7, 9    & 18 & 17, 19\\
+9 & 8, 10      & 19 & 13, 14, 18\\
+\bottomrule
+\end{tabular}
+\caption{Adjacency list of $C$: the open neighbourhood $N(v)$ of every vertex.}
+\label{tab:adj}
+\end{table}
+
+\begin{proposition}[Basic data for $C$]\label{prop:basic}
+The graph $C$ is connected. Its degrees, in the order $0,1,\dots,19$, are
+\[
+3,1,3,3,3,3,3,2,3,2,3,3,3,3,3,3,2,3,2,3,
+\]
+and consequently
+\[
+A_2=\{7,9,16,18\},\qquad A_\delta=\{1\},\qquad
+N(A_2)=\{6,8,10,15,17,19\},
+\]
+so $|A_\delta|=1$.
+\end{proposition}
+
+\begin{proof}
+From the hub $0$ one reaches every vertex: $1$ directly; in $B_1$, vertex $8$
+directly, then $7$ and $9$, then $6$ and $10$, then $2,3$ via $6$ and $4,5$ via
+$10$; and in $B_2$, vertex $17$ directly, then $16$ and $18$, then $15$ and
+$19$, then $11,12$ via $15$ and $13,14$ via $19$. Hence $C$ is connected.
+
+The degree of each vertex is the size of its neighbourhood in
+Table~\ref{tab:adj}, giving the displayed sequence. The vertices of degree
+two are exactly $7,9,16,18$, so $A_2=\{7,9,16,18\}$. The unique vertex of
+degree $1$ is the leaf $1$, and every other vertex has degree $2$ or $3$; hence
+$1$ is the unique minimum-degree vertex and $A_\delta=\{1\}$. Finally
+\[
+N(7)=\{6,8\},\quad N(9)=\{8,10\},\quad
+N(16)=\{15,17\},\quad N(18)=\{17,19\},
+\]
+whose union is $\{6,8,10,15,17,19\}=N(A_2)$.
+\end{proof}
+
+\section{The parameters of \texorpdfstring{$C$}{C}}
+
+\subsection{A block bound}
+
+The key step is the following lemma. It is stated for a block in an ambient
+graph, because the same statement is used for the blocks of $C$ and for the
+family in Section~\ref{sec:family}.
+
+\begin{lemma}[Block bound]\label{lem:block}
+Let $B=\{a,b,c,d,e,f,g,h,i\}$ be a block with the internal neighbourhoods
+listed in Section~2, and suppose that $g$ has exactly one neighbour outside
+$B$, while every other vertex of $B$ has no neighbour outside $B$. If $D$ is a
+2-dominating set in the ambient graph, then $|D\cap B|\ge 5$.
+\end{lemma}
+
+\begin{proof}
+Put $S=D\cap B$, $x=|S\cap\{a,b\}|$, and $y=|S\cap\{c,d\}|$. Every vertex of
+$B$ other than $g$ has all of its neighbours in $B$, so for such a vertex
+$v\notin S$ we must have $|N(v)\cap S|\ge 2$. For $g\notin S$, at most one of
+its $D$-neighbours lies outside $B$ (the single external neighbour), so
+$|N(g)\cap S|\ge 1$. Concretely, Table~\ref{tab:adj} and the block description
+give the following local conditions:
+\[
+\begin{array}{rcl}
+a\notin S\ \text{or}\ b\notin S &\Longrightarrow& |S\cap\{c,d,e\}|\ge 2,\\
+c\notin S\ \text{or}\ d\notin S &\Longrightarrow& |S\cap\{a,b,i\}|\ge 2,\\
+e\notin S &\Longrightarrow& |S\cap\{a,b,f\}|\ge 2,\\
+i\notin S &\Longrightarrow& |S\cap\{c,d,h\}|\ge 2,\\
+f\notin S &\Longrightarrow& e,g\in S,\\
+h\notin S &\Longrightarrow& g,i\in S,\\
+g\notin S &\Longrightarrow& |S\cap\{f,h\}|\ge 1.
+\end{array}
+\]
+Three contrapositives will be used repeatedly:
+$g\notin S\Rightarrow f,h\in S$;
+$e\notin S\Rightarrow f\in S$;
+$i\notin S\Rightarrow h\in S$.
+Also, reversing the block via
+$(a,b)\leftrightarrow(c,d)$, $e\leftrightarrow i$, $f\leftrightarrow h$,
+$g\leftrightarrow g$ preserves all of these conditions, so the two mixed
+cases ``$e\in S$, $i\notin S$'' and ``$e\notin S$, $i\in S$'' are symmetric;
+we treat the first of them explicitly.
+
+\medskip
+\noindent\emph{Case 1: $g\notin S$.} Then $f,h\in S$.
+
+If $e,i\notin S$, then $e\notin S$ and $f\in S$ give $x\ge 1$, and
+$i\notin S$ and $h\in S$ give $y\ge 1$. Moreover, if $x\le 1$ then some of
+$a,b$ lies outside $S$, so $|S\cap\{c,d,e\}|\ge 2$ with $e\notin S$ forces
+$y=2$. Hence $x=2$ or $y=2$. If $x=2$ then $x+y+f+h\ge 2+1+2=5$; if $y=2$
+then likewise $x+y+f+h\ge 1+2+2=5$. Since $e,i,g\notin S$, this is $|S|\ge 5$.
+
+If $e\in S$ and $i\notin S$, then $i\notin S$ and $h\in S$ give $y\ge 1$. If
+$y\le 1$ then some of $c,d$ lies outside $S$, so $|S\cap\{a,b,i\}|\ge 2$ with
+$i\notin S$ forces $x=2$, and then $|S|\ge x+y+e+f+h\ge 2+1+1+2=6$. If
+$y=2$, then $|S|\ge y+e+f+h\ge 2+1+2=5$.
+
+If $e,i\in S$, then $x+y\ge 1$: otherwise $a\notin S$ would have only the one
+$S$-neighbour $e$ among $c,d,e$. Hence
+$|S|\ge (x+y)+e+i+f+h\ge 1+1+1+2=5$.
+
+\medskip
+\noindent\emph{Case 2: $g\in S$.}
+
+If $e,i\notin S$, then $f,h\in S$ by the contrapositives above. If $x\le 1$
+then, as in Case~1, $y=2$; hence $x=2$ or $y=2$, so $x+y\ge 2$ and
+$|S|\ge (x+y)+f+h+g\ge 2+2+1=5$.
+
+If $e\in S$ and $i\notin S$, then $h\in S$. If $y\le 1$ then some of $c,d$ lies
+outside $S$, so $|S\cap\{a,b,i\}|\ge 2$ with $i\notin S$ forces $x=2$, and
+$|S|\ge x+e+g+h\ge 2+1+1+1=5$. If $y=2$, then
+$|S|\ge y+e+g+h\ge 2+1+1+1=5$.
+
+If $e,i\in S$, split according to $f$ and $h$. If $f,h\in S$ then
+$|S|\ge e+i+g+f+h=5$. If exactly one of $f,h$ lies in $S$, then $x+y\ge 1$ as
+in Case~1, so $|S|\ge e+i+g+(f+h)+(x+y)\ge 3+1+1=5$. If $f,h\notin S$, we
+claim $x+y\ge 2$. Indeed, if $y=2$ this is clear. Otherwise $y\le 1$, so some
+of $c,d$ lies outside $S$ and $|S\cap\{a,b,i\}|\ge 2$ with $i\in S$ gives
+$x\ge 1$; if also $x=2$ we are done, and if $x=1$ then some of $a,b$ lies
+outside $S$, so $|S\cap\{c,d,e\}|\ge 2$ with $e\in S$ gives $y\ge 1$, whence
+$x+y\ge 2$. Thus $|S|\ge e+i+g+(x+y)\ge 3+2=5$.
+
+Every case gives $|S|\ge 5$, completing the proof. Counting the two mixed
+orientations separately, the tree has ten leaves: four with $g\notin S$
+($e,i$ in each of the four membership patterns) and six with $g\in S$
+(the pattern $e,i\in S$ further splitting into $f,h$ both in, exactly one
+in, and neither in).
+\end{proof}
+
+\begin{lemma}[The leaf is forced]\label{lem:leaf}
+Every 2-dominating set $D$ of $C$ contains the leaf $1$.
+\end{lemma}
+
+\begin{proof}
+The only neighbour of $1$ is $0$ (Table~\ref{tab:adj}). If $1\notin D$ then
+$|N(1)\cap D|\le 1<2$, contradicting 2-domination. Hence $1\in D$.
+\end{proof}
+
+\subsection{The 2-domination number}
+
+\begin{theorem}\label{thm:gamma}
+$\gammaTwo(C)=11$.
+\end{theorem}
+
+\begin{proof}
+\emph{Lower bound.} The vertex set is the disjoint union
+$B_1\sqcup B_2\sqcup\{0,1\}$. Each block satisfies the hypotheses of
+Lemma~\ref{lem:block} (its articulation $8$, resp.\ $17$, has the single
+external neighbour $0$), so every 2-dominating set $D$ has
+$|D\cap B_1|\ge 5$ and $|D\cap B_2|\ge 5$. By Lemma~\ref{lem:leaf}, $1\in D$,
+and $1$ lies in neither block. Therefore
+$|D|\ge 5+5+1=11$.
+
+\emph{Upper bound.} The eleven-vertex set
+\[
+D_{11}=\{1,2,3,4,7,9,11,12,15,17,19\}
+\]
+is 2-dominating. The vertices outside $D_{11}$, with their neighbours in
+$D_{11}$ read from Table~\ref{tab:adj}, are
+\[
+\begin{array}{c|c}
+v & N(v)\cap D_{11}\\ \hline
+0 & \{1,17\}\\
+5 & \{2,3\}\\
+6 & \{2,3,7\}\\
+8 & \{7,9\}\\
+10 & \{4,9\}\\
+13 & \{11,12,19\}\\
+14 & \{11,12,19\}\\
+16 & \{15,17\}\\
+18 & \{17,19\}
+\end{array}
+\]
+and each listed set has at least two elements. Hence $D_{11}$ is
+2-dominating, so $\gammaTwo(C)\le 11$, and equality follows.
+\end{proof}
+
+\subsection{The matching number}
+
+\begin{theorem}\label{thm:mu}
+$\mu(C)=9$.
+\end{theorem}
+
+\begin{proof}
+\emph{Upper bound.} Let $M$ be a matching. Partition its edges into three
+classes: those with both ends in $B_1$, those with both ends in $B_2$, and all
+remaining edges. Edges in the first class are pairwise disjoint $2$-subsets of
+the $9$-element set $B_1$; if there are $t$ of them then $2t\le 9$, so $t\le 4$.
+The same argument gives at most $4$ edges in the second class.
+
+Every remaining edge is incident with the hub $0$. Indeed, by
+Table~\ref{tab:adj}, the only neighbour of a vertex of $B_1$ outside $B_1$ is
+$0$, attained only at $8$; similarly for $B_2$ at $17$; and the only neighbour
+of $1$ is $0$. So an edge that is neither inside $B_1$ nor inside $B_2$ must
+have $0$ as an endpoint. Matching edges are pairwise disjoint, so at most one
+of them contains $0$. Hence the third class has at most one edge, and
+$|M|\le 4+4+1=9$.
+
+\emph{Lower bound.} The following nine edges are edges of $C$ (by
+Table~\ref{tab:adj}) and are pairwise disjoint, since their $18$ endpoints
+$0,8,2,4,3,5,6,7,9,10,12,13,14,19,15,16,17,18$ are all distinct:
+\[
+\{0,8\},\ \{2,4\},\ \{3,5\},\ \{6,7\},\ \{9,10\},\
+\{12,13\},\ \{14,19\},\ \{15,16\},\ \{17,18\}.
+\]
+Thus $\mu(C)\ge 9$, and equality follows.
+\end{proof}
+
+\subsection{The induced subgraph on \texorpdfstring{$N(A_2)$}{N(A2)}}
+
+\begin{proposition}\label{prop:na2}
+$\mu\bigl(C[N(A_2)]\bigr)=0$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:basic}, $N(A_2)=\{6,8,10,15,17,19\}$. From
+Table~\ref{tab:adj},
+\[
+\begin{aligned}
+N(6)&=\{2,3,7\}, & N(8)&=\{0,7,9\}, & N(10)&=\{4,5,9\},\\
+N(15)&=\{11,12,16\}, & N(17)&=\{0,16,18\}, & N(19)&=\{13,14,18\},
+\end{aligned}
+\]
+and none of these neighbourhoods meets $\{6,8,10,15,17,19\}$. Hence no two of
+its elements are adjacent in $C$: the set is independent, the induced subgraph
+has no edges, and its matching number is $0$.
+\end{proof}
+
+We can now conclude.
+
+\begin{theorem}[Main]\label{thm:main}
+Conjecture~392e is false. The connected graph $C$ satisfies
+\[
+\gammaTwo(C)=11\ >\ 10\ =\ \mu(C)+\mu\bigl(C[N(A_2)]\bigr)+|A_\delta|.
+\]
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:gamma}, $\gammaTwo(C)=11$. By Theorem~\ref{thm:mu},
+$\mu(C)=9$. By Proposition~\ref{prop:na2}, $\mu(C[N(A_2)])=0$, and by
+Proposition~\ref{prop:basic}, $|A_\delta|=1$. Hence
+$\mu(C)+\mu(C[N(A_2)])+|A_\delta|=9+0+1=10<11=\gammaTwo(C)$, contradicting
+\eqref{eq:conj} for the connected graph $C$.
+\end{proof}
+
+\section{A family with \texorpdfstring{$k$}{k} blocks}\label{sec:family}
+
+The construction generalises. For $k\ge 1$, let $\mathcal F_k$ consist of a hub
+$h$, a leaf $p$ joined only to $h$, and $k$ disjoint blocks with labels
+$(a_j,b_j,c_j,d_j,e_j,f_j,g_j,h_j,i_j)$, $j=1,\dots,k$, where each articulation
+$g_j$ is joined to $h$ and there are no other edges between blocks. Then
+$\mathcal F_2=C$.
+
+\begin{proposition}\label{prop:family}
+For every $k\ge 1$,
+\[
+\gammaTwo(\mathcal F_k)=5k+1,\qquad \mu(\mathcal F_k)=4k+1,\qquad
+\mu\bigl(\mathcal F_k[N(A_2)]\bigr)=0,\qquad |A_\delta|=1.
+\]
+Hence the right-hand side of \eqref{eq:conj} is $4k+2$; it equals
+$\gammaTwo(\mathcal F_k)$ for $k=1$ and is smaller by $k-1$ for every $k\ge 2$.
+\end{proposition}
+
+\begin{proof}
+\emph{2-domination.} The leaf $p$ has the single neighbour $h$, so as in
+Lemma~\ref{lem:leaf} every 2-dominating set contains $p$. Each block satisfies
+the hypotheses of Lemma~\ref{lem:block} (the articulation $g_j$ has the single
+external neighbour $h$), so every 2-dominating set meets each block in at least
+five vertices. The blocks and $\{p\}$ are disjoint, giving
+$\gammaTwo(\mathcal F_k)\ge 5k+1$.
+
+For the reverse inequality, in block labels $(a,b,c,d,e,f,g,h,i)$ the two
+$5$-sets $P=\{a,b,c,f,h\}$ and $Q=\{a,b,e,g,i\}$ both 2-dominate their block
+internally: outside $P$, the vertices $d,e,g,i$ have in-$P$ neighbours
+$\{a,b\}$, $\{a,b,f\}$, $\{f,h\}$, $\{c,h\}$ respectively; outside $Q$, the
+vertices $c,d,f,h$ have in-$Q$ neighbours $\{a,b,i\}$, $\{a,b,i\}$, $\{e,g\}$,
+$\{g,i\}$ respectively. Take $p$, take $Q$ in block~$1$, and take $P$ in every
+other block, for a total of $5k+1$ vertices. The hub $h$ is outside this set
+but has the two neighbours $p$ and $g_1$ in it, and every other outside vertex
+is 2-dominated block-locally as just checked. Hence
+$\gammaTwo(\mathcal F_k)=5k+1$.
+
+\emph{Matching number.} At most four edges of a matching lie inside each
+$9$-vertex block, as in Theorem~\ref{thm:mu}, and every other edge is incident
+with $h$ (the only edges leaving a block are $g_jh$, and the only other edge is
+$hp$), so at most one such edge occurs; thus $\mu(\mathcal F_k)\le 4k+1$. This
+is attained by $\{h,g_1\}$ together with the four disjoint internal edges
+$a_jc_j$, $b_jd_j$, $e_jf_j$, $h_ji_j$ in each block, giving $1+4k$ pairwise
+disjoint edges.
+
+\emph{The sets $A_\delta$ and $N(A_2)$.} Within a block the degrees are $3$
+for $a,b,c,d,e,i$ and $g$ (counting the edge to $h$), and $2$ for $f,h$. The
+hub has degree $k+1\ge 2$ and the leaf $p$ has degree $1$, so $p$ is the unique
+minimum-degree vertex and $A_\delta=\{p\}$. The degree-two vertices are
+$f_j,h_j$ for each $j$, together with the hub when $k=1$. Hence $N(A_2)$ is
+$\bigcup_j\{e_j,g_j,i_j\}$, with the extra vertex $p$ when $k=1$. No edge lies
+inside a triple $\{e_j,g_j,i_j\}$ (their neighbourhoods are
+$\{a_j,b_j,f_j\}$, $\{f_j,h_j,h\}$, $\{c_j,d_j,h_j\}$), there are no edges
+between blocks, and $p$ is joined only to $h\notin N(A_2)$ when $k=1$. So
+$N(A_2)$ is independent and $\mu(\mathcal F_k[N(A_2)])=0$.
+
+Therefore the right-hand side of \eqref{eq:conj} is $(4k+1)+0+1=4k+2$, while
+$\gammaTwo(\mathcal F_k)=5k+1$; the difference is $k-1$, which is $0$ exactly
+when $k=1$.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$k$ & $|V(\mathcal F_k)|$ & $\gammaTwo(\mathcal F_k)$ &
+$\mu+\mu(N(A_2))+|A_\delta|$\\
+\midrule
+1 & 11 & 6  & $5+0+1=6$ (equality)\\
+2 & 20 & 11 & $9+0+1=10$ (the graph $C$)\\
+$k\ge2$ & $9k+2$ & $5k+1$ & $4k+2$ (deficit $k-1$)\\
+\bottomrule
+\end{tabular}
+\caption{The family $\mathcal F_k$: sharp at $k=1$, a counterexample for
+every $k\ge 2$.}
+\label{tab:family}
+\end{table}
+
+Thus $C=\mathcal F_2$ is the smallest member of the family violating
+\eqref{eq:conj}.
+
+\section{Formal verification}
+
+The finite claims above were also kernel-verified in Lean~4. The audit found
+only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound}, with no sorry and no additional axioms.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{wowii}
+Written on the Wall II. Department of Mathematics and Statistics,
+University of Houston--Downtown.
+\url{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html}
+(WOWII Conjecture~392e source list.)
+
+\end{thebibliography}
+
+\end{document}
