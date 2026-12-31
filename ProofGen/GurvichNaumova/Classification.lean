@@ -3993,4 +3993,102 @@ private lemma balancedPartition_insert_block {S : Finset ℤ}
   · rw [Finset.biUnion_insert, hB.2.2]
     exact Finset.union_comm A S
 
+/-- Cast identity for the even-case pair-sum reindex. -/
+private lemma even_shift_arith (M i : ℕ) (hM : 1 ≤ M) :
+    (((2 * M - 1 + 2 * i : ℕ) : ℤ) - (4 * (M : ℤ) + 1)) =
+      2 * ((i : ℤ) - (M : ℤ) - 1) := by
+  have h1 : ((2 * M - 1 : ℕ) : ℤ) = 2 * (M : ℤ) - 1 := by
+    rw [Nat.cast_sub (by omega : 1 ≤ 2 * M)]; push_cast; ring
+  have h2 : ((2 * M - 1 + 2 * i : ℕ) : ℤ) =
+      ((2 * M - 1 : ℕ) : ℤ) + 2 * (i : ℤ) := by push_cast; ring
+  rw [h2, h1]; ring
+
+/-- The even-case Δ-set decomposes as the special triple plus the scaled
+    balanced interval `2·[-(M-2), M-2]`. -/
+private lemma even_delta_eq (M : ℕ) (hM5 : 5 ≤ M) {Mt : Finset (Finset ℕ)}
+    (hMt : IsKMatching (2 * M - 1) Mt) :
+    DeltaSet (2 * M) Mt =
+      (Finset.Icc (-((M - 2 : ℕ) : ℤ)) ((M - 2 : ℕ) : ℤ)).image (fun t => 2 * t) ∪
+      ({-2 * (M : ℤ), -((2 * M - 2 : ℕ) : ℤ), 4 * (M : ℤ) - 2} : Finset ℤ) := by
+  have hk : (2 * M - 1 : ℕ) + 1 = 2 * M := by omega
+  have hC : (2 * (2 * M) + 1 : ℤ) = 4 * (M : ℤ) + 1 := by push_cast; ring
+  have hO : ((2 * (2 * M) - 2 : ℕ) : ℤ) = 4 * (M : ℤ) - 2 := by
+    rw [Nat.cast_sub (by omega : 2 ≤ 2 * (2 * M))]; push_cast; ring
+  -- integer pair sums equal casts of natural pair sums
+  have hshift :
+      Mt.image (fun A => A.sum (fun x => (x : ℤ)) - (2 * (2 * M) + 1 : ℤ)) =
+      (Sk (2 * M - 1)).image (fun s : ℕ => (s : ℤ) - (4 * (M : ℤ) + 1)) := by
+    have himg1 : Mt.image (fun A => A.sum (fun x => (x : ℤ)) - (2 * (2 * M) + 1 : ℤ)) =
+        Mt.image (fun A => ((A.sum id : ℕ) : ℤ) - (4 * (M : ℤ) + 1)) := by
+      apply Finset.image_congr
+      intro A _
+      simp [Nat.cast_sum, hC]
+    rw [himg1]
+    have himg2 : (Mt.image (fun A => A.sum id)).image
+          (fun s : ℕ => (s : ℤ) - (4 * (M : ℤ) + 1)) =
+        Mt.image (fun A => ((A.sum id : ℕ) : ℤ) - (4 * (M : ℤ) + 1)) := by
+      rw [Finset.image_image]
+      rfl
+    rw [← himg2, hMt.2.2.2]
+  unfold DeltaSet
+  rw [hO]
+  simp only [show (2 * ↑(2 * M) + 1 : ℤ) = (2 * (2 * (M : ℤ)) + 1) from by
+    push_cast; ring]
+  rw [hshift]
+  -- reindex the Sk arithmetic progression
+  have hreindex :
+      (Sk (2 * M - 1)).image (fun s : ℕ => (s : ℤ) - (4 * (M : ℤ) + 1)) =
+      (Finset.Icc (-(M : ℤ)) ((M - 2 : ℕ) : ℤ)).image (fun t => 2 * t) := by
+    unfold Sk
+    rw [Finset.image_image]
+    apply Finset.ext
+    intro z
+    simp only [Finset.mem_image, Finset.mem_Icc]
+    constructor
+    · rintro ⟨i, ⟨hi1, hi2⟩, rfl⟩
+      refine ⟨(i : ℤ) - (M : ℤ) - 1, ?_, ?_⟩
+      · constructor <;> omega
+      · simp only [Function.comp_apply]
+        exact (even_shift_arith M i (by omega)).symm
+    · rintro ⟨t, ⟨ht1, ht2⟩, rfl⟩
+      have hnonneg : 0 ≤ t + (M : ℤ) + 1 := by omega
+      let i : ℕ := (t + (M : ℤ) + 1).toNat
+      have hi : (i : ℤ) = t + (M : ℤ) + 1 := by
+        simp [i, Int.toNat_of_nonneg hnonneg]
+      refine ⟨i, ⟨?_, ?_⟩, ?_⟩
+      · omega
+      · omega
+      · simp only [Function.comp_apply]
+        rw [even_shift_arith M i (by omega), hi]; ring
+  rw [hreindex]
+  -- split off the two low endpoints -M and -(M-1)
+  have hsplit :
+      (Finset.Icc (-(M : ℤ)) ((M - 2 : ℕ) : ℤ)).image (fun t => 2 * t) =
+      ({-2 * (M : ℤ), -((2 * M - 2 : ℕ) : ℤ)} : Finset ℤ) ∪
+      (Finset.Icc (-((M - 2 : ℕ) : ℤ)) ((M - 2 : ℕ) : ℤ)).image (fun t => 2 * t) := by
+    apply Finset.ext
+    intro z
+    simp only [Finset.mem_image, Finset.mem_Icc, Finset.mem_union,
+      Finset.mem_insert, Finset.mem_singleton]
+    constructor
+    · rintro ⟨t, ⟨t1, t2⟩, rfl⟩
+      by_cases h1 : t = -(M : ℤ)
+      · left; left; subst h1; ring
+      by_cases h2 : t = -((M : ℤ) - 1)
+      · left; right; subst h2
+        have : -((2 * M - 2 : ℕ) : ℤ) = 2 * (-((M : ℤ) - 1)) := by
+          rw [Nat.cast_sub (by omega : 2 ≤ 2 * M)]; push_cast; ring
+        rw [this]
+      · right
+        refine ⟨t, ⟨by omega, by omega⟩, rfl⟩
+    · rintro ((rfl | rfl) | ⟨t, ht, rfl⟩)
+      · exact ⟨-(M : ℤ), ⟨by omega, by omega⟩, by ring⟩
+      · refine ⟨-((M : ℤ) - 1), ⟨by omega, by omega⟩, ?_⟩
+        rw [Nat.cast_sub (by omega : 2 ≤ 2 * M)]; push_cast; ring
+      · exact ⟨t, ⟨by omega, by omega⟩, rfl⟩
+  rw [hsplit]
+  ext z
+  simp only [Finset.mem_union, Finset.mem_insert, Finset.mem_singleton]
+  tauto
+
 end ProofGen.GurvichNaumova
