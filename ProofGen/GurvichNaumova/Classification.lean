@@ -4208,4 +4208,241 @@ theorem inv_config_even_three (N : ℕ) (hN10 : 10 ≤ N) (hEven : N % 2 = 0)
 
 #print axioms ProofGen.GurvichNaumova.inv_config_even_three
 
+/-- Adjacent involution matching on `[1,4M]`: pairs `{2r-1, 2r}`, `1 ≤ r ≤ 2M`. -/
+private def Madj (M : ℕ) : Finset (Finset ℕ) :=
+  (Finset.Icc 1 (2 * M)).image (fun r => ({2 * r - 1, 2 * r} : Finset ℕ))
+
+/-- Arithmetic identity for an adjacent pair sum. -/
+private lemma odd_shift_arith (M r : ℕ) (hr : 1 ≤ r) :
+    (((4 * r - 1 : ℕ) : ℤ) - (4 * (M : ℤ) + 3)) =
+      4 * ((r : ℤ) - (M : ℤ) - 1) := by
+  have h1 : ((4 * r - 1 : ℕ) : ℤ) = 4 * (r : ℤ) - 1 := by
+    rw [Nat.cast_sub (by omega : 1 ≤ 4 * r)]; push_cast; ring
+  rw [h1]; ring
+
+/-- Structural facts for the adjacent matching. -/
+private lemma Madj_facts (M : ℕ) (hM : 1 ≤ M) :
+    (∀ A ∈ Madj M, A.card = 2 ∧ A ⊆ Finset.Icc 1 (4 * M)) ∧
+    (∀ A ∈ Madj M, ∀ C ∈ Madj M, A ≠ C → Disjoint A C) ∧
+    (Madj M).biUnion id = Finset.Icc 1 (4 * M) ∧
+    ((Madj M).image (fun A => A.sum id)).card = (Madj M).card ∧
+    (Madj M).card = 2 * M := by
+  have hpinj : Set.InjOn (fun r => ({2 * r - 1, 2 * r} : Finset ℕ))
+      (Finset.Icc 1 (2 * M)) := by
+    intro r hr s hs h
+    have hm0 : 2 * r - 1 ∈ ({2 * r - 1, 2 * r} : Finset ℕ) := by simp
+    have hm1 : 2 * r - 1 ∈ ({2 * s - 1, 2 * s} : Finset ℕ) := by
+      simpa [h] using hm0
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hm1 <;> omega
+  have hdom : (Finset.Icc 1 (2 * M)).card = 2 * M := by
+    have heq : Finset.Icc 1 (2 * M) = (Finset.range (2 * M)).image (fun t => t + 1) := by
+      ext x
+      simp only [Finset.mem_Icc, Finset.mem_image, Finset.mem_range]
+      constructor
+      · rintro ⟨h1, h2⟩; exact ⟨x - 1, by omega, by omega⟩
+      · rintro ⟨t, ht, rfl⟩; omega
+    rw [heq, Finset.card_image_of_injective _ (fun a b h => by omega), Finset.card_range]
+  have hcard : (Madj M).card = 2 * M := by
+    unfold Madj; rw [Finset.card_image_of_injOn hpinj, hdom]
+  refine ⟨?_, ?_, ?_, ?_, hcard⟩
+  · intro A hA
+    rcases Finset.mem_image.mp hA with ⟨r, hr, rfl⟩
+    have hr1 := (Finset.mem_Icc.mp hr).1
+    have hr2 := (Finset.mem_Icc.mp hr).2
+    refine ⟨Finset.card_pair (by omega), ?_⟩
+    intro x hx
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+    rcases hx with rfl | rfl <;> exact Finset.mem_Icc.mpr ⟨by omega, by omega⟩
+  · intro A hA C hC hne
+    rcases Finset.mem_image.mp hA with ⟨r, hr, rfl⟩
+    rcases Finset.mem_image.mp hC with ⟨s, hs, rfl⟩
+    have hrs : r ≠ s := by intro h; apply hne; rw [h]
+    rw [Finset.disjoint_left]
+    intro x hxr hxs
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hxr hxs <;>
+      rcases hxr with rfl | rfl <;> rcases hxs with h | h <;> omega
+  · ext x
+    constructor
+    · intro hx
+      rcases Finset.mem_biUnion.mp hx with ⟨A, hA, hxA⟩
+      rcases Finset.mem_image.mp hA with ⟨r, hr, rfl⟩
+      have hx' : x = 2 * r - 1 ∨ x = 2 * r := by
+        simpa [Finset.mem_insert, Finset.mem_singleton] using hxA
+      have hr1 := (Finset.mem_Icc.mp hr).1
+      have hr2 := (Finset.mem_Icc.mp hr).2
+      rcases hx' with rfl | rfl <;> exact Finset.mem_Icc.mpr ⟨by omega, by omega⟩
+    · intro hx
+      have hx1 := (Finset.mem_Icc.mp hx).1
+      have hx2 := (Finset.mem_Icc.mp hx).2
+      by_cases he : x % 2 = 0
+      · have hd : 2 ∣ x := Nat.dvd_of_mod_eq_zero he
+        obtain ⟨r, rfl⟩ := hd
+        have hr : r ∈ Finset.Icc 1 (2 * M) := Finset.mem_Icc.mpr ⟨by omega, by omega⟩
+        refine Finset.mem_biUnion.mpr ⟨{2 * r - 1, 2 * r}, ?_, by simp⟩
+        exact Finset.mem_image.mpr ⟨r, hr, rfl⟩
+      · have ho : x % 2 = 1 := by omega
+        have hodd : Odd x := Nat.odd_iff.mpr ho
+        obtain ⟨r, rfl⟩ := hodd
+        have hs : r + 1 ∈ Finset.Icc 1 (2 * M) := Finset.mem_Icc.mpr ⟨by omega, by omega⟩
+        refine Finset.mem_biUnion.mpr ⟨{2 * r + 1, 2 * r + 2}, ?_, by simp⟩
+        have heq : ({2 * r + 1, 2 * r + 2} : Finset ℕ) =
+            {2 * (r + 1) - 1, 2 * (r + 1)} := by
+          ext y; simp; omega
+        rw [heq]
+        exact Finset.mem_image.mpr ⟨r + 1, hs, rfl⟩
+  · have hsumimg : (Madj M).image (fun A => A.sum id) =
+        (Finset.Icc 1 (2 * M)).image (fun r => 4 * r - 1) := by
+      unfold Madj
+      rw [Finset.image_image]
+      apply Finset.image_congr
+      intro r hr
+      have hr1 := (Finset.mem_Icc.mp hr).1
+      have hne : 2 * r - 1 ≠ 2 * r := by omega
+      have hsum : (2 * r - 1) + 2 * r = 4 * r - 1 := by omega
+      simp only [Function.comp_apply]
+      rw [pair_sum hne, hsum]
+    rw [hsumimg, Finset.card_image_of_injOn, hdom, hcard]
+    intro r hr s hs h
+    have hr1 := (Finset.mem_Icc.mp hr).1
+    have hs1 := (Finset.mem_Icc.mp hs).1
+    have h4 : 4 * r = 4 * s := by
+      have h' : 4 * r - 1 = 4 * s - 1 := h
+      omega
+    exact Nat.mul_left_cancel (by norm_num) h4
+
+/-- For the adjacent matching, `Δ = 4·[-M, M]`. -/
+private lemma odd_delta_eq (M : ℕ) (hM : 1 ≤ M) :
+    DeltaSet (2 * M + 1) (Madj M) =
+      (Finset.Icc (-(M : ℤ)) (M : ℤ)).image (fun t => 4 * t) := by
+  have hO : ((2 * (2 * M + 1) - 2 : ℕ) : ℤ) = 4 * (M : ℤ) := by
+    rw [Nat.cast_sub (by omega : 2 ≤ 2 * (2 * M + 1))]; push_cast; ring
+  have hsumimg : (Madj M).image (fun A => A.sum id) =
+      (Finset.Icc 1 (2 * M)).image (fun r => 4 * r - 1) := by
+    unfold Madj
+    rw [Finset.image_image]
+    apply Finset.image_congr
+    intro r hr
+    have hr1 := (Finset.mem_Icc.mp hr).1
+    have hne : 2 * r - 1 ≠ 2 * r := by omega
+    have hsum : (2 * r - 1) + 2 * r = 4 * r - 1 := by omega
+    simp only [Function.comp_apply]
+    rw [pair_sum hne, hsum]
+  have hshift :
+      (Madj M).image (fun A => A.sum (fun x => (x : ℤ)) - (2 * (2 * M + 1) + 1 : ℤ)) =
+      (Finset.Icc 1 (2 * M)).image (fun (r : ℕ) => 4 * ((r : ℤ) - (M : ℤ) - 1)) := by
+    have hC : (2 * (2 * M + 1) + 1 : ℤ) = 4 * (M : ℤ) + 3 := by push_cast; ring
+    have himg1 : (Madj M).image
+          (fun A => A.sum (fun x => (x : ℤ)) - (2 * (2 * M + 1) + 1 : ℤ)) =
+        (Madj M).image (fun A => ((A.sum id : ℕ) : ℤ) - (4 * (M : ℤ) + 3)) := by
+      apply Finset.image_congr
+      intro A _
+      simp [Nat.cast_sum, hC]
+    rw [himg1]
+    have himg2 : ((Madj M).image (fun A => A.sum id)).image
+          (fun s : ℕ => (s : ℤ) - (4 * (M : ℤ) + 3)) =
+        (Madj M).image (fun A => ((A.sum id : ℕ) : ℤ) - (4 * (M : ℤ) + 3)) := by
+      rw [Finset.image_image]; rfl
+    rw [← himg2, hsumimg, Finset.image_image]
+    apply Finset.image_congr
+    intro r hr
+    have hr1 := (Finset.mem_Icc.mp hr).1
+    exact odd_shift_arith M r hr1
+  unfold DeltaSet
+  rw [hO]
+  simp only [show (2 * ↑(2 * M + 1) + 1 : ℤ) = (2 * (2 * (M : ℤ) + 1) + 1) from by
+    push_cast; ring]
+  rw [hshift]
+  apply Finset.ext
+  intro z
+  simp only [Finset.mem_union, Finset.mem_singleton, Finset.mem_image, Finset.mem_Icc]
+  constructor
+  · rintro (rfl | ⟨r, ⟨hr1, hr2⟩, rfl⟩)
+    · exact ⟨(M : ℤ), by constructor <;> omega, by ring⟩
+    · refine ⟨(r : ℤ) - (M : ℤ) - 1, ⟨by omega, by omega⟩, by ring⟩
+  · rintro ⟨t, ⟨ht1, ht2⟩, rfl⟩
+    by_cases htM : t = (M : ℤ)
+    · left; subst htM; ring
+    · right
+      have htn : 0 ≤ t + (M : ℤ) + 1 := by omega
+      let r : ℕ := (t + (M : ℤ) + 1).toNat
+      have hr : (r : ℤ) = t + (M : ℤ) + 1 := by
+        simp [r, Int.toNat_of_nonneg htn]
+      refine ⟨r, ⟨by omega, by omega⟩, ?_⟩
+      rw [hr]; ring
+
+/-- Scaling a balanced partition of `[-M,M]` by 4 gives an involution config
+    for the adjacent matching. -/
+private theorem odd_config_of_partition (M : ℕ) (hM : 1 ≤ M)
+    {C : Finset (Finset ℤ)}
+    (hC : IsBalancedPartition (Finset.Icc (-(M : ℤ)) (M : ℤ)) C) :
+    IsInvConfig (2 * M + 1) (Madj M)
+      (C.image (fun A => A.image (fun z => 4 * z))) := by
+  obtain ⟨f1, f2, f3, f4, f5⟩ := Madj_facts M hM
+  have hDelta := odd_delta_eq M hM
+  have hScale := scale_balanced_partition (by norm_num : (4 : ℤ) ≠ 0) hC
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro A hA
+    have h := f1 A hA
+    exact ⟨h.1, by
+      have he : 2 * (2 * M + 1) - 2 = 4 * M := by omega
+      rw [he]; exact h.2⟩
+  · exact f2
+  · rw [f3, show 2 * (2 * M + 1) - 2 = 4 * M from by omega]
+  · exact f4
+  · exact f5
+  · rw [hDelta]
+    rw [Finset.card_image_of_injective _ (fun a b h => by linarith)]
+    rw [Int.card_Icc]
+    have hc : (M : ℤ) + 1 - (-(M : ℤ)) = ((2 * M + 1 : ℕ) : ℤ) := by push_cast; ring
+    rw [hc, Int.toNat_natCast]
+  · rw [hDelta]; exact hScale
+  · intro δ hδ
+    rw [hDelta] at hδ
+    rcases Finset.mem_image.mp hδ with ⟨t, ht, rfl⟩
+    have ht1 := (Finset.mem_Icc.mp ht).1
+    have ht2 := (Finset.mem_Icc.mp ht).2
+    constructor
+    · rw [abs_le]; constructor <;> omega
+    · intro _; exact ⟨2 * t, by ring⟩
+
+/-- Scaling by a nonzero integer is injective on families of blocks. -/
+private lemma scale_family_inj {c : ℤ} (hc : c ≠ 0) {B C : Finset (Finset ℤ)}
+    (h : B.image (fun A => A.image (fun z => c * z)) =
+         C.image (fun A => A.image (fun z => c * z))) : B = C := by
+  have hblock : Function.Injective (fun A : Finset ℤ => A.image (fun z => c * z)) :=
+    Finset.image_injective (fun x y hxy => mul_left_cancel₀ hc hxy)
+  exact Finset.image_injective hblock h
+
+/-- Lemma 4, odd `N = 2M+1 ≥ 19` (`M ≥ 9`, `M ≡ 0 mod 3`): the adjacent
+    involution with the three scaled partitions `4·B_i(M)` (from `b(M) ≥ 3`)
+    gives three pairwise-distinct configurations. -/
+theorem inv_config_odd_three (M : ℕ) (hM9 : 9 ≤ M) (hmod : M % 3 = 0) :
+    ∃ (C1 C2 C3 : Finset (Finset ℤ)),
+      IsInvConfig (2 * M + 1) (Madj M) C1 ∧
+      IsInvConfig (2 * M + 1) (Madj M) C2 ∧
+      IsInvConfig (2 * M + 1) (Madj M) C3 ∧
+      C1 ≠ C2 ∧ C1 ≠ C3 ∧ C2 ≠ C3 := by
+  have hb : 3 ≤ b M := b_ge_three (by omega) (by omega)
+  have hcard : 3 ≤ (balancedPartitions M).card := hb
+  obtain ⟨t, hts, htcard⟩ := Finset.exists_subset_card_eq hcard
+  obtain ⟨B1, B2, B3, h12, h13, h23, rfl⟩ := Finset.card_eq_three.mp htcard
+  have hB1 : B1 ∈ balancedPartitions M := hts (by simp)
+  have hB2 : B2 ∈ balancedPartitions M := hts (by simp)
+  have hB3 : B3 ∈ balancedPartitions M := hts (by simp)
+  have hp1 := mem_balancedPartitions_iff.mp hB1
+  have hp2 := mem_balancedPartitions_iff.mp hB2
+  have hp3 := mem_balancedPartitions_iff.mp hB3
+  let C1 := B1.image (fun A => A.image (fun z => 4 * z))
+  let C2 := B2.image (fun A => A.image (fun z => 4 * z))
+  let C3 := B3.image (fun A => A.image (fun z => 4 * z))
+  refine ⟨C1, C2, C3, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · exact odd_config_of_partition M (by omega) hp1
+  · exact odd_config_of_partition M (by omega) hp2
+  · exact odd_config_of_partition M (by omega) hp3
+  · intro h; exact h12 (scale_family_inj (by norm_num) h)
+  · intro h; exact h13 (scale_family_inj (by norm_num) h)
+  · intro h; exact h23 (scale_family_inj (by norm_num) h)
+
+#print axioms ProofGen.GurvichNaumova.inv_config_odd_three
+
 end ProofGen.GurvichNaumova
