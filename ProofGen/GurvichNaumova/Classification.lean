@@ -4504,4 +4504,52 @@ private lemma Wn_admissible (T j t : ℕ) (ht : 1 ≤ t) (hT : T = 3 ^ t)
 
 #print axioms ProofGen.GurvichNaumova.Wn_admissible
 
+/-- Good partitions of two disjoint sets combine into a good partition of the union. -/
+private lemma good_partition_union {S T : Finset ℕ} {P Q : Finset (Finset ℕ)}
+    (hS : IsGoodPartition S P) (hT : IsGoodPartition T Q) (hdisj : Disjoint S T) :
+    IsGoodPartition (S ∪ T) (P ∪ Q) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro A hA
+    rcases Finset.mem_union.mp hA with hA | hA
+    · exact hS.1 A hA
+    · exact hT.1 A hA
+  · intro A hA B hB hne
+    rcases Finset.mem_union.mp hA with hA | hA <;>
+      rcases Finset.mem_union.mp hB with hB | hB
+    · exact hS.2.1 A hA B hB hne
+    · have hAS : A ⊆ S := part_subset hS hA
+      have hBT : B ⊆ T := part_subset hT hB
+      rw [Finset.disjoint_left]
+      intro x hxA hxB
+      exact (Finset.disjoint_left.mp hdisj) (hAS hxA) (hBT hxB)
+    · have hAT : A ⊆ T := part_subset hT hA
+      have hBS : B ⊆ S := part_subset hS hB
+      rw [Finset.disjoint_left]
+      intro x hxA hxB
+      exact (Finset.disjoint_left.mp hdisj) (hBS hxB) (hAT hxA)
+    · exact hT.2.1 A hA B hB hne
+  · have hdist : (P ∪ Q).biUnion id = P.biUnion id ∪ Q.biUnion id := by
+      ext x
+      simp only [Finset.mem_biUnion, Finset.mem_union]
+      constructor
+      · rintro ⟨A, hA | hA, hxA⟩
+        · exact Or.inl ⟨A, hA, hxA⟩
+        · exact Or.inr ⟨A, hA, hxA⟩
+      · rintro (⟨A, hA, hxA⟩ | ⟨A, hA, hxA⟩)
+        · exact ⟨A, Or.inl hA, hxA⟩
+        · exact ⟨A, Or.inr hA, hxA⟩
+    rw [hdist, hS.2.2, hT.2.2]
+
+/-- Good partitions of three pairwise-disjoint sets combine into one good partition. -/
+private lemma good_partition_union3 {S T U : Finset ℕ}
+    {P Q R : Finset (Finset ℕ)}
+    (hS : IsGoodPartition S P) (hT : IsGoodPartition T Q) (hU : IsGoodPartition U R)
+    (hST : Disjoint S T) (hSU : Disjoint S U) (hTU : Disjoint T U) :
+    IsGoodPartition (S ∪ T ∪ U) (P ∪ Q ∪ R) := by
+  have hSTU : Disjoint (S ∪ T) U := by
+    rw [Finset.disjoint_union_left]
+    exact ⟨hSU, hTU⟩
+  have h12 : IsGoodPartition (S ∪ T) (P ∪ Q) := good_partition_union hS hT hST
+  exact good_partition_union h12 hU hSTU
+
 end ProofGen.GurvichNaumova
