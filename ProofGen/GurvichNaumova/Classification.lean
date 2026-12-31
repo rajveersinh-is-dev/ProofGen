@@ -2847,4 +2847,949 @@ theorem exists_alt_matching (k : ℕ) (hk : 3 ≤ k) (hk4 : k ≠ 4) :
 
 #print axioms ProofGen.GurvichNaumova.exists_alt_matching
 
+private def BalC (k i : ℕ) : Finset ℤ :=
+  {(-((3 * k + 1 - i : ℕ) : ℤ)), ((1 + i : ℕ) : ℤ), ((3 * k - 2 * i : ℕ) : ℤ)}
+
+private def BalD (k i : ℕ) : Finset ℤ :=
+  {(-((2 * k + 1 - i : ℕ) : ℤ)), (-((k - i : ℕ) : ℤ)), ((3 * k + 1 - 2 * i : ℕ) : ℤ)}
+
+/-- The zero-sum triple `{-x, -y, x+y}` associated to a matching pair `{x,y}`. -/
+private def negPairTriple (P : Finset ℕ) : Finset ℤ :=
+  P.image (fun x : ℕ => -((x : ℤ))) ∪ {((P.sum id : ℕ) : ℤ)}
+
+/-- A three-element set of distinct integers summing to zero is a balanced block. -/
+private lemma balancedBlock_of_triple {a b c : ℤ}
+    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) (hsum : a + b + c = 0) :
+    IsBalancedBlock ({a, b, c} : Finset ℤ) := by
+  right
+  constructor
+  · simp [hab, hac, hbc]
+  · have h1 : a ∉ ({b, c} : Finset ℤ) := by simp [hab, hac]
+    have h2 : b ∉ ({c} : Finset ℤ) := by simp [hbc]
+    rw [Finset.sum_insert h1, Finset.sum_insert h2, Finset.sum_singleton]
+    linarith
+
+private lemma BalC_block {k i : ℕ} (hk : 1 ≤ k) (hi : i ≤ k - 1) :
+    IsBalancedBlock (BalC k i) := by
+  have hik : i < k := by omega
+  have e1 : ((3 * k + 1 - i : ℕ) : ℤ) = 3 * (k : ℤ) + 1 - (i : ℤ) := by
+    rw [Nat.cast_sub (by omega : i ≤ 3 * k + 1)]
+    push_cast; ring
+  have e2 : ((1 + i : ℕ) : ℤ) = 1 + (i : ℤ) := by push_cast; ring
+  have e3 : ((3 * k - 2 * i : ℕ) : ℤ) = 3 * (k : ℤ) - 2 * (i : ℤ) := by
+    rw [Nat.cast_sub (by omega : 2 * i ≤ 3 * k)]
+    push_cast; ring
+  have hki : (i : ℤ) < (k : ℤ) := by exact_mod_cast hik
+  have p1 : (0 : ℤ) < 3 * (k : ℤ) + 1 - (i : ℤ) := by linarith
+  have p2 : (0 : ℤ) < 1 + (i : ℤ) := by positivity
+  have p3 : (0 : ℤ) < 3 * (k : ℤ) - 2 * (i : ℤ) := by linarith
+  have h23 : 1 + (i : ℤ) < 3 * (k : ℤ) - 2 * (i : ℤ) := by linarith
+  unfold BalC
+  rw [e1, e2, e3]
+  apply balancedBlock_of_triple
+  · linarith
+  · linarith
+  · linarith
+  · ring
+
+private lemma BalD_block {k i : ℕ} (hk : 1 ≤ k) (hi : i ≤ k) :
+    IsBalancedBlock (BalD k i) := by
+  have e1 : ((2 * k + 1 - i : ℕ) : ℤ) = 2 * (k : ℤ) + 1 - (i : ℤ) := by
+    rw [Nat.cast_sub (by omega : i ≤ 2 * k + 1)]
+    push_cast; ring
+  have e2 : ((k - i : ℕ) : ℤ) = (k : ℤ) - (i : ℤ) := Nat.cast_sub hi
+  have e3 : ((3 * k + 1 - 2 * i : ℕ) : ℤ) = 3 * (k : ℤ) + 1 - 2 * (i : ℤ) := by
+    rw [Nat.cast_sub (by omega : 2 * i ≤ 3 * k + 1)]
+    push_cast; ring
+  have hki : (i : ℤ) ≤ (k : ℤ) := by exact_mod_cast hi
+  have p1 : (0 : ℤ) < 2 * (k : ℤ) + 1 - (i : ℤ) := by linarith
+  have p2 : (0 : ℤ) ≤ (k : ℤ) - (i : ℤ) := by linarith
+  have p3 : (0 : ℤ) < 3 * (k : ℤ) + 1 - 2 * (i : ℤ) := by linarith
+  have h12 : -(2 * (k : ℤ) + 1 - (i : ℤ)) < -((k : ℤ) - (i : ℤ)) := by linarith
+  have h23 : -((k : ℤ) - (i : ℤ)) < 3 * (k : ℤ) + 1 - 2 * (i : ℤ) := by linarith
+  unfold BalD
+  rw [e1, e2, e3]
+  apply balancedBlock_of_triple
+  · linarith
+  · linarith
+  · linarith
+  · ring
+
+private lemma negPairTriple_block {P : Finset ℕ} (hcard : P.card = 2)
+    (hpos : ∀ x ∈ P, 1 ≤ x) : IsBalancedBlock (negPairTriple P) := by
+  rcases Finset.card_eq_two.mp hcard with ⟨x, y, hxy, rfl⟩
+  have hx1 : 1 ≤ x := hpos x (by simp)
+  have hy1 : 1 ≤ y := hpos y (by simp)
+  have hT : negPairTriple ({x, y} : Finset ℕ) =
+      ({-((x : ℤ)), -((y : ℤ)), ((x + y : ℕ) : ℤ)} : Finset ℤ) := by
+    unfold negPairTriple
+    rw [pair_sum hxy]
+    ext z
+    simp only [Finset.mem_union, Finset.mem_image, Finset.mem_insert, Finset.mem_singleton]
+    constructor
+    · rintro (⟨w, hw, rfl⟩ | rfl)
+      · rcases hw with (rfl | rfl) <;> simp
+      · simp
+    · rintro (rfl | rfl | rfl)
+      · exact Or.inl ⟨x, Or.inl rfl, rfl⟩
+      · exact Or.inl ⟨y, Or.inr rfl, rfl⟩
+      · exact Or.inr rfl
+  rw [hT]
+  have hxy' : (x : ℤ) ≠ (y : ℤ) := by exact_mod_cast hxy
+  have hxpos : (0 : ℤ) < (x : ℤ) := by exact_mod_cast hx1
+  have hypos : (0 : ℤ) < (y : ℤ) := by exact_mod_cast hy1
+  have hsumcast : ((x + y : ℕ) : ℤ) = (x : ℤ) + (y : ℤ) := by push_cast; ring
+  apply balancedBlock_of_triple
+  · exact neg_injective.ne hxy'
+  · rw [hsumcast]; linarith
+  · rw [hsumcast]; linarith
+  · rw [hsumcast]; ring
+
+/-- Construct a balanced partition from balanced, pairwise-disjoint blocks whose
+    total cardinality equals the ambient finite set. -/
+private lemma balancedPartition_of_blocks {S : Finset ℤ} {B : Finset (Finset ℤ)}
+    (hblock : ∀ A ∈ B, IsBalancedBlock A)
+    (hdisj : ∀ A ∈ B, ∀ C ∈ B, A ≠ C → Disjoint A C)
+    (hsub : ∀ A ∈ B, A ⊆ S)
+    (hsum : ∑ A ∈ B, A.card = S.card) :
+    IsBalancedPartition S B := by
+  refine ⟨hblock, hdisj, ?_⟩
+  have hsubU : B.biUnion id ⊆ S := by
+    intro z hz
+    rcases Finset.mem_biUnion.mp hz with ⟨A, hA, hzA⟩
+    exact hsub A hA hzA
+  have hcardU : (B.biUnion id).card = ∑ A ∈ B, A.card :=
+    Finset.card_biUnion (fun A hA C hC hne => hdisj A hA C hC hne)
+  exact Finset.eq_of_subset_of_card_le hsubU (by rw [hcardU, hsum])
+
+/-- A symmetric integer interval `[-L, L]` has `2L+1` elements. -/
+private lemma card_symm_Icc (L : ℕ) :
+    (Finset.Icc (-(L : ℤ)) (L : ℤ)).card = 2 * L + 1 := by
+  rw [Int.card_Icc]
+  have h : (L : ℤ) + 1 - (-(L : ℤ)) = ((2 * L + 1 : ℕ) : ℤ) := by push_cast; ring
+  rw [h, Int.toNat_natCast]
+
+/-- Sum of cardinalities over an injective image of 3-element blocks. -/
+private lemma sum_card_image3 {α : Type*} [DecidableEq α] {s : Finset α}
+    {f : α → Finset ℤ} (hinj : Set.InjOn f s) (h3 : ∀ i ∈ s, (f i).card = 3) :
+    ∑ A ∈ s.image f, A.card = 3 * s.card := by
+  rw [Finset.sum_image hinj]
+  rw [Finset.sum_congr rfl h3, Finset.sum_const]
+  simp [mul_comm]
+
+/-- Pairwise disjoint nonempty block families have disjoint images. -/
+private lemma image_families_disjoint {α γ β : Type*} [DecidableEq β]
+    {s : Finset α} {t : Finset γ} {f : α → Finset β} {g : γ → Finset β}
+    (h : ∀ i ∈ s, ∀ j ∈ t, Disjoint (f i) (g j))
+    (hne : ∀ i ∈ s, (f i).Nonempty) :
+    Disjoint (s.image f) (t.image g) := by
+  rw [Finset.disjoint_left]
+  intro A hA1 hA2
+  rcases Finset.mem_image.mp hA1 with ⟨i, hi, rfl⟩
+  rcases Finset.mem_image.mp hA2 with ⟨j, hj, hEq⟩
+  have hd := h i hi j hj
+  rw [hEq] at hd
+  rcases hne i hi with ⟨z, hz⟩
+  exact Finset.disjoint_left.mp hd hz hz
+
+/-- Pairwise disjoint nonempty blocks make the indexing map injective. -/
+private lemma injOn_of_disjoint {α : Type*} {s : Finset α} {f : α → Finset ℤ}
+    (h : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → Disjoint (f i) (f j))
+    (hne : ∀ i ∈ s, (f i).Nonempty) : Set.InjOn f s := by
+  intro i hi j hj hEq
+  by_contra hij
+  have hd := h i hi j hj hij
+  rw [hEq] at hd
+  rcases hne j hj with ⟨z, hz⟩
+  exact Finset.disjoint_left.mp hd hz hz
+
+private lemma BalC_card {k i : ℕ} (hk : 1 ≤ k) (hi : i ≤ k - 1) :
+    (BalC k i).card = 3 := by
+  have hb := BalC_block hk hi
+  rcases hb with h0 | ⟨hc, _⟩
+  · exfalso
+    have hmem : ((1 + i : ℕ) : ℤ) ∈ BalC k i := by unfold BalC; simp
+    rw [h0] at hmem
+    simp only [Finset.mem_singleton] at hmem
+    omega
+  · exact hc
+
+private lemma BalD_card {k i : ℕ} (hk : 1 ≤ k) (hi : i ≤ k) :
+    (BalD k i).card = 3 := by
+  have hb := BalD_block hk hi
+  rcases hb with h0 | ⟨hc, _⟩
+  · exfalso
+    have hmem : ((3 * k + 1 - 2 * i : ℕ) : ℤ) ∈ BalD k i := by unfold BalD; simp
+    rw [h0] at hmem
+    simp only [Finset.mem_singleton] at hmem
+    have hpos : 0 < 3 * k + 1 - 2 * i := by omega
+    omega
+  · exact hc
+
+private lemma BalC_nonempty {k i : ℕ} (hk : 1 ≤ k) (hi : i ≤ k - 1) :
+    (BalC k i).Nonempty := by
+  have := BalC_card hk hi
+  exact Finset.card_pos.mp (by omega)
+
+private lemma BalD_nonempty {k i : ℕ} (hk : 1 ≤ k) (hi : i ≤ k) :
+    (BalD k i).Nonempty := by
+  have := BalD_card hk hi
+  exact Finset.card_pos.mp (by omega)
+
+private lemma BalC_disjoint {k i j : ℕ} (hk : 1 ≤ k)
+    (hi : i ≤ k - 1) (hj : j ≤ k - 1) (hij : i ≠ j) :
+    Disjoint (BalC k i) (BalC k j) := by
+  rw [Finset.disjoint_left]
+  intro z hzi hzj
+  unfold BalC at hzi hzj
+  rcases mem_triple hzi with hzi | hzi | hzi <;>
+    rcases mem_triple hzj with hzj | hzj | hzj <;> omega
+
+private lemma BalD_disjoint {k i j : ℕ} (hk : 1 ≤ k)
+    (hi : i ≤ k) (hj : j ≤ k) (hij : i ≠ j) :
+    Disjoint (BalD k i) (BalD k j) := by
+  rw [Finset.disjoint_left]
+  intro z hzi hzj
+  unfold BalD at hzi hzj
+  rcases mem_triple hzi with hzi | hzi | hzi <;>
+    rcases mem_triple hzj with hzj | hzj | hzj <;> omega
+
+private lemma BalC_BalD_disjoint {k i j : ℕ} (hk : 1 ≤ k)
+    (hi : i ≤ k - 1) (hj : j ≤ k) :
+    Disjoint (BalC k i) (BalD k j) := by
+  rw [Finset.disjoint_left]
+  intro z hzc hzd
+  unfold BalC at hzc
+  unfold BalD at hzd
+  rcases mem_triple hzc with hzc | hzc | hzc <;>
+    rcases mem_triple hzd with hzd | hzd | hzd <;> omega
+
+private lemma BalC_abs_le {k i : ℕ} (hk : 1 ≤ k) (hi : i ≤ k - 1)
+    {z : ℤ} (hz : z ∈ BalC k i) : |z| ≤ (3 * k + 1 : ℤ) := by
+  unfold BalC at hz
+  rcases mem_triple hz with h | h | h
+  · rw [h, abs_neg, abs_of_nonneg (by positivity : (0 : ℤ) ≤ ((3 * k + 1 - i : ℕ) : ℤ))]
+    exact_mod_cast (show 3 * k + 1 - i ≤ 3 * k + 1 by omega)
+  · rw [h, abs_of_nonneg (by positivity : (0 : ℤ) ≤ ((1 + i : ℕ) : ℤ))]
+    exact_mod_cast (show 1 + i ≤ 3 * k + 1 by omega)
+  · rw [h, abs_of_nonneg (by positivity : (0 : ℤ) ≤ ((3 * k - 2 * i : ℕ) : ℤ))]
+    exact_mod_cast (show 3 * k - 2 * i ≤ 3 * k + 1 by omega)
+
+private lemma BalD_abs_le {k i : ℕ} (hk : 1 ≤ k) (hi : i ≤ k)
+    {z : ℤ} (hz : z ∈ BalD k i) : |z| ≤ (3 * k + 1 : ℤ) := by
+  unfold BalD at hz
+  rcases mem_triple hz with h | h | h
+  · rw [h, abs_neg, abs_of_nonneg (by positivity : (0 : ℤ) ≤ ((2 * k + 1 - i : ℕ) : ℤ))]
+    exact_mod_cast (show 2 * k + 1 - i ≤ 3 * k + 1 by omega)
+  · rw [h, abs_neg, abs_of_nonneg (by positivity : (0 : ℤ) ≤ ((k - i : ℕ) : ℤ))]
+    exact_mod_cast (show k - i ≤ 3 * k + 1 by omega)
+  · rw [h, abs_of_nonneg (by positivity : (0 : ℤ) ≤ ((3 * k + 1 - 2 * i : ℕ) : ℤ))]
+    exact_mod_cast (show 3 * k + 1 - 2 * i ≤ 3 * k + 1 by omega)
+
+private lemma BalC_subset {k i : ℕ} (hk : 1 ≤ k) (hi : i ≤ k - 1) :
+    BalC k i ⊆ Finset.Icc (-(3 * k + 1 : ℤ)) (3 * k + 1 : ℤ) := by
+  intro z hz
+  have := abs_le.mp (BalC_abs_le hk hi hz)
+  rwa [Finset.mem_Icc]
+
+private lemma BalD_subset {k i : ℕ} (hk : 1 ≤ k) (hi : i ≤ k) :
+    BalD k i ⊆ Finset.Icc (-(3 * k + 1 : ℤ)) (3 * k + 1 : ℤ) := by
+  intro z hz
+  have := abs_le.mp (BalD_abs_le hk hi hz)
+  rwa [Finset.mem_Icc]
+
+
+private def BalThree_mod1 (L : ℕ) : Finset (Finset ℤ) :=
+  let k := L / 3
+  (Finset.Icc 0 (k - 1)).image (BalC k) ∪ (Finset.Icc 0 k).image (BalD k)
+
+private def BalThree_mod0 (k : ℕ) (M : Finset (Finset ℕ)) : Finset (Finset ℤ) :=
+  (Finset.Icc 0 (k - 1)).image (BalA k) ∪ M.image negPairTriple ∪ {({0} : Finset ℤ)}
+
+private lemma BalThree_mod1_balanced {L : ℕ} (hmod : L % 3 = 1) (hL : 1 ≤ L / 3) :
+    IsBalancedPartition (Finset.Icc (-(L : ℤ)) (L : ℤ)) (BalThree_mod1 L) := by
+  set k := L / 3 with hkdef
+  have hLk : L = 3 * k + 1 := by omega
+  have hk : 1 ≤ k := hL
+  let sC := Finset.Icc 0 (k - 1)
+  let sD := Finset.Icc 0 k
+  let Cimg := sC.image (BalC k)
+  let Dimg := sD.image (BalD k)
+  have hCb : ∀ i ∈ sC, i ≤ k - 1 := fun i hi => (Finset.mem_Icc.mp hi).2
+  have hDb : ∀ i ∈ sD, i ≤ k := fun i hi => (Finset.mem_Icc.mp hi).2
+  have hB : BalThree_mod1 L = Cimg ∪ Dimg := by
+    simp only [BalThree_mod1, hkdef]
+    <;> rfl
+  rw [hB]
+  have hsCcard : sC.card = k := by
+    have heq : sC = Finset.range k := by
+      ext x; simp only [sC, Finset.mem_Icc, Finset.mem_range]; omega
+    rw [heq, Finset.card_range]
+  have hsDcard : sD.card = k + 1 := by
+    have heq : sD = Finset.range (k + 1) := by
+      ext x; simp only [sD, Finset.mem_Icc, Finset.mem_range]; omega
+    rw [heq, Finset.card_range]
+  have hCinj : Set.InjOn (BalC k) sC :=
+    injOn_of_disjoint
+      (fun i hi j hj hij => BalC_disjoint hk (hCb i hi) (hCb j hj) hij)
+      (fun i hi => BalC_nonempty hk (hCb i hi))
+  have hDinj : Set.InjOn (BalD k) sD :=
+    injOn_of_disjoint
+      (fun i hi j hj hij => BalD_disjoint hk (hDb i hi) (hDb j hj) hij)
+      (fun i hi => BalD_nonempty hk (hDb i hi))
+  have hCDfam : Disjoint Cimg Dimg :=
+    image_families_disjoint
+      (fun i hi j hj => BalC_BalD_disjoint hk (hCb i hi) (hDb j hj))
+      (fun i hi => BalC_nonempty hk (hCb i hi))
+  apply balancedPartition_of_blocks
+  · intro A hA
+    rcases Finset.mem_union.mp hA with hA | hA
+    · rcases Finset.mem_image.mp hA with ⟨i, hi, rfl⟩
+      exact BalC_block hk (hCb i hi)
+    · rcases Finset.mem_image.mp hA with ⟨i, hi, rfl⟩
+      exact BalD_block hk (hDb i hi)
+  · intro A hA C hC hne
+    rcases Finset.mem_union.mp hA with hA | hA <;>
+      rcases Finset.mem_union.mp hC with hC | hC
+    · rcases Finset.mem_image.mp hA with ⟨i, hi, rfl⟩
+      rcases Finset.mem_image.mp hC with ⟨j, hj, rfl⟩
+      have hij : i ≠ j := by intro h; apply hne; rw [h]
+      exact BalC_disjoint hk (hCb i hi) (hCb j hj) hij
+    · rcases Finset.mem_image.mp hA with ⟨i, hi, rfl⟩
+      rcases Finset.mem_image.mp hC with ⟨j, hj, rfl⟩
+      exact BalC_BalD_disjoint hk (hCb i hi) (hDb j hj)
+    · rcases Finset.mem_image.mp hA with ⟨i, hi, rfl⟩
+      rcases Finset.mem_image.mp hC with ⟨j, hj, rfl⟩
+      exact (BalC_BalD_disjoint hk (hCb j hj) (hDb i hi)).symm
+    · rcases Finset.mem_image.mp hA with ⟨i, hi, rfl⟩
+      rcases Finset.mem_image.mp hC with ⟨j, hj, rfl⟩
+      have hij : i ≠ j := by intro h; apply hne; rw [h]
+      exact BalD_disjoint hk (hDb i hi) (hDb j hj) hij
+  · intro A hA
+    rcases Finset.mem_union.mp hA with hA | hA
+    · rcases Finset.mem_image.mp hA with ⟨i, hi, rfl⟩
+      have hsub := BalC_subset hk (hCb i hi)
+      have hLint : Finset.Icc (-(L : ℤ)) (L : ℤ) =
+          Finset.Icc (-(3 * (k : ℤ) + 1)) (3 * (k : ℤ) + 1) := by
+        rw [hLk]; push_cast; rfl
+      rw [hLint]; exact hsub
+    · rcases Finset.mem_image.mp hA with ⟨i, hi, rfl⟩
+      have hsub := BalD_subset hk (hDb i hi)
+      have hLint : Finset.Icc (-(L : ℤ)) (L : ℤ) =
+          Finset.Icc (-(3 * (k : ℤ) + 1)) (3 * (k : ℤ) + 1) := by
+        rw [hLk]; push_cast; rfl
+      rw [hLint]; exact hsub
+  · rw [Finset.sum_union hCDfam]
+    have hsumC : ∑ A ∈ Cimg, A.card = 3 * k := by
+      rw [sum_card_image3 hCinj (fun i hi => BalC_card hk (hCb i hi)), hsCcard]
+      <;> ring
+    have hsumD : ∑ A ∈ Dimg, A.card = 3 * (k + 1) := by
+      rw [sum_card_image3 hDinj (fun i hi => BalD_card hk (hDb i hi)), hsDcard]
+      <;> ring
+    rw [hsumC, hsumD, card_symm_Icc L]
+    omega
+
+
+/-- The explicit integer triple `{-x, -y, x+y}` for a matching pair `{x,y}`. -/
+private def negTriple (x y : ℕ) : Finset ℤ :=
+  {-((x : ℤ)), -((y : ℤ)), (x : ℤ) + (y : ℤ)}
+
+private lemma negPairTriple_eq_negTriple {x y : ℕ} (hxy : x ≠ y) :
+    negPairTriple ({x, y} : Finset ℕ) = negTriple x y := by
+  unfold negPairTriple negTriple
+  rw [pair_sum hxy]
+  have hc : ((x + y : ℕ) : ℤ) = (x : ℤ) + (y : ℤ) := by push_cast; ring
+  rw [hc]
+  ext z
+  simp only [Finset.mem_union, Finset.mem_image, Finset.mem_insert, Finset.mem_singleton]
+  constructor
+  · rintro (⟨w, hw, rfl⟩ | rfl)
+    · rcases hw with (rfl | rfl) <;> simp
+    · simp
+  · rintro (rfl | rfl | rfl)
+    · exact Or.inl ⟨x, Or.inl rfl, rfl⟩
+    · exact Or.inl ⟨y, Or.inr rfl, rfl⟩
+    · exact Or.inr rfl
+
+/-- The `A_i` blocks have three elements. -/
+private lemma BalA_card {k i : ℕ} (hk : 1 ≤ k) (hi : i ≤ k - 1) :
+    (BalA k i).card = 3 := by
+  rcases BalA_block hk hi with h0 | ⟨hc, _⟩
+  · exfalso
+    have hmem : ((1 + i : ℕ) : ℤ) ∈ BalA k i := by unfold BalA; simp
+    rw [h0] at hmem
+    simp only [Finset.mem_singleton] at hmem
+    omega
+  · exact hc
+
+/-- Facts about a pair `P` in a matching: card 2, elements in `[1,2k]`, sum in `Sk`. -/
+private lemma matching_pair_facts {k : ℕ} {M : Finset (Finset ℕ)}
+    (hM : IsKMatching k M) {P : Finset ℕ} (hP : P ∈ M) :
+    P.card = 2 ∧ (∀ x ∈ P, 1 ≤ x ∧ x ≤ 2 * k) ∧ P.sum id ∈ Sk k := by
+  refine ⟨hM.1 P hP, ?_, ?_⟩
+  · intro x hx
+    have hxm : x ∈ M.biUnion id := Finset.mem_biUnion.mpr ⟨P, hP, hx⟩
+    have hI := Finset.mem_Icc.mp (by rwa [hM.2.2.1] at hxm)
+    exact ⟨hI.1, hI.2⟩
+  · have : P.sum id ∈ M.image (fun A => A.sum id) :=
+      Finset.mem_image.mpr ⟨P, hP, rfl⟩
+    rwa [hM.2.2.2] at this
+
+/-- A matching-pair triple has three elements. -/
+private lemma negPairTriple_card {P : Finset ℕ} (hcard : P.card = 2)
+    (hpos : ∀ x ∈ P, 1 ≤ x) : (negPairTriple P).card = 3 := by
+  rcases Finset.card_eq_two.mp hcard with ⟨x, y, hxy, rfl⟩
+  rw [negPairTriple_eq_negTriple hxy]
+  have hx := hpos x (by simp); have hy := hpos y (by simp)
+  have h1 : -((x : ℤ)) ≠ -((y : ℤ)) := by
+    intro h; exact hxy (by exact_mod_cast neg_injective h)
+  have h2 : -((x : ℤ)) ≠ (x : ℤ) + (y : ℤ) := by linarith
+  have h3 : -((y : ℤ)) ≠ (x : ℤ) + (y : ℤ) := by linarith
+  unfold negTriple
+  simp [h1, h2, h3]
+
+/-- A `k`-matching of `[1,2k]` has exactly `k` pairs. -/
+private lemma matching_card {k : ℕ} {M : Finset (Finset ℕ)}
+    (hM : IsKMatching k M) : M.card = k := by
+  have hcardU : (M.biUnion id).card = ∑ P ∈ M, P.card :=
+    Finset.card_biUnion (fun P hP Q hQ hne => hM.2.1 P hP Q hQ hne)
+  have hsum : ∑ P ∈ M, P.card = 2 * M.card := by
+    rw [Finset.sum_congr rfl (fun P hP => hM.1 P hP), Finset.sum_const]
+    simp [mul_comm]
+  rw [hM.2.2.1] at hcardU
+  have hIcc : (Finset.Icc 1 (2 * k)).card = 2 * k := by
+    have heq : Finset.Icc 1 (2 * k) = (Finset.range (2 * k)).image (fun t => t + 1) := by
+      ext x
+      simp only [Finset.mem_Icc, Finset.mem_image, Finset.mem_range]
+      constructor
+      · rintro ⟨h1, h2⟩
+        exact ⟨x - 1, by omega, by omega⟩
+      · rintro ⟨t, ht, rfl⟩
+        omega
+    rw [heq, Finset.card_image_of_injective _ (fun a b h => by omega), Finset.card_range]
+  rw [hIcc] at hcardU
+  omega
+
+/-- The pair-sum map is injective on a matching (its `k` sums are the `k` elements of `Sk`). -/
+private lemma matching_sum_injOn {k : ℕ} {M : Finset (Finset ℕ)}
+    (hM : IsKMatching k M) : Set.InjOn (fun (P : Finset ℕ) => P.sum id) (M : Set (Finset ℕ)) := by
+  have hMc : M.card = k := matching_card hM
+  have hIcc1k : (Finset.Icc 1 k).card = k := by
+    have heq : Finset.Icc 1 k = (Finset.range k).image (fun t => t + 1) := by
+      ext x
+      simp only [Finset.mem_Icc, Finset.mem_image, Finset.mem_range]
+      constructor
+      · rintro ⟨h1, h2⟩
+        exact ⟨x - 1, by omega, by omega⟩
+      · rintro ⟨t, ht, rfl⟩
+        omega
+    rw [heq, Finset.card_image_of_injective _ (fun a b h => by omega), Finset.card_range]
+  have hSk : (Sk k).card = k := by
+    unfold Sk
+    rw [Finset.card_image_of_injOn]
+    · exact hIcc1k
+    · intro i hi j hj h
+      have h1 : 2 * i = 2 * j := Nat.add_left_cancel h
+      exact Nat.mul_left_cancel (by norm_num) h1
+  have h : (M.image (fun P => P.sum id)).card = M.card := by
+    rw [hM.2.2.2, hSk, hMc]
+  exact Finset.injOn_of_card_image_eq h
+
+/-- Triples built from two disjoint positive pairs with distinct sums are disjoint. -/
+private lemma negTriple_disjoint {x y u v : ℕ}
+    (hx1 : 1 ≤ x) (hy1 : 1 ≤ y) (hu1 : 1 ≤ u) (hv1 : 1 ≤ v)
+    (hPD : Disjoint ({x, y} : Finset ℕ) {u, v})
+    (hsum : x + y ≠ u + v) :
+    Disjoint (negTriple x y) (negTriple u v) := by
+  rw [Finset.disjoint_left]
+  intro z hz1 hz2
+  have e1 : z = -((x : ℤ)) ∨ z = -((y : ℤ)) ∨ z = (x : ℤ) + (y : ℤ) := by
+    simpa [negTriple] using hz1
+  have e2 : z = -((u : ℤ)) ∨ z = -((v : ℤ)) ∨ z = (u : ℤ) + (v : ℤ) := by
+    simpa [negTriple] using hz2
+  by_cases hzn : z < 0
+  · have ha : ∃ a ∈ ({x, y} : Finset ℕ), z = -((a : ℤ)) := by
+      rcases e1 with h | h | h
+      · exact ⟨x, by simp, h⟩
+      · exact ⟨y, by simp, h⟩
+      · linarith
+    have hb : ∃ b ∈ ({u, v} : Finset ℕ), z = -((b : ℤ)) := by
+      rcases e2 with h | h | h
+      · exact ⟨u, by simp, h⟩
+      · exact ⟨v, by simp, h⟩
+      · linarith
+    rcases ha with ⟨a, haP, hza⟩
+    rcases hb with ⟨b, hbQ, hzb⟩
+    have hab : a = b := by exact_mod_cast (neg_injective (hza.symm.trans hzb))
+    subst hab
+    exact Finset.disjoint_left.mp hPD haP hbQ
+  · have hzsum1 : z = (x : ℤ) + (y : ℤ) := by
+      rcases e1 with h | h | h <;> linarith
+    have hzsum2 : z = (u : ℤ) + (v : ℤ) := by
+      rcases e2 with h | h | h <;> linarith
+    have hc : (x : ℤ) + (y : ℤ) = (u : ℤ) + (v : ℤ) := hzsum1.symm.trans hzsum2
+    have heq : x + y = u + v := by exact_mod_cast hc
+    exact hsum heq
+
+/-- A matching-pair triple is disjoint from every `A_i` block. -/
+private lemma negTriple_BalA_disjoint {k i x y : ℕ} (hk : 1 ≤ k) (hi : i ≤ k - 1)
+    (hx1 : 1 ≤ x) (hx2 : x ≤ 2 * k) (hy1 : 1 ≤ y) (hy2 : y ≤ 2 * k)
+    (hsum : x + y ∈ Sk k) :
+    Disjoint (negTriple x y) (BalA k i) := by
+  rcases Finset.mem_image.mp hsum with ⟨j, hj, hjeq⟩
+  have hj1 := (Finset.mem_Icc.mp hj).1
+  have hj2 := (Finset.mem_Icc.mp hj).2
+  have hjeqz : (x : ℤ) + (y : ℤ) = (k : ℤ) + 2 * (j : ℤ) := by
+    have hc : ((x + y : ℕ) : ℤ) = ((k + 2 * j : ℕ) : ℤ) := by rw [hjeq]
+    exact_mod_cast hc
+  rw [Finset.disjoint_left]
+  intro z hzT hzA
+  unfold BalA at hzA
+  have hT : z = -((x : ℤ)) ∨ z = -((y : ℤ)) ∨ z = (x : ℤ) + (y : ℤ) := by
+    simpa [negTriple] using hzT
+  rcases mem_triple hzA with hA | hA | hA <;> rcases hT with hT | hT | hT <;> omega
+
+/-- Every element of a matching-pair triple lies in `[-3k, 3k]`. -/
+private lemma negPairTriple_subset {k : ℕ} {M : Finset (Finset ℕ)}
+    (hM : IsKMatching k M) {P : Finset ℕ} (hP : P ∈ M) :
+    negPairTriple P ⊆ Finset.Icc (-(3 * k : ℤ)) (3 * k : ℤ) := by
+  have hPsub : P ⊆ Finset.Icc 1 (2 * k) := by
+    intro x hx
+    have hxm : x ∈ M.biUnion id := Finset.mem_biUnion.mpr ⟨P, hP, hx⟩
+    rwa [hM.2.2.1] at hxm
+  have hsumSk : P.sum id ∈ Sk k := by
+    have : P.sum id ∈ M.image (fun A => A.sum id) := Finset.mem_image.mpr ⟨P, hP, rfl⟩
+    rwa [hM.2.2.2] at this
+  rcases Finset.mem_image.mp hsumSk with ⟨j, hj, hjeq⟩
+  have hj1 := (Finset.mem_Icc.mp hj).1
+  have hj2 := (Finset.mem_Icc.mp hj).2
+  intro z hz
+  unfold negPairTriple at hz
+  rcases Finset.mem_union.mp hz with hz | hz
+  · rcases Finset.mem_image.mp hz with ⟨x, hxP, rfl⟩
+    have hxI := Finset.mem_Icc.mp (hPsub hxP)
+    rw [Finset.mem_Icc]; constructor <;> omega
+  · rw [Finset.mem_singleton] at hz
+    subst z
+    rw [Finset.mem_Icc]
+    have hcast : ((P.sum id : ℕ) : ℤ) = ((k + 2 * j : ℕ) : ℤ) := by rw [hjeq]
+    rw [hcast]; constructor <;> exact_mod_cast (by omega)
+
+/-- The zero block is disjoint from every (positive-pair) matching triple. -/
+private lemma zero_disjoint_negPairTriple {P : Finset ℕ} (hcard : P.card = 2)
+    (hpos : ∀ x ∈ P, 1 ≤ x) : Disjoint ({0} : Finset ℤ) (negPairTriple P) := by
+  rw [Finset.disjoint_left]
+  intro z hz0 hzT
+  rw [Finset.mem_singleton] at hz0
+  subst z
+  unfold negPairTriple at hzT
+  rcases Finset.mem_union.mp hzT with hz | hz
+  · rcases Finset.mem_image.mp hz with ⟨x, hxP, hx⟩
+    have hx1 := hpos x hxP
+    omega
+  · rw [Finset.mem_singleton] at hz
+    rcases Finset.card_eq_two.mp hcard with ⟨a, b, hab, rfl⟩
+    have hsum : ({a, b} : Finset ℕ).sum id = a + b := pair_sum hab
+    rw [hsum] at hz
+    have ha := hpos a (by simp)
+    have hb := hpos b (by simp)
+    omega
+
+private lemma BalThree_mod0_balanced {k : ℕ} {M : Finset (Finset ℕ)}
+    (hk3 : 3 ≤ k) (hM : IsKMatching k M) :
+    IsBalancedPartition (Finset.Icc (-(3 * k : ℤ)) (3 * k : ℤ))
+      (BalThree_mod0 k M) := by
+  have hk : 1 ≤ k := by omega
+  let sA := Finset.Icc 0 (k - 1)
+  let Aimg := sA.image (BalA k)
+  let Timg := M.image negPairTriple
+  let Zimg : Finset (Finset ℤ) := {({0} : Finset ℤ)}
+  have hAb : ∀ i ∈ sA, i ≤ k - 1 := fun i hi => (Finset.mem_Icc.mp hi).2
+  have hB : BalThree_mod0 k M = Aimg ∪ Timg ∪ Zimg := by
+    simp only [BalThree_mod0] <;> rfl
+  rw [hB]
+  have hsAcard : sA.card = k := by
+    have heq : sA = Finset.range k := by
+      ext x; simp only [sA, Finset.mem_Icc, Finset.mem_range]; omega
+    rw [heq, Finset.card_range]
+  have hMcard : M.card = k := matching_card hM
+  have hAne : ∀ i ∈ sA, (BalA k i).Nonempty := fun i hi =>
+    Finset.card_pos.mp (by rw [BalA_card hk (hAb i hi)]; omega)
+  have hTne : ∀ P ∈ M, (negPairTriple P).Nonempty := fun P hP => by
+    obtain ⟨hPc, hPb, _⟩ := matching_pair_facts hM hP
+    exact Finset.card_pos.mp (by
+      rw [negPairTriple_card hPc (fun x hx => (hPb x hx).1)]; omega)
+  have hAinj : Set.InjOn (BalA k) sA :=
+    injOn_of_disjoint
+      (fun i hi j hj hij => BalA_disjoint hk (hAb i hi) (hAb j hj) hij) hAne
+  have hTT : ∀ P ∈ M, ∀ Q ∈ M, P ≠ Q →
+      Disjoint (negPairTriple P) (negPairTriple Q) := by
+    intro P hP Q hQ hPQ
+    have hPD0 : Disjoint P Q := hM.2.1 P hP Q hQ hPQ
+    have hsumne0 : P.sum id ≠ Q.sum id := fun h =>
+      hPQ (matching_sum_injOn hM hP hQ h)
+    obtain ⟨hPc, hPb, _⟩ := matching_pair_facts hM hP
+    obtain ⟨hQc, hQb, _⟩ := matching_pair_facts hM hQ
+    rcases Finset.card_eq_two.mp hPc with ⟨x, y, hxy, rfl⟩
+    rcases Finset.card_eq_two.mp hQc with ⟨u, v, huv, rfl⟩
+    have hsumne : x + y ≠ u + v := by
+      have e1 : ({x, y} : Finset ℕ).sum id = x + y := pair_sum hxy
+      have e2 : ({u, v} : Finset ℕ).sum id = u + v := pair_sum huv
+      intro h
+      apply hsumne0
+      rw [e1, e2]
+      exact h
+    have hxb := hPb x (by simp); have hyb := hPb y (by simp)
+    have hub := hQb u (by simp); have hvb := hQb v (by simp)
+    rw [negPairTriple_eq_negTriple hxy, negPairTriple_eq_negTriple huv]
+    exact negTriple_disjoint hxb.1 hyb.1 hub.1 hvb.1 hPD0 hsumne
+  have hTinj : Set.InjOn negPairTriple M := injOn_of_disjoint hTT hTne
+  have hAT : ∀ i ∈ sA, ∀ P ∈ M, Disjoint (BalA k i) (negPairTriple P) := by
+    intro i hi P hP
+    obtain ⟨hPc, hPb, hPs⟩ := matching_pair_facts hM hP
+    rcases Finset.card_eq_two.mp hPc with ⟨x, y, hxy, rfl⟩
+    have hxb := hPb x (by simp); have hyb := hPb y (by simp)
+    rw [negPairTriple_eq_negTriple hxy]
+    rw [pair_sum hxy] at hPs
+    exact (negTriple_BalA_disjoint hk (hAb i hi) hxb.1 hxb.2 hyb.1 hyb.2 hPs).symm
+  have hZA : ∀ i ∈ sA, Disjoint ({0} : Finset ℤ) (BalA k i) := by
+    intro i hi
+    rw [Finset.disjoint_left]
+    intro z hz0 hzA
+    rw [Finset.mem_singleton] at hz0; subst z
+    exact (BalA_nonzero hk (hAb i hi) hzA) rfl
+  have hZT : ∀ P ∈ M, Disjoint ({0} : Finset ℤ) (negPairTriple P) := by
+    intro P hP
+    obtain ⟨hPc, hPb, _⟩ := matching_pair_facts hM hP
+    exact zero_disjoint_negPairTriple hPc (fun x hx => (hPb x hx).1)
+  have classify : ∀ {B : Finset ℤ}, B ∈ (Aimg ∪ Timg ∪ Zimg) →
+      (∃ i ∈ sA, B = BalA k i) ∨
+      (∃ P ∈ M, B = negPairTriple P) ∨ B = {0} := by
+    intro B hB
+    rcases Finset.mem_union.mp hB with hB | hB
+    · rcases Finset.mem_union.mp hB with hB | hB
+      · rcases Finset.mem_image.mp hB with ⟨i, hi, rfl⟩
+        exact Or.inl ⟨i, hi, rfl⟩
+      · rcases Finset.mem_image.mp hB with ⟨P, hP, rfl⟩
+        exact Or.inr (Or.inl ⟨P, hP, rfl⟩)
+    · rw [Finset.mem_singleton] at hB
+      exact Or.inr (Or.inr hB)
+  apply balancedPartition_of_blocks
+  · intro B hB
+    rcases classify hB with ⟨i, hi, rfl⟩ | ⟨P, hP, rfl⟩ | rfl
+    · exact BalA_block hk (hAb i hi)
+    · obtain ⟨hPc, hPb, _⟩ := matching_pair_facts hM hP
+      exact negPairTriple_block hPc (fun x hx => (hPb x hx).1)
+    · exact Or.inl rfl
+  · intro A hA C hC hne
+    rcases classify hA with ⟨i, hi, rfl⟩ | ⟨P, hP, rfl⟩ | rfl
+    · rcases classify hC with ⟨j, hj, rfl⟩ | ⟨Q, hQ, rfl⟩ | rfl
+      · have hij : i ≠ j := by intro h; apply hne; rw [h]
+        exact BalA_disjoint hk (hAb i hi) (hAb j hj) hij
+      · exact hAT i hi Q hQ
+      · exact (hZA i hi).symm
+    · rcases classify hC with ⟨j, hj, rfl⟩ | ⟨Q, hQ, rfl⟩ | rfl
+      · exact (hAT j hj P hP).symm
+      · have hPQ : P ≠ Q := by intro h; apply hne; rw [h]
+        exact hTT P hP Q hQ hPQ
+      · exact (hZT P hP).symm
+    · rcases classify hC with ⟨j, hj, rfl⟩ | ⟨Q, hQ, rfl⟩ | rfl
+      · exact hZA j hj
+      · exact hZT Q hQ
+      · exact (hne rfl).elim
+  · intro B hB
+    rcases classify hB with ⟨i, hi, rfl⟩ | ⟨P, hP, rfl⟩ | rfl
+    · intro z hz
+      have h := abs_le.mp (BalA_abs_le hk (hAb i hi) hz)
+      rw [Finset.mem_Icc]; exact h
+    · exact negPairTriple_subset hM hP
+    · intro z hz
+      rw [Finset.mem_singleton] at hz; subst z
+      rw [Finset.mem_Icc]; constructor <;> omega
+  · have hATfam : Disjoint Aimg Timg := image_families_disjoint hAT hAne
+    have hZfam : Disjoint (Aimg ∪ Timg) Zimg := by
+      rw [Finset.disjoint_left]
+      intro B hB hBZ
+      simp only [Zimg, Finset.mem_singleton] at hBZ
+      subst B
+      rcases Finset.mem_union.mp hB with h | h
+      · rcases Finset.mem_image.mp h with ⟨i, hi, hEq⟩
+        have hc := BalA_card hk (hAb i hi)
+        rw [hEq] at hc; simp at hc
+      · rcases Finset.mem_image.mp h with ⟨P, hP, hEq⟩
+        obtain ⟨hPc, hPb, _⟩ := matching_pair_facts hM hP
+        have hc := negPairTriple_card hPc (fun x hx => (hPb x hx).1)
+        rw [hEq] at hc; simp at hc
+    rw [Finset.sum_union hZfam, Finset.sum_union hATfam]
+    have hsumA : ∑ B ∈ Aimg, B.card = 3 * k := by
+      rw [sum_card_image3 hAinj (fun i hi => BalA_card hk (hAb i hi)), hsAcard]
+      <;> ring
+    have hsumT : ∑ B ∈ Timg, B.card = 3 * k := by
+      rw [sum_card_image3 hTinj (fun P hP => by
+        obtain ⟨hPc, hPb, _⟩ := matching_pair_facts hM hP
+        exact negPairTriple_card hPc (fun x hx => (hPb x hx).1)), hMcard]
+      <;> ring
+    have hsumZ : ∑ B ∈ Zimg, B.card = 1 := by simp [Zimg]
+    rw [hsumA, hsumT, hsumZ]
+    have hcard : (Finset.Icc (-(3 * k : ℤ)) (3 * k : ℤ)).card = 6 * k + 1 := by
+      rw [Int.card_Icc]
+      have h : (3 * (k : ℤ)) + 1 - (-(3 * (k : ℤ))) = ((6 * k + 1 : ℕ) : ℤ) := by
+        push_cast; ring
+      rw [h, Int.toNat_natCast]
+    rw [hcard]
+    omega
+
+/-- In a balanced partition, two blocks containing the same element are equal. -/
+private lemma block_unique {L : ℕ} {Bs : Finset (Finset ℤ)}
+    (h : IsBalancedPartition (Finset.Icc (-(L : ℤ)) (L : ℤ)) Bs)
+    {z : ℤ} {A C : Finset ℤ} (hA : A ∈ Bs) (hzA : z ∈ A)
+    (hC : C ∈ Bs) (hzC : z ∈ C) : A = C := by
+  by_contra hne
+  exact Finset.disjoint_left.mp (h.2.1 A hA C hC hne) hzA hzC
+
+private lemma BalOne_A0_mem {L k : ℕ} (hk : 1 ≤ k) (hkL : k = L / 3) :
+    BalA k 0 ∈ BalOne L := by
+  subst hkL
+  unfold BalOne
+  dsimp only
+  apply Finset.mem_union_left
+  apply Finset.mem_union_left
+  exact Finset.mem_image.mpr ⟨0, Finset.mem_range.mpr (by omega), rfl⟩
+
+private lemma BalOne_B0_mem {L k : ℕ} (hk : 1 ≤ k) (hkL : k = L / 3) :
+    BalB k 0 ∈ BalOne L := by
+  subst hkL
+  unfold BalOne
+  dsimp only
+  apply Finset.mem_union_left
+  apply Finset.mem_union_right
+  exact Finset.mem_image.mpr ⟨0, Finset.mem_range.mpr (by omega), rfl⟩
+
+/-- `B₁(L) ≠ B₂(L)`: the block containing `3k` is `B₀` in `B₁` but `-A₀` in `B₂`. -/
+private lemma BalOne_ne_negBalOne {L k : ℕ} (hk2 : 2 ≤ k) (hkL : k = L / 3)
+    (hbal : IsBalancedPartition (Finset.Icc (-(L : ℤ)) (L : ℤ)) (BalOne L)) :
+    BalOne L ≠ (BalOne L).image (fun A => A.image (fun z => -z)) := by
+  let P1 := BalOne L
+  let P2 := P1.image (fun A => A.image (fun z => -z))
+  have hA0 : BalA k 0 ∈ P1 := BalOne_A0_mem (by omega) hkL
+  have hB0 : BalB k 0 ∈ P1 := BalOne_B0_mem (by omega) hkL
+  have h3k_B0 : (3 * k : ℤ) ∈ BalB k 0 := by unfold BalB; simp
+  have hnegA0 : (BalA k 0).image (fun z => -z) ∈ P2 :=
+    Finset.mem_image.mpr ⟨BalA k 0, hA0, rfl⟩
+  have h3k_negA0 : (3 * k : ℤ) ∈ (BalA k 0).image (fun z => -z) := by
+    have h : (-(3 * k : ℤ)) ∈ BalA k 0 := by unfold BalA; simp
+    exact Finset.mem_image.mpr ⟨-(3 * k : ℤ), h, by ring⟩
+  intro hEq
+  have hB0inP2 : BalB k 0 ∈ P2 := by
+    have hraw : BalB k 0 ∈ (BalOne L).image (fun A => A.image (fun z => -z)) := by
+      rw [← hEq]; exact hB0
+    exact hraw
+  have hB0eq : BalB k 0 = (BalA k 0).image (fun z => -z) :=
+    block_unique (neg_balanced_interval hbal) hB0inP2 h3k_B0 hnegA0 h3k_negA0
+  have hm1 : (-1 : ℤ) ∈ (BalA k 0).image (fun z => -z) := by
+    have h : (1 : ℤ) ∈ BalA k 0 := by unfold BalA; simp
+    exact Finset.mem_image.mpr ⟨1, h, by ring⟩
+  rw [← hB0eq] at hm1
+  unfold BalB at hm1
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hm1
+  omega
+
+/-- A matching-pair triple cannot equal an `A_i` block (sign pattern / range). -/
+private lemma negTriple_not_BalA {k i x y : ℕ} (hi : i ≤ k - 1)
+    (hx1 : 1 ≤ x) (hx2 : x ≤ 2 * k) : negTriple x y ≠ BalA k i := by
+  intro h
+  have hmem : -((x : ℤ)) ∈ BalA k i := by rw [← h]; simp [negTriple]
+  unfold BalA at hmem
+  rcases mem_triple hmem with e | e | e
+  · have hx : x = 3 * k - i := by exact_mod_cast (neg_injective e)
+    omega
+  · have hp : (0 : ℤ) < ((1 + i : ℕ) : ℤ) := by positivity
+    linarith
+  · have hp : (0 : ℤ) < ((3 * k - 1 - 2 * i : ℕ) : ℤ) := by
+      exact_mod_cast (show 0 < 3 * k - 1 - 2 * i by omega)
+    linarith
+
+/-- If a matching-pair triple equals a `B_j` block, the pair is the standard pair `{k-j, 2k-j}`. -/
+private lemma negTriple_eq_BalB_imp {k j x y : ℕ} (hj : j ≤ k - 1)
+    (hx1 : 1 ≤ x) (hy1 : 1 ≤ y) (hxy : x ≠ y)
+    (h : negTriple x y = BalB k j) : ({x, y} : Finset ℕ) ∈ Mstd k := by
+  have hxn : -((x : ℤ)) ∈ BalB k j := by rw [← h]; simp [negTriple]
+  have hyn : -((y : ℤ)) ∈ BalB k j := by rw [← h]; simp [negTriple]
+  unfold BalB at hxn hyn
+  have hxc : x = 2 * k - j ∨ x = k - j := by
+    rcases mem_triple hxn with e | e | e
+    · left; exact_mod_cast neg_injective e
+    · right; exact_mod_cast neg_injective e
+    · have hp : (0 : ℤ) < ((3 * k - 2 * j : ℕ) : ℤ) := by
+        exact_mod_cast (show 0 < 3 * k - 2 * j by omega)
+      linarith
+  have hyc : y = 2 * k - j ∨ y = k - j := by
+    rcases mem_triple hyn with e | e | e
+    · left; exact_mod_cast neg_injective e
+    · right; exact_mod_cast neg_injective e
+    · have hp : (0 : ℤ) < ((3 * k - 2 * j : ℕ) : ℤ) := by
+        exact_mod_cast (show 0 < 3 * k - 2 * j by omega)
+      linarith
+  have hpair : ({x, y} : Finset ℕ) = {k - j, k + (k - j)} := by
+    rcases hxc with hx | hx <;> rcases hyc with hy | hy
+    · exact absurd (hx.trans hy.symm) hxy
+    · subst hx hy; ext z; simp <;> omega
+    · subst hx hy; ext z; simp [Nat.add_comm] <;> omega
+    · exact absurd (hx.trans hy.symm) hxy
+  rw [hpair]
+  exact Finset.mem_image.mpr ⟨k - j, Finset.mem_Icc.mpr ⟨by omega, by omega⟩, rfl⟩
+
+/-- For `L = 3k`, the third partition built from a non-standard matching differs from `B₁(3k)`. -/
+private lemma mod0_P3_ne_P1 {k : ℕ} {M : Finset (Finset ℕ)}
+    (hk : 1 ≤ k) (hM : IsKMatching k M) (hMne : M ≠ Mstd k) :
+    BalThree_mod0 k M ≠ BalOne (3 * k) := by
+  have hMc : M.card = k := matching_card hM
+  have hSc : (Mstd k).card = k := matching_card (Mstd_matching k hk)
+  have hEx : ∃ P ∈ M, P ∉ Mstd k := by
+    by_contra hc
+    push_neg at hc
+    have hsub : M ⊆ Mstd k := fun P hP => hc P hP
+    exact hMne (Finset.eq_of_subset_of_card_le hsub (by rw [hMc, hSc]))
+  rcases hEx with ⟨P, hP, hPnot⟩
+  obtain ⟨hPc, hPb, _⟩ := matching_pair_facts hM hP
+  have hTin : negPairTriple P ∈ BalThree_mod0 k M := by
+    unfold BalThree_mod0
+    exact Finset.mem_union_left _ (Finset.mem_union_right _
+      (Finset.mem_image.mpr ⟨P, hP, rfl⟩))
+  intro hEq
+  have hTin1 : negPairTriple P ∈ BalOne (3 * k) := by rw [← hEq]; exact hTin
+  have hdiv : (3 * k) / 3 = k := by omega
+  have hmod0 : (3 * k) % 3 = 0 := by omega
+  have hBal : BalOne (3 * k) =
+      (((Finset.range k).image (BalA k) ∪ (Finset.range k).image (BalB k)) ∪
+        ({({0} : Finset ℤ)} : Finset (Finset ℤ))) := by
+    unfold BalOne
+    simp [hdiv, hmod0] <;> rfl
+  rw [hBal] at hTin1
+  rcases Finset.mem_union.mp hTin1 with hAB | hZ
+  · rcases Finset.mem_union.mp hAB with hA | hB
+    · rcases Finset.mem_image.mp hA with ⟨i, hi, hEqA⟩
+      have hik : i ≤ k - 1 := by have := Finset.mem_range.mp hi; omega
+      rcases Finset.card_eq_two.mp hPc with ⟨x, y, hxy, rfl⟩
+      have hxb := hPb x (by simp); have hyb := hPb y (by simp)
+      rw [negPairTriple_eq_negTriple hxy] at hEqA
+      exact negTriple_not_BalA hik hxb.1 hxb.2 hEqA.symm
+    · rcases Finset.mem_image.mp hB with ⟨j, hj, hEqB⟩
+      have hjk : j ≤ k - 1 := by have := Finset.mem_range.mp hj; omega
+      rcases Finset.card_eq_two.mp hPc with ⟨x, y, hxy, rfl⟩
+      have hxb := hPb x (by simp); have hyb := hPb y (by simp)
+      rw [negPairTriple_eq_negTriple hxy] at hEqB
+      have hPstd : ({x, y} : Finset ℕ) ∈ Mstd k :=
+        negTriple_eq_BalB_imp hjk hxb.1 hyb.1 hxy hEqB.symm
+      exact hPnot hPstd
+  · rw [Finset.mem_singleton] at hZ
+    have hc3 := negPairTriple_card hPc (fun x hx => (hPb x hx).1)
+    rw [hZ] at hc3
+    have h0 : ({0} : Finset ℤ).card = 1 := by simp
+    rw [h0] at hc3
+    omega
+
+theorem b_ge_three {L : ℕ} (hL : 7 ≤ L) (hmod : L % 3 ≠ 2) : 3 ≤ b L := by
+  by_cases h12 : L = 12
+  · subst h12; exact three_le_b_12
+  have hr : L % 3 = 0 ∨ L % 3 = 1 := by omega
+  set k := L / 3 with hkdef
+  have hk2 : 2 ≤ k := by omega
+  let P1 := BalOne L
+  let P2 := P1.image (fun A => A.image (fun z => -z))
+  have hbal1 : IsBalancedPartition (Finset.Icc (-(L : ℤ)) (L : ℤ)) P1 :=
+    balanced_partition_BalOne hmod
+  have hbal2 : IsBalancedPartition (Finset.Icc (-(L : ℤ)) (L : ℤ)) P2 :=
+    neg_balanced_interval hbal1
+  have h12ne : P1 ≠ P2 := BalOne_ne_negBalOne hk2 hkdef hbal1
+  rcases hr with hr0 | hr1
+  · -- Case L ≡ 0 (mod 3): third partition from a non-standard matching
+    have hL3 : L = 3 * k := by omega
+    have hk3 : 3 ≤ k := by omega
+    have hk4 : k ≠ 4 := by intro h; apply h12; omega
+    rcases exists_alt_matching k hk3 hk4 with ⟨M, hM, hMne⟩
+    let P3 := BalThree_mod0 k M
+    have hbal30 := BalThree_mod0_balanced hk3 hM
+    have hLi : Finset.Icc (-(L : ℤ)) (L : ℤ) = Finset.Icc (-(3 * k : ℤ)) (3 * k : ℤ) := by
+      rw [hL3]; push_cast; rfl
+    have hbal3 : IsBalancedPartition (Finset.Icc (-(L : ℤ)) (L : ℤ)) P3 := by
+      rw [hLi]; exact hbal30
+    have h13 : P1 ≠ P3 := by
+      have h := mod0_P3_ne_P1 (by omega) hM hMne
+      have hP1 : P1 = BalOne (3 * k) := by
+        show BalOne L = BalOne (3 * k); rw [hL3]
+      rw [hP1]; exact h.symm
+    have h23 : P2 ≠ P3 := by
+      intro hEq
+      have hA0in3 : BalA k 0 ∈ P3 := by
+        show BalA k 0 ∈ BalThree_mod0 k M
+        unfold BalThree_mod0
+        exact Finset.mem_union_left _ (Finset.mem_union_left _
+          (Finset.mem_image.mpr ⟨0, Finset.mem_Icc.mpr ⟨by omega, by omega⟩, rfl⟩))
+      have hneg3k_A0 : (-(3 * k : ℤ)) ∈ BalA k 0 := by unfold BalA; simp
+      have hB0 : BalB k 0 ∈ P1 := BalOne_B0_mem (by omega) hkdef
+      have hnB0 : (BalB k 0).image (fun z => -z) ∈ P2 :=
+        Finset.mem_image.mpr ⟨BalB k 0, hB0, rfl⟩
+      have hneg3k_nB0 : (-(3 * k : ℤ)) ∈ (BalB k 0).image (fun z => -z) := by
+        have h : (3 * k : ℤ) ∈ BalB k 0 := by unfold BalB; simp
+        exact Finset.mem_image.mpr ⟨3 * k, h, by ring⟩
+      have hA0eq : BalA k 0 = (BalB k 0).image (fun z => -z) :=
+        block_unique hbal2 (by rw [hEq]; exact hA0in3) hneg3k_A0 hnB0 hneg3k_nB0
+      have h1in : (1 : ℤ) ∈ BalA k 0 := by unfold BalA; simp
+      rw [hA0eq] at h1in
+      rcases Finset.mem_image.mp h1in with ⟨w, hw, hweq⟩
+      unfold BalB at hw
+      rcases mem_triple hw with rfl | rfl | rfl <;> omega
+    exact three_le_b_of hbal1 hbal2 hbal3 h12ne h13 h23
+  · -- Case L ≡ 1 (mod 3): third partition from the C/D families
+    have hL31 : L = 3 * k + 1 := by omega
+    let E0 : Finset ℤ := {(-(L : ℤ)), 0, (L : ℤ)}
+    let P3 := BalThree_mod1 L
+    have hbal3 : IsBalancedPartition (Finset.Icc (-(L : ℤ)) (L : ℤ)) P3 :=
+      BalThree_mod1_balanced hr1 (by omega)
+    have hDkin : BalD k k ∈ P3 := by
+      show BalD k k ∈ BalThree_mod1 L
+      unfold BalThree_mod1
+      exact Finset.mem_union_right _
+        (Finset.mem_image.mpr ⟨k, Finset.mem_Icc.mpr ⟨by omega, by omega⟩, rfl⟩)
+    have h0Dk : (0 : ℤ) ∈ BalD k k := by unfold BalD; simp
+    have hDkne : BalD k k ≠ E0 := by
+      intro h
+      have hkp1 : ((k : ℤ) + 1) ∈ BalD k k := by
+        unfold BalD; simp; omega
+      rw [h] at hkp1
+      simp only [E0, Finset.mem_insert, Finset.mem_singleton] at hkp1
+      omega
+    have hE0in1 : E0 ∈ P1 := by
+      show E0 ∈ BalOne L
+      unfold BalOne; dsimp only
+      apply Finset.mem_union_right
+      rw [if_neg (by omega)]
+      simp [E0]
+    have hEsymm : E0.image (fun z => -z) = E0 := by
+      ext z; simp only [E0, Finset.mem_image, Finset.mem_insert, Finset.mem_singleton]
+      constructor
+      · rintro ⟨w, (rfl | rfl | rfl), rfl⟩ <;> simp <;> omega
+      · intro hz
+        rcases hz with rfl | rfl | rfl
+        · exact ⟨(L : ℤ), by simp, by ring⟩
+        · exact ⟨0, by simp, by ring⟩
+        · exact ⟨-(L : ℤ), by simp, by ring⟩
+    have hE0in2 : E0 ∈ P2 :=
+      Finset.mem_image.mpr ⟨E0, hE0in1, hEsymm⟩
+    have h0E0 : (0 : ℤ) ∈ E0 := by simp [E0]
+    have h13 : P1 ≠ P3 := by
+      intro hEq
+      have hDk_in1 : BalD k k ∈ P1 := by rw [hEq]; exact hDkin
+      have heq : BalD k k = E0 := block_unique hbal1 hDk_in1 h0Dk hE0in1 h0E0
+      exact hDkne heq
+    have h23 : P2 ≠ P3 := by
+      intro hEq
+      have hDk_in2 : BalD k k ∈ P2 := by rw [hEq]; exact hDkin
+      have heq : BalD k k = E0 := block_unique hbal2 hDk_in2 h0Dk hE0in2 h0E0
+      exact hDkne heq
+    exact three_le_b_of hbal1 hbal2 hbal3 h12ne h13 h23
+
+#print axioms ProofGen.GurvichNaumova.b_ge_three
+
 end ProofGen.GurvichNaumova
