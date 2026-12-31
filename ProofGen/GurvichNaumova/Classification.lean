@@ -619,6 +619,30 @@ theorem inv_config_four : ∃ M B, IsInvConfig 4 M B := by
   unfold IsInvConfig IsBalancedPartition IsBalancedBlock
   decide
 
+/-- Second N=4 matching of Lemma 4 (paper Π₂): same Δ-set and partition as Π₁. -/
+private def M4b : Finset (Finset ℕ) :=
+  {({1, 6} : Finset ℕ), ({2, 3} : Finset ℕ), ({4, 5} : Finset ℕ)}
+
+/-- Third N=4 matching of Lemma 4 (paper Π₃). -/
+private def M4c : Finset (Finset ℕ) :=
+  {({1, 3} : Finset ℕ), ({2, 6} : Finset ℕ), ({4, 5} : Finset ℕ)}
+
+private def B4c : Finset (Finset ℤ) :=
+  {({-5, -1, 6} : Finset ℤ), ({0} : Finset ℤ)}
+
+/-- Lemma 4, N = 4: the three explicit involution configurations are valid and
+    pairwise distinct (their perfect matchings differ). -/
+theorem inv_config_four_three :
+    IsInvConfig 4 M4 B4 ∧ IsInvConfig 4 M4b B4 ∧ IsInvConfig 4 M4c B4c ∧
+    (M4, B4) ≠ (M4b, B4) ∧ (M4, B4) ≠ (M4c, B4c) ∧ (M4b, B4) ≠ (M4c, B4c) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · unfold IsInvConfig IsBalancedPartition IsBalancedBlock; decide
+  · unfold IsInvConfig IsBalancedPartition IsBalancedBlock; decide
+  · unfold IsInvConfig IsBalancedPartition IsBalancedBlock; decide
+  all_goals decide
+
+#print axioms ProofGen.GurvichNaumova.inv_config_four_three
+
 
 private def M7 : Finset (Finset ℕ) :=
   {({1, 2} : Finset ℕ), ({3, 4} : Finset ℕ), ({5, 6} : Finset ℕ),
@@ -631,6 +655,36 @@ theorem inv_config_seven : ∃ M B, IsInvConfig 7 M B := by
   refine ⟨M7, B7, ?_⟩
   unfold IsInvConfig IsBalancedPartition IsBalancedBlock
   decide
+
+/-- Second N=7 matching of Lemma 4 (paper Π₂). -/
+private def M7b : Finset (Finset ℕ) :=
+  {({1, 2} : Finset ℕ), ({3, 5} : Finset ℕ), ({4, 6} : Finset ℕ),
+    ({7, 8} : Finset ℕ), ({9, 10} : Finset ℕ), ({11, 12} : Finset ℕ)}
+
+private def B7b : Finset (Finset ℤ) :=
+  {({-12, 4, 8} : Finset ℤ), ({-7, -5, 12} : Finset ℤ), ({0} : Finset ℤ)}
+
+/-- Third N=7 matching of Lemma 4 (paper Π₃). -/
+private def M7c : Finset (Finset ℕ) :=
+  {({1, 3} : Finset ℕ), ({2, 5} : Finset ℕ), ({4, 10} : Finset ℕ),
+    ({6, 11} : Finset ℕ), ({7, 8} : Finset ℕ), ({9, 12} : Finset ℕ)}
+
+private def B7c : Finset (Finset ℤ) :=
+  {({-11, -1, 12} : Finset ℤ), ({-8, 2, 6} : Finset ℤ), ({0} : Finset ℤ)}
+
+/-- Lemma 4, N = 7: the three explicit involution configurations are valid and
+    pairwise distinct (their perfect matchings differ). -/
+theorem inv_config_seven_three :
+    IsInvConfig 7 M7 B7 ∧ IsInvConfig 7 M7b B7b ∧ IsInvConfig 7 M7c B7c ∧
+    (M7, B7) ≠ (M7b, B7b) ∧ (M7, B7) ≠ (M7c, B7c) ∧ (M7b, B7b) ≠ (M7c, B7c) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · unfold IsInvConfig IsBalancedPartition IsBalancedBlock; decide
+  · unfold IsInvConfig IsBalancedPartition IsBalancedBlock; decide
+  · unfold IsInvConfig IsBalancedPartition IsBalancedBlock; decide
+  all_goals decide
+
+#print axioms ProofGen.GurvichNaumova.inv_config_seven_three
+
 
 private def M13 : Finset (Finset ℕ) :=
   {({1, 13} : Finset ℕ), ({2, 14} : Finset ℕ), ({3, 12} : Finset ℕ),
@@ -649,6 +703,40 @@ theorem inv_config_thirteen : ∃ M B, IsInvConfig 13 M B := by
 #print axioms ProofGen.GurvichNaumova.inv_config_four
 #print axioms ProofGen.GurvichNaumova.inv_config_seven
 #print axioms ProofGen.GurvichNaumova.inv_config_thirteen
+
+/-- Adjacent involution σ_adj on [1,24] for N = 13 (paper Case 3, M = 6). -/
+private def M13adj : Finset (Finset ℕ) :=
+  {({1, 2} : Finset ℕ), ({3, 4} : Finset ℕ), ({5, 6} : Finset ℕ),
+    ({7, 8} : Finset ℕ), ({9, 10} : Finset ℕ), ({11, 12} : Finset ℕ),
+    ({13, 14} : Finset ℕ), ({15, 16} : Finset ℕ), ({17, 18} : Finset ℕ),
+    ({19, 20} : Finset ℕ), ({21, 22} : Finset ℕ), ({23, 24} : Finset ℕ)}
+
+/-- 4·B₁(6): the first scaled balanced partition of Δ_adj = 4[-6,6]. -/
+private def B13a : Finset (Finset ℤ) :=
+  {({-24, 4, 20} : Finset ℤ), ({-20, 8, 12} : Finset ℤ),
+    ({-16, -8, 24} : Finset ℤ), ({-12, -4, 16} : Finset ℤ), ({0} : Finset ℤ)}
+
+/-- 4·B₂(6): the second scaled balanced partition of Δ_adj = 4[-6,6]. -/
+private def B13b : Finset (Finset ℤ) :=
+  {({-20, -4, 24} : Finset ℤ), ({-12, -8, 20} : Finset ℤ),
+    ({-24, 8, 16} : Finset ℤ), ({-16, 4, 12} : Finset ℤ), ({0} : Finset ℤ)}
+
+/-- Lemma 4, N = 13: two configurations share σ_adj with distinct partitions
+    4·B₁(6), 4·B₂(6), and the third uses σ_BB (M13, B13). All three are valid
+    and pairwise distinct. -/
+theorem inv_config_thirteen_three :
+    IsInvConfig 13 M13adj B13a ∧ IsInvConfig 13 M13adj B13b ∧
+    IsInvConfig 13 M13 B13 ∧
+    (M13adj, B13a) ≠ (M13adj, B13b) ∧
+    (M13adj, B13a) ≠ (M13, B13) ∧
+    (M13adj, B13b) ≠ (M13, B13) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · unfold IsInvConfig IsBalancedPartition IsBalancedBlock; decide
+  · unfold IsInvConfig IsBalancedPartition IsBalancedBlock; decide
+  · unfold IsInvConfig IsBalancedPartition IsBalancedBlock; decide
+  all_goals decide
+
+#print axioms ProofGen.GurvichNaumova.inv_config_thirteen_three
 
 /-! ### Lemma 3(2): explicit balanced partitions for L = 4, 6 -/
 

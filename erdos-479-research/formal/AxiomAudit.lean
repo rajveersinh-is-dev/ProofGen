@@ -28250,6 +28250,9 @@ import ProofGen.Conjecture199.Conjecture199
 #print axioms ProofGen.GurvichNaumova.balanced_partition_BalOne
 #print axioms ProofGen.GurvichNaumova.exists_alt_matching
 #print axioms ProofGen.GurvichNaumova.b_ge_three
+#print axioms ProofGen.GurvichNaumova.inv_config_four_three
+#print axioms ProofGen.GurvichNaumova.inv_config_seven_three
+#print axioms ProofGen.GurvichNaumova.inv_config_thirteen_three
 #print axioms ProofGen.Conjecture199.conjecture199_of_tree_le_three
 #print axioms ProofGen.Conjecture199.conjecture199_of_kappa_le_one
 #print axioms ProofGen.Conjecture199.hamPath_of_alpha_le_two
