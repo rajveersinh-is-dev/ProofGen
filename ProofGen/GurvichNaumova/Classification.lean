@@ -4091,4 +4091,121 @@ private lemma even_delta_eq (M : ℕ) (hM5 : 5 ≤ M) {Mt : Finset (Finset ℕ)}
   simp only [Finset.mem_union, Finset.mem_insert, Finset.mem_singleton]
   tauto
 
+/-- The common even-case partition: one special triple plus `2·B₁(M-2)`. -/
+private def EvenB (M : ℕ) : Finset (Finset ℤ) :=
+  insert ({-2 * (M : ℤ), -((2 * M - 2 : ℕ) : ℤ), 4 * (M : ℤ) - 2} : Finset ℤ)
+    ((BalOne (M - 2)).image (fun A => A.image (fun z => 2 * z)))
+
+/-- Any `(2M-1)`-matching yields a valid `N = 2M` involution configuration with
+    the common partition `EvenB M`. -/
+private theorem even_config_of_matching (M : ℕ) (hM5 : 5 ≤ M) (hmod : M % 3 = 2)
+    {Mt : Finset (Finset ℕ)} (hMt : IsKMatching (2 * M - 1) Mt) :
+    IsInvConfig (2 * M) Mt (EvenB M) := by
+  have h2k : 2 * (2 * M - 1) = 2 * (2 * M) - 2 := by omega
+  have hr3 : 3 ≤ M - 2 := by omega
+  have hrmod : (M - 2) % 3 ≠ 2 := by omega
+  have hMcard : Mt.card = 2 * M - 1 := matching_card hMt
+  have hSkcard : (Sk (2 * M - 1)).card = 2 * M - 1 := Sk_card_gn _
+  let r := M - 2
+  let T : Finset ℤ := {-2 * (M : ℤ), -((2 * M - 2 : ℕ) : ℤ), 4 * (M : ℤ) - 2}
+  let S2 : Finset ℤ := (Finset.Icc (-(r : ℤ)) (r : ℤ)).image (fun t => 2 * t)
+  let F2 : Finset (Finset ℤ) :=
+    (BalOne r).image (fun A => A.image (fun z => 2 * z))
+  have hDelta : DeltaSet (2 * M) Mt = S2 ∪ T := even_delta_eq M hM5 hMt
+  have hTblock : IsBalancedBlock T := even_special_triple_block M (by omega)
+  have hBal1 : IsBalancedPartition (Finset.Icc (-(r : ℤ)) (r : ℤ)) (BalOne r) :=
+    balanced_partition_BalOne hrmod
+  have hScale : IsBalancedPartition S2 F2 :=
+    scale_balanced_partition (by norm_num : (2 : ℤ) ≠ 0) hBal1
+  have hTdisj : Disjoint T S2 := by
+    rw [Finset.disjoint_left]
+    intro z hzT hzS
+    rcases Finset.mem_image.mp hzS with ⟨t, ht, rfl⟩
+    have ht1 := (Finset.mem_Icc.mp ht).1
+    have ht2 := (Finset.mem_Icc.mp ht).2
+    simp only [T, Finset.mem_insert, Finset.mem_singleton] at hzT
+    rcases hzT with h | h | h <;> omega
+  have hPart : IsBalancedPartition (S2 ∪ T) (EvenB M) := by
+    have h := balancedPartition_insert_block hScale hTblock hTdisj
+    simpa [EvenB, T, S2, F2, r] using h
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro A hA
+    refine ⟨hMt.1 A hA, ?_⟩
+    intro x hx
+    have hxU : x ∈ Mt.biUnion id := Finset.mem_biUnion.mpr ⟨A, hA, hx⟩
+    rw [hMt.2.2.1] at hxU
+    rw [h2k] at hxU
+    exact hxU
+  · exact hMt.2.1
+  · rw [hMt.2.2.1, h2k]
+  · rw [hMt.2.2.2, hSkcard, hMcard]
+  · omega
+  · rw [hDelta]
+    have hcardS2 : S2.card = 2 * r + 1 := by
+      rw [Finset.card_image_of_injective _ (fun a b h => by linarith)]
+      rw [Int.card_Icc]
+      have hc : (r : ℤ) + 1 - (-(r : ℤ)) = ((2 * r + 1 : ℕ) : ℤ) := by
+        push_cast; ring
+      rw [hc, Int.toNat_natCast]
+    have hcardT : T.card = 3 := by
+      have h1 : -2 * (M : ℤ) ≠ -((2 * M - 2 : ℕ) : ℤ) := by
+        rw [Nat.cast_sub (by omega : 2 ≤ 2 * M)]; push_cast; omega
+      have h2 : -2 * (M : ℤ) ≠ 4 * (M : ℤ) - 2 := by omega
+      have h3 : -((2 * M - 2 : ℕ) : ℤ) ≠ 4 * (M : ℤ) - 2 := by
+        rw [Nat.cast_sub (by omega : 2 ≤ 2 * M)]; push_cast; omega
+      rw [show T = ({-2 * (M : ℤ), -((2 * M - 2 : ℕ) : ℤ), 4 * (M : ℤ) - 2} : Finset ℤ) from rfl]
+      exact Finset.card_eq_three.mpr ⟨_, _, _, h1, h2, h3, rfl⟩
+    rw [Finset.card_union_of_disjoint hTdisj.symm, hcardS2, hcardT]
+    omega
+  · rw [hDelta]
+    exact hPart
+  · intro δ hδ
+    rw [hDelta] at hδ
+    rcases Finset.mem_union.mp hδ with hδS | hδT
+    · rcases Finset.mem_image.mp hδS with ⟨t, ht, rfl⟩
+      have ht1 := (Finset.mem_Icc.mp ht).1
+      have ht2 := (Finset.mem_Icc.mp ht).2
+      constructor
+      · rw [abs_le]; constructor <;> omega
+      · intro _; exact ⟨t, by ring⟩
+    · simp only [T, Finset.mem_insert, Finset.mem_singleton] at hδT
+      rcases hδT with rfl | rfl | rfl
+      · constructor
+        · rw [abs_le]; constructor <;> omega
+        · intro _; exact ⟨-(M : ℤ), by ring⟩
+      · constructor
+        · rw [abs_le]; constructor <;>
+            (rw [Nat.cast_sub (by omega : 2 ≤ 2 * M)]; push_cast; omega)
+        · intro _
+          refine ⟨-((M : ℤ) - 1), ?_⟩
+          rw [Nat.cast_sub (by omega : 2 ≤ 2 * M)]; push_cast; ring
+      · constructor
+        · rw [abs_le]; constructor <;> omega
+        · intro _; exact ⟨2 * (M : ℤ) - 1, by ring⟩
+
+/-- Lemma 4, even `N = 2M ≥ 10` with `N ≡ 1 (mod 3)` (`M ≡ 2 mod 3`):
+    three pairwise-distinct involution configurations from the three distinct
+    odd matchings, sharing the partition `EvenB M`. -/
+theorem inv_config_even_three (N : ℕ) (hN10 : 10 ≤ N) (hEven : N % 2 = 0)
+    (hNmod : N % 3 = 1) :
+    ∃ (B : Finset (Finset ℤ)) (Mt1 Mt2 Mt3 : Finset (Finset ℕ)),
+      IsInvConfig N Mt1 B ∧ IsInvConfig N Mt2 B ∧ IsInvConfig N Mt3 B ∧
+      Mt1 ≠ Mt2 ∧ Mt1 ≠ Mt3 ∧ Mt2 ≠ Mt3 := by
+  set M := N / 2 with hMdef
+  have hN2 : N = 2 * M := by omega
+  have hM5 : 5 ≤ M := by omega
+  have hmod : M % 3 = 2 := by omega
+  have hm : 2 ≤ M - 1 := by omega
+  have hk : N - 1 = 2 * (M - 1) + 1 := by omega
+  rcases three_distinct_matchings_odd (M - 1) hm with
+    ⟨Mt1, Mt2, Mt3, h1, h2, h3, h12, h13, h23⟩
+  have hk' : 2 * (M - 1) + 1 = 2 * M - 1 := by omega
+  rw [hk'] at h1 h2 h3
+  refine ⟨EvenB M, Mt1, Mt2, Mt3, ?_, ?_, ?_, h12, h13, h23⟩
+  · rw [hN2]; exact even_config_of_matching M hM5 hmod h1
+  · rw [hN2]; exact even_config_of_matching M hM5 hmod h2
+  · rw [hN2]; exact even_config_of_matching M hM5 hmod h3
+
+#print axioms ProofGen.GurvichNaumova.inv_config_even_three
+
 end ProofGen.GurvichNaumova
