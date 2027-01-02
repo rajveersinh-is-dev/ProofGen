@@ -8144,4 +8144,277 @@ lemma regime1_sub13b {P Q q s n : ℕ} (hP : P = 3 ^ s) (hQ : Q = 3 ^ q)
     omega
   exact ⟨_, P2, P3, hP0, hP2good, hP3good, h12, h13, h23⟩
 
+/-! ## Regime 1, Subcase 1.3c: the Triple-Pair Swap -/
+
+/-- `A ≠ B` from an element of `A` missing from `B`. -/
+lemma finset_ne_of_mem_not_mem {A B : Finset ℕ} {x : ℕ} (hx : x ∈ A) (hx' : x ∉ B) :
+    A ≠ B := fun h => hx' (h ▸ hx)
+
+/-- **Single Triple-Pair Swap.**  Replace the triple `{x,y,z}` of a 3-good
+    partition `A0` of `[a]`, together with the tail pair `{s, Q-s}`, by the pair
+    `{w,s}` (sum `3^r`) and the triple `{u,v,Q-s}` (sum `Q`), where
+    `{u,v,w} = {x,y,z}`.  The result is again a 3-good partition of `[n]`, and it
+    differs from `A0 ∪ Tail a Q` because `s` is paired with `w` rather than with
+    `Q - s`. -/
+lemma swap_one {a Q q n : ℕ} (hQ : Q = 3 ^ q) (hQodd : Odd Q)
+    (ha : 2 * a ≤ Q - 3) (hQn : Q - 1 - a = n)
+    {A0 : Finset (Finset ℕ)} (hA0 : IsGoodPartition (Finset.Icc 1 a) A0)
+    {x y z u v w s r : ℕ}
+    (htripIn : ({x, y, z} : Finset ℕ) ∈ A0)
+    (htripEq : ({u, v, w} : Finset ℕ) = {x, y, z})
+    (hsIn : ({s, Q - s} : Finset ℕ) ∈ Tail a Q)
+    (gw : GoodPart ({w, s} : Finset ℕ))
+    (guv : GoodPart ({u, v, Q - s} : Finset ℕ))
+    (hws : w ≠ s) (huQ : u ≠ Q - s) (hvQ : v ≠ Q - s)
+    (hdj : Disjoint ({w, s} : Finset ℕ) ({u, v, Q - s} : Finset ℕ))
+    (hwa : w ≤ a) (hQs : a < Q - s) (hsQ : s ≠ Q - s) (hwsQ : w ≠ Q - s) :
+    ∃ P1 P2 : Finset (Finset ℕ),
+      IsGoodPartition (Finset.Icc 1 n) P1 ∧
+      IsGoodPartition (Finset.Icc 1 n) P2 ∧
+      P1 ≠ P2 := by
+  have hSP : IsGoodPartition (Finset.Icc (a + 1) (Q - 1 - a)) (Tail a Q) :=
+    Tail_good a Q q hQ hQodd ha
+  have hSdisj : Disjoint (Finset.Icc 1 a) (Finset.Icc (a + 1) (Q - 1 - a)) := by
+    rw [Finset.disjoint_left]
+    intro t ht ht'
+    rw [Finset.mem_Icc] at ht ht'
+    omega
+  have hP0 : IsGoodPartition (Finset.Icc 1 n) (A0 ∪ Tail a Q) := by
+    have hI : Finset.Icc 1 n = Finset.Icc 1 a ∪ Finset.Icc (a + 1) (Q - 1 - a) := by
+      ext t
+      simp only [Finset.mem_union, Finset.mem_Icc]
+      omega
+    have hSP' : IsGoodPartition (Finset.Icc (a + 1) n) (Tail a Q) := hQn ▸ hSP
+    have hSdisj' : Disjoint (Finset.Icc 1 a) (Finset.Icc (a + 1) n) := hQn ▸ hSdisj
+    rw [hI, hQn]
+    exact good_partition_union hA0 hSP' hSdisj'
+  have hsub : ({{x, y, z}, {s, Q - s}} : Finset (Finset ℕ)) ⊆ A0 ∪ Tail a Q := by
+    intro A hA
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hA
+    rcases hA with rfl | rfl
+    · exact Finset.mem_union.mpr (Or.inl htripIn)
+    · exact Finset.mem_union.mpr (Or.inr hsIn)
+  have hNG : ∀ A ∈ ({{w, s}, {u, v, Q - s}} : Finset (Finset ℕ)), GoodPart A := by
+    intro A hA
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hA
+    rcases hA with rfl | rfl
+    exact gw
+    exact guv
+  have hND : ∀ A ∈ ({{w, s}, {u, v, Q - s}} : Finset (Finset ℕ)),
+      ∀ B ∈ ({{w, s}, {u, v, Q - s}} : Finset (Finset ℕ)), A ≠ B → Disjoint A B := by
+    intro A hA B hB hne
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hA hB
+    rcases hA with rfl | rfl <;> rcases hB with rfl | rfl
+    · exact absurd rfl hne
+    · exact hdj
+    · exact hdj.symm
+    · exact absurd rfl hne
+  have hcovEq : ({w, s} : Finset ℕ) ∪ {u, v, Q - s} = ({u, v, w} : Finset ℕ) ∪ {s, Q - s} := by
+    ext t
+    simp only [Finset.mem_union, Finset.mem_insert, Finset.mem_singleton]
+    tauto
+  have hcov : ({{w, s}, {u, v, Q - s}} : Finset (Finset ℕ)).biUnion id =
+      ({{x, y, z}, {s, Q - s}} : Finset (Finset ℕ)).biUnion id := by
+    rw [biUnion_two, biUnion_two, hcovEq, htripEq]
+  have hP1good : IsGoodPartition (Finset.Icc 1 n)
+      ((A0 ∪ Tail a Q) \ {{x, y, z}, {s, Q - s}} ∪ {{w, s}, {u, v, Q - s}}) :=
+    replace_parts hP0 hsub hNG hND hcov
+  refine ⟨A0 ∪ Tail a Q, _, hP0, hP1good, ?_⟩
+  -- distinctness: the part containing `s`
+  refine ne_of_part_ne (x := s) hP1good
+    (A := {s, Q - s}) (Finset.mem_union.mpr (Or.inr hsIn)) (by simp)
+    (B := {w, s}) (Finset.mem_union.mpr (Or.inr (by simp))) (by simp) ?_
+  refine Ne.symm (finset_ne_of_mem_not_mem (A := {w, s}) (B := {s, Q - s})
+    (x := w) (by simp) ?_)
+  simp only [Finset.mem_insert, Finset.mem_singleton]
+  omega
+
+
+
+/-- **Triple-Pair Swap (three outputs).**  As `swap_one`, applied simultaneously
+    to the two tail pairs `{s1,Q-s1}` and `{s2,Q-s2}`, giving three pairwise
+    distinct 3-good partitions of `[n]`. -/
+lemma triple_pair_swap {a Q q n : ℕ} (hQ : Q = 3 ^ q) (hQodd : Odd Q)
+    (ha : 2 * a ≤ Q - 3) (hQn : Q - 1 - a = n)
+    {A0 : Finset (Finset ℕ)} (hA0 : IsGoodPartition (Finset.Icc 1 a) A0)
+    {x y z u1 v1 w1 u2 v2 w2 s1 s2 : ℕ}
+    (htripIn : ({x, y, z} : Finset ℕ) ∈ A0)
+    (htripEq1 : ({u1, v1, w1} : Finset ℕ) = {x, y, z})
+    (htripEq2 : ({u2, v2, w2} : Finset ℕ) = {x, y, z})
+    (hs1In : ({s1, Q - s1} : Finset ℕ) ∈ Tail a Q)
+    (hs2In : ({s2, Q - s2} : Finset ℕ) ∈ Tail a Q)
+    (g1w : GoodPart ({w1, s1} : Finset ℕ))
+    (g1uv : GoodPart ({u1, v1, Q - s1} : Finset ℕ))
+    (g2w : GoodPart ({w2, s2} : Finset ℕ))
+    (g2uv : GoodPart ({u2, v2, Q - s2} : Finset ℕ))
+    (d1w : Disjoint ({w1, s1} : Finset ℕ) ({u1, v1, Q - s1} : Finset ℕ))
+    (d2w : Disjoint ({w2, s2} : Finset ℕ) ({u2, v2, Q - s2} : Finset ℕ))
+    (hw1a : w1 ≤ a) (hw2a : w2 ≤ a)
+    (hQs1 : a < Q - s1) (hQs2 : a < Q - s2)
+    (hs1ne : s1 ≠ Q - s1) (hs2ne : s2 ≠ Q - s2)
+    (hw1Q : w1 ≠ Q - s1) (hw2Q : w2 ≠ Q - s2)
+    (hw1s1 : w1 ≠ s1) (hw2s2 : w2 ≠ s2)
+    (hs12 : s1 < s2) (hs1h : 2 * s1 < Q) (hs2h : 2 * s2 < Q) :
+    ∃ P1 P2 P3 : Finset (Finset ℕ),
+      IsGoodPartition (Finset.Icc 1 n) P1 ∧
+      IsGoodPartition (Finset.Icc 1 n) P2 ∧
+      IsGoodPartition (Finset.Icc 1 n) P3 ∧
+      P1 ≠ P2 ∧ P1 ≠ P3 ∧ P2 ≠ P3 := by
+  have hSP : IsGoodPartition (Finset.Icc (a + 1) (Q - 1 - a)) (Tail a Q) :=
+    Tail_good a Q q hQ hQodd ha
+  have hSdisj : Disjoint (Finset.Icc 1 a) (Finset.Icc (a + 1) (Q - 1 - a)) := by
+    rw [Finset.disjoint_left]
+    intro t ht ht'
+    rw [Finset.mem_Icc] at ht ht'
+    omega
+  -- tail-membership consequences for `s1`, `s2`
+  have hs1ge : a + 1 ≤ s1 := by
+    obtain ⟨k, hk, hlt, hAk⟩ := mem_Tail.mp hs1In
+    rw [Finset.mem_Icc] at hk
+    have : (s1 : ℕ) ∈ ({s1, Q - s1} : Finset ℕ) := by simp
+    rw [hAk] at this
+    simp only [Finset.mem_insert, Finset.mem_singleton] at this
+    omega
+  have hs2ge : a + 1 ≤ s2 := by
+    obtain ⟨k, hk, hlt, hAk⟩ := mem_Tail.mp hs2In
+    rw [Finset.mem_Icc] at hk
+    have : (s2 : ℕ) ∈ ({s2, Q - s2} : Finset ℕ) := by simp
+    rw [hAk] at this
+    simp only [Finset.mem_insert, Finset.mem_singleton] at this
+    omega
+  have hP0 : IsGoodPartition (Finset.Icc 1 n) (A0 ∪ Tail a Q) := by
+    have hI : Finset.Icc 1 n = Finset.Icc 1 a ∪ Finset.Icc (a + 1) (Q - 1 - a) := by
+      ext t
+      simp only [Finset.mem_union, Finset.mem_Icc]
+      omega
+    have hSP' : IsGoodPartition (Finset.Icc (a + 1) n) (Tail a Q) := hQn ▸ hSP
+    have hSdisj' : Disjoint (Finset.Icc 1 a) (Finset.Icc (a + 1) n) := hQn ▸ hSdisj
+    rw [hI, hQn]
+    exact good_partition_union hA0 hSP' hSdisj'
+  -- helper: build one replacement
+  have hbuild : ∀ (u v w s : ℕ), ({u, v, w} : Finset ℕ) = {x, y, z} →
+      ({s, Q - s} : Finset ℕ) ∈ Tail a Q →
+      GoodPart ({w, s} : Finset ℕ) → GoodPart ({u, v, Q - s} : Finset ℕ) →
+      Disjoint ({w, s} : Finset ℕ) ({u, v, Q - s} : Finset ℕ) →
+      IsGoodPartition (Finset.Icc 1 n)
+        ((A0 ∪ Tail a Q) \ {{x, y, z}, {s, Q - s}} ∪ {{w, s}, {u, v, Q - s}}) := by
+    intro u v w s htripEq hsIn gw guv hdj
+    have hsub : ({{x, y, z}, {s, Q - s}} : Finset (Finset ℕ)) ⊆ A0 ∪ Tail a Q := by
+      intro A hA
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hA
+      rcases hA with rfl | rfl
+      · exact Finset.mem_union.mpr (Or.inl htripIn)
+      · exact Finset.mem_union.mpr (Or.inr hsIn)
+    have hNG : ∀ A ∈ ({{w, s}, {u, v, Q - s}} : Finset (Finset ℕ)), GoodPart A := by
+      intro A hA
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hA
+      rcases hA with rfl | rfl
+      exact gw
+      exact guv
+    have hND : ∀ A ∈ ({{w, s}, {u, v, Q - s}} : Finset (Finset ℕ)),
+        ∀ B ∈ ({{w, s}, {u, v, Q - s}} : Finset (Finset ℕ)), A ≠ B → Disjoint A B := by
+      intro A hA B hB hne
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hA hB
+      rcases hA with rfl | rfl <;> rcases hB with rfl | rfl
+      · exact absurd rfl hne
+      · exact hdj
+      · exact hdj.symm
+      · exact absurd rfl hne
+    have hcovEq : ({w, s} : Finset ℕ) ∪ {u, v, Q - s} =
+        ({u, v, w} : Finset ℕ) ∪ {s, Q - s} := by
+      ext t
+      simp only [Finset.mem_union, Finset.mem_insert, Finset.mem_singleton]
+      tauto
+    have hcov : ({{w, s}, {u, v, Q - s}} : Finset (Finset ℕ)).biUnion id =
+        ({{x, y, z}, {s, Q - s}} : Finset (Finset ℕ)).biUnion id := by
+      rw [biUnion_two, biUnion_two, hcovEq, htripEq]
+    exact replace_parts hP0 hsub hNG hND hcov
+  set P2 : Finset (Finset ℕ) :=
+    (A0 ∪ Tail a Q) \ {{x, y, z}, {s1, Q - s1}} ∪ {{w1, s1}, {u1, v1, Q - s1}} with hP2def
+  set P3 : Finset (Finset ℕ) :=
+    (A0 ∪ Tail a Q) \ {{x, y, z}, {s2, Q - s2}} ∪ {{w2, s2}, {u2, v2, Q - s2}} with hP3def
+  have hP2good : IsGoodPartition (Finset.Icc 1 n) P2 :=
+    hbuild u1 v1 w1 s1 htripEq1 hs1In g1w g1uv d1w
+  have hP3good : IsGoodPartition (Finset.Icc 1 n) P3 :=
+    hbuild u2 v2 w2 s2 htripEq2 hs2In g2w g2uv d2w
+  have hm2 : ({w1, s1} : Finset ℕ) ∈ P2 := by
+    rw [hP2def]; exact Finset.mem_union.mpr (Or.inr (by simp))
+  have hm3 : ({w2, s2} : Finset ℕ) ∈ P3 := by
+    rw [hP3def]; exact Finset.mem_union.mpr (Or.inr (by simp))
+  have hm3' : ({s1, Q - s1} : Finset ℕ) ∈ P3 := by
+    rw [hP3def]
+    apply Finset.mem_union.mpr
+    left
+    apply Finset.mem_sdiff.mpr
+    refine ⟨Finset.mem_union.mpr (Or.inr hs1In), ?_⟩
+    intro hcon
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hcon
+    rcases hcon with hcon | hcon
+    · -- `{s1, Q-s1} = {x,y,z}`: then `s1 ∈ A0`, hence `s1 ≤ a`, contradicting `a < s1`
+      have h1 : (s1 : ℕ) ∈ ({x, y, z} : Finset ℕ) := by
+        have : (s1 : ℕ) ∈ ({s1, Q - s1} : Finset ℕ) := by simp
+        rwa [hcon] at this
+      have h2 : (s1 : ℕ) ∈ Finset.Icc 1 a := part_subset hA0 htripIn h1
+      rw [Finset.mem_Icc] at h2
+      omega
+    · -- `{s1, Q-s1} = {s2, Q-s2}`: then `s1 = Q - s2` (impossible: `s1 < s2 ≤ Q - s2`)
+      have h1 : (s1 : ℕ) ∈ ({s2, Q - s2} : Finset ℕ) := by
+        have : (s1 : ℕ) ∈ ({s1, Q - s1} : Finset ℕ) := by simp
+        rwa [hcon] at this
+      simp only [Finset.mem_insert, Finset.mem_singleton] at h1
+      omega
+  refine ⟨A0 ∪ Tail a Q, P2, P3, hP0, hP2good, hP3good, ?_, ?_, ?_⟩
+  · -- `P1 ≠ P2`: `s1` leaves the tail
+    refine ne_of_part_ne (x := s1) hP2good
+      (A := {s1, Q - s1}) (Finset.mem_union.mpr (Or.inr hs1In)) (by simp) hm2 (by simp) ?_
+    refine Ne.symm (finset_ne_of_mem_not_mem (A := {w1, s1}) (B := {s1, Q - s1})
+      (x := w1) (by simp) ?_)
+    simp only [Finset.mem_insert, Finset.mem_singleton]
+    omega
+  · -- `P1 ≠ P3`
+    refine ne_of_part_ne (x := s2) hP3good
+      (A := {s2, Q - s2}) (Finset.mem_union.mpr (Or.inr hs2In)) (by simp) hm3 (by simp) ?_
+    refine Ne.symm (finset_ne_of_mem_not_mem (A := {w2, s2}) (B := {s2, Q - s2})
+      (x := w2) (by simp) ?_)
+    simp only [Finset.mem_insert, Finset.mem_singleton]
+    omega
+  · -- `P2 ≠ P3`: in `P3`, `s1` still sits with `Q - s1`
+    refine ne_of_part_ne (x := s1) hP3good
+      (A := {w1, s1}) hm2 (by simp) (B := {s1, Q - s1}) hm3' (by simp) ?_
+    refine finset_ne_of_mem_not_mem (A := {w1, s1}) (B := {s1, Q - s1}) (x := w1)
+      (by simp) ?_
+    simp only [Finset.mem_insert, Finset.mem_singleton]
+    omega
+
+
+
+/-! ## Regime 1, Subcase 1.3d: `a ∈ {T+1, T+2, T+3, T+5}` -/
+
+/-- `Tail` over a two-element window is a good partition of that window. -/
+lemma tail_of_window {a Q q : ℕ} (hQ : Q = 3 ^ q) (hQodd : Odd Q) (ha : 2 * a ≤ Q - 3) :
+    IsGoodPartition (Finset.Icc (a + 1) (Q - 1 - a)) (Tail a Q) :=
+  Tail_good a Q q hQ hQodd ha
+
+/-- **Subcase 1.3d, first part**: `a = T + 1`, `a = T + 2` or `a = T + 5`, so
+    `n = T + j` with `j ∈ {T-2, T-3, T-6}` (`j ≥ 7`, `j % 3 ≠ 2`). -/
+lemma regime1_sub13d_centered {n T j t : ℕ} (hT : T = 3 ^ t) (hT27 : 27 ≤ T)
+    (hn : n = T + j) (hj : j = T - 2 ∨ j = T - 3 ∨ j = T - 6) :
+    ∃ P1 P2 P3 : Finset (Finset ℕ),
+      IsGoodPartition (Finset.Icc 1 n) P1 ∧
+      IsGoodPartition (Finset.Icc 1 n) P2 ∧
+      IsGoodPartition (Finset.Icc 1 n) P3 ∧
+      P1 ≠ P2 ∧ P1 ≠ P3 ∧ P2 ≠ P3 := by
+  have hj7 : 7 ≤ j := by rcases hj with h | h | h <;> omega
+  have hjT : j < T := by rcases hj with h | h | h <;> omega
+  -- `j % 3 ≠ 2`: `j ≡ T - 2, T - 3, T - 6 (mod 3)` and `3 ∣ T`
+  have hT3 : T % 3 = 0 := by
+    rcases t with _ | t'
+    · rw [hT, pow_zero] at hT27; omega
+    · rw [hT, pow_succ, Nat.mul_comm]
+      exact Nat.mul_mod_right 3 (3 ^ t')
+  have hjmod : j % 3 ≠ 2 := by
+    rcases hj with h | h | h <;> subst h <;> omega
+  obtain ⟨P, hP⟩ := (lemma5_all (T - j - 1)).1
+  exact centered_split_three t T j n hT hn hj7 hjT hjmod hP
+
 end ProofGen.GurvichNaumova
