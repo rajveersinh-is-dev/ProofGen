@@ -4604,4 +4604,21 @@ private lemma good_base_two : IsGoodPartition (Finset.Icc 1 2) {{1, 2}} := by
   rw [heq]
   exact good_partition_single h
 
+/-- Every positive `n` lies in a unique power-of-three interval
+    `3^t ≤ n < 3^(t+1)` (existence form; `Nat.log 3 n` is the exponent).
+    This selects the `T = 3^t` used throughout the Lemma 5 induction. -/
+private lemma exists_pow3_interval (n : ℕ) (hn : 1 ≤ n) :
+    ∃ t : ℕ, 3 ^ t ≤ n ∧ n < 3 ^ (t + 1) := by
+  refine ⟨Nat.log 3 n, ?_, ?_⟩
+  · exact Nat.pow_log_le_self 3 (by omega)
+  · exact Nat.lt_pow_succ_log_self (by norm_num) n
+
+/-- The companion interval arithmetic for `j = n - T` when `T ≤ n < 3T`:
+    `j < 2T` (hence `2j+1` can be compared with `T`) and `T ≤ n`. -/
+private lemma pow3_interval_gap {T n j : ℕ} (hT : 1 ≤ T)
+    (hlo : T ≤ n) (hhi : n < 3 * T) (hj : j = n - T) :
+    j < 2 * T ∧ T + j = n := by
+  subst hj
+  constructor <;> omega
+
 end ProofGen.GurvichNaumova
