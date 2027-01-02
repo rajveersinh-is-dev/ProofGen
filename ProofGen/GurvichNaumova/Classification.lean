@@ -4552,4 +4552,56 @@ private lemma good_partition_union3 {S T U : Finset ℕ}
   have h12 : IsGoodPartition (S ∪ T) (P ∪ Q) := good_partition_union hS hT hST
   exact good_partition_union h12 hU hSTU
 
+/-- Lemma 1(3) goodness transfer: if the three reflection pieces `reflE`, `reflF`,
+    `reflR` each carry good partitions, then their disjoint union `[1,T+j] \\ W`
+    carries the combined good partition. This is the "Lemma 1(3) yields H(n)" step
+    used throughout the Lemma 5 induction. -/
+private lemma reflection_good (t j : ℕ) {T : ℕ} {D W : Finset ℕ}
+    (hT : T = 3 ^ t) (hTpos : 3 ≤ T)
+    (hD : D ⊆ Finset.Icc 1 (T - 1))
+    (hW : W ⊆ Finset.Icc (T + 1) (T + j) ∪ D.image (fun d => T - d))
+    {PE PF PR : Finset (Finset ℕ)}
+    (hE : IsGoodPartition (reflE T D) PE)
+    (hF : IsGoodPartition (reflF T D) PF)
+    (hR : IsGoodPartition (reflR T j D W) PR) :
+    IsGoodPartition ((Finset.Icc 1 (T + j)) \ W) (PE ∪ PF ∪ PR) := by
+  have href := lemma1_reflection t j hT hTpos hD hW
+  obtain ⟨heq, hEF, hER, hFR, _hsym⟩ := href
+  have hg : IsGoodPartition (reflE T D ∪ reflF T D ∪ reflR T j D W)
+      (PE ∪ PF ∪ PR) :=
+    good_partition_union3 hE hF hR hEF hER hFR
+  rw [heq]
+  exact hg
+
+/-- A single good block is a good partition of its underlying set. -/
+private lemma good_partition_single {A : Finset ℕ} (hA : GoodPart A) :
+    IsGoodPartition A {A} := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro B hB
+    rw [Finset.mem_singleton] at hB
+    subst hB
+    exact hA
+  · intro B hB C hC hne
+    rw [Finset.mem_singleton] at hB hC
+    subst hB; subst hC
+    exact absurd rfl hne
+  · simp
+
+/-- Base cases of the Lemma 5 strong induction: `[0]=∅`, `[1]={1}`, `[2]={1,2}`
+    are all good (the last has sum `3 = 3^1`). -/
+private lemma good_base_zero : IsGoodPartition (Finset.Icc 1 0) ∅ := by
+  simp [IsGoodPartition, GoodPart]
+
+private lemma good_base_one : IsGoodPartition (Finset.Icc 1 1) {{1}} := by
+  have h : GoodPart ({1} : Finset ℕ) := ⟨by simp, by simp, ⟨0, by norm_num⟩⟩
+  have heq : Finset.Icc 1 1 = ({1} : Finset ℕ) := by decide
+  rw [heq]
+  exact good_partition_single h
+
+private lemma good_base_two : IsGoodPartition (Finset.Icc 1 2) {{1, 2}} := by
+  have h : GoodPart ({1, 2} : Finset ℕ) := ⟨by simp, by simp, ⟨1, by norm_num⟩⟩
+  have heq : Finset.Icc 1 2 = ({1, 2} : Finset ℕ) := by decide
+  rw [heq]
+  exact good_partition_single h
+
 end ProofGen.GurvichNaumova
