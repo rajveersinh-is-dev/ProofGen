@@ -5195,4 +5195,240 @@ lemma sub_iii (t j T U P u p : ℕ) (ht : 1 ≤ t) (hT : T = 3 ^ t)
     exact hUgood
   exact core_ii_iii t j T ht hT hj5 hj2 h2j hF
 
+/-- Two power-of-three interval witnesses for the same `m` have the same exponent. -/
+lemma b_pow3_interval_unique {a b m : ℕ}
+    (ha1 : 3 ^ a ≤ m) (ha2 : m < 3 ^ (a + 1))
+    (hb1 : 3 ^ b ≤ m) (hb2 : m < 3 ^ (b + 1)) : a = b := by
+  by_cases h : a < b
+  · have h1 : a + 1 ≤ b := by omega
+    have hle : 3 ^ (a + 1) ≤ 3 ^ b := Nat.pow_le_pow_right (by norm_num) h1
+    omega
+  · by_cases h2 : b < a
+    · have h1 : b + 1 ≤ a := by omega
+      have hle : 3 ^ (b + 1) ≤ 3 ^ a := Nat.pow_le_pow_right (by norm_num) h1
+      omega
+    · omega
+
+/-- Distinct powers of three differ by at least a factor of three. -/
+lemma b_pow3_lt_next_le {a b : ℕ} (h : 3 ^ a < 3 ^ b) :
+    3 * 3 ^ a ≤ 3 ^ b := by
+  have hab : a < b := (Nat.pow_lt_pow_iff_right (by norm_num)).mp h
+  have h1 : a + 1 ≤ b := by omega
+  have hle : 3 ^ (a + 1) ≤ 3 ^ b := Nat.pow_le_pow_right (by norm_num) h1
+  have he : 3 ^ (a + 1) = 3 * 3 ^ a := by rw [pow_succ]; ring
+  omega
+
+/-- A number `j ≡ 2 (mod 3)` with `j ≥ 2` is either `2` or at least `5`. -/
+lemma b_j_two_or_ge5 (j : ℕ) (hj2 : j % 3 = 2) (h : 2 ≤ j) :
+    j = 2 ∨ 5 ≤ j := by
+  have hq : j = 3 * (j / 3) + 2 := by
+    have := Nat.mod_add_div j 3
+    omega
+  omega
+
+/-- For every `N ≥ 1` with `N ≡ 1 (mod 3)` there is at least one
+    `N`-involution configuration. Dispatches to the explicit small cases and
+    the general even/odd families of Lemma 4. -/
+lemma b_config_exists (N : ℕ) (hN1 : 1 ≤ N) (hNmod : N % 3 = 1) :
+    ∃ (M : Finset (Finset ℕ)) (B : Finset (Finset ℤ)),
+      IsInvConfig N M B := by
+  by_cases h1 : N = 1
+  · subst h1
+    exact inv_config_one
+  by_cases h4 : N = 4
+  · subst h4
+    exact inv_config_four
+  by_cases h7 : N = 7
+  · subst h7
+    exact inv_config_seven
+  by_cases h13 : N = 13
+  · subst h13
+    exact inv_config_thirteen
+  by_cases heven : N % 2 = 0
+  · have hN10 : 10 ≤ N := by omega
+    obtain ⟨B, M1, M2, M3, hc1, _, _, _, _, _⟩ :=
+      inv_config_even_three N hN10 heven hNmod
+    exact ⟨M1, B, hc1⟩
+  · have hodd : N % 2 = 1 := by omega
+    have hN19 : 19 ≤ N := by omega
+    set M := (N - 1) / 2 with hMdef
+    have hNM : N = 2 * M + 1 := by omega
+    have hM9 : 9 ≤ M := by omega
+    have hMmod : M % 3 = 0 := by omega
+    obtain ⟨C1, C2, C3, hc1, _, _, _, _, _⟩ :=
+      inv_config_odd_three M hM9 hMmod
+    rw [hNM]
+    exact ⟨_, C1, hc1⟩
+
+
+/-! ### Subcase (iv): shifted matching triples and `Zσ` -/
+
+/-- The zero-sum triple `{e+x, e+y, -(2e+x+y)}` for a matching pair `A={x,y}`. -/
+def ztriple (e : ℕ) (A : Finset ℕ) : Finset ℤ :=
+  (A.image (fun x : ℕ => (e : ℤ) + (x : ℤ))) ∪
+    {-(2 * (e : ℤ) + A.sum (fun x : ℕ => (x : ℤ)))}
+
+/-- `Zσ = [-e,e] ⊔ ⋃_{pairs} {e+x,e+y,-(2e+x+y)}` (integer finset). -/
+def Zsigma (e : ℕ) (M : Finset (Finset ℕ)) : Finset ℤ :=
+  Finset.Icc (-(e : ℤ)) (e : ℤ) ∪ M.biUnion (ztriple e)
+
+lemma b_ztriple_block (e : ℕ) {A : Finset ℕ} (hcard : A.card = 2)
+    (hpos : ∀ x ∈ A, 1 ≤ x) : IsBalancedBlock (ztriple e A) := by
+  set S : ℤ := A.sum (fun x : ℕ => (x : ℤ)) with hS
+  have hSpos : 0 < S := by
+    rw [hS]
+    exact Finset.sum_pos (fun x hx => by exact_mod_cast hpos x hx)
+      (Finset.card_pos.mp (by omega))
+  set neg : ℤ := -(2 * (e : ℤ) + S) with hneg
+  set PA : Finset ℤ := A.image (fun x : ℕ => (e : ℤ) + (x : ℤ)) with hPA
+  have hinj : Set.InjOn (fun x : ℕ => (e : ℤ) + (x : ℤ)) (A : Set ℕ) := by
+    intro x _ y _ h
+    have h' : (x : ℤ) = (y : ℤ) := by linarith
+    exact_mod_cast h'
+  have hPAcard : PA.card = 2 := by
+    rw [hPA, Finset.card_image_of_injOn hinj, hcard]
+  have hPApos : ∀ z ∈ PA, 0 < z := by
+    intro z hz
+    rcases Finset.mem_image.mp hz with ⟨x, hx, rfl⟩
+    have := hpos x hx
+    positivity
+  have hneg_lt : neg < 0 := by rw [hneg]; linarith
+  have hnNot : neg ∉ PA := fun h => by linarith [hPApos neg h]
+  have hdisjPN : Disjoint PA ({neg} : Finset ℤ) := by
+    rw [Finset.disjoint_singleton_right]; exact hnNot
+  have hEq : ztriple e A = PA ∪ {neg} := by
+    rw [ztriple, hPA, hneg, hS]
+  have hcard3 : (ztriple e A).card = 3 := by
+    rw [hEq, Finset.card_union_of_disjoint hdisjPN, hPAcard,
+      Finset.card_singleton]
+  have hsumpos : ∑ x ∈ A, ((e : ℤ) + (x : ℤ)) = 2 * (e : ℤ) + S := by
+    rw [Finset.sum_add_distrib]
+    have h1 : ∑ x ∈ A, (e : ℤ) = 2 * (e : ℤ) := by
+      rw [Finset.sum_const, hcard]
+      simp [two_mul]
+    rw [h1, hS]
+  have hsum0 : ∑ z ∈ ztriple e A, z = 0 := by
+    rw [hEq, Finset.sum_union hdisjPN, Finset.sum_singleton,
+      Finset.sum_image hinj, hsumpos, hneg]
+    ring
+  exact Or.inr ⟨hcard3, hsum0⟩
+
+lemma b_ztriple_cases (e : ℕ) {A : Finset ℕ} {z : ℤ}
+    (hz : z ∈ ztriple e A) :
+    (∃ x ∈ A, z = (e : ℤ) + (x : ℤ)) ∨
+      z = -(2 * (e : ℤ) + A.sum (fun x : ℕ => (x : ℤ))) := by
+  rw [ztriple] at hz
+  rcases Finset.mem_union.mp hz with h | h
+  · rcases Finset.mem_image.mp h with ⟨x, hx, rfl⟩
+    exact Or.inl ⟨x, hx, rfl⟩
+  · exact Or.inr (Finset.mem_singleton.mp h)
+
+lemma b_ztriple_outside (e : ℕ) {A : Finset ℕ} (hcard : A.card = 2)
+    (hpos : ∀ x ∈ A, 1 ≤ x) :
+    ∀ z ∈ ztriple e A, z < -(e : ℤ) ∨ (e : ℤ) < z := by
+  have hSpos : 0 < A.sum (fun x : ℕ => (x : ℤ)) :=
+    Finset.sum_pos (fun x hx => by exact_mod_cast hpos x hx)
+      (Finset.card_pos.mp (by omega))
+  intro z hz
+  rcases b_ztriple_cases e hz with ⟨x, hx, rfl⟩ | rfl
+  · have := hpos x hx
+    exact Or.inr (by omega)
+  · exact Or.inl (by linarith)
+
+lemma b_ztriple_disjoint (e : ℕ) {A C : Finset ℕ}
+    (hAp : ∀ x ∈ A, 1 ≤ x) (hCp : ∀ x ∈ C, 1 ≤ x)
+    (hAC : Disjoint A C) (hsumne : A.sum id ≠ C.sum id) :
+    Disjoint (ztriple e A) (ztriple e C) := by
+  rw [Finset.disjoint_left]
+  intro z hzA hzC
+  rcases b_ztriple_cases e hzA with ⟨x, hx, rfl⟩ | hnegA
+  · rcases b_ztriple_cases e hzC with ⟨y, hy, hzy⟩ | hnegC
+    · have hxy : x = y := by
+        have : (x : ℤ) = (y : ℤ) := by linarith
+        exact_mod_cast this
+      subst hxy
+      exact (Finset.disjoint_left.mp hAC) hx hy
+    · have hx1 := hAp x hx
+      have hSC : 0 ≤ C.sum (fun y : ℕ => (y : ℤ)) :=
+        Finset.sum_nonneg (fun _ _ => by positivity)
+      omega
+  · rcases b_ztriple_cases e hzC with ⟨y, hy, hzy⟩ | hnegC
+    · have hy1 := hCp y hy
+      have hSA : 0 ≤ A.sum (fun x : ℕ => (x : ℤ)) :=
+        Finset.sum_nonneg (fun _ _ => by positivity)
+      omega
+    · have hSc : A.sum (fun x : ℕ => (x : ℤ)) =
+          C.sum (fun y : ℕ => (y : ℤ)) := by linarith
+      have hN : A.sum id = C.sum id := by
+        apply Nat.cast_injective (R := ℤ)
+        push_cast
+        exact hSc
+      exact hsumne hN
+
+lemma b_zsigma_balanced (e : ℕ) (M : Finset (Finset ℕ))
+    (hcard2 : ∀ A ∈ M, A.card = 2)
+    (hpos : ∀ A ∈ M, ∀ x ∈ A, 1 ≤ x)
+    (hdisjP : ∀ A ∈ M, ∀ C ∈ M, A ≠ C → Disjoint A C)
+    (hInj : Set.InjOn (fun A : Finset ℕ => A.sum id) (M : Set (Finset ℕ)))
+    {Be : Finset (Finset ℤ)}
+    (hBe : IsBalancedPartition (Finset.Icc (-(e : ℤ)) (e : ℤ)) Be) :
+    IsBalancedPartition (Zsigma e M) (Be ∪ M.image (ztriple e)) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro Bl hBl
+    rcases Finset.mem_union.mp hBl with hB | hT
+    · exact hBe.1 Bl hB
+    · rcases Finset.mem_image.mp hT with ⟨A, hA, rfl⟩
+      exact b_ztriple_block e (hcard2 A hA) (hpos A hA)
+  · intro Bl hBl Cl hCl hne
+    rcases Finset.mem_union.mp hBl with hBlB | hBlT
+    · rcases Finset.mem_union.mp hCl with hClB | hClT
+      · exact hBe.2.1 Bl hBlB Cl hClB hne
+      · rcases Finset.mem_image.mp hClT with ⟨A, hA, rfl⟩
+        have hsub : Bl ⊆ Finset.Icc (-(e : ℤ)) (e : ℤ) :=
+          balanced_part_subset hBe hBlB
+        rw [Finset.disjoint_left]
+        intro z hzB hzT
+        have hzI := hsub hzB
+        have hout := b_ztriple_outside e (hcard2 A hA) (hpos A hA) z hzT
+        rcases hout with h | h <;>
+          · simp only [Finset.mem_Icc] at hzI; omega
+    · rcases Finset.mem_union.mp hCl with hClB | hClT
+      · rcases Finset.mem_image.mp hBlT with ⟨A, hA, rfl⟩
+        have hsub : Cl ⊆ Finset.Icc (-(e : ℤ)) (e : ℤ) :=
+          balanced_part_subset hBe hClB
+        rw [Finset.disjoint_left]
+        intro z hzT hzB
+        have hzI := hsub hzB
+        have hout := b_ztriple_outside e (hcard2 A hA) (hpos A hA) z hzT
+        rcases hout with h | h <;>
+          · simp only [Finset.mem_Icc] at hzI; omega
+      · rcases Finset.mem_image.mp hBlT with ⟨A, hA, rfl⟩
+        rcases Finset.mem_image.mp hClT with ⟨C, hC, rfl⟩
+        have hACne : A ≠ C := by
+          intro he; apply hne; rw [he]
+        have hsumne : A.sum id ≠ C.sum id := by
+          intro hs
+          exact hACne (hInj hA hC hs)
+        exact b_ztriple_disjoint e (hpos A hA) (hpos C hC)
+          (hdisjP A hA C hC hACne) hsumne
+  · have hu : (Be ∪ M.image (ztriple e)).biUnion id =
+        Be.biUnion id ∪ (M.image (ztriple e)).biUnion id := by
+      ext z
+      simp only [Finset.mem_biUnion, Finset.mem_union]
+      constructor
+      · rintro ⟨B, (hB | hB), hz⟩
+        · exact Or.inl ⟨B, hB, hz⟩
+        · exact Or.inr ⟨B, hB, hz⟩
+      · rintro (⟨B, hB, hz⟩ | ⟨B, hB, hz⟩)
+        · exact ⟨B, Or.inl hB, hz⟩
+        · exact ⟨B, Or.inr hB, hz⟩
+    have hi : (M.image (ztriple e)).biUnion id = M.biUnion (ztriple e) := by
+      ext z
+      simp only [Finset.mem_biUnion, Finset.mem_image]
+      constructor
+      · rintro ⟨T, ⟨A, hA, rfl⟩, hz⟩; exact ⟨A, hA, hz⟩
+      · rintro ⟨A, hA, hz⟩; exact ⟨ztriple e A, ⟨A, hA, rfl⟩, hz⟩
+    rw [hu, hi, hBe.2.2]
+    rfl
+
 end ProofGen.GurvichNaumova
