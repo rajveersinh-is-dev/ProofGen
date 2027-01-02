@@ -6876,4 +6876,465 @@ lemma centered_split_three (t T j n : ℕ) (hT : T = 3 ^ t) (hn : n = T + j)
     rw [← Finset.union_comm Q2 P, ← Finset.union_comm Q3 P] at heq
     exact this heq
 
+
+
+/-! ## Theorem 2: Regime 2 (lower half, `j ≢ 2 mod 3`) -/
+
+/-- Extract three pairwise distinct good partitions of `[1,a]` from `3 ≤ f a`. -/
+lemma three_of_f_ge_three {a : ℕ} (h : 3 ≤ f a) :
+    ∃ P1 P2 P3 : Finset (Finset ℕ),
+      IsGoodPartition (Finset.Icc 1 a) P1 ∧
+      IsGoodPartition (Finset.Icc 1 a) P2 ∧
+      IsGoodPartition (Finset.Icc 1 a) P3 ∧
+      P1 ≠ P2 ∧ P1 ≠ P3 ∧ P2 ≠ P3 := by
+  have hmem : ∀ P ∈ goodPartitions a, IsGoodPartition (Finset.Icc 1 a) P := by
+    intro P hP
+    classical
+    rwa [mem_goodPartitions_iff] at hP
+  obtain ⟨T, hTsub, hTcard⟩ := Finset.exists_subset_card_eq h
+  obtain ⟨P1, P2, P3, h12, h13, h23, hTP⟩ := Finset.card_eq_three.mp hTcard
+  have hP1 : P1 ∈ T := by rw [hTP]; simp
+  have hP2 : P2 ∈ T := by rw [hTP]; simp
+  have hP3 : P3 ∈ T := by rw [hTP]; simp
+  exact ⟨P1, P2, P3, hmem P1 (hTsub hP1), hmem P2 (hTsub hP2), hmem P3 (hTsub hP3),
+    h12, h13, h23⟩
+
+/-- Three distinct good partitions of `[1,a]` plus one good partition of the
+    adjacent block `[a+1,n]` give three distinct good partitions of `[1,n]`. -/
+lemma append_one_three {a n : ℕ} {P1 P2 P3 Q : Finset (Finset ℕ)}
+    (hIcc : Finset.Icc 1 n = Finset.Icc 1 a ∪ Finset.Icc (a + 1) n)
+    (hQ : IsGoodPartition (Finset.Icc (a + 1) n) Q)
+    (h1 : IsGoodPartition (Finset.Icc 1 a) P1)
+    (h2 : IsGoodPartition (Finset.Icc 1 a) P2)
+    (h3 : IsGoodPartition (Finset.Icc 1 a) P3)
+    (h12 : P1 ≠ P2) (h13 : P1 ≠ P3) (h23 : P2 ≠ P3) :
+    ∃ R1 R2 R3 : Finset (Finset ℕ),
+      IsGoodPartition (Finset.Icc 1 n) R1 ∧
+      IsGoodPartition (Finset.Icc 1 n) R2 ∧
+      IsGoodPartition (Finset.Icc 1 n) R3 ∧
+      R1 ≠ R2 ∧ R1 ≠ R3 ∧ R2 ≠ R3 := by
+  have hdisj : Disjoint (Finset.Icc 1 a) (Finset.Icc (a + 1) n) := by
+    rw [Finset.disjoint_left]
+    intro x hx hy
+    rw [Finset.mem_Icc] at hx hy
+    omega
+  refine ⟨P1 ∪ Q, P2 ∪ Q, P3 ∪ Q, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [hIcc]; exact good_partition_union h1 hQ hdisj
+  · rw [hIcc]; exact good_partition_union h2 hQ hdisj
+  · rw [hIcc]; exact good_partition_union h3 hQ hdisj
+  · intro h
+    exact h12 (union_goodPartition_inj h1 h2 hQ hdisj h)
+  · intro h
+    exact h13 (union_goodPartition_inj h1 h3 hQ hdisj h)
+  · intro h
+    exact h23 (union_goodPartition_inj h2 h3 hQ hdisj h)
+
+/-- The interval identity `[1, T+j] = [1, T-j-1] ⊔ [T-j, T+j]`. -/
+lemma centered_Icc_split {T j : ℕ} (hjT : j < T) :
+    Finset.Icc 1 (T + j) = Finset.Icc 1 (T - j - 1) ∪ Finset.Icc (T - j) (T + j) := by
+  ext x
+  simp only [Finset.mem_union, Finset.mem_Icc]
+  omega
+
+/-- Regime 2, Subcase 2.1: `j ∈ {4, 6}`; use the induction hypothesis on
+    `m = T - j - 1` and a single centered partition. -/
+lemma regime2_sub21 (t T j n : ℕ) (hT : T = 3 ^ t) (hn : n = T + j)
+    (hj : j = 4 ∨ j = 6) (hjT : j < T) (hmod : j % 3 ≠ 2)
+    (h : 3 ≤ f (T - j - 1)) :
+    ∃ P1 P2 P3 : Finset (Finset ℕ),
+      IsGoodPartition (Finset.Icc 1 n) P1 ∧
+      IsGoodPartition (Finset.Icc 1 n) P2 ∧
+      IsGoodPartition (Finset.Icc 1 n) P3 ∧
+      P1 ≠ P2 ∧ P1 ≠ P3 ∧ P2 ≠ P3 := by
+  obtain ⟨P1, P2, P3, h1, h2, h3, h12, h13, h23⟩ := three_of_f_ge_three h
+  obtain ⟨Q, hQ⟩ := centered_good t T j hT hmod hjT
+  subst hn
+  have hIcc := centered_Icc_split (T := T) (j := j) hjT
+  have hidx : T - j - 1 + 1 = T - j := by omega
+  have hIcc' : Finset.Icc 1 (T + j)
+      = Finset.Icc 1 (T - j - 1) ∪ Finset.Icc (T - j - 1 + 1) (T + j) := by
+    rw [hidx]; exact hIcc
+  have hQ' : IsGoodPartition (Finset.Icc (T - j - 1 + 1) (T + j)) Q := by
+    rw [hidx]; exact hQ
+  exact append_one_three (a := T - j - 1) hIcc' hQ' h1 h2 h3 h12 h13 h23
+
+/-- Regime 2, Subcase 2.2: `j ≥ 7`, `j ≢ 2 mod 3`; Lemma 5 gives one partition of
+    `[T-j-1]` and `centered_three` gives three of the centered block. -/
+lemma regime2_sub22 (t T j n : ℕ) (hT : T = 3 ^ t) (hn : n = T + j)
+    (hj7 : 7 ≤ j) (hjT : j < T) (hmod : j % 3 ≠ 2) :
+    ∃ P1 P2 P3 : Finset (Finset ℕ),
+      IsGoodPartition (Finset.Icc 1 n) P1 ∧
+      IsGoodPartition (Finset.Icc 1 n) P2 ∧
+      IsGoodPartition (Finset.Icc 1 n) P3 ∧
+      P1 ≠ P2 ∧ P1 ≠ P3 ∧ P2 ≠ P3 := by
+  obtain ⟨P, hP⟩ := (lemma5_all (T - j - 1)).1
+  exact centered_split_three t T j n hT hn hj7 hjT hmod hP
+
+
+
+
+/-! ## Theorem 2: reflection assembly with three distinct last pieces -/
+
+/-- Three distinct good partitions of the last piece `R` give three distinct good
+    partitions of the whole reflection union `E ⊔ F ⊔ R`. -/
+lemma reflection_good_three (t j : ℕ) {T : ℕ} {D W : Finset ℕ}
+    (hT : T = 3 ^ t) (hTpos : 3 ≤ T)
+    (hD : D ⊆ Finset.Icc 1 (T - 1))
+    (hW : W ⊆ Finset.Icc (T + 1) (T + j) ∪ D.image (fun d => T - d))
+    {PE PF : Finset (Finset ℕ)} {PR1 PR2 PR3 : Finset (Finset ℕ)}
+    (hE : IsGoodPartition (reflE T D) PE)
+    (hF : IsGoodPartition (reflF T D) PF)
+    (hR1 : IsGoodPartition (reflR T j D W) PR1)
+    (hR2 : IsGoodPartition (reflR T j D W) PR2)
+    (hR3 : IsGoodPartition (reflR T j D W) PR3)
+    (hd12 : PR1 ≠ PR2) (hd13 : PR1 ≠ PR3) (hd23 : PR2 ≠ PR3) :
+    IsGoodPartition ((Finset.Icc 1 (T + j)) \ W) (PE ∪ PF ∪ PR1) ∧
+      IsGoodPartition ((Finset.Icc 1 (T + j)) \ W) (PE ∪ PF ∪ PR2) ∧
+      IsGoodPartition ((Finset.Icc 1 (T + j)) \ W) (PE ∪ PF ∪ PR3) ∧
+      (PE ∪ PF ∪ PR1) ≠ (PE ∪ PF ∪ PR2) ∧
+      (PE ∪ PF ∪ PR1) ≠ (PE ∪ PF ∪ PR3) ∧
+      (PE ∪ PF ∪ PR2) ≠ (PE ∪ PF ∪ PR3) := by
+  obtain ⟨heq, hEF, hER, hFR, _hsym⟩ := lemma1_reflection t j hT hTpos hD hW
+  have hEFg : IsGoodPartition (reflE T D ∪ reflF T D) (PE ∪ PF) :=
+    good_partition_union hE hF hEF
+  have hdisjR : Disjoint (reflE T D ∪ reflF T D) (reflR T j D W) := by
+    rw [Finset.disjoint_union_left]
+    exact ⟨hER, hFR⟩
+  have h1u : IsGoodPartition (reflE T D ∪ reflF T D ∪ reflR T j D W)
+      (PE ∪ PF ∪ PR1) := good_partition_union hEFg hR1 hdisjR
+  have h2u : IsGoodPartition (reflE T D ∪ reflF T D ∪ reflR T j D W)
+      (PE ∪ PF ∪ PR2) := good_partition_union hEFg hR2 hdisjR
+  have h3u : IsGoodPartition (reflE T D ∪ reflF T D ∪ reflR T j D W)
+      (PE ∪ PF ∪ PR3) := good_partition_union hEFg hR3 hdisjR
+  have d12 : (PE ∪ PF ∪ PR1) ≠ (PE ∪ PF ∪ PR2) := by
+    intro h
+    apply hd12
+    have h' : PR1 ∪ (PE ∪ PF) = PR2 ∪ (PE ∪ PF) := by
+      have h'' : (PE ∪ PF) ∪ PR1 = (PE ∪ PF) ∪ PR2 := h
+      rw [Finset.union_comm (PE ∪ PF) PR1, Finset.union_comm (PE ∪ PF) PR2] at h''
+      exact h''
+    exact union_goodPartition_inj hR1 hR2 hEFg (Disjoint.symm hdisjR) h'
+  have d13 : (PE ∪ PF ∪ PR1) ≠ (PE ∪ PF ∪ PR3) := by
+    intro h
+    apply hd13
+    have h' : PR1 ∪ (PE ∪ PF) = PR3 ∪ (PE ∪ PF) := by
+      have h'' : (PE ∪ PF) ∪ PR1 = (PE ∪ PF) ∪ PR3 := h
+      rw [Finset.union_comm (PE ∪ PF) PR1, Finset.union_comm (PE ∪ PF) PR3] at h''
+      exact h''
+    exact union_goodPartition_inj hR1 hR3 hEFg (Disjoint.symm hdisjR) h'
+  have d23 : (PE ∪ PF ∪ PR2) ≠ (PE ∪ PF ∪ PR3) := by
+    intro h
+    apply hd23
+    have h' : PR2 ∪ (PE ∪ PF) = PR3 ∪ (PE ∪ PF) := by
+      have h'' : (PE ∪ PF) ∪ PR2 = (PE ∪ PF) ∪ PR3 := h
+      rw [Finset.union_comm (PE ∪ PF) PR2, Finset.union_comm (PE ∪ PF) PR3] at h''
+      exact h''
+    exact union_goodPartition_inj hR2 hR3 hEFg (Disjoint.symm hdisjR) h'
+  refine ⟨?_, ?_, ?_, d12, d13, d23⟩
+  · rw [heq]; exact h1u
+  · rw [heq]; exact h2u
+  · rw [heq]; exact h3u
+
+
+
+
+/-! ## Theorem 2, Regime 3, subcases 3.1/3.2: three distinct partitions of `[n] \ Wn` -/
+
+/-- Data common to subcases (ii) and (iii) of Lemma 5: `D = gnD j`, the `E` part is
+    a symmetric pairing, and `R = T + [-(j-2), j-2]`. -/
+lemma refl_common_parts (t j T : ℕ) (ht : 1 ≤ t) (hT : T = 3 ^ t)
+    (hj5 : 5 ≤ j) (hj2 : j % 3 = 2) (h2j : 2 * j + 1 ≤ T) :
+    ∃ PE : Finset (Finset ℕ), IsGoodPartition (reflE T (gnD j)) PE := by
+  have hAdm := Wn_admissible T j t ht hT hj2 (by omega) h2j
+  have hT9 : 9 ≤ T := hAdm.1
+  have hD : gnD j ⊆ Finset.Icc 1 (T - 1) := by
+    intro x hx
+    simp only [gnD, Finset.mem_union, Finset.mem_Icc, Finset.mem_singleton] at hx
+    rcases hx with ⟨h1, h2⟩ | rfl
+    · exact Finset.mem_Icc.mpr ⟨h1, by omega⟩
+    · exact Finset.mem_Icc.mpr ⟨by omega, by omega⟩
+  have hWsub : Wn T j ⊆
+      Finset.Icc (T + 1) (T + j) ∪ (gnD j).image (fun d => T - d) := by
+    have hW : Wn T j = {T - 2 * j + 1, T + j - 1, T + j} := by unfold Wn; rfl
+    have hsub : T - (2 * j - 1) = T - 2 * j + 1 := by omega
+    intro y hy
+    rw [hW] at hy
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hy
+    rcases hy with rfl | rfl | rfl
+    · exact Finset.mem_union.mpr (Or.inr (Finset.mem_image.mpr
+        ⟨2 * j - 1, by simp [gnD], hsub⟩))
+    · exact Finset.mem_union.mpr (Or.inl (Finset.mem_Icc.mpr ⟨by omega, by omega⟩))
+    · exact Finset.mem_union.mpr (Or.inl (Finset.mem_Icc.mpr ⟨by omega, by omega⟩))
+  have hEsym : (reflE T (gnD j)).image (fun x => T - x) = reflE T (gnD j) :=
+    (lemma1_reflection t j hT (by omega) hD hWsub).2.2.2.2
+  have hEsub : reflE T (gnD j) ⊆ Finset.Icc 1 (T - 1) := by
+    intro x hx; exact (Finset.mem_filter.mp hx).1
+  exact ⟨_, lemma1_symmetric (q := t) (Q := T) hT
+    (by rw [hT]; exact pow_three_odd t) hEsub hEsym⟩
+
+/-- Subcases 3.1/3.2: if the `F` piece is good and the centered block
+    `T + [-(j-2), j-2]` carries three distinct good partitions, then `[n] \ Wn`
+    carries three distinct good partitions. -/
+lemma sub_ii_three (t j T : ℕ) (ht : 1 ≤ t) (hT : T = 3 ^ t)
+    (hj9 : 9 ≤ j) (hj2 : j % 3 = 2) (h2j : 2 * j + 1 ≤ T)
+    {PF : Finset (Finset ℕ)} (hF : IsGoodPartition (reflF T (gnD j)) PF) :
+    ∃ Q1 Q2 Q3 : Finset (Finset ℕ),
+      IsGoodPartition ((Finset.Icc 1 (T + j)) \ Wn T j) Q1 ∧
+      IsGoodPartition ((Finset.Icc 1 (T + j)) \ Wn T j) Q2 ∧
+      IsGoodPartition ((Finset.Icc 1 (T + j)) \ Wn T j) Q3 ∧
+      Q1 ≠ Q2 ∧ Q1 ≠ Q3 ∧ Q2 ≠ Q3 := by
+  have hAdm := Wn_admissible T j t ht hT hj2 (by omega) h2j
+  have hT9 : 9 ≤ T := hAdm.1
+  have hD : gnD j ⊆ Finset.Icc 1 (T - 1) := by
+    intro x hx
+    simp only [gnD, Finset.mem_union, Finset.mem_Icc, Finset.mem_singleton] at hx
+    rcases hx with ⟨h1, h2⟩ | rfl
+    · exact Finset.mem_Icc.mpr ⟨h1, by omega⟩
+    · exact Finset.mem_Icc.mpr ⟨by omega, by omega⟩
+  have hWsub : Wn T j ⊆
+      Finset.Icc (T + 1) (T + j) ∪ (gnD j).image (fun d => T - d) := by
+    have hW : Wn T j = {T - 2 * j + 1, T + j - 1, T + j} := by unfold Wn; rfl
+    have hsub : T - (2 * j - 1) = T - 2 * j + 1 := by omega
+    intro y hy
+    rw [hW] at hy
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hy
+    rcases hy with rfl | rfl | rfl
+    · exact Finset.mem_union.mpr (Or.inr (Finset.mem_image.mpr
+        ⟨2 * j - 1, by simp [gnD], hsub⟩))
+    · exact Finset.mem_union.mpr (Or.inl (Finset.mem_Icc.mpr ⟨by omega, by omega⟩))
+    · exact Finset.mem_union.mpr (Or.inl (Finset.mem_Icc.mpr ⟨by omega, by omega⟩))
+  have hEsym : (reflE T (gnD j)).image (fun x => T - x) = reflE T (gnD j) :=
+    (lemma1_reflection t j hT (by omega) hD hWsub).2.2.2.2
+  have hEsub : reflE T (gnD j) ⊆ Finset.Icc 1 (T - 1) := by
+    intro x hx; exact (Finset.mem_filter.mp hx).1
+  set PE : Finset (Finset ℕ) :=
+    ((reflE T (gnD j)).filter (fun x => x < T - x)).image
+      (fun x => ({x, T - x} : Finset ℕ)) with hPEdef
+  have hE : IsGoodPartition (reflE T (gnD j)) PE :=
+    lemma1_symmetric (q := t) (Q := T) hT
+      (by rw [hT]; exact pow_three_odd t) hEsub hEsym
+  -- the centered block
+  have hmod0 : (j - 2) % 3 = 0 := mod_sub2 j hj2
+  have hLT : j - 2 < T := by omega
+  obtain ⟨PR1, PR2, PR3, hPR1, hPR2, hPR3, h12, h13, h23⟩ :=
+    centered_three t T (j - 2) hT (by omega) (by rw [hmod0]; norm_num) hLT
+  have hRset := reflR_gnD_eq T j (by omega) h2j
+  have hR1 : IsGoodPartition (reflR T j (gnD j) (Wn T j)) PR1 := by
+    rw [hRset]; exact hPR1
+  have hR2 : IsGoodPartition (reflR T j (gnD j) (Wn T j)) PR2 := by
+    rw [hRset]; exact hPR2
+  have hR3 : IsGoodPartition (reflR T j (gnD j) (Wn T j)) PR3 := by
+    rw [hRset]; exact hPR3
+  exact ⟨PE ∪ PF ∪ PR1, PE ∪ PF ∪ PR2, PE ∪ PF ∪ PR3,
+    reflection_good_three (t := t) (j := j) (T := T) (D := gnD j)
+      (W := Wn T j) hT (by omega) hD hWsub hE hF hR1 hR2 hR3 h12 h13 h23⟩
+
+/-- Subcase (ii) shape: a good partition of `[1,j-2] \ {T-2j+1}` is a good
+    partition of `reflF T (gnD j)`. -/
+lemma Fii_good (T j : ℕ) (hj5 : 5 ≤ j) (hT5 : 2 * j + 5 ≤ T)
+    (hr2 : T - 2 * j + 1 ≤ j - 2)
+    {PF : Finset (Finset ℕ)}
+    (h : IsGoodPartition (Finset.Icc 1 (j - 2) \ {T - 2 * j + 1}) PF) :
+    IsGoodPartition (reflF T (gnD j)) PF := by
+  rw [Fii_eq T j hj5 hT5 hr2]
+  exact h
+
+/-- Subcase (iii) shape: a good partition of `[1,j-2] \ {p}` plus the admissible
+    pair `{p, 2j-1}` (sum `P = 3^(u+1)`) gives a good partition of `gnD j = reflF T (gnD j)`. -/
+lemma Fiii_good (T j P u p : ℕ) (hj5 : 5 ≤ j) (hj2 : j % 3 = 2)
+    (hPpow : P = 3 ^ (u + 1)) (hju : 3 ^ u ≤ j)
+    (hP : 2 * j + 1 < P) (hT3P : 3 * P ≤ T) (hp : p = P - 2 * j + 1)
+    {PF : Finset (Finset ℕ)}
+    (hsmall : IsGoodPartition (Finset.Icc 1 (j - 2) \ {p}) PF) :
+    ∃ PF' : Finset (Finset ℕ), IsGoodPartition (reflF T (gnD j)) PF' := by
+  have hu1 : 1 ≤ u := by
+    rcases u with _ | k
+    · rw [pow_zero] at hju; omega
+    · omega
+  have hu3 : 3 ^ u % 3 = 0 := by
+    obtain ⟨k, hk⟩ : ∃ k, u = k + 1 := ⟨u - 1, by omega⟩
+    rw [hk, pow_succ]; omega
+  have hP3U : P = 3 * 3 ^ u := by rw [hPpow, pow_succ]; ring
+  have hmod3 : P % 3 = 0 := by rw [hP3U]; omega
+  have h3j : P + 6 ≤ 3 * j := by
+    have h2 : (3 * j) % 3 = 0 := by omega
+    have hne : 3 * j ≠ P := by
+      intro he
+      have : j = 3 ^ u := by omega
+      omega
+    omega
+  have hpj : p ≤ j - 2 := by omega
+  have hpodd : P % 2 = 1 := by
+    rw [hPpow]
+    have h2 : ∀ k, (3 : ℕ) ^ k % 2 = 1 := by
+      intro k
+      induction k with
+      | zero => norm_num
+      | succ k ih => rw [pow_succ]; omega
+    exact h2 (u + 1)
+  have hpne : p ≠ 2 * j - 1 := by
+    intro h
+    have h1 : P = 4 * j - 2 := by omega
+    have h2 : P % 2 = 0 := by omega
+    omega
+  have hpair : GoodPart ({p, 2 * j - 1} : Finset ℕ) := by
+    apply pair_good p (2 * j - 1) (u + 1) hpne
+    rw [← hPpow]
+    omega
+  have hppos : 1 ≤ p := by omega
+  have hunion : gnD j = (Finset.Icc 1 (j - 2) \ {p}) ∪ ({p, 2 * j - 1} : Finset ℕ) := by
+    ext x
+    simp only [gnD, Finset.mem_union, Finset.mem_Icc, Finset.mem_singleton,
+      Finset.mem_sdiff, Finset.mem_insert]
+    constructor
+    · rintro (⟨h1, h2⟩ | rfl)
+      · by_cases hxp : x = p
+        · exact Or.inr (Or.inl hxp)
+        · exact Or.inl ⟨⟨h1, h2⟩, hxp⟩
+      · exact Or.inr (Or.inr rfl)
+    · rintro (⟨⟨h1, h2⟩, hxp⟩ | rfl | rfl)
+      · exact Or.inl ⟨h1, h2⟩
+      · exact Or.inl ⟨hppos, hpj⟩
+      · exact Or.inr rfl
+  have hdisj : Disjoint (Finset.Icc 1 (j - 2) \ {p}) ({p, 2 * j - 1} : Finset ℕ) := by
+    rw [Finset.disjoint_left]
+    intro x hx hy
+    simp only [Finset.mem_sdiff, Finset.mem_singleton, Finset.mem_insert] at hx hy
+    rcases hy with rfl | rfl
+    · exact hx.2 rfl
+    · have := (Finset.mem_Icc.mp hx.1).2
+      omega
+  have hFiii := Fiii_eq T j P hj5 (by omega) hT3P
+  refine ⟨PF ∪ {{p, 2 * j - 1}}, ?_⟩
+  rw [hFiii, hunion]
+  exact good_partition_union hsmall (good_partition_single hpair) hdisj
+
+/-- The `[1,j-2] \ {r}` shape that `H(j)` provides, from the interval identity. -/
+lemma Hj_good (U j' j r : ℕ) (hj : j = U + j')
+    (hr : r = U - 2 * j' + 1) (hj'2 : 2 ≤ j') (h2j' : 2 * j' + 1 ≤ U)
+    {PF : Finset (Finset ℕ)}
+    (hPF : IsGoodPartition ((Finset.Icc 1 j) \ Wn U j') PF) :
+    IsGoodPartition (Finset.Icc 1 (j - 2) \ {r}) PF := by
+  rw [← Hj_shape U j' j r hj hr hj'2 h2j']
+  exact hPF
+
+/-- Under `2j+1 ≤ T`, `T = 3^t`, `j ≥ 5`: `T ≥ 27`. -/
+lemma T_ge_27_of_admissible {t T j : ℕ} (ht : 1 ≤ t) (hT : T = 3 ^ t)
+    (hj5 : 5 ≤ j) (h2j : 2 * j + 1 ≤ T) : 27 ≤ T := by
+  have hT11 : 11 ≤ T := by omega
+  rcases Nat.lt_or_ge t 3 with ht3 | ht3
+  · interval_cases t
+    · rw [hT] at hT11; norm_num at hT11
+    · rw [hT] at hT11; norm_num at hT11
+  · calc (27 : ℕ) = 3 ^ 3 := by norm_num
+      _ ≤ 3 ^ t := Nat.pow_le_pow_right (by norm_num) ht3
+      _ = T := hT.symm
+
+/-- `T = 3^t` with `t ≥ 1` gives `T % 3 = 0` and `T % 6 = 3`. -/
+lemma T_mod_six {t T : ℕ} (ht : 1 ≤ t) (hT : T = 3 ^ t) : T % 6 = 3 := by
+  obtain ⟨k, hk⟩ : ∃ k, t = k + 1 := ⟨t - 1, by omega⟩
+  rw [hT, hk]
+  exact three_pow_succ_mod_six k
+
+/-- If `j % 3 = 2`, then `(2*j+1) % 6 = 5`. -/
+lemma two_j_add_one_mod_six {j : ℕ} (hj2 : j % 3 = 2) : (2 * j + 1) % 6 = 5 := by
+  have hq : j = 3 * (j / 3) + 2 := by
+    have := Nat.mod_add_div j 3
+    omega
+  omega
+
+/-- `T % 6 = 3` and `(2j+1) % 6 = 5` and `2j+1 ≤ T` force `2j + 5 ≤ T`. -/
+lemma two_j_add_five_le {T j : ℕ} (hT6 : T % 6 = 3) (hj2 : j % 3 = 2)
+    (h2j : 2 * j + 1 ≤ T) : 2 * j + 5 ≤ T := by
+  have h2j6 := two_j_add_one_mod_six hj2
+  omega
+
+/-- Under `T = 3^t`, `t ≥ 1`, `j % 3 = 2`, `2j+1 ≤ T`, and `T < 3j`: `9 ≤ j`. -/
+lemma j_ge_nine_of_three_j_gt {t T j : ℕ} (ht : 1 ≤ t) (hT : T = 3 ^ t)
+    (hj5 : 5 ≤ j) (hj2 : j % 3 = 2) (h2j : 2 * j + 1 ≤ T) (h3j : T < 3 * j) :
+    9 ≤ j := by
+  have h27 := T_ge_27_of_admissible ht hT hj5 h2j
+  omega
+
+/-- Regime 3, Subcase 3.1 (`3j > T`): three distinct partitions of `[n] \ Wn`. -/
+lemma regime3_sub31 (t j T : ℕ) (ht : 1 ≤ t) (hT : T = 3 ^ t)
+    (hj5 : 5 ≤ j) (hj2 : j % 3 = 2) (h2j : 2 * j + 1 ≤ T)
+    (h3j : T < 3 * j)
+    {PF : Finset (Finset ℕ)}
+    (hsmall : IsGoodPartition (Finset.Icc 1 (j - 2) \ {T - 2 * j + 1}) PF) :
+    ∃ Q1 Q2 Q3 : Finset (Finset ℕ),
+      IsGoodPartition ((Finset.Icc 1 (T + j)) \ Wn T j) Q1 ∧
+      IsGoodPartition ((Finset.Icc 1 (T + j)) \ Wn T j) Q2 ∧
+      IsGoodPartition ((Finset.Icc 1 (T + j)) \ Wn T j) Q3 ∧
+      Q1 ≠ Q2 ∧ Q1 ≠ Q3 ∧ Q2 ≠ Q3 := by
+  have h6 : T % 6 = 3 := T_mod_six ht hT
+  have h2j6 := two_j_add_one_mod_six hj2
+  -- both `T` and `2j+1` are `3 mod 6`/`5 mod 6`, so their difference is `4 mod 6`
+  have hTle : T + 3 ≤ 3 * j := by
+    have hT3 : T % 3 = 0 := by omega
+    have h3jm : (3 * j) % 3 = 0 := by omega
+    have hne : 3 * j ≠ T := by
+      intro he
+      rw [← he] at hT3
+      omega
+    omega
+  have hr2 : T - 2 * j + 1 ≤ j - 2 := by omega
+  have hT5 : 2 * j + 5 ≤ T := by
+    -- `2j+1 ≡ 5 (mod 6)` and `T ≡ 3 (mod 6)`; and `2j+1 < T`
+    have hne : 2 * j + 1 ≠ T := by
+      intro he
+      rw [he] at h2j6
+      omega
+    omega
+  have h27 : 27 ≤ T := T_ge_27_of_admissible ht hT hj5 h2j
+  have hj9 : 9 ≤ j := by omega
+  exact sub_ii_three t j T ht hT hj9 hj2 h2j (Fii_good T j hj5 hT5 hr2 hsmall)
+
+/-- Regime 3, Subcase 3.2 (`3j < T`, `2j+1 ≤ P`): three distinct partitions of
+    `[n] \ Wn`. -/
+lemma regime3_sub32 (t j T P u p : ℕ) (ht : 1 ≤ t) (hT : T = 3 ^ t)
+    (hj5 : 5 ≤ j) (hj2 : j % 3 = 2) (h2j : 2 * j + 1 ≤ T)
+    (hPpow : P = 3 ^ (u + 1)) (hju : 3 ^ u ≤ j) (hP : 2 * j + 1 ≤ P)
+    (hT3P : 3 * P ≤ T) (hp : p = P - 2 * j + 1)
+    {PF : Finset (Finset ℕ)}
+    (hsmall : IsGoodPartition (Finset.Icc 1 (j - 2) \ {p}) PF) :
+    ∃ Q1 Q2 Q3 : Finset (Finset ℕ),
+      IsGoodPartition ((Finset.Icc 1 (T + j)) \ Wn T j) Q1 ∧
+      IsGoodPartition ((Finset.Icc 1 (T + j)) \ Wn T j) Q2 ∧
+      IsGoodPartition ((Finset.Icc 1 (T + j)) \ Wn T j) Q3 ∧
+      Q1 ≠ Q2 ∧ Q1 ≠ Q3 ∧ Q2 ≠ Q3 := by
+  have hP3 : P % 3 = 0 := by
+    rw [hPpow, pow_succ]; omega
+  have hPodd : P % 2 = 1 := by
+    rw [hPpow]
+    have h2 : ∀ k, (3 : ℕ) ^ k % 2 = 1 := by
+      intro k
+      induction k with
+      | zero => norm_num
+      | succ k ih => rw [pow_succ]; omega
+    exact h2 (u + 1)
+  have hPstrict : 2 * j + 1 < P := by
+    have hne : 2 * j + 1 ≠ P := by
+      intro he
+      omega
+    omega
+  obtain ⟨PF', hPF'⟩ := Fiii_good T j P u p hj5 hj2 hPpow hju hPstrict hT3P hp hsmall
+  have hj9 : 9 ≤ j := by
+    by_contra hlt
+    push_neg at hlt
+    have hu2 : u ≤ 1 := by
+      by_contra hu
+      push_neg at hu
+      have h9 : 9 ≤ 3 ^ u := by
+        calc (9 : ℕ) = 3 ^ 2 := by norm_num
+          _ ≤ 3 ^ u := Nat.pow_le_pow_right (by norm_num) hu
+      omega
+    have hP9 : P ≤ 9 := by
+      rw [hPpow]
+      have : u + 1 ≤ 2 := by omega
+      calc 3 ^ (u + 1) ≤ 3 ^ 2 := Nat.pow_le_pow_right (by norm_num) this
+        _ = 9 := by norm_num
+    omega
+  exact sub_ii_three t j T ht hT hj9 hj2 h2j hPF'
+
 end ProofGen.GurvichNaumova
