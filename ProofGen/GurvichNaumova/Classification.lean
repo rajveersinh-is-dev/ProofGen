@@ -5642,4 +5642,753 @@ lemma c_reflR_iv (T j P e N : ℕ) (M : Finset (Finset ℕ))
         · have := (Finset.mem_Icc.mp hI).2; omega
         · have := hnegs_lt _ hNeg; omega
 
+/-- The natural image of the shifted balanced set `T + Zσ` equals `c_ivR`. -/
+lemma d_Zset_eq (T j e N : ℕ) (M : Finset (Finset ℕ))
+    (hN1 : 1 ≤ N) (hje : j = e + 2 * N) (h2j : 2 * j + 1 ≤ T)
+    (hPairs : ∀ A ∈ M, A.card = 2 ∧ A ⊆ Finset.Icc 1 (2 * N - 2))
+    (hUnion : M.biUnion id = Finset.Icc 1 (2 * N - 2)) :
+    ((Zsigma e M).image (fun z => (T : ℤ) + z)).image Int.toNat
+      = c_ivR T e N M := by
+  let K := 2 * N - 2
+  unfold c_ivR
+  ext n
+  constructor
+  · intro hn
+    rcases Finset.mem_image.mp hn with ⟨w, hw, hwn⟩
+    rcases Finset.mem_image.mp hw with ⟨z, hz, rfl⟩
+    subst hwn
+    rcases Finset.mem_union.mp hz with hzI | hzU
+    · have hzI2 := Finset.mem_Icc.mp hzI
+      have hpos : 0 ≤ (T : ℤ) + z := by omega
+      have hc : (((T : ℤ) + z).toNat : ℤ) = (T : ℤ) + z :=
+        Int.toNat_of_nonneg hpos
+      have hlo : T - e ≤ ((T : ℤ) + z).toNat := by
+        have h : ((T - e : ℕ) : ℤ) ≤ (((T : ℤ) + z).toNat : ℤ) := by
+          rw [hc]; push_cast [Nat.cast_sub (by omega : e ≤ T)]; omega
+        exact_mod_cast h
+      have hhi : ((T : ℤ) + z).toNat ≤ T + e := by
+        have h : (((T : ℤ) + z).toNat : ℤ) ≤ ((T + e : ℕ) : ℤ) := by
+          rw [hc]; push_cast; omega
+        exact_mod_cast h
+      exact Finset.mem_union.mpr (Or.inl (Finset.mem_Icc.mpr ⟨hlo, by omega⟩))
+    · rcases Finset.mem_biUnion.mp hzU with ⟨A, hA, hzT⟩
+      rcases b_ztriple_cases e hzT with ⟨x, hx, rfl⟩ | hneg
+      · have hxK := Finset.mem_Icc.mp ((hPairs A hA).2 hx)
+        have hpos : 0 ≤ (T : ℤ) + ((e : ℤ) + (x : ℤ)) := by positivity
+        have hc : ((((T : ℤ) + ((e : ℤ) + (x : ℤ))).toNat : ℕ) : ℤ)
+            = (T : ℤ) + ((e : ℤ) + (x : ℤ)) := Int.toNat_of_nonneg hpos
+        have heq : ((T : ℤ) + ((e : ℤ) + (x : ℤ))).toNat = T + e + x := by
+          apply Nat.cast_injective (R := ℤ); rw [hc]; push_cast; ring
+        rw [heq]
+        exact Finset.mem_union.mpr (Or.inl (Finset.mem_Icc.mpr ⟨by omega, by omega⟩))
+      · have hcs : ((A.sum id : ℕ) : ℤ) = A.sum (fun x : ℕ => (x : ℤ)) :=
+          Nat.cast_sum A (fun x => x)
+        have hsum : A.sum id ≤ 2 * K := c_pair_sum_le K hPairs hA
+        have hqle : 2 * e + A.sum id ≤ T := by omega
+        have hInt : (T : ℤ) + (-(2 * (e : ℤ) + A.sum (fun x : ℕ => (x : ℤ))))
+            = ((T - (2 * e + A.sum id) : ℕ) : ℤ) := by
+          rw [← hcs]; push_cast [Nat.cast_sub hqle]; ring
+        have heq : ((T : ℤ) + z).toNat = T - (2 * e + A.sum id) := by
+          have hz : z = -(2 * (e : ℤ) + A.sum (fun x : ℕ => (x : ℤ))) := hneg
+          rw [hz, hInt]; exact Int.toNat_natCast _
+        rw [heq]
+        exact Finset.mem_union.mpr (Or.inr
+          (Finset.mem_image.mpr ⟨A, hA, rfl⟩))
+  · intro hn
+    rcases Finset.mem_union.mp hn with hI | hNeg
+    · rcases Finset.mem_Icc.mp hI with ⟨h1, h2⟩
+      by_cases hne : n ≤ T + e
+      · let z : ℤ := (n : ℤ) - T
+        have hzI : z ∈ Finset.Icc (-(e : ℤ)) (e : ℤ) := by
+          rw [Finset.mem_Icc]
+          have h1' : ((T - e : ℕ) : ℤ) ≤ (n : ℤ) := by exact_mod_cast h1
+          have h2' : (n : ℤ) ≤ ((T + e : ℕ) : ℤ) := by exact_mod_cast hne
+          push_cast [Nat.cast_sub (by omega : e ≤ T)] at h1'
+          constructor <;> linarith
+        have hw : (T : ℤ) + z = (n : ℤ) := by simp only [z]; ring
+        exact Finset.mem_image.mpr ⟨(T : ℤ) + z,
+          Finset.mem_image.mpr ⟨z, Finset.mem_union.mpr (Or.inl hzI), rfl⟩,
+          by rw [hw]; exact Int.toNat_natCast n⟩
+      · have hlo : T + e + 1 ≤ n := by omega
+        let x := n - (T + e)
+        have hx1 : 1 ≤ x := by simp only [x]; omega
+        have hxK : x ≤ K := by simp only [x, K]; omega
+        have hxI : x ∈ Finset.Icc 1 K := Finset.mem_Icc.mpr ⟨hx1, hxK⟩
+        rw [← hUnion] at hxI
+        rcases Finset.mem_biUnion.mp hxI with ⟨A, hA, hxA⟩
+        let z : ℤ := (e : ℤ) + (x : ℤ)
+        have hzT : z ∈ ztriple e A := by
+          simp only [z, ztriple]
+          exact Finset.mem_union.mpr (Or.inl
+            (Finset.mem_image.mpr ⟨x, hxA, rfl⟩))
+        have hzZ : z ∈ Zsigma e M :=
+          Finset.mem_union.mpr (Or.inr (Finset.mem_biUnion.mpr ⟨A, hA, hzT⟩))
+        have hnEq : n = T + e + x := by simp only [x]; omega
+        have hw : (T : ℤ) + z = (n : ℤ) := by
+          simp only [z, hnEq]; push_cast; ring
+        exact Finset.mem_image.mpr ⟨(T : ℤ) + z,
+          Finset.mem_image.mpr ⟨z, hzZ, rfl⟩,
+          by rw [hw]; exact Int.toNat_natCast n⟩
+    · rcases Finset.mem_image.mp hNeg with ⟨A, hA, rfl⟩
+      have hcs : ((A.sum id : ℕ) : ℤ) = A.sum (fun x : ℕ => (x : ℤ)) :=
+        Nat.cast_sum A (fun x => x)
+      let z : ℤ := -(2 * (e : ℤ) + A.sum (fun x : ℕ => (x : ℤ)))
+      have hzT : z ∈ ztriple e A := by
+        simp only [z, ztriple]
+        exact Finset.mem_union.mpr (Or.inr (Finset.mem_singleton.mpr rfl))
+      have hzZ : z ∈ Zsigma e M :=
+        Finset.mem_union.mpr (Or.inr (Finset.mem_biUnion.mpr ⟨A, hA, hzT⟩))
+      have hsum : A.sum id ≤ 2 * K := c_pair_sum_le K hPairs hA
+      have hqle : 2 * e + A.sum id ≤ T := by omega
+      have hw : (T : ℤ) + z = ((T - (2 * e + A.sum id) : ℕ) : ℤ) := by
+        simp only [z]; rw [← hcs]; push_cast [Nat.cast_sub hqle]; ring
+      exact Finset.mem_image.mpr ⟨(T : ℤ) + z,
+        Finset.mem_image.mpr ⟨z, hzZ, rfl⟩,
+        by rw [hw]; exact Int.toNat_natCast _⟩
+
+
+/-- Subcase (iv): no two elements of `D = [1,e] ∪ (P+Δ)` sum to `T`, hence
+    the reflection filter keeps all of `D` and `F = D`. -/
+lemma d_Fiv_eq (T P e N : ℕ) (M : Finset (Finset ℕ))
+    (hN1 : 1 ≤ N) (hP : P = 2 * e + 2 * N + 1)
+    (hKP : 2 * N - 2 ≤ P - 3) (hT3P : 3 * P ≤ T)
+    (hcase : T = 3 * P ∨ 9 * P ≤ T)
+    (hDeltaB : ∀ δ ∈ DeltaSet N M,
+      |δ| ≤ ((2 * N - 2 : ℕ) : ℤ) ∧ (0 < δ → Even δ)) :
+    reflF T (c_ivD P e N M) = c_ivD P e N M := by
+  have hPe : (P : ℤ) = 2 * (e : ℤ) + 2 * (N : ℤ) + 1 := by exact_mod_cast hP
+  have hKPe : ((2 * N - 2 : ℕ) : ℤ) ≤ (P : ℤ) - 3 := by
+    have h3 : 3 ≤ P := by omega
+    have h : ((2 * N - 2 : ℕ) : ℤ) ≤ ((P - 3 : ℕ) : ℤ) := by
+      exact_mod_cast hKP
+    rwa [Nat.cast_sub h3] at h
+  -- Every delta-shifted point is positive and equals its Nat readback.
+  have hDeltapos : ∀ δ ∈ DeltaSet N M, 0 < (P : ℤ) + δ := by
+    intro δ hδ
+    have hb := (hDeltaB δ hδ).1
+    have h1 : -((2 * N - 2 : ℕ) : ℤ) ≤ δ := (abs_le.mp hb).1
+    linarith
+  -- Universal upper bound on D.
+  have hDupper : ∀ x ∈ c_ivD P e N M, x ≤ 2 * P - 3 := by
+    intro x hx
+    simp only [c_ivD, Finset.mem_union, Finset.mem_Icc, Finset.mem_image] at hx
+    rcases hx with ⟨_, hxe⟩ | ⟨δ, hδ, rfl⟩
+    · omega
+    · have hpos := hDeltapos δ hδ
+      have hb := (hDeltaB δ hδ).1
+      have hδP : δ ≤ (P : ℤ) - 3 := by
+        have := (abs_le.mp hb).2
+        linarith [hKPe]
+      have hcast : (((P : ℤ) + δ).toNat : ℤ) = (P : ℤ) + δ :=
+        Int.toNat_of_nonneg (le_of_lt hpos)
+      have hle : (P : ℤ) + δ ≤ (P : ℤ) + ((P : ℤ) - 3) := by gcongr
+      have hz : (((P : ℤ) + δ).toNat : ℤ) ≤ ((2 * P - 3 : ℕ) : ℤ) := by
+        rw [Nat.cast_sub (by omega : 3 ≤ 2 * P)]
+        calc (((P : ℤ) + δ).toNat : ℤ)
+            = (P : ℤ) + δ := hcast
+          _ ≤ (P : ℤ) + ((P : ℤ) - 3) := hle
+          _ = 2 * (P : ℤ) - 3 := by ring
+      exact_mod_cast hz
+  -- The key: no two elements of D sum to T.
+  have hnosum : ∀ d ∈ c_ivD P e N M, ∀ d' ∈ c_ivD P e N M, d + d' ≠ T := by
+    intro d hd d' hd' heq
+    have hdp : d ∈ Finset.Icc 1 e ∨
+        d ∈ (DeltaSet N M).image (fun δ => ((P : ℤ) + δ).toNat) := by
+      simpa only [c_ivD, Finset.mem_union] using hd
+    have hdp' : d' ∈ Finset.Icc 1 e ∨
+        d' ∈ (DeltaSet N M).image (fun δ => ((P : ℤ) + δ).toNat) := by
+      simpa only [c_ivD, Finset.mem_union] using hd'
+    by_cases hsmall : d ∈ Finset.Icc 1 e ∨ d' ∈ Finset.Icc 1 e
+    · have h1 : d ≤ 2 * P - 3 := hDupper d hd
+      have h2 : d' ≤ 2 * P - 3 := hDupper d' hd'
+      have heP : e < P := by omega
+      rcases hsmall with hs | hs
+      · have hde : d ≤ e := (Finset.mem_Icc.mp hs).2
+        omega
+      · have hde : d' ≤ e := (Finset.mem_Icc.mp hs).2
+        omega
+    · push_neg at hsmall
+      have hdΔ : d ∈ (DeltaSet N M).image (fun δ => ((P : ℤ) + δ).toNat) :=
+        hdp.resolve_left hsmall.1
+      have hd'Δ : d' ∈ (DeltaSet N M).image (fun δ => ((P : ℤ) + δ).toNat) :=
+        hdp'.resolve_left hsmall.2
+      rcases Finset.mem_image.mp hdΔ with ⟨δ, hδ, rfl⟩
+      rcases Finset.mem_image.mp hd'Δ with ⟨δ', hδ', rfl⟩
+      have hp := hDeltapos δ hδ
+      have hp' := hDeltapos δ' hδ'
+      have hdcast : ((((P : ℤ) + δ).toNat : ℕ) : ℤ) = (P : ℤ) + δ :=
+        Int.toNat_of_nonneg (le_of_lt hp)
+      have hd'cast : ((((P : ℤ) + δ').toNat : ℕ) : ℤ) = (P : ℤ) + δ' :=
+        Int.toNat_of_nonneg (le_of_lt hp')
+      have hsum : (2 * (P : ℤ) + δ + δ' = (T : ℤ)) := by
+        have : (((P : ℤ) + δ).toNat : ℤ) + (((P : ℤ) + δ').toNat : ℤ)
+            = (T : ℤ) := by exact_mod_cast heq
+        linarith [hdcast, hd'cast]
+      have hδP : δ ≤ (P : ℤ) - 3 := by
+        have := (abs_le.mp (hDeltaB δ hδ).1).2; linarith [hKPe]
+      have hδ'P : δ' ≤ (P : ℤ) - 3 := by
+        have := (abs_le.mp (hDeltaB δ' hδ').1).2; linarith [hKPe]
+      rcases hcase with h3 | h9
+      · -- T = 3P : δ + δ' = P; both ≥ 3 hence even, but P odd.
+        have hT : (T : ℤ) = 3 * (P : ℤ) := by exact_mod_cast h3
+        have heqP : δ + δ' = (P : ℤ) := by linarith
+        have hδ3 : 3 ≤ δ := by linarith
+        have hδ'3 : 3 ≤ δ' := by linarith
+        have hEven : Even δ := (hDeltaB δ hδ).2 (by linarith)
+        have hEven' : Even δ' := (hDeltaB δ' hδ').2 (by linarith)
+        have hPodd : Odd (P : ℤ) := by
+          have : Odd P := ⟨e + N, by omega⟩
+          exact_mod_cast this
+        have hEsum : Even (δ + δ') := hEven.add hEven'
+        rw [heqP] at hEsum
+        exact (Int.not_even_iff_odd.mpr hPodd) hEsum
+      · -- T ≥ 9P : δ+δ' ≥ 7P but ≤ 2P-6.
+        have hT : 9 * (P : ℤ) ≤ (T : ℤ) := by exact_mod_cast h9
+        linarith
+  ext d
+  simp only [reflF, Finset.mem_filter]
+  constructor
+  · rintro ⟨hd, _⟩; exact hd
+  · intro hd
+    refine ⟨hd, ?_⟩
+    intro hTd
+    have hdu : d ≤ 2 * P - 3 := hDupper d hd
+    have hdT : d < T := by omega
+    have hsum : d + (T - d) = T := by omega
+    exact hnosum d hd (T - d) hTd hsum
+
+/-! ### Subcase (iv) assembly -/
+
+lemma sub_iv (t T j P u e N : ℕ) (M : Finset (Finset ℕ))
+    (B : Finset (Finset ℤ))
+    (ht : 1 ≤ t) (hT : T = 3 ^ t) (hN1 : 1 ≤ N) (hNmod : N % 3 = 1)
+    (hje : j = e + 2 * N) (hP : P = 2 * e + 2 * N + 1)
+    (h2j : 2 * j + 1 ≤ T) (hj5 : 5 ≤ j) (he3 : e % 3 = 0)
+    (hPpow : P = 3 ^ (u + 1)) (hT3P : 3 * P ≤ T)
+    (hcase : T = 3 * P ∨ 9 * P ≤ T)
+    {PE : Finset (Finset ℕ)} (hEg : IsGoodPartition (Finset.Icc 1 e) PE)
+    (hcfg : IsInvConfig N M B) :
+    ∃ Q : Finset (Finset ℕ),
+      IsGoodPartition ((Finset.Icc 1 (T + j)) \ Wn T j) Q := by
+  rcases hcfg with ⟨hPairs, hDisjP, hUnion, hSumCard, _hMcard, _hDcard, hBal, hBounds⟩
+  let K := 2 * N - 2
+  have hKP : K ≤ P - 3 := by simp only [K]; omega
+  have hP3 : 3 ≤ P := by omega
+  have hT9 : 9 ≤ T := by omega
+  have hposδ : ∀ δ ∈ DeltaSet N M, 1 ≤ (P : ℤ) + δ := by
+    intro δ hδ
+    have hb := (hBounds δ hδ).1
+    have h1 : -((2 * N - 2 : ℕ) : ℤ) ≤ δ := (abs_le.mp hb).1
+    have hKPe : ((2 * N - 2 : ℕ) : ℤ) ≤ (P : ℤ) - 3 := by
+      have h : ((2 * N - 2 : ℕ) : ℤ) ≤ ((P - 3 : ℕ) : ℤ) := by exact_mod_cast hKP
+      rwa [Nat.cast_sub hP3] at h
+    linarith
+  let DΔ : Finset ℕ := (DeltaSet N M).image (fun δ => ((P : ℤ) + δ).toNat)
+  have hImEq : DΔ = ((DeltaSet N M).image (fun δ => (P : ℤ) + δ)).image Int.toNat := by
+    simp only [DΔ, Finset.image_image]; rfl
+  obtain ⟨PDP, hPD0⟩ := balanced_affine_nat hBal (u + 1) (T := P)
+    (by exact_mod_cast hPpow) hposδ
+  have hPD : IsGoodPartition DΔ PDP := by rw [hImEq]; exact hPD0
+  have hKc : ((2 * N - 2 : ℕ) : ℤ) = 2 * (N : ℤ) - 2 := by
+    rw [Nat.cast_sub (by omega : 2 ≤ 2 * N)]; push_cast; ring
+  have hdisj : Disjoint (Finset.Icc 1 e) DΔ := by
+    rw [Finset.disjoint_left]
+    intro x hx1 hx2
+    have hxe : x ≤ e := (Finset.mem_Icc.mp hx1).2
+    rcases Finset.mem_image.mp hx2 with ⟨δ, hδ, rfl⟩
+    have hb := (hBounds δ hδ).1
+    have h1 : -((2 * N - 2 : ℕ) : ℤ) ≤ δ := (abs_le.mp hb).1
+    rw [hKc] at h1
+    have hPeI : (P : ℤ) = 2 * (e : ℤ) + 2 * (N : ℤ) + 1 := by exact_mod_cast hP
+    have hlowI : ((2 * e + 3 : ℕ) : ℤ) ≤ (P : ℤ) + δ := by
+      rw [hPeI]; push_cast; linarith
+    have hpos := hposδ δ hδ
+    have hc : ((((P : ℤ) + δ).toNat : ℕ) : ℤ) = (P : ℤ) + δ :=
+      Int.toNat_of_nonneg (by linarith)
+    have hge : (2 * e + 3 : ℕ) ≤ ((P : ℤ) + δ).toNat := by
+      have h : ((2 * e + 3 : ℕ) : ℤ) ≤ ((((P : ℤ) + δ).toNat : ℕ) : ℤ) := by
+        rw [hc]; exact hlowI
+      exact_mod_cast h
+    omega
+  have hDgood : IsGoodPartition (Finset.Icc 1 e ∪ DΔ) (PE ∪ PDP) :=
+    good_partition_union hEg hPD hdisj
+  have hFeq : reflF T (c_ivD P e N M) = c_ivD P e N M :=
+    d_Fiv_eq T P e N M hN1 hP hKP hT3P hcase hBounds
+  have hF : IsGoodPartition (reflF T (c_ivD P e N M)) (PE ∪ PDP) := by
+    rw [hFeq]; exact hDgood
+  have hDsub : c_ivD P e N M ⊆ Finset.Icc 1 (T - 1) := by
+    intro x hx
+    have hx' : x ∈ Finset.Icc 1 e ∨ x ∈ DΔ := by
+      simpa only [c_ivD, DΔ, Finset.mem_union] using hx
+    rcases hx' with h | h
+    · have h1 := (Finset.mem_Icc.mp h).1
+      have h2 := (Finset.mem_Icc.mp h).2
+      have heT : e + 1 ≤ T := by omega
+      exact Finset.mem_Icc.mpr ⟨h1, by omega⟩
+    · rcases Finset.mem_image.mp h with ⟨δ, hδ, rfl⟩
+      have hpos := hposδ δ hδ
+      have hc : ((((P : ℤ) + δ).toNat : ℕ) : ℤ) = (P : ℤ) + δ :=
+        Int.toNat_of_nonneg (by linarith)
+      have hKPe : ((2 * N - 2 : ℕ) : ℤ) ≤ (P : ℤ) - 3 := by
+        have h : ((2 * N - 2 : ℕ) : ℤ) ≤ ((P - 3 : ℕ) : ℤ) := by exact_mod_cast hKP
+        rwa [Nat.cast_sub hP3] at h
+      have hb := (hBounds δ hδ).1
+      have hlo : 1 ≤ ((P : ℤ) + δ).toNat := by
+        have : (1 : ℤ) ≤ (((P : ℤ) + δ).toNat : ℤ) := by rw [hc]; linarith
+        exact_mod_cast this
+      have hδP : δ ≤ (P : ℤ) - 3 := by
+        have := (abs_le.mp hb).2; linarith [hKPe]
+      have hz1 : ((P : ℤ) + δ).toNat ≤ 2 * P - 3 := by
+        have h : ((((P : ℤ) + δ).toNat : ℕ) : ℤ) ≤ ((2 * P - 3 : ℕ) : ℤ) := by
+          rw [Nat.cast_sub (by omega : 3 ≤ 2 * P), hc]
+          calc (P : ℤ) + δ
+              ≤ (P : ℤ) + ((P : ℤ) - 3) := by gcongr
+            _ = 2 * (P : ℤ) - 3 := by ring
+        exact_mod_cast h
+      have hz2 : 2 * P - 3 ≤ T - 1 := by omega
+      have hhi : ((P : ℤ) + δ).toNat ≤ T - 1 := le_trans hz1 hz2
+      exact Finset.mem_Icc.mpr ⟨hlo, hhi⟩
+  have h2jm1 : 2 * j - 1 ∈ c_ivD P e N M := by
+    have hKmem : ((2 * N - 2 : ℕ) : ℤ) ∈ DeltaSet N M := by
+      unfold DeltaSet
+      exact Finset.mem_union.mpr (Or.inl (Finset.mem_singleton.mpr rfl))
+    have hNat : P + (2 * N - 2) = 2 * j - 1 := by omega
+    have hval : ((P : ℤ) + ((2 * N - 2 : ℕ) : ℤ)).toNat = 2 * j - 1 := by
+      have hInt : (P : ℤ) + ((2 * N - 2 : ℕ) : ℤ) = ((2 * j - 1 : ℕ) : ℤ) := by
+        exact_mod_cast hNat
+      rw [hInt]; exact Int.toNat_natCast _
+    unfold c_ivD
+    exact Finset.mem_union.mpr (Or.inr (Finset.mem_image.mpr
+      ⟨((2 * N - 2 : ℕ) : ℤ), hKmem, hval⟩))
+  have hWsub : Wn T j ⊆
+      Finset.Icc (T + 1) (T + j) ∪
+        (c_ivD P e N M).image (fun d => T - d) := by
+    intro y hy
+    have hW : Wn T j = {T - 2 * j + 1, T + j - 1, T + j} := by unfold Wn; rfl
+    rw [hW] at hy
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hy
+    rcases hy with rfl | rfl | rfl
+    · have hsub : T - (2 * j - 1) = T - 2 * j + 1 := by omega
+      exact Finset.mem_union.mpr (Or.inr (Finset.mem_image.mpr
+        ⟨2 * j - 1, h2jm1, hsub⟩))
+    · exact Finset.mem_union.mpr (Or.inl (Finset.mem_Icc.mpr ⟨by omega, by omega⟩))
+    · exact Finset.mem_union.mpr (Or.inl (Finset.mem_Icc.mpr ⟨by omega, by omega⟩))
+  have hInj : Set.InjOn (fun A : Finset ℕ => A.sum id)
+      (M : Set (Finset ℕ)) := Finset.injOn_of_card_image_eq hSumCard
+  have hBe := balanced_partition_BalOne (L := e) (by omega)
+  have hPosPair : ∀ A ∈ M, 0 < 2 * e + A.sum id ∧ 2 * e + A.sum id + 1 ≤ T := by
+    intro A hA
+    have hsum := c_pair_sum_le K hPairs hA
+    have hspos : 0 < A.sum id :=
+      Finset.sum_pos (fun x hx => (Finset.mem_Icc.mp ((hPairs A hA).2 hx)).1)
+        (Finset.card_pos.mp (by rw [(hPairs A hA).1]; norm_num))
+    exact ⟨by omega, by omega⟩
+  have hZbal := b_zsigma_balanced e M
+    (fun A hA => (hPairs A hA).1)
+    (fun A hA x hx => (Finset.mem_Icc.mp ((hPairs A hA).2 hx)).1)
+    hDisjP hInj hBe
+  have hposZ : ∀ z ∈ Zsigma e M, 1 ≤ (T : ℤ) + z := by
+    intro z hz
+    rcases Finset.mem_union.mp hz with hzI | hzU
+    · have := Finset.mem_Icc.mp hzI; omega
+    · rcases Finset.mem_biUnion.mp hzU with ⟨A, hA, hzT⟩
+      rcases b_ztriple_cases e hzT with ⟨x, hx, rfl⟩ | rfl
+      · have hx1 := (Finset.mem_Icc.mp ((hPairs A hA).2 hx)).1
+        omega
+      · have hpp := hPosPair A hA
+        have hcs : ((A.sum id : ℕ) : ℤ) = A.sum (fun y : ℕ => (y : ℤ)) :=
+          Nat.cast_sum A (fun y => y)
+        omega
+  obtain ⟨PR, hPR0⟩ := balanced_affine_nat hZbal t (T := T)
+    (by exact_mod_cast hT) hposZ
+  have hZeq := d_Zset_eq T j e N M hN1 hje h2j hPairs hUnion
+  have hReq := c_reflR_iv T j P e N M hN1 hje hP h2j hj5 hPairs
+  have hR : IsGoodPartition (reflR T j (c_ivD P e N M) (Wn T j)) PR := by
+    rw [hReq, ← hZeq]; exact hPR0
+  have hEsym : (reflE T (c_ivD P e N M)).image (fun x => T - x)
+      = reflE T (c_ivD P e N M) :=
+    (lemma1_reflection t j hT (by omega) hDsub hWsub).2.2.2.2
+  have hEsub : reflE T (c_ivD P e N M) ⊆ Finset.Icc 1 (T - 1) := by
+    intro x hx; exact (Finset.mem_filter.mp hx).1
+  have hE : IsGoodPartition (reflE T (c_ivD P e N M))
+      (((reflE T (c_ivD P e N M)).filter (fun x => x < T - x)).image
+        (fun x => ({x, T - x} : Finset ℕ))) :=
+    lemma1_symmetric (q := t) (Q := T) hT
+      (by rw [hT]; exact pow_three_odd t) hEsub hEsym
+  exact ⟨_, reflection_good (t := t) (j := j) (T := T)
+    (D := c_ivD P e N M) (W := Wn T j) hT (by omega) hDsub hWsub hE hF hR⟩
+
+/-- The `H`-statement of Lemma 5: for every admissible triple with `n = T + j`
+    there is a good partition of `[1,n] \ Wn T j`. -/
+def Hpart (n : ℕ) : Prop :=
+  ∀ t T j : ℕ, T = 3 ^ t → n = T + j → j % 3 = 2 → 2 ≤ j → 2 * j + 1 ≤ T →
+    ∃ P : Finset (Finset ℕ),
+      IsGoodPartition ((Finset.Icc 1 (T + j)) \ Wn T j) P
+
+/-- `3 * j ≠ 3 ^ t` when `j % 3 = 2`. -/
+lemma h_three_mul_ne (t j : ℕ) (hj2 : j % 3 = 2) : 3 * j ≠ 3 ^ t := by
+  intro h
+  rcases Nat.eq_zero_or_pos t with h0 | ht
+  · subst h0; rw [pow_zero] at h; omega
+  · obtain ⟨t', rfl⟩ : ∃ t', t = t' + 1 := ⟨t - 1, by omega⟩
+    rw [pow_succ] at h
+    have h3 : 3 * j = 3 * 3 ^ t' := by rw [h]; ring
+    have hj : j = 3 ^ t' := by omega
+    rw [hj] at hj2
+    rcases t' with _ | k
+    · norm_num at hj2
+    · rw [pow_succ] at hj2
+      omega
+
+/-- `j % 3 = 2` and `3 ≤ j` force `j ≥ 5`. -/
+lemma h_j_ge_five (j : ℕ) (hj2 : j % 3 = 2) (h : 3 ≤ j) : 5 ≤ j := by
+  have := Nat.mod_add_div j 3
+  omega
+
+/-- `3 ^ t` with `t ≥ 2` is at least `9`. -/
+lemma h_pow3_ge_nine (t : ℕ) (ht : 2 ≤ t) : 9 ≤ 3 ^ t := by
+  obtain ⟨t', rfl⟩ : ∃ t', t = t' + 2 := ⟨t - 2, by omega⟩
+  have h : 3 ^ (t' + 2) = 9 * 3 ^ t' := by rw [pow_add]; ring
+  have hpos : 0 < 3 ^ t' := pow_pos (by norm_num) t'
+  rw [h]
+  omega
+
+/-- `2n ≠ 3T` when `T = 3^t`: `2n` is even while `3T = 3^(t+1)` is odd. -/
+lemma h_two_mul_ne_three_mul (t T n : ℕ) (hT : T = 3 ^ t) : 2 * n ≠ 3 * T := by
+  intro h
+  have hodd : Odd (3 * T) := by
+    have h3 : 3 * T = 3 ^ (t + 1) := by rw [hT, pow_succ]; ring
+    rw [h3]; exact pow_three_odd (t + 1)
+  have hev : Even (2 * n) := ⟨n, by ring⟩
+  rw [h] at hev
+  exact Nat.not_odd_iff_even.mpr hev hodd
+
+/-- Step 1 of Lemma 5: `H(n)` holds, given the induction hypothesis for all
+    smaller numbers. -/
+lemma lemma5_step1 (n : ℕ)
+    (ihn : ∀ m < n, (∃ P : Finset (Finset ℕ), IsGoodPartition (Finset.Icc 1 m) P) ∧ Hpart m) :
+    Hpart n := by
+  intro t T j hT hn hj2 hj2le h2j
+  subst hn
+  cases t with
+  | zero =>
+    rw [pow_zero] at hT
+    omega
+  | succ t' =>
+    -- `T = 3^(t'+1) ≥ 2j+1 ≥ 5`, so `t' ≥ 1`.
+    have ht1' : 1 ≤ t' := by
+      by_contra h
+      have h0 : t' = 0 := by omega
+      subst h0
+      rw [pow_one] at hT
+      omega
+    rcases b_j_two_or_ge5 j hj2 hj2le with h2 | hj5
+    · -- Subcase (i): j = 2
+      subst h2
+      have hT9 : 9 ≤ T := by
+        rw [hT]
+        exact h_pow3_ge_nine (t' + 1) (by omega)
+      exact lemma5_sub_i (t' + 1) T hT hT9
+    · -- j ≥ 5
+      obtain ⟨u, hu, hlt⟩ := exists_pow3_interval j (by omega)
+      have hu1 : 1 ≤ u := by
+        by_contra h
+        have h0 : u = 0 := by omega
+        subst h0
+        rw [pow_one] at hlt
+        omega
+      let P := 3 ^ (u + 1)
+      have hP3U : P = 3 * 3 ^ u := by simp only [P]; rw [pow_succ]; ring
+      have hjn : j < T + j := by omega
+      obtain ⟨-, hIHj⟩ := ihn j hjn
+      have hTu : T = 3 * 3 ^ t' := by rw [hT, pow_succ]; ring
+      rcases lt_trichotomy T (3 * j) with hcase | heq | hcase
+      · -- Subcase (ii): 3j > T
+        have hu_t' : u = t' := by
+          apply b_pow3_interval_unique hu hlt
+          · omega
+          · omega
+        subst u
+        have hr2 : T - 2 * j + 1 ≤ j - 2 := by
+          have hmodT : T % 3 = 0 := by rw [hTu]; omega
+          omega
+        have hmodU : 3 ^ t' % 3 = 0 := by
+          obtain ⟨k, hk⟩ : ∃ k, t' = k + 1 := ⟨t' - 1, by omega⟩
+          rw [hk, pow_succ]; omega
+        have hj'2 : 2 ≤ j - 3 ^ t' := by omega
+        have hj'mod : (j - 3 ^ t') % 3 = 2 := by omega
+        have h2j' : 2 * (j - 3 ^ t') + 1 ≤ 3 ^ t' := by omega
+        have hjeq : j = 3 ^ t' + (j - 3 ^ t') := by omega
+        obtain ⟨PF, hPF⟩ := hIHj t' (3 ^ t') (j - 3 ^ t') rfl hjeq hj'mod hj'2 h2j'
+        have hPF' : IsGoodPartition (Finset.Icc 1 j \ Wn (3 ^ t') (j - 3 ^ t')) PF := by
+          rw [← hjeq] at hPF
+          exact hPF
+        have hsmall : IsGoodPartition (Finset.Icc 1 (j - 2) \ {T - 2 * j + 1}) PF := by
+          have hshape := Hj_shape (3 ^ t') (j - 3 ^ t') j
+            (3 ^ t' - 2 * (j - 3 ^ t') + 1) hjeq rfl hj'2 h2j'
+          have hval : 3 ^ t' - 2 * (j - 3 ^ t') + 1 = T - 2 * j + 1 := by omega
+          rw [hval] at hshape
+          rw [← hshape]
+          exact hPF'
+        exact sub_ii (t' + 1) j T (by omega) hT hj5 hj2 h2j hr2 hsmall
+      · -- 3j = T impossible
+        exact absurd (heq.symm.trans hT) (h_three_mul_ne (t' + 1) j hj2)
+      · -- Subcase (iii)/(iv): 3j < T
+        have hT3P : 3 * P ≤ T := by
+          have hltTP : P < T := by omega
+          have hlt' : 3 ^ (u + 1) < 3 ^ (t' + 1) := by rw [← hT]; exact hltTP
+          have hres := b_pow3_lt_next_le hlt'
+          simp only [P, hT] at hres ⊢
+          exact hres
+        by_cases hmid : 2 * j + 1 ≤ P
+        · -- Subcase (iii)
+          have hmodU : 3 ^ u % 3 = 0 := by
+            obtain ⟨k, hk⟩ : ∃ k, u = k + 1 := ⟨u - 1, by omega⟩
+            rw [hk, pow_succ]; omega
+          have hj'2 : 2 ≤ j - 3 ^ u := by omega
+          have hj'mod : (j - 3 ^ u) % 3 = 2 := by omega
+          have h2j' : 2 * (j - 3 ^ u) + 1 ≤ 3 ^ u := by
+            have : P = 3 * 3 ^ u := hP3U
+            omega
+          have hjeq : j = 3 ^ u + (j - 3 ^ u) := by omega
+          obtain ⟨PF, hPF⟩ := hIHj u (3 ^ u) (j - 3 ^ u) rfl hjeq hj'mod hj'2 h2j'
+          have hPF' : IsGoodPartition (Finset.Icc 1 j \ Wn (3 ^ u) (j - 3 ^ u)) PF := by
+            rw [← hjeq] at hPF
+            exact hPF
+          have hsmall : IsGoodPartition (Finset.Icc 1 (j - 2) \ {P - 2 * j + 1}) PF := by
+            have hshape := Hj_shape (3 ^ u) (j - 3 ^ u) j
+              (3 ^ u - 2 * (j - 3 ^ u) + 1) hjeq rfl hj'2 h2j'
+            have hval : 3 ^ u - 2 * (j - 3 ^ u) + 1 = P - 2 * j + 1 := by
+              simp only [hP3U]; omega
+            rw [hval] at hshape
+            rw [← hshape]
+            exact hPF'
+          exact sub_iii (t' + 1) j T (3 ^ u) P u (P - 2 * j + 1) (by omega) hT hj5 hj2 h2j
+            rfl hmid hT3P hP3U (by omega) rfl hsmall
+        · -- Subcase (iv)
+          push_neg at hmid
+          have hP6 : P % 6 = 3 := by simp only [P]; exact three_pow_succ_mod_six u
+          let c := (P - 1) / 2
+          let N := j - c
+          let e := P - 1 - j
+          have hPc : P = 2 * c + 1 := by simp only [c]; omega
+          have hcj : c < j := by simp only [c]; omega
+          have hc3 : c % 3 = 1 := by
+            obtain ⟨k, hk⟩ : ∃ k, P = 6 * k + 3 := ⟨P / 6, by omega⟩
+            have hck : c = 3 * k + 1 := by simp only [c]; rw [hk]; omega
+            rw [hck]; omega
+          have hN1 : 1 ≤ N := by simp only [N]; omega
+          have hNmod : N % 3 = 1 := by simp only [N]; omega
+          have he3 : e % 3 = 0 := by
+            have hP3 : P % 3 = 0 := by omega
+            simp only [e]; omega
+          have hje : j = e + 2 * N := by simp only [e, N, c]; omega
+          have hPe : P = 2 * e + 2 * N + 1 := by simp only [e, N, c]; omega
+          have hen : e < T + j := by simp only [e]; omega
+          obtain ⟨PE, hPE⟩ := (ihn e hen).1
+          obtain ⟨M, B, hcfg⟩ := b_config_exists N hN1 hNmod
+          have hcase' : T = 3 * P ∨ 9 * P ≤ T := by
+            have hPP : P = 3 ^ (u + 1) := rfl
+            have hle : u + 1 ≤ t' + 1 := by
+              by_contra hlt'
+              push_neg at hlt'
+              have h1 : 3 ^ (t' + 1) ≤ 3 ^ u :=
+                Nat.pow_le_pow_right (by norm_num) (by omega)
+              have h2 : 3 ^ u < P := by
+                rw [hPP]
+                exact Nat.pow_lt_pow_right (by norm_num) (by omega)
+              omega
+            have hk : 3 ^ (t' + 1) = P * 3 ^ (t' + 1 - (u + 1)) := by
+              rw [hPP, ← pow_add]
+              congr 1
+              omega
+            rw [← hT] at hk
+            rcases hk' : (t' + 1 - (u + 1)) with _ | _ | k'
+            · rw [hk'] at hk; simp at hk; omega
+            · left; rw [hk, hk']; ring
+            · right
+              rw [hk, hk']
+              have h2 : 3 ^ (k' + 1 + 1) = 9 * 3 ^ k' := by rw [pow_add]; ring
+              rw [h2]
+              have hpos : 0 < 3 ^ k' := pow_pos (by norm_num) k'
+              have hPpos : 0 < P := by omega
+              nlinarith
+          exact sub_iv (t' + 1) T j P u e N M B (by omega) hT hN1 hNmod hje hPe h2j hj5 he3
+            rfl hT3P hcase' hPE hcfg
+
+
+/-! ## Step 2 and the assembly -/
+
+/-- `Hpart n` is vacuous for `n < 3`. -/
+lemma Hpart_vacuous {n : ℕ} (hn : n < 3) : Hpart n := by
+  intro t T j hT hTeq hj2 hj2le h2j
+  subst hTeq
+  rcases t with _ | t'
+  · rw [pow_zero] at hT
+    subst hT
+    omega
+  · have h3 : 3 ≤ 3 ^ (t' + 1) := by
+      have h1 : 3 ^ 1 ≤ 3 ^ (t' + 1) := Nat.pow_le_pow_right (by norm_num) (by omega)
+      simpa using h1
+    omega
+
+/-- `[1, n]` is the union of a base and a centered block when `2n ≥ 3T+1`. -/
+lemma step2_symmetric (t T n : ℕ) (hT : T = 3 ^ t) (hn : T ≤ n)
+    (hnT : n < 3 * T) (h2n : 3 * T + 1 ≤ 2 * n) :
+    ∃ Q : Finset (Finset ℕ),
+      IsGoodPartition (Finset.Icc (3 * T - n) n) Q := by
+  let a := 3 * T - 1 - n
+  have haQ : 2 * a ≤ 3 * T - 2 := by simp only [a]; omega
+  have hQ : 3 * T = 3 ^ (t + 1) := by rw [hT, pow_succ]; ring
+  have ha1 : a + 1 = 3 * T - n := by simp only [a]; omega
+  have hXsub : Finset.Icc (a + 1) (3 * T - 1 - a) ⊆ Finset.Icc 1 (3 * T - 1) := by
+    intro x hx
+    rw [Finset.mem_Icc] at hx ⊢
+    omega
+  have hXsym : (Finset.Icc (a + 1) (3 * T - 1 - a)).image (fun x => 3 * T - x)
+      = Finset.Icc (a + 1) (3 * T - 1 - a) := by
+    ext x
+    simp only [Finset.mem_image, Finset.mem_Icc]
+    constructor
+    · rintro ⟨y, ⟨h1, h2⟩, rfl⟩
+      omega
+    · intro ⟨h1, h2⟩
+      exact ⟨3 * T - x, ⟨by omega, by omega⟩, by omega⟩
+  have hmid := lemma1_symmetric (q := t + 1) (Q := 3 * T) hQ
+    (by rw [hQ]; exact pow_three_odd (t + 1)) hXsub hXsym
+  have heq : Finset.Icc (a + 1) (3 * T - 1 - a) = Finset.Icc (3 * T - n) n := by
+    rw [ha1]
+    congr 2
+    simp only [a]
+    omega
+  exact ⟨_, by rw [← heq]; exact hmid⟩
+
+/-- Lemma 5 (self-contained existence theorem and `H(n)`), by strong induction. -/
+theorem lemma5_all (n : ℕ) :
+    (∃ P : Finset (Finset ℕ), IsGoodPartition (Finset.Icc 1 n) P) ∧ Hpart n := by
+  induction n using Nat.strong_induction_on with
+  | _ n ihn =>
+    rcases Nat.lt_or_ge n 3 with hsmall | hbig
+    · -- bases n = 0, 1, 2
+      interval_cases n
+      · exact ⟨⟨∅, good_base_zero⟩, Hpart_vacuous (by omega)⟩
+      · exact ⟨⟨{{1}}, good_base_one⟩, Hpart_vacuous (by omega)⟩
+      · exact ⟨⟨{{1, 2}}, good_base_two⟩, Hpart_vacuous (by omega)⟩
+    · -- n ≥ 3
+      obtain ⟨t, ht1, ht2⟩ := exists_pow3_interval n (by omega)
+      let T := 3 ^ t
+      have hT : T = 3 ^ t := rfl
+      have hTn : T ≤ n := ht1
+      have hnT : n < 3 * T := by
+        have h3 : 3 * T = 3 ^ (t + 1) := by rw [hT, pow_succ]; ring
+        rw [h3]; exact ht2
+      have htpos : 1 ≤ t := by
+        rcases Nat.eq_zero_or_pos t with h0 | h0
+        · subst h0
+          simp only [T, pow_zero] at hTn
+          omega
+        · exact h0
+      have h3Todd : Odd (3 * T) := by
+        have : 3 * T = 3 ^ (t + 1) := by rw [hT, pow_succ]; ring
+        rw [this]; exact pow_three_odd (t + 1)
+      have hH : Hpart n := lemma5_step1 n ihn
+      by_cases hTcase : n = T
+      · -- case 1: n = T
+        subst hTcase
+        have hIH := (ihn (T - 1) (by omega)).1
+        have hgT : GoodPart ({T} : Finset ℕ) := by
+          rw [hT]; exact good_singleton_pow3 t
+        have hunion : Finset.Icc 1 T = Finset.Icc 1 (T - 1) ∪ {T} := by
+          ext x
+          simp only [Finset.mem_union, Finset.mem_Icc, Finset.mem_singleton]
+          omega
+        have hdisj : Disjoint (Finset.Icc 1 (T - 1)) ({T} : Finset ℕ) := by
+          rw [Finset.disjoint_left]
+          intro x hx hxT
+          simp only [Finset.mem_Icc] at hx
+          simp only [Finset.mem_singleton] at hxT
+          omega
+        obtain ⟨P, hP⟩ := hIH
+        refine ⟨⟨P ∪ {{T}}, ?_⟩, hH⟩
+        rw [hunion]
+        exact good_partition_union hP (good_partition_single hgT) hdisj
+      · by_cases h2n : 3 * T + 1 ≤ 2 * n
+        · -- case 2: symmetric middle block
+          obtain ⟨Q, hQ⟩ := step2_symmetric t T n hT hTn hnT h2n
+          obtain ⟨P, hP⟩ := (ihn (3 * T - 1 - n) (by omega)).1
+          have hunion : Finset.Icc 1 n
+              = Finset.Icc 1 (3 * T - 1 - n) ∪ Finset.Icc (3 * T - n) n := by
+            ext x
+            simp only [Finset.mem_union, Finset.mem_Icc]
+            omega
+          have hdisj : Disjoint (Finset.Icc 1 (3 * T - 1 - n))
+              (Finset.Icc (3 * T - n) n) := by
+            rw [Finset.disjoint_left]
+            intro x hx hy
+            simp only [Finset.mem_Icc] at hx hy
+            omega
+          refine ⟨⟨P ∪ Q, ?_⟩, hH⟩
+          rw [hunion]
+          exact good_partition_union hP hQ hdisj
+        · -- cases 3 and 4: T < n and 2n ≤ 3T - 1
+          push_neg at h2n
+          have hTn' : T < n := by omega
+          have h2nlt : 2 * n + 1 ≤ 3 * T := by
+            have hle : 2 * n ≤ 3 * T := by omega
+            have hne : 2 * n ≠ 3 * T := h_two_mul_ne_three_mul t T n hT
+            omega
+          by_cases hjmod : (n - T) % 3 = 2
+          · -- case 4: H(n) + Wn
+            have hj2 : 2 ≤ n - T := by
+              have := Nat.mod_add_div (n - T) 3
+              omega
+            have h2j : 2 * (n - T) + 1 ≤ T := by omega
+            have hWg : GoodPart (Wn T (n - T)) :=
+              Wn_good T (n - T) t htpos hT hjmod hj2 h2j
+            obtain ⟨P, hP⟩ := hH t T (n - T) rfl (by omega) hjmod hj2 h2j
+            have hTeq : T + (n - T) = n := by omega
+            have hunion : Finset.Icc 1 n
+                = ((Finset.Icc 1 (T + (n - T))) \ Wn T (n - T)) ∪ Wn T (n - T) := by
+              ext x
+              simp only [Finset.mem_union, Finset.mem_sdiff]
+              constructor
+              · intro hx
+                by_cases hW : x ∈ Wn T (n - T)
+                · exact Or.inr hW
+                · exact Or.inl ⟨by rwa [hTeq], hW⟩
+              · rintro (⟨hx, -⟩ | hW)
+                · rwa [hTeq] at hx
+                · have hsub := Wn_admissible T (n - T) t htpos hT hjmod hj2 h2j
+                  have hmem := hsub.2.2.1 hW
+                  rwa [hTeq] at hmem
+            have hdisj : Disjoint ((Finset.Icc 1 (T + (n - T))) \ Wn T (n - T))
+                (Wn T (n - T)) := by
+              rw [Finset.disjoint_left]
+              intro x hx hy
+              simp only [Finset.mem_sdiff] at hx
+              exact hx.2 hy
+            refine ⟨⟨P ∪ {Wn T (n - T)}, ?_⟩, hH⟩
+            rw [hunion]
+            exact good_partition_union hP (good_partition_single hWg) hdisj
+          · -- case 3: centered block
+            have hjLT : n - T < T := by omega
+            obtain ⟨Q, hQ⟩ := centered_good t T (n - T) hT hjmod hjLT
+            have hm : T - (n - T) - 1 < n := by omega
+            obtain ⟨P, hP⟩ := (ihn (T - (n - T) - 1) hm).1
+            have hunion : Finset.Icc 1 n
+                = Finset.Icc 1 (T - (n - T) - 1)
+                  ∪ Finset.Icc (T - (n - T)) (T + (n - T)) := by
+              ext x
+              simp only [Finset.mem_union, Finset.mem_Icc]
+              omega
+            have hdisj : Disjoint (Finset.Icc 1 (T - (n - T) - 1))
+                (Finset.Icc (T - (n - T)) (T + (n - T))) := by
+              rw [Finset.disjoint_left]
+              intro x hx hy
+              simp only [Finset.mem_Icc] at hx hy
+              omega
+            refine ⟨⟨P ∪ Q, ?_⟩, hH⟩
+            rw [hunion]
+            exact good_partition_union hP hQ hdisj
+
 end ProofGen.GurvichNaumova
