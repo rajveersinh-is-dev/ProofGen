@@ -4621,4 +4621,29 @@ private lemma pow3_interval_gap {T n j : ℕ} (hT : 1 ≤ T)
   subst hj
   constructor <;> omega
 
+/-- The admissible triple `W_n` is itself a good block: it has three elements
+    summing to `3T = 3^(t+1)` (used in Lemma 5 Step 2 case 4). -/
+private lemma Wn_good (T j t : ℕ) (ht : 1 ≤ t) (hT : T = 3 ^ t)
+    (hj2 : j % 3 = 2) (hj : 2 ≤ j) (h2j : 2 * j + 1 ≤ T) :
+    GoodPart (Wn T j) := by
+  obtain ⟨_hT9, _ha6, _hsub, hcard, hsum⟩ :=
+    Wn_admissible T j t ht hT hj2 hj h2j
+  refine ⟨?_, ?_, t + 1, ?_⟩
+  · rw [Finset.nonempty_iff_ne_empty]
+    intro h
+    rw [h] at hcard
+    simp at hcard
+  · exact le_of_eq hcard
+  · have hs : ∑ x ∈ Wn T j, x = 3 * T := by simpa using hsum
+    rw [hs, hT]
+    exact (pow_succ' 3 t).symm
+
+/-- A singleton `{3^t}` is a good block (power of three). In particular
+    `{3} = {3^1}` and `{T} = {3^t}` for subcase (i) of the Lemma 5 induction. -/
+private lemma good_singleton_pow3 (t : ℕ) :
+    GoodPart ({3 ^ t} : Finset ℕ) := by
+  refine ⟨Finset.singleton_nonempty _, ?_, t, ?_⟩
+  · rw [Finset.card_singleton]; norm_num
+  · rw [Finset.sum_singleton]
+
 end ProofGen.GurvichNaumova
