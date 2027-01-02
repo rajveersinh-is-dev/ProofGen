@@ -5431,4 +5431,215 @@ lemma b_zsigma_balanced (e : ℕ) (M : Finset (Finset ℕ))
     rw [hu, hi, hBe.2.2]
     rfl
 
+/-- Image of a natural interval under the (well-defined) map `d ↦ T - d`. -/
+lemma c_image_T_sub_Icc (T a b : ℕ) (hab : a ≤ b) (hb : b ≤ T) :
+    (Finset.Icc a b).image (fun d => T - d) = Finset.Icc (T - b) (T - a) := by
+  ext x
+  simp only [Finset.mem_image, Finset.mem_Icc]
+  constructor
+  · rintro ⟨d, ⟨hd1, hd2⟩, rfl⟩
+    exact ⟨by omega, by omega⟩
+  · rintro ⟨hx1, hx2⟩
+    refine ⟨T - x, ⟨by omega, by omega⟩, by omega⟩
+
+/-- Adjacent natural intervals combine. -/
+lemma c_Icc_adj (T e j : ℕ) (he : e ≤ T) :
+    Finset.Icc (T - e) (T - 1) ∪ Finset.Icc T (T + j)
+      = Finset.Icc (T - e) (T + j) := by
+  ext x
+  simp only [Finset.mem_union, Finset.mem_Icc]
+  constructor
+  · rintro (⟨h1, h2⟩ | ⟨h1, h2⟩) <;> exact ⟨by omega, by omega⟩
+  · rintro ⟨h1, h2⟩
+    by_cases hx : x ≤ T - 1
+    · exact Or.inl ⟨h1, hx⟩
+    · exact Or.inr ⟨by omega, h2⟩
+
+/-- The natural `D = [1,e] ∪ (P + Δ)` of subcase (iv), with `P+δ` read as a Nat. -/
+def c_ivD (P e N : ℕ) (M : Finset (Finset ℕ)) : Finset ℕ :=
+  Finset.Icc 1 e ∪ (DeltaSet N M).image (fun δ => ((P : ℤ) + δ).toNat)
+
+/-- The resulting R set as one centered interval plus the shifted pair negatives. -/
+def c_ivR (T e N : ℕ) (M : Finset (Finset ℕ)) : Finset ℕ :=
+  Finset.Icc (T - e) (T + e + (2 * N - 2)) ∪
+    M.image (fun A => T - (2 * e + A.sum id))
+
+/-- `P + Delta` (as naturals) decomposes into the special point `2j-1` and the
+    pair-derived points `2e + sum A`. -/
+lemma c_ivD_eq (P e N j : ℕ) (M : Finset (Finset ℕ)) (hN1 : 1 ≤ N)
+    (hje : j = e + 2 * N) (hP : P = 2 * e + 2 * N + 1) :
+    c_ivD P e N M =
+      Finset.Icc 1 e ∪ {2 * j - 1} ∪
+        M.image (fun A => 2 * e + A.sum id) := by
+  have hPe : (P : ℤ) = 2 * (e : ℤ) + 2 * (N : ℤ) + 1 := by exact_mod_cast hP
+  have hje' : (j : ℤ) = (e : ℤ) + 2 * (N : ℤ) := by exact_mod_cast hje
+  have hKcast : ((2 * N - 2 : ℕ) : ℤ) = 2 * (N : ℤ) - 2 := by
+    rw [Nat.cast_sub (by omega : 2 ≤ 2 * N)]
+    push_cast
+    ring
+  have hJcast : ((2 * j - 1 : ℕ) : ℤ) = 2 * (j : ℤ) - 1 := by
+    rw [Nat.cast_sub (by omega : 1 ≤ 2 * j)]
+    push_cast
+    ring
+  have hspecial : (((P : ℤ) + ((2 * N - 2 : ℕ) : ℤ)).toNat) = 2 * j - 1 := by
+    have h : (P : ℤ) + ((2 * N - 2 : ℕ) : ℤ) = ((2 * j - 1 : ℕ) : ℤ) := by
+      rw [hPe, hKcast, hJcast, hje']
+      ring
+    rw [h]
+    exact Int.toNat_natCast _
+  have hpair : ∀ A ∈ M,
+      (((P : ℤ) + ((A.sum (fun x : ℕ => (x : ℤ))) - (2 * N + 1 : ℤ))).toNat)
+        = 2 * e + A.sum id := by
+    intro A _
+    have hcs : ((A.sum id : ℕ) : ℤ) = A.sum (fun x : ℕ => (x : ℤ)) :=
+      Nat.cast_sum A (fun x => x)
+    have h : (P : ℤ) + ((A.sum (fun x : ℕ => (x : ℤ))) - (2 * N + 1 : ℤ))
+        = ((2 * e + A.sum id : ℕ) : ℤ) := by
+      rw [hPe, ← hcs]
+      push_cast
+      ring
+    rw [h]
+    exact Int.toNat_natCast _
+  unfold c_ivD DeltaSet
+  rw [Finset.image_union, Finset.image_singleton, Finset.image_image]
+  have himg : M.image ((fun δ : ℤ => ((P : ℤ) + δ).toNat) ∘
+        (fun A : Finset ℕ => (A.sum (fun x : ℕ => (x : ℤ))) - (2 * N + 1 : ℤ)))
+      = M.image (fun A => 2 * e + A.sum id) := by
+    apply Finset.image_congr
+    intro A hA
+    exact hpair A hA
+  rw [himg, hspecial]
+  ac_rfl
+
+/-- Pair-sum upper bound: a 2-element pair inside `[1,K]` sums to at most `2K`. -/
+lemma c_pair_sum_le (K : ℕ) {M : Finset (Finset ℕ)}
+    (hPairs : ∀ A ∈ M, A.card = 2 ∧ A ⊆ Finset.Icc 1 K)
+    {A : Finset ℕ} (hA : A ∈ M) : A.sum id ≤ 2 * K := by
+  have h := Finset.sum_le_card_nsmul A id K (fun x hx =>
+    (Finset.mem_Icc.mp ((hPairs A hA).2 hx)).2)
+  rw [(hPairs A hA).1] at h
+  simpa [two_mul] using h
+
+/-- Subcase (iv) R-set identity: removing `W_n` leaves the centered interval
+    `[T-e, T+e+K]` together with the shifted pair negatives. -/
+lemma c_reflR_iv (T j P e N : ℕ) (M : Finset (Finset ℕ))
+    (hN1 : 1 ≤ N) (hje : j = e + 2 * N) (hP : P = 2 * e + 2 * N + 1)
+    (h2j : 2 * j + 1 ≤ T) (hj5 : 5 ≤ j)
+    (hPairs : ∀ A ∈ M, A.card = 2 ∧ A ⊆ Finset.Icc 1 (2 * N - 2)) :
+    reflR T j (c_ivD P e N M) (Wn T j) = c_ivR T e N M := by
+  let K := 2 * N - 2
+  let low := T - 2 * j + 1
+  let negs := M.image (fun A => T - (2 * e + A.sum id))
+  have hD := c_ivD_eq P e N j M hN1 hje hP
+  have hKj : e + K = j - 2 := by
+    simp only [K]; omega
+  have h2Nle : 2 ≤ 2 * N := by omega
+  have hj2 : j - 2 = e + (2 * N - 2) := by
+    have h : j = e + 2 * N := hje
+    omega
+  have htopU : T + j - 2 = T + e + (2 * N - 2) := by omega
+  have hub : T - 1 ≤ T + e + (2 * N - 2) := by omega
+  have hImgE : (Finset.Icc 1 e).image (fun d => T - d)
+      = Finset.Icc (T - e) (T - 1) := by
+    by_cases he0 : e = 0
+    · subst he0
+      have h0 : Finset.Icc 1 0 = (∅ : Finset ℕ) := by ext y; simp
+      have hT : Finset.Icc (T - 0) (T - 1) = (∅ : Finset ℕ) := by
+        apply Finset.eq_empty_of_forall_notMem
+        intro y hy
+        rw [Finset.mem_Icc] at hy
+        omega
+      rw [h0, Finset.image_empty, hT]
+    · exact c_image_T_sub_Icc T 1 e (by omega) (by omega)
+  have hImgJ : ({2 * j - 1} : Finset ℕ).image (fun d => T - d) = {low} := by
+    have hsub : T - (2 * j - 1) = low := by simp only [low]; omega
+    ext y
+    simp only [Finset.mem_image, Finset.mem_singleton]
+    constructor
+    · rintro ⟨d, rfl, rfl⟩; exact hsub
+    · intro hy; subst hy; exact ⟨2 * j - 1, rfl, hsub⟩
+  have hImgP : (M.image (fun A => 2 * e + A.sum id)).image (fun d => T - d)
+      = negs := by
+    simp only [negs, Finset.image_image, Function.comp_apply]
+    apply Finset.image_congr
+    intro A _
+    rfl
+  have hImg : (c_ivD P e N M).image (fun d => T - d)
+      = Finset.Icc (T - e) (T - 1) ∪ {low} ∪ negs := by
+    rw [hD, Finset.image_union, Finset.image_union, hImgE, hImgJ, hImgP]
+  have hW : Wn T j = {low, T + j - 1, T + j} := by
+    unfold Wn; simp only [low]
+  have hlow_lt : low < T - e := by simp only [low]; omega
+  have hnegs_lt : ∀ x ∈ negs, x < T := by
+    intro x hx
+    rcases Finset.mem_image.mp hx with ⟨A, hA, rfl⟩
+    have hsum : A.sum id ≤ 2 * K := c_pair_sum_le K hPairs hA
+    have hspos : 0 < A.sum id :=
+      Finset.sum_pos (fun y hy => (Finset.mem_Icc.mp ((hPairs A hA).2 hy)).1)
+        (Finset.card_pos.mp (by rw [(hPairs A hA).1]; norm_num))
+    have hqT : 2 * e + A.sum id ≤ T := by omega
+    omega
+  have hnegs_ne_low : ∀ x ∈ negs, x ≠ low := by
+    intro x hx
+    rcases Finset.mem_image.mp hx with ⟨A, hA, rfl⟩
+    have hsum : A.sum id ≤ 2 * K := c_pair_sum_le K hPairs hA
+    have hK : 2 * K = 4 * N - 4 := by simp only [K]; omega
+    intro heq
+    simp only [low] at heq
+    omega
+  unfold reflR c_ivR
+  ext x
+  rw [Finset.mem_sdiff]
+  constructor
+  · rintro ⟨hbase, hnW⟩
+    rw [hImg] at hbase
+    rw [hW] at hnW
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hnW
+    -- base = upper ∪ ((lower ∪ {low}) ∪ negs)
+    rcases Finset.mem_union.mp hbase with hUp | hRest
+    · rcases Finset.mem_Icc.mp hUp with ⟨h1, _h2⟩
+      have hxt : x ≤ T + j - 2 := by
+        by_contra hc
+        have : x = T + j - 1 ∨ x = T + j := by omega
+        rcases this with rfl | rfl <;> exact hnW (by simp)
+      have hle : T - e ≤ T := by omega
+      have hxu : x ≤ T + e + (2 * N - 2) := by
+        rw [← htopU]; exact hxt
+      exact Finset.mem_union.mpr (Or.inl
+        (Finset.mem_Icc.mpr ⟨le_trans hle h1, hxu⟩))
+    · rcases Finset.mem_union.mp hRest with hLeft | hNeg
+      · rcases Finset.mem_union.mp hLeft with hLI | hLow
+        · rcases Finset.mem_Icc.mp hLI with ⟨h1, h2⟩
+          exact Finset.mem_union.mpr (Or.inl
+            (Finset.mem_Icc.mpr ⟨h1, le_trans h2 hub⟩))
+        · have hx : x = low := Finset.mem_singleton.mp hLow
+          subst hx
+          exact absurd (by simp) hnW
+      · exact Finset.mem_union.mpr (Or.inr hNeg)
+  · intro hx
+    constructor
+    · rw [hImg]
+      rcases Finset.mem_union.mp hx with hI | hNeg
+      · rcases Finset.mem_Icc.mp hI with ⟨h1, h2⟩
+        by_cases hxt : x ≤ T - 1
+        · exact Finset.mem_union.mpr (Or.inr (Finset.mem_union.mpr
+            (Or.inl (Finset.mem_union.mpr (Or.inl
+              (Finset.mem_Icc.mpr ⟨h1, hxt⟩))))))
+        · exact Finset.mem_union.mpr (Or.inl
+            (Finset.mem_Icc.mpr ⟨by omega, by omega⟩))
+      · exact Finset.mem_union.mpr (Or.inr (Finset.mem_union.mpr (Or.inr hNeg)))
+    · rw [hW]
+      simp only [Finset.mem_insert, Finset.mem_singleton]
+      intro hw
+      rcases hw with rfl | rfl | rfl
+      · rcases Finset.mem_union.mp hx with hI | hNeg
+        · have := (Finset.mem_Icc.mp hI).1; omega
+        · exact hnegs_ne_low low hNeg rfl
+      · rcases Finset.mem_union.mp hx with hI | hNeg
+        · have := (Finset.mem_Icc.mp hI).2; omega
+        · have := hnegs_lt _ hNeg; omega
+      · rcases Finset.mem_union.mp hx with hI | hNeg
+        · have := (Finset.mem_Icc.mp hI).2; omega
+        · have := hnegs_lt _ hNeg; omega
+
 end ProofGen.GurvichNaumova
