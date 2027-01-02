@@ -175,7 +175,7 @@ def IsGoodPartitionZ (S : Finset ℤ) (P : Finset (Finset ℤ)) : Prop :=
     (∀ A ∈ P, ∀ C ∈ P, A ≠ C → Disjoint A C) ∧
     P.biUnion id = S
 
-private lemma balanced_part_subset {S Bs A} (h : IsBalancedPartition S Bs) (hA : A ∈ Bs) :
+lemma balanced_part_subset {S Bs A} (h : IsBalancedPartition S Bs) (hA : A ∈ Bs) :
     A ⊆ S := by
   intro x hx
   have : x ∈ Bs.biUnion id := Finset.mem_biUnion.mpr ⟨A, hA, hx⟩
@@ -227,7 +227,7 @@ private lemma affine_balanced_block {A : Finset ℤ} (hA : IsBalancedBlock A)
       norm_num
       linarith [hsum']
 
-private lemma lemma1_affine {Z : Finset ℤ} {Bs : Finset (Finset ℤ)}
+lemma lemma1_affine {Z : Finset ℤ} {Bs : Finset (Finset ℤ)}
     (hB : IsBalancedPartition Z Bs) {q : ℕ} {s : ℤ} (hs : s ≠ 0) :
     IsGoodPartitionZ (Z.image (fun z => (3 : ℤ) ^ q + s * z))
       (Bs.image (fun A => A.image (fun z => (3 : ℤ) ^ q + s * z))) := by
@@ -268,7 +268,7 @@ private lemma lemma1_affine {Z : Finset ℤ} {Bs : Finset (Finset ℤ)}
 
 /-! ### Lemma 1(2): symmetric sets are good -/
 
-private lemma pow_three_odd (q : ℕ) : Odd (3 ^ q) := by
+lemma pow_three_odd (q : ℕ) : Odd (3 ^ q) := by
   exact Odd.pow (by decide : Odd 3)
 
 private lemma pow_three_ne_two_mul (Q x : ℕ) (hQ : Odd Q) : x ≠ Q - x := by
@@ -276,7 +276,7 @@ private lemma pow_three_ne_two_mul (Q x : ℕ) (hQ : Odd Q) : x ≠ Q - x := by
   rcases hQ with ⟨k, hk⟩
   omega
 
-private lemma lemma1_symmetric {q Q : ℕ} (hQ : Q = 3 ^ q) (hQodd : Odd Q) {X : Finset ℕ}
+lemma lemma1_symmetric {q Q : ℕ} (hQ : Q = 3 ^ q) (hQodd : Odd Q) {X : Finset ℕ}
     (hXsub : X ⊆ Finset.Icc 1 (Q - 1))
     (hXsym : X.image (fun x => Q - x) = X) : IsGoodPartition X
       ((X.filter (fun x => x < Q - x)).image (fun x => ({x, Q - x} : Finset ℕ))) := by
@@ -346,16 +346,16 @@ private lemma lemma1_symmetric {q Q : ℕ} (hQ : Q = 3 ^ q) (hQodd : Odd Q) {X :
 
 /-! ### Lemma 1(3): reflection decomposition -/
 
-private def reflE (T : ℕ) (D : Finset ℕ) : Finset ℕ :=
+def reflE (T : ℕ) (D : Finset ℕ) : Finset ℕ :=
   (Finset.Icc 1 (T - 1)).filter (fun x => x ∉ D ∧ T - x ∉ D)
 
-private def reflF (T : ℕ) (D : Finset ℕ) : Finset ℕ :=
+def reflF (T : ℕ) (D : Finset ℕ) : Finset ℕ :=
   D.filter (fun d => T - d ∉ D)
 
-private def reflR (T j : ℕ) (D W : Finset ℕ) : Finset ℕ :=
+def reflR (T j : ℕ) (D W : Finset ℕ) : Finset ℕ :=
   (Finset.Icc T (T + j) ∪ D.image (fun d => T - d)) \ W
 
-private lemma refl_not_mem_image {T x : ℕ} {D : Finset ℕ}
+lemma refl_not_mem_image {T x : ℕ} {D : Finset ℕ}
     (hxpos : 1 ≤ x)
     (hTxD : T - x ∉ D) : x ∉ D.image (fun d => T - d) := by
   intro hx
@@ -367,7 +367,7 @@ private lemma refl_not_mem_image {T x : ℕ} {D : Finset ℕ}
   have : T - x = d := by omega
   exact hTxD (this.symm ▸ hdD)
 
-private lemma lemma1_reflection (t j : ℕ) {T : ℕ} {D W : Finset ℕ}
+lemma lemma1_reflection (t j : ℕ) {T : ℕ} {D W : Finset ℕ}
     (hT : T = 3 ^ t) (hTpos : 3 ≤ T) (hD : D ⊆ Finset.Icc 1 (T - 1))
     (hW : W ⊆ Finset.Icc (T + 1) (T + j) ∪ D.image (fun d => T - d)) :
     (Finset.Icc 1 (T + j)) \ W = reflE T D ∪ reflF T D ∪ reflR T j D W ∧
@@ -590,7 +590,7 @@ private lemma Mstd_matching (k : ℕ) (hk : 1 ≤ k) : IsKMatching k (Mstd k) :=
 
 /-! ### Lemma 4 (small cases): explicit N-involution configurations -/
 
-private def DeltaSet (N : ℕ) (M : Finset (Finset ℕ)) : Finset ℤ :=
+def DeltaSet (N : ℕ) (M : Finset (Finset ℕ)) : Finset ℤ :=
   ({((2 * N - 2 : ℕ) : ℤ)} : Finset ℤ) ∪
     (M.image (fun A => A.sum (fun x => (x : ℤ)) - (2 * N + 1 : ℤ)))
 
@@ -3682,7 +3682,7 @@ private lemma BalThree_mod0_balanced {k : ℕ} {M : Finset (Finset ℕ)}
     omega
 
 /-- In a balanced partition, two blocks containing the same element are equal. -/
-private lemma block_unique {L : ℕ} {Bs : Finset (Finset ℤ)}
+lemma block_unique {L : ℕ} {Bs : Finset (Finset ℤ)}
     (h : IsBalancedPartition (Finset.Icc (-(L : ℤ)) (L : ℤ)) Bs)
     {z : ℤ} {A C : Finset ℤ} (hA : A ∈ Bs) (hzA : z ∈ A)
     (hC : C ∈ Bs) (hzC : z ∈ C) : A = C := by
@@ -4447,11 +4447,11 @@ theorem inv_config_odd_three (M : ℕ) (hM9 : 9 ≤ M) (hmod : M % 3 = 0) :
 
 /-- The admissible triple `W_n = {T - 2j + 1, n - 1, n}` for `n = T + j`
     (Gurvich–Naumova Lemma 5). -/
-private def Wn (T j : ℕ) : Finset ℕ :=
+def Wn (T j : ℕ) : Finset ℕ :=
   {T - 2 * j + 1, T + j - 1, T + j}
 
 /-- `3^(t+1) ≡ 3 (mod 6)` for every `t`. -/
-private lemma three_pow_succ_mod_six (t : ℕ) : 3 ^ (t + 1) % 6 = 3 := by
+lemma three_pow_succ_mod_six (t : ℕ) : 3 ^ (t + 1) % 6 = 3 := by
   induction t with
   | zero => norm_num
   | succ t ih =>
@@ -4460,7 +4460,7 @@ private lemma three_pow_succ_mod_six (t : ℕ) : 3 ^ (t + 1) % 6 = 3 := by
 /-- Admissibility of `W_n` whenever `H(n)` is defined (Lemma 5, first paragraph):
     `T ≥ 9`, `T - 2j + 1 ≥ 6`, the three elements are distinct, lie in `[1, T+j]`,
     and sum to `3T`. -/
-private lemma Wn_admissible (T j t : ℕ) (ht : 1 ≤ t) (hT : T = 3 ^ t)
+lemma Wn_admissible (T j t : ℕ) (ht : 1 ≤ t) (hT : T = 3 ^ t)
     (hj2 : j % 3 = 2) (hj : 2 ≤ j) (h2j : 2 * j + 1 ≤ T) :
     9 ≤ T ∧ 6 ≤ T - 2 * j + 1 ∧ Wn T j ⊆ Finset.Icc 1 (T + j) ∧
     (Wn T j).card = 3 ∧ (Wn T j).sum id = 3 * T := by
@@ -4505,7 +4505,7 @@ private lemma Wn_admissible (T j t : ℕ) (ht : 1 ≤ t) (hT : T = 3 ^ t)
 #print axioms ProofGen.GurvichNaumova.Wn_admissible
 
 /-- Good partitions of two disjoint sets combine into a good partition of the union. -/
-private lemma good_partition_union {S T : Finset ℕ} {P Q : Finset (Finset ℕ)}
+lemma good_partition_union {S T : Finset ℕ} {P Q : Finset (Finset ℕ)}
     (hS : IsGoodPartition S P) (hT : IsGoodPartition T Q) (hdisj : Disjoint S T) :
     IsGoodPartition (S ∪ T) (P ∪ Q) := by
   refine ⟨?_, ?_, ?_⟩
@@ -4541,7 +4541,7 @@ private lemma good_partition_union {S T : Finset ℕ} {P Q : Finset (Finset ℕ)
     rw [hdist, hS.2.2, hT.2.2]
 
 /-- Good partitions of three pairwise-disjoint sets combine into one good partition. -/
-private lemma good_partition_union3 {S T U : Finset ℕ}
+lemma good_partition_union3 {S T U : Finset ℕ}
     {P Q R : Finset (Finset ℕ)}
     (hS : IsGoodPartition S P) (hT : IsGoodPartition T Q) (hU : IsGoodPartition U R)
     (hST : Disjoint S T) (hSU : Disjoint S U) (hTU : Disjoint T U) :
@@ -4556,7 +4556,7 @@ private lemma good_partition_union3 {S T U : Finset ℕ}
     `reflR` each carry good partitions, then their disjoint union `[1,T+j] \\ W`
     carries the combined good partition. This is the "Lemma 1(3) yields H(n)" step
     used throughout the Lemma 5 induction. -/
-private lemma reflection_good (t j : ℕ) {T : ℕ} {D W : Finset ℕ}
+lemma reflection_good (t j : ℕ) {T : ℕ} {D W : Finset ℕ}
     (hT : T = 3 ^ t) (hTpos : 3 ≤ T)
     (hD : D ⊆ Finset.Icc 1 (T - 1))
     (hW : W ⊆ Finset.Icc (T + 1) (T + j) ∪ D.image (fun d => T - d))
@@ -4574,7 +4574,7 @@ private lemma reflection_good (t j : ℕ) {T : ℕ} {D W : Finset ℕ}
   exact hg
 
 /-- A single good block is a good partition of its underlying set. -/
-private lemma good_partition_single {A : Finset ℕ} (hA : GoodPart A) :
+lemma good_partition_single {A : Finset ℕ} (hA : GoodPart A) :
     IsGoodPartition A {A} := by
   refine ⟨?_, ?_, ?_⟩
   · intro B hB
@@ -4589,16 +4589,16 @@ private lemma good_partition_single {A : Finset ℕ} (hA : GoodPart A) :
 
 /-- Base cases of the Lemma 5 strong induction: `[0]=∅`, `[1]={1}`, `[2]={1,2}`
     are all good (the last has sum `3 = 3^1`). -/
-private lemma good_base_zero : IsGoodPartition (Finset.Icc 1 0) ∅ := by
+lemma good_base_zero : IsGoodPartition (Finset.Icc 1 0) ∅ := by
   simp [IsGoodPartition, GoodPart]
 
-private lemma good_base_one : IsGoodPartition (Finset.Icc 1 1) {{1}} := by
+lemma good_base_one : IsGoodPartition (Finset.Icc 1 1) {{1}} := by
   have h : GoodPart ({1} : Finset ℕ) := ⟨by simp, by simp, ⟨0, by norm_num⟩⟩
   have heq : Finset.Icc 1 1 = ({1} : Finset ℕ) := by decide
   rw [heq]
   exact good_partition_single h
 
-private lemma good_base_two : IsGoodPartition (Finset.Icc 1 2) {{1, 2}} := by
+lemma good_base_two : IsGoodPartition (Finset.Icc 1 2) {{1, 2}} := by
   have h : GoodPart ({1, 2} : Finset ℕ) := ⟨by simp, by simp, ⟨1, by norm_num⟩⟩
   have heq : Finset.Icc 1 2 = ({1, 2} : Finset ℕ) := by decide
   rw [heq]
@@ -4607,7 +4607,7 @@ private lemma good_base_two : IsGoodPartition (Finset.Icc 1 2) {{1, 2}} := by
 /-- Every positive `n` lies in a unique power-of-three interval
     `3^t ≤ n < 3^(t+1)` (existence form; `Nat.log 3 n` is the exponent).
     This selects the `T = 3^t` used throughout the Lemma 5 induction. -/
-private lemma exists_pow3_interval (n : ℕ) (hn : 1 ≤ n) :
+lemma exists_pow3_interval (n : ℕ) (hn : 1 ≤ n) :
     ∃ t : ℕ, 3 ^ t ≤ n ∧ n < 3 ^ (t + 1) := by
   refine ⟨Nat.log 3 n, ?_, ?_⟩
   · exact Nat.pow_log_le_self 3 (by omega)
@@ -4615,7 +4615,7 @@ private lemma exists_pow3_interval (n : ℕ) (hn : 1 ≤ n) :
 
 /-- The companion interval arithmetic for `j = n - T` when `T ≤ n < 3T`:
     `j < 2T` (hence `2j+1` can be compared with `T`) and `T ≤ n`. -/
-private lemma pow3_interval_gap {T n j : ℕ} (hT : 1 ≤ T)
+lemma pow3_interval_gap {T n j : ℕ} (hT : 1 ≤ T)
     (hlo : T ≤ n) (hhi : n < 3 * T) (hj : j = n - T) :
     j < 2 * T ∧ T + j = n := by
   subst hj
@@ -4623,7 +4623,7 @@ private lemma pow3_interval_gap {T n j : ℕ} (hT : 1 ≤ T)
 
 /-- The admissible triple `W_n` is itself a good block: it has three elements
     summing to `3T = 3^(t+1)` (used in Lemma 5 Step 2 case 4). -/
-private lemma Wn_good (T j t : ℕ) (ht : 1 ≤ t) (hT : T = 3 ^ t)
+lemma Wn_good (T j t : ℕ) (ht : 1 ≤ t) (hT : T = 3 ^ t)
     (hj2 : j % 3 = 2) (hj : 2 ≤ j) (h2j : 2 * j + 1 ≤ T) :
     GoodPart (Wn T j) := by
   obtain ⟨_hT9, _ha6, _hsub, hcard, hsum⟩ :=
@@ -4640,7 +4640,7 @@ private lemma Wn_good (T j t : ℕ) (ht : 1 ≤ t) (hT : T = 3 ^ t)
 
 /-- A singleton `{3^t}` is a good block (power of three). In particular
     `{3} = {3^1}` and `{T} = {3^t}` for subcase (i) of the Lemma 5 induction. -/
-private lemma good_singleton_pow3 (t : ℕ) :
+lemma good_singleton_pow3 (t : ℕ) :
     GoodPart ({3 ^ t} : Finset ℕ) := by
   refine ⟨Finset.singleton_nonempty _, ?_, t, ?_⟩
   · rw [Finset.card_singleton]; norm_num
