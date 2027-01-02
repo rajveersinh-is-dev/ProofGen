@@ -6391,4 +6391,489 @@ theorem lemma5_all (n : ℕ) :
             rw [hunion]
             exact good_partition_union hP hQ hdisj
 
+
+
+
+/-! ## Theorem 2: reusable infrastructure -/
+
+/-- Three distinct balanced partitions of `[-L, L]` for `L ≥ 7`, `L % 3 ≠ 2`. -/
+lemma three_balanced_partitions {L : ℕ} (hL : 7 ≤ L) (hmod : L % 3 ≠ 2) :
+    ∃ B1 B2 B3 : Finset (Finset ℤ),
+      IsBalancedPartition (Finset.Icc (-(L : ℤ)) (L : ℤ)) B1 ∧
+      IsBalancedPartition (Finset.Icc (-(L : ℤ)) (L : ℤ)) B2 ∧
+      IsBalancedPartition (Finset.Icc (-(L : ℤ)) (L : ℤ)) B3 ∧
+      B1 ≠ B2 ∧ B1 ≠ B3 ∧ B2 ≠ B3 := by
+  have h3 : 3 ≤ b L := b_ge_three hL hmod
+  unfold b at h3
+  have hmem : ∀ B ∈ balancedPartitions L,
+      IsBalancedPartition (Finset.Icc (-(L : ℤ)) (L : ℤ)) B := by
+    intro B hB
+    classical
+    simp only [balancedPartitions, Finset.mem_filter] at hB
+    exact hB.2
+  obtain ⟨T, hTsub, hTcard⟩ := Finset.exists_subset_card_eq h3
+  obtain ⟨a, b', c, hab, hac, hbc, hTabc⟩ := Finset.card_eq_three.mp hTcard
+  have ha : a ∈ T := by rw [hTabc]; simp
+  have hb : b' ∈ T := by rw [hTabc]; simp
+  have hc : c ∈ T := by rw [hTabc]; simp
+  exact ⟨a, b', c, hmem a (hTsub ha), hmem b' (hTsub hb), hmem c (hTsub hc),
+    hab, hac, hbc⟩
+
+/-- The explicit affine lift of a family of integer blocks into natural blocks. -/
+def zlift (T : ℕ) (Bs : Finset (Finset ℤ)) : Finset (Finset ℕ) :=
+  Bs.image (fun A => (A.image (fun z => (T : ℤ) + z)).image Int.toNat)
+
+/-- A block of a balanced partition of `[-L,L]`, shifted by `T` and mapped to `ℕ`,
+    can be undoing that map exactly (for `L < T`).  This is the block-level
+    inverse of `zlift`. -/
+lemma zlift_block_back {L T : ℕ} (hLT : L < T) {A : Finset ℤ}
+    (hA : A ⊆ Finset.Icc (-(L : ℤ)) (L : ℤ)) :
+    (((A.image (fun z => (T : ℤ) + z)).image Int.toNat).image
+      (fun n : ℕ => (n : ℤ) - (T : ℤ))) = A := by
+  have hcomp : ∀ z ∈ A,
+      ((((T : ℤ) + z).toNat : ℤ) - (T : ℤ)) = z := by
+    intro z hz
+    have hzI := hA hz
+    rw [Finset.mem_Icc] at hzI
+    have hL : (L : ℤ) < (T : ℤ) := by exact_mod_cast hLT
+    have hzpos : 0 ≤ (T : ℤ) + z := by linarith [hzI.2]
+    have hto : (((T : ℤ) + z).toNat : ℤ) = (T : ℤ) + z := Int.toNat_of_nonneg hzpos
+    linarith
+  rw [Finset.image_image, Finset.image_image]
+  calc A.image (fun z => ((((T : ℤ) + z).toNat : ℤ)) - (T : ℤ))
+      = A.image (fun z => z) := by
+        apply Finset.image_congr
+        intro z hz
+        exact hcomp z hz
+    _ = A := by simp
+
+/-- `zlift` is injective on balanced partitions of `[-L, L]`. -/
+lemma zlift_inj {L T : ℕ} (hLT : L < T)
+    {B1 B2 : Finset (Finset ℤ)}
+    (h1 : IsBalancedPartition (Finset.Icc (-(L : ℤ)) (L : ℤ)) B1)
+    (h2 : IsBalancedPartition (Finset.Icc (-(L : ℤ)) (L : ℤ)) B2)
+    (heq : zlift T B1 = zlift T B2) : B1 = B2 := by
+  have hback : ∀ Bs, IsBalancedPartition (Finset.Icc (-(L : ℤ)) (L : ℤ)) Bs →
+      (zlift T Bs).image (fun A => A.image (fun n : ℕ => (n : ℤ) - (T : ℤ))) = Bs := by
+    intro Bs hBs
+    have hcongr : ∀ A ∈ Bs,
+        ((A.image (fun z => (T : ℤ) + z)).image Int.toNat).image
+          (fun n : ℕ => (n : ℤ) - (T : ℤ)) = A := by
+      intro A hA
+      exact zlift_block_back hLT (balanced_part_subset hBs hA)
+    calc (zlift T Bs).image (fun A => A.image (fun n : ℕ => (n : ℤ) - (T : ℤ)))
+        = Bs.image ((fun A => A.image (fun n : ℕ => (n : ℤ) - (T : ℤ))) ∘
+            fun A => (A.image (fun z => (T : ℤ) + z)).image Int.toNat) := by
+          rw [zlift, Finset.image_image]
+      _ = Bs.image id := by
+          apply Finset.image_congr
+          intro A hA
+          exact hcongr A hA
+      _ = Bs := by simp
+  calc B1 = (zlift T B1).image (fun A => A.image (fun n : ℕ => (n : ℤ) - (T : ℤ))) :=
+        (hback B1 h1).symm
+    _ = (zlift T B2).image (fun A => A.image (fun n : ℕ => (n : ℤ) - (T : ℤ))) := by rw [heq]
+    _ = B2 := hback B2 h2
+
+/-- Explicit affine lift: a balanced partition of `[-L, L]` gives a good partition
+    of the centered block `[T-L, T+L]` when `L < T` and `T = 3^t`. -/
+lemma zlift_good (t T L : ℕ) (hT : T = 3 ^ t) (hLT : L < T)
+    {Bs : Finset (Finset ℤ)}
+    (hB : IsBalancedPartition (Finset.Icc (-(L : ℤ)) (L : ℤ)) Bs) :
+    IsGoodPartition (Finset.Icc (T - L) (T + L)) (zlift T Bs) := by
+  have hTz : (T : ℤ) = (3 : ℤ) ^ t := by exact_mod_cast hT
+  have hs : (1 : ℤ) ≠ 0 := by norm_num
+  have haff := lemma1_affine (q := t) (s := 1) hB hs
+  simp only [one_mul] at haff
+  have hset : (Finset.Icc (-(L : ℤ)) (L : ℤ)).image (fun z => (3 : ℤ) ^ t + z)
+      = (Finset.Icc (-(L : ℤ)) (L : ℤ)).image (fun z => (T : ℤ) + z) := by
+    rw [hTz]
+  rw [hset] at haff
+  have hpos : ∀ w ∈ (Finset.Icc (-(L : ℤ)) (L : ℤ)).image (fun z => (T : ℤ) + z),
+      0 < w := by
+    intro w hw
+    rcases Finset.mem_image.mp hw with ⟨z, hz, rfl⟩
+    rw [Finset.mem_Icc] at hz
+    have h : (L : ℤ) < (T : ℤ) := by exact_mod_cast hLT
+    linarith [hz.2]
+  have hnat := goodZ_to_nat haff hpos
+  have hset2 : ((Finset.Icc (-(L : ℤ)) (L : ℤ)).image (fun z => (T : ℤ) + z)).image Int.toNat
+      = Finset.Icc (T - L) (T + L) := centered_set T L (le_of_lt hLT)
+  rw [hset2] at hnat
+  have hfam : zlift T Bs
+      = (Bs.image (fun A => A.image (fun z => (3 : ℤ) ^ t + z))).image
+          (fun A => A.image Int.toNat) := by
+    simp only [zlift, hTz, Finset.image_image, Function.comp_def]
+  rw [hfam]
+  exact hnat
+
+/-- Three distinct good partitions of the centered block `[T-L, T+L]`, for
+    `L ≥ 7`, `L % 3 ≠ 2`, `L < T`, `T = 3^t`. -/
+lemma centered_three (t T L : ℕ) (hT : T = 3 ^ t) (hL7 : 7 ≤ L)
+    (hmod : L % 3 ≠ 2) (hLT : L < T) :
+    ∃ Q1 Q2 Q3 : Finset (Finset ℕ),
+      IsGoodPartition (Finset.Icc (T - L) (T + L)) Q1 ∧
+      IsGoodPartition (Finset.Icc (T - L) (T + L)) Q2 ∧
+      IsGoodPartition (Finset.Icc (T - L) (T + L)) Q3 ∧
+      Q1 ≠ Q2 ∧ Q1 ≠ Q3 ∧ Q2 ≠ Q3 := by
+  obtain ⟨B1, B2, B3, hB1, hB2, hB3, h12, h13, h23⟩ :=
+    three_balanced_partitions hL7 hmod
+  refine ⟨zlift T B1, zlift T B2, zlift T B3, zlift_good t T L hT hLT hB1,
+    zlift_good t T L hT hLT hB2, zlift_good t T L hT hLT hB3, ?_, ?_, ?_⟩
+  · intro h; exact h12 (zlift_inj hLT hB1 hB2 h)
+  · intro h; exact h13 (zlift_inj hLT hB1 hB3 h)
+  · intro h; exact h23 (zlift_inj hLT hB2 hB3 h)
+
+
+
+
+/-! ## Theorem 2, Regime 1: tail pairs -/
+
+/-- The tail-pair family of sum `Q` covering `[a+1, Q-1-a]`. -/
+def Tail (a Q : ℕ) : Finset (Finset ℕ) :=
+  ((Finset.Icc (a + 1) (Q - 1 - a)).filter (fun k => k < Q - k)).image
+    (fun k => ({k, Q - k} : Finset ℕ))
+
+/-- `Tail a Q` is a good partition of `[a+1, Q-1-a]` when `Q = 3^q` is odd and
+    `2a ≤ Q - 3` (so the block is nonempty and symmetric). -/
+lemma Tail_good (a Q q : ℕ) (hQ : Q = 3 ^ q) (hQodd : Odd Q) (ha : 2 * a ≤ Q - 3) :
+    IsGoodPartition (Finset.Icc (a + 1) (Q - 1 - a)) (Tail a Q) := by
+  have hQpos : 1 ≤ Q := by
+    have : 0 < 3 ^ q := pow_pos (by norm_num) q
+    omega
+  have hXsub : Finset.Icc (a + 1) (Q - 1 - a) ⊆ Finset.Icc 1 (Q - 1) := by
+    intro x hx
+    rw [Finset.mem_Icc] at hx ⊢
+    constructor
+    · omega
+    · omega
+  have hXsym : (Finset.Icc (a + 1) (Q - 1 - a)).image (fun x => Q - x)
+      = Finset.Icc (a + 1) (Q - 1 - a) := by
+    ext x
+    simp only [Finset.mem_image, Finset.mem_Icc]
+    constructor
+    · rintro ⟨y, ⟨h1, h2⟩, rfl⟩
+      omega
+    · intro ⟨h1, h2⟩
+      exact ⟨Q - x, ⟨by omega, by omega⟩, by omega⟩
+  exact lemma1_symmetric (q := q) (Q := Q) hQ hQodd hXsub hXsym
+
+/-- Membership description of `Tail`. -/
+lemma mem_Tail {a Q : ℕ} {A : Finset ℕ} :
+    A ∈ Tail a Q ↔ ∃ k ∈ Finset.Icc (a + 1) (Q - 1 - a), k < Q - k ∧ A = {k, Q - k} := by
+  simp only [Tail, Finset.mem_image, Finset.mem_filter]
+  constructor
+  · rintro ⟨k, ⟨hk, hlt⟩, rfl⟩
+    exact ⟨k, hk, hlt, rfl⟩
+  · rintro ⟨k, hk, hlt, rfl⟩
+    exact ⟨k, ⟨hk, hlt⟩, rfl⟩
+
+/-- Every part of `Tail a Q` consists of elements strictly greater than `a`. -/
+lemma Tail_gt {a Q k : ℕ} (hk : k ∈ Finset.Icc (a + 1) (Q - 1 - a)) :
+    a < k := (Finset.mem_Icc.mp hk).1
+
+/-- `Tail` never repeats a part. -/
+lemma Tail_pair_ne {a Q k : ℕ} (hk : k ∈ Finset.Icc (a + 1) (Q - 1 - a))
+    (hlt : k < Q - k) : ({k, Q - k} : Finset ℕ) ∈ Tail a Q :=
+  mem_Tail.mpr ⟨k, hk, hlt, rfl⟩
+
+/-- The union of the tail pairs is exactly the tail interval. -/
+lemma Tail_biUnion (a Q : ℕ) (hQodd : Odd Q) (ha : 2 * a ≤ Q - 3) :
+    (Tail a Q).biUnion id = Finset.Icc (a + 1) (Q - 1 - a) := by
+  ext x
+  simp only [Finset.mem_biUnion, mem_Tail, Finset.mem_Icc, id]
+  constructor
+  · rintro ⟨A, ⟨k, hk, hlt, rfl⟩, hx⟩
+    obtain ⟨hk1, hk2⟩ := hk
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+    rcases hx with hx' | hx'
+    · omega
+    · omega
+  · intro hx
+    obtain ⟨hx1, hx2⟩ := hx
+    have hqx : Q - x = Q - x := rfl
+    rcases le_total x (Q - x) with hle | hle
+    · have hlt : x < Q - x := by
+        rcases lt_or_eq_of_le hle with h | h
+        · exact h
+        · exfalso
+          obtain ⟨m, hm⟩ := hQodd
+          omega
+      refine ⟨{x, Q - x}, ⟨x, ⟨hx1, by omega⟩, hlt, rfl⟩, ?_⟩
+      simp
+    · have hlt : Q - x < x := lt_of_le_of_ne hle (by
+        intro h
+        obtain ⟨m, hm⟩ := hQodd
+        omega)
+      have hQxx : Q - (Q - x) = x := by omega
+      refine ⟨{Q - x, Q - (Q - x)}, ⟨Q - x, ⟨by omega, by omega⟩, by omega, by rw [hQxx]⟩, ?_⟩
+      rw [hQxx]
+      simp
+
+/-- `Tail` blocks are pairwise disjoint. -/
+lemma Tail_disjoint {a Q : ℕ} {A B : Finset ℕ} (hA : A ∈ Tail a Q) (hB : B ∈ Tail a Q)
+    (hne : A ≠ B) : Disjoint A B := by
+  obtain ⟨k, hk, hlt, rfl⟩ := mem_Tail.mp hA
+  obtain ⟨l, hl, hlt', rfl⟩ := mem_Tail.mp hB
+  rw [Finset.mem_Icc] at hk hl
+  rw [Finset.disjoint_left]
+  intro x hx hx'
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hx hx'
+  apply hne
+  rcases hx with h1 | h1 <;> rcases hx' with h2 | h2
+  · rw [show k = l by omega]
+  · exfalso; omega
+  · exfalso; omega
+  · rw [show k = l by omega]
+
+/-- `Tail a Q` is a good partition, packaged. -/
+lemma Tail_isGoodPartition (a Q q : ℕ) (hQ : Q = 3 ^ q) (hQodd : Odd Q)
+    (ha : 2 * a ≤ Q - 3) :
+    IsGoodPartition (Finset.Icc (a + 1) (Q - 1 - a)) (Tail a Q) :=
+  Tail_good a Q q hQ hQodd ha
+
+/-- Every element of `[a+1, Q-1-a]` exceeds `a`; hence no part of `Tail a Q` is
+    contained in `[1,a]`. -/
+lemma Tail_not_subset_Icc {a Q : ℕ} {A : Finset ℕ} (hA : A ∈ Tail a Q) :
+    ¬ A ⊆ Finset.Icc 1 a := by
+  intro hsub
+  obtain ⟨k, hk, hlt, rfl⟩ := mem_Tail.mp hA
+  have hkI : k ∈ Finset.Icc (a + 1) (Q - 1 - a) := hk
+  rw [Finset.mem_Icc] at hkI
+  have hmem : k ∈ ({k, Q - k} : Finset ℕ) := by simp
+  have hle := (Finset.mem_Icc.mp (hsub hmem)).2
+  omega
+
+/-- Appending `Tail a Q` to each of three pairwise distinct good partitions of
+    `[a]` gives three pairwise distinct good partitions of `[a] ∪ [a+1, n]`. -/
+lemma Tail_append_three {a n Q q : ℕ} {P1 P2 P3 : Finset (Finset ℕ)}
+    (hQ : Q = 3 ^ q) (hQodd : Odd Q) (ha : 2 * a ≤ Q - 3)
+    (hQn : Q - 1 - a = n)
+    (h1 : IsGoodPartition (Finset.Icc 1 a) P1)
+    (h2 : IsGoodPartition (Finset.Icc 1 a) P2)
+    (h3 : IsGoodPartition (Finset.Icc 1 a) P3)
+    (h12 : P1 ≠ P2) (h13 : P1 ≠ P3) (h23 : P2 ≠ P3) :
+    IsGoodPartition (Finset.Icc 1 n) (P1 ∪ Tail a Q) ∧
+      IsGoodPartition (Finset.Icc 1 n) (P2 ∪ Tail a Q) ∧
+      IsGoodPartition (Finset.Icc 1 n) (P3 ∪ Tail a Q) ∧
+      (P1 ∪ Tail a Q) ≠ (P2 ∪ Tail a Q) ∧
+      (P1 ∪ Tail a Q) ≠ (P3 ∪ Tail a Q) ∧
+      (P2 ∪ Tail a Q) ≠ (P3 ∪ Tail a Q) := by
+  have hTailGood := Tail_good a Q q hQ hQodd ha
+  have hUnion := Tail_biUnion a Q hQodd ha
+  have hTailSub : (Tail a Q).biUnion id = Finset.Icc (a + 1) n := by
+    rw [hUnion, hQn]
+  have hdisj : Disjoint (Finset.Icc 1 a) (Finset.Icc (a + 1) (Q - 1 - a)) := by
+    rw [Finset.disjoint_left]
+    intro x hx hy
+    rw [Finset.mem_Icc] at hx hy
+    omega
+  have hIcc : Finset.Icc 1 n = Finset.Icc 1 a ∪ Finset.Icc (a + 1) (Q - 1 - a) := by
+    rw [hQn]
+    ext x
+    simp only [Finset.mem_union, Finset.mem_Icc]
+    omega
+  have hTailGood' : IsGoodPartition (Finset.Icc (a + 1) (Q - 1 - a)) (Tail a Q) :=
+    hTailGood
+  have heq1 : IsGoodPartition (Finset.Icc 1 n) (P1 ∪ Tail a Q) := by
+    rw [hIcc]; exact good_partition_union h1 hTailGood' hdisj
+  have heq2 : IsGoodPartition (Finset.Icc 1 n) (P2 ∪ Tail a Q) := by
+    rw [hIcc]; exact good_partition_union h2 hTailGood' hdisj
+  have heq3 : IsGoodPartition (Finset.Icc 1 n) (P3 ∪ Tail a Q) := by
+    rw [hIcc]; exact good_partition_union h3 hTailGood' hdisj
+  refine ⟨heq1, heq2, heq3, ?_, ?_, ?_⟩
+  · intro heq
+    apply h12
+    ext A
+    constructor
+    · intro hA
+      have hA1 : A ∈ P1 ∪ Tail a Q := Finset.mem_union.mpr (Or.inl hA)
+      have hA2 : A ∈ P2 ∪ Tail a Q := by rw [← heq]; exact hA1
+      rcases Finset.mem_union.mp hA2 with h | h
+      · exact h
+      · exfalso
+        have hsub : A ⊆ Finset.Icc 1 a := part_subset h1 hA
+        exact Tail_not_subset_Icc h hsub
+    · intro hA
+      have hA2 : A ∈ P2 ∪ Tail a Q := Finset.mem_union.mpr (Or.inl hA)
+      have hA1 : A ∈ P1 ∪ Tail a Q := by rw [heq]; exact hA2
+      rcases Finset.mem_union.mp hA1 with h | h
+      · exact h
+      · exfalso
+        have hsub : A ⊆ Finset.Icc 1 a := part_subset h2 hA
+        exact Tail_not_subset_Icc h hsub
+  · intro heq
+    apply h13
+    ext A
+    constructor
+    · intro hA
+      have hA1 : A ∈ P1 ∪ Tail a Q := Finset.mem_union.mpr (Or.inl hA)
+      have hA2 : A ∈ P3 ∪ Tail a Q := by rw [← heq]; exact hA1
+      rcases Finset.mem_union.mp hA2 with h | h
+      · exact h
+      · exfalso
+        have hsub : A ⊆ Finset.Icc 1 a := part_subset h1 hA
+        exact Tail_not_subset_Icc h hsub
+    · intro hA
+      have hA2 : A ∈ P3 ∪ Tail a Q := Finset.mem_union.mpr (Or.inl hA)
+      have hA1 : A ∈ P1 ∪ Tail a Q := by rw [heq]; exact hA2
+      rcases Finset.mem_union.mp hA1 with h | h
+      · exact h
+      · exfalso
+        have hsub : A ⊆ Finset.Icc 1 a := part_subset h3 hA
+        exact Tail_not_subset_Icc h hsub
+  · intro heq
+    apply h23
+    ext A
+    constructor
+    · intro hA
+      have hA1 : A ∈ P2 ∪ Tail a Q := Finset.mem_union.mpr (Or.inl hA)
+      have hA2 : A ∈ P3 ∪ Tail a Q := by rw [← heq]; exact hA1
+      rcases Finset.mem_union.mp hA2 with h | h
+      · exact h
+      · exfalso
+        have hsub : A ⊆ Finset.Icc 1 a := part_subset h2 hA
+        exact Tail_not_subset_Icc h hsub
+    · intro hA
+      have hA2 : A ∈ P3 ∪ Tail a Q := Finset.mem_union.mpr (Or.inl hA)
+      have hA1 : A ∈ P2 ∪ Tail a Q := by rw [heq]; exact hA2
+      rcases Finset.mem_union.mp hA1 with h | h
+      · exact h
+      · exfalso
+        have hsub : A ⊆ Finset.Icc 1 a := part_subset h3 hA
+        exact Tail_not_subset_Icc h hsub
+
+/-! ## Theorem 2: the Regime-1 upper-half case -/
+
+/-- Regime 1, Subcase 1.1: `a` is a non-exceptional number in `[15, n)`, so the
+    induction hypothesis gives three partitions of `[a]`, and `Tail a Q` covers
+    the rest. -/
+lemma regime1_sub11 {n Q a q : ℕ} (hQ : Q = 3 ^ q) (hQodd : Odd Q)
+    (hnQ : n = Q - 1 - a) (hQ27 : 27 ≤ Q) (ha15 : 15 ≤ a) (han : a < n)
+    (ih : 3 ≤ f a) :
+    ∃ P1 P2 P3 : Finset (Finset ℕ),
+      IsGoodPartition (Finset.Icc 1 n) P1 ∧
+      IsGoodPartition (Finset.Icc 1 n) P2 ∧
+      IsGoodPartition (Finset.Icc 1 n) P3 ∧
+      P1 ≠ P2 ∧ P1 ≠ P3 ∧ P2 ≠ P3 := by
+  -- extract three distinct good partitions of `[a]` from `3 ≤ f a`
+  have h3 : 3 ≤ (goodPartitions a).card := ih
+  have hmem : ∀ P ∈ goodPartitions a, IsGoodPartition (Finset.Icc 1 a) P := by
+    intro P hP
+    classical
+    rw [mem_goodPartitions_iff] at hP
+    exact hP
+  obtain ⟨T, hTsub, hTcard⟩ := Finset.exists_subset_card_eq h3
+  obtain ⟨P1, P2, P3, h12, h13, h23, hTP⟩ := Finset.card_eq_three.mp hTcard
+  have hP1 : P1 ∈ T := by rw [hTP]; simp
+  have hP2 : P2 ∈ T := by rw [hTP]; simp
+  have hP3 : P3 ∈ T := by rw [hTP]; simp
+  have h1 : IsGoodPartition (Finset.Icc 1 a) P1 := hmem P1 (hTsub hP1)
+  have h2 : IsGoodPartition (Finset.Icc 1 a) P2 := hmem P2 (hTsub hP2)
+  have h3' : IsGoodPartition (Finset.Icc 1 a) P3 := hmem P3 (hTsub hP3)
+  have haQ : 2 * a ≤ Q - 3 := by
+    obtain ⟨m, hm⟩ := hQodd
+    omega
+  exact ⟨P1 ∪ Tail a Q, P2 ∪ Tail a Q, P3 ∪ Tail a Q,
+    Tail_append_three hQ hQodd haQ hnQ.symm h1 h2 h3' h12 h13 h23⟩
+
+/-! ## Union distinctness helpers -/
+
+/-- A good part cannot be a subset of a set disjoint from its containing set. -/
+lemma goodPart_not_subset_of_disjoint {A S T : Finset ℕ} (hA : GoodPart A)
+    (hAS : A ⊆ S) (hST : Disjoint S T) : ¬ A ⊆ T := by
+  intro hAT
+  obtain ⟨x, hx⟩ := hA.1
+  exact (Finset.disjoint_left.mp hST) (hAS hx) (hAT hx)
+
+/-- Union with a fixed good partition on a disjoint set is injective on partitions. -/
+lemma union_goodPartition_inj {S T : Finset ℕ} {P1 P2 Q : Finset (Finset ℕ)}
+    (h1 : IsGoodPartition S P1) (h2 : IsGoodPartition S P2)
+    (hQ : IsGoodPartition T Q) (hdisj : Disjoint S T) :
+    P1 ∪ Q = P2 ∪ Q → P1 = P2 := by
+  intro heq
+  ext A
+  constructor
+  · intro hA
+    have hAS : A ⊆ S := part_subset h1 hA
+    have hAg : GoodPart A := h1.1 A hA
+    have hmem : A ∈ P2 ∪ Q := by rw [← heq]; exact Finset.mem_union.mpr (Or.inl hA)
+    rcases Finset.mem_union.mp hmem with hA2 | hAQ
+    · exact hA2
+    · exfalso
+      exact goodPart_not_subset_of_disjoint hAg hAS hdisj (part_subset hQ hAQ)
+  · intro hA
+    have hAS : A ⊆ S := part_subset h2 hA
+    have hAg : GoodPart A := h2.1 A hA
+    have hmem : A ∈ P1 ∪ Q := by rw [heq]; exact Finset.mem_union.mpr (Or.inl hA)
+    rcases Finset.mem_union.mp hmem with hA1 | hAQ
+    · exact hA1
+    · exfalso
+      exact goodPart_not_subset_of_disjoint hAg hAS hdisj (part_subset hQ hAQ)
+
+/-- Three distinct good partitions of `S` plus one of a disjoint `T` give three
+    distinct good partitions of `S ∪ T`. -/
+lemma goodPartition_union_three {S T : Finset ℕ} {P1 P2 P3 Q : Finset (Finset ℕ)}
+    (h1 : IsGoodPartition S P1) (h2 : IsGoodPartition S P2) (h3 : IsGoodPartition S P3)
+    (hQ : IsGoodPartition T Q) (hdisj : Disjoint S T)
+    (h12 : P1 ≠ P2) (h13 : P1 ≠ P3) (h23 : P2 ≠ P3) :
+    IsGoodPartition (S ∪ T) (P1 ∪ Q) ∧ IsGoodPartition (S ∪ T) (P2 ∪ Q) ∧
+      IsGoodPartition (S ∪ T) (P3 ∪ Q) ∧
+      (P1 ∪ Q) ≠ (P2 ∪ Q) ∧ (P1 ∪ Q) ≠ (P3 ∪ Q) ∧ (P2 ∪ Q) ≠ (P3 ∪ Q) := by
+  refine ⟨good_partition_union h1 hQ hdisj, good_partition_union h2 hQ hdisj,
+    good_partition_union h3 hQ hdisj, ?_, ?_, ?_⟩
+  · intro heq; exact h12 (union_goodPartition_inj h1 h2 hQ hdisj heq)
+  · intro heq; exact h13 (union_goodPartition_inj h1 h3 hQ hdisj heq)
+  · intro heq; exact h23 (union_goodPartition_inj h2 h3 hQ hdisj heq)
+
+/-- Regime 2/3 core: `[1, n] = [1, T-j-1] ⊔ [T-j, T+j]` when `n = T+j`, and the
+    centered block carries three distinct good partitions. -/
+lemma centered_split_three (t T j n : ℕ) (hT : T = 3 ^ t) (hn : n = T + j)
+    (hj7 : 7 ≤ j) (hjT : j < T) (hjmod : j % 3 ≠ 2)
+    {P : Finset (Finset ℕ)} (hP : IsGoodPartition (Finset.Icc 1 (T - j - 1)) P) :
+    ∃ P1 P2 P3 : Finset (Finset ℕ),
+      IsGoodPartition (Finset.Icc 1 n) P1 ∧
+      IsGoodPartition (Finset.Icc 1 n) P2 ∧
+      IsGoodPartition (Finset.Icc 1 n) P3 ∧
+      P1 ≠ P2 ∧ P1 ≠ P3 ∧ P2 ≠ P3 := by
+  obtain ⟨Q1, Q2, Q3, hQ1, hQ2, hQ3, h12, h13, h23⟩ :=
+    centered_three t T j hT hj7 hjmod hjT
+  have hIcc : Finset.Icc 1 n = Finset.Icc 1 (T - j - 1) ∪ Finset.Icc (T - j) (T + j) := by
+    subst hn
+    ext x
+    simp only [Finset.mem_union, Finset.mem_Icc]
+    omega
+  have hdisj : Disjoint (Finset.Icc 1 (T - j - 1)) (Finset.Icc (T - j) (T + j)) := by
+    rw [Finset.disjoint_left]
+    intro x hx hy
+    rw [Finset.mem_Icc] at hx hy
+    omega
+  have htri := goodPartition_union_three hP hP hP hQ1 hdisj
+  -- instead use the three different Q's with the same P
+  refine ⟨P ∪ Q1, P ∪ Q2, P ∪ Q3, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [hIcc]; exact good_partition_union hP hQ1 hdisj
+  · rw [hIcc]; exact good_partition_union hP hQ2 hdisj
+  · rw [hIcc]; exact good_partition_union hP hQ3 hdisj
+  · intro heq
+    apply h12
+    have hdisj' : Disjoint (Finset.Icc (T - j) (T + j)) (Finset.Icc 1 (T - j - 1)) :=
+      Disjoint.symm hdisj
+    have := union_goodPartition_inj hQ1 hQ2 hP hdisj'
+    rw [← Finset.union_comm Q1 P, ← Finset.union_comm Q2 P] at heq
+    exact this heq
+  · intro heq
+    apply h13
+    have hdisj' : Disjoint (Finset.Icc (T - j) (T + j)) (Finset.Icc 1 (T - j - 1)) :=
+      Disjoint.symm hdisj
+    have := union_goodPartition_inj hQ1 hQ3 hP hdisj'
+    rw [← Finset.union_comm Q1 P, ← Finset.union_comm Q3 P] at heq
+    exact this heq
+  · intro heq
+    apply h23
+    have hdisj' : Disjoint (Finset.Icc (T - j) (T + j)) (Finset.Icc 1 (T - j - 1)) :=
+      Disjoint.symm hdisj
+    have := union_goodPartition_inj hQ2 hQ3 hP hdisj'
+    rw [← Finset.union_comm Q2 P, ← Finset.union_comm Q3 P] at heq
+    exact this heq
+
 end ProofGen.GurvichNaumova
