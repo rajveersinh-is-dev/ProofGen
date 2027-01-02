@@ -4646,4 +4646,553 @@ lemma good_singleton_pow3 (t : ℕ) :
   · rw [Finset.card_singleton]; norm_num
   · rw [Finset.sum_singleton]
 
+/-- Map an integer good partition whose underlying set is strictly positive to a
+    natural good partition via `Int.toNat` (injective on nonnegative ints). -/
+lemma goodZ_to_nat {SZ : Finset ℤ} {PZ : Finset (Finset ℤ)}
+    (h : IsGoodPartitionZ SZ PZ) (hpos : ∀ z ∈ SZ, 0 < z) :
+    IsGoodPartition (SZ.image Int.toNat)
+      (PZ.image (fun A => A.image Int.toNat)) := by
+  have hA_sub : ∀ A ∈ PZ, A ⊆ SZ := by
+    intro A hA z hz
+    have : z ∈ PZ.biUnion id := Finset.mem_biUnion.mpr ⟨A, hA, hz⟩
+    rwa [h.2.2] at this
+  have hinj : ∀ A ∈ PZ, Set.InjOn Int.toNat (A : Set ℤ) := by
+    intro A hA x hx y hy hxy
+    have hx0 : 0 ≤ x := le_of_lt (hpos x (hA_sub A hA hx))
+    have hy0 : 0 ≤ y := le_of_lt (hpos y (hA_sub A hA hy))
+    have hcx : (x.toNat : ℤ) = x := Int.toNat_of_nonneg hx0
+    have hcy : (y.toNat : ℤ) = y := Int.toNat_of_nonneg hy0
+    have : (x.toNat : ℤ) = (y.toNat : ℤ) := by exact_mod_cast hxy
+    linarith
+  refine ⟨?_, ?_, ?_⟩
+  · intro B hB
+    rcases Finset.mem_image.mp hB with ⟨A, hA, rfl⟩
+    obtain ⟨hne, hcard, q, hsum⟩ := h.1 A hA
+    have hApos : ∀ z ∈ A, 0 < z := fun z hz => hpos z (hA_sub A hA hz)
+    refine ⟨?_, ?_, q, ?_⟩
+    · obtain ⟨a, ha⟩ := hne
+      exact ⟨a.toNat, Finset.mem_image.mpr ⟨a, ha, rfl⟩⟩
+    · rw [Finset.card_image_of_injOn (hinj A hA)]
+      exact hcard
+    · rw [Finset.sum_image (hinj A hA)]
+      apply Nat.cast_injective (R := ℤ)
+      push_cast
+      have hcong : ∑ z ∈ A, (z.toNat : ℤ) = ∑ z ∈ A, z := by
+        apply Finset.sum_congr rfl
+        intro z hz
+        exact Int.toNat_of_nonneg (le_of_lt (hApos z hz))
+      rw [hcong, hsum]
+  · intro B hB C hC hne
+    rcases Finset.mem_image.mp hB with ⟨A, hA, rfl⟩
+    rcases Finset.mem_image.mp hC with ⟨D, hD, rfl⟩
+    have hAD : A ≠ D := by intro he; apply hne; rw [he]
+    have hdisj := h.2.1 A hA D hD hAD
+    rw [Finset.disjoint_left]
+    intro n hnA hnD
+    rcases Finset.mem_image.mp hnA with ⟨a, ha, rfl⟩
+    rcases Finset.mem_image.mp hnD with ⟨d, hd, hda⟩
+    have hapos : 0 < a := hpos a (hA_sub A hA ha)
+    have hdpos : 0 < d := hpos d (hA_sub D hD hd)
+    have had : a = d := by
+      have h1 : (a.toNat : ℤ) = a := Int.toNat_of_nonneg (le_of_lt hapos)
+      have h2 : (d.toNat : ℤ) = d := Int.toNat_of_nonneg (le_of_lt hdpos)
+      omega
+    exact (Finset.disjoint_left.mp hdisj) ha (had ▸ hd)
+  · have hUnion : (PZ.image (fun A => A.image Int.toNat)).biUnion id
+        = (PZ.biUnion id).image Int.toNat := by
+      ext n
+      constructor
+      · intro hn
+        rcases Finset.mem_biUnion.mp hn with ⟨A', hA', hnA'⟩
+        rcases Finset.mem_image.mp hA' with ⟨A, hA, rfl⟩
+        rcases Finset.mem_image.mp hnA' with ⟨a, ha, rfl⟩
+        exact Finset.mem_image.mpr
+          ⟨a, Finset.mem_biUnion.mpr ⟨A, hA, ha⟩, rfl⟩
+      · intro hn
+        rcases Finset.mem_image.mp hn with ⟨a, hab, rfl⟩
+        rcases Finset.mem_biUnion.mp hab with ⟨A, hA, ha⟩
+        exact Finset.mem_biUnion.mpr
+          ⟨A.image Int.toNat, Finset.mem_image.mpr ⟨A, hA, rfl⟩,
+            Finset.mem_image.mpr ⟨a, ha, rfl⟩⟩
+    rw [hUnion, h.2.2]
+
+/-- General affine shift `z ↦ T + z` of an integer-balanced set, converted to a
+    natural good partition, provided every shifted value is positive. -/
+lemma balanced_affine_nat
+    {Z : Finset ℤ} {Bs : Finset (Finset ℤ)}
+    (hB : IsBalancedPartition Z Bs)
+    (t : ℕ) {T : ℕ} (hT : (T : ℤ) = (3 : ℤ) ^ t)
+    (hpos : ∀ z ∈ Z, 1 ≤ (T : ℤ) + z) :
+    ∃ PN : Finset (Finset ℕ),
+      IsGoodPartition ((Z.image (fun z => (T : ℤ) + z)).image Int.toNat) PN := by
+  have hs : (1 : ℤ) ≠ 0 := by norm_num
+  have haff := lemma1_affine (q := t) (s := 1) hB hs
+  have hpow : (3 : ℤ) ^ t = (T : ℤ) := hT.symm
+  simp only [one_mul, hpow] at haff
+  have hpos' : ∀ w ∈ Z.image (fun z => (T : ℤ) + z), 0 < w := by
+    intro w hw
+    rcases Finset.mem_image.mp hw with ⟨z, hz, rfl⟩
+    have := hpos z hz
+    linarith
+  exact ⟨_, goodZ_to_nat haff hpos'⟩
+
+/-- The shifted integer centered interval maps back to the natural centered interval. -/
+lemma centered_set (T L : ℕ) (hLT : L ≤ T) :
+    ((Finset.Icc (-(L : ℤ)) (L : ℤ)).image (fun z => (T : ℤ) + z)).image Int.toNat
+      = Finset.Icc (T - L) (T + L) := by
+  have hlo : (0 : ℤ) ≤ (T : ℤ) - L := by
+    have : (L : ℤ) ≤ (T : ℤ) := by exact_mod_cast hLT
+    linarith
+  have htrans : (Finset.Icc (-(L : ℤ)) (L : ℤ)).image (fun z => (T : ℤ) + z)
+      = Finset.Icc ((T : ℤ) - L) ((T : ℤ) + L) := by
+    ext w
+    simp only [Finset.mem_image, Finset.mem_Icc]
+    constructor
+    · rintro ⟨z, ⟨hz1, hz2⟩, rfl⟩
+      constructor <;> linarith
+    · rintro ⟨hw1, hw2⟩
+      refine ⟨w - T, ?_, by ring⟩
+      constructor <;> linarith
+  rw [htrans]
+  have h1 : ((T - L : ℕ) : ℤ) = (T : ℤ) - (L : ℤ) := Nat.cast_sub hLT
+  have h2 : ((T + L : ℕ) : ℤ) = (T : ℤ) + L := by push_cast; ring
+  ext n
+  simp only [Finset.mem_image, Finset.mem_Icc]
+  constructor
+  · rintro ⟨z, ⟨hz1, hz2⟩, rfl⟩
+    have hz0 : 0 ≤ z := by linarith
+    constructor
+    · have hi : ((T - L : ℕ) : ℤ) ≤ ((z.toNat : ℕ) : ℤ) := by
+        rw [h1]; linarith [Int.toNat_of_nonneg hz0]
+      exact_mod_cast hi
+    · have hi : ((z.toNat : ℕ) : ℤ) ≤ ((T + L : ℕ) : ℤ) := by
+        rw [h2]; linarith [Int.toNat_of_nonneg hz0]
+      exact_mod_cast hi
+  · intro hn
+    refine ⟨(n : ℤ), ?_, by simp⟩
+    have hn1 : T - L ≤ n := hn.1
+    have hn2 : n ≤ T + L := hn.2
+    constructor
+    · have hi : ((T - L : ℕ) : ℤ) ≤ (n : ℤ) := by exact_mod_cast hn1
+      rw [h1] at hi
+      exact hi
+    · have hi : (n : ℤ) ≤ ((T + L : ℕ) : ℤ) := by exact_mod_cast hn2
+      rw [h2] at hi
+      exact hi
+
+/-- `T + [-L,L]` (as the natural interval `[T-L,T+L]`) is good whenever the
+    centered interval `[-L,L]` is balanced (`L % 3 ≠ 2`) and stays positive. -/
+lemma centered_good (t T L : ℕ) (hT : T = 3 ^ t)
+    (hmod : L % 3 ≠ 2) (hLT : L < T) :
+    ∃ PN : Finset (Finset ℕ),
+      IsGoodPartition (Finset.Icc (T - L) (T + L)) PN := by
+  have hTz : (T : ℤ) = (3 : ℤ) ^ t := by exact_mod_cast hT
+  have hbal := balanced_partition_BalOne (L := L) hmod
+  have hpos : ∀ z ∈ Finset.Icc (-(L : ℤ)) (L : ℤ), 1 ≤ (T : ℤ) + z := by
+    intro z hz
+    rw [Finset.mem_Icc] at hz
+    have h : (L : ℤ) < (T : ℤ) := by exact_mod_cast hLT
+    linarith
+  obtain ⟨PN, hPN⟩ := balanced_affine_nat hbal t hTz hpos
+  refine ⟨PN, ?_⟩
+  rw [← centered_set T L (le_of_lt hLT)]
+  exact hPN
+
+/-! ### Subcase (i): `j = 2`, `D = {3}` -/
+
+lemma reflF_j2 (T : ℕ) (hT9 : 9 ≤ T) : reflF T {3} = {3} := by
+  ext x
+  simp only [reflF, Finset.mem_filter, Finset.mem_singleton]
+  constructor
+  · rintro ⟨rfl, _⟩
+    simp
+  · intro hx
+    have hx3 : x = 3 := by simpa using hx
+    subst hx3
+    exact ⟨rfl, by omega⟩
+
+lemma reflR_j2 (T : ℕ) (hT9 : 9 ≤ T) :
+    reflR T 2 {3} (Wn T 2) = {T} := by
+  have hW : Wn T 2 = {T - 3, T + 1, T + 2} := by
+    have h4 : T - 2 * 2 + 1 = T - 3 := by omega
+    have h5 : T + 2 - 1 = T + 1 := by omega
+    unfold Wn
+    rw [h4, h5]
+  have hImg : ({3} : Finset ℕ).image (fun d => T - d) = {T - 3} := by
+    ext y
+    simp only [Finset.mem_image, Finset.mem_singleton]
+    constructor
+    · rintro ⟨d, hd, rfl⟩
+      have hd3 : d = 3 := by simpa using hd
+      subst hd3
+      rfl
+    · intro hy
+      have hy3 : y = T - 3 := by simpa using hy
+      subst hy3
+      exact ⟨3, by simp, rfl⟩
+  unfold reflR
+  rw [hW, hImg]
+  ext x
+  simp only [Finset.mem_sdiff, Finset.mem_union, Finset.mem_Icc,
+    Finset.mem_singleton, Finset.mem_insert]
+  constructor
+  · rintro ⟨hbase, hnW⟩
+    rcases hbase with ⟨hlo, hhi⟩ | hxeq
+    · have hx3 : x = T ∨ x = T + 1 ∨ x = T + 2 := by omega
+      rcases hx3 with rfl | rfl | rfl
+      · rfl
+      · exact (hnW (by simp)).elim
+      · exact (hnW (by simp)).elim
+    · subst hxeq
+      exact (hnW (by simp)).elim
+  · intro hx
+    subst hx
+    refine ⟨Or.inl ⟨by omega, by omega⟩, ?_⟩
+    intro hmem
+    rcases hmem with h | h | h <;> omega
+
+/-- Lemma 5 Step 1, subcase (i): when `j = 2` the complement `[1,T+2] \ W_n`
+    admits a good partition, for every power `T = 3^t ≥ 9`. -/
+lemma lemma5_sub_i (t T : ℕ) (hT : T = 3 ^ t) (hT9 : 9 ≤ T) :
+    ∃ P : Finset (Finset ℕ),
+      IsGoodPartition ((Finset.Icc 1 (T + 2)) \ Wn T 2) P := by
+  have hD : ({3} : Finset ℕ) ⊆ Finset.Icc 1 (T - 1) := by
+    intro x hx
+    have hx3 : x = 3 := by simpa using hx
+    subst hx3
+    exact Finset.mem_Icc.mpr ⟨by omega, by omega⟩
+  have hWnEq : Wn T 2 = {T - 3, T + 1, T + 2} := by
+    have h4 : T - 2 * 2 + 1 = T - 3 := by omega
+    have h5 : T + 2 - 1 = T + 1 := by omega
+    unfold Wn
+    rw [h4, h5]
+  have hWsub : Wn T 2 ⊆
+      Finset.Icc (T + 1) (T + 2) ∪ ({3} : Finset ℕ).image (fun d => T - d) := by
+    intro y hy
+    rw [hWnEq] at hy
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hy
+    rcases hy with rfl | rfl | rfl
+    · exact Finset.mem_union.mpr (Or.inr
+        (Finset.mem_image.mpr ⟨3, by simp, rfl⟩))
+    · exact Finset.mem_union.mpr (Or.inl
+        (Finset.mem_Icc.mpr ⟨by omega, by omega⟩))
+    · exact Finset.mem_union.mpr (Or.inl
+        (Finset.mem_Icc.mpr ⟨by omega, by omega⟩))
+  have hEsym : (reflE T {3}).image (fun x => T - x) = reflE T {3} :=
+    (lemma1_reflection t 2 hT (by omega) hD hWsub).2.2.2.2
+  have hQodd : Odd T := by rw [hT]; exact pow_three_odd t
+  have hEsub : reflE T {3} ⊆ Finset.Icc 1 (T - 1) := by
+    intro x hx
+    exact (Finset.mem_filter.mp hx).1
+  have hE : IsGoodPartition (reflE T {3})
+      (((reflE T {3}).filter (fun x => x < T - x)).image
+        (fun x => ({x, T - x} : Finset ℕ))) :=
+    lemma1_symmetric (q := t) (Q := T) hT hQodd hEsub hEsym
+  have hg3 : GoodPart ({3} : Finset ℕ) := by
+    have h := good_singleton_pow3 1
+    have he : (3 ^ 1 : ℕ) = 3 := by norm_num
+    rw [he] at h
+    exact h
+  have hF0 : IsGoodPartition ({3} : Finset ℕ) {{3}} :=
+    good_partition_single hg3
+  have hF : IsGoodPartition (reflF T {3}) {{3}} := by
+    rw [reflF_j2 T hT9]
+    exact hF0
+  have hgT : GoodPart ({T} : Finset ℕ) := by
+    rw [hT]
+    exact good_singleton_pow3 t
+  have hR : IsGoodPartition (reflR T 2 {3} (Wn T 2)) {{T}} := by
+    rw [reflR_j2 T hT9]
+    exact good_partition_single hgT
+  exact ⟨_, reflection_good (t := t) (j := 2) (T := T) (D := {3})
+    (W := Wn T 2) hT (by omega) hD hWsub hE hF hR⟩
+
+
+/-! ## Shared ii/iii machinery: `D = [1,j-2] ∪ {2j-1}` -/
+
+/-- The common choice of `D` in Lemma 5 subcases (ii) and (iii). -/
+def gnD (j : ℕ) : Finset ℕ :=
+  Finset.Icc 1 (j - 2) ∪ {2 * j - 1}
+
+/-- `j ≡ 2 (mod 3)` implies `j - 2 ≡ 0 (mod 3)`. -/
+lemma mod_sub2 (j : ℕ) (hj2 : j % 3 = 2) : (j - 2) % 3 = 0 := by
+  have hq : j = 3 * (j / 3) + 2 := by
+    have := Nat.mod_add_div j 3
+    omega
+  have he : j - 2 = 3 * (j / 3) := by omega
+  rw [he]
+  simp [Nat.mul_mod]
+
+/-- For the common `D`, after removing `W_n` the R piece is exactly the
+    centered natural interval `[T-(j-2), T+(j-2)]`. -/
+lemma reflR_gnD_eq (T j : ℕ) (hj5 : 5 ≤ j) (h2j : 2 * j + 1 ≤ T) :
+    reflR T j (gnD j) (Wn T j) =
+      Finset.Icc (T - (j - 2)) (T + (j - 2)) := by
+  have hW : Wn T j = {T - 2 * j + 1, T + j - 1, T + j} := by
+    have h4 : T - 2 * j + 1 = T - 2 * j + 1 := rfl
+    unfold Wn
+    rfl
+  have hI1 : (Finset.Icc 1 (j - 2)).image (fun d => T - d)
+      = Finset.Icc (T - (j - 2)) (T - 1) := by
+    ext x
+    simp only [Finset.mem_image, Finset.mem_Icc]
+    constructor
+    · rintro ⟨d, ⟨hd1, hd2⟩, rfl⟩
+      exact ⟨by omega, by omega⟩
+    · rintro ⟨hx1, hx2⟩
+      refine ⟨T - x, ⟨by omega, by omega⟩, by omega⟩
+  have hsub : T - (2 * j - 1) = T - 2 * j + 1 := by omega
+  have hI2 : ({2 * j - 1} : Finset ℕ).image (fun d => T - d)
+      = {T - 2 * j + 1} := by
+    ext x
+    simp only [Finset.mem_image, Finset.mem_singleton]
+    constructor
+    · rintro ⟨d, hd, rfl⟩
+      have hd3 : d = 2 * j - 1 := by simpa using hd
+      subst hd3
+      exact hsub
+    · intro hx
+      have hx3 : x = T - 2 * j + 1 := by simpa using hx
+      subst hx3
+      exact ⟨2 * j - 1, by simp, hsub⟩
+  unfold reflR
+  rw [gnD, Finset.image_union, hI1, hI2, hW]
+  ext x
+  simp only [Finset.mem_sdiff, Finset.mem_union, Finset.mem_Icc,
+    Finset.mem_insert, Finset.mem_singleton]
+  constructor
+  · rintro ⟨hbase, hn⟩
+    have n1 : x ≠ T - 2 * j + 1 := fun e => hn (Or.inl e)
+    have n2 : x ≠ T + j - 1 := fun e => hn (Or.inr (Or.inl e))
+    have n3 : x ≠ T + j := fun e => hn (Or.inr (Or.inr e))
+    rcases hbase with hUp | hMid | hLow
+    · rcases hUp with ⟨h1, h2⟩
+      exact ⟨by omega, by omega⟩
+    · rcases hMid with ⟨h1, h2⟩
+      exact ⟨h1, by omega⟩
+    · exact (n1 hLow).elim
+  · rintro ⟨h1, h2⟩
+    constructor
+    · by_cases hxT : T ≤ x
+      · exact Or.inl ⟨hxT, by omega⟩
+      · exact Or.inr (Or.inl ⟨h1, by omega⟩)
+    · intro hw
+      rcases hw with h | h | h <;> omega
+
+/-- Core reflection combiner for subcases (ii)/(iii): with the common `D`,
+    once the F piece is good, the whole complement `[1,T+j] \\ W_n` is good. -/
+lemma core_ii_iii (t j T : ℕ) (ht : 1 ≤ t) (hT : T = 3 ^ t)
+    (hj5 : 5 ≤ j) (hj2 : j % 3 = 2) (h2j : 2 * j + 1 ≤ T)
+    {PF : Finset (Finset ℕ)}
+    (hF : IsGoodPartition (reflF T (gnD j)) PF) :
+    ∃ P : Finset (Finset ℕ),
+      IsGoodPartition ((Finset.Icc 1 (T + j)) \ Wn T j) P := by
+  have hAdm := Wn_admissible T j t ht hT hj2 (by omega) h2j
+  have hT9 : 9 ≤ T := hAdm.1
+  have hW : Wn T j = {T - 2 * j + 1, T + j - 1, T + j} := by
+    unfold Wn; rfl
+  have hsub : T - (2 * j - 1) = T - 2 * j + 1 := by omega
+  have hD : gnD j ⊆ Finset.Icc 1 (T - 1) := by
+    intro x hx
+    simp only [gnD, Finset.mem_union, Finset.mem_Icc,
+      Finset.mem_singleton] at hx
+    rcases hx with ⟨h1, h2⟩ | rfl
+    · exact Finset.mem_Icc.mpr ⟨h1, by omega⟩
+    · exact Finset.mem_Icc.mpr ⟨by omega, by omega⟩
+  have hWsub : Wn T j ⊆
+      Finset.Icc (T + 1) (T + j) ∪ (gnD j).image (fun d => T - d) := by
+    intro y hy
+    rw [hW] at hy
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hy
+    rcases hy with rfl | rfl | rfl
+    · exact Finset.mem_union.mpr (Or.inr (Finset.mem_image.mpr
+        ⟨2 * j - 1, by simp [gnD], hsub⟩))
+    · exact Finset.mem_union.mpr (Or.inl
+        (Finset.mem_Icc.mpr ⟨by omega, by omega⟩))
+    · exact Finset.mem_union.mpr (Or.inl
+        (Finset.mem_Icc.mpr ⟨by omega, by omega⟩))
+  have hRset := reflR_gnD_eq T j hj5 h2j
+  have hmod0 : (j - 2) % 3 = 0 := mod_sub2 j hj2
+  obtain ⟨PR, hPR⟩ := centered_good t T (j - 2) hT
+    (by rw [hmod0]; norm_num) (by omega)
+  have hR : IsGoodPartition (reflR T j (gnD j) (Wn T j)) PR := by
+    rw [hRset]; exact hPR
+  have hEsym : (reflE T (gnD j)).image (fun x => T - x) = reflE T (gnD j) :=
+    (lemma1_reflection t j hT (by omega) hD hWsub).2.2.2.2
+  have hEsub : reflE T (gnD j) ⊆ Finset.Icc 1 (T - 1) := by
+    intro x hx; exact (Finset.mem_filter.mp hx).1
+  have hE : IsGoodPartition (reflE T (gnD j))
+      (((reflE T (gnD j)).filter (fun x => x < T - x)).image
+        (fun x => ({x, T - x} : Finset ℕ))) :=
+    lemma1_symmetric (q := t) (Q := T) hT
+      (by rw [hT]; exact pow_three_odd t) hEsub hEsym
+  exact ⟨_, reflection_good (t := t) (j := j) (T := T) (D := gnD j)
+    (W := Wn T j) hT (by omega) hD hWsub hE hF hR⟩
+
+/-- A two-element block summing to a power of three is good. -/
+lemma pair_good (a b q : ℕ) (hne : a ≠ b) (hsum : a + b = 3 ^ q) :
+    GoodPart ({a, b} : Finset ℕ) := by
+  refine ⟨?_, ?_, q, ?_⟩
+  · exact ⟨a, by simp⟩
+  · rw [Finset.card_pair hne]
+    norm_num
+  · rw [Finset.sum_pair hne]
+    exact hsum
+
+/-- The H(j) complement, written at the smaller power `U`, equals the same
+    interval-minus-one-point shape used in subcases (ii)/(iii). -/
+lemma Hj_shape (U j' j r : ℕ) (hj : j = U + j')
+    (hr : r = U - 2 * j' + 1) (hj'2 : 2 ≤ j') (h2j' : 2 * j' + 1 ≤ U) :
+    Finset.Icc 1 j \ Wn U j' = Finset.Icc 1 (j - 2) \ {r} := by
+  have hW : Wn U j' = {r, j - 1, j} := by
+    have h1 : U - 2 * j' + 1 = r := hr.symm
+    have h2 : U + j' - 1 = j - 1 := by omega
+    have h3 : U + j' = j := by omega
+    unfold Wn
+    rw [h1, h2, h3]
+  rw [hW]
+  ext x
+  simp only [Finset.mem_sdiff, Finset.mem_Icc, Finset.mem_insert,
+    Finset.mem_singleton]
+  constructor
+  · rintro ⟨⟨h1, h2⟩, hn⟩
+    have : x ≤ j - 2 := by
+      by_contra hc
+      have hx : x = j - 1 ∨ x = j := by omega
+      rcases hx with rfl | rfl <;> exact hn (by simp)
+    exact ⟨⟨h1, this⟩, fun e => hn (Or.inl e)⟩
+  · rintro ⟨⟨h1, h2⟩, hnr⟩
+    refine ⟨⟨h1, by omega⟩, ?_⟩
+    rintro (rfl | rfl | rfl)
+    · exact hnr rfl
+    · omega
+    · omega
+
+
+/-! ### Subcase (ii): `3j > T`, so `F = [1,j-2] \ {T-2j+1} = [j] \\ W_j` -/
+
+lemma Fii_eq (T j : ℕ) (hj5 : 5 ≤ j) (hT5 : 2 * j + 5 ≤ T)
+    (hr2 : T - 2 * j + 1 ≤ j - 2) :
+    reflF T (gnD j) = Finset.Icc 1 (j - 2) \ {T - 2 * j + 1} := by
+  have hsub' : T - (2 * j - 1) = T - 2 * j + 1 := by omega
+  ext x
+  simp only [reflF, gnD, Finset.mem_filter, Finset.mem_union,
+    Finset.mem_Icc, Finset.mem_singleton, Finset.mem_sdiff]
+  constructor
+  · rintro ⟨hxD, hn⟩
+    rcases hxD with hxI | rfl
+    · have hxne : x ≠ T - 2 * j + 1 := by
+        intro he
+        subst he
+        have htr : T - (T - 2 * j + 1) = 2 * j - 1 := by omega
+        exact hn (Or.inr htr)
+      exact ⟨hxI, hxne⟩
+    · exfalso
+      apply hn
+      exact Or.inl ⟨by omega, by rw [hsub']; exact hr2⟩
+  · rintro ⟨hxI, hnr⟩
+    refine ⟨Or.inl hxI, ?_⟩
+    intro hmem
+    rcases hmem with hI | h2
+    · omega
+    · have hxr : x = T - 2 * j + 1 := by omega
+      exact hnr hxr
+
+/-- Subcase (ii) wrapper: given the IH goodness of `[1,j-2] \ {T-2j+1}`,
+    produce the `H(n)` partition. -/
+lemma sub_ii (t j T : ℕ) (ht : 1 ≤ t) (hT : T = 3 ^ t)
+    (hj5 : 5 ≤ j) (hj2 : j % 3 = 2) (h2j : 2 * j + 1 ≤ T)
+    (hr2 : T - 2 * j + 1 ≤ j - 2)
+    {PF : Finset (Finset ℕ)}
+    (hsmall : IsGoodPartition
+      (Finset.Icc 1 (j - 2) \ {T - 2 * j + 1}) PF) :
+    ∃ P : Finset (Finset ℕ),
+      IsGoodPartition ((Finset.Icc 1 (T + j)) \ Wn T j) P := by
+  have hT5 : 2 * j + 5 ≤ T := by
+    have h6 := (Wn_admissible T j t ht hT hj2 (by omega) h2j).2.1
+    omega
+  have hFeq := Fii_eq T j hj5 hT5 hr2
+  have hF : IsGoodPartition (reflF T (gnD j)) PF := by
+    rw [hFeq]
+    exact hsmall
+  exact core_ii_iii t j T ht hT hj5 hj2 h2j hF
+
+/-! ### Subcase (iii): `3j < T`, `2j+1 ≤ P`; then `F = D` and the extra
+    pair `{p,2j-1}` sums to `P`. -/
+
+lemma Fiii_eq (T j P : ℕ) (hj5 : 5 ≤ j)
+    (hP : 2 * j + 1 ≤ P) (hT3P : 3 * P ≤ T) :
+    reflF T (gnD j) = gnD j := by
+  have hmax : ∀ y ∈ gnD j, y ≤ 2 * j - 1 := by
+    intro y hy
+    simp only [gnD, Finset.mem_union, Finset.mem_Icc,
+      Finset.mem_singleton] at hy
+    rcases hy with ⟨_, h⟩ | rfl <;> omega
+  ext x
+  simp only [reflF, Finset.mem_filter]
+  constructor
+  · intro h
+    exact h.1
+  · intro hxD
+    refine ⟨hxD, ?_⟩
+    intro hmem
+    have hxle : x ≤ 2 * j - 1 := hmax x hxD
+    have hyle : T - x ≤ 2 * j - 1 := hmax (T - x) hmem
+    omega
+
+/-- Subcase (iii) wrapper. `U = 3^u`, `P = 3^(u+1) = 3U`, `p = P - 2j + 1`.
+    The IH partition is on `[1,j-2] \ {p}`. -/
+lemma sub_iii (t j T U P u p : ℕ) (ht : 1 ≤ t) (hT : T = 3 ^ t)
+    (hj5 : 5 ≤ j) (hj2 : j % 3 = 2) (h2j : 2 * j + 1 ≤ T)
+    (hPpow : P = 3 ^ (u + 1)) (hP : 2 * j + 1 ≤ P) (hT3P : 3 * P ≤ T)
+    (hU3 : P = 3 * U) (hU2 : U + 2 ≤ j)
+    (hp : p = P - 2 * j + 1)
+    {PF : Finset (Finset ℕ)}
+    (hsmall : IsGoodPartition (Finset.Icc 1 (j - 2) \ {p}) PF) :
+    ∃ Q : Finset (Finset ℕ),
+      IsGoodPartition ((Finset.Icc 1 (T + j)) \ Wn T j) Q := by
+  have hp_le : p ≤ j - 5 := by omega
+  have hp1 : 1 ≤ p := by omega
+  have hpne : p ≠ 2 * j - 1 := by omega
+  have hpsum : p + (2 * j - 1) = P := by omega
+  have hsum3 : p + (2 * j - 1) = 3 ^ (u + 1) := by
+    rw [hpsum, hPpow]
+  have hGP : GoodPart ({p, 2 * j - 1} : Finset ℕ) :=
+    pair_good p (2 * j - 1) (u + 1) hpne hsum3
+  have hPair : IsGoodPartition ({p, 2 * j - 1} : Finset ℕ)
+      {{p, 2 * j - 1}} := good_partition_single hGP
+  have hdisj : Disjoint (Finset.Icc 1 (j - 2) \ {p})
+      ({p, 2 * j - 1} : Finset ℕ) := by
+    rw [Finset.disjoint_left]
+    intro x h1 h2
+    simp only [Finset.mem_sdiff, Finset.mem_Icc, Finset.mem_singleton,
+      Finset.mem_insert] at h1 h2
+    rcases h1 with ⟨⟨_, hx2⟩, hxnp⟩
+    rcases h2 with rfl | rfl
+    · exact hxnp rfl
+    · omega
+  have hUgood := good_partition_union hsmall hPair hdisj
+  have hsetEq : (Finset.Icc 1 (j - 2) \ {p}) ∪ {p, 2 * j - 1}
+      = gnD j := by
+    ext x
+    simp only [gnD, Finset.mem_union, Finset.mem_sdiff, Finset.mem_Icc,
+      Finset.mem_insert, Finset.mem_singleton]
+    constructor
+    · intro h
+      rcases h with (⟨hI, _⟩ | (rfl | rfl))
+      · exact Or.inl hI
+      · exact Or.inl ⟨hp1, by omega⟩
+      · exact Or.inr rfl
+    · intro h
+      rcases h with hI | rfl
+      · by_cases hxp : x = p
+        · exact Or.inr (Or.inl hxp)
+        · exact Or.inl ⟨hI, hxp⟩
+      · exact Or.inr (Or.inr rfl)
+  have hFeq := Fiii_eq T j P hj5 hP hT3P
+  have hF : IsGoodPartition (reflF T (gnD j)) (PF ∪ {{p, 2 * j - 1}}) := by
+    rw [hFeq, ← hsetEq]
+    exact hUgood
+  exact core_ii_iii t j T ht hT hj5 hj2 h2j hF
+
 end ProofGen.GurvichNaumova
